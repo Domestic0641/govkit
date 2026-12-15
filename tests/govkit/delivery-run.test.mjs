@@ -496,7 +496,6 @@ test('wakeup: the check wake-up is removed when the change ends', () => inRepo(r
 // A run that may still be going holds its own storage: cleanup keeps it with the reason, and only a run whose stop is known
 // is removed. This is the refusal side of the change's cleanup, not just its removal.
 test('forget: a run that may still be running keeps its storage and says why; a terminal one is removed', () => inRepo(repo => {
-  seed(repo);
   const began = R.begin(repo, {name: 'p1', inputs: 'inputs-1'});
   assert.equal(began.state, 'running');
   const runDir = join(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit', 'verification', 'p1');
@@ -618,7 +617,6 @@ test('coordination: process reference — a launched check is live at the produc
 // The lifecycle classes over supplied host facts and an injected clock: live, a proved stop, a lost owner, an unknown probe and a
 // reference the host never issued are told apart, and a stop is never inferred from what the host cannot establish.
 test('coordination: process reference — a proved stop, a lost owner and an unknown or unowned reference stay separate', () => inRepo(repo => {
-  seed(repo);
   let now = 0, stops = 0;
   const states = new Map();
   const host = (state, stopTree = id => states.set(id, 'stopped')) => ({clock: () => now, launch: id => { states.set('owned', 'live'); return 'owned'; },
@@ -654,7 +652,6 @@ test('coordination: process reference — a proved stop, a lost owner and an unk
 // The production adapter's own stop decision, over one controlled owned child and injected time: the owned group is stopped and
 // its stop confirmed past the ceiling, and a reused pid, a bare reference or a failed probe sends no signal and stays unknown.
 test('coordination: process reference — the production adapter stops only an owned timeout and never signals a reused or unowned one', () => inRepo(repo => {
-  seed(repo);
   const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], {detached: true, stdio: 'ignore'});
   child.on('error', () => {});
   child.unref();
@@ -780,7 +777,6 @@ test('coordination: check wake — the first wake follows the check\u2019s obser
 
 // ---- stopping and invalidating a stale or superseded running check (task 3)
 test('invalidation: new inputs or --fresh stop an owned running check and invalidate it only on proof', () => inRepo(repo => {
-  seed(repo);
   let now = 100, launches = 0, stops = 0;
   const children = new Map();
   const host = {
@@ -815,7 +811,6 @@ test('invalidation: new inputs or --fresh stop an owned running check and invali
 }));
 
 test('invalidation: an unowned or unproved or uncertain running check stays blocked and uncertain, never replaced', () => inRepo(repo => {
-  seed(repo);
   let now = 0, launches = 0, stops = 0;
   // An unowned reference: the host cannot prove it or stop it.
   const unowned = {

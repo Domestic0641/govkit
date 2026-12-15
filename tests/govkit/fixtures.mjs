@@ -46,11 +46,22 @@ const pristineTemplate = () => {
 };
 // The cached pristine template folders still on disk (for the test of the helper).
 export const templateFolders = () => templateRepo ? [templateRepo] : [];
+// A cheap filesystem fingerprint of a fresh copy, used only to notice a case that changed the copy before its first `built` call.
+const treeToken = (dir, rel = '') => {
+  const parts = [];
+  for (const name of readdirSync(join(dir, rel)).sort()) {
+    const r = rel ? `${rel}/${name}` : name, f = join(dir, r), st = lstatSync(f);
+    parts.push(`${r}:${st.size}:${st.mtimeMs}:${st.mode}`);
+    if (st.isDirectory()) parts.push(treeToken(dir, r));
+  }
+  return parts.join(';');
+};
+const freshCopies = new Map();   // a fresh inRepo copy's folder → its fingerprint at copy time
 // Runs fn(repo) in a full copy of the pristine template repository; removes the copy afterwards, even on failure.
 export function inRepo(fn, prefix = 'kit-test-') {
   const repo = mkdtempSync(join(tmpdir(), prefix));
-  try { cpSync(pristineTemplate(), repo, {recursive: true}); return fn(repo); }
-  finally { rmSync(repo, {recursive: true, force: true}); }
+  try { cpSync(pristineTemplate(), repo, {recursive: true}); freshCopies.set(repo, treeToken(repo)); return fn(repo); }
+  finally { freshCopies.delete(repo); rmSync(repo, {recursive: true, force: true}); }
 }
 
 // ---- built starting states: a state that costs seconds to build is built once per test process and copied into each case.
@@ -89,9 +100,18 @@ const pristine = repo => git(repo, 'for-each-ref', '--format=%(refname)').trim()
 // was last made by this helper and is unchanged since: any other call, and a call with an argument that is a function or a string naming a temporary path
 // (the case's own folder included), builds fresh in `repo`, as if the helper were not used. The built folders are removed when the process ends.
 export function built(repo, fn, ...args) {
-  const fresh = () => { tokens.delete(repo); return fn(repo, ...args); };
+  const fresh = () => { tokens.delete(repo); freshCopies.delete(repo); return fn(repo, ...args); };
   if (!plain(args)) return fresh();
-  const was = tokens.get(repo), from = was && was.fp === looks(repo) ? was.key : pristine(repo) ? 'init' : null;
+  const was = tokens.get(repo);
+  let from = was && was.fp === looks(repo) ? was.key : null;
+  if (from === null) {
+    const token = freshCopies.get(repo);
+    if (token !== undefined) {
+      freshCopies.delete(repo);
+      if (treeToken(repo) === token) from = 'init';
+    }
+    if (from === null) from = pristine(repo) ? 'init' : null;
+  }
   if (from === null) return fresh();
   const key = JSON.stringify([from, fn.name, args]);
   if (!states.has(key)) {
@@ -103,6 +123,7 @@ export function built(repo, fn, ...args) {
     } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
   }
   const {dir, value} = states.get(key);
+  freshCopies.delete(repo);
   copyState(dir, repo);
   tokens.set(repo, {key, fp: looks(repo)});
   return swap(value, dir, repo);

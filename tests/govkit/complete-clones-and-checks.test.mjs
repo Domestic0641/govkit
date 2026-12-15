@@ -12,14 +12,15 @@ import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
-import {completionEntry} from '../../govkit/bin/lib/complete-core.mjs';
-import {fillDelivery, projectCoverage, passOfEntries} from '../../govkit/bin/lib/deliver-core.mjs';
+import {completionEntry, confirmRows, confirmLines} from '../../govkit/bin/lib/complete-core.mjs';
+import {fillDelivery, projectCoverage, passOfEntries, usableSnapshot, changedPaths, sameInputs} from '../../govkit/bin/lib/deliver-core.mjs';
+import {parseItem, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems} from './fixtures.mjs';
+import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems, itemBody, PLAN} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf, seededIntent} from './flow.mjs';
 import {tmp, commitOnMain, ITEMS, reviewed, readyReviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
@@ -62,6 +63,29 @@ test('pure: project pass reuse accepts only the exact typed pass, candidate and 
   assert.equal(passOfEntries([entry]).code, code);
   assert.equal(passOfEntries([{...entry, body: body.replace('- Verdicts: project passed; task 1 passed', '- Verdicts: project failed; task 1 passed')}]), null);
   assert.equal(passOfEntries([{...entry, body: body.replace(/^- Inputs:.*$/m, '')}]), null);
+});
+
+test('pure: snapshot comparison rejects malformed baselines and names changed paths on each side', () => {
+  assert.equal(usableSnapshot({index: {'a': '1'}, worktree: {}}), true);
+  assert.equal(usableSnapshot(null), false);
+  assert.equal(usableSnapshot({index: {'': '1'}, worktree: {}}), false);
+  assert.equal(usableSnapshot({index: [], worktree: {}}), false);
+  assert.equal(usableSnapshot({index: {'a': 1}, worktree: {}}), false);
+  assert.deepEqual(changedPaths({worktree: {a: '1', b: '2'}}, {worktree: {a: '1', b: '3', c: '4'}}, 'worktree'), ['b', 'c']);
+  assert.deepEqual(changedPaths({index: {}}, {index: {a: '1'}}, 'index'), ['a']);
+  assert.deepEqual(changedPaths(null, {index: {a: '1'}}, 'index'), ['a']);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'a'}}), true);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'b'}}), false);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 2, project: 'p', proofs: {1: 'a'}}), false);
+});
+
+test('pure: confirmRows and confirmLines name who confirms each scenario from plain plan and items', () => {
+  const plan = parsePlan(PLAN()), items = {alpha: {parsed: parseItem(itemBody())}};
+  const rows = confirmRows(items, plan);
+  assert.deepEqual(rows.map(r => [r.key, r.also, r.by]),
+    [['alpha · Notes can be searched · A word finds a note', 'alpha · Notes can be searched · 1 (A word finds a note)', 'proof']]);
+  assert.deepEqual(confirmLines(rows), ['Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):',
+    '- alpha · Notes can be searched · A word finds a note: a test finds milk']);
 });
 
 test('default-behind: origin has commits the local default lacks; after a fast-forward pull the route succeeds', () => inRepo(repo => {
@@ -250,10 +274,11 @@ test('an item delivered by another plan since this one was reviewed: item-not-wa
   assert.deepEqual(state(repo, wt), s);
 }));
 
-test('record new for a completion fills one Scenarios row for each scenario of the plan, with who confirms it', () => inRepo(repo => {
+test('record new for a completion writes a Scenarios row for the plan and submits it as ok', () => inRepo(repo => {
   const wt = reviewed(repo);
   start(ctx(wt), {action: 'completion', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.completion.md'));
+  assert.match(text, /^## Scenarios$/m);
   assert.match(text, /^- alpha · Notes can be searched · [^\n]*: confirmed by proof · accepted on the proof: [^\n]+$/m);
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: ok\n/);
 }));

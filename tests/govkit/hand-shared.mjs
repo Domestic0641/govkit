@@ -99,10 +99,10 @@ export function buildBegin(repo) {
 export const begin = repo => built(repo, buildBegin);
 export const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
 // Opened for alpha, the plan written and routed: plan-review is next. Returns the worktree.
+function buildPlanned(repo, text) { buildBegin(repo); return buildOpenAndPlan(repo, {plan: text}); }
 export function planned(repo, review = undefined, begun = false, text = HPLAN(review)) {
   if (begun) return buildOpenAndPlan(repo, {plan: text});   // the case made its own start: built fresh
-  begin(repo);
-  return openAndPlan(repo, {plan: text});
+  return built(repo, buildPlanned, text);
 }
 export const P = {name: 'p1'};
 export const drafts = wt => draftsIn(wt);
@@ -118,7 +118,7 @@ export const delivered = wt => {
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
 };
 // Planned and reviewed, or delivered, as a built state copied from plain-data arguments.
-function buildReviewed(repo, text) { const wt = planned(repo, undefined, false, text); passReview(wt); return wt; }
+function buildReviewed(repo, text) { const wt = buildPlanned(repo, text); passReview(wt); return wt; }
 export const reviewed = (repo, text = HPLAN()) => built(repo, buildReviewed, text);
 function buildDelivered(repo, text) { const wt = buildReviewed(repo, text); delivered(wt); return wt; }
 export const deliveredAt = (repo, text = HPLAN()) => built(repo, buildDelivered, text);

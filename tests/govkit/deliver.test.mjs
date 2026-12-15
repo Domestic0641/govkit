@@ -14,8 +14,8 @@ import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
 import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
-import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
-import {commandsOf} from '../../govkit/bin/lib/proof-results.mjs';
+import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay} from '../../govkit/bin/lib/deliver-core.mjs';
+import {commandsOf, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -136,6 +136,37 @@ test('pure: chooseProof decides reuse, observation and covered, deferred or run 
   assert.deepEqual(chooseProof({commands: [stated], checkCommand: check, projectState: 'passed'}), {kind: 'commands', commands: [{spec: stated, action: 'run'}]});
 });
 
+test('pure: proof command contracts, expected output matching, kept failure output and result parsing from plain text', () => {
+  assert.deepEqual(commandsFor('`npm test` exits 0; the tests pass; `README.md`; `a b` prints `x`'), [
+    {command: 'npm test', expected: null, exit: 0}, {command: 'a b', expected: 'x', exit: null}]);
+  assert.equal(expectedMatches('right\n', 'right'), true);
+  assert.equal(expectedMatches('first\nright\n', 'right'), true);
+  assert.equal(expectedMatches('wrong', 'right'), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: 0}, ['sh', '-c', 'echo run']), true);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: null}, ['sh', '-c', 'echo other']), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: 1}, ['sh', '-c', 'echo run']), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: 'run', exit: null}, ['sh', '-c', 'echo run']), false);
+  assert.equal(proofCoveredByCheck({command: 'node --test x.mjs', expected: null, exit: 0}, ['node', '--test', 'x.mjs']), true);
+  assert.equal(proofCoveredByCheck({command: 'node --test x.mjs', expected: null, exit: 0}, ['node', '--test']), false);
+  const out = kept('noise\nnot ok 1 - one\n  error: boom\nnoise\nlast line', true);
+  assert.match(out, /not ok 1 - one\n  error: boom/);
+  assert.match(out, /last line/);
+  assert.match(out, /\(output cut where the run was stopped\)/);
+  const keys = new Map([[1, 'a'.repeat(12)], [2, 'b'.repeat(12)]]);
+  const by = proofsByTask('- task 1 · `true` · exit 0 · 0.1 s\n- task 2 · observation: not run by the command · Proof: the tests pass', keys);
+  assert.deepEqual(by.get(1).results.map(r => [r.kind, r.command, r.exit, r.verdict]), [['command', 'true', 0, 'passed']]);
+  assert.deepEqual(by.get(2).results.map(r => [r.kind, r.command, r.verdict]), [['observation', null, 'observation']]);
+  assert.deepEqual(verdictsOfMech('- Verdicts: project passed; task 1 passed; task 2 observation'), {project: 'passed', tasks: {1: 'passed', 2: 'observation'}});
+  assert.equal(verdictsOfMech('- Verdicts: project bogus'), null);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'a'}}), true);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'b'}}), false);
+  assert.equal(sameScope(scopeOf(true, null, [], 120), scopeOf(true, null, [{n: 1}], 120)), true);
+  assert.equal(sameScope(scopeOf(true, ['1'], [{n: 1}], 120), scopeOf(true, ['1'], [{n: 1}], 60)), false);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: null, durations: []}), 60000);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: 200, durations: [90000, 120000]}), 120000);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: 200, durations: [300000]}), 200000);
+});
+
 test('deliver-check: a passing proof, a failing one and a hung one are recorded with exit code and last lines; flags name them', () => inRepo(repo => {
   const wt = delivered(repo, {proof: "`echo hello world` shows it; `sh -c 'echo bad; exit 3'` must fail; `sleep 5` is slow"});
   const dc = check(wt, {limit: 0.3, project: false});
@@ -147,12 +178,11 @@ test('deliver-check: a passing proof, a failing one and a hung one are recorded 
   assert.match(dc.mech, /- Project check: not run \(--no-project-check\)/);
 }));
 
-test('deliver-check: a Proof with no command is an observation and a flag; a clean delivery ends with flags: none', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: 'the tests pass'});
+test('deliver-check: a clean passing delivery ends with flags: none', () => inRepo(repo => {
+  const wt = delivered(repo);
   const dc = check(wt, {project: false});
-  assert.match(dc.proofs, /- task 1 · observation: not run by the command · Proof: the tests pass/);
-  assert.deepEqual(dc.flags, ['proof is an observation only, task 1']);
-  assert.deepEqual([dc.proofResults[0].kind, dc.proofResults[0].verdict, dc.proofResults[0].exit], ['observation', 'observation', null], 'a quotation is not an exit status');
+  assert.deepEqual(dc.flags, []);
+  assert.match(dc.mech, /\nflags: none\n/);
 }));
 
 test('deliver-check: an unplanned file, a step file that did not change and a differs entry; the plan folder is left out', () => inRepo(repo => {

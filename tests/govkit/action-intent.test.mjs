@@ -30,6 +30,10 @@ import {fake} from './hand-shared.mjs';
 import {mkdirSync as mkdirP} from 'node:fs';
 import {worktreeDir} from '../../govkit/bin/lib/paths.mjs';
 
+// The seeded project copied from a per-process built snapshot, for cases that only need its seed commit.
+function buildSeeded(repo) { seed(repo); }
+const seeded = repo => built(repo, buildSeeded);
+
 // ---- next
 test('next: with no name the project view and how to start; with a name, planning until a change is open', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes are tidy'}}});
@@ -69,7 +73,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
 }));
 
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const o = plan(repo).output;
   const stepped = l => new RegExp('^\\d+\\. \\w+ `'+l+'`', 'm').test(o);
   for (const l of ['read-context', 'understand', 'shape-items', 'rate-starting', 'approve-intent']) assert.ok(stepped(l), l);
@@ -83,7 +87,7 @@ test('start planning at the intent stage prints the steps up to write-intent and
 }));
 
 test('start twice in one session with nothing committed between: the second prints what is new and one line instead of the card; --full, another session and no session print the card', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const card = o => /^# Procedure$/m.test(o), notice = 'You hold the planning card (printed earlier in this session). To print it again: govkit start planning p1 --full\n';
   assert.ok(card(plan(repo).output));
   const again = plan(repo).output;
@@ -108,7 +112,7 @@ test('start twice in one session with nothing committed between: the second prin
 }));
 
 test('rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const a = rule(ctx(repo), {name: 'findings'}).output;
   assert.ok(a.startsWith('## Rule `findings` · Findings\n\n') && a.includes('Two rounds, then the owner'));
   assert.equal(rule(ctx(repo), {name: 'findings'}).output, a, 'asked again, printed again');
@@ -142,7 +146,7 @@ test('start: a restart keeps the drafts and the item drafts; --fresh replaces th
 }));
 
 test('start refuses what is not allowed, each before any write', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   refused('bad-name', () => start(ctx(repo), {action: 'planning', name: 'Bad Name'}), 'retry-safe');
   refused('worker-only', () => start(ctx(repo), {action: 'worker', name: 'p1'}), 'stop');
   assert.throws(() => start(ctx(repo), {action: 'purpose', name: 'p1'}), e => e instanceof Refusal && /^no-such-action \(retry-safe\): "purpose" is not an action/.test(e.message));
@@ -357,7 +361,7 @@ test('item drop: needs the owner; refuses an item another wanted item depends on
 
 // ---- govkit.yaml
 test('govkit.yaml: the action\'s rules and read paths in the inputs, a missing path marked; a malformed file refuses', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   config(repo, 'publication: manual\nactions:\n  planning:\n    rules:\n      - Ask before naming a capability.\n    read:\n      - README.md\n      - docs/missing.md\n  execute:\n    rules:\n      - Not shown to planning.\n');
   const o = plan(repo).output;
   assert.match(o, /## Project rules for this action\n\n- Ask before naming a capability\.\n\nRead before you go on:\n- README\.md\n- docs\/missing\.md \(missing\)\n/);
@@ -601,7 +605,7 @@ const line = (p, label) => new RegExp(`^${label}: (.*)$`, 'm').exec(read(p))?.[1
 
 // ---- Phase 1 ratings follow the context and carry one reason per factor.
 test('Phase 1 ratings are recorded with distinct reasons, not requested upfront', () => inRepo(repo => {
-  seed(repo); const c = ctx(repo), dir = intentDir(repo);
+  seeded(repo); const c = ctx(repo), dir = intentDir(repo);
   const out = start(c, {action: 'planning', name: 'p1'}).output;
   assert.doesNotMatch(out, /## First look/);
   refused('no-reason', () => level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'one reason'}), 'retry-safe');
@@ -612,7 +616,7 @@ test('Phase 1 ratings are recorded with distinct reasons, not requested upfront'
 }));
 
 test('Phase 1 names the intake and the intended planner profile without stopping intake', () => inRepo(repo => {
-  seed(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
+  seeded(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
   assert.match(start(c, {action: 'planning', name: 'p1'}).output, /## Profile/);
   const out = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: ['safe', 'open choice', 'wide']}).output;
   assert.match(out, /The planner starts on the strong-architect/);
@@ -621,7 +625,7 @@ test('Phase 1 names the intake and the intended planner profile without stopping
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
 const weakAtYes = (repo, look) => {
   const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}), dir = intentDir(repo);
-  seed(repo); start(c, {action: 'planning', name: 'p1'});
+  seeded(repo); start(c, {action: 'planning', name: 'p1'});
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
   firstLook(c, 'p1', look);
@@ -691,7 +695,7 @@ test('the mark of work done in place survives a new start of planning after the 
 }));
 // Work marked as done in place, drafted and ready for its ask (the trial runs, moment 1: three of four sessions recorded the yes on a route that holds the work).
 function buildMarkedForAsk(repo) {
-  seed(repo);
+  seeded(repo);
   const c = ctx(repo);
   start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
@@ -765,7 +769,7 @@ test('intake continuation keeps local ownership until the matching receipt and p
   try {
     inRepo(repo => {
       root = repo;
-      seed(repo);
+      seeded(repo);
       config(repo, 'in_place:\n  - README.md\n');
       const host = fake({'agent detach': {out: {}}});
       fakeDir = dirname(host.l.cli);

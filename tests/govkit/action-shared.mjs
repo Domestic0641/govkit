@@ -3,7 +3,7 @@ import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {git, ctx, intentDir, itemBody, writeItem, checked, fill, route, seed, firstLook, built} from './fixtures.mjs';
+import {git, ctx, intentDir, itemBody, writeItem, checked, fill, route, seed, firstLook, approveIntent, built} from './fixtures.mjs';
 import {body, add, draftsIn} from './flow.mjs';
 
 export const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
@@ -17,6 +17,15 @@ function buildStarted(repo, o = {}) {
   return intentDir(repo, o.name ?? 'p1');
 }
 export const started = (repo, o = {}) => built(repo, buildStarted, o);
+// The seeded project with one drafted item, or with the intent approved, as cached stage snapshots copied from plain-data arguments.
+function buildDrafted(repo, o = {}) {
+  const dir = buildStarted(repo, o);
+  for (const [id, body] of Object.entries(o.drafts ?? {alpha: itemBody()})) draftItem(repo, id, body, o.name ?? 'p1');
+  return dir;
+}
+export const drafted = (repo, o = {}) => built(repo, buildDrafted, o);
+function buildApproved(repo, o = {}) { seed(repo, {items: o.items}); return approveIntent(repo, o); }
+export const approved = (repo, o = {}) => built(repo, buildApproved, o);
 export const records = repo => git(repo, 'log', '--format=%s', 'records').trim().split('\n');
 export const config = (repo, text) => { writeFileSync(join(repo, 'govkit.yaml'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'config'); };
 export const findingsOnDelivery = wt => {

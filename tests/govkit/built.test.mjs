@@ -2,8 +2,9 @@
 // and the cached original is never touched by a case and never outlives the process.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readdirSync, readFileSync, existsSync, lstatSync, mkdirSync, writeFileSync} from 'node:fs';
+import {readdirSync, readFileSync, existsSync, lstatSync, mkdirSync, writeFileSync, mkdtempSync, rmSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {inRepo, git, built, builtFolders, templateFolders} from './fixtures.mjs';
 import {begin, buildBegin} from './hand-shared.mjs';
@@ -116,4 +117,33 @@ inRepo(repo => { built(repo, function make(r) { writeFileSync(join(r, 'a.txt'), 
     assert.equal(r.status === 0, how === 'ends');
     assert.equal(existsSync(dirs[0]), false, `the original is gone when the process ${how}`);
   }
+});
+
+test('a fresh inRepo copy skips pristine() checks, while a modified copy still checks and rejects pristine', () => {
+  const realGit = spawnSync('sh', ['-c', 'command -v git'], {encoding: 'utf8'}).stdout.trim();
+  const bin = mkdtempSync(join(tmpdir(), 'kit-git-log-')), log = join(bin, 'calls.log');
+  try {
+    writeFileSync(join(bin, 'git'), '#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$GITLOG"\nexec "$REAL_GIT" "$@"\n');
+    chmodSync(join(bin, 'git'), 0o755);
+    const code = modify => `import {inRepo, built} from ${JSON.stringify(new URL('./fixtures.mjs', import.meta.url).href)};
+import {writeFileSync, readFileSync} from 'node:fs'; import {join} from 'node:path';
+inRepo(repo => {
+  writeFileSync(process.env.GITLOG, '');
+  ${modify ? "writeFileSync(join(repo, 'extra.txt'), 'kept\\n');" : ''}
+  built(repo, function make(r) { writeFileSync(join(r, 'made.txt'), 'made\\n'); });
+  const lines = readFileSync(process.env.GITLOG, 'utf8').trim().split('\\n').filter(Boolean).filter(l => l.startsWith('-C ' + repo + ' '));
+  console.log(JSON.stringify({lines, extra: ${modify ? "readFileSync(join(repo, 'extra.txt'), 'utf8')" : 'null'}, made: readFileSync(join(repo, 'made.txt'), 'utf8')}));
+});`;
+    const env = {...process.env, PATH: `${bin}:${process.env.PATH}`, GITLOG: log, REAL_GIT: realGit};
+    const fresh = JSON.parse(spawnSync(process.execPath, ['--input-type=module', '-e', code(false)], {encoding: 'utf8', env}).stdout.trim());
+    assert.equal(fresh.made, 'made\n');
+    assert.ok(!fresh.lines.some(l => / for-each-ref --format=%\(refname\)$/.test(l)), 'pristine for-each-ref is skipped on a fresh copy');
+    assert.ok(!fresh.lines.some(l => / rev-list --all --count$/.test(l)), 'pristine rev-list is skipped on a fresh copy');
+    assert.ok(!fresh.lines.some(l => / status --porcelain$/.test(l)), 'pristine status is skipped on a fresh copy');
+    assert.ok(fresh.lines.length > 0, 'the copy is still inspected after the build');
+    const modified = JSON.parse(spawnSync(process.execPath, ['--input-type=module', '-e', code(true)], {encoding: 'utf8', env}).stdout.trim());
+    assert.ok(modified.lines.some(l => / for-each-ref --format=%\(refname\)$/.test(l)), 'pristine is checked for a modified copy');
+    assert.equal(modified.extra, 'kept\n', 'the modified copy is built fresh in place, not overwritten from a cached state');
+    assert.equal(modified.made, 'made\n');
+  } finally { rmSync(bin, {recursive: true, force: true}); }
 });

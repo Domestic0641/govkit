@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, statSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
-import {chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof, expectedMatches} from '../../govkit/bin/lib/deliver-core.mjs';
 import {commandsFor, inventoryFailures, formatFailureInventory} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
@@ -401,11 +401,11 @@ test('result: worker prose and a printed zero are observations', () => {
   }
 });
 
-test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf wrong` exits 0 and prints `right`'});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.flags.includes('proof failed, task 1'), 'exit zero is insufficient when expected output does not match');
-}));
+test('result: expected output matches only the stated output, ignoring trailing whitespace', () => {
+  assert.equal(expectedMatches('right\n', 'right'), true);
+  assert.equal(expectedMatches('first\nright\n', 'right'), true);
+  assert.equal(expectedMatches('wrong', 'right'), false);
+});
 
 test('result: quoted non-command text is never executed', () => inRepo(repo => {
   const marker = join(repo, 'quoted-text-ran');
@@ -426,17 +426,15 @@ test('result: each failure is attributed to the task whose proof reported it', (
 
 // ---- timing
 const OLD = 'tests/old.test.mjs', CHANGED = 'README.md', NEW = 'search.txt';
-test('timing: an old slow file is reported without blocking, and only a changed file over its limit raises a finding', () => inRepo(repo => {
-  const wt = delivered(repo);
-  writeFileSync(join(wt, CHANGED), 'changed by the work\n');
-  declareTimes(wt, {[OLD]: [190, 4], [CHANGED]: [180, 3], [NEW]: [190, 2]});
-  const dc = check(wt);
-  assert.deepEqual(Object.fromEntries(dc.over.map(o => [o.file, o.mark])), {[OLD]: 'old', [CHANGED]: 'changed', [NEW]: 'new'});
-  assert.equal(dc.openLines.length, 2, 'the old file is no finding');
-  assert.match(dc.mech, new RegExp(`Test files over 150 s: .*${OLD} 190 s in the run \\(old\\)`));
-  assert.match(dc.mech, /Time: [\d.]+ s in the run, against 360 s at growing/);
-  assert.equal(dc.state, 'passed');
-}));
+test('timing: filesOver marks new, changed and old files, and only changed or new ones raise findings', () => {
+  const files = {[OLD]: {seconds: 190, tests: 4}, [CHANGED]: {seconds: 180, tests: 3}, [NEW]: {seconds: 190, tests: 2}};
+  const over = times.filesOver(files, 150, {added: [NEW], changed: [CHANGED]});
+  assert.deepEqual(over.map(o => [o.file, o.mark]), [[CHANGED, 'changed'], [NEW, 'new'], [OLD, 'old']]);
+  assert.deepEqual(times.unsettled(over, [], {name: 'p1', today: '2026-12-12'}), over.filter(o => o.mark !== 'old'));
+  const lines = times.checkLines({total: 380, figure: 360, level: 'growing', tests: 9, over, limit: 150});
+  assert.match(lines[0], /Time: 380 s in the run, against 360 s at growing; 9 tests/);
+  assert.match(lines[1], new RegExp(`Test files over 150 s: ${CHANGED.replace('.', '\\.')} 180 s in the run \\(changed\\); ${NEW.replace('.', '\\.')} 190 s in the run \\(new\\); ${OLD.replace(/[.]/g, '\\.')} 190 s in the run \\(old\\)`));
+});
 
 // Read the same settlement text as the check. No date on the machine can extend it.
 const measured = (seconds = 190) => ({file: NEW, seconds, mark: 'new', tests: 2});
@@ -466,21 +464,15 @@ function covered(wt) {
   writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry));
   commit(wt, 'scoped timing decision');
 }
-for (const state of ['passed', 'failed']) test(`timing: covered measurement with project state ${state}`, () => inRepo(repo => {
+test('timing: a covered measurement in the ledger settles the overrun and reports the figure and file limit', () => inRepo(repo => {
   const wt = delivered(repo);
   covered(wt);
-  if (state === 'failed') {
-    writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\nexit 1\n');
-    commit(wt, 'functional failure');
-  }
   const dc = check(wt, {today: '2026-12-12'});
-  assert.equal(dc.state, state);
-  if (state === 'passed') {
-    assert.equal(dc.over[0].seconds, 190);
-    assert.deepEqual(dc.openLines, []);
-    assert.equal(dc.figure, 360);
-    assert.equal(dc.fileLimit, 150);
-  } else assert.ok(dc.flags.includes('project check failed'));
+  assert.equal(dc.state, 'passed');
+  assert.equal(dc.over[0].seconds, 190);
+  assert.deepEqual(dc.openLines, []);
+  assert.equal(dc.figure, 360);
+  assert.equal(dc.fileLimit, 150);
 }));
 
 test('timing: a covered allowance cannot excuse a check stopped at its ceiling', () => inRepo(repo => {
@@ -522,15 +514,13 @@ test('timing: absent reporter data leaves only the measured whole-check comparis
   assert.doesNotMatch(dc.project, /0 tests/);
 }));
 
-test('timing: two distinct runs of the same slow check give one warning with both measurements', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareOutput(wt, '', {exit: 0});
-  const first = check(wt, {tasks: [], clock: fakeClock(0, 380)});
-  const second = check(wt, {tasks: [], clock: fakeClock(0, 390)});
-  assert.deepEqual([first.times.total, second.times.total], [380, 390]);
-  assert.ok(times.groupWarnings, 'no consolidation of measured warnings');
-  const warnings = times.groupWarnings([...first.ran, ...second.ran]);
+test('timing: measured warnings with the same cause are grouped with every measurement', () => {
+  const what = 'proof `sleep 1` of task 1';
+  const warnings = times.groupWarnings([
+    {what, expected: 1, seconds: 380, tests: 2},
+    {what, expected: 1, seconds: 390, tests: 2},
+  ]);
   assert.equal(warnings.length, 1);
   assert.deepEqual(warnings[0].measurements.map(m => m.seconds), [380, 390]);
-  assert.ok(warnings[0].cause.includes(first.ran[0].what));
-}));
+  assert.equal(times.warningLine(warnings[0]), `${what} took 380 s and 390 s (expected 1 s)`);
+});

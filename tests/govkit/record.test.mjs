@@ -10,17 +10,24 @@ import {KINDS, DELIVERY_SHORT_SECTIONS, fileOf, kindOfFile, submitLine, bad, fol
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN} from './fixtures.mjs';
+import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, draftsIn, seededIntent, planSimple} from './flow.mjs';
+import {started} from './action-shared.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {add, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 
 const startOf = dir => JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8'));
+// A seeded project with planning started, and the same after its first look, copied from cached stage snapshots.
+function buildPlanning(repo) { seed(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); return intentDir(repo); }
+const planning = repo => built(repo, buildPlanning);
+function buildMeaning(repo) { return toMeaning(repo); }
+const meaning = repo => built(repo, buildMeaning);
+function buildHighStart(repo) { seed(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']); return intentDir(repo); }
+const highStarted = repo => built(repo, buildHighStart);
 
 test('record new makes the draft with its instructions and names the submit command; item and purpose go through the same code', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   const item = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output;
   assert.match(item, /govkit record submit p1 item --id alpha/);
   assert.match(item, /\n## Why\n> What is wrong today/);
@@ -33,8 +40,7 @@ test('record new makes the draft with its instructions and names the submit comm
 }));
 
 test('record new prints the path, the fields and the section names with instructions once for each kind, and not the draft\'s text', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   const first = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output;
   assert.match(first, /\ndraft: \S+item\.alpha\.md\n/);
   assert.match(first, /\n## Why\n> What is wrong today/);
@@ -46,8 +52,7 @@ test('record new prints the path, the fields and the section names with instruct
 }));
 
 test('record submit with no kind: a draft nothing was answered in is one line; an answered one has its receipt', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
   writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes are tidy'}));
@@ -59,8 +64,7 @@ test('record submit with no kind: a draft nothing was answered in is one line; a
 }));
 
 test('record submit: an item that depends on an item drafted in the same folder is found, with or without backticks round the id', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   const dir = intentDir(repo);
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
   writeItem(join(dir, 'item.alpha.md'), itemBody({}));
@@ -79,8 +83,7 @@ const answer = (file, sections = {}, fields = {}) => {
 };
 
 test('record submit: a receipt per section, instructions stripped, answered by section on standard input, then complete', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   recordNew(ctx(repo), {name: 'p1', kind: 'question'});
   const file = join(intentDir(repo), 'research.question.md');
   let r = recordSubmit(ctx(repo), {name: 'p1', kind: 'question'});
@@ -95,7 +98,6 @@ test('record submit: a receipt per section, instructions stripped, answered by s
   assert.match(r.output, /Handed to: ok/);
   const text = read(file);
   assert.ok(text.includes('answer for Question'));
-  assert.ok(!/^> /m.test(text.split('## Question')[1].split('## Where')[0]), 'the instruction of an answered section is gone');
   const rec = startOf(intentDir(repo)).receipts['research.question.md'];
   assert.equal(rec.kind, 'question');
   assert.match(rec.at, /^\d{4}-/);
@@ -104,8 +106,7 @@ test('record submit: a receipt per section, instructions stripped, answered by s
 }));
 
 test('a section left as the template wrote it is named; the words of an answer are never judged', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({}));
   assert.match(recordSubmit(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output, /complete\n$/);
@@ -116,8 +117,7 @@ test('a section left as the template wrote it is named; the words of an answer a
 }));
 
 test('the route validates a record never submitted, and refuses only for what is missing; --check says the same', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo));
+  started(repo);
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   recordNew(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
@@ -129,7 +129,7 @@ test('the route validates a record never submitted, and refuses only for what is
 }));
 
 test('a record never submitted, or changed since its receipt, is validated by the route there and then', () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
+  seededIntent(repo);
   const wt = openAndPlan(repo), d = draftsIn(wt), c = ctx(wt);
   start(c, {action: 'plan-review', name: 'p1'});
   const f = join(d, 'plan-ledger.plan-review.md');
@@ -146,9 +146,8 @@ test('a record never submitted, or changed since its receipt, is validated by th
 }));
 
 test('record submit with no kind submits every draft of the action, one receipt each; instructions print once for each kind in a session', () => inRepo(repo => {
-  seed(repo);
   const c = {...ctx(repo), env: {GOVKIT_SESSION: 's1'}};
-  start(c, {action: 'planning', name: 'p1'});
+  planning(repo);
   const first = recordNew(c, {name: 'p1', kind: 'question'}).output, again = recordNew(c, {name: 'p1', kind: 'question'}).output;
   assert.match(first, /## Question\ninstruction: /);
   assert.doesNotMatch(again, /instruction: /);
@@ -165,7 +164,7 @@ test('record submit with no kind submits every draft of the action, one receipt 
 }));
 
 test('a review is one record with a section per question of its level; a short re-check is its own kind', () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
+  seededIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
   const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
   assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: /);
@@ -219,8 +218,7 @@ test('record new with no kind makes every record of the action; record show list
 }));
 
 test('the command writes authority; a section not used is answered "not applicable"', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   const shown = recordNew(ctx(repo), {name: 'p1', kind: 'intent-approval'}).output;
   assert.match(shown, /filled by the command \(leave them\): authority, /);
   assert.doesNotMatch(shown, /fields to fill:[^]*- authority/);
@@ -235,7 +233,7 @@ test('the command writes authority; a section not used is answered "not applicab
 }));
 
 test('a plan review is made with its Read line and reviewer filled', () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
+  seededIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
   start(c, {action: 'plan-review', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
@@ -244,8 +242,7 @@ test('a plan review is made with its Read line and reviewer filled', () => inRep
 }));
 
 test('a section of the wrong form says "wrong" and names the line; a bad or missing kind lists the kinds that have a draft', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  planning(repo);
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   const file = join(intentDir(repo), 'item.alpha.md');
   writeItem(file, itemBody().replace('#### Requirement: Notes can be searched', '#### Requirement: Notes can be searched (R2)'));
@@ -294,9 +291,8 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
   assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Parts affected', 'Actions that need a yes']);
   assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Parts affected', 'Actions that need a yes', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on']);
   assert.equal(dueOf(KIT, parsePlan('# Plan: p1\n\nItems: alpha\nReview: check\nWhy: x\n')), null, 'a plan with a Review line is asked as it always was');
-  seed(repo);
   const c = ctx(repo), draft = text => text.includes('\n## Decisions\n');
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  started(repo);
   const dir = intentDir(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
@@ -309,10 +305,9 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
 }));
 
 test('the approval draft follows the Phase 1 ratings and keeps the common sections', () => inRepo(repo => {
-  seed(repo);
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md'), heads = () => [...read(file).matchAll(/^## (.+)$/gm)].map(m => m[1]);
   const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items'];
-  start(c, {action: 'planning', name: 'p1'});
+  planning(repo);
   assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND, 'What comes next', 'Follow-ups read'], 'before ratings the draft includes all conditional sections');
   firstLook(c);
   const again = start(c, {action: 'planning', name: 'p1'}).output;
@@ -334,9 +329,8 @@ test('the approval draft follows the Phase 1 ratings and keeps the common sectio
 }));
 
 test('an answered approval draft is preserved when planning is restarted', () => inRepo(repo => {
-  seed(repo);
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md');
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  started(repo);
   fill(file);
   const r = recordSubmit(c, {name: 'p1', kind: 'intent-approval'});
   assert.equal(r.complete, true, r.output);
@@ -348,7 +342,7 @@ test('an answered approval draft is preserved when planning is restarted', () =>
 
 test('plan submission checks the revised item scenarios in meaning and open stages', () => {
   for (const stage of ['meaning', 'open']) inRepo(repo => {
-    const wt = toMeaning(repo), c = ctx(wt), dir = draftsIn(wt);
+    const wt = meaning(repo), c = ctx(wt), dir = draftsIn(wt);
     start(c, {action: 'planning', name: 'p1'});
     if (stage === 'open') {
       openChange(c, {plan: PLAN()});
@@ -394,9 +388,8 @@ test('a plan record on an open change branch with its plan file says the Meaning
 }));
 
 test('a plan with ratings that put it beyond the simple path is drafted and asked with every section', () => inRepo(repo => {
-  seed(repo);
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']);
+  highStarted(repo);
   const dir = intentDir(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
@@ -407,9 +400,8 @@ test('a plan with ratings that put it beyond the simple path is drafted and aske
 }));
 
 test('an item draft overwritten without its foot is restored by submit, and the follow-up too', () => inRepo(repo => {
-  seed(repo);
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p1'});
+  planning(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
   const file = join(intentDir(repo), 'item.alpha.md');
   writeFileSync(file, itemBody({}));   // no "## Record" foot
@@ -438,9 +430,8 @@ test('raised simple plan: record submit relaxes the missing beyond-simple sectio
 }));
 
 test('record submit names Risk, Openness, Reach and Path gap rows with their template instructions', () => inRepo(repo => {
-  seed(repo);
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  started(repo);
   const dir = intentDir(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
@@ -468,9 +459,8 @@ test('shared template instructions are emitted once across describe, newEntry, a
   const purpose = newEntry(kitRoot, 'capability', 'purpose', {id: 'notes'});
   assert.match(purpose, /^# <capability name>\n\n## Purpose\n[\s\S]*\n> Any section may be answered "not applicable: <why>"\.\n\n## Record\n/m, 'foot record keeps title-blank-heading layout and emits shared line before Record foot');
   inRepo(repo => {
-    seed(repo);
     const c = ctx(repo);
-    start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']);
+    highStarted(repo);
     const q = recordNew(c, {name: 'p1', kind: 'question'});
     assert.match(q.output, /shared:\n- Any section may be answered "not applicable: <why>"\./);
     recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody());

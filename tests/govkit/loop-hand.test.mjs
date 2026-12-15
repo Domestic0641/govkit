@@ -16,7 +16,8 @@ import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
 import {snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
-import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
+import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
+import {built} from './fixtures.mjs';
 
 after(cleanup);
 
@@ -111,10 +112,12 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 ${ATASK1}
 ${ATASK2}`);
+// Planned, reviewed and execute started: one cached snapshot per plan text, copied per case.
+function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }
+const ready = (repo, text = PLAN_TEXT) => built(repo, buildReady, text);
 
 test('a loop-owned hand sets no planner notice or timer, its packet is minimal, and its valid result returns to the loop unfiled', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l, calls} = fake(), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const h = handJson(wt, r.id);
@@ -123,10 +126,7 @@ test('a loop-owned hand sets no planner notice or timer, its packet is minimal, 
   assert.equal(h.notice, undefined, 'no planner notice'); assert.equal(h.wakeups, undefined, 'no planner timer');
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'the host is asked for no timer');
   const p = packetOf(wt, r.id);
-  for (const want of ['TASK-ONE-MARK', 'Command: `test -f search.txt`', '- Write: search.txt', '- Read: README.md'])
-    assert.ok(p.includes(want), `the packet holds ${want}`);
-  for (const unwanted of ['Executive summary', 'How each scenario is shown', 'TASK-TWO-MARK', 'Notes from the plan review'])
-    assert.ok(!p.includes(unwanted), `the packet leaves out ${unwanted}`);
+  assert.ok(p.includes('TASK-ONE-MARK') && !p.includes('TASK-TWO-MARK'), 'the packet carries its own task only');
   // The result is taken and validated, but the evidence draft is left alone.
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'LOOP-EVIDENCE-MARK'));
   const got = handWait(x, {id: r.id});
@@ -148,8 +148,7 @@ test('a loop-owned hand sets no planner notice or timer, its packet is minimal, 
 
 // Task 4: the loop's worker has finished its task, so filing the one settled entry closes its session and records that it was closed.
 test('filing a loop-owned result closes the loop worker\'s session and marks it closed', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l, calls} = fake({archive: {out: {}}}), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const ref = handJson(wt, r.id).ref;
@@ -164,8 +163,7 @@ test('filing a loop-owned result closes the loop worker\'s session and marks it 
 }));
 
 test('a valid result is still only the loop\'s to file: another hand is not loop-owned and its filing is refused by the loop', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', tasks: '1'});
   assert.equal(isLoopHand(handJson(wt, r.id)), false);
@@ -178,8 +176,7 @@ test('a valid result is still only the loop\'s to file: another hand is not loop
 // A cycle's filed evidence is part of the draft from then on: a later start of execute (a loop stop, a `--fresh` restart) makes the next cycle's
 // skeleton without discarding it, and a later filing is appended to it rather than put in its place.
 test('task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l}), evidence = join(drafts(wt), 'plan-ledger.evidence.md');
   const pieces = t => t.replace(/\n+$/, '').split('\n\n---\n\n');
   const fileTask = (run, mark) => {
@@ -265,8 +262,7 @@ const realPolicy = (wt, x, over = {}) => ({...executionPolicy({repo: wt, name: '
   proof: () => ({ok: true, verdict: 'passed', boundedOutput: 'the proof passed in the test', command: 'true'}), ...over});
 
 test('real filing receipt: two real filings each advance the loop and leave one identified evidence entry per task', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, TWO_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo, TWO_TEXT);
   const x = ctx(wt, {launcher: fake().l}), {host, launches, calls} = realHost(wt, x);
   const loop = engine({plan: 'p1', policy: realPolicy(wt, x), host, store: memoryStore()});
   const r = runLoop(loop);
@@ -286,8 +282,7 @@ test('real filing receipt: two real filings each advance the loop and leave one 
 }));
 
 test('real filing receipt: a real negative receipt blocks without filing or advancing, and says why it was refused', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, TWO_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo, TWO_TEXT);
   const x = ctx(wt, {launcher: fake().l}), {host, launches, calls} = realHost(wt, x, false);
   const loop = engine({plan: 'p1', policy: realPolicy(wt, x), host, store: memoryStore()});
   const r = runLoop(loop);
@@ -309,8 +304,7 @@ test('real filing receipt: a real negative receipt blocks without filing or adva
 // A failed attempt is compared with the retry only while both pin the plan's terms at the same commit: a task revised and committed since is a
 // fresh chain, and a hand pinned at this very commit whose terms drifted is still refused.
 test('a task revised on a new commit after a failed attempt is handed again rather than refused by retry-boundary', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
   const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const result = doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done');
@@ -331,8 +325,7 @@ test('a task revised on a new commit after a failed attempt is handed again rath
 }));
 
 test('a failed attempt pinned at the same commit still refuses a retry whose pinned terms drifted', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
   const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done'));
@@ -427,8 +420,7 @@ test('coordination: write scope — an explicit folder passes planning and hand 
 // never made is retried, a host that cannot close is reported rather than skipped, and neither retry appends the evidence again.
 
 test('a close refused after the filing is retried by the next filing, and the evidence is not appended again', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
@@ -451,8 +443,7 @@ test('a close refused after the filing is retried by the next filing, and the ev
 }));
 
 test('a filing on a host that cannot close a session says the worker was left open, and still files the entry once', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const ref = handJson(wt, r.id).ref;
@@ -469,8 +460,7 @@ test('a filing on a host that cannot close a session says the worker was left op
 }));
 
 test('a recovered filed pass retries the close its filing never finished, without filing the entry again', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = ready(repo);
   const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
   const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
   const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');

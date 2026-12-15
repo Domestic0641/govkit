@@ -75,7 +75,7 @@ test('B tasks hand: the packet reaches the launcher with its title and workspace
 const RATED_HPLAN = () => HPLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: high: more files')
   .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered');
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
-test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
+test('B refusals: not-started, wrong-unit, no-launcher, no-such-model; nothing written', () => inRepo(repo => {
   const {l, calls} = fake();
   refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
@@ -86,7 +86,12 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-wo
   refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
   hand(ctx(repo, {launcher: fakeResearch(repo, {'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
-  const wt = planned(repo, undefined, true);
+  assert.ok(noHand(repo));
+  assert.ok(!calls().some(c => c[0] === 'run'));
+}));
+
+test('B refusals: wrong checkout and dirty worktree write nothing; a clean reviewed plan review hands', () => inRepo(repo => {
+  const wt = planned(repo), {l, calls} = fake();
   refused('wrong-checkout', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'plan-review'}));
   start(ctx(wt), {action: 'plan-review', ...P});
   writeFileSync(join(wt, 'README.md'), 'changed\n');
@@ -174,7 +179,7 @@ test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken
   assert.ok(packetOf(repo, id).includes('The result file is plain text that begins with the line "entry:"; do not put it in a code fence.'));
 }));
 
-test('wait: returned and taken for research and tasks (appended to a touched draft); a second wait changes nothing', () => inRepo(repo => {
+test('wait: returned and taken for research; a second wait changes nothing', () => inRepo(repo => {
   const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
@@ -186,8 +191,10 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   const h = handJson(repo, r.id); assert.equal(h.taken, true); assert.equal(h.cost, 0.25); assert.equal(h.state, 'returned');
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'returned');
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8'), report);
-  // tasks: the evidence draft already holds an entry, so the returned ones are appended
-  const wt = planned(repo, undefined, true); passReview(wt);
+}));
+
+test('wait: returned task entries are appended to a touched evidence draft and delivered as committed evidence', () => inRepo(repo => {
+  const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});

@@ -13,7 +13,7 @@ import {usageTrailers, start, stageOf, sha1} from '../../govkit/bin/lib/action.m
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning, built} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, passReview, P, fillText, HPLAN} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, reviewed, passReview, P, fillText, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -436,7 +436,7 @@ Profile: cheap-executor: a mechanical edit a command proves
 
 test('a routine check and the status leave a loop-owned hand to the loop in every state, and ask the host nothing', () => {
   for (const state of ['launching', 'running', 'unknown']) inRepo(repo => {
-    const wt = planned(repo, undefined, false, LOOP_TASK_PLAN); passReview(wt);
+    const wt = reviewed(repo, LOOP_TASK_PLAN);
     start(ctx(wt), {action: 'execute', ...P});
     const {l, calls} = fake(), x = ctx(wt, {launcher: l});
     const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});

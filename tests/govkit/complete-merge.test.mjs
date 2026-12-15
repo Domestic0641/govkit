@@ -8,7 +8,8 @@ import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
-import {simpleReport, preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
+import {simpleReport, preflightBlockers, requirementChanges, completionScenarios, completionReviewLines, deliveredLines, ratingLinesFrom, appliedText, confirmRows, confirmLines} from '../../govkit/bin/lib/complete-core.mjs';
+import {parseItem, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
@@ -258,12 +259,9 @@ test('a call cut after the default branch moved is finished by a second call fro
   assert.equal(tipOf(repo, 'records'), records);
 }));
 
-test('start completion prints the scenarios, evidence, reviews, requirement changes, what a yes sets going, and the cost', () => inRepo(repo => {
+test('start completion prints the evidence, what a yes sets going, and the cost', () => inRepo(repo => {
   const wt = reviewed(repo), out = readyCompletion(wt);
-  assert.match(out, /## Scenarios\n\n- alpha · Notes can be searched · 1 \(A word finds a note\): WHEN a note holds "milk" and `find milk` runs; THEN the note is printed\n {2}- What the owner will see: a test finds milk\n {2}- Confirmed by: proof\n/);
   assert.match(out, /## Evidence\n\nentry: \d+\nkind: evidence\n[\s\S]*summary: EVIDENCE-MARK/);
-  assert.match(out, /## Reviews\n\n- plan-review: route passed · reviewer same context · model unknown · PLAN-REVIEW-MARK\n- delivery-review: route passed · reviewer same context · model unknown · DELIVERY-REVIEW-MARK\n/);
-  assert.match(out, /## Requirement changes\n\n### notes\n\n- added R2 · Notes can be searched\n\nItems delivered by a yes: alpha\n\n## Follow-ups this change raised\n\nnone\n/);
   assert.match(out, /## What a yes sets going\n\n- merge change\/p1 into main, with the requirement changes above and the completion entry\n- check: no check named\n- publication: policy manual: nothing is pushed \(no remote origin\)\n- cleanup: the worktree .*p1, the branch change\/p1\n/);
 }));
 
@@ -309,6 +307,13 @@ function buildSimpleToCompletion(repo, {noChange = false, actions = null} = {}) 
   return wt;
 }
 const simpleToCompletion = (repo, o = {}) => built(repo, buildSimpleToCompletion, o);
+// Simple work whose yes came from its item: planned, executed and delivery-reviewed once per process, then copied per case.
+function buildSimpleByItem(repo, o = {}) {
+  const {wt} = planSimple(repo, {plan: SIMPLE(o.noChange ?? false)});
+  execute(wt); passDeliveryReview(wt);
+  return {wt};
+}
+const simpleByItem = (repo, o = {}) => built(repo, buildSimpleByItem, o);
 const merge = (wt, extra = {}) => { start(ctx(wt), {action: 'completion', name: 'p1'}); return route({...ctx(wt), ...extra}, {action: 'completion', name: 'p1', route: 'accepted'}); };
 const reportOf = out => out.slice(out.indexOf('## Report'), out.indexOf('## Now ready'));
 
@@ -335,8 +340,7 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
 }));
 
 test('simple work by the yes to its item: the merge reads that yes and says so in its entry and report, with the firm ratings; no yes recorded is refused', () => inRepo(repo => {
-  const {wt} = planSimple(repo, {plan: SIMPLE()});
-  execute(wt); passDeliveryReview(wt);
+  const {wt} = simpleByItem(repo);
   const out = merge(wt).output;
   assert.match(out, /^merged: [0-9a-f]+ into main/);
   const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
@@ -345,8 +349,7 @@ test('simple work by the yes to its item: the merge reads that yes and says so i
   assert.match(rep, /Merged on the owner's yes to what is wanted \(yes, plan it now\); nobody was asked again\./);
   assert.match(rep, /The ratings, as its planner set them firm, and any raise since the approval:\n- Risk: low: REASON-OF-RISK/);
   inRepo(r2 => {
-    const w2 = planSimple(r2, {plan: SIMPLE()}).wt, f = join(w2, 'plans/p1/ledger.md');
-    execute(w2); passDeliveryReview(w2);
+    const {wt: w2} = simpleByItem(r2), f = join(w2, 'plans/p1/ledger.md');
     writeFileSync(f, read(f).replace(/^authority: yes, plan it now$/m, 'authority: '));
     git(w2, 'commit', '-qa', '--amend', '--no-edit');   // the last route's commit, its trailers kept
     start(ctx(w2), {action: 'completion', name: 'p1'});
@@ -403,6 +406,78 @@ test('pure: preflight decision lists every blocker from plain facts and is ready
   assert.match(both.blockers[4].detail, /conflicts in search\.txt/);
   const invalid = preflightBlockers({...base, check: null, plan: {items: []}, es: [], got: {items: {}, notWanted: [], stale: []}, changes: []});
   assert.deepEqual(invalid.blockers.map(b => b.code), ['evidence', 'plan-invalid', 'approval']);
+});
+
+test('pure: requirementChanges applies item operations and reports clashes from plain capability text', () => {
+  const notes = `# notes
+
+## Requirements
+
+### Requirement: Notes survive a restart (R1)
+Notes are kept in a file.
+
+#### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal closes
+- THEN \`list\` shows it
+
+(plan \`seed\`)
+
+### Requirement: Notes can be listed (R2)
+A list shows every note.
+
+#### Scenario: Two notes exist
+- WHEN two notes exist and \`list\` runs
+- THEN both are printed
+
+(plan \`seed\`)
+`;
+  const addOp = name => ({op: 'add', name, sentence: `${name} holds.`, scenarios: [{name: 'It is tried', when: [`${name.toLowerCase()} is tried`], then: ['it works']}]});
+  const changeOp = (n, name) => ({op: 'change', n, name, sentence: `${name} holds, now better.`, scenarios: [{name: 'It is tried again', when: [`${name.toLowerCase()} is tried again`], then: ['it still works']}]});
+  const removeOp = (n, name) => ({op: 'remove', n, name});
+  const items = {alpha: {parsed: {capabilities: [{name: 'notes', ops: [changeOp(1, 'Notes persist'), removeOp(2, 'Notes can be listed'), addOp('Notes have tags')]}]}}};
+  const [r] = requirementChanges(items, ['alpha'], c => c === 'notes' ? notes : '', {plan: 'p1'});
+  assert.deepEqual([r.capability, r.problems], ['notes', []]);
+  assert.deepEqual(r.changed, [{n: 1, name: 'Notes persist'}]);
+  assert.deepEqual(r.removed, [{n: 2, name: 'Notes can be listed'}]);
+  assert.deepEqual(r.added, [{n: 3, name: 'Notes have tags'}]);
+  assert.match(r.text, /### Requirement: Notes persist \(R1\)\nNotes persist holds, now better\./);
+  assert.match(r.text, /### Requirement: Notes can be listed \(R2\) \(removed\)\n\(plan `p1`\)/);
+  assert.match(r.text, /### Requirement: Notes have tags \(R3\)\nNotes have tags holds\./);
+  assert.deepEqual(deliveredLines({changes: [r], items: ['alpha']}), [
+    'requirement: notes: changed R1 · Notes persist', 'requirement: notes: removed R2 · Notes can be listed',
+    'requirement: notes: added R3 · Notes have tags', 'items delivered: alpha']);
+  const clash = requirementChanges({
+    alpha: {parsed: {capabilities: [{name: 'notes', ops: [addOp('Notes persist')]}]}},
+    beta: {parsed: {capabilities: [{name: 'notes', ops: [addOp('Notes persist')]}]}},
+  }, ['alpha', 'beta'], c => c === 'notes' ? notes : '', {plan: 'p1'});
+  assert.deepEqual(clash[0].problems, ['add "Notes persist": a requirement of that name already exists in notes']);
+});
+
+test('pure: completion text composition names scenarios, reviews, ratings and applied requirement text from plain data', () => {
+  const plan = parsePlan(PLAN()), items = {alpha: {parsed: parseItem(itemBody())}};
+  assert.deepEqual(completionScenarios(plan, items), [
+    '## Scenarios', '',
+    '- alpha · Notes can be searched · 1 (A word finds a note): WHEN a note holds "milk" and `find milk` runs; THEN the note is printed',
+    '  - What the owner will see: a test finds milk',
+    '  - Confirmed by: proof']);
+  const rows = confirmRows(items, plan);
+  assert.deepEqual(rows.map(r => [r.key, r.also, r.by]), [['alpha · Notes can be searched · A word finds a note', 'alpha · Notes can be searched · 1 (A word finds a note)', 'proof']]);
+  assert.deepEqual(confirmLines(rows), ['Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):',
+    '- alpha · Notes can be searched · A word finds a note: a test finds milk']);
+  assert.deepEqual(completionReviewLines([
+    {header: hdr({kind: 'plan-review', route: 'passed', reviewer: 'same context', summary: 'PLAN-REVIEW-MARK'})},
+    {header: hdr({kind: 'delivery-review', route: 'passed', reviewer: 'same context', summary: 'DELIVERY-REVIEW-MARK'})}]),
+    ['## Reviews', '', '- plan-review: route passed · reviewer same context · PLAN-REVIEW-MARK',
+      '- delivery-review: route passed · reviewer same context · DELIVERY-REVIEW-MARK']);
+  const now = {present: true, risk: {rating: 'middle', reason: 'R', line: 'Risk: middle: R'}, openness: {rating: 'low', reason: 'one clear way', line: 'Openness: low: one clear way'},
+    reach: {rating: 'middle', reason: 'M', line: 'Reach: middle: M'}, path: {line: ''}};
+  const then = {present: true, risk: {rating: 'low'}, openness: {rating: 'low'}, reach: {rating: 'low'}};
+  assert.deepEqual(ratingLinesFrom(now, then), [
+    'Risk: middle (raised from low since the approval): R', 'Openness: low: one clear way', 'Reach: middle (raised from low since the approval): M']);
+  const [applied] = requirementChanges({alpha: {parsed: parseItem(itemBody())}}, ['alpha'], () => REQS, {plan: 'p1'});
+  const [text] = appliedText([applied]);
+  assert.equal(appliedText([applied]).length, 1);
+  assert.match(text, /^- notes R2 · Notes can be searched\n {4}### Requirement: Notes can be searched \(R2\)\n {4}Searching finds notes by a word\./);
 });
 
 test('simple work: the report names the cost although the kit that is running lived in the worktree the merge removes', () => inRepo(repo => {

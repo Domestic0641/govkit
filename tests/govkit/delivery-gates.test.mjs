@@ -14,7 +14,7 @@ import {parseLedger, SEP} from '../../govkit/bin/lib/records-core.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
-import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound} from '../../govkit/bin/lib/deliver-core.mjs';
+import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound, currentDeliveryReview, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairEntryGenuine} from '../../govkit/bin/lib/deliver-core.mjs';
 import {preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {keyOf as inputKey, resultDigest} from '../../govkit/bin/lib/verification-run.mjs';
@@ -22,7 +22,7 @@ import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} f
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from './flow.mjs';
 import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from './hand-shared.mjs';
-import {reviewed, commitOnMain, cleanup as completeCleanup} from './complete-shared.mjs';
+import {reviewed, commitOnMain, hv, cleanup as completeCleanup} from './complete-shared.mjs';
 
 after(() => { handCleanup(); completeCleanup(); });
 const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
@@ -79,6 +79,13 @@ function buildWithResearch(repo) {
   return openAndPlan(repo, {plan});
 }
 const withResearch = repo => built(repo, buildWithResearch);
+// Research cited, the plan reviewed and the task executed: built once and copied for the repeat-review packet case.
+function buildDeliveredWithResearch(repo) {
+  const wt = buildWithResearch(repo);
+  passPlanReview(wt); execute(wt);
+  return wt;
+}
+const deliveredWithResearch = repo => built(repo, buildDeliveredWithResearch);
 const approvalCommit = wt => git(wt, 'log', '--format=%H', '--grep=^planning: plan written', '-1').trim();
 const missingResearch = packet => researchMarks.filter(mark => !packet.includes(mark));
 const names = (packet, kind, n) => new RegExp(`\\b${kind}(?:y|ies) .{0,20}\\b${n}\\b`, 'i').test(packet);
@@ -98,7 +105,7 @@ test('packet: the first reviewer packet locates the actual approval and every ci
 }));
 
 test('packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research', () => inRepo(repo => {
-  const wt = withResearch(repo); passPlanReview(wt); execute(wt);
+  const wt = deliveredWithResearch(repo);
   start(ctx(wt), {action: 'delivery-review', ...P});
   const draft = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
   fill(draft);
@@ -394,7 +401,7 @@ function buildDeliveredTwo(repo) {
   return wt;
 }
 test('pure: disposition helpers decide named repairs and pending tasks from plain entries', () => {
-  const pinned = {map: new Map([[1, {tasks: ['1', '2']}]])};
+  const pinned = {map: new Map([[1, {tasks: [1, 2]}]])};
   assert.deepEqual(repairTasksFromPlan(pinned, TWO_PLAN), [1, 2]);
   assert.deepEqual(repairTasksFromPlan(pinned, PLAN()), [1], 'a plan task the correction did not name is left alone');
   assert.deepEqual(repairTasksFromPlan(null, TWO_PLAN), []);
@@ -407,6 +414,33 @@ test('pure: disposition helpers decide named repairs and pending tasks from plai
   assert.equal(entrySound({header: [{key: 'authority', value: 'yes'}], body: '## Proof observed\n- the test passed'}), true);
   assert.equal(entrySound({header: [{key: 'authority', value: 'yes'}], body: '## Proof observed\nnot verified: nothing ran'}), false);
   assert.equal(entrySound({header: [{key: 'authority', value: 'the worker says it passed'}], body: '## Proof observed\n- the test passed'}), false);
+});
+
+test('pure: draft evidence, named repairs and genuine entries are decided from plain entries', () => {
+  const h = o => Object.entries(o).map(([key, value]) => ({key, value}));
+  const ev = (task, outcome, extra = {}) => ({number: Number(task),
+    header: h({kind: 'evidence', task: String(task), outcome, summary: `task ${task}`, worker: 'w1', authority: 'yes', ...extra}),
+    body: '## Proof observed\n- the test passed\n'});
+  const ledger = ledgerOf([entry(1, '## Findings\n\n- [open] bad', {kind: 'delivery-review', route: 'findings'})]);
+  assert.equal(hv(currentDeliveryReview(ledger), 'kind'), 'delivery-review');
+  const draftedText = '# Plan ledger: p1' + SEP + [
+    'entry: 1\nkind: evidence\nrecord: plan-ledger\naction: execute\nroute: delivered\ndate: 2026-12-12\nsession: s1\nauthority: yes\nbase: b\nsummary: task 1\noutcome: done\n\n## Proof observed\n- ran',
+    'entry: 2\nkind: evidence\nrecord: plan-ledger\naction: execute\nroute: delivered\ndate: 2026-12-12\nsession: s1\nauthority: yes\nbase: b\nsummary: \n\n## Proof observed\n- empty template',
+  ].join(SEP) + '\n';
+  assert.equal(draftEvidenceEntries(draftedText).length, 1);
+  const outcomes = draftOutcomes([ev(1, 'done'), ev(2, 'partly done')]);
+  assert.equal(outcomes.latest.size, 2);
+  assert.deepEqual([...outcomes.done], [1]);
+  assert.equal(repairEvidence({text: ledger, extra: [ev(1, 'done')]}).length, 1);
+  assert.equal(repairEvidence({text: ledger, extra: [ev(1, 'done')]})[0].drafted, true);
+  assert.deepEqual(repairNamedTasks({map: new Map([[1, {tasks: [2, 1]}], [2, {tasks: [2]}]])}), [1, 2]);
+  const base = {task: '1', e: ev(1, 'done'), at: 'a1', addedAt: 'a0', head: 'h', pinnedCommit: 'p',
+    holds: () => true, termsHold: () => true, holdsNow: () => true};
+  assert.equal(repairEntryGenuine(base), true);
+  assert.equal(repairEntryGenuine({...base, e: ev(1, 'partly done')}), false);
+  assert.equal(repairEntryGenuine({...base, holds: () => false}), false);
+  assert.equal(repairEntryGenuine({...base, e: ev(1, 'done', {authority: 'the worker says it passed'})}), false);
+  assert.equal(repairEntryGenuine({...base, e: {...ev(1, 'done'), body: '## Proof observed\nnot verified'}}), false);
 });
 
 // Two delivery findings, each settled as delivery and mapped to its own task; returns the two finding ids and the commit before the correction.

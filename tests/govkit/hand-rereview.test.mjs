@@ -16,7 +16,7 @@ import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
 import {sizeOf, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand-core.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, built, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
+import {git, built, fill as fillFile, seed, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
 import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, planSimple, draftsIn, seededIntent} from './flow.mjs';
@@ -157,7 +157,7 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
 }));
 
 test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', async () => { const svc = await service(); inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fakeResearch(repo, {'agent update': {out: {}}, 'agent detach': {out: {}}});
   const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
   assert.match(s.output, /^session: renamed to main · p1$/m);

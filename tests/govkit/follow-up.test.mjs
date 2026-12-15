@@ -8,12 +8,12 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {add, set, merge, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {countsLine, similarOf, similarWarning, sortFollowUps, listedFollowUps, followUpListLine, followUpIdsOf, targetOf, movesText} from '../../govkit/bin/lib/follow-up-core.mjs';
+import {countsLine, similarOf, similarWarning, sortFollowUps, listedFollowUps, followUpListLine, followUpIdsOf, targetOf, movesText, followUpOf, mergedLines, improvementsOf} from '../../govkit/bin/lib/follow-up-core.mjs';
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today, splitInputs} from '../../govkit/bin/lib/inputs.mjs';
-import {seed, PURPOSE, approveIntent, read, route} from './fixtures.mjs';
+import {seed, PURPOSE, approveIntent, read, route, inRepo as freshInRepo, built} from './fixtures.mjs';
 import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
@@ -28,17 +28,15 @@ const PATH = id => `follow-ups/${id}.md`;
 const openBlock = out => splitInputs(out).sections.find(s => s.title === 'Open follow-ups')?.text ?? '';
 
 // A scratch repository on main; unless `seeded` is false: capabilities notes (requirements on main) and other (a purpose only),
-// and the items alpha and beta on the records branch.
+// and the items alpha and beta on the records branch, copied from a per-process built snapshot.
+function buildSeededFollowUp(repo) {
+  seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes have tags'}}});
+  commitRecords({repo, files: [{path: 'capabilities/other/purpose.md', content: PURPOSE('other')}], message: 'other'});
+  return repo;
+}
+const seededRepo = repo => built(repo, buildSeededFollowUp);
 function inRepo(fn, {seeded = true} = {}) {
-  const repo = tmp('kit-follow-up-test-');
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
-  writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
-  if (seeded) {
-    seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes have tags'}}});
-    commitRecords({repo, files: [{path: 'capabilities/other/purpose.md', content: PURPOSE('other')}], message: 'other'});
-  }
-  return fn(repo);
+  return freshInRepo(repo => { if (seeded) seededRepo(repo); return fn(repo); });
 }
 const SECTIONS = ['## Why it matters', '## What was seen', "## Owner's words", '## Possible approach', '## Not checked'];
 const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'project', 'raised-by', 'status', 'note'];
@@ -268,6 +266,58 @@ test('set changes only the status and note lines', () => inRepo(repo => {
 }));
 
 // ---- merge
+test('pure: followUpOf parses a follow-up, mergedLines carries its sections demoted and improvementsOf reads plain bullets', () => {
+  const raw = `# Check the alpha path
+
+## Why it matters
+It bears on alpha.
+
+## What was seen
+The run failed.
+
+## Owner's words
+none yet
+
+## Possible approach
+Look at the parser.
+
+## Not checked
+The Windows path.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-15
+- session: s1
+- authority: none needed
+- base: abc
+- summary: Check the alpha path
+- for: notes
+- seen-in: direct work
+- project:
+- raised-by: owner
+- status: open
+- note: open: yes
+`;
+  const f = followUpOf('check-the-alpha-path-20261215', raw);
+  assert.deepEqual([f.id, f.status, f.for, f.seenIn, f.project, f.date, f.summary, f.raisedBy, f.note],
+    ['check-the-alpha-path-20261215', 'open', 'notes', 'direct work', 'none', '2026-12-15', 'Check the alpha path', 'owner', 'open: yes']);
+  assert.equal(followUpOf('bad', 'not a follow-up'), null);
+  assert.deepEqual(mergedLines(raw), ['Check the alpha path', '### Why it matters', 'It bears on alpha.', '', '### What was seen', 'The run failed.', '',
+    '### Owner\'s words', 'none yet', '', '### Possible approach', 'Look at the parser.', '', '### Not checked', 'The Windows path.']);
+  const body = `## What could be improved
+- Retry the parser · why: it fails on pages · seen: run abc · for: notes
+- none
+- Already filed: check-the-alpha-path-20261215
+- No target bullet
+`;
+  assert.deepEqual(improvementsOf(body, ['check-the-alpha-path-20261215']).map(x => [x.summary, x.why, x.seen, x.target]),
+    [['Retry the parser', 'it fails on pages', 'run abc', 'notes'], ['No target bullet', '', '', '']]);
+});
+
 test('merge marks each duplicate merged with its redirect, and carries what it added into the kept follow-up', () => inRepo(repo => {
   const kept = add(ctx(repo), {for: 'notes', summary: 'Keep this one', why: 'It bears on notes.', seen: 'The first run.'}).id;
   const dup = add(ctx(repo), {for: 'notes', summary: 'Duplicate one', why: 'It adds the beta path.', seen: 'The beta run failed at abc1234.', approach: 'Read the beta parser.'}).id;
@@ -285,9 +335,6 @@ test('merge marks each duplicate merged with its redirect, and carries what it a
   const text = readRecord(repo, PATH(kept));
   assert.match(text, new RegExp(`\\n## Merged from ${dup}\\n`));
   assert.match(text, new RegExp(`\\n## Merged from ${other}\\n`));
-  assert.match(text, new RegExp(`## Merged from ${dup}\\nDuplicate one\\n### Why it matters\\nIt adds the beta path\\.\\n`));
-  assert.match(text, /### What was seen\nThe beta run failed at abc1234\.\n/);
-  assert.match(text, /### Possible approach\nRead the beta parser\.\n/);
   assert.ok(text.indexOf(`## Merged from ${dup}`) < text.indexOf(`## Merged from ${other}`), 'in the order given');
   assert.match(text, /\n## Record\n- entry: 1\n/, 'the foot stays at the foot');
   assert.equal(git(repo, 'log', '-1', '--format=%s', 'records').trim(), `follow-up: ${dup}, ${other} merged into ${kept}`);
