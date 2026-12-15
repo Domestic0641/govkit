@@ -161,3 +161,72 @@ first approval
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: plan-review
+route: passed
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 5a7475b31
+summary: Re-review at challenge level after entry 1 findings and entry 2 approval: all four findings and three notes are resolved, Meaning and Tasks match 1-to-1, Research #298 supports the approach, no better unlisted alternative exists, and ratings (middle/middle/high) are sound; passed with one non-blocking note.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit `5a7475b31` (diff `903a4971b..5a7475b31`), printed packet inputs (`packet.1.md`, `packet.2.md`, `packet.3.md`), plan `plans/fast-test-suite-under-2m/plan.md` at HEAD, entry 1 findings and entry 2 owner approval (`git show 5a7475b31d7c29daec3c8431e3b31120ed9dfe51:plans/fast-test-suite-under-2m/ledger.md`), item `fast-test-suite-under-2m` (`records:items/fast-test-suite-under-2m.md`), capability `review` purpose (`records:capabilities/review/purpose.md`) and requirements (`capabilities/review.md`, R1–R11), and Research `#298`.
+
+Repository files read beyond the printed inputs: `govkit/rules/ratings.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md`, `govkit/standards/code-design.md`, `govkit/standards/documentation.md`, `govkit.yaml`, `tests/TESTING.md`, `tests/govkit/fixtures.mjs`, `tests/govkit/built.test.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/complete-merge.test.mjs`, and `govkit/bin/lib/proof-results.mjs`. Nothing unapproved was read as approved.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked all four entry 1 findings, all three entry 1 notes, and every changed line in Meaning and Tasks:
+
+- **Meaning-to-Tasks match (Finding 2 resolved):** `Parts affected` and `What changes where` now match Tasks 1–6 `Write:` 1-to-1 across all 25 files (`tests/govkit/built.test.mjs` added to `Reach`, `Parts affected`, and `What changes where`; speculative splitting of `complete-merge.test.mjs` removed from `Executive summary`, `Parts affected`, `What changes where`, `Decisions`, `Risks and assumptions`, and `Not included`; `govkit/bin/lib/complete-core.mjs` added to Task 5 `Read:`).
+- **Task proofs (Finding 3 resolved):** Tasks 2–5 `Proof:` lines are now single named test files (`delivery-results.test.mjs`, `hand-rereview.test.mjs`, `record.test.mjs`, `install.test.mjs`) rather than multi-file mini-suites, and each claims only that its named file passes. Task 1 (`built.test.mjs`) and Task 6 (`code-boundaries.test.mjs`) are short single-file checks. All six tasks are `Where: a worker` (no `Where: here` edits).
+- **No barred full-suite runs or CI edits (Finding 4 resolved):** `Decisions` ("Combined optimization measured once at delivery") and Task 6 no longer require intermediate full-suite runs or `govkit.yaml` / CI concurrency edits; the single delivery project check measures the combined result.
+- **Entry 1 notes resolved:** Follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215` was explicitly surfaced in the Meaning approved by the owner in entry 2 (`5a7475b31`). Task 1.6 now specifies per-case `inRepo` isolation/cleanup (including on failure) and process-exit cleanup of the cached pristine template repo using the child-process pattern in `tests/govkit/built.test.mjs:69-80`. Task 2 `Read:` and Task 2.3 now include `govkit/bin/lib/proof-results.mjs` for `commandsOf`.
+
+## Are the Tests and Documentation sections sound?
+Checked the revised `Tests` and `Documentation` sections against the `code-design`, `testing`, `test-operations`, and `documentation` standards and `tests/TESTING.md`:
+
+- **Tests:** Removing `complete-merge.test.mjs` splitting removes the >20 s new-file Cost review concern. Task 1.6 and `Tests` now explicitly cover mechanical cleanup verification (per-case cleanup including on failure, plus child-process exit cleanup of the cached pristine template repo), satisfying the Testing standard's Cleanup rule. Pure-core conversions (`*-core.mjs`, `proof-results.mjs`, `test-times.mjs`) and retained real-git lifecycle tests satisfy R10 and R11.
+- **Documentation:** `Documentation` names the file (`tests/TESTING.md`), reader (`contributors and agents running or editing tests`), kind (`policy and context`), and point to make (reconciling stale `60 s / 180 s / 720 s` figures and stale `deliver.test.mjs` exception with `govkit.yaml`, and documenting pristine `inRepo` template copying). With `govkit.yaml` untouched, Task 6.1's figures (`file_limit: 150`, `timeout: 360`, default ceiling `1,440`) match `govkit.yaml` and `govkit/bin/lib/config.mjs`.
+
+## Are the stated risks true, and what was left out?
+Checked the revised `Risks and assumptions` against the repository and Research `#298`:
+
+- Both assumptions (`code-boundaries.test.mjs` / `code-limits.txt` compatibility; no absolute paths inside a pristine one-commit `main` repo's `.git`) remain true.
+- Both risks (accidentally dropping shell-level coverage during pure-core conversion; wall time landing between 60 s and 180 s rather than strictly under 60 s) remain true and aligned with the approved item and Meaning.
+- Removing `--test-concurrency=4` from `govkit.yaml` eliminates the CI Node 20.11 / runner contention risk flagged in entry 1.
+- `tests/govkit/built.test.mjs` is now covered in `Parts affected` and verified directly in the repository. No unexamined repository surface remains.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. With all four entry 1 findings resolved and the Meaning approved by the owner in entry 2, Tasks 1–6 deliver every part of the Meaning (pristine `inRepo` template caching with cleanup proofs, plain-data `built` builders, pure-core conversions across the 13 slowest mixed files, cached templates plus pure-decision moves across the 5 slowest real-git files, and `tests/TESTING.md` reconciliation), serve item `fast-test-suite-under-2m` and capability `review`'s purpose, and keep all untouched `review` requirements (R1–R11) true.
+
+## Is the research enough to judge the approach?
+Yes. Every decision and claim in the Meaning rests on Research `#298`: the full-suite baseline (`327.4 s` wall / `360.7 s` prior run, `962.0 s` file-time sum, `1,146` tests, ranked table showing 17 files cover 81.1%), the 20 zero-I/O `*-core.mjs` modules and 10 allowlisted pure modules on `main` at `25d06ce74`, micro-benchmarks of `inRepo` (`20.9 ms`) vs `fs.cpSync` (`1.4 ms`), exact `govkit.yaml` and `tests/TESTING.md` figures, and follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`. Research `#298` (`Not checked`) honestly notes it did not inspect every individual subtest body in the 13 mixed files, so exact final wall-time savings are estimates; this does not block choosing the approach because the item targets "under 60 seconds if attainable (as fast as possible without losing coverage)" and workers classify each subtest during execution without weakening shell coverage.
+
+## Is there a better way the plan did not list?
+Tested `Simpler alternatives considered` against `tests/govkit/fixtures.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/complete-merge.test.mjs`, and Research `#298`:
+
+- **No better unlisted way exists within the project's safety and coverage constraints.** The two rejected alternatives (template caching alone, which reaches only ~200–250 s; single-process isolation or hard links, which break `process.env`/module-cache/filesystem isolation) and the deferred cross-process cache (5–15 s estimated saving for significant race/cleanup complexity) cover the realistic design space. Replacing real `git` calls with mocks would trade away real-git shell coverage, which the item and `testing` standard forbid.
+- **What would make the approach fail to reach <60 s:** Because `complete-merge.test.mjs` (105.6 s) is not split into two files, total wall time is lower-bounded by `complete-merge.test.mjs`'s post-optimization runtime (as well as the slowest remaining real-git file). Reading `complete-merge.test.mjs:60-65` and `complete-shared.mjs:20-28` shows real headroom inside Task 1.3 and Task 5.1 (e.g., passing `{config}` to `reviewed()` instead of calling `commitOnMain()` before `reviewed()`, which currently defeats `pristine(repo)` and forces a fresh build, and caching a post-`readyCompletion` state). Even if `complete-merge.test.mjs` stays above 60 s, the approved Meaning explicitly accepts reporting the exact measured wall time without weakening coverage.
+
+## Is the plan's level right?
+Confirmed against `govkit/rules/ratings.md`:
+
+- **Risk — middle (agree):** Fully reversible on the branch and affects no external projects or live data, but rewriting test assertions across 18 files risks weakening shell coverage if done carelessly (floor: at least `middle`).
+- **Openness — middle (agree; Finding 1 resolved):** The owner's item allows several distinct optimization approaches (template caching, pure-core conversions, fixture tuning, file splitting, concurrency tuning); restoring `Openness: middle` properly triggers this challenge-level review under `review` R2.
+- **Reach — high (agree):** Touches shared test fixtures (`tests/govkit/fixtures.mjs`, `flow.mjs`, `*-shared.mjs`), `tests/govkit/built.test.mjs`, 18 slow test files across `tests/govkit/`, and `tests/TESTING.md`.
+
+## What could be improved
+none
+
+## Findings
+- [note] Tasks 2–5 each verify one named short test file in their `Proof:` (leaving the other 2–6 edited files per task to be exercised by the single delivery project check); workers should still be careful with syntax and imports in the unrun files, and in Task 1.3 / Task 5.1 avoid mutating `repo` before `reviewed(repo)` (e.g., `tests/govkit/complete-merge.test.mjs:60-65`) and consider caching a post-`readyCompletion` state in `tests/govkit/complete-shared.mjs` to maximize `built` cache hits.
