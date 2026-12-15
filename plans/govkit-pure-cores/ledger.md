@@ -96,3 +96,80 @@ first approval
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: govkit-pure-cores
+action: plan-review
+route: findings
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 1ee2e71a3
+summary: Challenge review raised 3 open findings: shared pure helpers trapped in unsplit I/O shells (finding.mjs, target.mjs, usage.mjs), cross-core task ordering deadlocks across Tasks 5–7, and Task 6 combining deliver.mjs+hand.mjs with a long multi-file proof.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+- Packet inputs at base `1ee2e71a3`: purpose and requirements of capability `review`, item `govkit-pure-cores`, research report `#296`, plan `govkit-pure-cores` (Meaning and Tasks 1–8), `code-design.md`, `testing.md`, and `test-operations.md`.
+- Recorded plan approval in `git show 1ee2e71a3563e07fb01074bd1ced7cef9306e019:plans/govkit-pure-cores/ledger.md` (entry 1, owner authority `Yes`, fingerprint `57879ecd9fdf`).
+- Repository surfaces verified directly: `govkit/rules/ratings.md`, `govkit/install-manifest.txt`, `govkit.yaml`, `tests/TESTING.md`, line counts and internal import graph of all 42 `govkit/bin/lib/*.mjs` and 6 `govkit/bin/*.mjs` files, `govkit/bin/lib/{research,render,records,text-size,finding,target,usage,action,deliver,hand,loop,complete,record-cmd}.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/test-times.mjs`, and `tests/govkit/*.test.mjs` file list, sizes, and imports.
+
+## Do the tasks carry the whole meaning and nothing more?
+- Coverage of the Meaning: Tasks 1–8 cover all 17 named modules (`research.mjs` plus the 16 overgrown mixed modules), `start-inputs.mjs`, `tests/govkit/code-boundaries.test.mjs`, and `tests/govkit/code-limits.txt`, and write nothing outside `Parts affected`. All tasks use `Where: a worker` (no `Where: here`).
+- However, checking the actual import graph revealed two structural blockers and one proof-size issue:
+  1. **Shared pure helpers trapped in unsplit I/O shells (Finding 1, touches `meaning`):** `finding.mjs` (137 lines, imports `node:fs`/`target.mjs`), `target.mjs` (107 lines, imports `node:fs`/`node:crypto`/`git-store.mjs`), and `usage.mjs` (93 lines, imports `node:fs`/`git-store.mjs`) are omitted from `Parts affected` and all tasks, yet they own core pure functions (`findingsOf`, `roundsSince`, `touchesOf`, `idOf`, `openLine`; `hv`, `setHeader`, `firstLine`, `collapse`; `costOf`, `costLine`) that the planned `*-core.mjs` modules in Tasks 5–7 depend on. Under Task 1's transitive zero-I/O closure guard, workers cannot import those shells from `*-core.mjs` and cannot edit them, forcing either helper duplication (violating `code-design.md` rule 1 and R11) or leaving pure logic in I/O shells.
+  2. **Task execution order deadlocks across Tasks 5–7 (Finding 2, touches `tasks`):** Task 1 enables the transitive zero-I/O guard before extraction begins, yet Task 5 (`loop-core.mjs`, `complete-core.mjs`, `record-core.mjs`) and Task 6 (`deliver-core.mjs`, `hand-core.mjs`) run before Task 7 (`action-core.mjs`), and Task 5 runs before Task 6. In the current codebase, `complete.mjs`, `deliver.mjs`, and `hand.mjs` import pure decision helpers from `action.mjs` (`reviewedPlan`, `checkReviewedPlan`, `writtenPlan`, `unchangedReasons`, `freshPlanDecision`, `holdsOfDraft`, `ITEM_YES`, `DONE_IN_PLACE`, `inPlaceApproval`, `trailersWhere`, `trailersOf`, `simpleOnBranch`, `planUnapproved`, `onlyItemYes`, `timedReviewRecovery`); `loop.mjs` imports pure helpers from `deliver.mjs` (`worktreeProof`, `pendingTaskList`, `draftEvidence`, `draftOutcomes`) and `hand.mjs` (`LOOP_OWNER`, `LOOP_PROFILES`); and `complete.mjs` imports `passOfEntries` from `deliver.mjs`. Earlier cores cannot import those functions while their owners remain mixed I/O shells.
+  3. **Task 6 bundles two large modules with a long multi-file Proof (Finding 3, touches `tasks`):** Task 6 extracts both `deliver.mjs` (1312 lines) and `hand.mjs` (1739 lines) — 3051 lines total, larger than Task 7 (`action.mjs`, 2643 lines) — and its Proof combines five test files including `tests/govkit/deliver.test.mjs` (60.8 s alone in the everyday run per `tests/TESTING.md`), `delivery-gates.test.mjs` (529 lines), `hand-packets.test.mjs` (877 lines), and `hand-return.test.mjs` (964 lines). Splitting Task 6 into separate `deliver-core.mjs` and `hand-core.mjs` tasks keeps each proof shorter and scoped to one module.
+- Minor note on Task 8: `Write:` and step `8.2` mark `tests/govkit/code-boundaries.test.mjs` as `new:`, even though Task 1 already creates it.
+
+## Are the Tests and Documentation sections sound?
+- **Tests section:** Names three fast, in-process structural-contract checks (`code-boundaries.test.mjs` and `code-limits.txt`) with clear regression risks and methods. This fits `testing.md`'s named structural-contract exception and `test-operations.md`'s Growing-level small-test default. Task 1 commits the zero-I/O and cross-test guards before Tasks 2–7 extract the 16 modules; placing the post-split line-count ratchet in Task 8 is sound because exact post-split line counts are only known after extraction.
+- **Boundary/standard check:** `code-design.md` rule 1 ("One owner per boundary, decision and piece of state") and R11 are at risk unless Findings 1 and 2 are settled so pure helpers are not duplicated across cores. Note also that Task 1.4 specifies a blocklist of `node:...` built-ins; using a pure-only allowlist (relative `./` pure modules and `node:path`) and banning bare built-ins (e.g. `'fs'`) and dynamic `import(` is stronger and simpler.
+- **Documentation section:** `none` is sound; this is an internal refactoring and structural-contract test addition with unchanged kit behaviour and user-facing commands.
+
+## Are the stated risks true, and what was left out?
+- **Checked assumptions:**
+  - `govkit/install-manifest.txt` lists `bin` (line 3), so new `govkit/bin/lib/*-core.mjs` files are automatically included in releases — true.
+  - Zero cross-test imports across `tests/` — verified by grep across `tests/` (only test-fixture string literals mention `.test.mjs`, no actual imports) — true.
+- **Checked risks:**
+  - Re-exporting moved pure functions from shells mitigates caller breakage — true, though callers not covered by a task's narrow Proof will only fail at delivery check if a re-export is missed.
+  - Clock/env leakage (`Date.now`/`process.env`): verified that `govkit/bin/lib/test-times.mjs` (already in the 10-module pure allowlist) has a fallback `new Date()` at line 133, and `usage.mjs` has a fallback `new Date()` at line 67; import-level guards alone do not catch `Date`/`process.env`, which matches the plan's mitigation of passing clock/env in from shells.
+- **Left out:**
+  - **Shared pure helpers in unsplit I/O shells (`finding.mjs`, `target.mjs`, `usage.mjs`)** — directly causes Finding 1.
+  - **Dense circular import web among `action.mjs`, `hand.mjs`, `complete.mjs`, `deliver.mjs`, `record-cmd.mjs`, and `loop.mjs`** — static scan found 676 import cycles in `govkit/bin/lib/`, not just the `git-store.mjs` ↔ `install.mjs` cycle noted in Research `#296`. This directly causes the Task 5–7 ordering deadlock in Finding 2.
+
+## Can the tasks deliver the meaning and serve the purposes?
+- The Meaning aligns with item `govkit-pure-cores` and capability `review`'s purpose (enforcing `code-design.md` rule 5 mechanically in the everyday check lane while keeping kit behaviour and R1–R11 unchanged).
+- As written, however, Tasks 1–8 cannot cleanly deliver the Meaning without violating R11 (duplicating shared pure helpers) or leaving pure logic behind in shells, because of Findings 1 and 2. Once `finding.mjs`/`target.mjs`/`usage.mjs` pure helpers are brought into scope (or relocated to a pure core) and Tasks 5–7 are dependency-ordered (with Task 6 split), the tasks will deliver the Meaning cleanly while keeping all `review` requirements true.
+
+## Is the research enough to judge the approach?
+- Research `#296` is strong on module line counts, direct I/O imports, check-lane configuration (`govkit.yaml`, `.github/workflows/check.yml`), `install-manifest.txt`, and cross-test import scanning (with one minor counting slip: `govkit/bin/lib/` has 42 `.mjs` files, not 46 — all 42 were listed in the tables).
+- However, Research `#296` did **not** map the cross-module pure-helper dependency graph between `action.mjs`, `hand.mjs`, `deliver.mjs`, `complete.mjs`, `loop.mjs`, `finding.mjs`, `target.mjs`, and `usage.mjs`, and missed the 676 circular import paths among the command shells. That gap directly hid Findings 1 and 2 until this review.
+
+## Is there a better way the plan did not list?
+- The three rejected alternatives in the plan (keeping pure functions in mixed files, overloading `govkit/text-limits.txt`, and imposing a hard 400-line cap on all existing files at once) are rightly rejected.
+- **Better unlisted extraction order:** Extract the **shared pure foundation first** — pure helpers currently trapped in `target.mjs` (`hv`, `setHeader`, `firstLine`, `collapse`), `finding.mjs` (`findingsOf`, `roundsSince`, `touchesOf`, `causeOf`, `groupRelated`, `unexplained`, `idOf`, `openLine`), and `usage.mjs` (`costOf`, `costLine`, `usageLine`, `resultLine`), plus `research-core.mjs` — before extracting the larger modules, and order the command cores by dependency (`action-core.mjs` before `deliver-core.mjs`/`hand-core.mjs`, and those before `loop-core.mjs`/`complete-core.mjs`).
+- **What would make the approach fail:** (1) Leaving shared pure helpers in unsplit I/O shells or extracting callers before callees under an active transitive zero-I/O guard, causing helper duplication or stranded pure logic; (2) implementing `code-boundaries.test.mjs` with a `node:` blocklist instead of a pure-only import allowlist, allowing bare built-ins or dynamic `import(` to bypass the guard; (3) omitting shell re-exports for moved symbols used by other modules.
+
+## Is the plan's level right?
+- **Risk: middle** — Agree. Reverting the branch undoes everything (low undo risk), and nothing is published or touches live data/other projects, but refactoring 17+ core library modules carries moderate regression risk if a re-export or clock/env dependency is missed, and kit reliability rides on doing it cleanly.
+- **Openness: middle** — Agree. Pure-core boundary selection, which modules to split, and the file-size ratchet strategy allow a few reasonable designs while kit behaviour stays fixed.
+- **Reach: high** — Agree. Touches nearly all core library modules in `govkit/bin/lib/` depended on by every entrypoint and test, and adds a structural-contract test to the everyday check lane.
+- **Review level:** `challenge` is right for these ratings.
+
+## What could be improved
+- Add a one-way import / acyclicity structural guard in `tests/govkit/code-boundaries.test.mjs` (for pure cores immediately, and across `govkit/bin/lib/` shells once the 676 existing circular imports among `action.mjs`, `hand.mjs`, `complete.mjs`, `deliver.mjs`, `record-cmd.mjs`, and `loop.mjs` are untangled), fulfilling the remaining invariant of `code-design.md` rule 5.
+- Reconcile the stale `60 s / 180 s` limit figures in `tests/TESTING.md` with `govkit.yaml` (`150 / 360`), already noted in Research `#296`.
+
+## Findings
+- [open] Shared pure helpers required by planned `*-core.mjs` modules live in unsplit I/O shells (`finding.mjs`, `target.mjs`, `usage.mjs`) omitted from `Parts affected` and tasks, forcing either helper duplication (violating `code-design.md` rule 1 / R11) or leaving pure logic in shells once Task 1's transitive zero-I/O guard is active · evidence: `govkit/bin/lib/finding.mjs` (imports `node:fs`, owns `findingsOf`/`roundsSince`/`touchesOf`/`idOf`/`openLine`), `govkit/bin/lib/target.mjs` (imports `node:fs`/`node:crypto`/`git-store.mjs`, owns `hv`/`setHeader`/`firstLine`/`collapse`), and `govkit/bin/lib/usage.mjs` (imports `node:fs`/`git-store.mjs`, owns `costOf`/`costLine`) are imported by `action.mjs`, `deliver.mjs`, `hand.mjs`, `complete.mjs`, and `loop.mjs` · touches: meaning
+- [open] Task ordering extracts callers before callees under an active transitive zero-I/O guard: Tasks 5 (`loop-core.mjs`, `complete-core.mjs`, `record-core.mjs`) and 6 (`deliver-core.mjs`, `hand-core.mjs`) run before Task 7 (`action-core.mjs`), and Task 5 runs before Task 6, even though `complete.mjs`, `deliver.mjs`, and `hand.mjs` import pure decision helpers from `action.mjs` and `loop.mjs`/`complete.mjs` import pure helpers from `deliver.mjs`/`hand.mjs` · evidence: imports in `govkit/bin/lib/complete.mjs:21,24`, `govkit/bin/lib/deliver.mjs:27`, `govkit/bin/lib/hand.mjs:21,27`, and `govkit/bin/lib/loop.mjs:22-23` · touches: tasks
+- [open] Task 6 combines two of the largest modules (`deliver.mjs` 1312 lines + `hand.mjs` 1739 lines = 3051 lines) into one task with a long 5-file Proof including `tests/govkit/deliver.test.mjs` (60.8 s alone in `tests/TESTING.md`) plus `delivery-gates.test.mjs`, `hand-packets.test.mjs`, and `hand-return.test.mjs`; split into separate `deliver-core.mjs` and `hand-core.mjs` tasks with module-scoped proofs · evidence: `wc -l` on `govkit/bin/lib/{deliver,hand}.mjs` and `tests/govkit/{deliver,delivery-gates,hand-packets,hand-return}.test.mjs`; `tests/TESTING.md:54` · touches: tasks
+- [note] In Task 1.4, enforce pure-core imports with an allowlist (only relative `./` pure modules and `node:path`) and ban bare Node built-ins (e.g. `'fs'`) and dynamic `import(` / `createRequire`, rather than relying only on a `node:...` blocklist.
+- [note] In Task 8, remove the `new:` prefix from `tests/govkit/code-boundaries.test.mjs` in `Write:` and step `8.2`, since Task 1 already creates that file.
+- [note] Research `#296` and the plan's `Parts affected` / `Research relied on` cite "46 `govkit/bin/lib/*.mjs` modules", whereas the actual count in `govkit/bin/lib/` is 42 (9 already pure + 33 mixed/I/O, all 42 listed in the research tables).
