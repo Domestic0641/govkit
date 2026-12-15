@@ -289,19 +289,15 @@ Long proofs and project checks remain visible and recoverable until their result
 
 (plan `delivery-convergence`)
 
-### Requirement: Mechanical execution runs as a visible background task that wakes the planner only at boundaries (R13)
-The mechanical execution loop runs in a visible Paseo background task with visible worker sessions and monitorable status, keeping the planning agent asleep during ordinary task progress.
+### Requirement: Task execution runs as a visible background loop that wakes the planner only at boundaries (R13)
+The unified task execution loop runs as a visible background task for all worker tasks and wakes the planning session only at `Where: here` tasks, blockers, or completion.
 
-#### Scenario: Visible background task and worker sessions with status monitoring
-- WHEN the mechanical execution loop starts for a plan
-- THEN the planner's turn ends and the loop runs as a visible Paseo background task whose launched worker sessions are also visible and whose live status can be monitored
+#### Scenario: Worker finishes a task attempt inside the loop
+- WHEN a worker finishes a task attempt and the loop advances to the next worker task, retries, or escalates
+- THEN the planning session is not woken
 
-#### Scenario: Planner stays asleep during ordinary progress
-- WHEN a worker finishes an eligible task attempt and the loop advances to the next task, runs its bounded retry, or performs its one-step executor escalation
-- THEN the planning agent is not woken
+#### Scenario: Loop reaches a planner boundary
+- WHEN the loop finishes all worker tasks, reaches a `Where: here` task, or stops on a blocker
+- THEN the loop wakes the planning session once with the recorded state
 
-#### Scenario: Planner woken once at completion or blocker
-- WHEN the mechanical execution loop finishes all eligible tasks or stops on a genuine blocker
-- THEN the planning agent is woken once with the recorded outcome or blocker so it can settle the blocker or proceed to delivery review
-
-(plan `mechanical-execution-loop`)
+(plan `unified-execution-loop`)

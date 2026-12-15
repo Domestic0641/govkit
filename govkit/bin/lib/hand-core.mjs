@@ -1,5 +1,6 @@
 // Pure hand-over decisions and text composition from hand.mjs. No I/O imports.
 import {parseLedger} from './records-core.mjs';
+import {PROFILES} from './profiles.mjs';
 import {PLAN_FORMAT, assignmentOf, pathIn, lineDiff, parsePlan, FACTORS} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine} from './target-core.mjs';
@@ -110,15 +111,15 @@ export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [
     const groups = new Map(); for (const n of [...new Set(tasks)]) groups.set(nameOf(n), [...(groups.get(nameOf(n)) ?? []), n]);
     throw no(`tasks ${[...new Set(tasks)].join(',')} call for different profiles, so they are not handed together; hand each group on its own: ${[...groups].map(([p, ns]) => `${ns.join(',')} (${p})`).join('; ')}.`);
   }
-  // An eligible task is handed on its own: its return is checked against the terms pinned with it now, which a batch would blur.
-  const atomic = (planFormat ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh), picked = tasks.map(n => plan.tasks.find(x => x.n === n));
-  if (atomic && picked.length > 1 && picked.some(x => x.mechanical?.eligible))
-    throw no(`tasks ${tasks.join(',')} include an eligible task, and an eligible task is handed on its own so that its return can be checked: hand one eligible task per call, and the other tasks separately.`);
-  // One eligible task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
+  // Every worker task is handed on its own: its return is checked against the terms pinned with it now, which a batch would blur.
+  const picked = tasks.map(n => plan.tasks.find(x => x.n === n));
+  if (picked.length > 1)
+    throw no(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
+  // Every worker task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
   // is checked against what was committed and what the tree held before the worker started (never against a guess at HEAD alone).
   const blocks = blocksOf(text, 'Tasks'), one = picked.length === 1 ? picked[0] : null,
     block = one ? blocks.find(x => new RegExp(`^${one.n}\\.`).test(x.title)) : null;
-  const assignment = one?.mechanical?.eligible && block
+  const assignment = block
     ? {...assignmentOf(one, {actions: one.actions}), commit, taskSha1: sha1(block.text)} : null;
   const inputs = [], rows = [], parts = [];
   for (const n of tasks) {
@@ -130,7 +131,7 @@ export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [
     for (const label of ['What changes where', 'Decisions']) if (realizes.includes(label.toLowerCase()) && plan.meaning[label] && !parts.includes(label)) parts.push(label);
   }
   // An eligible task's fixed terms are shown with its packet, in the form its return is checked against: the command it runs and what that shows.
-  if (assignment) inputs.push({heading: `The pinned terms of task ${assignment.task}`, body: [`- Command: \`${assignment.proof.command}\``, `- Expected: ${assignment.proof.expected}`, `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`].join('\n')});
+  if (assignment) inputs.push({heading: `The pinned terms of task ${assignment.task}`, body: [...(assignment.proof.command === null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected === null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`].join('\n')});
   // The worker is given the Executive summary, the rows of the scenario table for the requirements its tasks realize, and any other part they name.
   inputs.push({heading: 'Meaning: Executive summary', body: plan.meaning['Executive summary'] ?? ''});
   if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
@@ -160,10 +161,8 @@ export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [
 // proof in code. A hand without this identity keeps every guard that keeps a worker's result from being filed by whoever finds it.
 export const LOOP_OWNER = 'loop';
 export const isLoopHand = h => h?.owner === LOOP_OWNER;
-// The profiles the loop may dispatch: the executors only, so that one step from the cheap executor is as far as escalation goes.
-export const LOOP_PROFILES = ['cheap-executor', 'executor'];
 // What the loop records of itself with a hand: its run, the task, the attempt and the profile of that attempt. Nothing else of the loop is put in
-// the hand, and a profile above the executors is refused, so a hand can never be dispatched past the one escalation step.
+// the hand; the policy decides which profile may run, and validation checks that it is one of the known profiles.
 export function loopIdentity(loop) {
   const no = why => refuse('bad-loop-hand', 'retry-safe', `the loop's hand ${why}.`, NOTHING_WRITTEN);
   if (!loop || typeof loop !== 'object' || Array.isArray(loop)) throw no('needs its run, task, attempt and profile');
@@ -171,7 +170,7 @@ export function loopIdentity(loop) {
   if (typeof run !== 'string' || !run.trim()) throw no('has no run name');
   if (!pos(task)) throw no(`names task "${task}", and a task is a positive whole number`);
   if (!pos(attempt)) throw no(`names attempt "${attempt}", and an attempt is a positive whole number`);
-  if (!LOOP_PROFILES.includes(profile)) throw no(`runs on "${profile}"; the loop dispatches on ${LOOP_PROFILES.join(' or ')} only, so escalation stops at executor`);
+  if (!PROFILES.includes(profile)) throw no(`runs on "${profile}", which is not a profile; name one of ${PROFILES.join(', ')}`);
   const text = v => (typeof v === 'string' && v.trim() ? v : null);
   return {run, task, attempt, profile, failure: text(loop.failure), diff: text(loop.diff)};
 }
@@ -215,7 +214,6 @@ export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned 
   if (!task) throw no(`the plan has no task ${loop.task}.`);
   // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
   if (/^here\b/i.test(String(task.where ?? '').trim())) throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
-  if (!task.mechanical?.eligible) throw no(`task ${loop.task} is not eligible for the loop${task.mechanical?.reason ? ` (${task.mechanical.reason})` : ''}.`);
   const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
   const assignment = {...assignmentOf(task, {actions: task.actions}), commit, taskSha1: sha1(block.text)};
@@ -253,7 +251,7 @@ export function retryProblemOf({assignment, now, previous}) {
   // stops the retry rather than opening a fresh chain.
   if (prev.state === 'returned' && typeof prev.passed !== 'boolean')
     return `the hand-over ${prev.id} was taken but whether it passed was never recorded, so the history of task ${assignment.task} cannot be verified`;
-  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(p[k]) !== JSON.stringify(assignment[k]));
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'verify', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(p[k]) !== JSON.stringify(assignment[k]));
   if (moved.length) return `the retry of task ${assignment.task} pins terms that differ from the hand-over ${prev.id}, which did not pass (${moved.join(', ')}), so the two attempts cannot be compared`;
   if (!usableSnapshot(p.snapshot)) return `the hand-over ${prev.id} kept no usable state from before its attempt, so the edits it left cannot be attributed to task ${assignment.task}`;
   let changed;
@@ -341,9 +339,11 @@ export function costLine(cost, w) {
 // The proof fields a pinned assignment asks its worker to return, written where its entry's "Proof observed" section is: the exact Command and
 // Expected the return is checked against, so that a pass cannot quietly substitute weaker criteria.
 export function pinProofFields(raw, a) {
-  const command = `- Command: ${a.proof.command}`, expected = `- Expected: ${a.proof.expected}`;
+  const lines = [a.proof?.command === null || a.proof?.command === undefined ? null : `- Command: ${a.proof.command}`,
+    a.proof?.expected === null || a.proof?.expected === undefined ? null : `- Expected: ${a.proof.expected}`].filter(Boolean);
+  if (!lines.length) return raw;
   return raw.replace(/(^## Proof observed\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m,
-    (all, head) => `${head}${command}\n${expected}\n\nReturn these two lines as pinned; a different, missing or repeated one is refused.\n\n`);
+    (all, head) => `${head}${lines.join('\n')}\n\nReturn ${lines.length === 1 ? 'this line' : 'these two lines'} as pinned; a different, missing or repeated one is refused.\n\n`);
 }
 // The value of each `- <name>:` line of an entry's "Proof observed" section.
 function proofFieldOf(entry, name) {
@@ -361,7 +361,7 @@ export function pinnedProblemOf({h, text}, {head, planText, snapshot, sha1}) {
   const task = (plan.tasks ?? []).find(x => x.n === a.task), block = blocksOf(planTextNow, 'Tasks').find(x => new RegExp(`^${a.task}\\.`).test(x.title));
   if (!task || !block) return no(`the committed plan no longer holds task ${a.task}, so its pinned terms cannot be checked`);
   const cur = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block.text)};
-  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'verify', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
   if (moved.length) return no(`the committed task's terms changed since the hand (${moved.join(', ')}), so the pinned criteria no longer apply`);
   if (!usableSnapshot(a.snapshot)) return no(`the state before the hand cannot be read: the pinned baseline is absent or malformed, so neither side of the return can be compared with it`);
   let now;
@@ -371,7 +371,7 @@ export function pinnedProblemOf({h, text}, {head, planText, snapshot, sha1}) {
   if (unsafe) return no(unsafe);
   const outside = changed.filter(f => !pathIn(f, a.write));
   if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
-  const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]];
+  const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]].filter(([, want]) => want !== null && want !== undefined);
   for (const [name, want] of pinned) {
     const got = proofFieldOf(parseLedger(text).entries[0], name);
     if (!got.length) return no(`the returned proof has no ${name} field; the pinned ${name} must be returned exactly, or the return cannot count`);

@@ -11,7 +11,7 @@ import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
-import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
+import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
@@ -533,7 +533,7 @@ function analysePlan(ctx, {t, stage, text, dir}) {
     const [st, from] = line.split('\t');
     if (from && /^[DR]/.test(st)) gone.add(from);
   }
-  const refs = format === PLAN_FORMAT ? checkPlanRefs(plan, {items, format, entries: null,
+  const refs = isPlanFormat(format) ? checkPlanRefs(plan, {items, format, entries: null,
     has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
     wasThere: path => gone.has(path),
     isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'}) : [];

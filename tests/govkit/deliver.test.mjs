@@ -14,10 +14,10 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
-import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay} from '../../govkit/bin/lib/deliver-core.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
+import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay, termsOf} from '../../govkit/bin/lib/deliver-core.mjs';
 import {commandsOf, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
-import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -579,3 +579,28 @@ test('coordination: proof reuse — a proof that is the project check itself run
   assert.equal(once.dc.state, 'passed');
   assert.equal(once.runs, 1, `the equivalent proof and project check ran once: ${once.runs}`);
 });
+
+
+test('unified-1 terms bind the assignment projection and Verify mode while legacy terms stay unchanged', () => {
+  const task = {n: 1, title: 'Do', realizes: 'r', stepsText: '- 1.1 f: x', proof: 'none', readText: 'r', readPaths: [], write: [{path: 'f'}], mechanical: null,
+    verify: 'structural', verifyText: 'structural', actions: [], where: 'a worker', profile: {name: 'cheap-executor', reason: 'w'}, fresh: true};
+  const base = JSON.parse(termsOf(task));
+  assert.equal(base.verify, 'structural'); assert.equal(base.mechanical, null);
+  assert.equal(base.proof.command, null);
+  assert.notEqual(termsOf({...task, verify: 'observation'}), termsOf(task), 'changing Verify invalidates the terms');
+  const legacy = {fresh: false, title: 'Old', realizes: 'r', stepsText: 's', proof: '`test -f f` passes', read: 'raw', where: 'a worker', verify: 'observation'};
+  assert.equal(termsOf(legacy), ['Old', 'r', 's', '`test -f f` passes', 'raw', 'a worker'].join('\n'), 'a legacy task keeps its old term text');
+});
+
+test('worktreeProof reads the assignment Verify mode: observation and command-free structural run no command, command tasks run the proof', () => inRepo(repo => {
+  writeFileSync(join(repo, 'f.txt'), 'one\n');
+  const obs = worktreeProof(repo, {name: 'p1', assignment: assignmentOf({n: 1, write: [{path: 'f.txt'}], read: [], proof: 'a reviewer reads it', proofCommand: '', proofExpected: 'a reviewer reads it', verify: 'observation'})});
+  assert.equal(obs.ok, true); assert.equal(obs.verdict, 'observation'); assert.equal(obs.command, null);
+  const struct = worktreeProof(repo, {name: 'p1', assignment: assignmentOf({n: 1, write: [{path: 'f.txt'}], read: [], proof: 'none', proofCommand: '', proofExpected: 'none', verify: 'structural'})});
+  assert.equal(struct.ok, true); assert.equal(struct.verdict, 'structural'); assert.equal(struct.command, null);
+  const cmd = worktreeProof(repo, {name: 'p1', assignment: assignmentOf({n: 1, write: [{path: 'f.txt'}], read: [], proof: '`test -f f.txt` shows it', proofCommand: 'test -f f.txt', proofExpected: 'shows it', verify: 'command'})});
+  assert.equal(cmd.ok, true); assert.equal(cmd.verdict, 'passed'); assert.equal(cmd.command, 'test -f f.txt');
+  // Legacy callers passing only a proof object keep the command proof path.
+  const old = worktreeProof(repo, {name: 'p1', proof: {command: 'test -f f.txt', expected: 'shows it'}});
+  assert.equal(old.ok, true); assert.equal(old.command, 'test -f f.txt');
+}));

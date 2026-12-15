@@ -9,7 +9,7 @@ import {newEntry, parseLedger, serializeLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, PLAN_FORMAT} from './plan.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
@@ -30,8 +30,8 @@ import {setHeader, hv} from './target-core.mjs';
 import {ITEM_YES} from './action-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, unchangedReasons, planUnapproved, onlyItemYes, freshPlanDecision, planFormatOf, holdsOfDraft} from './plan-state.mjs';
 import {makePlace, bindContinuation, releaseContinuation, ensurePlaceToken} from './place-state.mjs';
-import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_PROFILES, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief} from './hand-core.mjs';
-export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, LOOP_PROFILES, loopIdentity, LOOP_MAX, loopPacket, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
+import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief} from './hand-core.mjs';
+export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, loopIdentity, LOOP_MAX, loopPacket, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -621,14 +621,12 @@ function afterTakeIn(ctx, {file, ref, filed}) {
   return out;
 }
 
-// Why an eligible task's hand cannot be read the ordinary way when its pin is missing: a new-format plan's eligible task is never taken as
-// a task from before the format, because that would drop the very check its hand was given.
+// Why any worker task's hand cannot be read the ordinary way when its pin is missing: every worker task hand must carry its pinned
+// assignment, never be taken as a task from before the format, because that would drop the very check its hand was given.
 function pinMissing(repo, h) {
-  const t = targetOf(h.plan, NOTHING_WRITTEN), text = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(text);
-  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh);
-  if (!atomic) return null;
-  const task = (plan.tasks ?? []).find(x => x.n === (h.numbers ?? [])[0]);
-  return task?.mechanical?.eligible ? {why: `the hand holds no pinned assignment for eligible task ${task.n}, so its return cannot be checked`} : null;
+  const text = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(text), n = (h.numbers ?? [])[0];
+  const task = (plan.tasks ?? []).find(x => x.n === n);
+  return {why: `the hand holds no pinned assignment for task ${task?.n ?? n ?? '?'}, so its return cannot be checked`};
 }
 // Why a returned result cannot count as a pass for its pinned task, or null.
 export function pinnedProblem(repo, h, text) {

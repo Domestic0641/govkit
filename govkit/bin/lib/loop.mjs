@@ -1,45 +1,33 @@
-// The serial execution loop (plan mechanical-execution-loop): one code-owned state machine that runs work one unit at a time through worker
-// sessions, checks each attempt in code, and reports only at a boundary. It is mode-agnostic. A policy object says what the work is, how a worker
-// is dispatched and what its result must prove; the engine owns the order, the durable record, the one cheap retry and one escalation step, the
-// blocker stops, recovery after a restart and the single planner wake. Two policies ship here: `executionPolicy`, which runs a plan's eligible
-// tasks in the change's worktree, and `readOnlyPolicy`, an evidence check that files nothing, runs no command and escalates nothing.
-//
-// The record is `.govkit/hand/loop-<plan>.json`, written under a lock and replaced atomically, so a loop can be read, stopped or recovered from any
-// checkout. It holds one state, never a running process: `launching` before the loop host is invoked, `running` while a step is taken, `waiting`
-// while a worker is out, `finished` when every task passed, `blocked` when the loop stopped for the planner, and `unknown` when a launch or a return
-// cannot be verified. A state that cannot be read is never read as an empty one.
-//
-// A `host` does the outside world: launch a worker, read its result, take a snapshot of the worktree, run the policy's proof, file the evidence and
-// wake the planner. Tests give it a fake host and a fake clock; no session, repository or real time is needed to decide anything here.
-import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync, readdirSync} from 'node:fs';
+// The serial execution loop: one code-owned state machine that runs work a unit at a time through worker sessions, checks each attempt in code and
+// reports only at a boundary. A policy says what the work is, how a worker is dispatched and what proves it; the engine owns order, the durable
+// record, bounded retry and escalation, blocker stops, recovery and one planner wake. `executionPolicy` runs a plan's pending worker tasks.
+// The record is `.govkit/hand/loop-<plan>.json`, locked and replaced atomically: launching, running, waiting, finished, blocked or unknown; a host
+// does the outside world, and tests use fake hosts and clocks.
+import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync, readdirSync, existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {join, dirname} from 'node:path';
 import {HAND, planFile, planLedger} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
-import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 import {fileStore} from './loop-host.mjs';
 import {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, engine as engineCore,
   reloadStop, markStarted, pathIn, dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress,
-  dispatch, recoverLoop, runLoop, READ_ONLY_PROFILES, readOnlyPolicy, notifyText, eligiblePrefix, loopQueueOf} from './loop-core.mjs';
-export {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec,
-  reloadStop, markStarted, pathIn, dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress,
-  dispatch, runLoop, READ_ONLY_PROFILES, readOnlyPolicy, notifyText} from './loop-core.mjs';
+  dispatch, recoverLoop, runLoop, notifyText} from './loop-core.mjs';
+export {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, reloadStop, markStarted, pathIn,
+  dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress, dispatch, runLoop, notifyText} from './loop-core.mjs';
 
 const iso = ms => new Date(ms).toISOString();
-const PROFILE_DEFAULT = 'cheap-executor';
-// The engine runs over the file store when a repository is given, and over an in-memory store otherwise.
 export function engine({plan, run = null, mode = 'execution', policy, host, store = null, repo = null, clock = () => Date.now()}) {
   const st = store ?? (repo ? fileStore(repo, plan) : memoryStore());
   return engineCore({plan, run, mode, policy, host, store: st, repo, clock});
 }
-// Recovery closes a filed pass's leftover worker through the hand module's I/O seam.
 export function recover(loop, hands = []) { return recoverLoop(loop, hands, closeWorker); }
 
-// The worktree's dirty paths, read as files rather than folders and with both sides of a rename: the one reading the authorization and the run share.
+// The worktree's dirty paths as files, both sides of a rename: the one reading authorization and run share.
 export const worktreeDirty = repo => (git(repo, ['status', '--porcelain', '-z', '-uall', '--no-renames'], {soft: true}) ?? '').split('\0').filter(Boolean)
   .filter(x => !/^\?\? \.govkit\//.test(x)).map(x => x.slice(3));
 
@@ -52,8 +40,7 @@ export function detachedProcess({repo, command, env = process.env}) {
   try {
     const [cmd, ...args] = Array.isArray(command) ? command : ['sh', '-c', String(command)];
     const child = spawn(cmd, args, {cwd: repo, detached: true, stdio: 'ignore', env});
-    child.on('error', () => {});
-    child.unref();
+    child.on('error', () => {}); child.unref();
     return child.pid ? {pid: child.pid} : {why: 'the loop process was not started'};
   } catch (e) { return {why: firstLine(e)}; }
 }
@@ -63,8 +50,7 @@ export function startLoopHost({repo, plan, command, workspace = null, launcher =
   const rec = {invocation, kind: null, id: null, pid: null, at: iso(Date.now()), why: null};
   if (launcher && operationsOf(launcher).terminal === true) {
     let made;
-    try { made = terminal(launcher, {workspace, cwd: repo, name: `loop · ${plan}`, command: invocation, env}); }
-    catch (e) { made = {ok: false, why: firstLine(e)}; }
+    try { made = terminal(launcher, {workspace, cwd: repo, name: `loop · ${plan}`, command: invocation, env}); } catch (e) { made = {ok: false, why: firstLine(e)}; }
     if (made?.ok === true) return {...rec, kind: 'terminal', id: made.id};
     if (made?.uncertain) return {...rec, kind: 'unknown', id: made.id ?? null, why: made.why ?? 'the terminal may have been made'};
     rec.why = made?.why ?? null;
@@ -73,9 +59,7 @@ export function startLoopHost({repo, plan, command, workspace = null, launcher =
   return d?.pid ? {...rec, kind: 'detached', pid: d.pid} : {...rec, kind: 'unknown', why: rec.why ?? d?.why ?? 'the loop was not started'};
 }
 
-// ---- one task queue for the loop and the ordinary start
-// The plan ledger and the draft evidence in hand are read in one place, so `loop start`, `loop run` and `next` cannot see different queues: the ledger as
-// committed (falling back to the worktree's own file before anything is committed on the change branch), plus the answers already drafted.
+// ---- one task queue: the committed ledger (or the worktree's file before commit) plus drafted answers, so start, run and next see one queue.
 export function queueLedger(repo, name) {
   const committed = readAt(repo, 'HEAD', planLedger(name));
   if (committed !== null && committed !== undefined) return committed;
@@ -84,13 +68,23 @@ export function queueLedger(repo, name) {
 export function pendingQueue(repo, name) {
   return pendingTaskList(repo, name, queueLedger(repo, name), {extra: draftEvidence(repo, name)});
 }
-export const loopTasks = (repo, name) => eligiblePrefix(pendingQueue(repo, name));
-export const loopQueue = (repo, name) => loopQueueOf(pendingQueue(repo, name));
+const isHere = t => /^here\b/i.test(String(t.where ?? '').trim());
+const pendingWorkerTasks = pending => {
+  const out = [];
+  for (const t of pending ?? []) {
+    if (isHere(t)) break;
+    const a = assignmentOf(t, {actions: t.actions});
+    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null, verify: a.verify});
+  }
+  return out;
+};
+export const loopTasks = (repo, name) => pendingWorkerTasks(pendingQueue(repo, name));
+export const loopQueue = (repo, name) => loopTasks(repo, name);
 
-// ---- the execution policy: a plan's eligible tasks, run in the change's worktree on the loop's own hands
-// Each attempt is handed on as the loop's own hand (`hand`, `unit: 'tasks'`, with the loop identity), so no planner notice or timer is set and the
-// result returns to the loop. The task's approved proof runs in code against the uncommitted worktree (`worktreeProof`); only after it passes is the
-// one settled evidence entry filed (`fileLoopEvidence`), and the planner is woken once, when the run finishes or stops.
+// ---- the execution policy: a plan's pending worker tasks, run in the change's worktree on the loop's own hands
+// Each attempt is the loop's own hand (no planner notice or timer). Its Verify mode decides the proof: command runs worktreeProof, structural
+// checks the boundary and evidence (and the kit text limits when kit text is touched here), observation accepts the returned evidence. Only after
+// it passes is the one settled evidence entry filed, and the planner is woken once, at finish or stop.
 export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, wait = DEFAULT_LIMITS.wait, clock = () => Date.now()} = {}) {
   const planNow = () => {
     try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return null; }
@@ -99,9 +93,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const tasks = () => (planNow() ? loopTasks(repo, name) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
   const authorized = () => authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence(repo, name), tasks: planNow()?.tasks ?? []});
-  const taskOf = n => {
-    try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; }
-  };
+  const taskOf = n => { try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; } };
+  const verifyOf = rec => { const t = rec.verify ? null : taskOf(rec.n); return rec.verify ?? (t ? assignmentOf(t, {actions: t.actions}).verify : 'command'); };
   const l = ctx?.launcher ?? null, me = l ? ownSession(l, ctx?.env ?? process.env)?.id ?? null : null;
   return {
     mode: 'execution',
@@ -113,14 +106,26 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     launcher: l,
     tasks,
     authorized,
-    profileFor: rec => (LOOP_PROFILES.includes(rec?.profile) ? rec.profile : PROFILE_DEFAULT),
-    retries: 1,
-    escalate: escalateProfile,
+    profileFor: rec => rec?.profile ?? null,
+    retries: (rec, profile) => (verifyOf(rec) === 'command' && ['cheap-executor', 'executor'].includes(profile ?? rec.profile) ? 1 : 0),
+    escalate: (rec, profile) => (verifyOf(rec) === 'command' && (profile ?? rec.profile) === 'cheap-executor' ? escalateProfile(profile ?? rec.profile) : null),
     limits: {wait, proof: limit},
     proof: (loop, rec) => {
       const task = taskOf(rec.n);
       if (!task) return {ok: false, verdict: 'failed', boundedOutput: `the plan no longer holds task ${rec.n}`, command: null};
-      return worktreeProof(repo, {name, proof: assignmentOf(task, {actions: task.actions}).proof, limit, clock});
+      const a = assignmentOf(task, {actions: task.actions}), verify = rec.verify ?? a.verify ?? 'command', command = String(a.proof.command ?? '').trim();
+      if (verify === 'observation') return {ok: true, verdict: 'observation', boundedOutput: '', command: null};
+      if (verify === 'structural' && (!command || /^none\b/i.test(command))) {
+        const touched = (rec.attempts?.at(-1)?.changed ?? rec.changed ?? []).some(p => /^govkit\/(?:(?:cards|rules|records|standards|preamble)\/.+\.md|text-limits\.txt|start-limits\.txt)$/.test(p));
+        return touched && existsSync(join(repo, 'govkit', 'bin', 'text-limits.mjs')) ? worktreeProof(repo, {name, proof: {command: 'node govkit/bin/text-limits.mjs --check', expected: ''}, limit, clock}) : {ok: true, verdict: 'structural', boundedOutput: '', command: null};
+      }
+      return worktreeProof(repo, {name, assignment: a, verify, limit, clock});
+    },
+    yield: () => {
+      let pending = [];
+      try { pending = pendingQueue(repo, name); } catch { return null; }
+      const here = pending.find(isHere);
+      return here ? {kind: 'where-here', task: here.n, why: `task ${here.n} is done Where: here, so the loop yields to the planner`} : null;
     },
     // The hand helper answers with its filing receipt (`filed`), while the engine accepts a filing by `ok`. A receipt that filed — fresh or
     // already filed, so replay writes nothing — is the engine's success; a refusal keeps the hand's own reason and blocks the run. A throw is
@@ -173,9 +178,8 @@ export function workerCheck({launcher = null, ref = null, wait = DEFAULT_LIMITS.
   }
 }
 
-// The one reading of a hand whose worker is no longer running: its result when it holds one, the hand's own failed settlement when the worker's return cannot
-// count, and `unknown` — a planner's stop, never a retry — when the hand cannot be settled at all. A terminal host error is carried into the reason of a failed
-// attempt, and into the reason of an unresolved one, so what the session said is never lost. {state: 'returned' | 'failed' | 'unknown', why, hand, text, run, task}
+// The one reading of a hand whose worker is no longer running: its result, the hand's own failed settlement when the return cannot count, or unknown
+// (a planner's stop, never a retry). A terminal host error is carried into the reason, so what the session said is never lost.
 function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
   let taken;
   try { taken = handWait(ctx, {id, timeout: 0}); }
@@ -185,9 +189,7 @@ function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
     if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
     return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
   }
-  // The hand itself settled the return as failed: the attempt is a failed one, and the one retry may follow it.
   if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id};
-  // Anything else is unsettled: the hand is still out, or its state cannot be read. It is a stop to look at, not a failure to retry.
   return {state: 'unknown', why: `the hand is ${taken.state}${hostWhy ? ` (${hostWhy})` : ''}, so the attempt cannot be settled`, hand: id};
 }
 
@@ -213,15 +215,12 @@ export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = ()
       // A permission prompt, and a worker the host cannot read yet, keep the loop waiting: neither is a failed attempt, so neither is retried.
       if (w.state === 'waiting') return {state: 'waiting', why: w.why, paused: w.paused === true, hand: id};
       if (w.state === 'unknown') return {state: 'unknown', why: w.why, hand: id};
-      // A worker that has finished — quietly, or with the session's last state an error — is settled through its hand before anything is decided: the result it
-      // left is taken in, or the failed hand is settled. The session's terminal error is never the answer itself, so a worker that already wrote a result is not
-      // called failed and retried over it, and a take-in that stays unresolved is the planner's stop rather than leave to launch a second worker.
+      // Settle a finished worker through its hand first: a written result is taken in, never called failed for a session error; an unresolved take-in stops.
       return settleThroughHand(ctx, {repo, loop, task, id, hostWhy: w.state === 'failed' ? w.why ?? 'the worker session reports an error' : null});
     },
     snapshot: () => snapshotOf(repo),
     changed(loop, snap) { if (!usableSnapshot(snap)) return []; const now = snapshotOf(repo); return [...new Set([...changedPaths(snap, now, 'index'), ...changedPaths(snap, now, 'worktree')])]; },
-    // Untracked folders are read file by file (`-uall`) and a rename names both of its paths (`--no-renames`), so what is authorized and what is
-    // compared is the set of files the worktree holds, never a folder entry or a half-written pairing.
+    // Untracked folders are read file by file and a rename names both paths, so authorization and comparison are always file paths.
     dirty() { return worktreeDirty(repo); },
     diff() { return git(repo, ['diff', 'HEAD', '--', '.', ':(exclude).govkit'], {soft: true}) ?? ''; },
     notify(loop, state, text) { const p = loop.policy; return p?.notify ? p.notify(loop, state, text) : {ok: false, why: 'the policy has no way to tell a session'}; },
@@ -237,7 +236,7 @@ export function readLoopHands(repo, run) {
     const folder = join(dir, n);
     let h = null;
     try { h = JSON.parse(readFileSync(join(folder, 'hand.json'), 'utf8')); } catch { continue; }
-    if (!h || !(h.owner === LOOP_OWNER || h.owner === 'loop') || h.loop?.run !== run) continue;
+    if (!h || !isLoopHand(h) || h.loop?.run !== run) continue;
     // The hand's own record is named so that recovery can finish a close on the file the filing leaves.
     const rec = {...h, result: null, file: join(folder, 'hand.json')};
     try { rec.result = {text: readFileSync(join(folder, 'result.md'), 'utf8')}; } catch { /* no result file */ }

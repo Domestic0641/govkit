@@ -249,27 +249,23 @@ Planning is one card rendered in two phases: Phase 1 works out and approves what
 
 (plan `planning-redesign`)
 
-### Requirement: Tasks are sliced for cheap execution with clear edit boundaries (R16)
-Each task in a plan is scoped to one small behavior with its direct test paired where practical, separates allowed edit files from read-only files, and states whether it is eligible for cheap mechanical execution.
+### Requirement: Tasks are sliced as independently verifiable units with clear edit boundaries (R16)
+Every worker task is an independently verifiable unit whose `Write` list keeps the repository self-consistent and green at its boundary, with explicit profile, scope, and verification mode.
 
-#### Scenario: Code and direct test paired by default
-- WHEN a task changes behavior that has a direct test
-- THEN the task includes both the code change and its direct test in the same unit, unless the plan states why they must stay separate
+#### Scenario: Self-consistent task boundary
+- WHEN a plan slices work into tasks
+- THEN each task's `Write` list names every file needed to keep the repository self-consistent and green at that task boundary, including production code, direct tests, affected callers, and ratcheted limit files
+- THEN high-fan-out refactors use expand-and-contract slicing rather than broken intermediate states, and red-before-green test verification happens within the same task rather than a separate pre-fix test commit
 
-#### Scenario: Allowed edit files separated from read files
-- WHEN a task is written in a plan
-- THEN it lists the allowed edit paths (exact files or explicit folders) the worker may edit separately from the files it only reads, so one shared boundary check can verify the worker stayed inside its write boundary
-
-#### Scenario: Eligibility for cheap mechanical execution stated
-- WHEN a task covers one small behavior with a short command proof and requires no judgment or final wording
-- THEN it is marked eligible for cheap mechanical execution
-- THEN any task excluded because it needs judgment, wide cross-cutting changes, or manual checks states why it is excluded
+#### Scenario: Orthogonal task parameters
+- WHEN a worker task is written in a plan
+- THEN it states its starting `Profile`, exact `Write` and `Read` boundaries, and explicit verification mode (`command`, `structural`, or `observation`), without a binary `Mechanical: eligible | ineligible` gate
 
 #### Scenario: A worker weakens a check
-- WHEN an eligible assignment is prepared or returned
-- THEN its identity, scope, read and write boundaries and proof are fixed against the committed task after the checks and approvals its path requires; altered criteria cannot count as a pass or expand owner authority
+- WHEN a worker returns edits for any dispatched task assignment
+- THEN the pinned assignment identity, `Write` boundary, and proof terms are checked against the committed task so a worker cannot silently widen scope or alter its proof
 
-(plan `delivery-check-coordination`)
+(plan `unified-execution-loop`)
 
 ### Requirement: Repeatable standards-alignment refactoring process (R17)
 Govkit provides a repeatable agent process for hosted projects to audit existing code and tests with mechanical hotspot indicators, rank refactoring candidates, and plan behaviour-preserving refactors against the code-design and testing standards.

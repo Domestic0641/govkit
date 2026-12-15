@@ -1,18 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {leadingWorkerTasks} from '../../govkit/bin/lib/action-core.mjs';
+import {nextUnit} from '../../govkit/bin/lib/action-core.mjs';
 import {endLines, reportHeading} from '../../govkit/bin/lib/complete.mjs';
 
-test('execute batches only the leading contiguous profile', () => {
-  const task = (n, profile) => ({n, profile: profile ? {name: profile} : null});
-  for (const [input, expected, remaining] of [
-    [[task(1), task(2)], [1, 2], false],
-    [[task(1, 'executor'), task(2, 'strong-architect')], [1], true],
-    [[task(1, 'cheap-executor'), task(2, 'cheap-executor'), task(3, 'strong-architect'), task(4, 'cheap-executor')], [1, 2], true],
+test('execute selects only the next pending unit and never batches', () => {
+  const task = (n, where = 'a worker') => ({n, where});
+  for (const [input, kind, n, remaining] of [
+    [[task(1), task(2)], 'worker', 1, true],
+    [[task(1), task(2, 'here: one small correction')], 'worker', 1, true],
+    [[task(1, 'here: one small correction'), task(2)], 'planner', 1, true],
+    [[], 'none', null, false],
   ]) {
-    const result = leadingWorkerTasks(input);
-    assert.deepEqual(result.tasks.map(x => x.n), expected);
-    assert.equal(result.remaining, remaining);
+    const result = nextUnit(input);
+    assert.equal(result.kind, kind); assert.equal(result.task?.n ?? null, n); assert.equal(result.remaining, remaining);
   }
 });
 

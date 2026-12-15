@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {Refusal, start, route, sha1, ensureExcluded} from '../../govkit/bin/lib/action.mjs';
 import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands} from '../../govkit/bin/lib/loop.mjs';
-import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorizedPaths, validate, loopQueueOf, eligiblePrefix, readOnlyPolicy, notifyText} from '../../govkit/bin/lib/loop-core.mjs';
+import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorizedPaths, validate, notifyText} from '../../govkit/bin/lib/loop-core.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand-core.mjs';
 import {pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
@@ -54,11 +54,13 @@ test('a retrying or escalated loop packet carries the bounded failure output and
   assert.ok(!p.includes('E'.repeat(LOOP_MAX + 1)), 'no unbounded failure output');
 });
 
-test('a loop hand is identified by its run, task, attempt and executor profile, and a profile above the executors is refused', () => {
+test('a loop hand is identified by its run, task, attempt and any policy profile, and an unknown profile is refused', () => {
   assert.deepEqual(loopIdentity({run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'}),
     {run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'});
   assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 2, profile: 'executor'}).attempt, 2);
-  for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'strong-architect'}, {run: 'r1', task: 3, attempt: 1},
+  for (const profile of ['cheap-executor', 'executor', 'normal-planner', 'strong-planner', 'normal-architect', 'strong-architect'])
+    assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 1, profile}).profile, profile);
+  for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'unknown-profile'}, {run: 'r1', task: 3, attempt: 1},
     {run: 'r1', task: 0, attempt: 1, profile: 'executor'}, {run: '', task: 3, attempt: 1, profile: 'executor'}, {task: 3, attempt: 1, profile: 'executor'}])
     assert.throws(() => loopIdentity(bad), e => e instanceof Refusal && e.message.startsWith('bad-loop-hand ('), JSON.stringify(bad));
 });
@@ -536,20 +538,7 @@ test('pure: validate accepts a settled evidence result and tells duplicate, malf
   assert.equal(authority.verdict, 'blocked'); assert.match(authority.why, /only the owner decides/);
 });
 
-test('pure: loop queue and read-only policy decision from plain tasks', () => {
-  const task = (n, eligible = true) => ({n, mechanical: eligible ? {eligible: true} : {eligible: false, reason: 'needs judgment'}, write: [`f${n}.txt`], read: ['README.md'], profile: {name: 'cheap-executor'}});
-  assert.deepEqual(loopQueueOf([task(1, false), task(2, true)]), [], 'an ineligible first task stops the queue');
-  assert.deepEqual(eligiblePrefix([task(1, false), task(2, true)]), []);
-  assert.deepEqual(loopQueueOf([task(1), task(2)]).map(t => t.n), [1, 2]);
-  assert.deepEqual(loopQueueOf([task(1), task(2)])[0], {n: 1, write: ['f1.txt'], read: ['README.md'], profile: 'cheap-executor'});
-  assert.deepEqual(eligiblePrefix([task(1), task(2, false)]).map(t => t.n), [1]);
-  const policy = readOnlyPolicy({tasks: [1, 2], notify: () => ({ok: true})});
-  assert.equal(policy.mode, 'read-only'); assert.equal(policy.retries, 0); assert.equal(policy.escalate, false);
-  assert.deepEqual(policy.limits, {wait: null, proof: null});
-  assert.deepEqual(policy.proof(), {ok: true, verdict: 'observation', boundedOutput: '', command: null});
-  assert.deepEqual(policy.tasks({plan: 'x'}), [{n: 1}, {n: 2}]);
-  assert.equal(policy.profileFor({n: 1}, 1), null);
-  assert.deepEqual(policy.file(), {ok: true, skipped: true, why: 'a read-only check files nothing'});
+test('pure: notification text names the finished or stopped loop and its next step', () => {
   assert.match(notifyText({state: 'finished', plan: 'p1', tasks: [{state: 'passed'}, {state: 'pending'}]}), /The loop of p1 finished: 1 of 2 tasks passed\. Run govkit next p1 to go on\./);
   assert.match(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), /The loop of p1 stopped: a blocker stands\. Run govkit next p1 to settle it\./);
 });

@@ -87,16 +87,17 @@ function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now, ex
 export {commandsOf};
 
 // ---- the proof of one loop attempt (plan mechanical-execution-loop, task 4.1)
-// The task's pinned Proof command, run in the change's worktree as it stands, so that a worker's uncommitted edits can be verified before anything is
-// committed. It is not the delivery check: nothing is claimed as a verification run (no `begin`), no project check runs, no files are compared with the
-// tasks and no evidence is read. Its input record is the proof's own (`proofInputs`), and a failed run's output is read with `inventoryFailures`, so what
-// it reports of a failure is the same kind of reading the delivery check reports. `boundedOutput` is cut to `max` characters: a loop hands a cheap
-// executor a bounded failure, never an unbounded log. Returns {ok, verdict: 'passed' | 'failed' | 'timed out', boundedOutput, command, inputs}.
+// The task's Proof run in the change's worktree as it stands, to verify a worker's uncommitted edits before any commit. It is not the delivery check:
+// nothing is claimed, no project check runs, no files or evidence are compared; inputs are the proof's own. Observation and command-free structural
+// assignments pass their own verdict without a command; a command runs and its bounded failure is read as the delivery check reads one.
 export const WORKTREE_PROOF_MAX = 4000;
-export function worktreeProof(repo, {name = null, proof, limit = 120, clock = Date.now, env = null, max = WORKTREE_PROOF_MAX} = {}) {
-  const line = typeof proof === 'string' ? proof : `\`${String(proof?.command ?? '').trim()}\``;
+export function worktreeProof(repo, {name = null, proof, verify = null, assignment = null, limit = 120, clock = Date.now, env = null, max = WORKTREE_PROOF_MAX} = {}) {
+  const mode = verify ?? assignment?.verify ?? null;
+  const line = assignment ? `\`${String(assignment.proof?.command ?? '').trim()}\`` : typeof proof === 'string' ? proof : `\`${String(proof?.command ?? '').trim()}\``;
   const inputs = proofInputs(repo, {name, proof: line, ...(env ? {env} : {})});
+  if (mode === 'observation') return {ok: true, verdict: 'observation', boundedOutput: '', command: null, inputs};
   const specs = commandsFor(line).filter(s => s.command);
+  if (!specs.length && mode === 'structural') return {ok: true, verdict: 'structural', boundedOutput: '', command: null, inputs};
   if (!specs.length) return {ok: false, verdict: 'failed', boundedOutput: 'the task pins no proof command, so its work cannot be verified', command: null, inputs};
   const bound = s => { const t = String(s ?? '').replace(/\s+$/, ''); return t.length > max ? `${t.slice(0, max)}\n… (cut after ${max} characters)` : t; };
   let ok = true, verdict = 'passed', command = null; const kept = [];
@@ -115,7 +116,6 @@ export function worktreeProof(repo, {name = null, proof, limit = 120, clock = Da
   return {ok, verdict, boundedOutput: bound(kept.join('\n\n')), command, inputs};
 }
 
-// A task's Proof line is told from a changed one by a short hash of its text; the check lists them (`- Proof lines: task 1 <hash>; …`).
 const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';
 // The disposition commit the current round stands on: the newest planning route commit that pinned one, with the review entry it answers
@@ -303,11 +303,11 @@ function sameOwnCode(repo, at) {
 // list and none by the evidence's own task, or by the paths its Proof runs over. A serial loop commits each task on its own, so the code tree a later task
 // commits is never the tree the earlier task's evidence was filed on; the evidence stands while the change belongs to other tasks, and any change to a
 // file the task names, to a file it proves, or to a file no other task names, does not.
+const ownPaths = t => { const a = assignmentOf(t, {actions: t.actions}); return [...a.write, ...(a.verify === 'observation' ? [] : pathsIn(t.proof ?? '').map(x => x.path))]; };
 function laterTaskFiles(repo, then, now, task, tasks) {
   if (!task?.fresh) return false;
   const changed = (git(repo, ['diff', '--name-only', '-z', '--no-renames', then, now], {soft: true}) ?? '').split('\0').filter(Boolean);
-  const mine = [...assignmentOf(task).write, ...pathsIn(task.proof ?? '').map(x => x.path)];
-  const others = tasks.filter(t => t.n !== task.n).flatMap(t => assignmentOf(t).write);
+  const mine = ownPaths(task), others = tasks.filter(t => t.n !== task.n).flatMap(t => assignmentOf(t, {actions: t.actions}).write);
   return changed.length > 0 && changed.every(p => !pathIn(p, mine) && pathIn(p, others));
 }
 
@@ -505,7 +505,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     if (projectPrior) from ??= projectPrior;
     // Only an explicit Write grants ownership. Before Write existed, use the exact step files, never Read or a basename.
     const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
-    const named = all.flatMap(t => t.fresh ? assignmentOf(t).write : t.steps.map(s => s.file).filter(Boolean));
+    const named = all.flatMap(t => t.fresh ? assignmentOf(t, {actions: t.actions}).write : t.steps.map(s => s.file).filter(Boolean));
     const unplanned = changed.filter(f => !pathIn(f, named));
     const untouched = [...new Set(chosen.flatMap(t => t.steps.map(s => s.file).filter(f => f && !changed.includes(f))))];
     if (unplanned.length) flags.push(`unplanned file (${unplanned.length})`);

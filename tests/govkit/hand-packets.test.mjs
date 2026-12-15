@@ -24,6 +24,13 @@ import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, 
 
 after(cleanup);
 
+// A worker task result that keeps the pinned proof section as the packet gave it, unlike a plain fill of every section.
+const writeTaskResult = (wt, id, extra = {}) => {
+  const skel = skeleton(packetOf(wt, id)), proof = /## Proof observed\n([\s\S]*?)(?=\n## |$)/.exec(skel)?.[1].trim() ?? '';
+  const text = fillText(skel, {outcome: extra.outcome ?? 'done', ...extra}).replace(/## Proof observed\n[\s\S]*?(?=\n## |$)/, `## Proof observed\n${proof}\n`);
+  writeFileSync(join(wt, '.govkit', 'hand', id, 'result.md'), text);
+};
+
 test('render: only keeps the templates listed; without it the worker card shows all four', () => {
   const doc = load(kitRoot);
   assert.equal(templates(renderCard(doc, 'worker', kitRoot, {whole: true})).length, 4);
@@ -59,7 +66,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
-test('B tasks hand: the packet reaches the launcher with its title and workspace, one entry per task', () => inRepo(repo => {
+test('B tasks hand: the packet reaches the launcher with its title and workspace, one task per hand', () => inRepo(repo => {
   const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
@@ -67,8 +74,7 @@ test('B tasks hand: the packet reaches the launcher with its title and workspace
   assert.match(skeleton(p), /\ntask: 2\n/);
   assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'execution · tasks 2 · p1');
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
-  const two = hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'});
-  assert.equal(skeleton(packetOf(wt, two.id)).split(SEP).length, 2);
+  refused('no-such-task', () => hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'}), /one task|batch/);
 }));
 
 
@@ -185,24 +191,24 @@ test('wait: returned task entries are appended to a touched evidence draft and d
   const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});
   const {l: taskHost} = fake();
-  const t = hand(ctx(wt, {launcher: taskHost}), {...P, unit: 'tasks', tasks: '1,2'});
-  writeResult(wt, t.id, {outcome: 'done'});
+  const t = hand(ctx(wt, {launcher: taskHost}), {...P, unit: 'tasks', tasks: '2'});
+  writeTaskResult(wt, t.id);
   assert.equal(handWait(ctx(wt, {launcher: taskHost}), {id: t.id}).state, 'returned');
   const text = readFileSync(ev, 'utf8');
-  assert.equal(text.split(SEP).length, 3); assert.ok(text.includes('summary: MINE') && text.includes('task: 2'));
+  assert.equal(text.split(SEP).length, 2); assert.ok(text.includes('summary: MINE') && text.includes('task: 2'));
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
-  assert.equal((git(wt, 'show', 'HEAD:plans/p1/ledger.md').match(/kind: evidence/g) ?? []).length, 3);
+  assert.equal((git(wt, 'show', 'HEAD:plans/p1/ledger.md').match(/kind: evidence/g) ?? []).length, 2);
 }));
 
 test('a taken evidence entry names its worker', () => inRepo(repo => {
   const {l} = fake(), wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
-  const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'});
+  const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'});
   assert.match(skeleton(packetOf(wt, t.id)), /^outcome:.*\nworker:\n/m);
-  writeResult(wt, t.id, {outcome: 'done', worker: 'made up'});
+  writeTaskResult(wt, t.id, {worker: 'made up'});
   assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
   const entries = readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8').split(SEP);
-  assert.equal(entries.length, 2);
+  assert.equal(entries.length, 1);
   for (const e of entries) assert.ok(e.includes(`\nworker: ${t.id} · claude-bridge/claude-sonnet-5-5\n`), e.slice(0, 400));
 }));
 
@@ -669,10 +675,10 @@ const headOf = wt => git(wt, 'rev-parse', 'HEAD').trim();
 function buildAtomicAtWork(repo, plan) { const wt = planned(repo, undefined, false, plan); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; }
 const atomicAtWork = (repo, plan = ATOMIC_PLAN()) => built(repo, buildAtomicAtWork, plan);
 
-test('atomic task dispatch: a mixed batch is refused before anything starts', () => inRepo(repo => {
+test('task dispatch: any batch is refused before anything starts', () => inRepo(repo => {
   const wt = atomicAtWork(repo, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'}));
   const {l, calls} = fake();
-  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'}), /eligible|single|one task/);
+  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'}), /batch|one task/);
   assert.ok(!calls().some(c => c[0] === 'run'), 'no worker is started for a mixed batch');
   assert.ok(noHand(wt), 'no hand folder is left');
 }));
@@ -825,6 +831,12 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(r.intro.includes('Actions:" line are approved'));
   assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
   const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: ''}, {sha1});
+  assert.equal(two.assignment.task, 2);
+  assert.equal(two.assignment.verify, 'command');
+  assert.equal(two.assignment.mechanical, 'ineligible: it needs judgment about the wording');
+  assert.deepEqual(two.assignment.actions, ['ACTION-TWO-MARK']);
+  assert.deepEqual(two.assignment.write, ['README.md']);
+  assert.throws(() => tasksPacket({text, plan, tasks: [1, 2], commit: 'abc123', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task (') && /batch|one task/.test(e.message));
   const body2 = two.inputs.find(x => x.heading === 'Task 2').body;
   assert.match(body2, /TASK-TWO-MARK/);
   assert.match(body2, /Actions: ACTION-TWO-MARK/);
@@ -856,8 +868,94 @@ test('pure loop packet and inputs: minimal eligible packet, bounded previous att
   assert.equal(r.inputs[0].heading, 'Task 1');
   assert.match(r.inputs[0].body, /## Task 1/);
   assert.match(r.inputs[0].body, /## The previous attempt \(attempt 2\)/);
-  assert.throws(() => loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('not-eligible ('));
+  const r2 = loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}, {sha1});
+  assert.equal(r2.assignment.task, 2); assert.equal(r2.assignment.mechanical, 'ineligible: it needs judgment about the wording');
+  assert.equal(r2.assignment.verify, 'command');
   assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('planner-only ('));
+});
+
+// Unified task format: every worker task, whatever its profile or Verify mode, is pinned and enforced by the same hand rules.
+const UTASK1 = `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+Read: \`README.md\`
+Actions: none
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Verify: command
+Where: a worker
+Profile: executor: a task on the non-cheap executor
+`;
+const UTASK2 = `### 2. Review notes
+
+Realizes: Decisions
+
+Write: none
+Read: \`capabilities/notes.md\`
+Actions: none
+- 2.1 (no file): check the notes
+Proof: the notes are accurate
+Verify: observation
+Where: a worker
+Profile: strong-architect: the final wording needs judgment
+`;
+const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${UTASK1}
+${UTASK2}`);
+
+test('uniform task pin: a unified observation task on a non-cheap profile is pinned, and Write: none refuses every edit', () => inRepo(repo => {
+  const wt = atomicAtWork(repo, UNIFIED_PLAN()), {l} = fake();
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), h = handJson(wt, r.id);
+  assert.equal(h.assignment.task, 2);
+  assert.equal(h.assignment.verify, 'observation');
+  assert.equal(h.assignment.mechanical, null);
+  assert.deepEqual(h.assignment.write, []);
+  assert.equal(h.assignment.proof.command, null);
+  assert.equal(h.assignment.proof.expected, 'the notes are accurate');
+  assert.equal(h.assignment.commit, headOf(wt));
+  assert.ok(h.assignment.snapshot && typeof h.assignment.snapshot === 'object', 'the pre-launch snapshot is pinned before launch');
+  assert.equal(h.profile, 'strong-architect');
+  writeTaskResult(wt, r.id);
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nread-only edit\n');
+  const w = handWait(ctx(wt, {launcher: l}), {id: r.id});
+  assert.equal(w.state, 'failed');
+  assert.match(w.output, /outside the task's Write list/);
+  assert.ok(!/outcome: *done/.test(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8')), 'no evidence is filed for a read-only violation');
+}));
+
+test('uniform task pin: a clean Write: none observation return is accepted, and a later edit is refused by the retry boundary', () => inRepo(repo => {
+  const wt = atomicAtWork(repo, UNIFIED_PLAN()), {l} = fake();
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'});
+  writeTaskResult(wt, r.id, {outcome: 'partly done'});
+  assert.equal(handWait(ctx(wt, {launcher: l}), {id: r.id}).state, 'returned');
+  assert.equal(handJson(wt, r.id).passed, false);
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nleft behind\n');
+  refused('retry-boundary', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), /outside task 2's Write list/);
+}));
+
+test('pure unified tasks packet: Verify and Profile are read from the plan and the assignment pins verify uniformly', () => {
+  const text = UNIFIED_PLAN(), plan = parsePlan(text);
+  const one = tasksPacket({text, plan, tasks: [1], commit: 'c1', planFormat: 'unified-1'}, {sha1});
+  assert.equal(one.assignment.verify, 'command');
+  assert.equal(one.assignment.proof.command, 'test -f search.txt');
+  assert.equal(one.taskProfile.name, 'executor');
+  const two = tasksPacket({text, plan, tasks: [2], commit: 'c1', planFormat: 'unified-1'}, {sha1});
+  assert.equal(two.assignment.verify, 'observation');
+  assert.equal(two.assignment.proof.command, null);
+  assert.equal(two.assignment.proof.expected, 'the notes are accurate');
+  assert.equal(two.taskProfile.name, 'strong-architect');
+  assert.deepEqual(two.assignment.write, []);
 });
 
 test('pure packet split and size: short and long packets cut consistently and report their size', () => {

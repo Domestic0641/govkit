@@ -6,7 +6,7 @@ import {hv, firstLine} from './target-core.mjs';
 import {assignmentOf, pathIn} from './plan.mjs';
 import {usableSnapshot, draftOutcomes} from './deliver-core.mjs';
 import {escalateProfile} from './models-core.mjs';
-import {LOOP_OWNER, isLoopHand, LOOP_PROFILES} from './hand-core.mjs';
+import {isLoopHand} from './hand-core.mjs';
 
 export const LOOP_VERSION = 1;
 export const LOOP_MARKER = 'govkit loop started';
@@ -37,7 +37,7 @@ export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSes
     // carries the one to wake (executionPolicy().notify reads it).
     plannerSession,
     tasks: (tasks ?? []).map(t => typeof t === 'object' && t ? t : {n: t}).map(t => ({n: t.n, write: [...(t.write ?? [])], read: [...(t.read ?? [])],
-      profile: t.profile ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
+      profile: t.profile ?? null, verify: t.verify ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
     current: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
     host: {kind: null, id: null, pid: null},
   };
@@ -234,6 +234,8 @@ export function progress(loop) {
   if (out) return collect(loop, out);
   const next = st.tasks.find(t => t.state === 'pending');
   if (!next) {
+    const y = loop.policy?.yield?.();
+    if (y) return blockLoop(loop, y);
     st.state = 'finished'; st.current = null;
     if (loop.save().adopted) return stoppedStep(loop);
     notify(loop);
@@ -242,10 +244,19 @@ export function progress(loop) {
   return startTask(loop, next);
 }
 
-const PROFILE_DEFAULT = 'cheap-executor';
 const firstProfile = (loop, rec) => {
   if (loop.policy?.profileFor) { const p = loop.policy.profileFor(rec, 1); return p === undefined ? null : p; }
-  return LOOP_PROFILES.includes(rec.profile) ? rec.profile : PROFILE_DEFAULT;
+  return rec.profile ?? null;
+};
+// The policy sets the retry ceiling and escalation step, either as a number/function and function/false, or as a fixed cap for every attempt.
+const retryLimit = (loop, rec, profile) => {
+  const r = loop.policy?.retries;
+  return typeof r === 'function' ? (r.length >= 2 ? r(rec, profile) : r(profile)) : (r ?? 1);
+};
+const escalateFor = (loop, rec) => {
+  const e = loop.policy?.escalate;
+  if (e === false || e === null) return null;
+  return typeof e !== 'function' ? escalateProfile : profile => (e.length >= 2 ? e(rec, profile) : e(profile));
 };
 
 function startTask(loop, rec) {
@@ -271,10 +282,10 @@ function startTask(loop, rec) {
 // `govkit loop stop` and the end of a change take: a stop is either read here, before any worker exists, or written after the launch is recorded. A worker
 // wait and a proof are never held by the lock, so a long attempt never blocks a stop.
 export function dispatch(loop, n, opts = {}) {
-  return locked(loop.store, () => dispatchUnderLock(loop, n, {profile: PROFILE_DEFAULT, attempt: null, failure: null, diff: null, baseline: null, ...opts}));
+  return locked(loop.store, () => dispatchUnderLock(loop, n, {profile: null, attempt: null, failure: null, diff: null, baseline: null, ...opts}));
 }
 
-function dispatchUnderLock(loop, n, {profile = PROFILE_DEFAULT, attempt = null, failure = null, diff = null, baseline = null} = {}) {
+function dispatchUnderLock(loop, n, {profile = null, attempt = null, failure = null, diff = null, baseline = null} = {}) {
   const st = loop.state, rec = taskRec(st, n);
   if (!rec) return {ok: false, action: 'skipped', why: `task ${n} is not in this run`};
   if (rec.state === 'passed') return {ok: false, action: 'skipped', why: `task ${n} is already verified`};
@@ -398,7 +409,11 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   if (got?.hand) st.seen = [...new Set([...st.seen, got.hand])];
   st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, changed)])];
   st.current = null;
-  st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
+  if (st.tasks.every(t => t.state === 'passed')) {
+    const y = loop.policy?.yield?.();
+    if (y) return blockLoop(loop, y);
+    st.state = 'finished';
+  } else st.state = 'running';
   // A stop written after the post-proof read but before this final save is the run's end: it is never replaced by the pass this step proposed.
   if (loop.save().adopted) return stoppedStep(loop);
   return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof};
@@ -410,8 +425,7 @@ function failAttempt(loop, rec, at, {verdict = 'failed', output = null, hand = n
   at.signature = failureSignature(output);
   at.hand = hand ?? at.hand;
   const history = rec.attempts.map(a => ({profile: a.profile, verdict: a.verdict ?? 'failed', signature: a.signature ?? null}));
-  const d = decideAttempt({attempts: history, verdict, signature: at.signature, retries: loop.policy?.retries ?? 1,
-    escalate: loop.policy?.escalate === false ? null : (loop.policy?.escalate ?? escalateProfile)});
+  const d = decideAttempt({attempts: history, verdict, signature: at.signature, retries: retryLimit(loop, rec, at.profile), escalate: escalateFor(loop, rec)});
   if (d.action === 'accept') return accept(loop, rec, {got: {hand: at.hand}, changed: at.changed ?? []});
   if (d.action === 'stop') return blockLoop(loop, {task: rec.n, attempt: at.attempt, ...d.blocker, why: `${d.blocker.why}${output ? `: ${firstLine(output)}` : ''}`});
   let diff = null;
@@ -428,8 +442,7 @@ function resumeFailure(loop, rec) {
   const at = rec.attempts.at(-1);
   if (!at || at.state !== 'failed' || rec.retry) return null;
   const history = rec.attempts.map(a => ({profile: a.profile, verdict: a.verdict ?? 'failed', signature: a.signature ?? null}));
-  const d = decideAttempt({attempts: history, verdict: at.verdict ?? 'failed', signature: at.signature ?? null, retries: loop.policy?.retries ?? 1,
-    escalate: loop.policy?.escalate === false ? null : (loop.policy?.escalate ?? escalateProfile)});
+  const d = decideAttempt({attempts: history, verdict: at.verdict ?? 'failed', signature: at.signature ?? null, retries: retryLimit(loop, rec, at.profile), escalate: escalateFor(loop, rec)});
   if (d.action === 'stop' || d.action === 'accept') return blockLoop(loop, {task: rec.n, attempt: at.attempt, ...(d.blocker ?? {kind: 'escalated-failure', why: 'the recovered failure stands'})});
   rec.retry = {profile: d.profile ?? at.profile, attempt: at.attempt + 1, failure: boundedText(at.why, LOOP_TEXT_MAX), diff: null};
   return d;
@@ -442,7 +455,7 @@ function resumeFailure(loop, rec) {
 export function recoverLoop(loop, hands = [], closeWorker = () => ({})) {
   const st = loop.state;
   const report = {passed: [], returned: [], failed: [], out: [], kept: [], unknown: []};
-  const mine = (hands ?? []).filter(h => h && (h.owner === LOOP_OWNER || isLoopHand(h)) && h.loop?.run === st.run && h.loop?.task !== undefined);
+  const mine = (hands ?? []).filter(h => h && isLoopHand(h) && h.loop?.run === st.run && h.loop?.task !== undefined);
   const order = (h) => [Number(h.loop.attempt) || 0, String(h.started ?? '')];
   mine.sort((a, b) => { const [aa, as] = order(a), [bb, bs] = order(b); return aa - bb || (as < bs ? -1 : as > bs ? 1 : 0); });
   for (const h of mine) {
@@ -518,40 +531,4 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
     else if (r.action === 'unknown') { say(`unknown: ${r.blocker?.why ?? 'a launch cannot be read'}; the planner settles it`); break; }
   }
   return {state: loop.state.state, lines};
-}
-
-// ---- one task queue for the loop and the ordinary start
-// The tasks an execution run may take: the eligible prefix of that pending work, never the full plan's prefix. A delivered ineligible task before the
-// reopened one is no obstacle, while an outstanding ineligible task still stops the queue there, so the loop never runs past work the planner does itself.
-const eligiblePrefix = pending => {
-  const out = [];
-  for (const t of pending ?? []) {
-    if (!t.mechanical?.eligible) break;
-    const a = assignmentOf(t, {actions: t.actions});
-    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null});
-  }
-  return out;
-};
-export {eligiblePrefix};
-// What a start or `next` recommends the loop: only work whose every remaining task is eligible. A later task the planner does itself is gathered by the
-// direct hand, not by the mechanical loop, so a mixed plan keeps its approved shape.
-export const loopQueueOf = pending => pending.length && pending.every(t => t.mechanical?.eligible) ? eligiblePrefix(pending) : [];
-
-// ---- the read-only example policy: an evidence check that runs nothing and escalates nothing
-// The same engine carries work that is not execution: it takes the units a caller names, reads each returned evidence entry, and stops there. It
-// runs no command as a proof, sets no execution timeout and never escalates, so the one contract is shown on two different kinds of work.
-export const READ_ONLY_PROFILES = ['cheap-executor', 'executor'];
-export function readOnlyPolicy({tasks = [], file = null, notify = null, notifyText: text = null} = {}) {
-  return {
-    mode: 'read-only',
-    tasks: () => tasks.map(t => (typeof t === 'object' && t ? {...t} : {n: t})),
-    profileFor: () => null,
-    retries: 0,
-    escalate: false,
-    limits: {wait: null, proof: null},
-    proof: () => ({ok: true, verdict: 'observation', boundedOutput: '', command: null}),
-    file: file ?? (() => ({ok: true, skipped: true, why: 'a read-only check files nothing'})),
-    notify: notify ?? (() => ({ok: true})),
-    notifyText: text ?? notifyText,
-  };
 }

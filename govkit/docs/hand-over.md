@@ -340,8 +340,8 @@ how long the card is). It prints nothing when no worker is out.
   back and no result is filed that it has not seen: a watcher or a worker
   that filed would be a second writer on those drafts.
 - **Who owns a hand-over that is out:** the session that made it (except a
-  loop-dispatched worker, which the loop owns; see "The mechanical execution
-  loop" below). When
+  loop-dispatched worker, which the loop owns; see "The execution loop"
+  below). When
   that session is closed or gone, which the host can tell, the session that
   next runs a kit command for the change takes the hand-over as its own,
   files the result, has the wake-ups set for itself and says so first. A
@@ -492,13 +492,14 @@ evidence.
 - **No close or no stop:** a filed worker's session stays as it is, and
   `govkit hand stop` is refused and changes nothing.
 
-## The mechanical execution loop
+## The execution loop
 
-For maintainers and future kit planners. `capabilities/sessions.md` sets the
-requirement that mechanical execution runs as a visible background task and
-wakes the planner only at boundaries; this section records the constraints and
-contracts that shaped the code (`bin/lib/loop.mjs`, `bin/lib/hand.mjs`,
-`bin/lib/launch.mjs`).
+For maintainers and operators. `capabilities/execution.md` and
+`capabilities/sessions.md` require every worker task (`Where: a worker`) to
+run serially through one code-owned execution loop as a visible background
+task that wakes the planner only at boundaries; this section records the
+constraints and contracts that shaped the code (`bin/lib/loop.mjs`,
+`bin/lib/loop-core.mjs`, `bin/lib/hand.mjs`, `bin/lib/launch.mjs`).
 
 - **Rejected:** running the loop synchronously inside a blocking `govkit hand`
   command during the planner's turn. That would keep the planner's turn open
@@ -547,27 +548,37 @@ A worker dispatched by the loop carries the loop's own identity (`owner:
 - **Ownership guards stay intact for other hands.** The loop's own commands may
   act on a loop-owned hand from wherever the loop runs; outside-session and
   other-session guards remain unchanged for every non-loop hand-over.
-- **Proof in code before filing.** Taking in a loop-owned hand validates the
-  return and hands it back to the loop (`awaitingFiling`) without appending it
-  to the change's evidence draft. The loop checks the task's Write boundary and
-  runs the task's approved proof in code against the uncommitted worktree; only
-  after the proof passes does it file the one settled evidence entry, with
-  `route: pending`, so internal loop attempts never clutter the drafts or
+- **Verification in code before filing.** Taking in a loop-owned hand validates
+  the return and hands it back to the loop (`awaitingFiling`) without appending
+  it to the change's evidence draft. For every worker task the loop checks the
+  pre-launch snapshot and pinned `Write` boundary (`Write: none` rejects any
+  file edit) and verifies by the task's `Verify:` mode: `command` runs the
+  pinned `Proof` command against the uncommitted worktree (`worktreeProof`);
+  `structural` checks boundary and evidence plus any named structural command
+  (or kit text limits when kit text is touched here); `observation` checks
+  boundary and evidence and leaves semantic judgment to delivery review. Only
+  after verification passes does the loop file the one settled evidence entry,
+  with `route: pending`, so internal loop attempts never clutter the drafts or
   inflate the round counter since the owner's last answer.
-- **Minimal packet and escalation ceiling.** A loop-dispatched task receives
-  only its own scope, its pinned terms (Write/Read lists, approved proof and
-  approved actions), and on a retry only bounded failure output and the current
-  diff; the full plan, ledger and earlier conversation are omitted. The loop
-  dispatches only on `cheap-executor` and `executor`: at most one automatic
-  retry on the same profile (skipped if the same failure repeats), then at most
-  one automatic escalation to `executor`, and never above it.
+- **Minimal packet and profile-bounded cold retries.** Every worker task runs
+  alone on its own profile with its pinned terms (`Write`/`Read` lists, `Verify`
+  mode, approved proof and approved actions), and on a cold retry only bounded
+  failure output and the current diff; the full plan, ledger and earlier
+  conversation are omitted. Automatic cold retries and escalation are bounded by
+  profile and mode: `cheap-executor` on `Verify: command` gets at most one cold
+  retry on `cheap-executor` and then at most one escalation to `executor`;
+  `executor` on `Verify: command` gets at most one cold retry on `executor` and
+  no escalation; `normal-planner` and `strong-architect`, `structural` and
+  `observation` failures, timeouts, and repeated identical failures take zero
+  automatic retries and stop straight to the planner.
 
 ### Single queued planner wake
 
 Routine task passes, retries and escalations inside a run wake nobody. The loop
-wakes the planner only when the run reaches a boundary: all eligible tasks
-passed (`finished`), a blocker stopped the run (`blocked`), or an unverified
-launch requires the planner to inspect it (`unknown`).
+wakes the planner only when the run reaches a boundary: all pending worker
+tasks passed or the next pending task is `Where: here` (`finished`), a blocker
+stopped the run (`blocked`), or an unverified launch requires the planner to
+inspect it (`unknown`).
 
 - **Queued, non-blocking delivery.** The wake uses the launcher's `notify`
   operation (`paseo send <session> --behavior queue --no-wait`). `--behavior
@@ -1023,8 +1034,8 @@ written on every route, whatever the plan says. A reviewer line that says
 
 One screen: each capability with its number of live requirements; the
 wanted items, with their state; each open plan, its items, what is next and
-its cost; each worker handed out, its unit and state; and any mechanical
-execution loop for a plan, with its state and host. It runs the check
+its cost; each worker handed out, its unit and state; and any execution
+loop for a plan, with its state and host. It runs the check
 first, for every change.
 
 ## Not carried

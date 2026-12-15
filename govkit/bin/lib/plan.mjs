@@ -1,5 +1,4 @@
-// Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; they read no file
-// and run no git. Nothing here throws on odd input: what is missing comes back as '', [] or null, and the checks say so.
+// Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
 import {PROFILES} from './profiles.mjs';
 
@@ -15,15 +14,13 @@ export const LEVELS = ['check', 'review', 'challenge'];
 // What the four depths of the first version of the rule read as: Verification is a check, Focused a review, Deep and Adversarial a challenge.
 const OLD_LEVEL = {verification: 'check', focused: 'review', deep: 'challenge', adversarial: 'challenge'};
 // A step of the plan-review card belongs to the level its label begins with (`check-…`, `review-…`, `challenge-…`); any other step belongs to every level.
-// A card is printed to a level with the steps of that level and of those below it.
 export const inLevel = (label, level) => { const at = LEVELS.findIndex(l => String(label).startsWith(`${l}-`)); return at < 0 || at <= LEVELS.indexOf(level); };
 // The level a plan sets, '' when it sets none.
 export const levelOf = plan => plan?.review?.level ?? '';
 // The level of a plan's text: check, review or challenge. A plan that sets none is read as review: the safer of the two that are not the lightest.
 // A plan with ratings has the level its ratings give (`follows`: challenge for an open problem, review otherwise); the simple path, which has no plan review, reads as review.
 export const planLevel = text => { const p = parsePlan(text); return p.ratings?.present ? follows(p).planReview.level ?? 'review' : levelOf(p) || 'review'; };
-// The plan text without its Review and Why lines, and without its Risk, Openness, Reach and Path lines (each with the indented lines that run on from it).
-// The owner may change the level or a rating at any stop (govkit level), and that is not a change of the Meaning they approved.
+// The plan text without its Review, Why, Risk, Openness, Reach and Path lines (with indented continuations); rating changes are not Meaning changes.
 export function withoutLevel(text) {
   const lines = String(text ?? '').split('\n'), end = lines.findIndex(l => /^## /.test(l)), out = [];
   let why = false, rating = false;
@@ -38,8 +35,7 @@ export function withoutLevel(text) {
   });
   return out.join('\n');
 }
-// Drop `## <heading>` sections whose heading is one of `labels` (matched case-insensitively), leaving the rest as written.
-// Blank lines left doubled by a removed section are collapsed so that adding, removing or rewriting one leaves the same text.
+// Drop `## <heading>` sections whose heading is one of `labels` (case-insensitively); doubled blank lines are collapsed.
 const withoutSections = (text, labels) => {
   const lines = String(text ?? '').split('\n'), out = [];
   let skip = false;
@@ -50,11 +46,10 @@ const withoutSections = (text, labels) => {
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
 };
-// The implementation listings of a plan's Meaning: file lists and proof rows that may change during execution without moving what the owner approved.
 const LISTING_SECTIONS = [/^parts affected$/i, /^kit text proof$/i];
 // The Meaning as it is compared with its approval: without the Review and Why lines, the rating lines and the implementation listings.
 export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutSections(withoutLevel(m), LISTING_SECTIONS); };
-// A line diff of two texts (blank lines left out): -  and + lines in order, and how much changed against how long the longer text is.
+// A line diff of two texts (blank lines left out): - and + lines in order, and changed against the longer length.
 export function lineDiff(a, b) {
   const x = String(a ?? '').split('\n').filter(l => l.trim()), y = String(b ?? '').split('\n').filter(l => l.trim()), m = x.length, n = y.length;
   const L = Array.from({length: m + 1}, () => new Array(n + 1).fill(0)), out = [];
@@ -71,8 +66,7 @@ export function lineDiff(a, b) {
 // ---- small helpers
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const startsNone = s => /^["“‘']?none\b/i.test(String(s ?? '').trim());
-// Strips one pair of backticks round a whole text. Inside a part (not a whole line) it only strips a pair with no
-// backtick between, so a quoted line that holds code is left alone.
+// Strips one pair of backticks round a whole text; inside a part it strips only a pair with no backtick between.
 function unquote(s, whole = false) {
   s = String(s ?? '').trim();
   if (s.length >= 2 && s.startsWith('`') && s.endsWith('`')) {
@@ -81,15 +75,13 @@ function unquote(s, whole = false) {
   }
   return s;
 }
-// The placeholders of a template: every innermost `<…>` span, whitespace collapsed (one can run over a line break), unique.
-// Only the template's own spans count, so that `a < b`, `Map<string, number>` or `<details>` in a filled text are not problems.
+// The placeholders of a template: every innermost `<…>` span, whitespace collapsed, unique; only the template's own spans count.
 // A template's instruction lines (`> `) are for the writer and are never part of what is written.
 export const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
 // The summary a task's evidence entry starts with: its number and title, with any angle brackets of the title left out (they would read as a placeholder).
 export const taskSummary = (n, title) => `task ${n}: ${String(title ?? '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()}`;
 export const placeholdersOf = templateText => [...new Set(collapse(templateText).match(/<[^<>]+>/g) ?? [])];
-// The first span of `list` found in a text. A short span (under 12 characters, like `<n>` or `<id>`) is also used as ordinary
-// notation inside code, so it counts only outside backtick code spans; a long one counts anywhere. No list: nothing is checked.
+// The first span of `list` found in a text: short spans count only outside backtick code, long ones anywhere; no list checks nothing.
 export function placeholderIn(text, list) {
   if (!list?.length) return null;
   const full = collapse(text), outside = full.replace(/`[^`]*`/g, ' ');
@@ -123,8 +115,7 @@ function subItems(value) {
   return {head: collapse(head.join(' ')), items: items.map(collapse)};
 }
 
-// A dependency is the id leading each sub-line (or the value when it has no sub-line), as `<id>: reason` or `\`<id>\`: reason`;
-// backticked words in a reason are not dependencies.
+// A dependency is the id leading each sub-line (or the value with none), as `<id>: reason`; backticked words are not dependencies.
 function dependsTokens(value) {
   const {head, items} = subItems(value), lead = t => /^`([^`]+)`/.exec(t)?.[1].trim() ?? /^([^\s:`]+):(?:\s|$)/.exec(t)?.[1];
   return (items.length ? items.map(lead) : [lead(head)]).filter(t => t && NAME.test(t));
@@ -132,8 +123,7 @@ function dependsTokens(value) {
 
 // ---- requirements files and requirement blocks
 // A requirements file is `# <capability>`, `## Requirements`, then `### Requirement: <name> (R<n>)` blocks (a removed one adds
-// `(removed)`). A block holds one sentence, `#### Scenario: <name>` parts and the `(plan `<name>`)` mark. In an item the same block is
-// `#### Requirement: <name>` (with `(R<n>)` for a change or a remove) and its scenarios are `#####`.
+// `(removed)`) with one sentence, `#### Scenario:` parts and the `(plan)` mark; in an item the level shifts one deeper.
 const REQ_HEAD = /^### Requirement:[ \t]*(.*?)[ \t]+\(R(\d+)\)(?:[ \t]+\((removed)\))?[ \t]*$/;
 const SCEN_HEAD = /^#{4,5} Scenario:[ \t]*(.*?)\s*$/;
 // A scenario is {name, when: [...], then: [...], text}: the lines `- WHEN …` and `- THEN …` under its heading.
@@ -485,10 +475,8 @@ export function planPart(text, heading) {
   const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
   return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
 }
-// The table of "How each scenario is shown": `head` its header and separator lines, `rows` {item, requirement, scenario, text, confirmedBy, raw} for each
-// row of five cells (the scenario is a number or a name; a plan from before the fifth column has four, and an empty confirmedBy), `bad` the rows with another number of cells.
-// The Kit text proof: a table of File, Change (add or remove), Sentence, Place, Why; or "not applicable: <why>". `rows` hold each row's cells (a file in backticks is read
-// without them, `\|` stays in the sentence), `bad` the rows with another number of cells.
+// "How each scenario is shown": `head`, `rows` {item, requirement, scenario, text, confirmedBy, raw}, `bad` non-five-cell rows.
+// "Kit text proof": rows of File, Change, Sentence, Place, Why (backticks stripped from the file), or "not applicable: <why>".
 function parseKitProof(text) {
   const t = String(text ?? '').trim(), rows = [], bad = [];
   for (const l of t.split('\n')) {
@@ -514,8 +502,7 @@ function parseShown(text) {
 }
 // The bullets at column 0 of a section, each with its continuation lines joined on.
 const topBullets = text => { const out = []; for (const l of String(text ?? '').split('\n')) { if (/^- /.test(l)) out.push(l.slice(2)); else if (out.length && l.trim() && !/^#{1,6} /.test(l)) out[out.length - 1] += ` ${l.trim()}`; } return out.map(collapse); };
-// "Risks and assumptions": bullets `Assumes: <…> (checked: <how> | not checked)` and `Risk: <…> → <what limits the damage>`, or "none" with a reason.
-// `bad` holds a line for each bullet that is neither.
+// "Risks and assumptions": Assumes/Risk bullets or "none" with a reason; `bad` holds each bullet that is neither.
 function parseRisks(text) {
   const none = parseNoneSection(text), assumptions = [], risks = [], bad = [];
   if (!none.none) for (const b of topBullets(text)) {
@@ -543,13 +530,12 @@ function parseStep(line) {
   const f = FILE_PART.exec(rest);
   return {n: Number(m[1]), m: Number(m[2]), file: f && PATH.test(f[3]) ? f[3].replace(/^\.\//, '') : null, isNew: !!(f && (f[1] || f[2])), noFile: false, text: f ? f[4].trim() : rest};
 }
-const TASK_LABEL = /^(Realizes|Write|Read|Actions|Proof|Mechanical|Where|Profile):[ \t]*(.*)$/;
-// The task format a new plan is written in, and the mark a start records for it (action.mjs). A plan whose start holds none was
-// written in the old shape, and is read as before; a new plan is never read that way because of a missing line.
-export const PLAN_FORMAT = 'atomic-1';
-// The paths a task may edit (Write) and files it may read (Read): each entry is a path in backticks, `new:` marking the one it makes,
-// or the word "none". A path that is not exact (a glob or a path outside the repository) is kept as it was written, so that
-// the check refuses it rather than a parse quietly widening what a worker may edit.
+const TASK_LABEL = /^(Realizes|Write|Read|Actions|Proof|Mechanical|Verify|Where|Profile):[ \t]*(.*)$/;
+// The task format new plans use, and the mark a start records; atomic-1 stays readable as legacy.
+export const PLAN_FORMAT = 'unified-1';
+export const PLAN_FORMATS = [PLAN_FORMAT, 'atomic-1'];
+export const isPlanFormat = f => PLAN_FORMATS.includes(f);
+// Write/Read entries: a backticked path, `new:` marking a new one, or "none"; an inexact path is kept as written so the check refuses it.
 const pathEntries = text => [...String(text ?? '').matchAll(/`([^`]+)`/g)].map(m => {
   const raw = m[1].trim(), isNew = /^new:\s*/i.test(raw);
   return {path: raw.replace(/^new:\s*/i, '').trim(), isNew, raw};
@@ -563,6 +549,11 @@ function parseMechanical(text) {
   if (m) return {eligible: false, reason: m[1].trim()};
   return null;
 }
+const VERIFY_MODES = ['command', 'structural', 'observation'];
+function parseVerify(text) {
+  const m = /^`?([a-z]+)`?$/i.exec(collapse(text));
+  return m && VERIFY_MODES.includes(m[1].toLowerCase()) ? m[1].toLowerCase() : null;
+}
 // A task's Proof line as the one command it runs and what that command should show: the first span in backticks and the rest.
 function parseProof(text) {
   const t = String(text ?? '').trim(), spans = [...t.matchAll(/`([^`]+)`/g)];
@@ -570,23 +561,22 @@ function parseProof(text) {
   const first = spans[0];
   return {command: first[1].trim(), expected: collapse(`${t.slice(0, first.index)} ${t.slice(first.index + first[0].length)}`), spans: spans.length};
 }
-// The fixed fields of a task's assignment, the same ones a hand pins and a return is checked against: no other field is compared, so
-// pinning and freshness cannot drift apart. `actions` are the task's approved actions that need a yes.
+// The fixed fields of a task's assignment: pinned and compared as one projection. `actions` are its approved actions that need a yes.
 export function assignmentOf(task, {actions = []} = {}) {
   const t = task ?? {}, paths = v => (Array.isArray(v) ? v.map(x => (x && typeof x === 'object' ? x.path : x)) : []);
-  const m = t.mechanical;
+  const m = t.mechanical, v = t.verify || (m ? (m.eligible || t.proofCommand ? 'command' : 'observation') : null);
   return {
     task: t.n,
     title: t.title ?? '',
     write: paths(t.write),
     read: paths(t.readPaths ?? t.read),
     mechanical: m ? (m.eligible ? 'eligible' : `ineligible: ${m.reason}`) : null,
+    verify: v,
     proof: {command: t.proofCommand || null, expected: t.proofExpected || null},
     actions: [...(actions ?? [])],
   };
 }
-// A task block: its labelled lines (a line with no label goes on the one before it, up to a blank line or a bullet) and its steps.
-// A task's `Profile: <name>: <reason>` line as {name, reason}, or null when the task has none. The names are checked by the plan check against PROFILES (profiles.mjs).
+// A task's `Profile: <name>: <reason>` line as {name, reason}, or null; names are checked against PROFILES (profiles.mjs).
 function parseProfileLine(text) {
   const t = String(text ?? '').trim();
   if (!t) return null;
@@ -604,13 +594,12 @@ function parseTask(b) {
     else if (cur) cur.push(l.trim());
   }
   const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n'), readText = (labels.read ?? []).join('\n');
-  const writeText = (labels.write ?? []).join('\n'), mechanicalText = (labels.mechanical ?? []).join(' ');
-  const fresh = 'write' in labels || 'mechanical' in labels, proof = parseProof((labels.proof ?? []).join('\n'));
-  // Read stays the text it was written in for the checks, reports and deliveries that read it as prose (checkPlanRefs, the changed-files
-  // view, the delivery's file comparison); the exact paths it names live beside it, used only by the new format's validator and assignment.
+  const writeText = (labels.write ?? []).join('\n'), mechanicalText = (labels.mechanical ?? []).join(' '), verifyText = (labels.verify ?? []).join(' '), verify = parseVerify(verifyText);
+  const fresh = 'write' in labels || 'mechanical' in labels || 'verify' in labels, proof = parseProof((labels.proof ?? []).join('\n'));
+  // Read keeps its text for prose consumers; the exact paths live beside it for the new format's checks and assignment.
   return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'),
     read: readText, readText, readPaths: fresh ? pathEntries(readText) : null, write: fresh ? pathEntries(writeText) : undefined, writeText,
-    mechanical: parseMechanical(mechanicalText), mechanicalText, fresh,
+    mechanical: parseMechanical(mechanicalText), mechanicalText, verify, verifyText, hasVerify: 'verify' in labels, fresh,
     actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'), proofCommand: proof.command, proofExpected: proof.expected, proofSpans: proof.spans,
     where: (labels.where ?? []).join('\n'), profile: parseProfileLine((labels.profile ?? []).join(' ')), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
@@ -619,9 +608,8 @@ const actionsOfTask = text => startsNone(text) ? [] : String(text ?? '').split(/
 // The actions of the Meaning's section "Actions that need a yes": one for each bullet; "none" (with its reason), or no section, is no action.
 const actionsOfMeaning = text => parseNoneSection(text).none ? [] : topBullets(text);
 const NO_SHOWN = {head: [], rows: [], bad: []};
-// "Parts affected": a bullet for each part, with its path(s) in backticks (a folder ends in `/`; `new:` marks a part the work creates); the last bullet names the evidence read and is no part.
-// {parts: [{path, folder, isNew}], bullets}
-// A path word in Parts affected: a PATH-shaped file or folder, or a folder ending in `/`.
+// "Parts affected": a bullet per part with its path(s) in backticks (folder ends in `/`, `new:` marks a new part); last bullet is evidence.
+// {parts: [{path, folder, isNew}], bullets}; a path word is PATH-shaped, or a folder ending in `/`.
 const partWord = w => {
   const path = w.replace(/^\.\//, '');
   if (path.endsWith('/')) return /^[\w.@-]+(?:\/[\w.@-]+)*\/$/.test(path);
@@ -643,9 +631,7 @@ function parseParts(text) {
 }
 // A file lies inside a listed part when it is that path or below it.
 export const inParts = (file, parts) => (parts ?? []).some(p => file === p.path || file.startsWith(`${p.path}/`));
-// The Review line and its Why, from the lines above the Meaning's first heading: {level, why, line, legacy}. Two older forms are read for history:
-// the four-depth line `Review: plan <depth> · delivery <depth>` (legacy 'depths'; the plan's depth is the level) and `Independent review: yes | no: <reason>`
-// (legacy 'yes' is a review, 'no' a check; 'bad' is neither).
+// The Review line and its Why: {level, why, line, legacy}. Older forms: four-depth plan/delivery, and yes/no (yes review, no check).
 function parseReview(head) {
   const at = re => re.exec(head)?.[1], line = collapse(at(/^Review:[ \t]*(.*?)[ \t]*$/m) ?? '');
   const why = collapse((/^Why:[ \t]*([^\n]*(?:\n(?![ \t]*\n)[^\n]*)*)/m.exec(head)?.[1] ?? ''));
@@ -669,8 +655,7 @@ function parseRating(head, label) {
   const line = collapse(m[1]), r = /^([^\s:·;,()]*)[ \t]*(\(first guess\))?[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
   return {line, rating: r[1].toLowerCase(), reason: r[3].trim(), guess: Boolean(r[2])};
 }
-// The Path line: {line, simple, words, inPlace, check}; `Path: simple: <the owner's words>` is the owner's word that the work takes the simple path;
-// `Path: in place: <the look or command that will show the edit right>` is the mark of simple work done in place by the session the owner talks to.
+// The Path line: {line, simple, words, inPlace, check}; simple records the owner's word, in place records the look that shows it right.
 function parsePath(head) {
   const line = collapse(/^Path:[ \t]*([^\n]*(?:\n[ \t]+\S[^\n]*)*)/m.exec(head)?.[1] ?? '');
   const place = /^in[ \t-]+place\b[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
@@ -683,13 +668,11 @@ function parseRatings(head) {
   const out = {risk: parseRating(head, 'Risk'), openness: parseRating(head, 'Openness'), reach: parseRating(head, 'Reach'), path: parsePath(head)};
   return {...out, present: FACTORS.some(f => out[f].line !== '')};
 }
-// `in-place`: simple work done in place; `ask-first`: work beyond simple whose owner is asked before the plan review (openness middle or high, or no ratings);
-// `review-first`: work beyond simple with openness low, whose plan is reviewed before the owner is asked.
+// Ways: in-place, simple, ask-first (asked before plan review), review-first (reviewed before the owner is asked).
 export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'kit-text', 'in-place', 'ask-first', 'review-first', 'findings'];
 // The four ways a piece of work goes, from its ratings and its mark: the first two are the simple path, the last two beyond it.
 export const WAYS = ['in-place', 'simple', 'ask-first', 'review-first'];
-// Whether a step or a template section with this `When:` condition is due: it has none, the plan has no ratings (holds is null), or the condition holds.
-// A condition may name two with `or` ("beyond or requirement-text"): the step or section is due when either holds.
+// Whether a `When:` condition is due: no condition, no ratings (holds is null), or the condition holds; `or` names two alternatives.
 export const isDue = (when, holds) => !when || !holds || String(when).split(/\s+or\s+/).some(w => holds[w.trim()] === true);
 export const conditionOk = when => String(when ?? '').split(/\s+or\s+/).every(w => CONDITIONS.includes(w.trim()));
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
@@ -806,10 +789,8 @@ function pathProblem(path, write) {
   if (!safePath(path) || (!path.endsWith('/') && !PATH.test(path))) return 'is not an exact repository path, relative to the top folder';
   return '';
 }
-// The problems of a task in the new format, one line each: its exact Write and Read lists, its eligibility, and for an eligible task
-// the worker on `cheap-executor` and one command with its expected result. A list entry is never normalized away: a path that is not
-// exact, a duplicate or a file on both lists is refused, so no check silently widens what a worker may edit.
-function atomicTaskProblems(t, who) {
+// Exact Write/Read lists and the step edit boundary of a task in a new format. A list entry is never normalized away.
+function taskBoundaryProblems(t, who) {
   const out = [], list = (label, raw, entries) => {
     if (!String(raw ?? '').trim()) { out.push(`${who}: ${label} is missing or empty; list each exact file in backticks, or write "none"`); return []; }
     // "none" empties the list only as the word alone: a path or any other text after it is refused, never read as an empty list.
@@ -833,20 +814,37 @@ function atomicTaskProblems(t, who) {
     if (write.includes(root) || read.includes(root) || write.some(q => q !== p && pathIn(q, [p])))
       out.push(`${who}: Write folder "${p}" overlaps another Write or Read entry`);
   }
-  const m = t.mechanical;
+  for (const s of t.steps ?? []) if (s.file && !pathIn(s.file, write)) out.push(`${who}: step ${s.n}.${s.m} edits ${s.file}, which is not on its Write list`);
+  return out;
+}
+// The legacy atomic-1 eligibility gate: Mechanical, cheap-executor and a worker when eligible, and one proof command.
+function atomicTaskProblems(t, who) {
+  const out = taskBoundaryProblems(t, who), m = t.mechanical, command = String(t.proofCommand ?? '').trim(), expected = String(t.proofExpected ?? '').trim();
   if (!String(t.mechanicalText ?? '').trim()) out.push(`${who}: Mechanical is missing or empty; write "eligible", or "ineligible: <why>"`);
   else if (!m) out.push(`${who}: Mechanical is neither "eligible" nor "ineligible: <why>"`);
   else if (!m.eligible && !m.reason) out.push(`${who}: Mechanical is ineligible with no reason; write "ineligible: <why it needs judgment or final wording>"`);
-  // Every step that names a file must fit the edit boundary. A task that edits nothing ("Write: none") has none, so a file step
-  // against it is refused too, never passed because the list it would be checked against is empty.
-  for (const s of t.steps ?? []) if (s.file && !pathIn(s.file, write)) out.push(`${who}: step ${s.n}.${s.m} edits ${s.file}, which is not on its Write list`);
   if (m?.eligible) {
     if (t.profile?.name !== 'cheap-executor') out.push(`${who}: an eligible task is handed to the cheap-executor profile; write "Profile: cheap-executor: <why>"`);
     if (!String(t.where ?? '').trim() || /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: an eligible task is handed to a worker; write "Where: a worker"`);
-    const command = String(t.proofCommand ?? '').trim(), expected = String(t.proofExpected ?? '').trim();
     if (!command) out.push(`${who}: Proof of an eligible task gives no command; write \`<one command>\` <what it should show>`);
     else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of an eligible task holds more than one command; write one command and its expected result`);
     else if (!expected) out.push(`${who}: Proof of an eligible task gives no expected result; say what the command should show`);
+  }
+  return out;
+}
+// A unified-1 task: Verify chooses how Proof is checked; command needs a backticked command and result, structural accepts one or "none", observation takes a description.
+function unifiedTaskProblems(t, who) {
+  const out = taskBoundaryProblems(t, who), vt = String(t.verifyText ?? '').trim(), mode = t.verify, command = String(t.proofCommand ?? '').trim(), expected = String(t.proofExpected ?? '').trim(), proof = String(t.proof ?? '').trim();
+  if (!vt) { out.push(`${who}: Verify is missing or empty; write one of ${VERIFY_MODES.join(', ')}`); return out; }
+  if (!mode) { out.push(`${who}: Verify is "${quote(vt)}"; it is one of ${VERIFY_MODES.join(', ')}`); return out; }
+  if (mode === 'observation') {
+    if (!proof) out.push(`${who}: Proof of an observation task gives no review description; say what the reviewer checks`);
+  } else if (mode === 'structural' && startsNone(proof)) {
+    // "none" is a valid structural proof: the boundary and evidence check is the verification.
+  } else {
+    if (!command) out.push(`${who}: Proof of a ${mode} task gives no backticked ${mode === 'structural' ? 'structural/limit command or "none"' : 'command'}`);
+    else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of a ${mode} task holds more than one command; write one command and its expected result`);
+    else if (!expected) out.push(`${who}: Proof of a ${mode} task gives no expected result; say what the command should show`);
   }
   return out;
 }
@@ -856,9 +854,8 @@ function atomicTaskProblems(t, who) {
 // given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
 export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
-  // The format a plan's tasks are held to: the one its start recorded (`format`), else, where the caller recorded none, whether the
-  // plan itself carries a new-shape label. A plan from before the format has neither, and keeps the checks it always had.
-  const atomic = format !== undefined ? format === PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh);
+  // The format a plan's tasks are held to: the one its start recorded (`format`), else the label its tasks carry. Pre-format plans keep old checks.
+  const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify) ? PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh) ? 'atomic-1' : null) : null;
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
   hasPlaceholder("the plan's name", p.name, out, placeholders);
@@ -971,7 +968,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     });
     // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
     if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
-    if (atomic && (format !== undefined || t.fresh)) out.push(...atomicTaskProblems(t, who));
+    if (fmt && (format !== undefined || t.fresh)) out.push(...(fmt === PLAN_FORMAT && (t.hasVerify || !t.mechanical) ? unifiedTaskProblems(t, who) : atomicTaskProblems(t, who)));
     hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
@@ -1215,7 +1212,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, wasThere = ()
   const out = [], tasks = plan?.tasks ?? [];
   if (!tasks.length) return out;
   // The command supplies the repository type observations. A task that reads nothing says "none". A plan from before the format keeps the rules it always had, below.
-  const atomic = format !== undefined ? format === PLAN_FORMAT : tasks.some(t => t.fresh);
+  const fmt = isPlanFormat(format) ? format : format === undefined ? (tasks.some(t => t.hasVerify) ? PLAN_FORMAT : tasks.some(t => t.fresh) ? 'atomic-1' : null) : null, atomic = Boolean(fmt);
   const named = new Set(), realized = new Set(tasks.flatMap(t => realizesOf(t.realizes)));
   for (const s of scenariosOf(items, [...new Set(plan.items ?? [])])) {
     const key = `${s.item} · ${s.requirement}`;

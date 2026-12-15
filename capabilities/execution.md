@@ -69,33 +69,26 @@ Workers return evidence to the planner directly or through the mechanical loop w
 
 (plan `mechanical-execution-loop`)
 
-### Requirement: Eligible tasks run through a serial, code-owned execution loop (R7)
-Eligible tasks are dispatched serially by deterministic code with minimal context, mechanical write-boundary and proof checks, bounded retry and one-step executor escalation, and clean stops on genuine blockers.
+### Requirement: Worker tasks run through a serial, code-owned execution loop (R7)
+All worker tasks (`Where: a worker`) are dispatched serially as isolated single-task units by deterministic code, with uniform pre-launch snapshots, write-boundary enforcement, explicit verification modes, and profile-bounded cold retries.
 
-#### Scenario: Minimal task packet sent to worker
-- WHEN the loop dispatches an eligible task to a worker
-- THEN the worker receives only that task's scope, allowed edit files, read files, and approved proof command, and not the full plan, ledger, or conversation history
+#### Scenario: Dispatching a worker task
+- WHEN the loop dispatches a worker task
+- THEN code captures a pre-launch index and worktree snapshot, pins the task's assignment terms (`Write`, `Read`, profile, and verification mode), and sends a minimal single-task packet with no multi-task batching
+- THEN a task with `Write: none` is enforced as read-only
 
-#### Scenario: Code verifies write boundary and runs proof
-- WHEN a worker finishes an attempt
-- THEN code checks that only allowed files were modified or created and runs the task's approved proof command itself, never accepting the worker's claim alone
+#### Scenario: Verifying a worker task return
+- WHEN a worker finishes a task attempt
+- THEN code checks the returned diff against the pre-launch snapshot and pinned `Write` boundary before accepting the result
+- THEN for `command` verification, code runs the pinned proof command itself rather than trusting the worker's claim; for `structural` or `observation` verification, code runs boundary and schema/limit checks and leaves semantic quality to delivery review
 
-#### Scenario: Bounded retry and one-step executor escalation
-- WHEN the proof command fails on an in-scope change by a cheap executor
-- THEN the loop records the attempt and runs at most one automatic retry with only the bounded failure output and current diff, keeping the proof command fixed
-- THEN if the cheap executor is still blocked or fails in scope, the loop escalates automatically by one step to the standard executor profile for a bounded attempt
+#### Scenario: Profile-bounded cold retries and escalation
+- WHEN a worker task fails verification
+- THEN retry and escalation ceilings follow the task's profile and verification mode, using cold retries with a compact bounded failure-and-diff envelope
+- THEN expensive judgment or architect profiles (`normal-planner`, `strong-architect`) take zero automatic retries and stop straight to the planner; timeouts and repeated identical failures also stop immediately
 
-#### Scenario: Stop and escalate on genuine blockers
-- WHEN the escalated attempt fails, the same failure repeats, an out-of-scope file is touched, the workspace is dirty, a timeout occurs, or the worker reports a spec or authority blocker
-- THEN the loop stops without advancing to the next task, preserves the failed state for diagnosis, and escalates one clear blocker to the planning agent
+#### Scenario: Yielding to the planner
+- WHEN the next pending task is marked `Where: here`, or a worker task blocks, or all worker tasks finish
+- THEN the loop stops cleanly, records its state for recovery, and wakes the planner
 
-#### Scenario: Recovering a recorded attempt
-- WHEN the loop restarts or receives a duplicate, malformed or mismatched result
-- THEN it reconciles the assignment and saved attempts before advancing, rejects invalid results with specific reasons, and neither loses progress nor repeats verified work on unchanged inputs
-- THEN routine corrections stay within the approved retry limits and failures never silently become passes
-
-#### Scenario: Two different kinds of work
-- WHEN the execution loop is verified before research is implemented
-- THEN the same dispatch, result validation, progress, recovery and notification mechanics can carry a read-only example with evidence checks instead of command proofs, without applying execution timeouts or model escalation to research
-
-(plan `mechanical-execution-loop`)
+(plan `unified-execution-loop`)

@@ -9,9 +9,11 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {engine, memoryStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
-  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+  dirtyBlocker, writeBoundary, failureSignature, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
 import {fileStore, loopHostState} from '../../govkit/bin/lib/loop-host.mjs';
-import {usableSnapshot, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
+import {usableSnapshot, worktreeProof, snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
+import {loopInputsOf} from '../../govkit/bin/lib/hand.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {inRepo, git} from './fixtures.mjs';
 
@@ -28,9 +30,10 @@ Read: \`README.md\`
 Mechanical: ${k === 'eligible' ? 'eligible' : 'ineligible: it needs a judgment call'}
 - ${i + 1}.1 \`f${i + 1}.txt\`: the file is written
 Proof: \`test -f f${i + 1}.txt\`
-Where: a worker
+Where: ${k === 'here' ? 'here' : 'a worker'}
 Profile: cheap-executor: a small edit
 `).join('\n')}`;
+const UNIFIED_PLAN = (tasks, name = 'demo') => `# Plan: ${name}\n\n## Tasks\n\n${tasks.map((t, i) => `### ${i + 1}. Task ${i + 1}\n\nRealizes: something\nWrite: ${t.write === null ? 'none' : (t.write ?? [`f${i + 1}.txt`]).map(x => `\`${x}\``).join(' ')}\nRead: \`README.md\`\nVerify: ${t.verify ?? 'command'}\nProfile: ${t.profile ?? 'cheap-executor'}: a small edit\nActions: none\n- ${i + 1}.1 \`${t.write?.[0] ?? `f${i + 1}.txt`}\`: the file is written\nProof: ${t.proof ?? `\`test -f f${i + 1}.txt\` shows the file`}\nWhere: ${t.where ?? 'a worker'}\n`).join('\n')}`;
 
 // ---- a worker's returned result, as the loop reads it
 const result = (task, {outcome = 'done', mark = 'all of it'} = {}) => `entry: 1
@@ -92,6 +95,12 @@ const results = map => (loop, req) => { const got = map[`${req.task}:${req.attem
 const returned = (task, opts) => ({...opts, state: 'returned', text: result(task, opts)});
 const failedProof = (output, verdict = 'failed') => ({ok: false, verdict, boundedOutput: output, command: 'test -f f1.txt'});
 const make = ({policy, host, store = memoryStore(), clock = () => 1_800_000_000_000}) => engine({plan: 'demo', policy, host, store, clock});
+const readOnly = ({tasks = [], notify = () => ({ok: true}), notifyText: text = null} = {}) => ({
+  mode: 'read-only', tasks: () => tasks.map(t => (typeof t === 'object' && t ? {...t} : {n: t})), profileFor: () => null,
+  retries: 0, escalate: false, limits: {wait: null, proof: null},
+  proof: () => ({ok: true, verdict: 'observation', boundedOutput: '', command: null}),
+  file: () => ({ok: true, skipped: true, why: 'a read-only check files nothing'}), notify, notifyText: text ?? (() => ''),
+});
 
 test('the task list of a run is the policy\'s, in the order it gives them, and a new run starts in the launching state', () => {
   const {host} = hostOf(), {p} = policyOf({tasks: [3, 5]});
@@ -410,7 +419,7 @@ test('a planner wake is idempotent: a second call writes nothing and tells nobod
 });
 
 test('the read-only example policy carries the same engine without an execution timeout, a retry or any escalation', () => {
-  const p = readOnlyPolicy({tasks: [7]});
+  const p = readOnly({tasks: [7]});
   assert.equal(p.mode, 'read-only');
   assert.equal(p.retries, 0); assert.equal(p.escalate, false);
   assert.deepEqual(p.limits, {wait: null, proof: null});
@@ -422,7 +431,7 @@ test('the read-only example policy carries the same engine without an execution 
   assert.equal(loop.state.tasks[0].attempts[0].proof.verdict, 'observation', 'it runs no command as a proof');
   // A result that cannot count stops it at once: no retry and no escalation.
   const bad = hostOf({result: () => ({state: 'returned', hand: 'h', text: result(7, {outcome: 'blocked'})})});
-  const r2 = runLoop(engine({plan: 'demo', mode: 'read-only', policy: readOnlyPolicy({tasks: [7]}), host: bad.host, store: memoryStore(), clock: () => 1000}));
+  const r2 = runLoop(engine({plan: 'demo', mode: 'read-only', policy: readOnly({tasks: [7]}), host: bad.host, store: memoryStore(), clock: () => 1000}));
   assert.equal(r2.state, 'blocked'); assert.equal(bad.calls.launch.length, 1);
 });
 
@@ -473,18 +482,82 @@ test('the worktree proof runs the task\'s approved command against uncommitted e
   });
 });
 
-test('executionPolicy().tasks() stops at the first ineligible task, so a mixed plan never runs a later task out of order', () => {
+test('executionPolicy().tasks() queues every pending worker task and stops at Where: here', () => {
   inRepo(repo => {
-    mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
-    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), PLAN_OF(['eligible', 'ineligible', 'eligible']));
-    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
-    assert.deepEqual(executionPolicy({repo, name: 'demo'}).tasks().map(t => t.n), [1], 'the later eligible task is never taken past an ineligible one');
-    // A plan whose every task is eligible gives them all, in plan order.
-    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), PLAN_OF(['eligible', 'eligible']));
-    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan again');
+    const write = text => { mkdirSync(join(repo, 'plans', 'demo'), {recursive: true}); writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan'); };
+    write(PLAN_OF(['eligible', 'here', 'eligible']));
+    assert.deepEqual(executionPolicy({repo, name: 'demo'}).tasks().map(t => t.n), [1], 'a task done here stops the queue before it, and later worker tasks are not taken out of order');
+    write(PLAN_OF(['eligible', 'eligible']));
     assert.deepEqual(executionPolicy({repo, name: 'demo'}).tasks().map(t => t.n), [1, 2]);
   });
 });
+
+test('executionPolicy verifies command, structural, structural-kit and observation tasks by their own mode', () => inRepo(repo => {
+  const write = (text, planName = 'demo') => { mkdirSync(join(repo, 'plans', planName), {recursive: true}); writeFileSync(join(repo, 'plans', planName, 'plan.md'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', `plan ${planName}`); };
+  write(UNIFIED_PLAN([
+    {verify: 'command', proof: '`test -f search.txt` shows the file'},
+    {verify: 'structural', proof: 'none'},
+    {verify: 'observation', proof: 'a reviewer reads the wording'},
+  ]));
+  const host = hostOf({result: (loop, req) => {
+    if (req.task === 1) writeFileSync(join(repo, 'search.txt'), 'found\n');
+    return {...returned(req.task), hand: `hand-${req.task}-${req.attempt}`};
+  }});
+  const loop = make({policy: executionPolicy({repo, name: 'demo'}), host: host.host});
+  assert.equal(runLoop(loop).state, 'finished');
+  assert.deepEqual(loop.state.tasks.map(t => t.attempts[0].proof.verdict), ['passed', 'structural', 'observation']);
+  assert.deepEqual(loop.state.tasks.map(t => t.attempts[0].proof.command), ['test -f search.txt', null, null]);
+  assert.equal(host.calls.notify.length, 1, 'the planner is woken once when every worker task finishes');
+  // A structural task with no Proof command that touches kit text runs the kit's limit check in this repository.
+  mkdirSync(join(repo, 'govkit', 'bin'), {recursive: true}); mkdirSync(join(repo, 'govkit', 'cards'), {recursive: true});
+  writeFileSync(join(repo, 'govkit', 'bin', 'text-limits.mjs'), 'process.exit(0);\n');
+  write(UNIFIED_PLAN([{verify: 'structural', proof: 'none', write: ['govkit/cards/execute.md']}], 'kitcheck'), 'kitcheck');
+  const kit = hostOf({result: (loop, req) => ({...returned(req.task), text: returned(req.task).text.replace('plan: demo', 'plan: kitcheck'), hand: 'h-kit'})});
+  const kitLoop = engine({plan: 'kitcheck', policy: executionPolicy({repo, name: 'kitcheck'}), host: { ...kit.host, changed: () => ['govkit/cards/execute.md'] }, store: memoryStore(), clock: () => 1_800_000_000_000});
+  assert.equal(runLoop(kitLoop).state, 'finished');
+  assert.equal(kitLoop.state.tasks[0].attempts[0].proof.command, 'node govkit/bin/text-limits.mjs --check');
+}));
+
+test('profile-bounded cold retries: cheap-executor retries once and escalates, executor retries once, and judgment or non-command modes never retry', () => {
+  const launchesFor = (profile, verify = 'command') => inRepo(repo => {
+    mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+    const proof = verify === 'command' ? '`test -f f1.txt` shows the file' : verify === 'structural' ? 'none' : 'a reviewer reads the change';
+    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), UNIFIED_PLAN([{profile, verify, proof}]));
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
+    const map = {}; for (let i = 1; i <= 5; i++) map[`1:${i}`] = returned(1);
+    const host = hostOf({result: results(map)}), base = executionPolicy({repo, name: 'demo'});
+    let n = 0;
+    const loop = make({policy: {...base, proof: () => failedProof(`failure number ${++n}`)}, host: host.host});
+    const r = runLoop(loop);
+    assert.equal(r.state, 'blocked');
+    return host.calls.launch.map(x => [x.attempt, x.profile]);
+  });
+  assert.deepEqual(launchesFor('cheap-executor'), [[1, 'cheap-executor'], [2, 'cheap-executor'], [3, 'executor']]);
+  assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'executor']], 'executor gets one cold retry and never escalates to a planner');
+  assert.deepEqual(launchesFor('normal-planner'), [[1, 'normal-planner']], 'normal-planner takes no automatic retry');
+  assert.deepEqual(launchesFor('strong-architect'), [[1, 'strong-architect']], 'strong-architect takes no automatic retry');
+  assert.deepEqual(launchesFor('cheap-executor', 'structural'), [[1, 'cheap-executor']], 'structurally verified failures stop straight to the planner');
+  assert.deepEqual(launchesFor('cheap-executor', 'observation'), [[1, 'cheap-executor']], 'observed failures stop straight to the planner');
+});
+
+test('Where: here stops the unified queue at the yield point, and routine retries do not wake the planner before that boundary', () => inRepo(repo => {
+  mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), UNIFIED_PLAN([
+    {verify: 'command', proof: '`test -f f1.txt` shows the file'},
+    {where: 'here', verify: 'observation', proof: 'a reviewer reads the wording'},
+    {verify: 'observation', proof: 'a reviewer reads the rest'},
+  ]));
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
+  const host = hostOf({result: results({'1:1': returned(1), '1:2': returned(1)})}), base = executionPolicy({repo, name: 'demo'});
+  let n = 0;
+  const loop = make({policy: {...base, proof: () => (++n === 1 ? failedProof('not there yet') : {ok: true, verdict: 'passed', boundedOutput: '', command: 'test -f f1.txt'})}, host: host.host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'where-here'); assert.equal(loop.state.blocker.task, 2);
+  assert.deepEqual(host.calls.launch.map(x => [x.task, x.attempt]), [[1, 1], [1, 2]], 'task 1 retries cold, and task 3 after the yield point is not launched');
+  assert.equal(host.calls.notify.length, 1, 'the planner is woken once, at the yield boundary, never on the routine retry');
+  assert.match(host.calls.notify[0], /stopped/);
+}));
 
 test('a loop running outside the planner session wakes the planner session saved at its start, once', () => {
   const dir = mkdtempSync(join(tmpdir(), 'kit-loop-wake-'));
@@ -800,12 +873,20 @@ test('a finished worker that reports an error is settled by the result its hand 
   inRepo(repo => {
     // A loop-owned hand of an execute that is still started, with the worker's result already written: the session ends with an error.
     const id = 'tasks-20261214010000';
+    mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+    const planText = UNIFIED_PLAN([{verify: 'observation', proof: 'none'}]);
+    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), planText);
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
+    const commit = git(repo, 'rev-parse', 'HEAD').trim();
+    writeFileSync(join(repo, '.git', 'info', 'exclude'), '.govkit/\n', {flag: 'a'});
+    const loopInfo = {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'};
+    const assignment = {...loopInputsOf({text: planText, plan: parsePlan(planText), loop: loopInfo, commit}).assignment, snapshot: snapshotOf(repo)};
     mkdirSync(join(repo, '.govkit', 'drafts', 'plan-demo'), {recursive: true});
     writeFileSync(join(repo, '.govkit', 'drafts', 'plan-demo', '.start.json'), JSON.stringify({action: 'execute', target: 'demo', plan: 'demo'}));
     mkdirSync(join(repo, '.govkit', 'hand', id), {recursive: true});
     writeFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), JSON.stringify({id, plan: 'demo', target: 'demo', action: 'execute', unit: 'tasks', numbers: [1],
-      state: 'running', owner: 'loop', ref: 'a1', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}}));
-    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), result(1));
+      state: 'running', owner: 'loop', ref: 'a1', head: commit, assignment, loop: loopInfo}));
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), result(1).replace('## Proof observed\n\npassed', '## Proof observed\n\n- Expected: none\npassed'));
     const waits = waitPaseo(['error']);
     try {
       const real = executionHost({repo, ctx: {repo, launcher: waits.l, env: {}}, wait: 60});

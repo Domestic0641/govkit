@@ -146,7 +146,7 @@ export function passOfEntries(es) {
 // invalidates the evidence even when the code did not change.
 const legacyTerms = t => [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n');
 export const termsOf = t => t.fresh
-  ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile})
+  ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile, verify: assignmentOf(t, {actions: t.actions}).verify})
   : legacyTerms(t);
 // ---- the delivery correction's disposition (plan loop-filing-and-timeout, task 5)
 // The delivery-review entry whose delivery lines the current correction answers: the newest `delivery-review` entry of the ledger.
