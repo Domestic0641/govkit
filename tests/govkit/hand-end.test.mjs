@@ -107,7 +107,8 @@ test('end: a withdrawal leaves the change\'s workspace on its folder and archive
 
 test('end: an acceptance closes the workers and removes the wake-ups before the worktree goes', () => {
   inRepo(repo => {
-    const wt = toCompletion(seededIntent(repo)), {l, calls} = fake(ANSWERS);
+    seededIntent(repo);
+    const wt = toCompletion(repo), {l, calls} = fake(ANSWERS);
     records(repo, wt);
     const c = ctx(wt, {launcher: l});
     readyCompletion(wt, 'p1', c);
@@ -123,7 +124,8 @@ test('end: an acceptance closes the workers and removes the wake-ups before the 
 
 test('end: an acceptance leaves every workspace on the change\'s folder, closes no planner, renames the calling session done · <change>, and explains how to take another request', () => {
   inRepo(repo => {
-    const wt = toCompletion(seededIntent(repo));
+    seededIntent(repo);
+    const wt = toCompletion(repo);
     const spaces = [{workspaceId: 'wsMain', name: 'p1', cwd: repo}, {workspaceId: 'wsWt', name: 'p1', cwd: wt}];
     const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}, 'agent update': {out: {}}});
     records(repo, wt, 'me1');
@@ -144,7 +146,8 @@ test('end: an acceptance leaves every workspace on the change\'s folder, closes 
 
 test('end: an acceptance from a main session that is not the change\'s planner leaves its name alone', () => {
   inRepo(repo => {
-    const wt = toCompletion(seededIntent(repo)), {l, calls} = fake({...ANSWERS, 'agent update': {out: {}}});
+    seededIntent(repo);
+    const wt = toCompletion(repo), {l, calls} = fake({...ANSWERS, 'agent update': {out: {}}});
     records(repo, wt, 'pl1');
     const c = ctx(wt, {cwd: repo, launcher: l, env: {PASEO_AGENT_ID: 'main1'}});
     readyCompletion(wt, 'p1', c);
@@ -260,7 +263,8 @@ const draftSnapshot = top => readdirSync(join(top, '.govkit', 'drafts'), {recurs
   .sort(([a], [b]) => a.localeCompare(b));
 
 test('completed session intake: accept, research in the primary checkout and hand off to one fresh planner', () => withIntakeFixture((repo, host, cli) => {
-  const retired = toCompletion(seededIntent(repo)), wt = wtOf(repo, 'next-topic'), dir = intentDir(repo, 'next-topic');
+  seededIntent(repo);
+  const retired = toCompletion(repo), wt = wtOf(repo, 'next-topic'), dir = intentDir(repo, 'next-topic');
   const caller = 'old-planner', planner = 'new-planner', research = 'research-worker';
   const hostAnswers = {...ANSWERS,
     'project ls': {out: [{projectId: 'project', path: repo}]},

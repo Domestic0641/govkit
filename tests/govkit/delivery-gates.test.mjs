@@ -394,7 +394,7 @@ function buildDeliveredTwo(repo) {
   return wt;
 }
 test('pure: disposition helpers decide named repairs and pending tasks from plain entries', () => {
-  const pinned = new Map([[1, {tasks: ['1', '2']}]]);
+  const pinned = {map: new Map([[1, {tasks: ['1', '2']}]])};
   assert.deepEqual(repairTasksFromPlan(pinned, TWO_PLAN), [1, 2]);
   assert.deepEqual(repairTasksFromPlan(pinned, PLAN()), [1], 'a plan task the correction did not name is left alone');
   assert.deepEqual(repairTasksFromPlan(null, TWO_PLAN), []);

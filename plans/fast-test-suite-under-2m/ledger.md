@@ -645,3 +645,111 @@ none
 - [corrected] Project check failed in Task 2 (`tests/govkit/delivery-gates.test.mjs:396`, `pure: disposition helpers decide named repairs and pending tasks from plain entries`): `repairTasksFromPlan(pinned, TWO_PLAN)` threw `TypeError: Cannot read properties of undefined (reading 'values')` at `deliver-core.mjs:168`. · evidence: mechanical check project check failure inventory (`tests/govkit/delivery-gates.test.mjs:396-398`) · touches: delivery · why: Re-run Task 2 to fix repairTasksFromPlan call in tests/govkit/delivery-gates.test.mjs:396.
 - [corrected] Project check failed in Task 4 (`tests/govkit/follow-up.test.mjs:317`, `pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups`): `AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal` in the new pure test assertions. · evidence: mechanical check project check failure inventory (`tests/govkit/follow-up.test.mjs:317-338`) · touches: delivery · why: Re-run Task 4 to fix pure assertion in tests/govkit/follow-up.test.mjs:317.
 - [corrected] Project check failed in Task 5 (`tests/govkit/hand-end.test.mjs` lines 108, 124, 145, 262): 4 tests failed with `git -C undefined for-each-ref` because `toCompletion(seededIntent(repo))` passes `seededIntent(repo)`'s `undefined` return value instead of calling `seededIntent(repo); toCompletion(repo)`. · evidence: mechanical check project check failure inventory and diff of `tests/govkit/hand-end.test.mjs` · touches: delivery · why: Re-run Task 5 to fix seededIntent(repo); toCompletion(repo) in tests/govkit/hand-end.test.mjs.
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: findings
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: aedcd0b3b
+summary: Fixed the delivery-review failure in delivery-gates.test.mjs and re-ran the delivery-results proof.
+task: 2
+outcome: done
+worker: tasks-20261215025737 · deepseek/deepseek-flash
+
+
+## Done
+Fixed tests/govkit/delivery-gates.test.mjs:397 to pass `{map: new Map(...)}` to `repairTasksFromPlan`, matching the pinned-disposition shape from `pinnedDisposition`.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` passed: 34 tests, 0 failures, exit 0.
+
+## Differs from the task
+No planned scope change. The delivery-review finding in delivery-gates.test.mjs was corrected; that file is edited by this task but is not its named Proof.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: findings
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: aedcd0b3b
+summary: Fixed the pure follow-up filter assertions and re-ran the record proof.
+task: 4
+outcome: done
+worker: tasks-20261215025737 · deepseek/deepseek-flash
+
+
+## Done
+Fixed tests/govkit/follow-up.test.mjs:328-329 so the pure `listedFollowUps` assertions expect merged follow-ups to stay hidden unless `status: 'merged'` is asked for (`['keep']` for `for: 'notes'`, `['open-one']` for `plan: 'p1'`).
+
+## Proof observed
+`node --test tests/govkit/record.test.mjs` passed: 33 tests, 0 failures, exit 0.
+
+## Differs from the task
+No planned scope change. The delivery-review finding in follow-up.test.mjs was corrected; that file is edited by this task but is not its named Proof.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: findings
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: aedcd0b3b
+summary: Fixed seededIntent calling in hand-end.test.mjs and re-ran the install proof.
+task: 5
+outcome: done
+worker: tasks-20261215025737 · deepseek/deepseek-flash
+
+
+## Done
+Fixed tests/govkit/hand-end.test.mjs lines 110, 126, 147 and 263 to call `seededIntent(repo)` as a statement and then `toCompletion(repo)`, instead of passing `seededIntent(repo)`'s undefined return value.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs` passed: 20 tests, 0 failures, exit 0.
+
+## Differs from the task
+No planned scope change. The delivery-review finding in hand-end.test.mjs was corrected; that file is edited by this task but is not its named Proof.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning

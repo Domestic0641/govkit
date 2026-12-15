@@ -325,8 +325,8 @@ test('pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps form
   assert.equal(countsLine(list), '1 offered, 1 open, 0 taken, 0 dropped, 0 done, 1 merged');
   assert.deepEqual(listedFollowUps(list, {}).map(f => f.id), ['keep', 'open-one'], 'merged is hidden unless asked for');
   assert.deepEqual(listedFollowUps(list, {status: 'merged'}).map(f => f.id), ['dup']);
-  assert.deepEqual(listedFollowUps(list, {for: 'notes'}).map(f => f.id), ['keep', 'dup']);
-  assert.deepEqual(listedFollowUps(list, {plan: 'p1'}).map(f => f.id), ['dup', 'open-one']);
+  assert.deepEqual(listedFollowUps(list, {for: 'notes'}).map(f => f.id), ['keep']);
+  assert.deepEqual(listedFollowUps(list, {plan: 'p1'}).map(f => f.id), ['open-one']);
   assert.deepEqual(listedFollowUps(list, {status: 'taken'}), []);
   assert.equal(followUpListLine(list[0]), '- keep · offered · for notes · seen in direct work · Keep me');
   assert.equal(followUpListLine(list[2]), '- open-one [owner] · open · for new capability · seen in p1 · Open one');
