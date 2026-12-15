@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readdirSync, readFileSync, existsSync, lstatSync, mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {inRepo, git, built, builtFolders} from './fixtures.mjs';
+import {inRepo, git, built, builtFolders, templateFolders} from './fixtures.mjs';
 import {begin, buildBegin} from './hand-shared.mjs';
 
 // Every file outside .git/objects, as a sorted list of paths relative to `dir`.
@@ -65,6 +65,45 @@ test('a function argument, a temporary path in an argument, or a repository that
     assert.ok(existsSync(join(other, 'by-hand.txt')) && existsSync(join(other, 'two.txt')));
   });
 }));
+
+test('each inRepo case is a full copy of the pristine template, isolated from other cases, and removed after it succeeds or fails', () => {
+  let first, failed;
+  const returned = inRepo(repo => {
+    first = repo;
+    assert.equal(git(repo, 'branch', '--format=%(refname:short)').trim(), 'main');
+    assert.equal(git(repo, 'rev-list', '--count', 'HEAD').trim(), '1');
+    assert.equal(git(repo, 'status', '--porcelain').trim(), '');
+    writeFileSync(join(repo, 'README.md'), 'changed\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'more'); git(repo, 'branch', 'extra');
+    return repo;
+  });
+  assert.equal(returned, first);
+  assert.equal(existsSync(first), false, 'the case folder is removed after success');
+  assert.throws(() => inRepo(repo => {
+    failed = repo;
+    assert.equal(readFileSync(join(repo, 'README.md'), 'utf8'), 'hello\n');
+    assert.equal(git(repo, 'branch', '--list', 'extra').trim(), '', 'a change made in one case is not in the next');
+    assert.equal(git(repo, 'status', '--porcelain').trim(), '');
+    throw new Error('a case failed');
+  }), /a case failed/);
+  assert.equal(existsSync(failed), false, 'the case folder is removed after failure');
+  const [template] = templateFolders();
+  assert.equal(git(template, 'rev-list', '--count', 'HEAD').trim(), '1');
+  assert.equal(readFileSync(join(template, 'README.md'), 'utf8'), 'hello\n');
+  assert.equal(git(template, 'branch', '--list', 'extra').trim(), '', 'the cached template stays pristine');
+});
+
+test('a process that copies the inRepo template leaves no cached template behind, when it ends or when it fails', () => {
+  const code = f => `import {inRepo, templateFolders} from ${JSON.stringify(new URL('./fixtures.mjs', import.meta.url).href)};
+import {writeFileSync} from 'node:fs'; import {join} from 'node:path';
+inRepo(repo => { writeFileSync(join(repo, 'a.txt'), 'a'); console.log(JSON.stringify(templateFolders())); ${f} });`;
+  for (const [how, tail] of [['ends', ''], ['fails', "throw new Error('a case failed');"]]) {
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', code(tail)], {encoding: 'utf8'});
+    const dirs = JSON.parse(r.stdout.trim().split('\n')[0]);
+    assert.equal(dirs.length, 1);
+    assert.equal(r.status === 0, how === 'ends');
+    assert.equal(existsSync(dirs[0]), false, `the cached template is gone when the process ${how}`);
+  }
+});
 
 test('a process that uses the helper leaves no cached original behind, when it ends or when it fails', () => {
   const code = f => `import {inRepo, built, builtFolders} from ${JSON.stringify(new URL('./fixtures.mjs', import.meta.url).href)};

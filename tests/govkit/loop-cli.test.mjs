@@ -10,10 +10,12 @@ import {start, route, next, loopCommand, loopTasks, loopQueue} from '../../govki
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {status, outFor, endHands, loopLines, hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding.mjs';
-import {parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {usableSnapshot, draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
-import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
+import {usableSnapshot} from '../../govkit/bin/lib/deliver-core.mjs';
+import {draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
+import {DEFAULT_LIMITS, LOOP_STATES, loopFile, loopPath, notifyText, loopQueueOf, eligiblePrefix, authorizedPaths, dirtyBlocker, readOnlyPolicy} from '../../govkit/bin/lib/loop-core.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
 import {git} from './fixtures.mjs';
 import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
@@ -444,3 +446,28 @@ none`;
   assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the drafted answer is read by the start\'s selector');
   assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => t.n), [2], 'and by the run\'s');
 }));
+
+// ---- pure loop CLI formatting and policy decisions over plain records and tasks.
+test('pure: loop file names, limits, states and notify text are fixed by loop-core', () => {
+  assert.equal(loopFile('p1'), 'loop-p1.json');
+  assert.match(loopPath('/repo', 'p1'), /\.govkit\/hand\/loop-p1\.json$/);
+  assert.deepEqual(DEFAULT_LIMITS, {wait: 3600, proof: 120});
+  assert.deepEqual(LOOP_STATES, ['launching', 'running', 'waiting', 'finished', 'blocked', 'unknown']);
+  assert.equal(notifyText({state: 'finished', plan: 'p1', tasks: [{state: 'passed'}, {state: 'passed'}]}), 'The loop of p1 finished: 2 of 2 tasks passed. Run govkit next p1 to go on.');
+  assert.equal(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), 'The loop of p1 stopped: a blocker stands. Run govkit next p1 to settle it.');
+});
+
+test('pure: the CLI queue, seeded edits and policy decisions come from loop-core over plain tasks and evidence', () => {
+  const task = (n, eligible = true) => ({n, mechanical: eligible ? {eligible: true} : {eligible: false, reason: 'needs judgment'}, write: [`f${n}.txt`], read: ['README.md'], profile: {name: 'cheap-executor'}});
+  assert.deepEqual(loopQueueOf([task(1), task(2)]).map(t => t.n), [1, 2]);
+  assert.deepEqual(loopQueueOf([task(1, false), task(2)]), []);
+  assert.deepEqual(eligiblePrefix([task(1), task(2, false)]).map(t => t.n), [1]);
+  const entries = [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'outcome', value: 'done'}]}];
+  assert.deepEqual(authorizedPaths({dirty: ['f1.txt', 'stray.txt'], entries, tasks: [task(1), task(2)]}), ['f1.txt']);
+  assert.deepEqual(dirtyBlocker({paths: ['f1.txt', 'stray.txt'], authorized: ['f1.txt']}), {blocked: true, external: ['stray.txt'], why: 'the worktree holds a change from outside this run: stray.txt'});
+  const policy = readOnlyPolicy({tasks: [1], notify: () => ({ok: true})});
+  assert.equal(policy.mode, 'read-only'); assert.equal(policy.retries, 0); assert.equal(policy.escalate, false);
+  assert.deepEqual(policy.limits, {wait: null, proof: null});
+  assert.deepEqual(policy.tasks(), [{n: 1}]);
+  assert.deepEqual(policy.file(), {ok: true, skipped: true, why: 'a read-only check files nothing'});
+});

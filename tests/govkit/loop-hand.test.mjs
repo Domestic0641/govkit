@@ -8,8 +8,10 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {Refusal, start, route, sha1, ensureExcluded} from '../../govkit/bin/lib/action.mjs';
 import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands} from '../../govkit/bin/lib/loop.mjs';
-import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX, pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
-import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorizedPaths, validate, loopQueueOf, eligiblePrefix, readOnlyPolicy, notifyText} from '../../govkit/bin/lib/loop-core.mjs';
+import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand-core.mjs';
+import {pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
@@ -490,3 +492,74 @@ test('a recovered filed pass retries the close its filing never finished, withou
   assert.equal(handJson(wt, r.id).closed, true, 'the close the filing never finished is retried on recovery');
   assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref]);
 }));
+
+// ---- pure loop decisions over plain tasks, attempts and records, with no repository, host or clock.
+test('pure: decideAttempt accepts a pass, stops on timeout or the same failure, retries once, escalates once, then stops', () => {
+  assert.deepEqual(decideAttempt({attempts: [], verdict: 'passed'}), {action: 'accept'});
+  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}], verdict: 'timed out'}).blocker.kind, 'timeout');
+  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed', signature: 'same'}, {profile: 'cheap-executor', verdict: 'failed', signature: 'same'}], verdict: 'failed', signature: 'same'}).blocker.kind, 'same-failure');
+  assert.deepEqual(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: 's1', retries: 1}), {action: 'retry', profile: 'cheap-executor'});
+  assert.deepEqual(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1}), {action: 'escalate', profile: 'executor'});
+  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 0}).blocker.kind, 'escalated-failure');
+  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1, escalate: false}).blocker.kind, 'escalated-failure');
+});
+
+test('pure: failureSignature drops timing lines, keeps three lines and caps the text', () => {
+  assert.equal(failureSignature('line one\n  12.5s elapsed\nsecond\nthird\nfourth\n'), 'line one\nsecond\nthird');
+  assert.equal(failureSignature('  \n\n'), null);
+  const long = 'x'.repeat(600);
+  assert.equal(failureSignature(long).length, 500);
+});
+
+test('pure: dirtyBlocker, authorizedPaths and writeBoundary decide scope from plain paths and tasks', () => {
+  assert.deepEqual(dirtyBlocker({paths: ['a', 'b'], authorized: ['a']}), {blocked: true, external: ['b'], why: 'the worktree holds a change from outside this run: b'});
+  assert.deepEqual(dirtyBlocker({paths: ['a'], authorized: ['a']}), {blocked: false, external: []});
+  assert.deepEqual(dirtyBlocker({paths: ['a', 'b'], authorized: ['a', 'b']}), {blocked: false, external: []});
+  const tasks = [{n: 1, write: ['search.txt']}, {n: 2, write: ['notes/']}];
+  const entries = [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'outcome', value: 'done'}]}];
+  assert.deepEqual(authorizedPaths({dirty: ['search.txt', 'notes/a.txt', 'stray.txt'], entries, tasks}), ['search.txt']);
+  assert.deepEqual(writeBoundary({changed: ['search.txt', 'notes/a.txt'], write: ['search.txt', 'notes/']}), {ok: true, outside: []});
+  const outside = writeBoundary({changed: ['loose.txt', 'notes2/a.txt'], write: ['notes/']});
+  assert.equal(outside.ok, false); assert.deepEqual(outside.outside, ['loose.txt', 'notes2/a.txt']);
+  assert.match(outside.why, /outside the task's Write list/);
+});
+
+test('pure: validate accepts a settled evidence result and tells duplicate, malformed, mismatch, blocked and failed results apart', () => {
+  const state = {plan: 'p1', run: 'r1', seen: ['h0']};
+  const rec = {n: 1, attempts: []};
+  const text = () => `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: c1\nsummary: s\ntask: 1\noutcome: done\nworker: w\n\n## Done\nx\n`;
+  const returned = {state: 'returned', hand: 'h1', run: 'r1', task: 1, text: text()};
+  assert.equal(validate(state, rec, returned).verdict, 'returned');
+  assert.equal(validate(state, rec, {...returned, hand: 'h0'}).verdict, 'duplicate');
+  assert.equal(validate(state, rec, {state: 'waiting'}).verdict, 'malformed');
+  assert.equal(validate(state, rec, {...returned, run: 'r2'}).verdict, 'mismatch');
+  assert.equal(validate(state, rec, {...returned, task: 2}).verdict, 'mismatch');
+  assert.equal(validate(state, rec, {...returned, text: ''}).verdict, 'malformed');
+  assert.equal(validate(state, rec, {...returned, text: 'not a ledger'}).verdict, 'malformed');
+  assert.equal(validate(state, rec, {...returned, text: 'title\n' + text()}).verdict, 'malformed');
+  assert.equal(validate(state, rec, {...returned, text: text() + '\n---\n\n' + text().replace(/^entry: 1$/m, 'entry: 2')}).verdict, 'malformed');
+  assert.equal(validate(state, rec, {...returned, text: text().replace('kind: evidence', 'kind: report')}).verdict, 'mismatch');
+  assert.equal(validate(state, rec, {...returned, text: text().replace('plan: p1', 'plan: p2')}).verdict, 'mismatch');
+  assert.equal(validate(state, rec, {...returned, text: text().replace('outcome: done', 'outcome: blocked')}).verdict, 'blocked');
+  assert.equal(validate(state, rec, {...returned, text: text().replace('outcome: done', 'outcome: partly done')}).verdict, 'failed');
+  const authority = validate(state, rec, {...returned, text: text().replace('## Done\nx\n', '## Findings\n- [open] the items changed · evidence: x · touches: items\n')});
+  assert.equal(authority.verdict, 'blocked'); assert.match(authority.why, /only the owner decides/);
+});
+
+test('pure: loop queue and read-only policy decision from plain tasks', () => {
+  const task = (n, eligible = true) => ({n, mechanical: eligible ? {eligible: true} : {eligible: false, reason: 'needs judgment'}, write: [`f${n}.txt`], read: ['README.md'], profile: {name: 'cheap-executor'}});
+  assert.deepEqual(loopQueueOf([task(1, false), task(2, true)]), [], 'an ineligible first task stops the queue');
+  assert.deepEqual(eligiblePrefix([task(1, false), task(2, true)]), []);
+  assert.deepEqual(loopQueueOf([task(1), task(2)]).map(t => t.n), [1, 2]);
+  assert.deepEqual(loopQueueOf([task(1), task(2)])[0], {n: 1, write: ['f1.txt'], read: ['README.md'], profile: 'cheap-executor'});
+  assert.deepEqual(eligiblePrefix([task(1), task(2, false)]).map(t => t.n), [1]);
+  const policy = readOnlyPolicy({tasks: [1, 2], notify: () => ({ok: true})});
+  assert.equal(policy.mode, 'read-only'); assert.equal(policy.retries, 0); assert.equal(policy.escalate, false);
+  assert.deepEqual(policy.limits, {wait: null, proof: null});
+  assert.deepEqual(policy.proof(), {ok: true, verdict: 'observation', boundedOutput: '', command: null});
+  assert.deepEqual(policy.tasks({plan: 'x'}), [{n: 1}, {n: 2}]);
+  assert.equal(policy.profileFor({n: 1}, 1), null);
+  assert.deepEqual(policy.file(), {ok: true, skipped: true, why: 'a read-only check files nothing'});
+  assert.match(notifyText({state: 'finished', plan: 'p1', tasks: [{state: 'passed'}, {state: 'pending'}]}), /The loop of p1 finished: 1 of 2 tasks passed\. Run govkit next p1 to go on\./);
+  assert.match(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), /The loop of p1 stopped: a blocker stands\. Run govkit next p1 to settle it\./);
+});

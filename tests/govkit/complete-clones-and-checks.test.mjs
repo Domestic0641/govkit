@@ -11,16 +11,17 @@ import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
-import {accepted as acceptedRoute, removeChange, completionEntry} from '../../govkit/bin/lib/complete.mjs';
-import {fillDelivery, projectCoverage, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
+import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
+import {completionEntry} from '../../govkit/bin/lib/complete-core.mjs';
+import {fillDelivery, projectCoverage, passOfEntries} from '../../govkit/bin/lib/deliver-core.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
-import {tmp, commitOnMain, ITEMS, reviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf, seededIntent} from './flow.mjs';
+import {tmp, commitOnMain, ITEMS, reviewed, readyReviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
 
@@ -65,7 +66,7 @@ test('pure: project pass reuse accepts only the exact typed pass, candidate and 
 
 test('default-behind: origin has commits the local default lacks; after a fast-forward pull the route succeeds', () => inRepo(repo => {
   let bare;
-  const wt = reviewed(repo, {config: BALANCED, origin: r => { bare = bareOrigin(r); }}); readyCompletion(wt);
+  const wt = readyReviewed(repo, {config: BALANCED, origin: r => { bare = bareOrigin(r); }});
   const other = tmp('kit-complete-other-');
   execFileSync('git', ['clone', '-q', '-b', 'main', bare, other]);
   git(other, 'config', 'user.name', 'O'); git(other, 'config', 'user.email', 'o@example.com');
@@ -81,7 +82,7 @@ test('default-behind: origin has commits the local default lacks; after a fast-f
 }));
 
 test('remote-unreachable: the policy publishes and origin cannot be reached', () => inRepo(repo => {
-  const wt = reviewed(repo, {config: BALANCED, origin: bareOrigin}); readyCompletion(wt);
+  const wt = readyReviewed(repo, {config: BALANCED, origin: bareOrigin});
   git(repo, 'remote', 'set-url', 'origin', join(tmpdir(), 'kit-no-such-origin-' + process.pid));
   const s = state(repo, wt);
   throwsWith(() => accept(wt), /^remote-unreachable \(owner-action\): the policy publishes at completion and origin cannot be reached; nothing was changed\.$/);
@@ -109,7 +110,7 @@ test('a cut call in a clone (default through origin/HEAD, policy manual) is fini
   execFileSync('git', ['clone', '-q', up, repo]);
   git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
   assert.equal(git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD').trim(), 'refs/remotes/origin/main');
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
   const out = finish(repo).output;
   assert.match(out, /by an earlier call/);
@@ -139,7 +140,7 @@ test('in a clone whose local default branch is behind the remote one, the remote
 // ---- an item changed after the plan's review (r5 finding 1)
 const blobOf = (repo, path) => git(repo, 'rev-parse', `records:${path}`).trim();
 test('plan-review passed records each item\'s blob; a later plan written, or an item changed on records, is plan-moved until reviewed again', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}}});
   const wt = toCompletion(repo);
   const reviewMsg = git(wt, 'log', '-1', '--format=%B', '--grep=^Govkit-Action: plan-review$', 'change/p1');
   assert.match(reviewMsg, new RegExp(`^Govkit-Items: alpha=${blobOf(repo, 'items/alpha.md')}$`, 'm'));
@@ -160,7 +161,7 @@ test('plan-review passed records each item\'s blob; a later plan written, or an 
 }));
 
 test('an item changed on the records branch after the review (no new plan written) is plan-moved at start, at a route and at accepted', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}}});
   const wt = toCompletion(repo);
   readyCompletion(wt);
   const was = readRecord(repo, 'items/alpha.md');
@@ -231,8 +232,7 @@ test('a change that edits the publication policy: what the owner is shown is wha
 
 // ---- staleness is checked again against the tip actually merged (r5 finding 9)
 test('a default that moves between the staleness check and the merge is checked again inside the merge: item-stale, nothing merged', () => inRepo(repo => {
-  const wt = reviewed(repo, {approve: {alpha: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
-  readyCompletion(wt);
+  const wt = readyReviewed(repo, {approve: {alpha: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
   const change = tipOf(repo, 'change/p1'), records = tipOf(repo, 'records');
   const moveR1 = () => commitOnMain(repo, {'capabilities/notes.md': REQS.replace('Notes are kept in a file.', 'Notes are kept in two files.')}, 'direct work on R1');
   throwsWith(() => accept(wt, 'p1', {beforeMerge: moveR1}), /^item-stale \(owner-action\): the item alpha is stale: notes R1 changed since its base [0-9a-f]+; .*Nothing was changed\.$/);
@@ -243,7 +243,7 @@ test('a default that moves between the staleness check and the merge is checked 
 
 // ---- an item delivered by another plan meanwhile (r5 finding 8)
 test('an item delivered by another plan since this one was reviewed: item-not-wanted, nothing changes', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   commitOnMain(repo, {'plans/other/plan.md': '# Plan: other\n\nItems: alpha\n', 'plans/other/ledger.md': '# Plan ledger: other\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n'}, 'other plan accepted');
   const s = state(repo, wt);
   throwsWith(() => accept(wt), /^item-not-wanted \(stop\): the item alpha was delivered by another plan; a plan delivers only wanted items\./);

@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, statSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
+import {commandsFor, inventoryFailures, formatFailureInventory} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -51,21 +53,7 @@ function declareTimes(wt, files) {
   writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\n');
   commit(wt, 'provide candidate measurements');
 }
-// A missing parser on the old kit still exercises its actual check output.
-const parser = await import('../../govkit/bin/lib/proof-results.mjs').catch(e => {
-  if (e.code !== 'ERR_MODULE_NOT_FOUND' || !e.message.includes('/proof-results.mjs')) throw e;
-});
-function inventory(output, exit = 1) {
-  if (parser) return parser.inventoryFailures(output, {exit});
-  let inventory;
-  inRepo(repo => {
-    const wt = delivered(repo);
-    declareOutput(wt, output, {exit});
-    inventory = check(wt).diagnostics;
-  });
-  assert.ok(inventory, 'no diagnostic inventory for this output');
-  return inventory;
-}
+const inventory = (output, exit = 1) => inventoryFailures(output, {exit});
 
 // ---- result
 // Captured from Node 22 with --test-concurrency=1: synthetic assert.fail('boom')
@@ -277,23 +265,18 @@ for (const [format, sample] of [['tap', TAP10], ['spec', SPEC10]]) {
   });
 }
 
-const formatFailure = (...args) => {
-  assert.ok(parser?.formatFailureInventory, 'proof-results formatFailureInventory is missing');
-  return parser.formatFailureInventory(...args);
-};
-
 test('result: extracted failure paths are relative to the run root', () => {
-  const tap = parser.inventoryFailures(TAP10, {exit: 1, root: '/candidate'});
+  const tap = inventoryFailures(TAP10, {exit: 1, root: '/candidate'});
   assert.deepEqual(tap.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
   const absoluteSpec = SPEC10.replace(/test at tests\//g, 'test at /candidate/tests/');
-  const spec = parser.inventoryFailures(absoluteSpec, {exit: 1, root: '/candidate'});
+  const spec = inventoryFailures(absoluteSpec, {exit: 1, root: '/candidate'});
   assert.deepEqual(spec.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
   for (const result of [tap, spec]) assert.ok(!JSON.stringify(result).includes('/candidate'), 'the root path was not stripped');
 });
 
 test('result: failure formatting lists every failing test name, file and diagnostic for TAP and spec', () => {
   for (const sample of [TAP10, SPEC10]) {
-    const text = formatFailure(sample, {exit: 1, root: '/candidate'});
+    const text = formatFailureInventory(sample, {exit: 1, root: '/candidate'});
     assert.match(text, /Complete failure inventory/);
     assert.match(text, /Exit: 1/);
     assert.doesNotMatch(text, /\/candidate/);
@@ -305,8 +288,8 @@ test('result: failure formatting lists every failing test name, file and diagnos
 
 test('result: failure formatting bounds long diagnostic lines to 200 characters', () => {
   const long = `LONG-${'x'.repeat(400)}`;
-  const tap = formatFailure(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
-  const spec = formatFailure(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
+  const tap = formatFailureInventory(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
+  const spec = formatFailureInventory(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
   for (const text of [tap, spec]) {
     const line = text.split('\n').find(l => l.includes('LONG-'));
     assert.ok(line, 'the long diagnostic line is present');
@@ -317,15 +300,15 @@ test('result: failure formatting bounds long diagnostic lines to 200 characters'
 });
 
 test('result: failure formatting flags incomplete, truncated and unrecognised output', () => {
-  const incomplete = formatFailure(partialTAP, {exit: 1, root: '/candidate'});
+  const incomplete = formatFailureInventory(partialTAP, {exit: 1, root: '/candidate'});
   assert.match(incomplete, /Incomplete failure inventory/);
   assert.match(incomplete, /case 1/);
-  const truncated = formatFailure('TAP version 13\n# Subtest: ok\nok 1 - ok\n', {exit: 0, truncated: true});
+  const truncated = formatFailureInventory('TAP version 13\n# Subtest: ok\nok 1 - ok\n', {exit: 0, truncated: true});
   assert.match(truncated, /Truncated output/);
   assert.match(truncated, /Incomplete failure inventory/);
   assert.match(truncated, /No failing test names were extracted/);
   assert.match(truncated, /ok 1 - ok/, 'a short fallback tail should show the output when no names were extracted');
-  const unknown = formatFailure('something went wrong\n', {exit: 1});
+  const unknown = formatFailureInventory('something went wrong\n', {exit: 1});
   assert.match(unknown, /Unrecognised output/);
   assert.match(unknown, /something went wrong/, 'a short fallback tail should show unrecognised output');
 });
@@ -411,18 +394,11 @@ test('result: a command carries its exit and expected output; an observation is 
 }));
 
 test('result: worker prose and a printed zero are observations', () => {
-  // Each built starting state needs a scratch repository of its own: the `built` helper copies a state from the one it
-  // starts at, so a second build cannot run on the first build's repository.
-  const dc = inRepo(repo => check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false}));
-  assert.ok(dc.proofResults, dc.proofs);
-  const o = dc.proofResults[0];
-  assert.equal(o.kind, 'observation');
-  assert.equal(o.verdict, 'observation');
-  assert.equal(o.exit, null, 'a quotation is not an exit status');
-  const zero = inRepo(repo => check(delivered(repo, {proof: 'the output ended with a printed 0, so the worker says it passed'}), {project: false})).proofResults[0];
-  assert.equal(zero.kind, 'observation');
-  assert.equal(zero.verdict, 'observation');
-  assert.equal(zero.exit, null, 'a printed zero is not an exit status');
+  for (const proof of ['the command exited 0, the worker says', 'the output ended with a printed 0, so the worker says it passed']) {
+    const commands = commandsFor(proof);
+    assert.deepEqual(commands, [], 'neither quotation is a command');
+    assert.deepEqual(chooseProof({commands}), {kind: 'observation'});
+  }
 });
 
 test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {

@@ -17,7 +17,8 @@ import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, r
 import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from './flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
-import {reviewedPlan, writtenPlan, checkReviewedPlan, nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo} from '../../govkit/bin/lib/action.mjs';
+import {reviewedPlan, writtenPlan, checkReviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo} from '../../govkit/bin/lib/action-core.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {nextOf} from '../../govkit/bin/lib/action.mjs';
 import {PLAN} from './fixtures.mjs';

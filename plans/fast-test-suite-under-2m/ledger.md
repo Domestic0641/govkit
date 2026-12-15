@@ -230,3 +230,234 @@ none
 
 ## Findings
 - [note] Tasks 2–5 each verify one named short test file in their `Proof:` (leaving the other 2–6 edited files per task to be exercised by the single delivery project check); workers should still be careful with syntax and imports in the unrun files, and in Task 1.3 / Task 5.1 avoid mutating `repo` before `reviewed(repo)` (e.g., `tests/govkit/complete-merge.test.mjs:60-65`) and consider caching a post-`readyCompletion` state in `tests/govkit/complete-shared.mjs` to maximize `built` cache hits.
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Cached one pristine one-commit `main` template repo per test process for `inRepo` copies with isolation and cleanup proofs, and extended plain-data `built` builders across the shared test helpers.
+task: 1
+outcome: done
+worker: tasks-20261215021253 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/fixtures.mjs`: `inRepo` now lazily builds one pristine one-commit `main` template repository per test process, copies it into each case with `cpSync(..., {recursive: true})`, removes each case with `rmSync` even on failure, removes the template on process exit (and SIGINT/SIGTERM), and exports `templateFolders` for the helper test.
+- `tests/govkit/flow.mjs`: wrapped the shared `planSimple` workflow builder in plain-data `built` caching (`buildPlanSimple`), alongside the existing plain-data `seededIntent`, `openAndPlan` and `toCompletion` builders.
+- `tests/govkit/complete-shared.mjs`: added `readyReviewed`, a plain-data `built` state through `readyCompletion` on top of `reviewed`.
+- `tests/govkit/hand-shared.mjs`: added plain-data `built` builders `reviewed` (planned and plan-reviewed) and `deliveredAt` (planned, reviewed and delivered).
+- `tests/govkit/action-shared.mjs`: added the plain-data `built` `started` builder (seeded project with planning started and first look recorded); left interleaved draft/route commands unwrapped because `built` tokens ignore untracked `.govkit` edits.
+- `tests/govkit/built.test.mjs`: added tests for per-case `inRepo` isolation and cleanup after success and failure, and child-process process-exit cleanup of the cached template.
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs`: 6 tests, 6 passed, 0 failed (`passed`).
+
+## Differs from the task
+- Task 1.2–1.5 share one limitation: existing `built` detects changes only through git refs/status, so wrapping commands tests interleave with direct `.govkit` draft/session edits could copy a stale state. Added only self-contained plain-data builders (`planSimple`, `readyReviewed`, hand `reviewed`/`deliveredAt`, action `started`) and left mutating action commands (`plan`, `take`, `draftItem`) unwrapped.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] Task 1.5's action-shared caching covers the self-contained `started` builder; a later task adopting it should use it on fresh repositories and keep direct draft edits after the copy. · evidence: `tests/govkit/action-shared.mjs` · touches: delivery
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Converted delivery test pure decisions to direct core-module in-memory calls and cached repeated real-git gate states.
+task: 2
+outcome: done
+worker: tasks-20261215021531 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-gates.test.mjs`: pure correction, verdict and result tests now import `deliver-core.mjs` directly (`parseDeclaration`, `dispositionLine`, `deliveryCorrections`, `stateOfVerdicts`, `currentResult`) and pass the pure input-key/digest helpers; added direct in-memory `complete-core.mjs` `preflightBlockers` and `deliver-core.mjs` disposition helper tests; cached the repeated `withResearch` and `repairing` real-git states through `built` (and reused the cached repairing state for `approvedRepair`); real preflight/verdict/packet/disposition route tests remain on real-git fixtures.
+- `tests/govkit/delivery-results.test.mjs`: reporter sample tests now call `proof-results.mjs` (`inventoryFailures`, `formatFailureInventory`) directly without the old-kit dynamic fallback; the worker-prose/printed-zero observation test now calls `commandsFor` and `chooseProof` in memory; timing decision tests already used `test-times.mjs` directly.
+- `tests/govkit/deliver.test.mjs`: pure `whoReviews`, `reuseSentence`, `mechanicalCheck`, `mechanicalCheckDocument`, `verdictFlag`, `freshDecision` and `chooseProof` calls import `deliver-core.mjs` directly; `commandsOf` imports `proof-results.mjs`; added direct pure `chooseProof` test; retained the structured observation result assertion in the existing deliver-check observation test.
+- No files outside the three task files were edited.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` passed: 34 tests, 34 pass, 0 fail (21.7 s).
+
+## Differs from the task
+Most pure-decision subtests already existed in-memory from earlier work; the work converted their imports and dropped I/O-module transit, added the missing direct `complete-core.mjs` preflight and `deliver-core.mjs` disposition/chooseProof pure checks, and converted the observation result classification subtest to `proof-results.mjs`/`deliver-core.mjs`. Real-git preflight tests that assert no writes and merge-preview conflicts were kept on cached templates.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Converted hand-over test pure packet/result/close decisions to direct hand-core calls and cached remaining real-git hand states with built templates.
+task: 3
+outcome: done
+worker: tasks-20261215021813 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/hand-packets.test.mjs`: pure research/tasks/loop packet tests now import `researchPacket`, `tasksPacket`, `loopPacket`, `loopInputsOf`, `splitPacket` and `sizeOf` directly from `govkit/bin/lib/hand-core.mjs` (supplying `{sha1}` to the packet builders), with a new in-memory packet-format helper test for `fence`, `normalResult` and `numbersOf`; repeated reviewed/started, planner-prep and atomic-task-ready real-git states now use cached `built` templates (`reviewed`, local `buildIntentApproved`, local `buildAtomicAtWork`).
+- `tests/govkit/hand-return.test.mjs`: pure `closeDecision`, `expectedFrom`, `expectedWords` and `STARTING_MINUTES` calls now import `hand-core.mjs` directly; added in-memory subtests for `normalResult`/`resultProblem` result parsing and `pinnedProblemOf` absent/malformed baseline, matching-return and outside-edit decisions; fake-`paseo` hand-flow tests remain on real-git fixtures.
+- `tests/govkit/hand-rereview.test.mjs`: pure `packetDiffSection`, `settledFindings`, `meaningReReview`, `costLine` and `sizeOf` calls now import `hand-core.mjs` directly; repeated real-git lifecycle states use cached `built` templates (`reviewed`, `deliveredAt`, local `buildReadyToWrite` and `buildDeliverable`).
+
+## Proof observed
+`node --test tests/govkit/hand-rereview.test.mjs` passed: 19 tests, 19 pass, 0 fail (26.3 s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Converted pure-decision subtests in the action, open, follow-up, record and loop suites to the zero-I/O core modules, and moved manual action-intent chains onto cached built templates.
+task: 4
+outcome: done
+worker: tasks-20261215022132 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/action-corrections.test.mjs`: pure `nextDecision`, `reviewedPlanRefusal`, route and disposition decisions now import from `action-core.mjs`; real-git route, commit and worktree tests stay on fixtures.
+- `tests/govkit/action-intent.test.mjs`: pure `startAdmission`, `nextDecision`, `itemsOf`, `draftPlanRefusal` and `freshPlanDecision` tests import from `action-core.mjs`; repeated seed/plan/first-look chains use the cached `started` template, and `markedForAsk` is cached with `built`.
+- `tests/govkit/open.test.mjs`: pure `readyItemChecks`, `openPlanDraft` and `openCheckGate` tests import from `action-core.mjs`; open and worktree tests remain on the cached `begin`/`planned` templates.
+- `tests/govkit/follow-up.test.mjs`: listing, similarity, format and count subtests now call `follow-up-core.mjs` directly (`similarOf`, `similarWarning`, `listedFollowUps`, `followUpListLine`, `sortFollowUps`, `countsLine`, `followUpIdsOf`, `targetOf`, `movesText`); records-branch add/set/merge/show tests remain on real git.
+- `tests/govkit/record.test.mjs`: validation, row formatting, recheck formatting, ledger parsing/validation and receipt gate subtests call `record-core.mjs` and `records-core.mjs` directly; git-backed record tests stay on cached `inRepo` templates.
+- `tests/govkit/loop-hand.test.mjs`: packet and identity tests use `hand-core.mjs`; added pure queue, policy, attempt, boundary, validation and notify tests against `loop-core.mjs`.
+- `tests/govkit/loop-cli.test.mjs`: added pure CLI formatting and policy tests against `loop-core.mjs` (file names, limits, states, notify text, queue, seeded paths and read-only policy); pure helpers import from core modules.
+
+## Proof observed
+`node --test tests/govkit/record.test.mjs` passed: 33 tests, 33 pass, 0 fail (14.2 s file duration), ending in `pass 33`, `fail 0`.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Adopted cached built templates across the remaining real-git suites, moved pure decision tests to core modules, and converted single-repo install tests to cached inRepo copies.
+task: 5
+outcome: done
+worker: tasks-20261215022630 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/complete-merge.test.mjs`: switched repeated reviewed/ready states to cached `readyReviewed` (including the check.none case via cached `config` so the repo is not mutated before `reviewed`), cached `simpleToCompletion` and `inPlaceYes` builders with `built`, layered simple-work setup on cached `seededIntent`, and imported the pure `simpleReport` and `preflightBlockers` tests directly from `complete-core.mjs`.
+- `tests/govkit/complete-clones-and-checks.test.mjs`: switched plain-data reviewed/ready cases to cached `readyReviewed`, used cached `seededIntent` before `toCompletion`, and imported the pure `fillDelivery`, `projectCoverage`, `passOfEntries` and `completionEntry` tests directly from `deliver-core.mjs` and `complete-core.mjs`; clone, origin and check tests keep their real git coverage.
+- `tests/govkit/delivery-run.test.mjs`: moved the pure `passOfEntries` test import to `deliver-core.mjs`; the delivered and awaiting-delivered states already used `built` caching per distinct plain-data proof.
+- `tests/govkit/hand-end.test.mjs`: added a cached `opened` builder for the repeated begin/openChange worktree state, and used cached `seededIntent` before `toCompletion` in acceptance and completed-session-intake cases; all real hand-end, worktree, withdrawal and intake flows remain.
+- `tests/govkit/install.test.mjs`: converted single-repository project tests and independent scenarios to cached `inRepo` copies via an `initProject` helper, while keeping real install/update/version, git worktree and publication coverage; the multi-repository push matrix and nested project build keep their own scratch repositories.
+- No files outside the task's Write list were edited.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs` — 20 tests passed, 0 failed (`duration_ms 29361.432993`) · passed
+
+## Differs from the task
+No. The other four edited test files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: c3275f768
+summary: Reconciled tests/TESTING.md limits with govkit.yaml, marked the 2026-12-06 level rationale historical, removed the stale deliver.test.mjs exception, and documented pristine inRepo template copying.
+task: 6
+outcome: done
+worker: tasks-20261215022630 · deepseek/deepseek-flash
+
+## Done
+- `tests/TESTING.md`: updated the limits to `file_limit: 150` s, `timeout: 360` s and a 1,440 s hang ceiling; marked the 2026-12-06 growing rationale with its 230 s / 300 s measurement as historical, not current limits; removed the stale `deliver.test.mjs` 60.8 s exception from the Limits list; added the pristine per-process `inRepo` template copy lifecycle under Growing, resolving follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`. Reader: contributors and agents running or editing tests; policy/context documentation.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs` — 3 tests passed, 0 failed (`duration_ms 131.677403`) · passed
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

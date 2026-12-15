@@ -9,11 +9,13 @@ import {Refusal, start, next, STOP_AT} from '../../govkit/bin/lib/action.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import * as finding from '../../govkit/bin/lib/finding.mjs';
 import * as complete from '../../govkit/bin/lib/complete.mjs';
-import {appendEntry, parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
+import {parseLedger, SEP} from '../../govkit/bin/lib/records-core.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
-import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult} from '../../govkit/bin/lib/deliver.mjs';
+import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound} from '../../govkit/bin/lib/deliver-core.mjs';
+import {preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {keyOf as inputKey, resultDigest} from '../../govkit/bin/lib/verification-run.mjs';
 import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from './fixtures.mjs';
@@ -69,13 +71,14 @@ test('packet: every citation in Research relied on is read, including later bull
 });
 
 const researchMarks = ['FIRST-TRIAL-RESULT', 'CONTINUED-CITATION-RESULT', 'LATER-TRIAL-RESULT'];
-function withResearch(repo) {
+function buildWithResearch(repo) {
   seed(repo); approveIntent(repo);
   const plan = PLAN().replace('- none needed, because nothing is unknown.', '- #1: first trial\n  also uses #2\n- #3: later trial');
   commitRecords({repo, files: [{path: RESEARCH_FILE, content: '# Research' + SEP + researchMarks.map((mark, i) =>
     entry(i + 1, `## Report\n\n${mark}`, {kind: 'report', route: 'returned'}).replace('record: plan-ledger', 'record: research')).join(SEP) + '\n'}], message: 'synthetic research reports'});
   return openAndPlan(repo, {plan});
 }
+const withResearch = repo => built(repo, buildWithResearch);
 const approvalCommit = wt => git(wt, 'log', '--format=%H', '--grep=^planning: plan written', '-1').trim();
 const missingResearch = packet => researchMarks.filter(mark => !packet.includes(mark));
 const names = (packet, kind, n) => new RegExp(`\\b${kind}(?:y|ies) .{0,20}\\b${n}\\b`, 'i').test(packet);
@@ -143,12 +146,13 @@ test('pure: verdict state and current result are decided from plain verdicts, in
   const text = '# Mechanical delivery check: plan p1\n\nTasks: all.\n\n## Proofs run\n\n- task 1 · ok\n\n## Mechanical check\n\n- Project check: `true` passed\n- Verdicts: project passed; task 1 passed\n- Checked on: code ' + 'c'.repeat(40) + ' · default branch ' + 'd'.repeat(40) + ' · project check passed\nflags: none\n';
   const request = {project: true, tasks: null, limit: 120};
   const rec = {state: 'passed', inputs: inputKey(inputs), request, output: text, digest: resultDigest(text)};
-  const current = currentResult(rec, {inputs, request});
+  const helpers = {keyOf: inputKey, digest: resultDigest};
+  const current = currentResult(rec, {inputs, request}, helpers);
   assert.deepEqual([current.state, current.verdicts], ['passed', {project: 'passed', tasks: {1: 'passed'}}]);
-  assert.equal(currentResult({...rec, digest: 'forged'}, {inputs, request}), null);
-  assert.equal(currentResult({...rec, state: 'running'}, {inputs, request}), null);
-  assert.equal(currentResult({...rec, request: {...request, limit: 60}}, {inputs, request}), null);
-  assert.equal(currentResult(rec, {inputs: {...inputs, proofs: {1: 'e'.repeat(64)}}, request}), null);
+  assert.equal(currentResult({...rec, digest: 'forged'}, {inputs, request}, helpers), null);
+  assert.equal(currentResult({...rec, state: 'running'}, {inputs, request}, helpers), null);
+  assert.equal(currentResult({...rec, request: {...request, limit: 60}}, {inputs, request}, helpers), null);
+  assert.equal(currentResult(rec, {inputs: {...inputs, proofs: {1: 'e'.repeat(64)}}, request}, helpers), null);
 });
 
 // A delivery review that records the given finding lines and takes the `findings` route.
@@ -200,6 +204,19 @@ test('pure: correction count reaches the stop from the recorded entries, and the
   ]);
   assert.equal(parseLedger(after).entries.length, 5, 'the earlier rounds are kept');
   assert.deepEqual(finding.roundsSince(after), {count: 1, entries: [5]}, 'no separate counter: the count is read from the recorded attempts and answers');
+});
+
+// ---- preflight (pure decision)
+test('pure: preflight blockers are decided from plain plan, evidence and merge facts', () => {
+  const plan = parsePlan(PLAN());
+  let res = preflightBlockers({name: 'p1', plan, tip: 'abc1234'});
+  assert.deepEqual([res.ok, res.blockers.map(b => b.code).sort()], [false, ['approval', 'evidence']]);
+  res = preflightBlockers({name: 'p1', plan, tip: 'abc1234', es: [{header: [{key: 'kind', value: 'approval'}]}],
+    got: {items: {}, notWanted: ['the item b is not on the records branch'], stale: ['the item a is stale: changed on main']},
+    changes: [{capability: 'notes', problems: ['already exists R1']}], preview: {ok: false, code: 'merge-conflict', detail: ['search.txt']}});
+  const codes = res.blockers.map(b => b.code).sort();
+  assert.deepEqual([res.ok, codes], [false, ['duplicate', 'evidence', 'item-not-wanted', 'item-stale', 'merge-conflict']]);
+  assert.match(res.blockers.find(b => b.code === 'merge-conflict').detail, /conflicts in search\.txt/);
 });
 
 // ---- preflight
@@ -376,8 +393,24 @@ function buildDeliveredTwo(repo) {
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
   return wt;
 }
+test('pure: disposition helpers decide named repairs and pending tasks from plain entries', () => {
+  const pinned = new Map([[1, {tasks: ['1', '2']}]]);
+  assert.deepEqual(repairTasksFromPlan(pinned, TWO_PLAN), [1, 2]);
+  assert.deepEqual(repairTasksFromPlan(pinned, PLAN()), [1], 'a plan task the correction did not name is left alone');
+  assert.deepEqual(repairTasksFromPlan(null, TWO_PLAN), []);
+  const review = {header: [{key: 'kind', value: 'delivery-review'}]};
+  const evidenceOf = task => ({header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: String(task)}]});
+  assert.deepEqual(correctedTasks([evidenceOf(1), review]), null, 'no evidence after the newest delivery review');
+  assert.deepEqual(correctedTasks([review, evidenceOf(1)]), [1]);
+  const ev = (task, outcome) => ({header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: String(task)}, {key: 'outcome', value: outcome}]});
+  assert.deepEqual(pendingSelection({tasks: [{n: 1}, {n: 2}], delivered: new Map([[1, 0], [2, 0]]), entries: [ev(1, 'done'), ev(2, 'partly done')]}).map(t => t.n), [2]);
+  assert.equal(entrySound({header: [{key: 'authority', value: 'yes'}], body: '## Proof observed\n- the test passed'}), true);
+  assert.equal(entrySound({header: [{key: 'authority', value: 'yes'}], body: '## Proof observed\nnot verified: nothing ran'}), false);
+  assert.equal(entrySound({header: [{key: 'authority', value: 'the worker says it passed'}], body: '## Proof observed\n- the test passed'}), false);
+});
+
 // Two delivery findings, each settled as delivery and mapped to its own task; returns the two finding ids and the commit before the correction.
-function repairing(repo) {
+function buildRepairing(repo) {
   const wt = buildDeliveredTwo(repo), ledger = join(wt, 'plans/p1/ledger.md');
   deliveryReview(wt, ['- [open] the search fix was never made · evidence: the check · touches: delivery',
     '- [open] the notes fix was never made · evidence: the check · touches: delivery']);
@@ -389,6 +422,7 @@ function repairing(repo) {
   const shown = route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=2`]}).output;
   return {wt, ids, pre, shown};
 }
+const repairing = repo => built(repo, buildRepairing);
 // An evidence entry for one task as a worker would leave it, with its base and outcome as the case breaks them.
 function oneRepair(wt, task, {base = null, outcome = 'done'} = {}) {
   start(ctx(wt), {action: 'execute', ...P});
@@ -461,8 +495,7 @@ test('delivery disposition: genuine current-round evidence completes the repair,
 
 // ---- correction evidence guard: the one round-scoped decision, at execute delivered and at the passing verdict.
 // The approved, corrected, pre-repair state is built once and copied, as `built` requires; each case breaks its own copy.
-function buildApprovedRepair(repo) { return repairing(repo); }
-const approvedRepair = repo => built(repo, buildApprovedRepair);
+const approvedRepair = repairing;
 // The two repairs as committed evidence entries under the correction, without taking the delivered route: the state a route must judge.
 function commitRepairs(wt, base) {
   bothRepairs(wt);

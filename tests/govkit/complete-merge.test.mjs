@@ -7,25 +7,26 @@ import {writeFileSync, existsSync, readdirSync, cpSync, mkdirSync} from 'node:fs
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
-import {accepted as acceptedRoute, simpleReport, preflightBlockers} from '../../govkit/bin/lib/complete.mjs';
+import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
+import {simpleReport, preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview} from './flow.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built} from './fixtures.mjs';
+import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview, seededIntent} from './flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {PLAN} from './fixtures.mjs';
 import {fake} from './hand-shared.mjs';
-import {commitOnMain, reviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
+import {commitOnMain, reviewed, readyReviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
 
 test('accepted, no remote: the merge with the requirement added and the completion entry; nothing on records; worktree and branch gone', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   const records = tipOf(repo, 'records');
   const out = accept(wt).output;
   const parents = git(repo, 'rev-list', '--parents', '-n', '1', 'main').trim().split(' ');
@@ -58,8 +59,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
 }));
 
 test('accepted with check.none set says why there is no check', () => inRepo(repo => {
-  commitOnMain(repo, {'govkit.yaml': 'check:\n  none: a documentation project\n'});
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo, {config: 'check:\n  none: a documentation project\n'});
   const out = accept(wt).output;
   assert.match(out, /\nproject check: no check: a documentation project\n/);
 }));
@@ -105,7 +105,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
 
 test('merge-conflict, check-failed and change-failed refuse and change nothing', () => {
   inRepo(repo => {
-    const wt = reviewed(repo); readyCompletion(wt);
+    const wt = readyReviewed(repo);
     commitOnMain(repo, {'search.txt': 'MAIN SIDE\n'});
     const s = state(repo, wt);
     refused('merge-conflict', () => accept(wt), 'blocked');
@@ -113,7 +113,7 @@ test('merge-conflict, check-failed and change-failed refuse and change nothing',
     assert.deepEqual(state(repo, wt), s);
   });
   inRepo(repo => {
-    const wt = reviewed(repo); readyCompletion(wt);
+    const wt = readyReviewed(repo);
     commitOnMain(repo, {'govkit.yaml': 'check:\n  command: ["node", "-e", "process.exit(1)"]\n'});
     const s = state(repo, wt);
     refused('check-failed', () => accept(wt), 'blocked');
@@ -169,15 +169,14 @@ test('item-stale: a requirement the item changes moved on main since the item wa
 }));
 
 test('Now ready leaves out an item the merge made stale; items shows it stale', () => inRepo(repo => {
-  const wt = reviewed(repo, {approve: {alpha: {change: true}, beta: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
-  readyCompletion(wt);
+  const wt = readyReviewed(repo, {approve: {alpha: {change: true}, beta: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
   const out = accept(wt).output;
   assert.match(out, /## Now ready\n\nnone\n/);
   assert.match(itemsView(ctx(repo)).output, /^- beta: outcome of beta — stale: notes R1 changed since its base [0-9a-f]+ · touches notes · depends on nothing\n$/);
 }));
 
 test('an item no longer wanted (dropped on the records branch) is refused; nothing changes', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('- status: wanted', '- status: dropped').replace(/^- note:.*$/m, '- note: dropped: not now')}], message: 'drop\n'});
   const s = state(repo, wt);
   // The drop changed the item since the plan's review, and the refusal says so, with the owner's words, not plan-moved.
@@ -215,7 +214,7 @@ test('not accepted takes the owner\'s reasons as open lines, as its card asks, a
 }));
 
 test('--check: what the route would do, and nothing changes; after a cut call it says the merge is already on main', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   const s = state(repo, wt);
   const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
   assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\nproject check: no check named\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
@@ -226,7 +225,7 @@ test('--check: what the route would do, and nothing changes; after a cut call it
 }));
 
 test('default-moved: the publication policy at the merge base differs from the one read before the merge', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   const change = tipOf(repo, 'change/p1'), records = tipOf(repo, 'records');
   throwsWith(() => accept(wt, 'p1', {beforeMerge: () => commitOnMain(repo, {'govkit.yaml': 'publication: balanced\n'}, 'policy')}), /^default-moved \(retry-safe\): main moved and its publication policy with it; take the route again/);
   assert.equal(tipOf(repo, 'change/p1'), change); assert.equal(tipOf(repo, 'records'), records);
@@ -234,7 +233,7 @@ test('default-moved: the publication policy at the merge base differs from the o
 }));
 
 test('default-moved: the default branch moved while the merge was built', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   // The check that moves main is placed in the trusted settings the merge reads, so it runs only
   // during the merge check and never during the delivery review that made the pass.
   commitOnMain(repo, {'govkit.yaml': `check:\n  command: ["git", "-C", ${JSON.stringify(repo)}, "commit", "-q", "--allow-empty", "-m", "moved"]\n`}, 'check moves main');
@@ -246,7 +245,7 @@ test('default-moved: the default branch moved while the merge was built', () => 
 }));
 
 test('a call cut after the default branch moved is finished by a second call from the primary checkout: publication and cleanup', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   const records = tipOf(repo, 'records');
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
   assert.equal(git(repo, 'rev-list', '--parents', '-n', '1', 'main').trim().split(' ').length, 3);
@@ -303,12 +302,13 @@ const RATED = (risk = 'low') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`)
 const SIMPLE = (noChange = false) => RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '').replace(...(noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']))
   .replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']));
 // Simple work carried to where completion is next: no plan review, one delivery review.
-function simpleToCompletion(repo, {noChange = false, actions = null} = {}) {
-  seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
+function buildSimpleToCompletion(repo, {noChange = false, actions = null} = {}) {
+  seededIntent(repo, {items: {alpha: {noChange}}});
   const wt = openAndPlan(repo, {plan: SIMPLE(noChange)});
   execute(wt, 'p1', undefined, 'no', 'w1 · test', actions); passDeliveryReview(wt);
   return wt;
 }
+const simpleToCompletion = (repo, o = {}) => built(repo, buildSimpleToCompletion, o);
 const merge = (wt, extra = {}) => { start(ctx(wt), {action: 'completion', name: 'p1'}); return route({...ctx(wt), ...extra}, {action: 'completion', name: 'p1', route: 'accepted'}); };
 const reportOf = out => out.slice(out.indexOf('## Report'), out.indexOf('## Now ready'));
 
@@ -475,7 +475,7 @@ test('work beyond the simple path still asks: the owner\'s words are needed, and
 // ---- work done in place: the yes makes its branch and folder with no planner; the route done in place checks the edit, records it, merges and reports
 const IN_PLACE_YES = 'yes, edit it';
 // Work marked done in place (its item holds no requirement text) taken to the owner's yes; `seedItems`: other items on the records branch. Returns the folder and the yes's output.
-function inPlaceYes(repo, {check = 'the read-me reads right', seedItems = {}} = {}) {
+function buildInPlaceYes(repo, {check = 'the read-me reads right', seedItems = {}} = {}) {
   seed(repo, {items: seedItems}); const c = ctx(repo);
   start(c, {action: 'planning', name: 'p1'});
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
@@ -485,6 +485,7 @@ function inPlaceYes(repo, {check = 'the read-me reads right', seedItems = {}} = 
   const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', start: 'alpha', owner: IN_PLACE_YES}).output;
   return {wt: join(repo, '.govkit', 'worktrees', 'p1'), out};
 }
+const inPlaceYes = (repo, o = {}) => built(repo, buildInPlaceYes, o);
 const closeInPlace = (wt, extra = {}) => route({...ctx(wt), ...extra}, {action: 'planning', name: 'p1', route: 'done in place'});
 const ownCommits = repo => Number(git(repo, 'rev-list', '--count', 'main..change/p1').trim());
 

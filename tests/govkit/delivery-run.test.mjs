@@ -7,7 +7,8 @@ import {writeFileSync, rmSync, readFileSync, existsSync, appendFileSync, readdir
 import {spawnSync, spawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
-import {deliverCheck, deliverCheckCommand, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
+import {passOfEntries} from '../../govkit/bin/lib/deliver-core.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
 import {processRef} from '../../govkit/bin/lib/launch.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';

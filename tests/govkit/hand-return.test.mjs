@@ -6,8 +6,10 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedFrom, expectedWords, wakeTimesOf, firstCheckOf, timerName, kindOfWork, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner, closeDecision} from '../../govkit/bin/lib/hand.mjs';
-import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
+import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, wakeTimesOf, firstCheckOf, timerName, kindOfWork, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
+import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResult, resultProblem, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
+import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
+import {usageTrailers, start, stageOf, sha1} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning, built} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -843,6 +845,37 @@ test('atomic partial retry: a taken partial result does not open a clean chain f
   assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
 }));
 
+
+// ---- pure result parsing and pinned snapshot decisions over plain inputs, with no repository or launcher.
+test('pure result parsing: normalResult unwraps a result and resultProblem checks the shape and task list', () => {
+  const report = `entry: 1\nkind: report\nrecord: research\naction: planning\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: b\nsummary: done\n\n## Answer\nit is done\n`;
+  const h = {unit: 'research', plan: 'p1', action: 'planning'};
+  assert.equal(resultProblem(h, normalResult(report)), null);
+  assert.equal(resultProblem(h, null), 'the worker wrote no result file');
+  assert.equal(resultProblem(h, normalResult(report.replace('kind: report', 'kind: note'))), 'entry 1: its "kind" is "note", not "report"');
+  assert.equal(resultProblem(h, normalResult(report.replace('summary: done', 'summary:'))), 'entry 1: its summary is empty');
+  assert.equal(resultProblem(h, 'not a ledger'), 'the result holds text before its first entry');
+  assert.equal(resultProblem(h, 'text before\n' + report), 'the result holds text before its first entry');
+  const evidence = `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: c1\nsummary: s\ntask: 1\noutcome: done\nworker: w\n\n## Done\nx\n`;
+  const tasks = {unit: 'tasks', plan: 'p1', action: 'execute'};
+  assert.equal(resultProblem({...tasks, numbers: [1]}, evidence), null);
+  assert.equal(resultProblem({...tasks, numbers: [2]}, evidence), 'the result is for the tasks 1; the tasks asked were 2');
+});
+
+test('pure pinned snapshot: an absent or malformed baseline is refused, a matching return passes, and an outside edit is refused', () => {
+  const planText = RPLAN(), plan = parsePlan(planText), task = plan.tasks[0];
+  const block = /^### 1\.[\s\S]*$/m.exec(planText)[0].trimEnd();
+  const base = {index: {}, worktree: {}};
+  const assignment = {...assignmentOf(task, {actions: task.actions}), commit: 'c1', taskSha1: sha1(block)};
+  const text = `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: c1\nsummary: s\ntask: 1\noutcome: done\nworker: w\n\n## Proof observed\n- Command: ${assignment.proof.command}\n- Expected: ${assignment.proof.expected}\n\n## Done\nx\n`;
+  const problem = (snapshot) => pinnedProblemOf(
+    {h: {unit: 'tasks', plan: 'p1', action: 'execute', head: 'abc', numbers: [1], assignment: {...assignment, snapshot}}, text},
+    {head: () => 'abc', planText: () => planText, snapshot: () => base, sha1});
+  assert.equal(problem(base), null, 'the matching baseline and returned proof pass');
+  for (const broken of [undefined, {...base, index: 'not a map'}, {...base, worktree: 42}])
+    assert.match(problem(broken).why, /baseline|snapshot|state before|absent|malformed/);
+  assert.match(problem({...base, worktree: {loose: 'x'}}).why, /outside.*Write list/);
+});
 
 // ---- the one pure close decision: every close state and exact existing status line over plain data, with no repository or launcher.
 test('the close decision covers every loop worker close state and keeps its exact status lines', () => {

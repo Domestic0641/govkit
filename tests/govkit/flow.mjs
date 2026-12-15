@@ -74,13 +74,14 @@ export function buildOpenAndPlan(repo, {name = 'p1', items = ['alpha'], plan = P
 export const openAndPlan = (repo, o) => built(repo, buildOpenAndPlan, o);
 // Simple work by the new way: the owner's yes to what is wanted makes its place, and its plan is recorded under that yes with no second ask
 // (or under the owner's words, when given). Returns the change's folder and the output of plan written.
-export function planSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
+function buildPlanSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
   const wt = toMeaning(repo, {name, words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], seeded});
   start(ctx(wt), {action: 'planning', name}); draftPlan(ctx(wt), {name, items: 'alpha'});
   writeFileSync(join(wt, '.govkit', 'drafts', `plan-${name}`, 'plan.md'), plan);
   const out = route(ctx(wt), {action: 'planning', name, route: 'plan written', ...(owner ? {owner} : {})}).output;
   return {wt, out};
 }
+export const planSimple = (repo, o = {}) => built(repo, buildPlanSimple, o);
 export function passPlanReview(wt, name = 'p1') {
   start(ctx(wt), {action: 'plan-review', name});
   fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});

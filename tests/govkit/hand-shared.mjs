@@ -117,6 +117,11 @@ export const delivered = wt => {
   fill(join(drafts(wt), 'plan-ledger.evidence.md'), {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'});
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
 };
+// Planned and reviewed, or delivered, as a built state copied from plain-data arguments.
+function buildReviewed(repo, text) { const wt = planned(repo, undefined, false, text); passReview(wt); return wt; }
+export const reviewed = (repo, text = HPLAN()) => built(repo, buildReviewed, text);
+function buildDelivered(repo, text) { const wt = buildReviewed(repo, text); delivered(wt); return wt; }
+export const deliveredAt = (repo, text = HPLAN()) => built(repo, buildDelivered, text);
 export const packetOf = (repo, id) => readFileSync(join(repo, '.govkit', 'hand', id, 'packet.md'), 'utf8');
 export const handJson = (repo, id) => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'));
 // The result a worker would write: the skeleton of the packet, filled.
