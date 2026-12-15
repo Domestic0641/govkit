@@ -1761,3 +1761,219 @@ none
 
 ## Findings
 - none
+
+---
+
+entry: 31
+kind: delivery-review
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: delivery-review
+route: blocked
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 36a2aeeae
+summary: Re-review passed: Task 8's deliveredLines order fix in complete-merge.test.mjs resolves entry 28's failure, and all 10 task proofs plus the full project check (282.9 s, 1,141 tests) pass with no open findings.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/built.test.mjs` · exit 0 · 3.1 s
+    # Subtest: a fresh inRepo copy skips pristine() checks, while a modified copy still checks and rejects pristine
+    ok 7 - a fresh inRepo copy skips pristine() checks, while a modified copy still checks and rejects pristine
+      ---
+      duration_ms: 389.241705
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3068.556259
+- task 2 · `node --test tests/govkit/delivery-results.test.mjs` · exit 0 · 13 s
+    # Subtest: timing: measured warnings with the same cause are grouped with every measurement
+    ok 30 - timing: measured warnings with the same cause are grouped with every measurement
+      ---
+      duration_ms: 0.510242
+      type: 'test'
+      ...
+    1..30
+    # tests 30
+    # suites 0
+    # pass 30
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12960.053123
+- task 3 · `node --test tests/govkit/hand-rereview.test.mjs` · exit 0 · 28.4 s
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 19 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 0.713124
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28312.209232
+- task 4 · `node --test tests/govkit/record.test.mjs` · exit 0 · 9 s
+    # Subtest: pure delivery short recheck validation keeps Proofs run and Mechanical check and refuses them empty
+    ok 33 - pure delivery short recheck validation keeps Proofs run and Mechanical check and refuses them empty
+      ---
+      duration_ms: 0.795404
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 33
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8934.182735
+- task 5 · `node --test tests/govkit/install.test.mjs` · exit 0 · 29.6 s
+        1..4
+    ok 4 - the visible notice, the commit hooks line and the check notice
+      ---
+      duration_ms: 6644.091204
+      type: 'suite'
+      ...
+    1..4
+    # tests 20
+    # suites 4
+    # pass 20
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 29569.358692
+- task 6 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 3 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 28.079558
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 130.202051
+- task 7 · `node --test tests/govkit/built.test.mjs` · exit 0 · 3 s
+    # Subtest: a fresh inRepo copy skips pristine() checks, while a modified copy still checks and rejects pristine
+    ok 7 - a fresh inRepo copy skips pristine() checks, while a modified copy still checks and rejects pristine
+      ---
+      duration_ms: 394.291373
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2930.011482
+- task 8 · `node --test tests/govkit/delivery-gates.test.mjs` · exit 0 · 44.7 s
+    # Subtest: coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+    ok 21 - coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+      ---
+      duration_ms: 4111.770634
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 44694.777939
+- task 9 · `node --test tests/govkit/hand-packets.test.mjs` · exit 0 · 48.5 s
+    # Subtest: pure packet format helpers: fences outgrow inner backticks, results unwrap, and position lists parse
+    ok 48 - pure packet format helpers: fences outgrow inner backticks, results unwrap, and position lists parse
+      ---
+      duration_ms: 0.535323
+      type: 'test'
+      ...
+    1..48
+    # tests 48
+    # suites 0
+    # pass 48
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 48429.207867
+- task 10 · `node --test tests/govkit/action-corrections.test.mjs` · exit 0 · 50.4 s
+    # Subtest: pure: withoutRouteLines drops route-filled headers and changedDraftKeys/routeCheckGate compare plain draft facts
+    ok 39 - pure: withoutRouteLines drops route-filled headers and changedDraftKeys/routeCheckGate compare plain draft facts
+      ---
+      duration_ms: 0.580403
+      type: 'test'
+      ...
+    1..39
+    # tests 39
+    # suites 0
+    # pass 39
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 50325.779481
+
+## Mechanical check
+- Size: 23 files changed, +534 -666 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: tests/govkit/install.test.mjs, tests/TESTING.md
+- Evidence that differs from the task: task 1 (entry 4): - Task 1.2–1.5 share one limitation: existing `built` detects changes only through git refs/status, so wrapping commands tests interleave with direct `.govkit` draft/session edits could copy a stale state. Added only self-contained plain-data builders (`planSimple`, `readyReviewed`, hand `reviewed`/`deliveredAt`, action `started`) and left mutating action commands (`plan`, `take`, `draftItem`) unwrapped., task 5 (entry 22): - `tests/govkit/install.test.mjs` was left unchanged because it already uses `inRepo` everywhere, which now copies the cached pristine template per process., task 8 (entry 30): The delivery-review finding named complete-merge.test.mjs; per the packet's worker procedure I ran only the task's Proof file (delivery-gates.test.mjs) and did not run complete-merge.test.mjs. The corrected order was checked against `changeLines` in govkit/bin/lib/complete-core.mjs., task 9 (entry 25): No. The other two edited files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check., task 10 (entry 26): No. The other two edited files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check.
+- Open or note findings in the evidence: 4.1 [note] Task 1.5's action-shared caching covers the self-contained `started` builder; a later task adopting it should use it on fresh repositories and keep direct draft edits after the copy. · evidence: `tests/govkit/action-shared.mjs` · touches: delivery
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 282.9 s
+    Time: 282.9 s in the run, against 360 s at growing; 1141 tests
+    Test files over 150 s: none
+- Proof lines: task 1 e9ffd5f66986; task 2 ea9c923b89d7; task 3 ac21e42518ed; task 4 4bd0bc4dd21f; task 5 9be42a6aeda3; task 6 e50f1baaf898; task 7 e9ffd5f66986; task 8 b9bbc4240038; task 9 7ee99f51cf73; task 10 c465faea8287
+- Inputs: version 1 · project 0a917979fd551e3aebf94bf461c841b82a3e116380775399e23885c0e8053a32 · proof 1 dd380251556ecf356eb46cf72c91ad02cde2eb3366395fe7b59064da813938f8 · proof 2 0df8a2203b31823e0241bda6708a27e711b0e601c556d4304839347c3988e1a6 · proof 3 589cc53882a7402c963cd83de77fb48eb2a504685ea176c4e61106134d2ef340 · proof 4 6f889692702dc6f4eb64fff2ae5ac13567cf817703a19a4386ba2bfdb38ad334 · proof 5 1c2d8ae8202f57435ab6230ac2c3d27966d8b679b6259d4ad47e38dcb0252e6b · proof 6 01d50f81279937410984af028c019093a01bf1663f0d79bd964d5e14bc4d75c0 · proof 7 dd380251556ecf356eb46cf72c91ad02cde2eb3366395fe7b59064da813938f8 · proof 8 7d73a8f8433eab1e4f092b98b902b5e067e82a31d83550e24129cc260f7ba0e9 · proof 9 65b398c80e8e506a601988e4f53ed353bc476b6ef88597658f36e92404b8d47b · proof 10 ebc5a4edaeab85f0542d283a3ec8b68043ab75aca41ae3e9a40015c8facdef58
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed
+- Checked on: code a2926ccc89843a941859648626422e187754aef4 · default branch 25d06ce74257e961316eefafa72218f543d1d238 · project check passed
+flags: differs from the task, task 1; differs from the task, task 5; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10
+
+## What was read and what the check flagged?
+Read the mechanical check at `36a2aeeae`, `plans/fast-test-suite-under-2m/plan.md`, evidence entry 30, the diff `7a5a44726..36a2aeeae` (`tests/govkit/complete-merge.test.mjs`), and the changed files list. The check flagged `differs from the task` on tasks 1, 5, 8, 9, and 10; the new flag on task 8 (entry 30) is benign because the worker followed the proof rule and the delivery project check ran `complete-merge.test.mjs` and passed (`282.9 s`, `1,141` tests, `0` files over `150 s`). All 10 task proofs passed.
+
+## Is each task delivered as planned?
+Task 8's 2-line fix in `tests/govkit/complete-merge.test.mjs:363-365` updates the expected `deliveredLines` order to `added R3`, `changed R1`, `removed R2`, `items delivered: alpha`, resolving entry 28's assertion failure. Task 8's proof (`delivery-gates.test.mjs`, 21/21 passed) and the full project check (`282.9 s`, 1,141 tests, 0 failures) both pass. Tasks 1–7, 9, and 10 are unchanged since entry 28.
+
+## Did anything unplanned change?
+No. The only diff since entry 28 (`7a5a44726..36a2aeeae`) is 2 lines in `tests/govkit/complete-merge.test.mjs`, inside Task 8's write scope (`Changed outside all task write scopes: none`).
+
+## Was every action taken covered by an approval?
+None taken. Evidence entry 30 reports `Actions that needed a yes: none`, matching Task 8's `Actions: none` and the plan's `Actions that need a yes: none`. Earlier tasks are unchanged since entry 28.
+
+## Were the planned tests and documents made?
+`tests/govkit/complete-merge.test.mjs` now passes in the full project check (`282.9 s`, 1,141 tests, 0 failures) with the corrected `deliveredLines` order matching `changeLines` in `govkit/bin/lib/complete-core.mjs`. All other planned tests and `tests/TESTING.md` are unchanged since entry 28.
+
+## Is each scenario shown by evidence?
+unchanged since entry 28
+
+## What could be improved
+none
+
+## Findings
+none
