@@ -23730,3 +23730,199 @@ None needed. This is purely internal repository refactoring and structural check
 ## Supersedes
 
 None.
+
+---
+
+entry: 297
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 25d06ce74
+summary: Profile tests/govkit/ runtime hotspots, map pure-core conversion candidates and template-repo caching design, and check test budgets/docs
+concerns: fast-test-suite-under-2m
+status: open
+
+## Question
+Which repository surfaces relate to `fast-test-suite-under-2m`, where does the 360.7 s full project check spend its time across `tests/govkit/*.test.mjs`, and what concrete combination of (1) in-memory pure-core test conversions, (2) cached template repository snapshots in shared test helpers, and (3) runner/subprocess optimizations can drive the full suite as close to (or under) 60 s as attainable without losing coverage or isolation?
+
+Specifically, we need to settle:
+1. Per-file timing breakdown of `tests/govkit/*.test.mjs` (identify the slowest files, total wall time vs sum of file times, and how `govkit.yaml` invokes the project check).
+2. Inventory of available pure cores in `govkit/lib/` (especially from `govkit-pure-cores`, commit `25d06ce74`) and which test files in `tests/govkit/` currently use scratch git repos or `bin/govkit` subprocesses to test pure logic that can move in-memory.
+3. Shared test helper architecture in `tests/govkit/` (e.g., `helpers.mjs` or setup utilities): how scratch repos and workflow states are created today, what repeated initialization costs dominate real-git tests, and what cached template-repo design (e.g., building base/stage template repos once per run or per file and copying them) is safest and fastest.
+4. Current test budgets and documentation in `govkit.yaml` and `tests/TESTING.md`, plus the exact details of open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215` so it can be cleanly resolved in this plan.
+
+## Where to look
+- `tests/govkit/` (all `*.test.mjs` files and shared helpers)
+- `govkit/lib/` (pure core modules added/refactored in `govkit-pure-cores`, commit `25d06ce74`)
+- `govkit.yaml` and `tests/TESTING.md`
+- Open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215` (via `bin/govkit follow-up list --status open` or `.govkit/` records)
+- Run a timed test-file measurement (using `node --test` with per-file timing or reporter output, respecting the 10-minute cap and running once) to get real per-file timings.
+
+## Budget and stop
+Stop once we have: (a) a ranked per-file timing table covering the slowest files that account for >=80% of runtime, (b) a concrete classification of test files into pure-core conversion candidates vs. template-repo-cached real-git tests vs. already-fast files, (c) a clear design recommendation for cached template repos and any runner/subprocess wins with estimated time savings, and (d) exact `govkit.yaml` / `tests/TESTING.md` budget details. Do not edit any repository files.
+
+## Handed to
+Handed to a research worker (`bin/govkit hand fast-test-suite-under-2m --unit research`) because it requires reading many test files, pure-core modules, and running a timing measurement across the suite.
+
+---
+
+entry: 298
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 25d06ce74
+summary: Profiled the 360.7 s suite (actual run 327.4 s, 1,146 tests, 0 failures), ranked the 17 slowest files (81.1% of file-time sum), classified pure-core vs template-repo vs already-fast tests, recommended a per-process pristine template repo plus extended `built` caching and pure-core conversions, and recorded exact govkit.yaml / TESTING.md budgets and the stale-figure follow-up.
+concerns: fast-test-suite-under-2m
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. Timing breakdown and how the check is invoked
+
+**Observation.** I ran the suite once with the check reporter and per-file timing (`GOVKIT_TEST_TIMES`, `--test-concurrency=3`, the same effective default on this 4-core host): 1,146 tests passed in 327.4 s wall (logger `real 5m27.454s`, `duration_ms 327408`). The checked-in `plans/govkit-pure-cores/test-times.json` from the same base reports 360.7 s wall. The sum of reported per-file seconds in my run is 962.0 s; wall is lower because Node's test runner runs files in parallel (about 2.94x effective concurrency). CPU accounting was user 5m37s, sys 10m32s: the run is dominated by subprocess and filesystem work, mostly `git`, not JavaScript execution.
+
+`govkit.yaml` invokes the project check as:
+
+`node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs`
+
+with `check.timeout: 360`, `check.exclusive: host`, `check.file_limit: 150`, `check.level: growing`. `.github/workflows/check.yml` executes that exact command on push to `main` with Node 20.11 and a 15-minute job timeout.
+
+Ranked per-file timing from my run (file-time sum 962.0 s; the first 17 files cover 81.1%, the first 18 cover 84.7%):
+
+| Rank | Test file | Seconds | Tests | Cumulative share |
+|---:|---|---:|---:|---:|
+| 1 | `complete-merge.test.mjs` | 105.6 | 35 | 11.0% |
+| 2 | `deliver.test.mjs` | 72.7 | 37 | 18.5% |
+| 3 | `complete-clones-and-checks.test.mjs` | 63.2 | 20 | 25.1% |
+| 4 | `action-corrections.test.mjs` | 60.9 | 38 | 31.4% |
+| 5 | `delivery-gates.test.mjs` | 60.3 | 20 | 37.7% |
+| 6 | `hand-packets.test.mjs` | 52.1 | 46 | 43.1% |
+| 7 | `hand-return.test.mjs` | 51.9 | 62 | 48.5% |
+| 8 | `action-intent.test.mjs` | 48.1 | 51 | 53.5% |
+| 9 | `delivery-run.test.mjs` | 47.6 | 38 | 58.5% |
+| 10 | `open.test.mjs` | 39.5 | 34 | 62.6% |
+| 11 | `hand-end.test.mjs` | 34.0 | 12 | 66.1% |
+| 12 | `install.test.mjs` | 32.5 | 20 | 69.5% |
+| 13 | `hand-rereview.test.mjs` | 32.1 | 19 | 72.8% |
+| 14 | `follow-up.test.mjs` | 30.3 | 30 | 76.0% |
+| 15 | `delivery-results.test.mjs` | 29.8 | 34 | 79.1% |
+| 16 | `move-from-old-kit.test.mjs` | 19.5 | 21 | 81.1% |
+| 17 | `loop-hand.test.mjs` | 18.9 | 16 | 83.1% |
+| 18 | `loop-cli.test.mjs` | 16.1 | 17 | 84.7% |
+| 19 | `record.test.mjs` | 16.0 | 28 | 86.3% |
+| 20 | `deliver-times.test.mjs` | 15.9 | 10 | 88.0% |
+| 21 | `check-route.test.mjs` | 12.2 | 14 | 89.3% |
+| 22 | `complete-times.test.mjs` | 11.3 | 3 | 90.4% |
+| 23 | `reviewed-approval-form.test.mjs` | 11.0 | 4 | 91.6% |
+| 24 | `integrate.test.mjs` | 8.6 | 20 | 92.5% |
+| 25 | `sweep.test.mjs` | 8.4 | 3 | 93.4% |
+
+All remaining 28 files are under 8 s each; together they are 6.6% of the file-time sum (for example `batch3b` 5.2, `convenience` 4.9, `hold` 4.7, `loop-integration` 4.8, `launch-contract` 4.2, `loop-prerequisites` 3.8, `usage` 3.5, `git-store` 3.0, `provider` 2.8, `built` 2.4, `models` 1.9, `plan` 1.8, `loop` 1.6, `start-inputs` 1.3, `migrate` 1.0, `research` 1.0, and all pure/static files under 1 s).
+
+**Inference.** Because the 17 slow files account for >=80% of the file-time sum, optimization should target those files first. `node --test` runs files in separate processes; on 4 cores the default concurrency is 3. Also, wall time cannot fall below the longest single file (105.6 s for `complete-merge.test.mjs`) unless that file itself is split or reduced. Reaching 60 s wall therefore requires both cutting `complete-merge` below 60 s and cutting total file time to roughly 180 s at concurrency 3 (or less if concurrency is increased). Confidence: high on the ranked observation; medium on exact wall projection because timings depend on host load and parallel scheduling.
+
+**Limits.** The run used explicit `--test-concurrency=3`; the `govkit.yaml` command omits that flag and Node's default is `availableParallelism - 1`, which is 3 on this 4-core host. One run was taken, not repeated.
+
+### 2. Pure-core inventory and conversion candidates
+
+**Observation.** `govkit-pure-cores` (commit `25d06ce74`) adds 20 zero-I/O `govkit/bin/lib/*-core.mjs` modules and the structural guard `tests/govkit/code-boundaries.test.mjs`:
+
+- `action-core.mjs`, `complete-core.mjs`, `deliver-core.mjs`, `finding-core.mjs`, `follow-up-core.mjs`, `framework-core.mjs`, `hand-core.mjs`, `inputs-core.mjs`, `install-core.mjs`, `launch-core.mjs`, `level-core.mjs`, `loop-core.mjs`, `models-core.mjs`, `record-core.mjs`, `records-core.mjs`, `research-core.mjs`, `target-core.mjs`, `text-size-core.mjs`, `usage-core.mjs`, `verification-core.mjs`.
+
+The same guard allowlists 10 existing pure modules: `foot.mjs`, `paths.mjs`, `plan.mjs`, `profiles.mjs`, `proof-results.mjs`, `refusal.mjs`, `start-inputs.mjs`, `suggest.mjs`, `test-times.mjs`, `yaml.mjs`. All are checked for a transitive zero-I/O import closure.
+
+Most test files already import library functions directly (in-process); `bin/govkit` subprocesses are not the main cost. Subprocess use is mostly `git` via `execFileSync`/fixture `git()`, fake `paseo`/local service child processes, and install/update scripts. The slow files commonly import both pure cores/shells and `inRepo`/`built`. Pure tests already present (test names starting `pure:`): `action-corrections` 10, `action-intent` 5, `complete-merge` 2, `complete-clones-and-checks` 3, `deliver` 5, `delivery-gates` 4, `open` 2. Yet many remaining tests in slow files construct a full repository state only to supply plain ledger/plan/verdict text to pure functions.
+
+**Classification** (by file, with overlap noted):
+
+- **Pure-core conversion candidates (high leverage, still use scratch repos):** `delivery-gates.test.mjs` (60.3 s; many verdict/correction/preflight/disposition tests can call `deliver-core`/`complete-core` functions on plain strings rather than `buildDelivered` repos), `delivery-results.test.mjs` (29.8 s; many tests are inline reporter samples and timing/result decisions that can call `deliver-core`/`test-times` directly), `deliver.test.mjs` (72.7 s; decision/composition tests for `mechanicalCheck`, `freshDecision`, `verdictFlag`, `chooseProof`, `commandsOf` can use cores; keep real git-diff, project-check and run-lifecycle tests as real-git), `hand-packets.test.mjs` and `hand-rereview.test.mjs` and `hand-return.test.mjs` (52.1/32.1/51.9 s; packet composition/splitting/size, result parsing, expected time, close decision, pinned snapshot and similarity/format decisions are pure candidates; keep fake-`paseo` hand flow tests real), `action-corrections.test.mjs` and `action-intent.test.mjs` (60.9/48.1 s; existing pure tests prove the pattern; more `nextDecision`, `reviewedPlanRefusal`, routes/disposition/start-admission/items decisions can move to cores; route/commit/worktree tests stay real-git), `open.test.mjs` (39.5 s; some decision/input/refusal tests can use cores; worktree/open route tests stay real-git), `follow-up.test.mjs` (30.3 s; listing/similarity/format/count helpers can use `follow-up-core`, while records-branch commit tests stay real-git), `record.test.mjs` (16.0 s; validation/formatting cases can use `record-core`/`records-core`), `loop-hand.test.mjs` and `loop-cli.test.mjs` (18.9/16.1 s; pure queue/policy/attempt/format cases can use `loop-core`/`action-core`).
+- **Template-repo-cached real-git tests (keep git/worktree/clone/remote/process behavior):** `complete-merge.test.mjs` (105.6 s), `complete-clones-and-checks.test.mjs` (63.2 s), `delivery-run.test.mjs` (47.6 s), `hand-end.test.mjs` (34.0 s), `install.test.mjs` (32.5 s), `move-from-old-kit.test.mjs` (19.5 s), `deliver-times.test.mjs` (15.9 s), `check-route.test.mjs` (12.2 s), `complete-times.test.mjs` (11.3 s), `reviewed-approval-form.test.mjs` (11.0 s), `integrate.test.mjs` (8.6 s), `sweep.test.mjs` (8.4 s), plus the real-git parts of the mixed files above.
+- **Already-fast files (each under ~10 s, mostly in-process/static, no broad conversion needed):** `batch3b`, `built`, `code-boundaries`, `command-reminders`, `convenience`, `examples`, `foot`, `framework`, `git-store`, `hold`, `inputs`, `launch`, `launch-contract`, `loop`, `loop-integration`, `loop-prerequisites`, `migrate`, `models`, `plan`, `provider`, `records`, `release`, `render`, `research`, `start-inputs`, `test-times`, `text-limits`, `usage`, and the remaining static/small test files.
+
+**Inference.** Pure-core extraction is valuable where tests assert decisions, formatting, and text composition; it cannot replace route/worktree/merge/clone/commit tests without losing shell coverage. The largest single conversion win is likely `delivery-gates` + `delivery-results` + pure parts of `deliver` and `hand-*`, because those currently pay full workflow build/copy cost for assertions on plain text. Confidence: medium-high; exact counts require opening each test body before editing.
+
+### 3. Shared helper architecture and template-repo caching design
+
+**Observation.** `tests/govkit/fixtures.mjs` provides:
+- `inRepo(fn)`: creates a temp dir, runs `git init -q -b main`, `git config user.name/user.email`, writes `README.md`, `git add -A`, `git commit`, then `rmSync` in `finally`. Every call costs four git subprocesses.
+- `built(repo, fn, ...args)`: builds a starting state once per test process (module-level `states` map) into its own temp folder, then for each case makes `repo` a full copy via `cp -R -p --reflink=never` and `rewritePaths(dest, src, dest)`, which recursively reads every file outside `.git/objects` and replaces occurrences of the source path with the destination path in text/binary bytes; it also swaps returned plain data strings. It records pristine/fingerprint state using `looks(repo)`, which runs two git commands (`for-each-ref` and `status --porcelain -uall`). Built folders are removed on process exit/signals.
+- Shared builders: `flow.mjs` wraps `buildSeededIntent`, `buildOpenAndPlan`, `buildToCompletion` in `built`; `complete-shared.mjs` wraps `buildReviewed`; `hand-shared.mjs` wraps `buildBegin`; `hand-rereview`/`hand-packets`/`hand-return` use these. `open.test.mjs` and `deliver*.test.mjs` use `built` for delivered/planned states. Some files (`action-intent`, `hand-packets` in places, `follow-up`) still call `inRepo` + manual setup rather than caching a state.
+
+Micro-benchmark on this host (20-50 iterations, not a test run): fresh `inRepo` equivalent ~20.9 ms each; copying an existing tiny template repo with `fs.cpSync` ~1.4 ms; one `git add` + `git commit` ~10.5 ms; one `looks` pair (two git commands) ~6.6 ms. So the cost inside real-git tests is dominated by dozens/hundreds of git commits/worktree/status subprocesses executed by each action route, not only by initial repo creation. Copying and path rewriting of larger built states adds overhead per case.
+
+**Design recommendation (observation + inference, estimated):**
+1. **Pristine template repo for `inRepo` (safe, low risk).** Create one one-commit `main` repo template lazily per test process (no absolute paths inside `.git` for a bare init/commit repo), then each `inRepo` case copies it (recursively) instead of running `git init/config/add/commit`. Savings: ~19 ms per `inRepo` call; roughly 500-600 calls across the suite implies ~10-12 s of file-time sum, or ~3-4 s wall. Keep `rmSync` cleanup unchanged.
+2. **Extend per-process `built` usage to remaining slow files and make arguments plain data.** Convert manual `inRepo` setup chains in `action-intent.test.mjs`, parts of `hand-*`, `follow-up`, and `record` to cached builders where the state is a reusable starting point. Estimated saving: 10-20% of the affected files (roughly 15-30 s wall across the slow set), depending on how many unique state variants remain. Keep the existing rule: fresh build when an argument is a function/contains the case path, or when the case checks what the builder wrote/printed, or when a clone/remote exists.
+3. **Cross-file template cache only if still needed after (1)-(2).** Separate test files run in parallel processes; a shared mutable cache would race. If used, create a read-only snapshot atomically (`mkdtemp` in a per-run root, build, then rename to a content-keyed name; losers copy the winner's directory) and still copy/rewrite per case. It could save rebuilding the same `begin`/`planned`/`delivered`/`reviewed` state in several files (estimated another 5-15 s wall), but adds race/cleanup/correctness risk and does not avoid per-case copies or path rewriting; recommend only after measuring pass 1.
+4. **Copy/rewrite cost (safe incremental).** Keep full copies (isolation requirement; never hard links). If `rewritePaths` shows up in profiling, avoid reading every binary file by rewriting only known path-bearing files (`.git/config`, `.git/worktrees/*/gitdir`, `.git` pointer files, `.govkit` state files, returned paths) under a regression test; do not use `--reflink=auto` unless the target filesystem is proven to support it safely (tests explicitly say never hard links; reflink is copy-on-write, not hard links, but filesystem-dependent). Priority lower than (1)-(3).
+5. **Pure-core conversions** (from Answer 2): moving tests off full repo/route setup removes the largest blocks of git subprocess work. Estimated saving: up to 20-35% of wall if the pure portions of `delivery-gates`, `delivery-results`, `deliver`, `hand-packets`, `hand-return`, `hand-rereview`, and decision tests in `action-*`/`open`/`follow-up` are converted; exact figure depends on test-by-test classification.
+6. **Runner/subprocess tuning (safe, modest).** `--test-concurrency=4` (or 5) may recover the ~25% unused CPU headroom observed (2.94 cores average of 4); expect at most ~10-15% wall improvement and possible contention on 4 cores. Higher oversubscription may hide blocking waits in fake services/git but increases sys time; measure once and keep only if it wins. Setting test isolation to one process is not recommended: files share `process.env`, module caches, and process-exit hooks from `built`, so it risks cross-file interference and changes isolation semantics. The times reporter overhead is negligible; 1,146-test suite startup is small compared with git work.
+7. **Honest top-line estimate.** Template repo copying + extended `built` + safe runner tuning likely cuts wall from ~327 s to roughly 200-250 s (maybe ~150-200 s with aggressive pure-core conversion). Under 60 s is unlikely without converting a large majority of remaining git-backed workflow tests into pure-core/unit cases or redesigning git-heavy fixtures to avoid individual `git` subprocesses; those options trade away real-git coverage. The plan should stage: (a) pristine template + built extensions + runner concurrency, measure; (b) pure-core conversions of the named decision tests, measure; (c) only then consider cross-file cache or deeper fixture changes. Confidence in direction: high; numeric estimates: medium-low.
+
+### 4. Budgets, docs, and open follow-up
+
+**Observation — exact current settings (`govkit.yaml`):**
+- `check.command`: `["node", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/govkit/*.test.mjs"]`
+- `check.timeout: 360` (expected seconds; default ceiling is `timeout * 4`, so with no explicit `ceiling` the hang stop is 1,440 s per `govkit/bin/lib/config.mjs:120-125` and `deliver.mjs:50`)
+- `check.exclusive: host`
+- `check.file_limit: 150`
+- `check.level: growing`
+- `publication: balanced`, `intake: normal-architect`
+
+**Observation — `tests/TESTING.md` stale text:**
+- “A test file: 60 s (`check.file_limit`)” — stale; actual `file_limit` is 150.
+- “The everyday run: 180 s expected (`check.timeout`, with its ceiling), on Node 22 on this host (4 cores)” — stale; actual `timeout` is 360, and hang ceiling is 1,440 unless explicitly set (the doc's “stopped only at 720 s, four times its limit” is the old 180 × 4 figure).
+- “Limits list: One file is allowed over the file limit: `tests/govkit/deliver.test.mjs`, 60.8 s in the run, which the owner allowed in the change small-tests-by-default (2026-12-09). No limit is raised.” — stale for the current 150 s limit: `deliver.test.mjs` is 72.7 s in this run, under 150; no test file is over 150 s now.
+- “Level” paragraph records the owner's 2026-12-06 decision (“230 s against a 300 s limit, three changes shared one machine”) as historical rationale; it is not the current `govkit.yaml` figure. Keep as historical or note it predates the current settings.
+- “Measured times” says delivery check records times in `plans/<name>/test-times.json` and reports files over file limit — matches `govkit/examples/test-times.mjs` and `govkit.yaml` wiring.
+
+**Observation — open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`:**
+- Shown by `bin/govkit follow-up show reconcile-the-stale-60-s-180-s-limit-fig-20261215`: status `open`; `record: follow-ups`; `action: follow-up`; `date: 2026-12-15`; `session: d8c517c6-4eed-4ef9-935a-743345e75449`; `authority: none needed`; `base: 1ee2e71a3`; `for: new capability`; `seen-in: govkit-pure-cores`; `project: none`; `raised-by: agent`.
+- Summary: “Reconcile the stale `60 s / 180 s` limit figures in `tests/TESTING.md` with `govkit.yaml` (`150 / 360`), already noted in Research `#296`.” Why/seen sections say “the worker gave no reason” / “the worker gave no evidence”; approach/not-checked none.
+- Resolution in this plan: update `tests/TESTING.md` to repeat `govkit.yaml` as the one source: file limit 150 s; everyday run expected 360 s and hang ceiling 1,440 s (or add explicit `check.ceiling` if the owner prefers a different ceiling); update the Limits list to say no file is currently allowed over the limit (and remove the stale `deliver.test.mjs` 60.8 s exception, or restate the current measured 72.7 s as under the 150 s limit); keep the 2026-12-06 level rationale clearly historical. Then settle/close the follow-up in this change.
+
+## Repository surfaces
+
+- `govkit.yaml` — exists, used; defines check command, `timeout: 360`, `exclusive: host`, `file_limit: 150`, `level: growing`, publication and intake.
+- `tests/TESTING.md` — exists, used; project testing guide repeating limits but stale at 60/180/720 and stale Limits list; documents `built` copying, in-memory first, lane policy.
+- `govkit/bin/lib/*-core.mjs` (20 files) — exists, used; newly extracted zero-I/O pure logic modules available for test conversion.
+- `govkit/bin/lib/config.mjs:120-125`, `govkit/bin/lib/deliver.mjs:50,529,886-894`, `govkit/bin/lib/deliver-core.mjs` — exists, used; timeout/ceiling semantics (`ceiling = timeout * 4` by default), project check runner, wake delay.
+- `tests/govkit/fixtures.mjs` — exists, used; `inRepo`, `built`, `copyState`, `rewritePaths`, `looks`, `NOLAUNCH`, `BASE_ENV`.
+- `tests/govkit/flow.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/action-shared.mjs` — exist, used; shared builders wrapping `built` and fake Paseo/service helpers.
+- `tests/govkit/code-boundaries.test.mjs` and `tests/govkit/code-limits.txt` — exist, used; enforce zero-I/O pure-core closure, no cross-test imports, and JS line-count ratcheting.
+- `govkit/examples/test-times.mjs` — exists, used by `govkit.yaml` and CI; records per-file seconds/tests only when `GOVKIT_TEST_TIMES` is set.
+- `.github/workflows/check.yml` — exists, used; runs the `govkit.yaml` check command on push to `main`, Node 20.11, 15-minute job timeout.
+- `plans/govkit-pure-cores/plan.md`, `plans/govkit-pure-cores/ledger.md`, `plans/govkit-pure-cores/test-times.json` — exist, not runtime-used by tests; evidence for pure-core extraction, known follow-ups, and prior 360.7 s timing.
+- `follow-ups/reconcile-the-stale-60-s-180-s-limit-fig-20261215` (records branch via `bin/govkit follow-up show`; not present in current HEAD tree) — exists on records branch, used as the open follow-up to resolve.
+- `.govkit/drafts/plan-fast-test-suite-under-2m/` (`brief.md`, `research.question.md`, etc.) — exists, plan draft inputs; notes follow-up fit.
+- `govkit/design.md` — existed/checked by grep; does not document `check` keys (already captured by open follow-up `no-released-text-describes-the-keys-of-c-20261209`).
+
+## External sources
+
+none needed: the questions are fully answerable from the repository, its test/check configuration, and local measurements on this host. No external practice comparison was necessary for the low/middle risk decisions here.
+
+## What this changes
+
+- Rules in: cache a pristine `main` template repo for `inRepo` copies; extend per-process `built` usage to remaining slow files with plain arguments; convert pure-decision tests in `delivery-gates`, `delivery-results`, `deliver`, `hand-*`, `action-*`, `open`, `follow-up`, `record`, and `loop-*` to direct core calls; update `tests/TESTING.md` to 150 s / 360 s / 1,440 s and clear the stale Limits list; resolve `reconcile-the-stale-60-s-180-s-limit-fig-20261215`.
+- Rules out: relying on template caching alone to hit 60 s; enabling single-process test isolation; using hard links for state copies; raising limits or weakening real-git coverage just to hit a time target; sharing mutable caches across parallel test processes without atomic creation.
+- Planning implication: stage the work and measure after each stage. Expect the first three safe changes to bring the run down substantially (roughly 200-250 s), with pure-core conversion needed for further reduction; under 60 s likely requires converting most remaining git-backed decision tests and possibly deeper fixture changes, which should be weighed against lost shell coverage.
+
+## Not checked
+
+- Did not open every test case in the slow files one by one; classification of individual subtests as pure-convertible is based on imports, test names, file comments, and helper usage, so exact conversion counts per file are estimates.
+- Did not implement or benchmark the proposed template `inRepo` copy, extended `built` usage, cross-file cache, or `--test-concurrency=4`; the only suite timing run was the current suite at concurrency 3. Micro-benchmarks cover tiny repo init/copy/commit/looks only.
+- Did not inspect the records branch file directly (used `bin/govkit follow-up show`), and did not test Node 20.11 CI behavior or other host CPU counts.
+- Did not run the full suite again after any change (none made).
+
+## Supersedes
+
+none.
