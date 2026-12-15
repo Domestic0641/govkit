@@ -39,5 +39,6 @@ file rules/workers.md 1147
 file standards/code-design.md 2105
 file standards/documentation.md 1547
 file standards/live-check.md 835
+file standards/refactoring.md 1864
 file standards/test-operations.md 3677
 file standards/testing.md 4180

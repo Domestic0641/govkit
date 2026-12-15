@@ -2,6 +2,6 @@ start completion whole 3777
 start delivery-review whole 5583
 start execute whole 3823
 start plan-review whole 6075
-start planning intent 9051
-start planning meaning 8802
-start planning open 7463
+start planning intent 9168
+start planning meaning 8919
+start planning open 7580

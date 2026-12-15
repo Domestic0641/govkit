@@ -339,3 +339,157 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: execute
+route: delivered
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 7bf158fde
+summary: Wrote tests/govkit/hotspots.test.mjs with in-memory hotspots-core contract tests and one temp-repo CLI test; node --check passed.
+task: 1
+outcome: done
+worker: tasks-20261215132215 · deepseek/deepseek-flash
+
+## Done
+Wrote `tests/govkit/hotspots.test.mjs`: four `hotspots-core:` pure in-memory tests pinning `parseNumstat` (per-commit file counting, churn sum, binary rows, rename normalization), `parseJunitXml` (`file`/`classname` keys, relative paths, 0.1 s rounding, null on no testcase), `rankHotspots` (score formula, sorting, tie-breaks, slicing, empty tests), and `formatHotspots` (headings, tables, omitted empty tests, exact standard pointer); plus one temp-repo CLI test running `govkit hotspots --commits 10 --limit 5 --test-times <junit.xml>` and checking non-positive `--commits`/`--limit` exit 2, with `rmSync` in `finally`.
+
+## Proof observed
+`node --check tests/govkit/hotspots.test.mjs` — passed (no output).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: execute
+route: delivered
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 7bf158fde
+summary: Added the zero-I/O pure hotspot core with the four pinned functions and its line-count ratchet entry.
+task: 2
+outcome: done
+worker: tasks-20261215132323 · deepseek/deepseek-flash
+
+## Done
+Added `govkit/bin/lib/hotspots-core.mjs` implementing `parseNumstat`, `parseJunitXml`, `rankHotspots`, and `formatHotspots` against the contracts in `tests/govkit/hotspots.test.mjs`, re-exporting `readTimes` from `./test-times.mjs` with no I/O imports. Added the exact line-count entry (`govkit/bin/lib/hotspots-core.mjs 98`) to `tests/govkit/code-limits.txt`.
+
+## Proof observed
+- Command: node --test --test-name-pattern="hotspots-core" tests/govkit/hotspots.test.mjs
+- Expected: (all hotspots-core pure unit tests pass).
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: execute
+route: delivered
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 7bf158fde
+summary: Implemented the hotspots I/O shell, wired the read-only `govkit hotspots` verb, and updated code-limits.
+task: 3
+outcome: done
+worker: tasks-20261215132406 · deepseek/deepseek-flash
+
+## Done
+- Added `govkit/bin/lib/hotspots.mjs`: collects tracked files and line counts via `git ls-files`, reads commit churn via `git log --format=__COMMIT__ --numstat -n <commits>`, reads optional test times from JSON (`readTimes`) or JUnit XML (`parseJunitXml`), and formats the ranked tables through `hotspots-core.mjs`.
+- Updated `govkit/bin/govkit.mjs`: added `hotspots` to `USAGE`, `EXAMPLE`, `VERBS`, `VALUE` (`--commits`, `--limit`, `--test-times`), `allowed`, `need`, positive-integer validation for `--commits`/`--limit` (exit 2 on invalid), and dispatch to `hotspots`.
+- Updated `tests/govkit/code-limits.txt`: added `govkit/bin/lib/hotspots.mjs 30` and raised `govkit/bin/govkit.mjs` from `213` to `217`.
+
+## Proof observed
+- Command: node --test tests/govkit/hotspots.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: (all hotspots unit + CLI tests and structural boundary guards pass).
+- Result: 8 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: execute
+route: delivered
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 7bf158fde
+summary: Added govkit/standards/refactoring.md, planning-start pointer in start-inputs.mjs, kit-text and start limits, and updated standard/start-inputs tests
+task: 4
+outcome: done
+worker: tasks-20261215132454 · gemini-4-neon
+
+## Done
+- `govkit/standards/refactoring.md` (new): added the on-demand refactoring standard containing the 10 exact sentences proven in `Kit text proof` (heading, applicability line, and 8 numbered rules covering mechanical baseline, Phase 1 wanted-item sequencing, seam/dependency inventory, cheap-execution decomposition, goal vs. measured floor, slow-test replacement, allowlist structural guards refining `code-design.md` Rule 5, and snapshot-safe verification). Reader: hosted-project planners, executors, and reviewers running `govkit standard refactoring`; point: repeatable standards-alignment refactoring criteria.
+- `govkit/bin/lib/start-inputs.mjs`: appended `Before auditing or refactoring existing code or tests, run \`govkit hotspots\` and read \`govkit standard refactoring\`.` to the planning `## Standards` paragraph.
+- `govkit/text-limits.txt`: added `file standards/refactoring.md 1864` (verified via `node govkit/bin/text-limits.mjs` that no other file or card limit changed).
+- `govkit/start-limits.txt`: updated `start planning intent` (9051 → 9168), `start planning meaning` (8802 → 8919), and `start planning open` (7463 → 7580), +117 bytes each.
+- `tests/govkit/render.test.mjs`: added `'refactoring'` to the `standardNames(kit)` assertion.
+- `tests/govkit/action-intent.test.mjs`: added `refactoring` to both `no-such-standard` refusal regexes.
+- `tests/govkit/start-inputs.test.mjs`: asserted that the planning `## Standards` section mentions `govkit hotspots` and `govkit standard refactoring` (in both intent and meaning tests).
+
+## Proof observed
+`node --test tests/govkit/text-limits.test.mjs tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs && node --test --test-name-pattern="rule and standard" tests/govkit/action-intent.test.mjs` — 49/49 tests passed (text-limits, render, start-inputs) and 1/1 test passed (`rule and standard` in `action-intent.test.mjs`); passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+- Add a new kit-text limit line `file standards/refactoring.md 1864` · where: `govkit/text-limits.txt`
+- Raise the three `start planning` limit lines (`start planning intent`: 9051 → 9168, `start planning meaning`: 8802 → 8919, `start planning open`: 7463 → 7580; +117 bytes each) for the `## Standards` pointer to `govkit hotspots` and `govkit standard refactoring` · where: `govkit/start-limits.txt`
+
+## What could be improved
+none
+
+## Findings
+none
