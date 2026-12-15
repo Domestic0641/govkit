@@ -11,18 +11,11 @@ import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir} from './pat
 import {primaryTop, worktreeOf, defaultOrHead} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
+import {firstLine, collapse, hv, setHeader} from './target-core.mjs';
+export {firstLine, collapse, hv, setHeader};
+
 export const sha1 = text => createHash('sha1').update(text).digest('hex');
-export const firstLine = e => String(e?.message ?? e).split('\n')[0];
-export const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 export const shortOf = (repo, commit) => git(repo, ['rev-parse', '--short', commit]).trim();
-export const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-export function setHeader(raw, key, value) {
-  const lines = raw.split('\n');
-  let end = lines.indexOf(''); if (end < 0) end = lines.length;
-  const i = lines.slice(0, end).findIndex(l => l === `${key}:` || l.startsWith(`${key}: `)), line = value === '' ? `${key}:` : `${key}: ${value}`;
-  if (i >= 0) lines[i] = line; else lines.splice(end, 0, line);
-  return lines.join('\n');
-}
 
 export function targetOf(name, tail = NOTHING_WRITTEN) {
   if (typeof name !== 'string' || !NAME.test(name)) throw refuse('bad-name', 'retry-safe', `"${name}" is not a valid name (lower-case letters, digits and hyphens).`, tail);

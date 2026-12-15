@@ -272,3 +272,351 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted research-core.mjs, finding-core.mjs, target-core.mjs and usage-core.mjs with zero I/O imports, updated their shells to keep existing exports, pointed start-inputs.mjs at research-core.mjs, and added code-boundaries.test.mjs enforcing the pure-core import allowlist closure and banning cross-test imports; the four-file proof passed (26 tests, 26 passed, 0 failed).
+task: 1
+outcome: done
+worker: tasks-20261215004739 · deepseek/deepseek-flash
+
+## Done
+- `new: govkit/bin/lib/research-core.mjs`: moved `matchCapabilities`, `collapse`, `asList` and `SEARCH` token helpers out of `research.mjs` with no imports.
+- `govkit/bin/lib/research.mjs`: imports `matchCapabilities`, `collapse`, `asList` from `./research-core.mjs` and re-exports `matchCapabilities`; list/show I/O unchanged.
+- `govkit/bin/lib/start-inputs.mjs`: imports `matchCapabilities` from `./research-core.mjs`.
+- `new: govkit/bin/lib/finding-core.mjs`: moved pure finding helpers (`SETTLES`, `TOUCHES`, `touchesOf`, `causeOf`, `groupRelated`, `idOf`, `openLine`, and the logic of `findingsOf`, `roundsSince`, `unexplained`) with zero I/O imports; ledger text parsing is passed in as a `parseLedger` argument so the core needs no `records.mjs` import.
+- `govkit/bin/lib/finding.mjs`: keeps fs/record I/O (`readLedger`, `draftFindings`, `list`, `settle`) and re-exports the pure helpers; the ledger-taking functions bind `parseLedger` from `records.mjs` so their external signatures are unchanged.
+- `new: govkit/bin/lib/target-core.mjs`: moved `firstLine`, `collapse`, `hv`, `setHeader` with no imports; `target.mjs` imports and re-exports them and keeps fs/crypto/git-store I/O.
+- `new: govkit/bin/lib/usage-core.mjs`: moved `costOf`, `costLine` and their formatting helpers (`whole`, `n`, `days`) with no imports; `usage.mjs` imports `whole` and re-exports `costOf`/`costLine`, keeping fs/git-store price reading and usage trailer reading.
+- `new: tests/govkit/code-boundaries.test.mjs`: two fast in-process structural tests. One computes the import closure from every `govkit/bin/lib/*-core.mjs` and the 10 allowlisted pure modules, allowing only `node:path` and relative `./` imports that resolve to pure modules (`*-core.mjs` or the allowlist), and bans dynamic `import(`, `createRequire` and bare built-ins. The other scans every `.mjs` file under `tests/` for imports resolving to `*.test.mjs`.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/usage.test.mjs` — passed: 26 tests, 26 pass, 0 fail (duration ~4.1 s).
+
+## Differs from the task
+- In `finding-core.mjs`, `findingsOf`, `roundsSince` and `unexplained` take `parseLedger` as an argument, and `finding.mjs` wraps them with `parseLedger` from `records.mjs`. Reason: `records.mjs` still imports `node:fs` until Task 2 extracts `records-core.mjs`, so `finding-core.mjs` cannot import it and still satisfy Task 1's transitive zero-I/O guard. The shell keeps every original signature; later cores can pass `parseLedger` from the future `records-core.mjs`.
+- `causeOf`, `groupRelated`, `unexplained`, `SETTLES` and `TOUCHES` were also moved to `finding-core.mjs` since they are pure and share the core's logic; `finding.mjs` re-exports them.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Task 2 should make `records-core.mjs` the pure owner of `parseLedger`, and later core tasks should import `parseLedger` from `records-core.mjs` and pass it to the `finding-core.mjs` helpers (or simplify `finding-core.mjs` to import `records-core.mjs` once it exists).
+- Current `govkit/bin/lib/` has 42 `.mjs` modules, not 46 as noted in the plan-review note; later task descriptions should not rely on the old count.
+
+## Findings
+- [note] `finding-core.mjs` exposes `findingsOf`/`roundsSince`/`unexplained` parameterized on `parseLedger` because `records.mjs` remains I/O until Task 2; Task 2/later core tasks should pass the parser from `records-core.mjs`.
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted framework-core.mjs, records-core.mjs and text-size-core.mjs with zero I/O imports, kept the file-loading shells and re-exported the moved pure functions while preserving existing signatures and exports; the four-file proof passed (45 tests, 45 passed, 0 failed).
+task: 2
+outcome: done
+worker: tasks-20261215004932 · deepseek/deepseek-flash
+
+## Done
+- `new: govkit/bin/lib/framework-core.mjs`: moved the pure framework parsing, serialization, validation, graph helpers and section builders (`parse`, `serialize`, `check`, `stepLines`, `ruleSection`, `recordSections`, `profileSections`, constants and derived helpers) from `framework.mjs`, importing only `./plan.mjs`.
+- `govkit/bin/lib/framework.mjs`: keeps the fs loaders (`files`, `assemble`, `load`, `exists`) and re-exports the pure exports from `./framework-core.mjs`.
+- `new: govkit/bin/lib/records-core.mjs`: moved the pure ledger parsing, serialization, validation, entry creation and due-section logic from `records.mjs`, importing only `./plan.mjs` and `./foot.mjs`; template text, record info, header keys and review questions are passed in explicitly instead of loading files.
+- `govkit/bin/lib/records.mjs`: keeps header/template/draft I/O (`headerKeys`, `HEADER_KEYS`, `load`, `templateOf`), wraps the moved pure functions with their original argument signatures and re-exports the pure constants and helpers.
+- `new: govkit/bin/lib/text-size-core.mjs`: moved pure word/byte measurement, list parsing/formatting, comparison, lowering, change reporting, kit-text path checks and proof-size calculation from `text-size.mjs`, with no imports.
+- `govkit/bin/lib/text-size.mjs`: keeps `readList`, `writeList`, file-reading `measure`, card/start measurement setup, and `keepsSizeList`, importing internal helpers from the core and re-exporting the moved pure functions.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/text-limits.test.mjs` — passed: 45 tests, 45 pass, 0 fail (duration ~0.74 s).
+
+## Differs from the task
+- The cores take plain inputs where the old modules loaded kit files internally: `records-core.mjs` receives template text, record info, header keys and review questions from the `records.mjs` wrappers; `framework-core.mjs` has no kit-root file reads; `keepsSizeList` stays in `text-size.mjs` beside `measure` because it checks the filesystem. All existing module exports and call signatures remain unchanged.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure helpers from inputs, models, level and follow-up into zero-I/O core modules and re-exported them from the shells.
+task: 3
+outcome: done
+worker: tasks-20261215005122 · deepseek/deepseek-flash
+
+## Done
+- Added `govkit/bin/lib/inputs-core.mjs` with pure level text, kit-text/standards detection, item/capability helpers, trailer parsing, block/lines composition and formatting helpers; `inputs.mjs` keeps repository/git/env/clock reads and re-exports the moved functions.
+- Added `govkit/bin/lib/models-core.mjs` with pure rating/profile mixing, standing/intake/reading-limit text, session placement and choice-coverage helpers; `models.mjs` keeps host/config/store reads and re-exports the moved public functions.
+- Added `govkit/bin/lib/level-core.mjs` with pure rating reason/validation, plan-text rewrite/merge and hold-text helpers; `level.mjs` keeps draft/git/worktree I/O and re-exports the moved public functions.
+- Added `govkit/bin/lib/follow-up-core.mjs` with pure follow-up ID/list/count/similarity/target/formatting/improvement/merge-copy helpers; `follow-up.mjs` keeps git/store/fs/launch I/O and re-exports the moved public functions.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/hold.test.mjs tests/govkit/follow-up.test.mjs` passed (65 tests, 0 failures).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+Follow-ups worth offering: none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure helpers from install, verification-run and launch into zero-I/O core modules and re-exported them from the shells.
+task: 4
+outcome: done
+worker: tasks-20261215005429 · deepseek/deepseek-flash
+
+## Done
+- Added `govkit/bin/lib/install-core.mjs` with pure tag comparison/sorting (`compareTags`, `sortTags`), manifest parsing (`parseManifest`), managed-block location/replacement (`locateBlock`, `withBlock`, `blockOf`), and launcher/settings/block constants; `install.mjs` keeps fs/git/spawn/crypto I/O and `blockText` (using render's notice) and re-exports the moved exports.
+- Added `govkit/bin/lib/verification-core.mjs` with pure classification (`VERSION`, `TERMINAL`, `BLOCKING`, `isTerminal`, `isBlocking`), run/generation/artifact naming (`runKey`, `generationId`, `artifactName`, `runNamesFrom`), host liveness normalisation and state transition (`liveness`, `inspect`); `verification-run.mjs` keeps fs/crypto/lock/launch I/O, imports the chain hash and passes keys in, and preserves `keyOf`.
+- Added `govkit/bin/lib/launch-core.mjs` with pure `sessionEnv`, `roleFor`, host operation/state classification (`OPERATIONS`, `CANNOT`, `operationsOf`, `ownSession`, `workerStateOf`, `sessionOpenOf`), cron/wake-time math (`cronAt`, `wakeTimes`, `cronOfHour`, `timerTimes`, `lineZone`), `shellQuote`/`shellInvocation`, `createAgentRequest`, not-sent classification and process-reference parsing; `launch.mjs` keeps subprocess/fs/Paseo I/O, supplies host environment/clock defaults in the shell, and re-exports the moved public functions.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/install.test.mjs tests/govkit/launch.test.mjs tests/govkit/delivery-run.test.mjs` passed: 102 tests, 0 failures (4 suites, exit 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure action decisions and text composition into zero-I/O action-core.mjs, fixed missing LINE export/import in finding-core.mjs/finding.mjs, and passed all 105 proof tests.
+task: 5
+outcome: done
+worker: tasks-20261215005920 · deepseek/deepseek-flash
+
+## Done
+- `new: govkit/bin/lib/action-core.mjs`: moved pure plan/route/next/gate/correction/ratings/disposition/draft-hold decisions and text composition out of `action.mjs` (including `freshPlanDecision`'s pure core, `nextDecision`, `reviewedPlanRefusal`, `routesOfAction`, `routeNamed`, `routeWorkerOutRefusal`, `dispositionsOf`, `correctedTo`, `changedDraftKeys`, `routeCheckGate`, `startAdmission`, `draftHolds`, `routeDue`, `followsOf`, `draftsOf`/`needOf`, `planWrittenBasics`/`planWrittenVerdict`, `itemsOf`, `readyItemChecks`, `openPlanDraft`, `openCheckGate`, `draftPlanRefusal`, `leadingWorkerTasks`, `cheaperPlannerPrompt`, and their text helpers) with zero I/O imports.
+- `govkit/bin/lib/action.mjs`: kept `start`, `route`, `open`, `draftPlan`, `nameCommand`, `loopCommand`, workspace/continuation locks, git commits and other fs/git/subprocess I/O; wrapped `freshPlanDecision` to gather repository facts and delegate to the pure core; imports from and re-exports the moved public functions from `./action-core.mjs`.
+- `govkit/bin/lib/finding-core.mjs` & `govkit/bin/lib/finding.mjs`: exported `LINE` from `finding-core.mjs` and imported it in `finding.mjs` to fix the missing reference from Task 1.
+
+## Proof observed
+- `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/check-route.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs`: passed 105 tests, 0 failures (exit 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure delivery proof selection/coverage, repair-task, disposition, verdict/freshness/reviewer, mechanical-check text and draft-evidence composition into zero-I/O deliver-core.mjs, kept the git/worktree/process/fs shell in deliver.mjs with re-exports; the three-file proof passed (56 tests, 56 passed, 0 failed).
+task: 6
+outcome: done
+worker: tasks-20261215010620 · deepseek/deepseek-flash
+
+## Done
+- `new: govkit/bin/lib/deliver-core.mjs`: holds the moved pure delivery logic with zero I/O imports: proof selection/coverage (`expectedMatches`, `proofCoveredByCheck`, `chooseProof`, `sameInputs`, `projectCoverage`, `reuseSentence`), repair-task/draft-evidence decisions (`repairTasksFromPlan`, `repairEvidence`, `entrySound`, `repairNamedTasks`, `repairEntryGenuine`, `pendingSelection`, `draftOutcomes`, `draftEvidenceEntries`, `termsOf`), declaration/disposition parsing (`parseDeclaration`, `dispositionLine` re-exported from `action-core`, `currentDeliveryReview`, `deliveryCorrections`), verdict/freshness/reviewer decisions (`KNOWN_VERDICTS`, `recordedCheck`, `passOfEntries`, `verdictFlag`, `flagFor`, `stateOfVerdicts`, `currentResult`, `freshDecision`, `whoReviews`, `correctedTasks`, `checkWakeDelay`), mechanical-check document/text composition (`reuseSentence`, `mechanicalCheck`, `mechanicalCheckDocument`, `fillDelivery`, `section`, `tail`, `kept`, `indent`, `how`, `seconds`), snapshot predicates (`usableSnapshot`, `changedPaths`), and in-place list matching (`matchesList`, `IN_PLACE_MAX`). It imports only pure modules (`./action-core.mjs`, `./finding-core.mjs`, `./target-core.mjs`, `./records-core.mjs`, `./plan.mjs`, `./test-times.mjs`, `./verification-core.mjs`).
+- `govkit/bin/lib/deliver.mjs`: keeps git/worktree/process/lock/fs I/O (deliverCheck, worktreeProof, snapshotOf, deliveredTasks, checkFor, initiateCheck, backgroundHost, backgroundCheck, clearing wakeups, in-place file reads, etc.), wraps `currentResult` to supply the crypto input-key/digest helpers to the pure core, and imports/re-exports the moved pure functions from `./deliver-core.mjs`.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/delivery-results.test.mjs` — passed: 56 tests, 56 pass, 0 fail (duration ~69.4 s).
+
+## Differs from the task
+- `currentResult` in `deliver-core.mjs` takes its input-key and digest helpers as a parameter, and `deliver.mjs` wraps it with `inputKey`/`resultDigest` from `verification-run.mjs`; reason: the core must stay zero-I/O and its allowlist permits only `node:path`, while the existing signature and behaviour are unchanged.
+- Some additional pure helpers already present in `deliver.mjs` (snapshot predicates, list matching, text helpers) were moved alongside the named categories so the core owns all pure logic from the module.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure hand-over result normalization, packet splitting/sizing, research/tasks/loop packet and diff composition, meaning re-review, retry/finding/close decisions, expected-time text, result/cost summaries, and planner-brief composition into zero-I/O hand-core.mjs; hand.mjs keeps fs/git/launch/lock I/O, wraps the three crypto-dependent packet builders and two I/O-backed decision adapters, and re-exports the moved pure functions; the three-file proof passed (110 tests, 110 passed, 0 failed).
+task: 7
+outcome: done
+worker: tasks-20261215011151 · deepseek/deepseek-flash
+
+## Done
+- `new: govkit/bin/lib/hand-core.mjs`: holds `normalResult`, `PART_MAX`, `splitPacket`, `sizeOf`, `researchPacket`, `tasksPacket`, loop identity/packet/inputs (`LOOP_OWNER`, `isLoopHand`, `LOOP_PROFILES`, `LOOP_MAX`, `loopIdentity`, `loopPacket`, `loopInputsOf`), retry/pinned decisions (`retryProblemOf`, `pinnedProblemOf`), finding lines/settlement (`findingLinesOf`, `settledFindings`), packet diff and meaning re-review (`packetDiffSection`, `meaningReReview`), expected-time text (`STARTING_MINUTES`, `ENOUGH_RECORDED`, `expectedFrom`, `expectedWords`), result checks/summaries (`resultProblem`, `resultSummary`, `costLine`, `pinProofFields`), `closeDecision`, and `plannerBrief`, with zero I/O imports; it imports pure helpers from `records-core.mjs`, `plan.mjs`, `refusal.mjs`, `target-core.mjs`, `finding-core.mjs`, and `deliver-core.mjs`.
+- `govkit/bin/lib/hand.mjs`: keeps fs/git/launch/lock I/O and shell adapters; re-exports the moved pure functions and adds thin wrappers for `researchPacket`, `tasksPacket`, and `loopInputsOf` that supply the `sha1` digest, plus `retryProblem` and `pinnedProblem` adapters that gather I/O facts for the pure decision functions.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs` — passed: 110 tests, 110 pass, 0 fail (duration ~54 s).
+
+## Differs from the task
+- The three packet builders (`researchPacket`, `tasksPacket`, `loopInputsOf`) and the retry/pinned checks need the caller's `sha1` digest or I/O-gathered facts. Following the `deliver-core.mjs` pattern, their pure decisions live in `hand-core.mjs`, while `hand.mjs` exposes thin wrappers with the original signatures; the other moved pure functions are directly re-exported.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Extracted pure loop, completion and record decisions and text composition into zero-I/O cores, leaving thin I/O shells that preserve all existing exports.
+task: 8
+outcome: done
+worker: tasks-20261215011832 · deepseek/deepseek-flash
+
+## Done
+Created `govkit/bin/lib/loop-core.mjs` with pure loop state, engine, failure-signature, attempt-decision, validation, write-boundary, policy and queue-selection logic; `loop.mjs` now keeps fileStore/process/host/queue I/O and re-exports the moved functions.
+Created `govkit/bin/lib/complete-core.mjs` with pure cost, tests, scenario, rating, simple-report, completion-block, delivered-text, requirement-change and completion-entry helpers; `complete.mjs` keeps git/merge/cleanup/launch I/O, wraps the I/O-dependent compositions and re-exports the moved functions.
+Created `govkit/bin/lib/record-core.mjs` with pure file-kind, submit/row/recheck/reviewer formatting, short-review detection, ledger-validation and gate-decision helpers; `record-cmd.mjs` keeps draft/record fs/git I/O and re-exports the moved functions.
+No commits made in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/loop.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/record.test.mjs` — passed: 72 tests, 72 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The `DRAFT_FILE` filename regex is defined in both `govkit/bin/lib/record-core.mjs` and `govkit/bin/lib/items.mjs`; a later change could make record-core its single owner and have items.mjs import it.
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 8e9c0872a
+summary: Added the checked-in JS line-count ratchet in tests/govkit/code-limits.txt for all 68 govkit/bin/**/*.mjs files and a fast in-process line-count test in tests/govkit/code-boundaries.test.mjs that enforces the ratchet, the 400-line default cap on unlisted new files, and the absence of stale list entries; the proof passed (3 tests, 0 failures).
+task: 9
+outcome: done
+worker: tasks-20261215012227 · deepseek/deepseek-flash
+
+## Done
+- `new: tests/govkit/code-limits.txt`: records the exact current line count of every `govkit/bin/**/*.mjs` file (68 entries, sorted by repo-relative path) as its ratcheted maximum.
+- `tests/govkit/code-boundaries.test.mjs`: added the structural-contract test `govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files`. It parses `tests/govkit/code-limits.txt`, checks each listed `govkit/bin/**/*.mjs` file is at or below its recorded line count, checks any unlisted new `govkit/bin/**/*.mjs` file is at or below 400 lines, and checks every list entry corresponds to an existing file.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs` passed: 3 tests, 3 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

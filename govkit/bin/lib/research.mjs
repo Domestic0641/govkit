@@ -3,18 +3,10 @@ import {readRecord} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {RESEARCH_FILE} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {matchCapabilities, collapse, asList} from './research-core.mjs';
+export {matchCapabilities};
 
-const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-const asList = v => v === undefined || v === null ? [] : typeof v === 'string' ? [v] : [...v];
-const SEARCH = /[a-z0-9][a-z0-9_-]*/gi;
-// Whole-token match: a capability or plan/item name appears in `concerns`, delimited by whitespace or punctuation.
-// Hyphens and underscores stay inside a token so a capability name like `notes` does not match `notes-extra`.
-export function matchCapabilities(concerns, caps, names = []) {
-  const tokens = new Set((collapse(concerns).toLowerCase().match(SEARCH) ?? []));
-  if (!tokens.size) return false;
-  return [...asList(caps), ...asList(names)].some(c => { const t = collapse(c).toLowerCase(); return t !== '' && tokens.has(t); });
-}
 
 // The committed research entries, optionally only those whose `concerns` names `for` as a whole token.
 // `entries` is the parsed list; `output` is one line each: `#n  kind  date  summary`.

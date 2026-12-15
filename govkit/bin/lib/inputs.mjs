@@ -9,29 +9,18 @@ import {git, defaultRef, readAt, listAt, revParse, commitOf, branchTip, codeTree
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
-import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn, PATH} from './plan.mjs';
+import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
+import {keepsSizeList} from './text-size.mjs';
 import {renderInputs} from './start-inputs.mjs';
+import {collapse, hv, fence, levelText, namesKitText, whatItIs, readItem, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs} from './inputs-core.mjs';
+export {levelText, namesKitText, whatItIs, readItem, itemsTrailer, parseItemsTrailer, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs, fence} from './inputs-core.mjs';
 
-// The lines that tell a plan review its level, and with `steps` the steps of that level (those of the plan-review card up to it), as a worker is given them.
-// A delivery review has no level: a worker is given all the steps of its card. '' for any other action.
-export function levelText(doc, plan, action, steps = true, holds = undefined) {
-  const f = plan?.ratings?.present ? follows(plan) : null, due = s => isDue(s.when?.trim(), holds === undefined ? f?.holds ?? null : holds);
-  if (action === 'delivery-review') return steps ? `This is the delivery review. Do these steps and write what you find in the entry:\n\n${(doc.actions.find(a => a.id === action)?.steps ?? []).filter(due).map(s => `- ${collapse(s.text)}`).join('\n')}` : '';
-  if (action !== 'plan-review') return '';
-  const level = f ? f.planReview.level ?? 'review' : levelOf(plan) || 'review', card = doc.actions.find(a => a.id === 'plan-review');
-  const todo = steps ? (card?.steps ?? []).filter(s => s.label !== 'read-plan' && inLevel(s.label, level) && due(s)).map(s => `- ${collapse(s.text)}`) : [];
-  return `This is the plan review, at the level ${level}${steps ? '. Do these steps, each level adding to the one below, and write what you find in the entry' : ''}.${todo.length ? `\n\n${todo.join('\n')}` : ''}`;
-}
 // Whether any item of the plan holds requirement text (an added, changed or removed requirement), read from the items on the records branch.
 export const itemsHoldText = (repo, plan) => (plan?.items ?? []).some(id => NAME.test(id) && (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).some(c => c.ops?.length));
 // Whether the project keeps a size list for its kit text: read from its repository, never from the kit folder. It makes the proof of kit text due in a plan.
 export const kitTextOf = repo => keepsSizeList(repo);
-// Whether a plan's parts or task steps name kit text: a kit text file, or a folder that holds some.
-export const namesKitText = plan => (plan?.affected?.parts ?? []).some(p => isKitText(p.path) || (p.folder && isKitTextFolder(`${p.path}/`))) || (plan?.tasks ?? []).some(t => (t.steps ?? []).some(s => s.file && isKitText(s.file)));
 // The kit-text requirements as the sessions of a plan that changes kit text are given them: {heading, body}, or null when the project keeps no size list for kit text, the plan names none,
 // an item already belongs to kit-text (its requirements are given as the item's own), or the default branch holds none. `caps`: the capabilities the plan's items touch.
 export function kitTextBlock(repo, plan, caps) {
@@ -52,9 +41,7 @@ export function holdsFor(repo, name) {
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
 export const today = () => new Date().toISOString().slice(0, 10);
 export const sessionOf = env => env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? env.ANTIGRAVITY_CONVERSATION_ID ?? env.PASEO_AGENT_ID ?? 'unknown';
-const OPEN = /^- \[open\]/, collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-export const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body.replace(/\n+$/, ''), f]; };
+const OPEN = /^- \[open\]/;
 
 // ---- git facts
 export const primaryTop = repo => worktreesOf(repo)[0]?.path ?? repo;
@@ -101,22 +88,8 @@ const readJson = path => { try { return JSON.parse(readFileSync(path, 'utf8')); 
 // The names with a purpose on the records branch.
 export const capabilityNames = repo => [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\/purpose\.md$/.exec(p)?.[1]).filter(n => n && NAME.test(n)))].sort();
 export const requirementsAt = (repo, ref, c) => parseRequirements(readAt(repo, ref, requirementsFile(c)) ?? '').requirements;
-export const whatItIs = text => {
-  const lines = String(text).split('\n'), i = lines.findIndex(l => /^\s*-\s*\*\*What it is:\*\*/.test(l));
-  if (i < 0) return null;
-  const s = lines[i].replace(/^\s*-\s*\*\*What it is:\*\*\s*/, '').trim() || (lines.slice(i + 1).find(l => l.trim()) ?? '').trim();
-  return s || null;
-};
 
 // ---- items
-// One item file: {raw, status, summary, base, note, authority, parsed} or null when it is not an item with a foot.
-export function readItem(text) {
-  if (text === null || text === undefined) return null;
-  const e = footEntry(text);
-  if (!e || e.header[0]?.key !== 'entry') return null;
-  return {raw: text, entry: e, kind: hv(e, 'kind'), record: hv(e, 'record'), status: hv(e, 'status'), summary: hv(e, 'summary'), base: hv(e, 'base'),
-    note: hv(e, 'note'), authority: hv(e, 'authority'), route: hv(e, 'route'), parsed: parseItem(e.body)};
-}
 // Every item file on the records branch: {id: item}. A file that does not parse is left out.
 export function itemsOf(repo) {
   const out = {};
@@ -148,8 +121,6 @@ export function deliveredIds(repo, ref) {
 export function itemBlobs(repo, ids, tip = branchTip(repo, RECORDS_BRANCH).tip) {
   return ids.map(id => [id, (tip && NAME.test(id) ? git(repo, ['rev-parse', '--verify', '--quiet', `${tip}:${itemFile(id)}`], {soft: true})?.trim() : null) || 'none']);
 }
-export const itemsTrailer = pairs => pairs.map(([id, b]) => `${id}=${b}`).join(', ');
-export const parseItemsTrailer = s => s == null ? null : new Map(String(s).split(',').map(x => x.trim()).filter(Boolean).map(x => x.split('=')));
 export const planText = (repo, plan) => { try { return readFileSync(join(repo, planFile(plan)), 'utf8'); } catch { return null; } };
 // The route a plan ended with on its branch, or null: its last route goes to no action (withdrawn), as `next` reads it.
 export function endedOn(repo, ref, plan) {
@@ -178,12 +149,6 @@ export function openPlans(repo) {
     const stage = !committed && own !== null && Number(own.trim()) === 0 && start && !start.approved && start.stage === 'meaning' ? 'meaning' : 'open';
     out.push({plan, items, text, parsed, committed, worktree: wt, stage, ended: endedOn(repo, ref, plan)});
   }
-  return out;
-}
-// id → the open plan that names it, leaving out the plan `except`.
-export function inProgressOf(plans, except = null) {
-  const out = {};
-  for (const p of plans) if (p.plan !== except && !p.ended) for (const id of p.items) if (!(id in out)) out[id] = p.plan;
   return out;
 }
 // Why an item is stale, or []: each requirement it changes or removes must read at the default ref as it did at its base.
@@ -223,27 +188,6 @@ export function projectItems(repo, ref, {overlay = {}, except = null, plans = nu
   for (const [id, it] of Object.entries(open)) if (states[id] === 'ready') { const why = staleOf(repo, it, ref); if (why.length) stale[id] = why; }
   return {all, open, wanted, delivered, plans, inProgress, states, stale, order};
 }
-export const touches = it => [...new Set((it?.parsed?.capabilities ?? []).map(c => c.name))];
-export function itemLine(id, it, state) {
-  const deps = it?.parsed?.dependsOn ?? [], caps = touches(it);
-  return `- ${id}: ${it?.summary || '(no summary)'} — ${state} · touches ${caps.join(', ') || 'nothing'} · depends on ${deps.length ? deps.join(', ') : 'nothing'}`;
-}
-// The lines of `govkit items` and of the inputs' Wanted items: in orderOf order; `all` adds delivered and dropped ones.
-export function itemLines(view, {capability = null, ready = false, all = false} = {}) {
-  const pick = (id, it) => (!capability || touches(it).includes(capability));
-  const out = [];
-  for (const id of view.order) {
-    const it = view.open[id], state = view.states[id], why = view.stale?.[id];
-    if (!pick(id, it) || (ready && (state !== 'ready' || why))) continue;
-    out.push(itemLine(id, it, why ? `stale: ${why.join('; ')}` : state));
-  }
-  if (all && !ready) for (const id of Object.keys(view.all).sort()) {
-    const it = view.all[id];
-    if (id in view.open || !pick(id, it)) continue;
-    out.push(itemLine(id, it, view.delivered.includes(id) ? 'delivered' : it.status === 'dropped' ? `dropped${it.note ? ` (${it.note.replace(/^dropped:\s*/, '')})` : ''}` : it.status || 'no status'));
-  }
-  return out;
-}
 
 // ---- research
 // The files and folders of a ref's tree, listed once per call (the cache is that call's).
@@ -278,49 +222,6 @@ const FLAG = ' [sources changed]';
 // The project's research entries, or null when the file cannot be read.
 export const researchEntries = repo => { try { return parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { return null; } };
 
-// The standards that go with a plan: code-design when it changes code or tests, testing when its Tests section is not none,
-// test-operations when it touches test lanes, budgets, broad runs or levels, documentation likewise.
-const DOC_FOLDERS = ['docs', 'capabilities', 'govkit/standards', 'govkit/cards', 'govkit/rules', 'govkit/records'];
-const FOLDER_PATH = /^[\w.@-]+(?:\/[\w.@-]+)*$/;
-function isCodePath(raw) {
-  let p = String(raw ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '');
-  if (!p) return false;
-  const folder = p.endsWith('/'), core = folder ? p.replace(/\/+$/, '') : p;
-  if (folder) return FOLDER_PATH.test(core) && !DOC_FOLDERS.some(d => core === d || core.startsWith(`${d}/`));
-  return PATH.test(core) && !/\.(md|txt)$/i.test(core);
-}
-function planPaths(p) {
-  const paths = (p.affected?.parts ?? []).map(x => x.folder ? `${x.path}/` : x.path);
-  for (const t of p.tasks ?? []) {
-    const write = t.write ?? t.steps?.map(s => s.file).filter(Boolean) ?? [];
-    for (const w of write) paths.push(typeof w === 'object' ? w.path : w);
-  }
-  return paths;
-}
-function planChangesCode(p) {
-  return planPaths(p).some(isCodePath);
-}
-const TEST_OPS_PATH = /(?:^|\/)(?:govkit\.yaml|testing-guide\.md|TESTING\.md)$/;
-const TEST_OPS_TERMS = /\b(large tests?|slow lane|broad runs?|quarantined?|check\.level|testing guide)\b/i;
-const TEST_OPS_LEVEL = /\b(Growing|Large)\b/;
-function planTouchesTestOps(p) {
-  const paths = planPaths(p);
-  if (paths.some(path => TEST_OPS_PATH.test(String(path ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '')))) return true;
-  if (p.tests?.none) return false;
-  const tests = String(p.tests?.text ?? '');
-  return TEST_OPS_TERMS.test(tests) || TEST_OPS_LEVEL.test(tests);
-}
-export function standardsFor(text) {
-  if (text === null) return [];
-  const p = parsePlan(text), out = [];
-  const tests = p.tests.text.trim() && !p.tests.none;
-  if (tests || planChangesCode(p)) out.push('code-design');
-  if (tests) out.push('testing');
-  if (planTouchesTestOps(p)) out.push('test-operations');
-  if (p.documentation.text.trim() && !p.documentation.none) out.push('documentation');
-  return [...new Set(out)];
-}
-
 // ---- the blocks of the inputs
 // `## Project rules for this action`: the action's rules from govkit.yaml, then the paths to read (each must exist at the ref).
 export function rulesBlock(repo, ref, config, action) {
@@ -353,31 +254,6 @@ export function changedFilesLines(repo, name, text) {
   return files.map(f => { const n = tasks.filter(t => pathIn(f, t.write)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
 }
 
-// The inputs as {head, sections: [{title, text}]}: the lines before the first `## ` heading, then each `## ` section (a heading inside a fenced block is text).
-export function splitInputs(inputs) {
-  const head = [], sections = [];
-  let fence = null;
-  for (const line of String(inputs).replace(/\n+$/, '').split('\n')) {
-    if (fence) { if (line.trim() === fence) fence = null; }
-    else { const f = /^(`{3,})/.exec(line); if (f) fence = f[1]; }
-    if (!fence && /^## /.test(line) && !/^`{3,}/.test(line)) sections.push({title: line.slice(3).trim(), lines: [line]});
-    else (sections.length ? sections.at(-1).lines : head).push(line);
-  }
-  return {head: head.join('\n'), sections: sections.map(x => ({title: x.title, text: x.lines.join('\n').replace(/\n+$/, '')}))};
-}
-// The inputs a later start does not print again when this session was given them and they have not changed: one line each names them.
-export const NAMED_INPUTS = ['The plan as it stands', 'Items of this plan', 'Requirements now', 'Capabilities', 'Open follow-ups'];
-// What a later start prints of the inputs: the head, the sections `known(title, hash)` says the session was given unchanged (one line each), and the others whole.
-export function changedInputs(parts, known, hash, {action, name}) {
-  const out = [parts.head, ''];
-  out.push(`The inputs you were given and that have not changed are named in one line each, not printed again. To print all: govkit start ${action} ${name} --full`, '');
-  for (const x of parts.sections) {
-    if (!known(x.title, hash(x.text))) { out.push(x.text, ''); continue; }
-    const path = /^Path: (.+)$/m.exec(x.text)?.[1];
-    out.push(`- ${x.title}${path ? ` (${path})` : ''}: unchanged since you were given it`);
-  }
-  return out.join('\n').replace(/\n+$/, '') + '\n';
-}
 
 // The open finding lines of a plan's ledger: one line for each `- [open]` line in an entry body.
 function openFindings(repo, plan) {

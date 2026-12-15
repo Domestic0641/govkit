@@ -1,7 +1,7 @@
 // Pure rendering of the inputs a `start` action prints. It takes plain data gathered by `inputs.mjs` (or a test
 // fixture) and touches no repository, disk or clock. The per-stage matrix collapses sections a stage does not read
 // to one line (keeping their `## <title>` headings) and scopes planning follow-ups and research to touched capabilities.
-import {matchCapabilities} from './research.mjs';
+import {matchCapabilities} from './research-core.mjs';
 import {meaningOf, planPart} from './plan.mjs';
 import {CHANGE_PREFIX, requirementsFile} from './paths.mjs';
 
