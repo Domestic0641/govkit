@@ -14,7 +14,7 @@ import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
-import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
+import {purposeField, draft, restoreFoot} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -23,29 +23,9 @@ import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mj
 import {NAME, CHANGE_PREFIX} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded, hasBranch} from './target.mjs';
+import {PURPOSE_FIELDS, LEDGER, KINDS, DELIVERY_SHORT_SECTIONS, DRAFT_FILE, fileOf, kindOfFile, submitLine, bad, followName, STILL, PLACEHOLDER, plural, countOf, merge, unquoted, idArg, answerCommand, rowLinesFor, recheckTextFrom, isPlanShort, isDeliveryShort, isShort, validateLedgerEntryWith, FOLLOW_SECTIONS, WHO, reviewerLineFrom, gateNeedsValidation, receiptOfResult, gateRefusal} from './record-core.mjs';
+export {KINDS, kindOfFile, submitLine, countOf, gateRefusal} from './record-core.mjs';
 
-const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
-// The ledger kinds: the name `record` takes → [record, entry kind, the file of the draft].
-const LEDGER = {
-  approval: ['plan-ledger', 'approval'], 'plan-review': ['plan-ledger', 'plan-review'], recheck: ['plan-ledger', 'plan-review'], evidence: ['plan-ledger', 'evidence'],
-  'delivery-review': ['plan-ledger', 'delivery-review'], completion: ['plan-ledger', 'completion'], 'intent-approval': ['governance-ledger', 'approval'],
-  question: ['research', 'question'], report: ['research', 'report'], note: ['research', 'note'],
-};
-export const KINDS = [...Object.keys(LEDGER), 'item', 'purpose', 'plan', 'follow-up'];
-// A delivery review's short re-check keeps the command's two mechanical sections before the short judgment sections.
-const DELIVERY_SHORT_SECTIONS = ['## Proofs run', '## Mechanical check', ...SHORT_SECTIONS];
-const fileOf = (kind, id) => kind === 'item' || kind === 'purpose' ? `${kind}.${id}.md` : kind === 'plan' ? 'plan.md' : `${LEDGER[kind][0]}.${LEDGER[kind][1]}.md`;
-// The kind (and id) a draft file is submitted as.
-export function kindOfFile(file) {
-  const m = DRAFT_FILE.exec(file);
-  if (m) return {kind: m[1], id: m[2]};
-  if (file === 'plan.md') return {kind: 'plan'};
-  const k = Object.entries(LEDGER).find(([n, [r, e]]) => n !== 'recheck' && `${r}.${e}.md` === file);
-  return k ? {kind: k[0]} : null;
-}
-export const submitLine = (name, file) => { const k = kindOfFile(file); return k ? `govkit record submit ${name} ${k.kind}${k.id ? ` --id ${k.id}` : ''}` : null; };
-
-const bad = (code, text, cls = 'retry-safe') => refuse(code, cls, text, NOTHING_WRITTEN);
 function where(ctx, name) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t);
   checkout(repo, t, NOTHING_WRITTEN, stage);
@@ -64,20 +44,6 @@ const checkKind = (kind, ctx, name) => { if (!KINDS.includes(kind)) throw bad('b
 // ---- what is wrong, with its fix. A row is one section or one header field: {name, status, field?, key?, section?, label?, unnamed?}.
 // status: `ok`, `missing`, `still the template's text`, or `wrong: <why>`. Every row that is not ok prints its status, the instruction
 // of that section or field (the text `record new` printed), and the command that answers it.
-const STILL = "still the template's text", PLACEHOLDER = /still holds the placeholder|a placeholder is still/;
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-export const countOf = rows => { const bad = rows.filter(r => r.status !== 'ok'), f = bad.filter(r => r.field).length; return [bad.length - f && plural(bad.length - f, 'section'), f && plural(f, 'field')].filter(Boolean).join(', '); };
-// Problems ({name, what, ...row properties}) put into the rows of the same name; one with no row of its name is a row of its own.
-function merge(rows, problems) {
-  for (const {name, what, ...o} of problems) {
-    const r = rows.find(x => x.name === name), status = PLACEHOLDER.test(what) ? STILL : `wrong: ${what}`;
-    if (!r) rows.push({name, status, ...o});
-    else if (r.status === 'ok' || r.status === STILL) r.status = r.status === STILL ? STILL : status;
-    else if (r.status.startsWith('wrong: ') && !r.status.includes(what)) r.status += `; ${what}`;
-  }
-  return rows;
-}
-const unquoted = t => t.replace(/ \(written by the command\)$/, '').replace(/^<(.*)>$/s, '$1');
 // The instruction of each field of a ledger entry: the template's line `key: <what>`, else the header's.
 function fieldTexts(kitRoot, record, entry) {
   const out = {};
@@ -116,19 +82,9 @@ function instructionOf(ctx, kind, r) {
   for (const [rec, ent] of at) { const v = templateNotes(kitRoot, rec, ent)[key]; if (v) return v; }
   return r.field ? fieldTexts(kitRoot, 'items', 'item')[r.key] ?? '' : '';
 }
-const idArg = id => id ? ` --id ${id}` : '';
-const answerCommand = cmd => `edit the draft, then govkit record submit ${cmd}`;
 // The lines for the rows: every row, or only those not ok; each one not ok followed by its instruction and the command that answers it.
 export function rowLines(ctx, {name, kind, rows, all = true, cmd = name}) {
-  const out = [];
-  for (const r of rows) {
-    if (r.status === 'ok') { if (all) out.push(`${r.name}: ok`); continue; }
-    out.push(`${r.name}: ${r.status}`);
-    const say = instructionOf(ctx, kind, r);
-    if (say) out.push(`  instruction: ${say.split('\n').join('\n    ')}`);
-    out.push(`  answer: ${answerCommand(cmd)}`);
-  }
-  return out;
+  return rowLinesFor({name, kind, rows, all, cmd}, r => instructionOf(ctx, kind, r));
 }
 
 // ---- what a draft shows: its fields and its sections with their instructions
@@ -296,38 +252,17 @@ function showAll(ctx, {name}) {
 // A short re-check entry: the review's header with reviewer "same context", and the short sections.
 // A delivery-review re-check also keeps the command's Proofs run and Mechanical check sections.
 export function recheckText(ctx, text, {delivery = false} = {}) {
-  const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(ctx.kitRoot), shortBody = block.slice(block.indexOf('## ')).trimEnd();
-  let kind = ''; try { kind = hv(parseLedger(text).entries[0], 'kind'); } catch { /* absent */ }
-  if (!delivery && kind !== 'delivery-review') return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${shortBody}\n`;
-  const secs = sectionsOf(text.slice(text.indexOf('\n## ') + 1));
-  const keep = ['## Proofs run', '## Mechanical check'].map(h => { const s = secs.find(x => x.heading === h); return s ? [s.heading, ...s.lines].join('\n').replace(/\n+$/, '') : h; });
-  return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${[...keep, shortBody].join('\n\n')}\n`;
+  const block = shortBlock(ctx.kitRoot), shortBody = block.slice(block.indexOf('## ')).trimEnd();
+  return recheckTextFrom(text, {delivery, shortBody, reviewer: reviewerLine(ctx)});
 }
-
-// A review draft that holds the short sections of a re-check in the planner's context.
-const headsOfText = text => sectionsOf(text.slice(text.indexOf('\n\n') + 1)).map(x => x.heading);
-const sameReviewer = text => /^reviewer: same context/m.test(text);
-const isPlanShort = text => sameReviewer(text) && JSON.stringify(headsOfText(text)) === JSON.stringify(SHORT_SECTIONS);
-const isDeliveryShort = text => sameReviewer(text) && JSON.stringify(headsOfText(text)) === JSON.stringify(DELIVERY_SHORT_SECTIONS);
-const isShort = text => isPlanShort(text) || isDeliveryShort(text);
 
 // The ledger validation of an entry, allowing the delivery-review short re-check's Proofs run and Mechanical check sections.
 export function validateLedgerEntry(kitRoot, entry, holds) {
-  const kind = hv(entry, 'kind'), secs = sectionsOf(entry.body), heads = secs.map(x => x.heading);
-  const deliveryShort = kind === 'delivery-review' && /^same context\b/.test(hv(entry, 'reviewer')) && JSON.stringify(heads) === JSON.stringify(DELIVERY_SHORT_SECTIONS);
-  if (!deliveryShort) return validateEntry(kitRoot, entry, holds);
-  const body = secs.filter(x => !['## Proofs run', '## Mechanical check'].includes(x.heading)).map(x => [x.heading, ...x.lines].join('\n')).join('\n');
-  const out = validateEntry(kitRoot, {...entry, body}, holds);
-  for (const h of ['## Proofs run', '## Mechanical check']) {
-    const s = secs.find(x => x.heading === h);
-    if (!s || answerOf(s.lines) === '') out.push(`entry ${entry.number ?? '?'}: section "${h}" is empty`);
-  }
-  return out;
+  return validateLedgerEntryWith((e, h) => validateEntry(kitRoot, e, h), entry, holds);
 }
 
 // ---- a follow-up: a draft in `.govkit/drafts/follow-up.<plan|direct>.md`, submitted into its own commit on the records branch
 const followPath = (ctx, name) => join(primaryTop(ctx.repo), '.govkit', 'drafts', `follow-up.${name === '-' ? 'direct' : name}.md`);
-const followName = name => { if (name !== '-' && !NAME.test(name)) throw bad('bad-name', `"${name}" is neither a plan's name nor "-" for direct work.`); };
 function followNew(ctx, o) {
   const {repo, kitRoot, env} = ctx, {name} = o;
   followName(name);
@@ -342,7 +277,6 @@ function followNew(ctx, o) {
   }
   return {output: describe(ctx, {name, kind: 'follow-up', path, instr: firstTime(ctx, 'follow-up')}) + 'Before submitting: write the title line (the follow-up in one line) and, on the `- for:` line at the foot, the one target: a capability that has a purpose, or `new` when none covers it. `--owner "<their words>"` on submit records their words and makes it open.\n', path};
 }
-const FOLLOW_SECTIONS = ['Why it matters', 'What was seen', 'Possible approach', 'Not checked'];
 function analyseFollow(ctx, text) {
   const e = footEntry(withoutInstructions(text));
   if (!e) return {rows: [{name: '(the draft)', status: 'wrong: it must be a title, the sections, then a "## Record" foot of "- key: value" lines', unnamed: true}]};
@@ -387,7 +321,6 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
 
 // ---- record submit
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
-const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
 function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
   const {repo, kitRoot} = ctx, [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), problems = [], rows = [];
@@ -474,7 +407,7 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
 }
 // The reviewer line of a review made in the calling context: the model of the session, or "model unknown". The command writes it, on the draft and
 // again when the draft is taken in; a worker's review has its own line from the hand-over's model.
-export const reviewerLine = ctx => `same context · ${sessionModel(ctx) ?? 'model unknown'}`;
+export const reviewerLine = ctx => reviewerLineFrom(sessionModel(ctx));
 // Writes `words` into a section that holds only its instructions.
 function fillSection(text, heading, words) {
   const all = text.split('\n'), i = all.indexOf(heading);
@@ -690,13 +623,12 @@ export function gate(ctx, {t, stage, dir, started, name, files}) {
   for (const {file, text, path} of files) {
     const k = kindOfFile(file);
     let r = started.receipts?.[file];
-    if (!r || r.sha1 !== sha1(text)) {
+    if (gateNeedsValidation(r, text, sha1)) {
       if (!k) continue;
       const got = receive(ctx, {t, stage, dir, file, path, text, kind: k.kind, id: k.id});
-      texts[file] = got.text; r = {label: got.label, id: k.id, complete: got.complete, left: got.rows.filter(x => x.status !== 'ok')};
+      texts[file] = got.text; r = receiptOfResult(got, k.id);
     }
     if (!r.complete && k) problems.push([`${file}: incomplete: ${countOf(r.left)}`, ...rowLines(ctx, {name, kind: r.label ?? k.kind, rows: r.left, all: false, cmd: `${name} ${k.kind}${idArg(k.id)}`}).map(l => `  ${l}`)].join('\n'));
   }
   return {problems, texts};
 }
-export const gateRefusal = (problems, tail) => refuse('record-incomplete', 'retry-safe', `${problems.length === 1 ? 'a record is' : `${problems.length} records are`} incomplete.\n${problems.join('\n')}\nGive each what it asks, then take the route again.`, tail);

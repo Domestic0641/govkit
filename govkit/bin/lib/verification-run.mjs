@@ -11,11 +11,9 @@ import {randomBytes, createHash} from 'node:crypto';
 import {commonDir, git, readsChanged} from './git-store.mjs';
 import {fingerprint} from './verification-inputs.mjs';
 import {processRef, pidOfRef, refOwner} from './launch.mjs';
+import {VERSION, TERMINAL, BLOCKING, runKey, generationId, artifactName, runNamesFrom, liveness, inspect} from './verification-core.mjs';
+export {isTerminal, isBlocking} from './verification-core.mjs';
 
-const VERSION = 1;
-const TERMINAL = new Set(['passed', 'failed', 'timed out']);
-// States from which nothing may be replaced: the work may still be running, or its stop is not proved.
-const BLOCKING = new Set(['starting', 'running', 'uncertain']);
 const root = repo => {
   let dir;
   try { dir = commonDir(repo); } catch { dir = undefined; }
@@ -25,7 +23,7 @@ const root = repo => {
 const dirOf = (repo, name) => join(root(repo), name);
 const fileOf = (repo, name) => join(dirOf(repo, name), 'run.json');
 const lockOf = (repo, name) => join(root(repo), `${name}.claim`);
-export const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+export const keyOf = inputs => runKey(inputs, fingerprint);
 // The digest a published result's own text carries, so that adoption reads back the very text the run published: a record whose
 // output was edited afterwards is not that result, whatever its headline state says.
 export const resultDigest = text => createHash('sha256').update(String(text ?? '')).digest('hex');
@@ -74,12 +72,6 @@ export function defaultHost() {
 }
 const hostOf = options => options.host ?? defaultHost();
 const clockOf = host => typeof host.clock === 'function' ? host.clock() : Date.now();
-// A state the host can establish: 'live', 'stopped' (proved), or 'unknown'. Anything else is unknown, never stopped.
-const liveness = (host, child) => {
-  if (!child) return 'unknown';
-  let s; try { s = host.state(child); } catch { return 'unknown'; }
-  return s === 'live' || s === 'stopped' ? s : 'unknown';
-};
 
 export function readRun(repo, name) {
   try {
@@ -95,30 +87,8 @@ function writeRun(repo, name, rec) {
   renameSync(tmp, fileOf(repo, name));
 }
 // The output artifact of the current generation, written beside the record and published atomically.
-const artifactOf = (repo, name, id) => join(dirOf(repo, name), `${id}.log`);
+const artifactOf = (repo, name, id) => join(dirOf(repo, name), artifactName(id));
 
-// The decision for a record read under the lock: what the current generation is, and whether a new one may start.
-function inspect(rec, {inputs, host, options, now}) {
-  const inKey = keyOf(inputs);
-  if (rec.state === 'starting' || rec.state === 'uncertain') return {blocked: rec.state};
-  if (rec.state === 'running') {
-    if (rec.inputs !== inKey) return {blocked: 'stale'};
-    const ceiling = options.ceiling ?? rec.ceiling;
-    if (now - rec.startedAt > ceiling * 1000) {
-      // Past its ceiling: stop only its own tree, then believe a stop the host can prove. A dead parent, or a stop that said
-      // nothing, is not proof that the tree stopped.
-      try { host.stopTree(rec.child); } catch { /* the state below decides */ }
-      if (liveness(host, rec.child) === 'stopped') return {finished: {...rec, state: 'timed out', endedAt: now}, safe: true};
-      return {blocked: 'uncertain'};
-    }
-    const live = liveness(host, rec.child);
-    if (live === 'live') return {live: true};
-    if (live === 'stopped') return {finished: {...rec, state: 'lost', endedAt: now}, safe: true};
-    return {blocked: 'uncertain'};
-  }
-  if (BLOCKING.has(rec.state)) return {blocked: rec.state};
-  return {safe: true};
-}
 
 // Claim a generation and launch it. Returns {id, state, started}: an existing live or unresolved generation is returned
 // with `started: false` and is never replaced by a competing launch. A host whose state cannot be established blocks.
@@ -127,12 +97,12 @@ export function begin(repo, options = {}) {
   if (!name) throw new Error('a verification run needs a plan name');
   const host = hostOf(options);
   const out = under(repo, name, () => {
-    const now = clockOf(host), rec = readRun(repo, name), seen = rec ? inspect(rec, {inputs, host, options, now}) : null;
+    const now = clockOf(host), rec = readRun(repo, name), inKey = keyOf(inputs), seen = rec ? inspect(rec, {inKey, host, options, now}) : null;
     if (seen?.blocked) return {id: rec.id, state: seen.blocked, started: false};
     if (seen?.live) return {id: rec.id, state: 'running', started: false};
     if (seen?.finished) { writeRun(repo, name, seen.finished); return {id: rec.id, state: seen.finished.state, started: false}; }
     const generation = (rec?.generation ?? 0) + 1;
-    const id = `${String(generation).padStart(4, '0')}-${randomBytes(4).toString('hex')}`;
+    const id = generationId(generation, randomBytes(4).toString('hex'));
     const ceiling = options.ceiling ?? rec?.ceiling ?? 600;
     // The record names the host that launched it, so a later recovery reads and stops it through the same adapter, never the foreground one.
     const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), request: options.request ?? null, ceiling, owner: host.name ?? null, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
@@ -186,7 +156,7 @@ export function recover(repo, options = {}) {
     if (!rec) return {id: null, state: 'none'};
     const inKey = inputs === undefined ? rec.inputs : keyOf(inputs);
     if (rec.inputs !== inKey) return {id: rec.id, state: 'stale'};
-    const seen = inspect(rec, {inputs: inKey, host, options, now});
+    const seen = inspect(rec, {inKey, host, options, now});
     if (seen.blocked) return {id: rec.id, state: seen.blocked};
     if (seen.live) return {id: rec.id, state: 'running'};
     if (seen.finished) { writeRun(repo, name, seen.finished); return {id: rec.id, state: seen.finished.state}; }
@@ -281,7 +251,7 @@ export function checkState(repo, name) {
 
 // The names of the plans with a run record, for status.
 export function runNames(repo) {
-  try { return readdirSync(root(repo), {withFileTypes: true}).filter(d => d.isDirectory() && !d.name.endsWith('.claim') && statSync(join(root(repo), d.name, 'run.json'), {throwIfNoEntry: false})).map(d => d.name); }
+  try { return runNamesFrom(readdirSync(root(repo), {withFileTypes: true}).map(d => ({name: d.name, isDir: d.isDirectory(), hasRun: !!statSync(join(root(repo), d.name, 'run.json'), {throwIfNoEntry: false})}))); }
   catch { return []; }
 }
 

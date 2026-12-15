@@ -8,29 +8,22 @@ import {readFileSync, openSync, closeSync, existsSync, statSync, realpathSync} f
 import {join, delimiter} from 'node:path';
 import {resolveModels} from './models.mjs';
 import {readsChanged} from './git-store.mjs';
+import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, NO_NOTICE, CANNOT, operationsOf, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, shellQuote, shellInvocation, createAgentRequest, NOT_SENT, notSent, pidOfRef, refParts} from './launch-core.mjs';
+export {OPERATIONS, operationsOf, shellQuote, shellInvocation, cronAt, cronOfHour, createAgentRequest, pidOfRef} from './launch-core.mjs';
 
 const LIMIT_MS = 60_000;
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
-
-// The environment a session the kit starts is given: the caller's own, without the workspace and session it runs in and without its pi
-// settings, so a start never inherits where it runs or what it uses. Every start path passes this, never the caller's environment as it is.
-const INHERITED = new Set(['PASEO_AGENT_ID', 'PASEO_WORKSPACE_ID']);
-export function sessionEnv(env = process.env) {
-  const out = {};
-  for (const [k, v] of Object.entries(env ?? {})) if (!INHERITED.has(k) && !k.startsWith('PI_')) out[k] = v;
-  return out;
-}
+// Host environment and clock defaults stay in this shell; the core helpers are plain functions of their inputs.
+export const sessionEnv = (env = process.env) => sessionEnvOf(env);
+export const ownSession = (l, env = process.env) => ownSessionOf(l, env);
+export const wakeTimes = (opts = {}) => wakeTimesOf({...opts, now: opts.now ?? new Date()});
 
 // The role covering a workflow, with its model and effort and the level each was chosen at (models.mjs). The provider defaults to 'pi': the
 // model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}, ratings, taskProfile: {name, reason}}; without it the kit's defaults apply.
 // The role's profile and what picked it come back too (null for a role with none).
 export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null, ratings = null, taskProfile = null} = {}) {
   const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null, ratings, taskProfile});
-  for (const r of Object.values(roles)) {
-    if (!r.workflows.includes(workflow)) continue;
-    return {role: r.role, provider: r.provider, providerLevel: r.providerLevel, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel, profile: r.profile, profileWhy: r.profileWhy};
-  }
-  throw new Error(`no model role covers the workflow '${workflow}'`);
+  return roleFor(roles, workflow);
 }
 
 // A command found on PATH, as its full path, or null.
@@ -281,7 +274,6 @@ function alive(pid) {
 // start; it is never proof that the run is still owned, still alive, or safe to stop. So the reference also carries the moment the
 // host recorded that process starting (`pid:<number>@<start>`), which is what tells the process it launched from another one that
 // later reuses the pid. A host that keeps no such record hands out the bare number, and a bare reference proves no ownership.
-const REF = /^pid:([1-9]\d*)(?:@(\d+))?$/;
 // The start of a process as its host records it: field 22 of /proc/<pid>/stat. null where the host keeps no such record.
 function processStart(pid) {
   try {
@@ -296,14 +288,13 @@ export const processRef = pid => {
   const started = processStart(n);
   return started ? `pid:${n}@${started}` : `pid:${n}`;
 };
-export const pidOfRef = ref => { const m = REF.exec(String(ref ?? '')); return m ? Number(m[1]) : null; };
 // What a reference says about ownership: 'owned' when the pid is alive and its recorded start is the one the reference carries, 'gone'
 // when that pid is no longer there, and 'unknown' when the reference carries no proof, the pid now names another process, or the probe
 // failed. Only 'owned' may authorize a signal; 'gone' says nothing may be signalled because nothing is left.
 export function refOwner(ref) {
-  const m = REF.exec(String(ref ?? ''));
-  if (!m) return 'unknown';
-  const pid = Number(m[1]), started = m[2] ?? null;
+  const parts = refParts(ref);
+  if (!parts) return 'unknown';
+  const {pid, started} = parts;
   if (!alive(pid)) return 'gone';
   const now = processStart(pid);
   return started && now && started === now ? 'owned' : 'unknown';
@@ -320,16 +311,7 @@ export function workerState(l, ref) {
     // Any other failure says nothing about the agent: its state is unknown, with the reason.
     return {state: 'unknown', cost: null, detail: r.why};
   }
-  const o = r.json ?? {};
-  if (o.Status == null || o.Status === '') return {state: 'unknown', cost: null, detail: `paseo inspect ${ref} gave no Status`};
-  const status = String(o.Status).toLowerCase();
-  const costRaw = o.LastUsage?.CostUsd, cost = typeof costRaw === 'number' ? costRaw : (costRaw != null && !isNaN(Number(costRaw)) ? Number(costRaw) : null);
-  let state;
-  if (o.Archived === true || status === 'closed' || status === 'archived') state = 'gone';
-  else if (status === 'error') state = 'failed';
-  else if (status === 'idle') state = 'idle';
-  else state = 'running';
-  return {state, cost, detail: o.Status ?? ''};
+  return workerStateOf(r.json ?? {}, ref);
 }
 
 // The provider, model and effort of the session the command runs in, as {provider, model, thinking} (thinking may be null), or null when model cannot be read. Read each time, so a
@@ -408,34 +390,9 @@ export function archiveWorkspaces(l, {repo, paths, title, leave = []}) {
 // The lines of an archive: `removed` entries and `kept` entries, as the completion and the withdrawn route print them.
 export const archiveNotes = (r, title) => ({removed: r.archived.map(id => `workspace ${title} (${id}, archived)`), kept: r.kept.map(k => `workspace ${k.id ?? title} (${k.why})`)});
 
-// ---- The host's operations (hand-over.md, "The launcher"). Every adapter answers the same set; an operation a host lacks answers
-// {ok: false, cannot: true, why: 'this host cannot …'} and never throws, so the caller goes on as it did before the operation existed.
-export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'notify', 'ownSession', 'terminal', 'wait'];
-const NO_NOTICE = 'this host cannot tell a session when a worker ends';
-const NO_NOTIFY = 'this host cannot send a session a message when a job ends';
-const CANNOT = {
-  startNotify: NO_NOTICE, usage: 'this host cannot read what a session used', name: 'this host cannot name a session', workspace: 'this host cannot make workspaces',
-  close: 'this host cannot close a session', stop: 'this host cannot interrupt a session', wakeup: 'this host cannot wake a session at a set time', notify: NO_NOTIFY,
-  ownSession: 'this host cannot name the session a command runs in', terminal: 'this host cannot open a terminal', wait: 'this host cannot wait for a session to go idle',
-};
-// {<operation>: true | {cannot: <why>}} for the adapter `l` (null: the host has no launcher).
-export function operationsOf(l) {
-  const out = {};
-  for (const op of OPERATIONS) {
-    const has = l?.kind === 'paseo' || (l?.kind === 'cli' && ['start', 'state', 'lastWords'].includes(op));
-    out[op] = has ? true : {cannot: CANNOT[op] ?? `this host cannot ${op}`};
-  }
-  return out;
-}
+// ---- The host's operations (hand-over.md, "The launcher").
 const cannot = op => ({ok: false, cannot: true, why: CANNOT[op]});
 const has = (l, op) => operationsOf(l)[op] === true;
-
-// The session a command runs in, or null: the only place that reads the host's own environment for it. {id} on Paseo inside a session.
-export function ownSession(l, env = process.env) {
-  if (!has(l, 'ownSession')) return null;
-  const id = String(env?.PASEO_AGENT_ID ?? '').trim();
-  return id ? {id} : null;
-}
 
 // Whether a named session is open, closed or gone: {state: 'open' | 'closed' | 'gone' | 'unknown', detail}. Never throws.
 export function sessionOpen(l, ref) {
@@ -443,9 +400,7 @@ export function sessionOpen(l, ref) {
     if (!has(l, 'close') || !ref || String(ref).startsWith('pid:')) return {state: 'unknown', detail: CANNOT.close};
     const r = runJson(l, ['inspect', String(ref), '--json']);
     if (!r.ok) return /not found|unknown|no such|does not exist/i.test(r.why ?? '') ? {state: 'gone', detail: r.why} : {state: 'unknown', detail: r.why};
-    const o = r.json ?? {}, status = String(o.Status ?? '').toLowerCase();
-    if (o.Archived === true || o.ArchivedAt || status === 'closed' || status === 'archived') return {state: 'closed', detail: o.Status ?? 'archived'};
-    return {state: 'open', detail: o.Status ?? ''};
+    return sessionOpenOf(r.json ?? {});
   } catch (e) { return {state: 'unknown', detail: firstLine(e?.message)}; }
 }
 
@@ -484,36 +439,6 @@ export function stopSession(l, ref) {
 // five-field cron line (a list of minutes is the finest it takes; it has no start time) and is dropped when it falls in a running turn. So one timer carries the
 // first check and the later ten-minute times of its hour, ends by its own expiry, and is moved in place (`heartbeat update`) to the next times at each check.
 const zoneOf = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } };
-// {minute, hour, day, month} of a moment in a time zone.
-function clockIn(date, timeZone) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'}).formatToParts(date).map(x => [x.type, Number(x.value)]));
-  return {minute: p.minute, hour: p.hour, day: p.day, month: p.month};
-}
-// The one-shot cron line for a moment: the date and minute, in the zone.
-export const cronAt = (date, timeZone) => { const c = clockIn(date, timeZone); return `${c.minute} ${c.hour} ${c.day} ${c.month} *`; };
-// The moments of a series: `first`, then every `every` minutes while no later than `within` minutes after the first. Each moves up to the next whole minute.
-export function wakeTimes({first, every = 10, within = 60, now = new Date()}) {
-  const minute = 60_000, up = d => new Date(Math.ceil(d.getTime() / minute) * minute), floor = up(new Date(now.getTime() + 1));
-  let t = up(first); if (t < floor) t = floor;
-  const out = [];
-  for (let at = t.getTime(); at <= t.getTime() + within * minute; at += every * minute) out.push(new Date(at));
-  return out;
-}
-// The cron line of moments that fall in one hour of one day: their minutes as a list, then that hour, day and month. Paseo takes a list of minutes but no start time,
-// so the hour, day and month fields are what keep the line from firing before the first moment.
-export function cronOfHour(times, timeZone) { const c = clockIn(times[0], timeZone); return `${times.map(t => clockIn(t, timeZone).minute).join(',')} ${c.hour} ${c.day} ${c.month} *`; }
-const hourOf = (d, timeZone) => { const c = clockIn(d, timeZone); return `${c.month}-${c.day}-${c.hour}`; };
-// The moments of one timer: `first`, then every `every` minutes while within `within` minutes of it, kept to the hour of the first. `until` (a Date) drops later ones.
-function timerTimes({first, every, within, now, timeZone, until = null}) {
-  const all = wakeTimes({first, every, within, now}), h = hourOf(all[0], timeZone);
-  return all.filter(t => hourOf(t, timeZone) === h && (!until || t <= until));
-}
-// A cron line keeps one clock hour, so a first check in the second half of an hour would leave fewer than three times on it. In a zone whose clock is half an
-// hour off, the first check falls in the first half of that zone's hour, and the times after it stay in the same hour.
-function lineZone(first, timeZone) {
-  if (clockIn(first, timeZone).minute <= 30) return timeZone;
-  return ['Asia/Kolkata', 'UTC', 'Asia/Kathmandu'].find(z => clockIn(first, z).minute <= 30) ?? timeZone;
-}
 // Sets the timed wake-up of `session`: ONE heartbeat under `name` that fires at the first time and at the later ten-minute times of the same hour, with no limit on
 // its runs and an expiry ten minutes after its last time. {ok: true, ids: [id], times: [Date], timeZone, expires: Date} or {ok: false, why}, or the "cannot" answer.
 export function setWakeup(l, {session, first, every = 10, within = 60, prompt, name, timeZone = zoneOf(), now = new Date(), env = process.env}) {
@@ -561,10 +486,6 @@ export function notifySession(l, session, text, env = process.env) {
 
 // ---- A terminal: a long-lived command the owner can see and kill, hosted by Paseo in a workspace (hand-over.md, "The launcher"). It is created
 // and then started in two calls, and the command reaches it as keys, so it has no exit code: what the command writes is the only proof it ran.
-// The line is one short, shell-quoted invocation, typed literally, so a path with a space, a quote or a `$` needs no second escaping.
-export function shellQuote(word) { return `'${String(word).replace(/'/g, `'\\''`)}'`; }
-export const shellInvocation = words => Array.from(words ?? [], shellQuote).join(' ');
-
 // Makes a terminal in `workspace`/`cwd` named `name` and types `command` into it followed by Enter. {ok: true, id, cwd}, {ok: false, why}, or
 // {ok: false, uncertain: true, why} when the create may have made one, so nothing is started a second time; {ok: false, created: true, id, why}
 // when the terminal exists but the command may not be running. Never throws.
@@ -677,20 +598,6 @@ const CALL = `const [url, body] = process.argv.slice(1);
 fetch(url, {method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json, text/event-stream'}, body, signal: AbortSignal.timeout(45000)})
   .then(async r => process.stdout.write(JSON.stringify({status: r.status, text: await r.text()})))
   .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null, cause: String(e?.cause?.message ?? '')})));`;
-// The error codes that mean a fetch never sent the request: a connection that was refused or could not be found or reached, and a URL that
-// never parsed. Only these authorize the plain start when the failure carries a code.
-const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EADDRNOTAVAIL', 'ERR_INVALID_URL'];
-// A fetch that refuses before it sends anything because of the URL or the port it was given sometimes carries no error code at all (`bad
-// port`): its text is read only for such an uncoded failure. A failure that carries a code is never read by its text, since a coded
-// response-parser error says the service received the POST, and a plain start after it would be a second worker for one task.
-const PRE_SEND = /bad port|invalid url|failed to parse url|unknown scheme|unsupported (protocol|scheme)/i;
-const notSent = got => (got.code ? NOT_SENT.includes(got.code) : PRE_SEND.test(`${got.cause ?? ''} ${got.error ?? ''}`));
-// The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
-export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
-  return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
-    title: String(title).slice(0, 60), provider: `${provider}/${model}`, initialPrompt: prompt, labels: labels ?? {},
-    settings: {thinkingOptionId: thinking}, notifyOnFinish: notify, ...(workspace ? {workspaceId: workspace} : {})}}};
-}
 // {ref, cwd} when the session was made with the notice; {why} when nothing was made (the caller falls back to the plain start); {uncertain: true, why}
 // when a session may have been made, so nothing is started twice.
 function createWithNotice(l, {env, caller, workspace, title, provider, model, thinking, labels, prompt}) {
