@@ -30,5 +30,5 @@ none
 - seen-in: fast-test-suite-under-2m
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes
