@@ -30,5 +30,5 @@ none
 - seen-in: execution-loop-fixes
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Acceptn
+- status: taken
+- note: taken: unified-execution-loop (the owner said: yes)
