@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: levels
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Yes)
