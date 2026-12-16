@@ -9323,3 +9323,97 @@ Start execution-cost-guard first, with no dependencies. Leave slim-ceremony-and-
 ## Follow-ups read
 - Take up the three earlier requests about task cost, when strong architect is needed, and owner approval before upgrades.
 - Leave all other open follow-ups for these three capabilities open (26). No merges or drops.
+
+---
+
+entry: 81
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: Yes
+base: 713993a7f
+summary: Add enforceable task decomposition without needless handovers to execution cost control.
+concerns: execution-cost-guard (model-selection, owner-approvals, sessions, planning)
+checked: 2026-12-16T13:21:15.714Z
+recorded: 2026-12-16T13:22:18.903Z
+
+## Approved
+- item execution-cost-guard
+
+## Shown to the owner
+### Item 1 of 1: Prevent unapproved worker upgrades and verify cancellation
+
+- Capability: model-selection (existing), owner-approvals (existing), sessions (existing), planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: reject oversized work before launch and keep each task independently verifiable.
+- model-selection: keeps worker choices independent of the planner and enforces the cheapest capable assignment.
+- owner-approvals: shows the worker mix and exceptions before approval.
+- sessions: confirms whether cancellation actually stopped the workers.
+- Objective: Cost falls without relying on the owner to watch launches or check for lingering workers.
+
+**Why**
+
+Seven of eight tasks were assigned Astra without disclosure, and stopping the loop left a worker running. A ten-step task passed an advisory check, then compacted 20 times across two failed attempts.
+
+**What changes**
+
+- Give each task one independently provable outcome. Split oversized jobs, but keep related changes together when splitting would duplicate setup without a cheaper proof.
+- Use the cheap executor for small mechanical work with command proof. The planner must explain internally why further splitting cannot make regular executor work cheaper. No extra owner approval for either.
+- Estimate reading before dispatch. Do not monitor compaction or change retry rules based on it.
+- The approval request shows the worker mix. A stronger worker needs a specific decision the cheaper worker cannot make and your approval for that work alone.
+- The kit blocks unauthorized launches, including overrides, retries and fallbacks. Agents must not bypass it by starting workers directly.
+- Cancel prevents new starts and checks that active workers stopped. If it cannot confirm that, it tells you what may still be running.
+
+**You will see**
+
+- The ten-step task is rejected before dispatch; splitting it preserves completed work.
+- Replaying the seven Astra assignments blocks the blanket exceptions before any worker starts.
+- An Astra planner gets ordinary research on an executor. Approving one stronger worker does not upgrade the next.
+- A worker still running after cancellation is reported as unresolved, not stopped.
+
+**Not included**
+
+- Changing planner or reviewer ratings, switching providers, adding spending caps or resuming the suspended change.
+- Changing host software or claiming control over sessions started outside the kit or hidden provider substitutions.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Keep the three previously taken cost follow-ups with this item. The prior multi-guard decomposition belongs to unified-execution-loop. Leave the broader model-selection-and-context follow-up open. No offers or duplicates to settle.
+- Leave all other open follow-ups in planning, model selection, approvals and sessions unchanged. None is required for the new safeguards.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Prevent unapproved worker upgrades and verify cancellation (execution-cost-guard).
+
+Recommended next step: Preserve the first proven unit and split the rest under fresh review. No external dependencies. No Pi settings edits in this project.
+## Actions that need a yes
+none known
+
+## How it was worked out
+“So we want them to be manageable by the cheap executor if possible and only require the executor if that's not possible. And also we want them to be the smallest Independently verifiable units.” After two failed attempts the owner clarified: “We don’t need to detect repeated compaction . We Shoud just raise the ceiling to something reasonable”. The owner then asked “And make it the host level pi settings” and answered “Ok approve” to the balanced split and separate host change. The host setting was verified at 200k with 20k retained; it is not a project task. Keep decomposition before dispatch. Keep one grouped decision; the executor rationale is internal. “Writing tasks shoukd use Astra medium” applies to this change's writing, not blanket authority over future work.
+
+## Research relied on
+#320 and #322 for original selection, approval and cancellation boundaries; #324 for simulated verification; #327 and #328 for the wait, task boundary and partial delivery contracts; #329 for the two failed workers and local configuration.
+
+## Capabilities and overlaps
+Planning owns the economical independently passing task, model-selection the affordable assignment, sessions the verified stop, owner-approvals the existing single decision. Extend the delivered unified loop without reclaiming its taken decomposition follow-up. Research completeness and approval simplification remain separate; no changes to scopes of other open plans or to planner ratings.
+
+## Why these items
+Revise the same item: a cheap launch alone cannot prevent repeated spend on the same oversized assignment. No new product or host control surface.
+
+## What comes next
+Preserve the first proven unit and split the rest under fresh review. No external dependencies. No Pi settings edits in this project.
+
+## Follow-ups read
+Keep the three previously taken cost follow-ups with this item. The prior multi-guard decomposition belongs to unified-execution-loop. Leave the broader model-selection-and-context follow-up open. No offers or duplicates to settle.
+- Leave all other open follow-ups in planning, model selection, approvals and sessions unchanged. None is required for the new safeguards.

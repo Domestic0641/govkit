@@ -1,16 +1,19 @@
 # Prevent unapproved worker upgrades and verify cancellation
 
 ## Why
-Seven of eight tasks were assigned Astra without saying so in the approval request. Stopping the loop left a worker running.
+Seven of eight tasks were assigned Astra without disclosure, and stopping the loop left a worker running. A ten-step task passed an advisory check, then compacted 20 times across two failed attempts.
 
 ## Contributes to
+- planning: reject oversized work before launch and keep each task independently verifiable.
 - model-selection: keeps worker choices independent of the planner and enforces the cheapest capable assignment.
 - owner-approvals: shows the worker mix and exceptions before approval.
 - sessions: confirms whether cancellation actually stopped the workers.
 - Objective: Cost falls without relying on the owner to watch launches or check for lingering workers.
 
 ## What changes
-- Small mechanical work with a command to prove it goes to the cheap executor. Other tasks and research start on the executor, regardless of the planner.
+- Give each task one independently provable outcome. Split oversized jobs, but keep related changes together when splitting would duplicate setup without a cheaper proof.
+- Use the cheap executor for small mechanical work with command proof. The planner must explain internally why further splitting cannot make regular executor work cheaper. No extra owner approval for either.
+- Estimate reading before dispatch. Do not monitor compaction or change retry rules based on it.
 - The approval request shows the worker mix. A stronger worker needs a specific decision the cheaper worker cannot make and your approval for that work alone.
 - The kit blocks unauthorized launches, including overrides, retries and fallbacks. Agents must not bypass it by starting workers directly.
 - Cancel prevents new starts and checks that active workers stopped. If it cannot confirm that, it tells you what may still be running.
@@ -19,6 +22,7 @@ Seven of eight tasks were assigned Astra without saying so in the approval reque
 A cheaper default alone would still let a plan override it, and blocking upgrades alone would not stop spending after cancellation.
 
 ## You will see
+- The ten-step task is rejected before dispatch; splitting it preserves completed work.
 - Replaying the seven Astra assignments blocks the blanket exceptions before any worker starts.
 - An Astra planner gets ordinary research on an executor. Approving one stronger worker does not upgrade the next.
 - A worker still running after cancellation is reported as unresolved, not stopped.
@@ -132,7 +136,8 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 ##### Scenario: Assign task and research workers separately from the planner
 - WHEN a task or research question needs a worker
-- THEN the kit assigns the cheap executor to small mechanical work with a command that proves the result, and the executor to other work unless an exception is authorized
+- THEN the kit assigns the cheap executor to small mechanical work with a command that proves the result, and the executor to remaining work unless an exception is authorized
+- THEN before assigning a task to the executor, the planner records why the remaining work cannot be split into cheaper independently verifiable tasks; neither ordinary tier needs a separate owner decision
 - THEN separable evidence gathering and settled implementation stay with executors even when planning, judgment, review or final wording needs a stronger model; neither file type nor the planner's model raises the worker tier
 
 ##### Scenario: The owner's own choice
@@ -188,6 +193,33 @@ Cancellation prevents further starts for the cancelled work and reports success 
 - WHEN a launch races cancellation, a worker cannot be identified, interruption is unsupported or the host has not confirmed inactivity
 - THEN cancellation remains unresolved, names what may still be running and how to check it, and cannot claim success merely because the loop ended
 
+## Capability: planning
+### Changed requirements
+#### Requirement: Tasks are sliced as independently verifiable units with clear edit boundaries (R16)
+Every worker task is an economical independently verifiable unit whose `Write` list keeps the repository self-consistent and green at its boundary, with explicit profile, scope, and verification mode.
+
+##### Scenario: Self-consistent task boundary
+- WHEN a plan slices work into tasks
+- THEN each task's `Write` list names every file needed to keep the repository self-consistent and green at that task boundary, including production code, direct tests, affected callers, and ratcheted limit files
+- THEN high-fan-out refactors use expand-and-contract slicing rather than broken intermediate states, and red-before-green test verification happens within the same task rather than a separate pre-fix test commit
+
+##### Scenario: Orthogonal task parameters
+- WHEN a worker task is written in a plan
+- THEN it states its starting `Profile`, exact `Write` and `Read` boundaries, and explicit verification mode (`command`, `structural`, or `observation`), without a binary `Mechanical: eligible | ineligible` gate
+
+##### Scenario: A worker weakens a check
+- WHEN a worker returns edits for any dispatched task assignment
+- THEN the pinned assignment identity, `Write` boundary, and proof terms are checked against the committed task so a worker cannot silently widen scope or alter its proof
+
+##### Scenario: Check an economical unit before dispatch
+- WHEN a worker task is written, corrected or about to start
+- THEN the kit checks one outcome and focused proof, step and write counts and estimated reading against the worker budget, and refuses an oversized unit without a concrete reason why separating it would break the result or cost more in repeated reading and verification
+- THEN plan review challenges bundled outcomes, unnecessary splits and each exception even below the mechanical thresholds; a changed boundary invalidates the earlier justification
+
+##### Scenario: Split after partial execution
+- WHEN an oversized task is split after earlier tasks passed
+- THEN the unchanged completed work keeps its proof and only new or changed work is dispatched, with separate checks for each unit
+
 ## Follow-ups taken up
 - require-owner-approval-before-handing-wo-20261212
 - revisit-task-model-assignment-and-use-of-20261214
@@ -198,9 +230,9 @@ Cancellation prevents further starts for the cancelled work and reports success 
 - kind: item
 - record: items
 - action: planning
-- route: intent approved
+- route: plan written
 - date: 2026-12-16
-- session: 01a27d53-8dd8-7476-999a-a59f1ef0722c
+- session: 01a27ed3-eceb-7098-8dce-3f649111d577
 - authority: Yes
 - base: 667875bca147a139740995dc13b77d2d3d1a8933
 - summary: Prevent unapproved worker upgrades and verify cancellation

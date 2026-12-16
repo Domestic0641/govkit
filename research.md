@@ -26341,3 +26341,183 @@ None needed. The packet permitted repository fact finding; the local supported s
 ## Supersedes
 
 None.
+
+---
+
+entry: 325
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Locate observable worker compaction and progress signals during the governed wait
+concerns: execution-cost-guard
+status: open
+
+## Question
+What can the existing launcher observe safely during a task to stop after two compactions without progress, prevent unchanged retries and preserve cancellation verification? Decides the enforceable host boundary and fallback when telemetry is absent.
+
+## Where to look
+Repository only. Focus on govkit/bin/lib/launch*.mjs, loop*.mjs, hand*.mjs, usage*.mjs and focused tests. Identify exact wait and retry entry points, progress proxies, safe worker identity, availability of structured counters without transcript content, and test seams. Include only directly relevant current session requirements and project evidence. No session files, private logs, live launches, host commands, changes or tests.
+
+## Budget and stop
+Use rg and small excerpts only (at most 40 lines per read, 500 lines total). No repeated broad reads. Stop at a sourced feasibility answer or four minutes. Report gaps explicitly. Return at most 700 words.
+
+## Handed to
+Executor for bounded factual tracing across runtime adapters; no single command proves these semantics. No policy decisions.
+
+---
+
+entry: 326
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Map the minimum-unit gate and its compatibility with partial execution and existing slicing policy
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which existing checks, contracts and records must be extended to enforce smallest independently verifiable tasks, cheap-first assignment and bounded reading without breaking partial delivery? Identify exact seams, not design or final wording.
+
+## Where to look
+Use focused searches only. Check current planning slicing and review duties, task parser and proof/boundary checks, dispatch packet and plan corrections after evidence, affected tests and templates, queued items and open or taken follow-ups on decomposition/context. Cover the project Pi setting scope and any existing tracked setting checks. Skip runtime monitoring already researched. No live actions, session files, settings changes, tests or edits.
+
+## Budget and stop
+Five minutes maximum. Limit to 600 lines of excerpts total in small reads. Stop once relevant seams and overlaps are mapped. Return under 900 words with references, not large extracts.
+
+## Handed to
+Ordinary executor for a cross-file inventory with no single command proof. Planner retains design decisions.
+
+---
+
+entry: 327
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 713993a7f
+summary: The launcher exposes only session status, cumulative usage/cost, timestamps, bounded wait, textual tail logs and owned pid checks; it exposes no compaction count or structured progress counter. A two-compaction-without-progress stop cannot be enforced from current telemetry; cancellation can use only owned references plus bounded positive end evidence.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+**Exact wait and retry entry points (observed).** `govkit/bin/lib/launch.mjs:480` `waitWorker` loops bounded Paseo `wait <ref> --timeout N --json` slices (`WAIT_SLICE_MS` 55s, capped under the 60s process limit) until non-timeout status (`idle`, `permission`, `error`, else `unknown`) or the timeout budget. `govkit/bin/lib/loop.mjs:155` `workerCheck` uses that path when the launcher declares `wait`, otherwise polls `workerState`; permission yields `waiting`, not a failed attempt. The loop settles attempts through `settleThroughHand` (`loop.mjs:183`) after the worker is idle/failed/unknown. Retry policy is `decideAttempt` (`loop-core.mjs:148`): stop on timeout, stop on identical `failureSignature` in the last two failed attempts, one retry, one escalation, then stop. `govkit/bin/lib/hand.mjs:147` `retryProblem` refuses retries whose pinned terms drifted or that would adopt edits outside the Write list.
+
+**Progress proxies and safe identity (observed).** `usageOf` (`launch.mjs:281`) reads only Paseo `inspect` structured fields `Model` and `LastUsage.{InputTokens,OutputTokens,CachedTokens}`; `workerStateOf` (`launch-core.mjs:51`) reads `Status`, `Archived` and `LastUsage.CostUsd`; `workerTimes` reads `CreatedAt`/`UpdatedAt`, documented as last change at the end of the last turn once idle. `lastWords` reads `paseo logs --filter text --tail N`. Worker identity is a session ref or a `pid:<pid>:<started>` ref; `refOwner` (`launch.mjs:242`) returns `owned` only when the pid is alive and its process start time matches, and only `owned` may authorize a signal. `ownSession` reads `PASEO_AGENT_ID`; hand labels record `govkit-hand=<id>`, `govkit-unit`, `govkit-plan`.
+
+**Compaction observation (inference from surfaces; no direct telemetry found).** No repository code reads a compaction count or structured turn-progress event, and `inspect` exposes no compaction field in current fixtures (`tests/govkit/launch.test.mjs:352`, `tests/govkit/launch-contract.test.mjs:29`). Cumulative token totals cannot distinguish compaction from ordinary turns, `UpdatedAt` is turn-end/idle oriented rather than an intra-turn progress signal, and tail logs are transcript content unsafe for records and not a dependable structured event. Therefore the existing launcher cannot reliably observe two compactions without progress. A safe fallback is bounded wait/timeout plus existing failure-signature and scope guards, not a claimed compaction detector; if no-progress enforcement is required, a new structured host signal is needed, and absence of telemetry must leave the guard unenforced rather than infer from prose or idle samples.
+
+**Unchanged retries and cancellation (observed).** Existing protection against unchanged retries is failure-signature equality in `decideAttempt` plus `retryProblem` pinned-term/outside-edit checks and duplicate-hand settlement (`loop-core.mjs:165`); I found no pre-dispatch "worktree unchanged since failed attempt" check. Cancellation surfaces are `stopSession` (`launch.mjs:363`, Paseo `stop` receipt only), `sessionOpen`/`sessionThere` (`launch.mjs:331`), `workerState`, and process liveness/start-time for pid refs. `handStop` (`hand.mjs:901`) stops then records failed. Current `stopSession` success is an interrupt receipt, not proof of turn termination; the plan (`plans/execution-cost-guard/plan.md:66`) already requires positive bounded host evidence beyond a receipt, generic lookup failure, isolated idle sample or loop exit. Any early stop must reuse `refOwner` before interrupt and the bounded confirmation path, retaining unresolved state when the host cannot confirm.
+
+Confidence: high for code surfaces; medium for host behavior because only fixtures were inspected. Limits: repository inspection only, no live launch/host commands/tests.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` — wait, state, usage, times, logs, stop/close, session checks, ref ownership; exists.
+- `govkit/bin/lib/launch-core.mjs` — operations contract and `workerStateOf`/`sessionOpenOf`; exists.
+- `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop-host.mjs` — worker check, settle, retry/escalation, stop/reload, record lock; exists.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs` — launch labels, wait/stop, retry boundary, result validation; exists.
+- `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/usage-core.mjs` — committed usage trailers and pricing, not live progress; exists.
+- `plans/execution-cost-guard/plan.md` — cancellation evidence and unchanged retry requirements; exists.
+- `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs`, `loop.test.mjs`, `loop-hand.test.mjs` — fake/sequenced Paseo fixtures and clock/slice seams; exists.
+
+## External sources
+none needed
+
+## What this changes
+Rules in no current-compaction-count guarantee without new host telemetry; rules out tail-log/idle-sample proxies as proof; confirms existing bounded wait, failure-signature and owned-ref seams for fallback and cancellation.
+
+## Not checked
+No live Paseo/host behavior, session files, private logs or tests were run per budget. Host `inspect` may expose other fields not used by repository adapters; unknown here.
+
+## Supersedes
+none
+
+---
+
+entry: 328
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 713993a7f
+summary: Mapped the seams for smallest verifiable tasks, cheap-first assignment and bounded reading across planning, task parsing, dispatch, corrections and tests.
+concerns: execution-cost-guard
+answers: 2
+outcome: answered
+
+## Answer
+Observation (high confidence, read-only survey):
+- Slicing is already required at the capability level: `capabilities/planning.md` R16 mandates independently verifiable tasks, a self-consistent `Write` list, expand-and-contract slicing, explicit `Profile`/`Write`/`Read`/`Verify`, and pinned terms. The concrete task template (`govkit/records/plan.md`) asks for paired outcome/test reasoning but no smallest-unit or task-size rule, and its Tests bullet only asks for the cheapest test.
+- Planning cards (`govkit/cards/planning.md` steps 16/19/20 `write-simple-tasks`/`write-tasks`) delegate task shape to the template; `govkit/cards/plan-review.md` `check-tasks` only asks whether tasks carry the whole meaning and nothing more. `govkit/records/plan-ledger.md`'s review instruction adds only scenario coverage, one named proof per task, and `Where: here` being bounded. No check asks for minimal decomposition, cheap-first ordering, or a bounded `Read` set.
+- The parser/checker seam is `govkit/bin/lib/plan.mjs`: `parseTask`/`TASK_LABEL` (~534-605) parses `Write`/`Read`/`Verify`/`Profile`; `taskBoundaryProblems` (~796-824) checks exact paths, duplicates, Write/Read overlap, folder overlap and step containment, but does not bound `Read` count/size or task scope. `unifiedTaskProblems` (~839-856) checks only proof shape. The legacy `atomicTaskProblems` (~825-837) still enforces `Mechanical: eligible` -> `cheap-executor` + worker + one command, but only for legacy/atomic-1 plans. `checkPlan` (~860-1010) runs these; no minimality or bounded-read check exists.
+- Cheap-first assignment has two live layers: `govkit/bin/lib/allocation-core.mjs` (`parseWorkersSection`, `workerKind`, `checkWorkers`) validates the protected `Workers` table: default `executor`, `cheap-executor` only for `mechanical` + `command`, exceptions and non-separability grounds, one-to-one task scope/key mapping; `plan.mjs` calls it only when a `Workers` section is present (~950). `govkit/records/plan.md` does not yet contain the `Workers` section (the current plan adds it). `hand-core.mjs` resolves profiles via task `Profile:`; `atomicTaskProblems` is the only existing parser-level cheap-first gate.
+- Dispatch packet seam: `govkit/bin/lib/hand-core.mjs` `tasksPacket` (~99-158) pins one task at a time (refuses batches and mixed profiles), includes the single `Task` block, pinned terms (`Command`, `Expected`, `Write`, `Read`, `Actions`), meaning rows/parts, tests/docs, review notes and linked correction lines; it does not bound `Read` or forbid reading outside `Read`. `loopPacket` (~185-206) is minimal (no plan/ledger/conversation) and bounds only failure/diff/corrections (`LOOP_MAX=4000`, corrections 2000), still only lists `Read` without limiting use. `pinnedProblemOf` (~363-390) and `unsafeScope` (~228-240) verify Write boundary, HEAD, proof fields and Write/Read overlap, not task size or read scope.
+- Corrections after evidence: `govkit/bin/lib/action-core.mjs` `taskTermsOf`/`taskTermsChanged` (~127-135) compare pinned assignment plus `proofText`, `realizes`, `steps`, `where`, `profile`; `action.mjs` `corrected`/`delivery corrected` and `deliver.mjs`/`deliver-core.mjs` repair freshness, `pendingSelection`, `repairTasksFromPlan`, `repairEntryGenuine` drive partial delivery. Any new task term (max reads, required split) must enter `assignmentOf`, `taskTermsOf` and `pinnedProblemOf`, or corrections and partial delivery silently diverge. Partial delivery itself is per-task evidence driven (`deliver-core.mjs` ~166-225), not whole-plan completion.
+- Bounded reading exists only for planner pre-research: `govkit/bin/lib/config.mjs` (`planning.read_limit`, default 3, validated lines 96-100), rendered by `models-core.mjs` `readingLimitText`/`models.mjs` `readingLimitLine`, tested in `tests/govkit/models.test.mjs:253-267`. It is informational, not enforced on tool reads or worker task `Read` lists.
+- Project Pi settings: `.pi/settings.json` is tracked and sets provider/model/thinking/tools (`openai-codex`, `gpt-6.1-sol`), but govkit reads model/profile choices only from `govkit.yaml` (`config.mjs` TOP keys) and host/provider `pi` defaults; no tracked check validates `.pi/settings.json` content. Launch tests only assert caller workspace/session/pi settings are not forwarded (`tests/govkit/launch.test.mjs:273-280`, `launch-contract.test.mjs:119`). So project Pi settings are a surface for Pi defaults, not a kit check seam.
+- Follow-up overlap on records branch: `decompose-multi-guard-tasks-into-smalles-...` is `taken` (unified-execution-loop); `revisit-task-model-assignment-and-use-of-20261214` and `revisit-when-task-work-actually-needs-th-20261214` are `taken` (execution-cost-guard); `a-planner-reads-only-a-very-small-amount-...` is `taken` (work-has-one-place-and-owner); `a-later-item-on-model-selection-and-context...` is `open` for `execution` (broad criteria for planner context vs worker and model roles); `tasks-are-decomposed-into-short-sub-step-...` is `dropped` (record style delivered).
+
+Inference (medium confidence): the least-risky seams are (1) `plan.mjs` task checks and `assignmentOf` for minimality/bounded-read/pinned terms, (2) `allocation-core.mjs`/`Workers` template for cheap-first assignment, (3) `hand-core.mjs` packet builders plus `taskTermsOf`/`pinnedProblemOf` to propagate terms into dispatch/corrections, and (4) planning/plan-review cards and templates for author/reviewer duties. All are additive to per-task delivery; none requires changing the per-task evidence queue.
+
+## Repository surfaces
+- `capabilities/planning.md` R16 and `govkit/standards/refactoring.md` — slicing/decomposition requirements; exists.
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md` — author/reviewer duties and task template; exist (no minimality/bounded-read/cheap-first wording).
+- `govkit/bin/lib/plan.mjs` (`parseTask`, `taskBoundaryProblems`, `unifiedTaskProblems`, `atomicTaskProblems`, `checkPlan`) — parser and proof/boundary checks; exists.
+- `govkit/bin/lib/allocation-core.mjs` — Workers rows, cheap-executor eligibility, exception checks; exists, `Workers` template not yet in `govkit/records/plan.md`.
+- `govkit/bin/lib/hand-core.mjs` (`tasksPacket`, `loopPacket`, `pinnedProblemOf`, `unsafeScope`) — dispatch packet, pinned terms, bounded retry text; exists, no bounded reading.
+- `govkit/bin/lib/action-core.mjs` (`taskTermsOf`, `taskTermsChanged`), `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs` — corrections after evidence and partial-delivery selection; exist.
+- `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs` — `planning.read_limit`; exists but only textual advice, not enforced on workers.
+- `.pi/settings.json` — tracked project Pi defaults; exists, unused by govkit model resolution and unchecked.
+- `tests/govkit/plan.test.mjs`, `tests/govkit/allocation.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/deliver*.test.mjs`, `tests/govkit/models.test.mjs` — affected test seams; exist.
+- Records branch `follow-ups/decompose-multi-guard-tasks-into-smalles-20261214.md` (taken), `revisit-task-model-assignment-and-use-of-20261214.md` (taken), `revisit-when-task-work-actually-needs-th-20261214.md` (taken), `a-planner-reads-only-a-very-small-amount-20261208.md` (taken), `a-later-item-on-model-selection-and-context...` (open), `tasks-are-decomposed-into-short-sub-step-20261205.md` (dropped).
+
+## External sources
+none needed.
+
+## What this changes
+Rules in: any design must extend parser/boundary checks, assignment pinning, Workers/allocation validation, dispatch/correction term comparison, templates/cards and focused tests. Rules out: relying on existing R16 prose alone or on `planning.read_limit` as enforcement; assuming `.pi/settings.json` is checked or read by govkit; treating partial delivery as whole-plan gated.
+
+## Not checked
+Runtime monitoring (excluded by the request); full plan-branch queued items beyond records-branch follow-ups and open plan titles; all test files in full; no live actions or edits/tests run. Limit: 600-line excerpt budget partly used on focused reads.
+
+## Supersedes
+none
+
+---
+
+entry: 329
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: The failed attempts expose completed compaction events, not a durable event count; distinguish the project setting from runtime detection.
+concerns: execution-cost-guard
+
+## Question
+Can I truthfully promise progress checks on this host after the owner approved a higher threshold? Planner judgment on the actual failed hands and the scope of that approval.
+
+## What was read
+`plans/execution-cost-guard/ledger.md` entry 5, `govkit/bin/lib/plan.mjs` step advisory, `.pi/settings.json`, local Pi compaction and settings references, model listing and compaction override only. Compared aggregate automatic compaction counts from Pi with filtered structured Paseo logs for both failed task 2 references (last 500 entries), plus inspect field names. No transcript retained.
+
+## Answer
+High confidence for these attempts: 126 and 317 events include 5 and 15 automatic completions respectively, each paired with loading. Count only completed events, never sum overlapping tails. No stable compaction ID: require a known complete prefix or reliable cursor and report gaps as unknown. Pi DeepSeek Flash has 1M context, 880k reserve and 20k retention; project override 800k/40k would target 200k/40k for that model, not change global settings or enforce a task budget.
