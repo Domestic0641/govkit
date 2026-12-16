@@ -26121,3 +26121,114 @@ None needed. The packet restricts evidence to local repository and records; no e
 ## Supersedes
 
 None.
+
+---
+
+entry: 321
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Locate pre-task approval and cancellation boundaries for the worker guard
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which repository surfaces and existing evidence determine where to bind a pre-task worker allocation to actual launches and fence cancellation through confirmed inactivity? This decides the protected allocation format and host verification boundary, especially when approval precedes tasks.
+
+## Where to look
+Use records:items/execution-cost-guard.md and report #320 as baseline, not a repeat. Trace missing seams: approval order on each path, fingerprints and revisions, research unit identity, retry and launcher paths, stop races, durable state, available host inactivity signals and tests. Locate actual seven-of-eight incident evidence and conflicting kit or project instructions (exact lines); name affected files and related queued work. Briefly check established practice via one or two public primary sources on scoped authorization and cancellation confirmation (no project details). No host actions, live launches, changes or tests.
+
+## Budget and stop
+At most 12 minutes, focused searches and excerpts, stop when the binding and verification points and limits are established. Return compact facts with citations, not final wording.
+
+## Handed to
+Research worker on the ordinary executor for a cross-file factual inventory without a command proof; planner retains design judgments.
+
+---
+
+entry: 322
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Bind authorization where a concrete worker is resolved and bound to an existing durable launch and cancellation fence; plan approval alone cannot bind post-approval task choices.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+### Observation: the approval point precedes and excludes the worker allocation
+
+- **The plan approval covers the Meaning, which ends before `## Tasks`.** `meaningOf` takes the text from `Items:` to the Tasks heading; `approvedOf` removes the Review, Why, ratings and implementation listings; `approvedMeaning` compares that projection with the newest approval or wording-only revision (`govkit/bin/lib/plan.mjs:49-51,463-471`; `govkit/bin/lib/plan-state.mjs:364-377`). A `plan written`/approval fingerprint likewise fingerprints the approved Meaning and the rating lines, not the task blocks or their worker choices (`govkit/bin/lib/action.mjs:1264-1277`). `planHow`, which builds the plan ask, shows the executive summary, change map, alternatives, risks and ratings; it does not show tasks or a worker mix (`govkit/bin/lib/plan.mjs:1023-1027`; `govkit/bin/lib/action-core.mjs:319-326`). Therefore the existing plan approval occurs, or can occur, before task assignment and the owner is not shown the assignment in that approval.
+- **Tasks can then be written and corrected under the approved Meaning without another owner ask.** `plan written` writes tasks after the Meaning, and after plan review a tasks-only correction uses `corrected` without approval when `taskTermsChanged` is false (`govkit/bin/lib/action.mjs:918-979`; `govkit/bin/lib/action-core.mjs:129-133`). `taskTermsOf` includes the task profile, but the owner's approval is still only the unrelated Meaning. A protected allocation cannot be inferred from "the plan was approved"; it needs either an owner-approved allocation attached to the concrete work or a launch-time proof that the resolved allocation falls inside an already approved allocation, with changes reopening that decision.
+- **What is pinned at dispatch is the task criteria, not the worker choice.** `assignmentOf` contains task number, title, write/read paths, mechanical/verify/proof, and actions, but not profile, provider, model or effort (`govkit/bin/lib/plan.mjs:563-577`). The hand record separately stores the resolved role (`govkit/bin/lib/hand.mjs:428-430`), and `pinnedProblemOf` compares the committed task terms and file snapshot, not a requested allocation against an authorization (`govkit/bin/lib/hand-core.mjs:355-380`). The retry/return boundary can tell which criteria were pinned; it does not decide whether launching that worker was authorized.
+
+### Observation: the enforceable launch seam and its current callers
+
+- **Every governed worker launch passes through `startWorker`, after `resolveRole`.** Ordinary task/research hand-over resolves the role at `govkit/bin/lib/hand.mjs:376-382`, refuses the hand if the model is absent, and launches at `:437` with the resolved provider, model and thinking. The planner path resolves and launches similarly at `:499-515`; the loop's ordinary dispatch reaches the same task hand path with its attempt profile at `:376-382` and `:437`. `resolveRole` reads kit/host/project/change/hand-over choices with narrowest winning and no substitution when a chosen model is unavailable (`govkit/bin/lib/models-core.mjs:14`; `govkit/bin/lib/models.mjs`; requirement in `capabilities/model-selection.md:5-45`). The guard belongs after final resolution at the common launch seam, not only in plan validation: a change-level or hand-over override must not escape it, and an actual provider/model/effort request must be compared, not merely the profile label.
+- **Resolved options can be presenter-level and can replace the task's stated profile.** `--provider`, `--model` and `--thinking` form the hand-over choice (`govkit/bin/lib/hand.mjs:376-382,499-501`). The profile is one named mapping in `govkit/config/model-roles.yaml:8-29`; a task may name another profile, and only mechanically eligible tasks are constrained to `cheap-executor` (`govkit/bin/lib/plan.mjs:579-604`; baseline report #320). Thus checking the task line alone misses the actual requested model, and checking only a model name misses provider and effort.
+- **There are retry and escalation launches, but no kit-side model fallback after resolution.** The loop retries once and may escalate once through `escalateProfile`, which maps only `cheap-executor` to `executor` (`govkit/bin/lib/loop-core.mjs:146-158`; `govkit/bin/lib/models-core.mjs:7-10`). An ordinary re-hand resolves afresh and can launch a different role. An unavailable chosen model refuses rather than substituting. However, the launcher invokes the host, and the kit cannot observe a provider or host-side automatic retry/fallback inside the launched session. The launch record records the requested role, not what the provider later serves (`govkit/bin/lib/hand.mjs:428-437`). The follow-up's failed fallback/startup case (`records:follow-ups/require-owner-approval-before-handing-wo-20261212.md`) therefore needs both: refusal before requesting a higher resolved worker, and a stated host boundary that only launch-time requests are guaranteed, not provider-side substitution.
+- **Research has no task number or task-allocation check.** The research packet is selected by questions, not a task, and the ordinary hand resolves its worker role independently of the planner (`govkit/bin/lib/hand.mjs:376-382`; baseline report #320). Its authorization identity therefore has to bind the specific research work (the pinned question(s)/unit/plan and its allocation), not task numbers. Reusing a task approval for adjacent research would violate the item's separate-work scope.
+
+### Observation: cancellation currently requests interruption and blocks future loop dispatch, but does not establish inactivity
+
+- **Hand cancellation interrupts and records failure, but succeeds without proving absence.** `handStop` requires an existing worker reference; if state is `launching` or no reference was stored it refuses and changes nothing (`govkit/bin/lib/hand.mjs:900-907`). With a reference it calls `stopSession`, reads `workerState` once, records the hand failed and removes wake-ups, but leaves the session open (`govkit/bin/lib/hand.mjs:909-920`). `stopSession` is only the launcher's `stop` request and returns `{ok: true}` on acknowledgement; it neither polls nor closes (`govkit/bin/lib/launch.mjs:361-370`). `workerState` can return `running`, `idle`, `gone` or `unknown` (`govkit/bin/lib/launch.mjs:251-267`), and `sessionOpen` separately returns `open`, `closed`, `gone` or `unknown` (`:333-349`). An interrupt acknowledgement or `idle` is not confirmed inactivity; `unknown` explicitly must not be reported stopped.
+- **Loop cancellation is durable for future dispatch, not cancellation of the active worker.** `stopLoopHost` sends a host stop request (`govkit/bin/lib/loop-host.mjs:61-66`); the loop tests prove a stop written while a step is out, during proof, or at the last read before dispatch prevents the next launch (`tests/govkit/loop.test.mjs:674,757,776,789`). A stopped run is recorded blocked, but the test at `:674` asserts only that task 2 is never dispatched; it does not assert task 1's worker stopped. That matches the item's observed failure: stopping the loop left a worker running.
+- **The launch/stop race needs a durable fence on the hand path too.** The loop already checks the durable stop after reading its record; an ordinary `hand stop` can only act after a worker reference exists. The worker launch is written as `launching` before `startWorker` and receives a reference afterwards (`govkit/bin/lib/hand.mjs:428-437,518-524`). A cancel arriving in that window can leave a worker that cannot be stopped by reference, and the command explicitly says to look in the session host and settle it with `hand wait`. Binding cancellation to the launch requires a durable per-work cancellation marker checked before the host start and again before publishing the reference, plus reconciliation that treats an uncertain start as unresolved. This is an inference from the recorded launch states and the hand-stop refusal, not a currently implemented fence.
+- **The host verification boundary is the launcher's observation, not a provider guarantee.** For a process worker, a live-checked PID can establish gone (`workerState`); for a host worker the kit can use host `inspect`/session state (`workerState`, `sessionOpen`) and can close a session through `closeSession`, which archives with force (`govkit/bin/lib/launch.mjs:352-359`). The kit has no evidence for provider queues, tool subprocesses, or a session it never received a reference for. Confirmed stopped should require repeated or terminal host evidence for each identified worker (gone/closed with no live process/session); unsupported close/stop, unreadable inspect, `unknown`, an absent reference, or an unsettled launch remains unresolved with the session/work named and a manual check. No current command waits for that condition.
+
+### Observation: incident and instruction conflicts
+
+- **The seven-of-eight evidence is real and visible in history.** At `f4d9192c2`, `plans/slim-ceremony-and-triage/plan.md` has eight tasks; seven carry `Profile: strong-architect` (tasks at lines 295, 318, 349, 370, 391, 404, 415) and one carries `Profile: executor` (line 330). The plan approval commit `6e9e37ba3` adds only the ledger entry. The approval machinery covers the Meaning, not the task profile lines (above), so the blanket seven-task assignment was not part of what that approval showed or bound. The related follow-up records a separate `delivery-convergence` incident: a normal-planner regression batch hit a usage limit, a fallback failed at startup, and the planner used strong-architect without asking (`records:follow-ups/require-owner-approval-before-handing-wo-20261212.md`). Both are consistent with the item's two gaps: no disclosed/bound worker allocation, and cancellation not accounting for active work.
+- **Kit guidance currently encourages the class of assignment the item would fence.** `AGENTS.md:36-40` says to delegate inventories and mechanical work to the cheapest capable profile, but also "Use strong architect for judgment, recommendations and final wording" and to name it on `Profile:` for cards, rules, documents or final wording. `govkit/bin/lib/plan.mjs` accepts any known profile with a reason for non-mechanical tasks. That broad "judgment" and "final wording" wording conflicts with treating every stronger worker as needing a specific unresolved decision, why the cheaper worker cannot do it, and why the work cannot be separated. The new requirement's exception rule (`records:items/execution-cost-guard.md`) is the narrower policy; project guidance will need reconciling if implemented, not silently used as authorization.
+
+### Inference: where the binding should live
+
+The protected object is not the plan text alone but a **scoped worker allocation record** tied to one piece of work (plan/change plus task number or research question, and ideally plan commit/task hash) and containing the permitted worker tier/profile and the exact permitted provider/model/effort bounds, or an explicit owner exception with its words and scope. Approval must show the closed allocation summary the owner saw. A launch check at the common `startWorker` boundary then compares the final resolved tuple (profile, provider, model, effort) and purpose against that allocation; failure writes no launch/model request. Re-hand, retry and escalation each obtain a fresh checked authorization for their actual work and tuple; an earlier task approval cannot authorize another unit, another tuple, or a fallback. Cancellation is a separate durable fence keyed to the same work identity: it blocks all new checked starts, then interrupts every active worker that can be identified and reports confirmed inactivity only from terminal host evidence, otherwise unresolved workers and how to check them.
+
+## Repository surfaces
+
+- `records:items/execution-cost-guard.md` — baseline item: worker mix, exception scope, unauthorized launch blocking, cancellation confirmation, and exclusions; `exists`, baseline not repeated.
+- `records:research.md` entry #320 — baseline map of current model/profile/resolution/approval/cancellation behaviour; `exists`.
+- `records:follow-ups/require-owner-approval-before-handing-wo-20261212.md` — incident evidence and scope for retry/fallback checks; `exists`, taken up by this item.
+- `plans/slim-ceremony-and-triage/plan.md` at `f4d9192c2` — seven strong-architect and one executor task assignment; approval commit `6e9e37ba3`; `exists` in history.
+- `govkit/bin/lib/plan.mjs` — Meaning scope (`meaningOf`, `approvedOf`), task/profile parsing and validation, `assignmentOf`, plan ask rendering; `exists`; allocation/worker-mix ask and profile-to-approval binding are `missing`.
+- `govkit/bin/lib/plan-state.mjs` and `govkit/bin/lib/action.mjs`, `action-core.mjs` — approval commit/comparison, meaning fingerprint/check gate, route and tasks-only correction; `exists`; worker allocation is not part of the approved fingerprint.
+- `govkit/bin/lib/hand.mjs`, `hand-core.mjs`, `hand.mjs:900-920` — hand resolution, launch record/pins, return checks and stop; `exists`; no pre-launch allocation check, no durable hand cancellation fence, no wait for inactivity.
+- `govkit/bin/lib/launch.mjs` — `resolveRole` caller support, `startWorker`, `workerState`, `sessionOpen`, `closeSession`, `stopSession`; `exists`; host observation vocabulary is present but not used to confirm cancellation.
+- `govkit/bin/lib/loop-core.mjs`, `loop-host.mjs`, `models-core.mjs` — durable loop stop, retry/escalation policy, profile mapping; `exists`; loop stop does not stop an active worker.
+- `govkit/bin/lib/models.mjs`, `models-core.mjs`, `profiles.mjs`, `govkit/config/model-roles.yaml`, `govkit.yaml`, `capabilities/model-selection.md` — five-level choice, six profiles, defaults and requirements; `exists`; profiles are policy/selection, not the proposed launch authorization.
+- `AGENTS.md:36-40`, `govkit/cards/planning.md`, `govkit/rules/` — cheapest-capable guidance plus broad strong-architect instructions; `exists` but conflicts in scope with the item's exception test.
+- `tests/govkit/hand-return.test.mjs:136-160` — stop records failure/removes wake-ups/leaves session open; `tests/govkit/launch.test.mjs:463` — stop interrupts and leaves open; `tests/govkit/loop.test.mjs:130-158,338,674,757-810` — retry/escalation and future-dispatch fences; `exists`; no test of approval/launch tuple binding or confirmed worker inactivity.
+- Related queued work: the two other taken-up follow-ups named in the item, `revisit-task-model-assignment-and-use-of-20261214` and `revisit-when-task-work-actually-needs-th-20261214`, and report #320; they concern task model assignment and when task work needs a stronger profile. The item explicitly excludes planner/reviewer rating changes, provider switching, spending caps, resuming the suspended change, host-software changes, and control over sessions outside the kit.
+
+## External sources
+
+- RFC 8707, *Resource Indicators for OAuth 2.0* (Campbell et al., June 2020), https://www.rfc-editor.org/rfc/rfc8707 — an authorization server binds issued tokens to a requested resource/audience, and the resource server must validate audience; the source supports the general design point that authorization must name the protected resource and issuance must be paired with receiver-side checking. It does not prescribe this repository's record format.
+- Microsoft Learn, *Cancellation in Managed Threads* (current .NET documentation), https://learn.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads — the cancellation token model is cooperative: a requester signals cancellation over time rather than assuming the operation has already stopped; supports distinguishing a stop request from observed termination. It does not prescribe this repository's host API.
+- No project details were sent to either source; these are practice checks, not authority for the item.
+
+## What this changes
+
+- Rules out treating plan approval or the approved Meaning fingerprint as the worker allocation authorization, and rules out using only the task `Profile:` label as the check: task choices are after the Meaning and the actual launch tuple includes provider, model and effort from later resolution levels.
+- Rules in a committed or otherwise durable, owner-visible allocation bound to concrete work and the actual launch check; retries, escalation and any fallback request need their own checked authorization, and research has its own work identity.
+- Rules out claiming `handStop`, loop stop, `stopSession` acknowledgement, an open session, or `workerState: idle` as confirmed inactivity. Confirmation needs terminal host evidence per identified worker; unsupported or unreadable states remain unresolved.
+- Rules in a durable cancellation fence for ordinary hand launches as well as the loop, including the launching/no-reference race, and a report format that names unresolved workers rather than reporting cancellation success.
+
+## Not checked
+
+- No host actions, live launches, tests or changes were run, per packet. Host-specific Paseo/provider behaviour (automatic retries, fallback inside a running session, provider-side queued work, session descendants) was not probed; only the repository's launcher contract and recorded states were read. The exact implementation of host inactivity polling remains a design choice. The seven-of-eight historical plan was inspected from the named commit; whether the owner saw the tasks in a different view is not established beyond the approval-rendering code. Cost accounting was left to report #320 and not redone.
+
+## Supersedes
+
+none
