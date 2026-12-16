@@ -1,0 +1,7 @@
+# The owner's model choices for the change evidence-reuse (govkit models set). Each role's entry is replaced whole.
+planner:
+  provider: "openai-codex"
+  model: "gpt-6.2-sol"
+  thinking: "medium"
+  profile: "strong-planner"
+  owner: "continue w 6.2 medium."
