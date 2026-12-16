@@ -26931,3 +26931,122 @@ No tests, reproduction, launches, edits, commits or host calls were run (read-on
 
 ## Supersedes
 none
+
+---
+
+entry: 338
+kind: question
+record: research
+action: planning
+route: corrected
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 667875bca
+summary: Design the smallest repair that proves actual shared-file restart and recheck
+concerns: evidence-reuse
+status: open
+
+## Question
+After delivery review found 13 gaps, the owner answered “Yes” to “narrowing the design first”: prove the real three-file restart and failing-proof cases through public commands and use them to find the smallest correction preserving approved behavior. Which executable fixture would actually distinguish the current code from the intended result, and which mechanisms can be removed rather than patched piecemeal? Recommend a single bounded correction, or say if no safe simplification fits approved Meaning.
+
+## Where to look
+Start at plans/evidence-reuse/ledger.md delivery review entry 7, approved plan and #331/#333/#336/#337. Trace the actual filed hand → committed older task → re-review → later verified task edits all three shared files → clean reload → partial check reruns affected proof → failure refuses delivery, with a passing control. Specify real public entry points and how to count command runs. Compare keeping a minimal ordered receipt chain with any simpler use of existing commit/snapshot and delivery state (no automatic rollback, no bypass). Consider a strict independent coverage gate for the actual final candidate and no overlap requirements on disjoint work. Account for every finding, mapping it to a mechanism to remove or a bounded fix and cheapest faithful proof; flag any scope or task Write-list mismatch explicitly. Read only; no tests, commits, host calls or changes.
+
+## Budget and stop
+Up to 15 minutes; stop when the fixture and smallest safe correction are clear, or when an unresolved fact or choice needs the planner or owner.
+
+## Handed to
+Research worker for cross-gate trace and test design before any repair or settlement.
+
+---
+
+entry: 339
+kind: report
+record: research
+action: planning
+route: corrected
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 6a0576d00
+summary: A public three-file restart fixture needs failing/negative controls to distinguish current code; a single overlap-scoped correction in one pure owner, valid on the actual merged candidate, is the smallest safe direction and requires task re-slicing
+concerns: evidence-reuse
+answers: 1
+outcome: answered
+
+## Answer
+
+**Observation (high confidence), from source at 6a0576d00 and ledger entry 7 (read only; no tests run):** the inherited fixture does not exercise the approved case. `tests/govkit/overlap-restart.test.mjs` uses `TASK(n, file)` with tasks 1, 2 and 3 writing `shared/one.txt`, `shared/two.txt` and `shared/three.txt` respectively, so no later task edits an earlier task's file. Its `reviewAfter` runs after both later tasks, its proofs are `test -f`, there is no failing earlier proof, no run counter, no proof-path-only overlap, and no changed assignment at both gates. A happy-path three-file fixture alone would likely pass current code for the simple Write-overlap case (inference from `verified-edits.mjs` and `deliver.mjs`), so it does not distinguish current code from intended code unless it also carries the negative/failing controls below.
+
+### The executable fixture that would distinguish current code
+
+Use the existing public route/loop surface, not private helpers: `start`/`route` from `govkit/bin/lib/action.mjs`; `engine`, `progress`, `executionPolicy`, `executionHost`, `pendingQueue`, `loopTasks` from `loop.mjs`; `fileStore` from `loop-host.mjs`; `deliverCheck`, `overlapHistory`, `coverageTasks`, `reviewedPlan` from `deliver.mjs`/`plan-state.mjs`; and the public route helpers in `tests/govkit/flow.mjs` (`passDeliveryReview`, `readyCompletion`, `accept`). Keep the fake external worker only; all proof commands are real shell commands.
+
+Build one fixture with two tasks sharing `shared/` and two proof commands in task 1's Proof line (or task 1 checking all three files and an earlier proof path):
+
+1. Seed a plan with task 1 writing `shared/a.txt`, `shared/b.txt`, `shared/c.txt` and proving invariants over all three, plus a proof over `tests/a.txt` if the proof-path-only case is included. Complete task 1 through the public execute route and commit it as the older receipt-free anchor.
+2. Commit an independent plan review (re-review) after task 1, before the later task, so task 1's evidence precedes the review base.
+3. Run task 2 through the real loop (`engine`/`progress`) with a fake worker; when dispatched, write all three shared files inside task 2's Write scope, return a real worker result, and let the loop run task 2's proof, write the kit receipt, and file the evidence. Take the public execute `delivered` route to commit the batch. This is the actual filed hand -> committed older task -> re-review -> later verified task edits all three shared files chain.
+4. Prove command counts without changing candidate bytes: each Proof command begins with `printf x >> <absolute-counter-file-outside-repo>; ...`. Put counters under the test's scratch temp directory, not inside the repository, so they are neither in the overlap fingerprint nor in any Write boundary. Count with `filesize`/line count before and after each public call. Also record fake-worker `run` calls to prove implementation was not redispatched.
+5. Clean reload (remove `.govkit/hand` and drafts), then assert: `overlapHistory(...).ok === true`; implementation is `[1, 2]`; `coverageTasks` is `[1, 2]` (and includes task 1 in the proof-path-only variant); `pendingQueue` and `loopTasks` are empty; no new worker launch occurred.
+6. Call `deliverCheck` with a partial request `tasks: [2]`, `project: false` and no prior. Assert the selected tasks include task 1, both counters increase by one, and the result has current overlap keys for `[1, 2]`. Call it again with that exact result as `prior`; assert both counters are unchanged (reuse). Commit a default-branch move and call again with the same prior; assert the overlap keys are stale and both counters increase again.
+7. Failing control: after the later verified edit, make a file task 1 proves violate task 1's proof while task 2's own proof passes. `deliverCheck` with `tasks: [2]` must still select and run task 1's proof, its counter must increase, its verdict must be failed, and the public delivery-review/completion route must refuse before advance. Do the same with a passing control where both proofs pass and delivery advances.
+8. Negative controls in the same test file (each isolated in its own scratch repo and asserted separately): (a) add an unexplained same-path commit with no receipt lines and assert start and delivery both refuse; (b) write a draft evidence entry saying task done after a refused receipt/drift and assert `pendingQueue` still lists the task; (c) stage a mutation between draft receipt validation and commit and assert the route refuses; (d) run a correction that produces a second genuine verified attempt for the same task number and assert filing/reload preserves both attempts; (e) run a disjoint task/launcher update and assert ordinary disjoint reuse and delivery still work; (f) retry a failed attempt after an intervening same-Write edit and assert the loop blocks instead of sealing it in the receipt; (g) present a newer failing prior and a newer unreadable delivery review and assert no older pass is selected; (h) move the default branch before the recorded check so the merged tree differs from the tested tip and assert completion refuses until rechecked on the merged candidate; (i) use an observation proof with no current review and assert completion refuses, with a current review as control.
+
+This fixture would fail current code on the missing negative controls and counts (F1-F11 below), while the happy/failing three-file path is the approved regression scenario that current tests do not actually exercise. Because the task says read only, I did not run it; the expected red/green outcomes are inferred from source.
+
+### Simpler mechanisms and what can be removed
+
+**Observation (high confidence):** the current correction mixes a pure receipt decision, a global whole-tree receipt chain, existing Git/snapshot attribution, and several fallback paths in adapters. The approved Meaning still requires a kit-written receipt with assignment, before/after fingerprints, boundary confirmation and proof verdict, so deleting receipts or relying only on `deliveredTasks`/commit trees would not preserve approved Meaning: existing evidence entries have no before/after tree or assignment digest, and `laterTaskFiles` decides only by current Write-path membership and never certifies proof. Keep the receipt record, but remove these broader mechanisms:
+
+- **Remove the global all-task strict chain as the gate for every receipt task.** `overlapHistory`/`decideVerifiedReuse` currently puts every receipt task and every old anchor on one chain from one batch start to the candidate, and `affected` starts from every receipt-line task. This blocks disjoint work (F5) and is why a newer unrelated receipt cannot be filed. Keep the ordered receipt links per overlapping component (or per attempt covering the relevant paths), and leave disjoint tasks to the existing `deliveredTasks`/`laterTaskFiles` rules. Whole-tree strict fingerprints can remain the proof input identity, but implementation-retention decisions must be scoped to paths that overlap (`Write` plus non-observation proof paths, not just `Write`).
+- **Remove task-number uniqueness as the link identity.** Key each verified link by the receipt/hand/evidence-entry identity (or an explicit attempt id) and keep per-task latest-outcome freshness separate. This lets corrections remain distinct genuine attempts instead of rejecting a second claim for the same task number (F4).
+- **Remove adapter-side duplicate receipt parsing and overlap logic.** `writesOverlap` exists in both `verified-edits.mjs` and `deliver.mjs`; receipt-line extraction/multiplicity exists in `hand.mjs`, `action.mjs` and `deliver.mjs`; `affected` is recomputed independently in the Git adapter. Make `verified-edits.mjs` the one pure owner of receipt validation, line/multiplicity policy, overlap relation and affected/required-proof results; adapters only read Git and pass facts. Delete the fail-open `affected.length > 0 || batches.length > 0` fallback and the empty-affected fallback rather than patching each caller (F1, F12).
+- **Remove draft prose as a fallback for refused committed overlap.** In `pendingQueue`/`pendingTaskList`/`pendingSelection`, committed overlap refusal must win over a done draft for the affected task; keep draft skipping only for ordinary current-run evidence with no committed overlap refusal. Do not let `draftOverlapHistory` inherit unrelated base problems as a global blocker for unrelated receipts (F2, F5).
+- **Remove search-past-newer-result selection.** `proofPrior` must use the newest matching result and require all expected command results to be current and passing; `checkFor` must inspect the newest delivery-review entry even when unreadable rather than `.find(Boolean)` an older one. No fallback to an older pass (F8).
+- **Remove the hardcoded `reviewCurrent: true`/default true.** `proofCoverage` already defaults false; callers must compute and pass the explicit current-review judgment for observation proofs, not set it to true (F10).
+- **Remove validation-before-staging as the only receipt gate and fix the retry baseline gap with snapshots already taken.** Validate the actual staged index immediately after `git add -A` before commit (F3); on retry, compare the snapshot at the end of the failed attempt with the snapshot at the start of the next attempt and stop on intervening drift, while retaining the task's first baseline for the receipt chain (F7).
+- **Keep the strict independent final-candidate gate, but point it at the actual merged tree.** `complete.mjs` must compute the overlap readiness candidate from `buildMerge`'s merged tree/code (`m.tree`/merged code), not merely the change branch tip re-fingerprinted before advance (F9). No project-check callback may substitute for this gate, unchanged.
+
+### Single bounded correction recommendation
+
+**Inference (high confidence): do not patch the 13 findings independently.** There is a single bounded correction direction that preserves approved Meaning: replace the global receipt-chain gate with an overlap-scoped receipt decision owned by one pure module, make the Git adapter a thin history reader that uses the actual committed snapshots, keep per-attempt identities, make all delivery/restart gates fail closed on unexplained overlap without touching disjoint reuse, and enforce current proof coverage on the actual merged candidate. Add the executable fixture above. This is smaller than the current 1,820 added lines because it deletes the duplicate overlap/affected logic, the global all-task chain constraints and the draft/pre-pass fallbacks rather than adding more special cases; it keeps the approved receipt fields, strict fingerprint, no rollback, no bypass and current delivery gates.
+
+**Scope and task Write-list mismatch (explicit):** this correction cannot be carried safely under the existing task Write lists. The pure owner `govkit/bin/lib/verified-edits.mjs` is writable only by task 1, while findings 3-4, 6, 8 and 12 require changing it together with `deliver.mjs` (tasks 2/3/4), `deliver-core.mjs` (task 3 only), `action.mjs` (task 4 only), `complete.mjs`/`complete-core.mjs` (task 3 only), and `loop.mjs`/`loop-core.mjs`/`hand.mjs`/`hand-core.mjs` (task 2 only). In particular finding 2 requires `deliver-core.mjs:pendingSelection` plus `deliver.mjs`, crossing tasks 3 and 4; finding 1 spans `action.mjs` (task 4) and `deliver.mjs`; and a one-owner rewrite spans all four tasks. Also, no task Write list covers `tests/govkit/hand-shared.mjs` (if per-case cleanup or fixture helpers need changing) or `tests/govkit/flow.mjs`. Planner should amend/re-slice tasks with one correction task (or explicit cross-task Write lists) and keep helper changes inside the named test files if it wants to avoid widening plan Parts. The current plan's Tests text claims the three-file/re-review/failing-proof fixture is in task 4, but the delivered test does not contain it, so that is an evidence gap, not just a Write-list issue.
+
+## Repository surfaces
+
+- `plans/evidence-reuse/ledger.md` entry 7: 13 delivery-review findings; the authoritative gaps. `exists`
+- `plans/evidence-reuse/plan.md`: approved Meaning, task Write lists and Tests claims; shows cross-task ownership and missing three-file/failure scenario. `exists`
+- `govkit/bin/lib/verified-edits.mjs`: pure receipt codec and `decideVerifiedReuse`; global unique-task chain and Write-only overlap; duplicates `writesOverlap`. `exists`
+- `govkit/bin/lib/deliver.mjs`: `overlapFingerprint`/`overlapSnapshot`/`overlapHistory` (452-586), `draftOverlapHistory` (588-615), `deliveredTasks` (227-245), `proofPrior`/`checkFor` (630-663, 800-815), `checkInputs`/`deliverCheck` (905-915, 1030+); adapter duplicates and fallbacks. `exists`
+- `govkit/bin/lib/deliver-core.mjs`: `checkTasks`, `proofCoverage` (246-295), `pendingSelection`, `termsOf`, `recordedCheck`/`passOfEntries`; pure decisions partly here rather than one owner. `exists`
+- `govkit/bin/lib/hand.mjs`: `entryReceipt`, `receiptFilingProblem`, `corroborateLocalReceipt` (48-96, 868-898); duplicate receipt line parsing. `exists`
+- `govkit/bin/lib/action.mjs`: `draftReceiptProblem` (662-684), `passEvidenceGate` (695-703), commit staging at 1410-1440; premature validation and fail-open gate. `exists`
+- `govkit/bin/lib/loop.mjs`: proof policy and receipt formation (130-190), `pendingQueue` (71-84). `exists`
+- `govkit/bin/lib/loop-core.mjs`: retry baseline (`startTask` 258-282), dispatch/collect/accept (290-450); no failed-attempt end snapshot comparison. `exists`
+- `govkit/bin/lib/complete.mjs`: `overlapReadiness` (45-58), preflight `overlapReview: true` (94-97), post-merge guard using `tip` (288-297); hardcoded review and missing merged-tree candidate. `exists`
+- `govkit/bin/lib/complete-core.mjs`: `preflightBlockers` overlap defaults `overlapReview = true` (48-78). `exists`
+- `govkit/bin/lib/verification-inputs.mjs`: `proofInputs`, `overlapProofKey` (13-72). `exists`
+- `tests/govkit/overlap-restart.test.mjs`: current 10-case restart fixture; tasks write separate files, `reviewAfter` after both tasks, no counters/failing earlier proof/proof-path overlap. `exists`
+- `tests/govkit/overlap-coverage.test.mjs`: pure coverage plus completion no-check/with-check target-move cases; no merged-candidate, observation-review or proof-path-only case. `exists`
+- `tests/govkit/verified-filing.test.mjs`: receipt/retry/fingerprint cases; fingerprint test bundles lifecycle and pure context-key assertions and leaves cleanup to file-level `after`. `exists`
+- `tests/govkit/flow.mjs`, `tests/govkit/hand-shared.mjs`: public route helpers and fake launcher/cleanup; `hand-shared.mjs` is outside every task Write list. `exists`
+- `capabilities/review.md`, `capabilities/execution.md`, `capabilities/records.md`, `capabilities/planning.md`, `capabilities/completion.md`: read-only constraints cited by #333/#336/#337; no new requirement needed for the overlap-scoped correction. `exists`
+
+## External sources
+
+none needed. All conclusions are from the repository records and source; no tests, commits, host calls or changes were made.
+
+## What this changes
+
+Rules in a public fixture built around the real three-file/re-review/restart/partial-check/failing-proof path plus the missing negative controls, and rules in an overlap-scoped receipt correction with one pure owner, actual merged-candidate verification and no disjoint-work blocking. Rules out patching the 13 findings independently or claiming the current fixtures establish the approved scenario. It also rules out removing receipts entirely unless the owner reopens approved Meaning, because existing commit/snapshot/delivery state has no committed per-task before/after attribution.
+
+## Not checked
+
+No tests were run (packet says read only), so all red/green expectations are source inferences and need the worker proof after a correction is approved. No host calls, commits or changes. I did not inspect every historical test or all of `action.mjs`/`hand.mjs` beyond the cited paths; the fixture's exact count-command syntax and route helper details will need to be matched to existing helper behavior when implemented.
+
+## Supersedes
+
+none.
