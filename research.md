@@ -25987,3 +25987,137 @@ I did not execute `govkit follow-up merge` or any route command (committing noth
 
 ## Supersedes
 none
+
+---
+
+entry: 319
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27d53-8dd8-7476-999a-a59f1ef0722c
+authority: none needed
+base: 667875bca
+summary: Map enforceable worker selection, approval and cancellation boundaries and related open work
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which repository surfaces govern cheapest-capable task and research delegation independent of planner model, allocation disclosure, owner-authorized exceptions and verified cancellation? Evidence determines which requirements and overlaps to include and what bypasses need host rather than kit control. Distinguish actual enforcement from guidance, especially direct host launches, retries and stopping active workers. Facts only, not final wording or design.
+
+## Where to look
+Search capabilities, AGENTS.md, kit rules/cards, launch/validation/approval/stop paths and tests, existing research and records including the incident plan at f4d9192c2. Check queued items and open plans and list open/offered follow-ups for affected capabilities by id grouped by relevance, noting direct matches. Cite exact sources; do not redo cost accounting. Local evidence only; no launches, nested agents, changes to stopped work or tests.
+
+## Budget and stop
+One bounded report, at most 10 minutes; stop when the scope and control boundaries are evidenced or further search cannot affect them. Flag gaps and any budget stop.
+
+## Handed to
+Research worker on executor (DeepSeek Flash low). Cross-checking policy against runtime reach and related work requires interpretation, not a small single-command proof.
+
+---
+
+entry: 320
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27d53-8dd8-7476-999a-a59f1ef0722c
+authority: none needed
+base: 667875bca
+summary: Map enforceable worker selection, approval and cancellation boundaries and related open work
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+### Observation: what the repository currently enforces
+
+**1. Model selection and cheapest-capable assignment are split between owner choice, ratings profiles and plan text.**
+- The specification says the owner chooses each role's provider, model and effort at kit, host, project, change or hand-over level, with the narrowest choice winning over the ratings-picked profile; an unavailable model or unreadable choice refuses the hand-over with no substitution (`capabilities/model-selection.md:5-45`). The resolver implements those five levels and the no-substitute refusal; `modelsSet` requires `--owner` words and refuses a missing choice, role, plan or unreadable file (`govkit/bin/lib/models.mjs:249-277`; `govkit/bin/lib/models-core.mjs:12-18`; `govkit/bin/lib/models.mjs` precedence resolution used by `resolveRole` at `govkit/bin/lib/hand.mjs:376-382`, `:499-501`; tests `tests/govkit/hand-packets.test.mjs:85-87,559`).
+- The ratings select one of six fixed profiles (`cheap-executor` through `strong-architect`) and a planner profile (`capabilities/model-selection.md:48-73`). `AGENTS.md:36-40` requires inventories and mechanical work to go to the cheapest capable profile and judgment/final wording to strong architect, but this is guidance in the agent file, not a runtime check.
+- For tasks, plan validation enforces the cheapest capable profile only on tasks marked mechanically eligible: an eligible task must say `Profile: cheap-executor: <why>`, `Where: a worker`, and one proof command (`govkit/bin/lib/plan.mjs:820-831,579-604,958-960`). Other tasks may name any known profile with a reason, and nothing in plan validation caps a stronger profile against ratings or checks the assigned model/effort (`govkit/bin/lib/plan.mjs:579,958-960`). Research units have no comparable `Profile:` validation in the worker packet; `govkit/cards/planning.md:21-27` delegates each question to a research worker by `govkit hand <name> --unit research`, and the research rule tells the planner to read named sources within the printed limit or hand fact-finding to a worker (`packet.md:109-116`, rule `research`) without a runtime profile gate.
+- Planner-model independence: the plan asks present the planner's profile, provider/model/effort and ratings (`capabilities/model-selection.md:75-77`; `govkit/bin/lib/plan.mjs:1083,1111`). A session weaker than the work calls for is refused with three owner choices (`planner-weaker`), recorded only by `govkit models set ... --owner` (`govkit/bin/lib/action-core.mjs:328-331`). A session stronger than the work calls for is not refused: it offers a cheaper planner in two ways and carries on if declined (`govkit/bin/lib/action-core.mjs:203-207`; `govkit/bin/lib/models-core.mjs:107-120`). Thus cheapest-capable planning is an offer/guidance check, not a hard cap.
+
+**2. Allocation disclosure is recorded after selection, not gated before it.**
+- Each hand-over prints the chosen model, effort and profile with its reason (`govkit/bin/lib/hand.mjs:474,528,1238`), and a taken task evidence entry records the worker's model in its `worker` header (`govkit/bin/lib/hand.mjs:646-647`); reviewers likewise record `reviewer: independent · <model>` (`govkit/bin/lib/hand.mjs:743`). Status lists each out worker with its model (`govkit/bin/lib/hand.mjs:1188`).
+- Worker return checks pin the proof fields and task unit asked for (`govkit/bin/lib/hand-core.mjs:320,327,333,341`), and cost comes from session-log usage when priced (`govkit/bin/lib/hand-core.mjs:337`; `govkit/bin/lib/launch.mjs:281,294`). This is disclosure/accounting of the launch that happened; it does not ask the owner before launching a stronger or different model and does not itself enforce a budget.
+
+**3. Owner-authorized exceptions have one recorded path and one unchecked path.**
+- `govkit models set <plan> <role> ... --owner "<their words>"` writes the change-level choice with the owner's words to the `records` branch, requires a plan or started planning, a valid role and a nonempty choice, and commits atomically (`govkit/bin/lib/models.mjs:249-277`). The planner-side refusal text directs the agent to offer three choices and record the answer that way (`govkit/bin/lib/action-core.mjs:330-331`). This records words; it does not compare the requested model against the assigned profile or require approval scope for a stronger tier.
+- Per-hand-over overrides (`--provider`, `--model`, `--thinking` on `govkit hand` and planner start) are passed straight into `resolveRole` as the narrowest choice with no `--owner` argument or approval check (`govkit/bin/lib/hand.mjs:295-300,376-382,491-501,1206-1213,1242-1278`). The specification calls this level the "owner's choice" (`capabilities/model-selection.md:5-6,30-32`), but the runtime cannot tell an owner's hand-over flag from any caller's flag. The open incident follow-up confirms this gap: a hand-over override escalated to strong-architect after a usage-limit failure and no runtime implementation was changed (`records:follow-ups/require-owner-approval-before-handing-wo-20261212.md:6-16`).
+- Retry/escalation is bounded only inside the mechanical loop: `escalateProfile` returns `executor` for `cheap-executor` and `null` for every stronger profile; `retryLimit` and `escalateFor` govern loop retries/escalation (`govkit/bin/lib/models-core.mjs:7-11`; `govkit/bin/lib/loop-core.mjs:146-157,248-259,428-447`). There is no automatic escalation to `strong-architect` in the loop. The incident escalation came through a hand-over override, not loop escalation; `govkit/cards/execute.md:50-51` says judgment profiles take no automatic retry. Retries/fallbacks outside that loop (host/provider fallback, a new manual hand-over, or direct host launch) are not bounded by the kit.
+
+**4. Cancellation is host-mediated and verified only against a recorded worker reference.**
+- `govkit hand stop <id> --why` interrupts through the launcher, requires an out worker and the owning session, refuses `no-worker-ref` when the hand is in `launching`/`unknown` with no recorded worker reference, leaves the session open, removes wake-ups, and records the hand-over failed with reason and last words (`govkit/bin/lib/hand.mjs:890-907`; test `tests/govkit/hand-packets.test.mjs:752-772`). A stop with no verified worker reference keeps the launch pin and fence.
+- Uncertain launches are settled only by `govkit hand reconcile <id> --ref <session>` or `--not-started --why "<reason>"`; the refusal text tells the user to look for the Paseo session labelled `govkit-hand=<id>` and then wait/reconcile (`govkit/bin/lib/hand.mjs:580,585,940-950`). `hand stop` is also the advertised escape from outstanding-worker refusals in other routes (`govkit/bin/lib/action-core.mjs:283`; `govkit/bin/lib/hand.mjs:316,1073`).
+- The host contract declares interruptions as host capability: launcher `CANNOT` includes `stop: 'this host cannot interrupt a session'`, and loop stop goes through host/launcher `stopLoopHost` (`govkit/bin/lib/launch-core.mjs` CANNOT map; `govkit/bin/lib/loop-host.mjs:61`; `govkit/bin/lib/hand.mjs:872`). Completion closes worker sessions and end-of-change closes workers (`capabilities/sessions.md:109-123`; `govkit/bin/lib/action.mjs:1478-1488`). Cancellation depends on the host adapter exposing interruption and on the kit having a verified session reference; the kit cannot find or stop a session it did not record.
+
+### Observation: bypasses that require host control rather than kit control
+- **Direct host launches:** sessions started in Paseo/another host outside `govkit hand`/`govkit next` leave no kit `hand.json`, owner choice record, packet, pin or worker reference. The kit's enforcement starts when its launcher is called (`govkit/bin/lib/hand.mjs:430-480,512-524`; `govkit/bin/lib/launch.mjs` start path). Such launches need the host's own model/effort and lifecycle controls. Confidence high from code structure; locally untestable without a host.
+- **Per-hand/CLI overrides and provider fallbacks:** because `hand` accepts provider/model/thinking flags as a one-hand choice with no owner-words check (`govkit/bin/lib/hand.mjs:295-300,376-382`), a caller or agent can request a stronger model through the kit itself; the open follow-up proposes comparing requested choice, retries and fallbacks with the assigned profile and scoped owner approval before launch (`records:follow-ups/require-owner-approval-before-handing-wo-20261212.md:12-16`). Provider-level fallback inside the host is outside kit enforcement.
+- **Stopping active or unrecorded workers:** stopping requires an interrupt-capable host adapter and a recorded worker reference (`govkit/bin/lib/hand.mjs:898-907`; launcher `CANNOT.stop`); if launch was uncertain or the session was started directly, the kit can only direct a manual Paseo lookup/stop and reconcile (`govkit/bin/lib/hand.mjs:580,585,905,940-950`). Verified cancellation therefore needs host-level session identity and interrupt capability.
+
+### Inference and limits
+- Observation is from repository sources at `667875bca` and the `records` branch tip used by this worktree; no runtime host session was launched or stopped (packet forbids it), so host adapters and provider fallback behavior were not exercised.
+- The packet calls `f4d9192c2` the "incident plan"; that commit is actually `planning: corrected (plan slim-ceremony-and-triage)` (`git show --stat f4d9192c2`: only `plans/slim-ceremony-and-triage/{plan,ledger}.md`). The unauthorized-escalation incident is recorded against `delivery-convergence`, base `6ce2604a4` (`records:follow-ups/require-owner-approval-before-handing-wo-20261212.md:6-7,27,30`). The gap is flagged rather than resolved.
+- Confidence: high that selection precedence, plan validation, loop escalation bounds, hand-over overrides and stop/reconcile checks are as cited; medium on how any particular host/provider fallback behaves; high that direct host launches bypass kit records. No cost accounting was redone.
+
+## Repository surfaces
+
+- `capabilities/model-selection.md` — exists: owner chooses model/effort per role at five levels, narrowest wins; ratings pick profile; host/project profile sets; unavailable model refused (`:5-80`).
+- `capabilities/sessions.md` — exists: hand-over does not hold session, refused while worker out, giving up stops worker; finished sessions closed; host operation capability (`:70-165`).
+- `capabilities/research.md` — exists: research entries, one growing record with citations, affected parts and held evidence; governs research surface.
+- `capabilities/execution.md`, `capabilities/authority.md`, `capabilities/owner-approvals.md`, `capabilities/planning.md`, `capabilities/review.md` — exist: shared stage and authority requirements around execution, approvals and planning.
+- `AGENTS.md:1-70` — exists: objectives and cheapest-capable delegation guidance; not runtime enforcement.
+- `govkit/rules/workers.md`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/cards/worker.md` — exist: delegation/worker workflow guidance; loop retry note `execute.md:50-51`.
+- `govkit/bin/lib/models.mjs:249-277`, `models-core.mjs:7-18,107-120` — exists: atomic owner-recorded change choice; profile escalation bound; stronger-planner offer.
+- `govkit/bin/lib/hand.mjs:295-300,316,376-382,430-480,491-528,580-585,646-647,743,872,890-907,940-950,1073,1188,1206-1278` — exists: hand launch/validation, per-hand choices, disclosure headers, refusals, stop/reconcile, loop stop.
+- `govkit/bin/lib/hand-core.mjs:320-341` — exists: worker unit and proof pin checks, result summary, cost line.
+- `govkit/bin/lib/plan.mjs:579-604,820-831,958-960,1083,1111` — exists: `Profile:` parsing; eligible mechanical tasks require `cheap-executor`; unknown/missing-reason refuses; planner profile/model line in ask.
+- `govkit/bin/lib/action-core.mjs:203-207,283,328-331` — exists: cheaper-planner offer, outstanding-worker refusal pointing to `hand stop`, `planner-weaker` refusal with owner-recorded choices.
+- `govkit/bin/lib/loop-core.mjs:146-157,248-259,428-447` — exists: retry/escalation decisions and loop bounds (cheap-executor to executor only).
+- `govkit/bin/lib/loop-host.mjs:61` — exists: loop stop through host.
+- `govkit/bin/lib/launch-core.mjs:14-19,105-108` — exists: role coverage (`no model role covers...`), agent request shaping; `CANNOT` map declares host operations including stop.
+- `govkit/bin/lib/launch.mjs:281,294,305` — exists: session usage/time/archive helpers.
+- `tests/govkit/hand-packets.test.mjs:85-87,559,752-772` — exists: refusal and `models set --owner` tests; stop with no verified reference keeps pin/fence.
+- `records:follow-ups/require-owner-approval-before-handing-wo-20261212.md` — exists, open, direct match for this purpose: incident and proposed pre-launch comparison/approval refusal; owner words quoted.
+- `records:follow-ups/on-retry-move-up-a-profile-tier-instead-20261214.md` — exists, open, direct match: retry reasoning bump lands on unintended level; six fixed tiers.
+- `records:follow-ups/revisit-task-model-assignment-and-use-of-20261214.md`, `revisit-when-task-work-actually-needs-th-20261214.md`, `reserve-strong-architect-plan-review-for-20261213.md`, `the-offer-of-a-cheaper-planner-is-put-as-20261208.md` — exist, open: related task-assignment/profile-cost issues observed in delivery-check coordination.
+- `plans/delivery-convergence/plan.md` at latest corrected `5c8742a3d` and incident base `6ce2604a4` — exists: delivery/approval/timing plan; records the incident context's plan.
+- `plans/slim-ceremony-and-triage/plan.md` at `f4d9192c2` (corrected) — exists: triage/approval ceremony plan only; not an incident plan for cost escalation.
+- Open plans / change branches observed: `plans/slim-ceremony-and-triage`, `plans/delivery-convergence` on main; branches `change/research-completeness`, `change/slim-ceremony-and-triage`. No queued item specific to execution-cost-guard was found in `plans/`; the open work is captured in the follow-ups below.
+
+### Open follow-ups for affected capabilities (by capability; open only, grouped by relevance)
+
+- **model-selection (direct matches first):**
+  - Direct: `require-owner-approval-before-handing-wo-20261212` (approval before stronger-profile override; incident follow-up), `on-retry-move-up-a-profile-tier-instead-20261214` (retry tier bump), `revisit-task-model-assignment-and-use-of-20261214` (cheapest capable task assignment/loop cost), `revisit-when-task-work-actually-needs-th-20261214` (over-broad strong-architect), `reserve-strong-architect-plan-review-for-20261213`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `setting-a-model-for-one-task-takes-the-p-20261207` (planner's own reason used as `--owner`), `govkit-models-and-the-session-reading-de-20261207`, `a-relative-xdg-config-home-is-silently-i-20261206`, `test-the-profile-rules-by-replaying-fini-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `the-capability-table-in-govkit-design-md-20261207`, `when-risk-is-rated-high-the-plan-s-revie-20261207`.
+- **execution:** `an-escalation-ladder-and-an-inbox-where-20261207` (blocked worker/session turn and owner inbox), `a-later-item-on-model-selection-and-cont-20261204`, `a-project-s-slow-lane-runs-apart-from-th-20261206`, `choose-the-tests-a-change-runs-from-the-20261209`, `no-test-makes-a-workspace-s-archive-fail-20261208`, `a-trial-harness-script-that-makes-the-pr-20261209`, `the-fake-paseo-s-base-answers-have-no-ag-20261208`.
+- **research:** `a-plan-written-after-another-change-merg-20261208`, `govkit-measure-reports-how-many-reposito-20261208`, `open-ended-exploration-needs-its-own-way-20261208`. (`a-planner-reads-only-a-very-small-amount-20261208` and `ensure-planners-use-govkit-hand-unit-res-20261215` are taken, not open; the latter directly concerns research/planner delegation.)
+- **sessions:** `a-planner-on-a-stronger-profile-than-the-20261208` (planner stronger than work calls for), `check-lock-mjs-s-treestate-and-stopowned-20261214`, `ask-paseo-s-makers-for-a-finish-notice-o-20261208`, `delivery-check-240-s-ceiling-and-lingeri-20261215`, `a-later-kit-command-closes-the-workspace-20261208`, `a-planner-whose-change-was-withdrawn-is-20261208`, `automatically-start-independent-intake-f-20261212`, `govkit-design-md-what-the-kit-does-not-g-20261208`, `a-line-of-a-card-s-step-that-starts-with-20261208`, `a-move-session-pushed-twice-without-an-a-20261207`, `correct-the-separate-branch-created-noti-20261211`, `status-shows-whole-minutes-only-a-hand-o-20261208`, `tests-govkit-move-from-old-kit-test-mjs-20261209`, `the-kit-omits-the-background-mark-so-a-w-20261208`, `when-govkit-open-and-the-route-that-star-20261208`.
+- **authority:** `a-line-of-a-card-s-step-that-starts-with-20261208`, `a-move-session-pushed-twice-without-an-a-20261207`.
+- **owner-approvals:** `a-one-word-yes-is-recorded-with-a-long-a-20261207`, `count-how-often-a-plan-review-sends-an-a-20261207`, `what-the-agent-says-to-the-owner-at-the-20261207`.
+
+## External sources
+
+None needed. The packet restricts evidence to local repository and records; no external search was used.
+
+## What this changes
+
+- For the purpose and wanted items, this rules in these enforceable surfaces as facts: model precedence and no-substitution refusal; owner-recorded change choices (`models set --owner`); eligible-task `Profile: cheap-executor` validation; loop escalation bounded to `cheap-executor`→`executor`; worker proof pinning and model disclosure; verified `hand stop`/`reconcile` requiring a worker reference and interrupt-capable host.
+- It rules out treating these as currently enforced: universal cheapest-capable delegation for all tasks/research, approval before stronger-profile hand-over overrides, a profile cap on arbitrary `Profile:` lines, pre-launch cost/use approval, and kit-only stopping of direct or unreferenced host sessions. Those are guidance/offer behavior, an open incident follow-up, or host-dependent cancellation.
+- It identifies the requirement/overlap set for the target work: `model-selection` (selection, approval exception, profile/retry bounds), `research` and `planning` (delegation guidance without runtime profile gate), `sessions` (session lifecycle/cancellation and host operation capabilities), `authority`/`owner-approvals` (owner words and recorded choices), and existing incident/cost follow-ups above. Final wording and design are left open as the packet requires.
+
+## Not checked
+
+- No host was contacted; Paseo/host adapter behavior for interrupting sessions, model listing, provider fallback, and direct host-started sessions was read from code only and not exercised.
+- No full test suite or unrelated tests were run (packet forbids re-running or changing tests); only existing test sources were inspected.
+- No cost accounting was redone; the cost-share question remains in the existing research/follow-up records.
+- The packet's `f4d9192c2` "incident plan" label did not match the commit content; both `slim-ceremony-and-triage` at `f4d9192c2` and `delivery-convergence` at `6ce2604a4`/`5c8742a3d` were checked to bound the ambiguity.
+- Budget: report completed within scope; no budget stop or blocker.
+
+## Supersedes
+
+None.

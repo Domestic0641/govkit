@@ -9221,3 +9221,105 @@ Left open:
 - Research: `a-plan-written-after-another-change-merg-20261208`, `govkit-measure-reports-how-many-reposito-20261208`, `open-ended-exploration-needs-its-own-way-20261208` (all outside these 4 items).
 - Review: `a-change-that-the-plan-says-must-merge-a-20261208`, `allow-govkit-to-recover-or-clear-a-deliv-20261214`, `avoid-crediting-unrelated-test-count-cha-20261212`, `design-a-fast-slow-test-lane-split-and-p-20261215`, `detached-delivery-check-dies-without-wri-20261215`, `do-not-mark-unchanged-earlier-tasks-evid-20261215`, `language-agnostic-mechanical-enforcement-20261214`, `start-independent-delivery-review-only-w-20261214`, `the-correction-evidence-guard-red-for-du-20261213` (all outside these 4 items).
 - Sessions: `a-later-kit-command-closes-the-workspace-20261208`, `a-planner-on-a-stronger-profile-than-the-20261208`, `a-planner-whose-change-was-withdrawn-is-20261208`, `ask-paseo-s-makers-for-a-finish-notice-o-20261208`, `automatically-start-independent-intake-f-20261212`, `check-lock-mjs-s-treestate-and-stopowned-20261214`, `correct-the-separate-branch-created-noti-20261211`, `delivery-check-240-s-ceiling-and-lingeri-20261215`, `govkit-design-md-what-the-kit-does-not-g-20261208`, `status-shows-whole-minutes-only-a-hand-o-20261208`, `tests-govkit-move-from-old-kit-test-mjs-20261209`, `the-kit-omits-the-background-mark-so-a-w-20261208`, `when-govkit-open-and-the-route-that-star-20261208` (all outside these 4 items).
+
+---
+
+entry: 80
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27d53-8dd8-7476-999a-a59f1ef0722c
+authority: Yes
+base: 667875bca
+summary: Prevent unapproved worker upgrades and verify cancellation
+concerns: execution-cost-guard (model-selection, owner-approvals, sessions)
+checked: 2026-12-16T05:40:58.760Z
+recorded: 2026-12-16T12:28:21.785Z
+
+
+## Approved
+- item execution-cost-guard
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: A wrong launch or unverified stop spends real money that cannot be recovered.
+- Openness: middle: A few ways to bind a worker exception to owner approval and confirm cancellation are viable.
+- Reach: high: Worker selection and stopping span plan checks, approvals, research, the execution loop and shared host launches.
+
+### Item 1 of 1: Prevent unapproved worker upgrades and verify cancellation
+
+- Capability: model-selection (existing), owner-approvals (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- model-selection: keeps worker choices independent of the planner and enforces the cheapest capable assignment.
+- owner-approvals: shows the worker mix and exceptions before approval.
+- sessions: confirms whether cancellation actually stopped the workers.
+- Objective: Cost falls without relying on the owner to watch launches or check for lingering workers.
+
+**Why**
+
+Seven of eight tasks were assigned Astra without saying so in the approval request. Stopping the loop left a worker running.
+
+**What changes**
+
+- Small mechanical work with a command to prove it goes to the cheap executor. Other tasks and research start on the executor, regardless of the planner.
+- The approval request shows the worker mix. A stronger worker needs a specific decision the cheaper worker cannot make and your approval for that work alone.
+- The kit blocks unauthorized launches, including overrides, retries and fallbacks. Agents must not bypass it by starting workers directly.
+- Cancel prevents new starts and checks that active workers stopped. If it cannot confirm that, it tells you what may still be running.
+
+**You will see**
+
+- Replaying the seven Astra assignments blocks the blanket exceptions before any worker starts.
+- An Astra planner gets ordinary research on an executor. Approving one stronger worker does not upgrade the next.
+- A worker still running after cancellation is reported as unresolved, not stopped.
+
+**Not included**
+
+- Changing planner or reviewer ratings, switching providers, adding spending caps or resuming the suspended change.
+- Changing host software or claiming control over sessions started outside the kit or hidden provider substitutions.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Take up the three earlier requests about task cost, when strong architect is needed, and owner approval before upgrades.
+- Leave all other open follow-ups for these three capabilities open (26). No merges or drops.
+
+Planner: when you say yes, it starts on the strong-planner (pi · openai-codex/gpt-6.3-astra · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Prevent unapproved worker upgrades and verify cancellation (execution-cost-guard).
+
+Recommended next step: Start execution-cost-guard first, with no dependencies. Leave slim-ceremony-and-triage suspended. Use executor research and implementation; no stronger worker by inference from the planning role.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to “find out what happened, investigate it, and propose a solution to prevent that. from recurring.” They said “Yes” to prioritizing safeguards with the previous change suspended. This proposal covers worker choice through cancellation, not a restart or a provider switch.
+
+## Research relied on
+- #320 maps launch overrides, stop limitations and relevant follow-ups. Distinguish two incidents: the report's delivery-convergence override is earlier evidence, not the cause of the seven first-attempt assignments confirmed in the ceremony plan at f4d9192c2. The mechanical eligibility check it cites is legacy only; unified plans check verification instead.
+- #24 and #131 supply outside practice on routing, separating planning from execution and code-controlled gates, not current code facts.
+
+## Capabilities and overlaps
+Model selection owns worker tiers and launch checks, owner approvals the disclosure, sessions the verified stop. Execution keeps its retry ceilings; research keeps its evidence rules. Keep slim-ceremony-and-triage stopped and separate: it shortens asks, this adds essential worker disclosure. Keep automatic-in-place and mechanical-gates-and-advance separate (paths); single-change-artifact changes records, not approval scope. Unified-planner-and-fast-execution and research-completeness govern context and evidence, not worker authorization. General-hand-over, public-interface and project-defined-processes own future callers, not current launches. Scratch-runs-leave-nothing handles cleanup, not stopping. Verification-integrity owns broader checks, not this regression. No dependency on test or module restructuring.
+
+## Why these items
+One outcome: enforce the owner's control over worker spending from assignment until verified stop. Either end alone leaves an observed failure open.
+
+## What comes next
+Start execution-cost-guard first, with no dependencies. Leave slim-ceremony-and-triage suspended. Use executor research and implementation; no stronger worker by inference from the planning role.
+
+## Follow-ups read
+- Take up the three earlier requests about task cost, when strong architect is needed, and owner approval before upgrades.
+- Leave all other open follow-ups for these three capabilities open (26). No merges or drops.
