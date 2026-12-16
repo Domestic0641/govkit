@@ -116,3 +116,31 @@ none
 - [corrected] Reconcile the surviving next-ask instruction with take-up-only intake. Distinguish offering newly noticed work from reopening prior offers; keep completion unchanged and account for the exact rule edit in kit text proof. · evidence: govkit/rules/follow-ups.md:10 still directs simple or plan-free offers to the next ask about what is wanted. The planned edits change only the worker and backlog paragraphs while tasks 1–2 remove both the offered input and its decision block. · touches: tasks · why: The intake rule no longer defers prior offers to a future intent ask; the exact text proof keeps completion unchanged and preserves separate offers of newly noticed work.
 - [corrected] Cover the retired start and approval contracts in Parts affected and the relevant Write lists. Adapt existing workflow assertions, keeping the two named proofs separate and avoiding new prose pins. · evidence: tests/govkit/action-corrections.test.mjs:309–323 requires unrelated project, direct and finished-plan offers on a normal Phase 1 start; no task can edit it. tests/govkit/record.test.mjs:311–323 requires Follow-ups read even on simple drafts, but its assigned work (6.9) covers only review forms. · touches: tasks · why: The shortlist and take-up tasks now own the existing start and simple/beyond form contracts they retire, with separate focused proofs unchanged.
 - [corrected] Give the review-card edit task (6) write access to govkit/start-limits.txt and lower affected starts in that task alongside the text limits. · evidence: govkit/bin/lib/text-size.mjs:120–128 includes both review cards in measured starts and lines 148–153 write the two lists. Task 6 removes rendered Ask lines after the only authorized start-limit edits (1–2); the final exact-size proof (8) has no writes. · touches: tasks · why: The review-card task now owns the start-limit list alongside the text-limit list and verifies both at its boundary.
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: plan-review
+route: passed
+date: 2026-12-16
+session: 01a27d1f-0d91-7776-82a2-e202f6ada3ee
+authority: none needed
+base: 667875bca
+summary: The targeted-discovery corrections cover the scope, fixture and rendered-limit boundaries.
+reviewer: same context · gpt-6.2-sol
+level: review
+meaning-unchanged: yes
+
+
+
+## What was corrected
+The rule keeps offers made at completion and separates new offers outside a change from a later intent ask. The discovery and take-up tasks name the affected legacy fixtures and keep their proof commands separate. The review-card task owns both exact size lists.
+
+## Checked against
+Astra’s review entry 3 and its three settlements, the plan at f4d9192c2, and the pending item revision. The planned rule edit, write lists and proof points now agree with take-up-only intake and existing completion behavior. Checked the corrected wording and assignments; no product implementation or tests were run.
+
+## Findings
+none
