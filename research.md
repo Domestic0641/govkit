@@ -25545,3 +25545,445 @@ none needed: repository-only policy, standards, template and follow-up audit; th
 
 ## Supersedes
 none.
+
+---
+
+entry: 315
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-16
+session: b3e17ffe-11b6-450e-abb0-2452452ce231
+authority: none needed
+base: 667875bca
+summary: Map exact capability requirements, scenarios, and kit-text surfaces affected by the 4 simplification items
+concerns: planning, owner-approvals, review, records, proportion, completion, execution, sessions, research, kit-text
+status: open
+
+## Question
+Which exact requirements (R-numbers, titles, and scenarios) in `capabilities/*.md` must be added, changed, or removed for each of the 4 simplification items, and what cross-capability references or kit-text surfaces are affected?
+The 4 items are:
+1. `slim-ceremony-and-triage`: decouple Phase 1 from general backlog triage (surface only directly linked follow-ups), switch plan-review and delivery-review to exception-only templates (`Checked`, `Judgment`, `Findings`), slim owner asks (remove `Why this is the least`, `Contributes to`, and repetitive boilerplate), allow `govkit follow-up merge` into `taken` follow-ups, and reject empty `why`/`seen` on worker follow-ups.
+2. `single-change-artifact`: collapse active `item` + `plan` drafts into one progressive `change.md` (`# Intent`, `# Plan`, `# Delivery`) with independent section hashes, and remove hand-written essay sections from `governance-ledger.approval.md` (keeping `Verify:` / `Where:` from `unified-execution-loop`).
+3. `mechanical-gates-and-advance`: replace the 4 named paths (`in-place`, `simple`, `ask-first`, `review-first`) and 4-way `planning.md` projection with 7 stateless mechanical gates (mechanical floors on `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml`, one-way ratchet, compact commit trailers), one `govkit advance <name>` transition command, a compact additive-reveal planning card, and Gate 7 auto-merge for low-risk proof-only changes (relaxing `completion` R1).
+4. `unified-planner-and-fast-execution`: keep the initial session as active planner/executor on the change's worktree instead of spawning a second planner at Intent approval, enable Gate 5 in-context execution with Gate 6 diff-size escalation, replace `read_limit: 3` with a read-only bash/file budget, and add one-command `govkit research <name> "<q>"`.
+
+Decision settled: exact requirement changes and scenarios to record in each of the 4 Phase 1 item drafts without duplicating rules across capabilities (`govkit rule capabilities`).
+
+## Where to look
+- `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/review.md`, `capabilities/records.md`, `capabilities/proportion.md`, `capabilities/completion.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `capabilities/research.md`, `capabilities/kit-text.md`
+- `govkit/records/items.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `govkit/records/governance-ledger.md`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`
+- `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/start-inputs.mjs` (for Item 1 exact current behaviour and requirement gaps)
+
+## Budget and stop
+Single focused repository pass; stop once every affected requirement (exact R-number, current heading/scenarios, and what changes) is mapped for all 4 items and cross-capability duplicates are ruled out.
+
+## Handed to
+Handed to a research worker via `govkit hand --unit research` so the planning session stays within its file-read limit while getting complete, verbatim capability coverage.
+
+---
+
+entry: 316
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-16
+session: b3e17ffe-11b6-450e-abb0-2452452ce231
+authority: none needed
+base: 667875bca
+summary: Triage open follow-ups and map exact overlap boundaries with existing queued items for the 4 simplification items
+concerns: planning, owner-approvals, review, records, proportion, completion, execution, sessions, research, kit-text
+status: open
+
+## Question
+1. Which of the 154 open follow-ups on the `records` branch belong to the capabilities touched by these 4 items (`planning`, `owner-approvals`, `review`, `records`, `proportion`, `completion`, `execution`, `sessions`, `research`, `kit-text`), and for each: should it be taken up by one of the 4 items, left open (and why), or recommended for merge/drop? Specifically identify every open follow-up that directly overlaps any of the 4 items (such as `allow-govkit-follow-up-merge-to-merge-a-20261214`, `a-wanted-item-is-the-first-section-of-it-20261207`, `for-simple-work-of-a-few-lines-with-a-co-20261207`, `omit-full-research-reports-and-duplicate-20261214`, `stale-texts-after-levels-the-where-here-20261207`, etc.).
+2. What are the exact overlap boundaries between the 4 new items and all 11 existing queued items (`automatic-in-place`, `wanted-items-compatible`, `research-completeness`, `verification-integrity`, `general-hand-over`, `scratch-runs-leave-nothing`, `split-oversized-bin-modules`, `deduplicate-test-helpers`, `split-oversized-test-files`, `public-interface`, `project-defined-processes`), given the owner's decision to keep overlapping queued items untouched/apart in this intent?
+
+Decision settled: exact `Follow-ups read` and `Capabilities and overlaps` entries for `governance-ledger.approval.md` and `Taken up` / `Depends on` lists for each of the 4 item drafts.
+
+## Where to look
+- `records` git branch: `follow-ups/*.md` (specifically status `open` and `offered`, using `bin/govkit follow-up list --status open` or `git show records:...`)
+- `records` git branch: `items/*.md` for all 11 queued items
+- `govkit/bin/lib/record-cmd.mjs` (`followUpsStatus`) to confirm which capabilities trigger the `## Follow-ups read` check
+
+## Budget and stop
+Single focused repository pass over `records:follow-ups/` and `records:items/`; stop once every open follow-up for the touched capabilities is categorized (taken up / left / merge-or-drop) and every queued-item overlap boundary is stated.
+
+## Handed to
+Handed to a research worker via `govkit hand --unit research` so the full open follow-up and queued-item inventory is audited without exceeding the planning session's file-read limit.
+
+---
+
+entry: 317
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-16
+session: b3e17ffe-11b6-450e-abb0-2452452ce231
+authority: none needed
+base: 667875bca
+summary: Mapped exact capability requirements, scenarios and kit-text/code surfaces affected by the four simplification items, with cross-capability duplicates ruled out.
+concerns: planning, owner-approvals, review, records, proportion, completion, execution, sessions, research, kit-text
+answers: 1
+outcome: answered
+
+## Answer
+
+Observation: all line numbers and scenario names below are read from the committed capability files at base 667875bca, plus the record templates, cards and kit sources named in "Where to look". Inference: the proposed requirement wording/placement is a recommendation for the Phase 1 drafts; the planner/owner still chooses the final words. The kit-text rule "Say it once" (`govkit/rules/capabilities.md` test 4) requires each changed rule to live in one capability; the item mapping below puts the rule in one capability and lists the other places only as cross-references or surfaces to update, not as duplicate restatements.
+
+### Item 1: slim-ceremony-and-triage
+
+Affected requirements and exact scenarios:
+
+1. `capabilities/planning.md` R5 "Every opportunity to improve is offered as a follow-up" — [change]
+   - Scenario "New work is planned" (lines 96-98): currently says Phase 1 on any path always reads the open follow-ups, takes up fitting ones and bundles keep/merge/drop into the Phase 1 ask. Change to: Phase 1 surfaces only the follow-ups directly linked to the request/items (for example touched capabilities and explicitly linked follow-ups), not the whole open backlog; offered/duplicate/obsolete follow-ups are still put to the owner in the Phase 1 ask only when linked/surfaced.
+   - Scenario "A follow-up is merged into another" (lines 104-107): [change/add] allow `govkit follow-up merge` where the kept follow-up is already `taken`; record that the kept follow-up stays `taken` and carries what the merged one added. Add a scenario "Merging into a taken follow-up" if the existing scenario is kept for open/offered merges.
+   - Scenario "The agent is asked" (lines 89-92): [change/add] add or tighten a scenario "A worker's follow-up omits why or what was seen" — when a worker-originated follow-up has empty `why` or `seen`, the kit refuses it (currently `fileImprovements` silently substitutes "the worker gave no reason"/"the worker gave no evidence"). This rule belongs here (planning R5); records R3 already owns the general form-check rule and should only be cross-referenced, not restated.
+   - Keep "Something is noticed", "The owner decides", "A follow-up is taken up" unchanged except cross-reference wording.
+
+2. `capabilities/owner-approvals.md` R1 "An approval is a plain summary" — [change]
+   - Scenario "An intent to approve" (lines 8-10): remove "Contributes to" and any "Why this is the least" text from the composed ask; keep item number/title, capability new/existing, depends on, Why, What changes, Not included, ratings and What a yes does. Remove repetitive boilerplate from the composed ask.
+   - Scenario "Simple work to approve" (lines 32-35): remove "why this is the least that does it" and align with the slim item template.
+3. `capabilities/owner-approvals.md` R3 "The minimum is shown before the approval" — [change or remove]
+   - Its single scenario "An intent or meaning put to the owner" (lines 68-70) is the requirement that forces explaining why the least was chosen. If `Why this is the least` is removed from the item/ask, either rewrite R3 to cover only "what was considered and left out" (already in `Not included`) or remove R3 as no longer a separate requirement. This is a decision for the item draft; it cannot remain worded as today.
+
+4. `capabilities/review.md` R2 "A plan beyond the simple path is reviewed by a fresh reviewer" — [change]
+   - Scenario "What every plan review reads" (lines 42-44) currently requires the review record to say what was read. Change to the exception-only review record: `Checked`, `Judgment`, `Findings` (plus existing `Read`/`What could be improved` only where retained); template becomes `Checked` / `Judgment` / `Findings`.
+   - Scenario "What the review judges" (lines 46-48) currently lists essay questions; keep the judgment substance but record it exception-only: state the judgment in `Judgment`, and write only exceptions/findings.
+5. `capabilities/review.md` R4 "The delivery passes only after mechanical checks and review against the plan" — [change]
+   - Scenario "What the review judges" (lines 111-114) and "Who reviews the delivery" (lines 99-104): change record shape to exception-only `Checked`, `Judgment`, `Findings`; only exceptions expand into detail. Mechanical `Proofs run` / `Mechanical check` remain command-written.
+   - Scenario "A reviewed delivery is corrected" and review R1 "Everything written is checked at least once, and the ledger attests to it" (scenarios "A plan is written", "A delivery is made") stay substantively true; only the recorded template changes.
+
+6. `capabilities/records.md` R2 "A complete record is what lets an action go on" — [change, template surface]
+   - Scenario "An action is entered" and "A record is submitted": no new rule text needed if the command creates/checks the new review template; update the template and `sectionsFor` checks. Cross-reference only.
+7. `capabilities/proportion.md` R4 "Every path leaves the same trace" — [change]
+   - Scenarios "The record of simple work" (lines 135-137) and "The record of work done in place" (lines 139-141) mention "why this is the least that does it"; remove that phrase if `Why this is the least` is removed.
+8. `capabilities/kit-text.md` R2 "Kit text cannot grow without the owner's yes" — [change, limit effect]
+   - Review templates, planning card, owner ask composition and item/plan templates shrink; text-limits `file records/plan-ledger.md`, `card plan-review ...`, `card delivery-review whole`, `file cards/planning.md`, `card planning ...` must be lowered in the same change. Any new sentence added to cards/rules/templates needs kit-text R3 proof rows and R2 limit handling.
+9. `capabilities/kit-text.md` R5 "An action is shown only what its stage needs" — [change]
+   - Scenario "Follow-ups of other capabilities" (lines 83-85): if Phase 1 surfaces only directly linked follow-ups, the start must print those linked follow-ups and count others; align with planning R5. This is a cross-reference, not a second rule.
+
+Current behaviour gaps observed in code (item 1):
+- `govkit/bin/lib/follow-up.mjs`: `add()` already refuses empty `--why`/`--seen`; `fileImprovements()` (lines ~130-150) instead fills defaults and files worker improvements with empty/defaulted why/seen. Worker follow-ups therefore bypass the empty check.
+- `govkit/bin/lib/follow-up.mjs` `merge()`: refuses a kept follow-up unless `keptStatus` is `open` or `offered`; `follow-up-core.mjs` `MOVES` has no move into `taken`, and merge cannot target a `taken` kept follow-up.
+- `govkit/bin/lib/start-inputs.mjs` planning start already filters open follow-ups to touched capabilities (`matched`) and counts the rest, but the card/record check in `record-cmd.mjs` `followUpsStatus()` requires every open/offered follow-up for capabilities drafted in the item to be answered, and `govkit/cards/planning.md` step `shape-items` says "Read open and offered follow-ups on every path; take up fitting ones and bundle keep, merge or drop into the Phase 1 ask." Those surfaces drive the general backlog triage to be relaxed to directly linked follow-ups.
+- Review templates currently have essay sections in `govkit/records/plan-ledger.md` (`plan-review` sections `Read`, `Do the tasks carry...`, `Are the Tests...`, etc.; `delivery-review` sections `What was read...`, `Is each task...`, etc.) and cards `plan-review.md` / `delivery-review.md` drive them.
+- Item template `govkit/records/items.md` has required `## Contributes to` and `## Why this is the least`; `record-cmd.mjs` `itemLabels`/`analyseItem` (`lines 443-448`) require them, and owner ask composition in `action-core.mjs` / `record-cmd.mjs` prints them.
+
+### Item 2: single-change-artifact
+
+Affected requirements and exact scenarios:
+
+1. `capabilities/planning.md` R8 "A plan is only a draft until the owner approves it" — [change]
+   - Scenarios "A plan is being drafted" (lines 139-141) and "The owner says no" (lines 143-145): change "the plan's draft" and "drafts" to the single progressive `change.md` artifact; the branch still exists where the kit makes it, and nothing is built before the yes. Withdrawal/removal deletes the one change artifact instead of multiple drafts.
+2. `capabilities/planning.md` R15 "Planning runs in two code-rendered phases" — [change]
+   - Scenario "Phase 1 runs on every path" (lines 230-232), "Phase 2 is shaped by the path" (lines 238-240), "Revising an item during Phase 2" (lines 242-246): replace item-draft/plan-draft separation with one progressive `change.md` carrying `# Intent`, `# Plan`, `# Delivery`; each section has its own hash, so a change to one section does not invalidate the approved hash of another. The card can still be two-phase/additive, but the artifact is one file.
+   - Note interaction with Item 3: R15 is also replaced/heavily rewritten there; the item drafts must avoid both items changing R15 in conflicting ways. Recommend one item owns the R15 rewrite and the other names its dependency/boundary (cross-reference).
+3. `capabilities/owner-approvals.md` R6 "What is recorded as approved is what was shown" — [change]
+   - Scenarios "The check passes", "A draft or approval changed after the check", "No check before the owner route", "Nothing changed since the check": replace whole-draft comparison with comparison of the relevant `change.md` section hashes (Intent vs Plan vs Delivery) and approval; a changed section must name the changed section, not "draft".
+4. `capabilities/proportion.md` R4 "Every path leaves the same trace" — [change, light]
+   - Scenarios "The record of simple work", "The record of work done in place", "What a record must hold": the trace is held in the progressive change artifact's sections plus records; keep the existing trace requirements, update the artifact naming.
+5. `capabilities/completion.md` R4 "A completed plan is never reopened" — [change, light]
+   - Scenario "Something is wrong after acceptance": once accepted, the delivered change artifact/ledger stays as it is; fix is a new wanted item. No rule change beyond naming the single artifact.
+6. `capabilities/planning.md` R2 "A wanted item is one outcome" (scenario "What an item holds") and R15 may also need wording for the `# Intent` section, not separate item/plan files. Keep R2 rule unchanged.
+7. `capabilities/records.md` R1/R2/R3 — [no new rule/light wording]
+   - R1 "Decisions, approvals and evidence are committed", R2 "A complete record is what lets an action go on", R3 "A command checks a record's form, and a reader judges its content": no duplicate rule needed; only the drafts/record creation surface changes (one `change.md` with independent section hashes). If hashes become part of the recorded approval, mention the hash check under owner-approvals R6 (above), not records.
+
+Governance-ledger essay removal:
+- `govkit/records/governance-ledger.md` approval template has hand-written essay sections: `## How it was worked out`, `## Research relied on`, `#### Capabilities and overlaps`, `## Why these items`, `## What comes next` (plus `## What it serves` when simple and `#### Follow-ups read`). [change surface: remove the hand-written essay sections; keep only command-filled/required fields and any kept Verify:/Where: fields].
+- Requirement surfaces:
+  - `capabilities/planning.md` R3 "The owner is told what can be done next" — scenarios "Items that depend on others" (lines 57-59) and "The recommendation" (lines 61-63): if `What comes next` is removed as an essay, the requirement must either move the recommendation to command-composed item dependency data (so the requirement stays true without a hand-written section) or be changed/removed. It cannot stay dependent on the removed section without a stated replacement.
+  - `capabilities/planning.md` R5 scenario "New work is planned" — references follow-ups read in Phase 1 ask; if `Follow-ups read` essay is removed, the command still must surface linked follow-ups as required by Item 1; map the wording there, not in governance-ledger.
+  - `capabilities/owner-approvals.md` R1 "An approval is a plain summary" — scenarios "An intent to approve" (lines 8-10), "A new capability", "A summary written by hand" (lines 51-54): the composed summary must come from command-composed item/purpose data, not removed essay sections; update the scenario wording if it names `How it was worked out`/`Research relied on`.
+  - `capabilities/records.md` R2 "A complete record is what lets an action go on" scenario "An action is entered" / "What the command already knows": command creates/fills fewer sections; no new requirement text unless the template removal changes what is command-filled.
+- Observation on "keeping `Verify:` / `Where:` from `unified-execution-loop`": no `Verify:` or `Where:` line exists in `capabilities/*.md`, `govkit/records/governance-ledger.md`, or `govkit/records/plan.md`'s governance ledger. Those fields live on plan task entries in `govkit/records/plan.md` (lines 120, 128) and are governed by `capabilities/execution.md` R7 "Worker tasks run through a serial, code-owned execution loop" (scenarios "Dispatching a worker task", "Verifying a worker task return") and `capabilities/sessions.md` R13 "Task execution runs as a visible background loop that wakes the planner only at boundaries" (scenario "Loop reaches a planner boundary"). Inference: the parenthetical means preserve the task `Verify:`/`Where:` task fields introduced by `unified-execution-loop` while removing only the governance-ledger essay sections; do not remove those task fields. Worth confirming in the item draft because the wording is ambiguous.
+
+### Item 3: mechanical-gates-and-advance
+
+Affected requirements and exact scenarios:
+
+1. `capabilities/planning.md` R15 "Planning runs in two code-rendered phases" — [replace/heavily change]
+   - All scenarios: "Phase 1 runs on every path", "Approving a sequence of items", "Phase 2 is shaped by the path" (explicitly names in-place/simple/review-first/ask-first), "Revising an item during Phase 2", "Findings step only on re-entry". Replace the 4-way projection and named paths with the 7 stateless mechanical gates and one `govkit advance <name>` transition command with a compact additive-reveal planning card. Likely retitle to the mechanical-gates/advance requirement.
+2. `capabilities/proportion.md` R3 "The ratings decide which steps are done" — [replace/change]
+   - All 12 scenarios name the old paths or 4-way projection: "Simple work", "Simple work small enough to do in place", "Work in place turns out larger", "The kit checks what was done in place", "A plan of simple work outside its item", "Other work", "A plan with a design choice", "A plan with no design choice", "An item on every path", "Nothing is built before a yes", "Research beyond the repository", "A rating changes the path" (line 128 explicitly says re-rendered Phase 2 card for new path). Replace path-driven steps/stop order with the 7 mechanical gates; keep the rating inputs and proportional research rule where they still apply. Decide whether `in-place` stays as a gate condition or disappears as a named path.
+3. `capabilities/proportion.md` R2 "A rating follows the facts" — [change]
+   - Scenarios "The ask about what is wanted", "At the ask", "Simple work after the yes", "The owner names the simple path", "A rating that looks too high"/"The owner sets a rating": remove/replace "simple path" naming and tie the after-yes behavior to gate outcomes; keep the rule that ratings are given at the end of Phase 1, made firm from parts affected, raised by agent/lowered only by owner.
+4. `capabilities/proportion.md` R4 "Every path leaves the same trace" — [change]
+   - Scenarios "The record of simple work", "The record of work done in place", "A step that is not due", "What a record must hold", "A worker on the simple path": replace per-path trace wording with "every gate path leaves the same trace" (or equivalent), keeping trace content and no-section-for-undue-step rule.
+5. `capabilities/completion.md` R1 "A change reaches the default branch only on the owner's yes" — [change]
+   - Requirement sentence and scenarios "The owner accepts", "A change is withdrawn", "Simple work is finished", "Simple work with a finding left": add the Gate 7 exception allowing auto-merge for low-risk proof-only changes, with the safeguards (project check passed, no open finding, proof-only/low-risk criteria) replacing the blanket "only on the owner's yes". Rename/replace simple-path scenarios with gate-based wording.
+6. `capabilities/completion.md` R2 "The owner accepts what they can observe" — [change]
+   - Scenarios "The owner is asked to accept", "Ticked tasks", "Simple work that changes a requirement", "Part of a change is not accepted": Gate 7 auto-merge means no owner acceptance for qualifying low-risk proof-only changes; add/adjust scenario for proof-only auto-merge (evidence/proofs still judged mechanically before merge) and remove simple-path-only wording.
+7. `capabilities/completion.md` R3 "Acceptance changes the requirements exactly as the items say" — [change, light]
+   - Scenario "A change is accepted": clarify accepted or Gate-7 auto-merged change writes requirements exactly as items say and marks items delivered.
+8. `capabilities/review.md` R1 "Everything written is checked at least once, and the ledger attests to it" — [change]
+   - Scenarios "A plan is written" (beyond simple path), "A delivery is made" (simple path before merge), "Tasks on the simple path", "Work done in place": replace named-path triggers with gate triggers; no named paths remain.
+9. `capabilities/review.md` R2 "A plan beyond the simple path is reviewed by a fresh reviewer" — [change]
+   - Title and scenarios "What every plan review reads", "What the review judges", "An open problem", "A revised meaning", "The ask for a revised meaning", "A plan corrected before the owner's yes": trigger fresh review by the mechanical gate that requires it rather than "beyond the simple path"; keep substance.
+10. `capabilities/review.md` R4 "The delivery passes only after mechanical checks and review against the plan" — [change]
+   - Scenario "Who reviews the delivery" names "work done in place", risk high, in-context tasks, large diff; align wording with Gate 5/6/7 triggers and remove in-place path naming.
+11. `capabilities/review.md` R10 "The testing standard binds at review" — [change, light]
+   - Scenario "Simple work's tests are checked too": rename to the gate/rule for low-risk proof-only or non-reviewed changes so no named simple path remains.
+12. `capabilities/owner-approvals.md` R8 "The owner is stopped only to approve what is wanted, to approve the plan and to accept the change" — [change]
+   - Requirement sentence ("simple work stops once") and scenarios "Simple work", "A change with nothing unusual": replace path-specific stop counts with gate/stop outcomes; add/adjust scenario for Gate 7 auto-merge where no acceptance ask occurs.
+13. `capabilities/owner-approvals.md` R1 — [change]
+   - Scenario "Simple work to approve" (lines 32-35): replace simple-path approval wording with the gate result; ask composition must use the compact additive-reveal card/fields.
+14. `capabilities/owner-approvals.md` R4 "Planning stops only where a decision is needed" — [change]
+   - Scenario "Approve and plan now": align with `govkit advance <name>` transition (and Item 4's same-session planner).
+15. `capabilities/owner-approvals.md` R10 "Approved work can be held" — [change]
+   - Scenarios "Work beyond the simple path is held" and "Simple work is held": replace named paths with gate-based work/approval states.
+16. `capabilities/execution.md` R5 "A change's work is kept on its own branch" — [change]
+   - Scenarios "The plan of simple work", "A plan reviewed before the owner's yes", "Work done in place", "A planner is started before the plan is approved": replace path/order triggers with mechanical gates/advance transitions; keep "no build before the yes the gates call for".
+17. `capabilities/execution.md` R1 (Item 4 too) / R7 — [change, boundary]
+   - R1 simple-work trigger and R7 `Where:` tasks interact with Gate 5/6; map R1/R7 changes in Item 4 to avoid double-editing.
+18. `capabilities/research.md` R3 "Research is in proportion to the task" — [change, light]
+   - Scenario "Simple work" (lines 46-48): replace simple-path naming with the gate/rating threshold.
+19. `capabilities/authority.md` R4 "Work that changes the project goes through the kit" — [change]
+   - Scenarios "The owner names the path" (lines 55-57) and "Simple work would make a requirement untrue" (lines 59-61): named simple path and per-path behavior must be rewritten to the gate rule (owner naming a path might become naming/accepting a gate outcome or be removed if paths no longer exist). Also R5 scenario "Simple work" names simple-path one-ask; update to gate outcome.
+20. `capabilities/model-selection.md` R2 "The ratings pick each role's profile" — [change]
+   - Scenarios "One planner" (line 73: "simple work small enough to do in place has no planner") and "The check of the delivery" (line 102: "work done in place is checked by the session that did it") reference named paths; update to gate conditions. Also "The planner at the item ask" references starting a planner (Item 4).
+21. `capabilities/sessions.md` R9 "One session owns a piece of work at a time" — [change]
+   - Scenarios "Simple work" and "Work done in place" name paths; update to gates (and Item 4's single active session). Cross-reference only.
+22. `capabilities/planning.md` R8 "A plan is only a draft until the owner approves it" — [change, light]
+   - Scenario "A plan is being drafted" names "for simple work the yes to what is wanted" and "the plan's path"; align with gates.
+23. `capabilities/kit-text.md` R1/R2/R3 — [change, process]
+   - Planning card becomes compact additive-reveal: update `govkit/cards/planning.md` and its rendered stage limits (`govkit/text-limits.txt` `card planning intent/meaning/open/simple` and `file cards/planning.md`). Add/update text proof rows for every sentence changed; mechanical floors on `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml` and the one-way ratchet touch the kit-text R2 limit mechanism and `govkit/bin/lib/text-size.mjs` / `text-limits.txt` / `start-limits.txt`; if this is a new kit rule, add it under kit-text R2/R1 (one owner) rather than restating limits in proportion/records. Compact commit trailers are a records/authority surface (`records` R1 commit record and trailer texts), not a new planning rule unless owner wants it in records.
+
+Kit surfaces for item 3:
+- `govkit/bin/lib/level.mjs` (simple/in-place marks), `plan.mjs`/`plan-state.mjs` (path computation, due sections, `Path:` line), `action.mjs`/`action-core.mjs` (phase 1/2 projection, routes, intents), `record-cmd.mjs`/`record-core.mjs`/`records-core.mjs` (`dueOf`/`dueBlocksOf`/sections), `complete.mjs` (merge/complete), `deliver.mjs`, `hand.mjs`, `loop.mjs`, `models.mjs` (read_limit), `text-size.mjs`, `render.mjs`, `govkit.mjs` (verbs/usage), `paths.mjs`.
+- New `govkit advance` verb in `govkit.mjs`, new/updated card steps; compact trailers likely in `store.mjs`/`git-store.mjs`/`action.mjs` route commit writing.
+
+### Item 4: unified-planner-and-fast-execution
+
+Affected requirements and exact scenarios:
+
+1. `capabilities/sessions.md` R9 "One session owns a piece of work at a time" — [change]
+   - Scenarios "The owner approves what is wanted and says to plan now" (lines 205-208), "Simple work" (lines 217-219), "Work done in place" (lines 221-223), "The session that handed the change on" (lines 225-228), "A host that cannot start a session" (lines 230-232): replace "kit starts the change's planner in the new change's own workspace at that yes" with the initial session staying as active planner/executor and moving into/working on the change's worktree; no second planner is spawned at Intent approval. "An item that is already wanted" may also need wording for adopting the existing item in the current session. Keep "owner approves and stops".
+2. `capabilities/sessions.md` R8 "A change's sessions sit in the change's own workspace" — [change]
+   - Scenarios "The planner of a change" (lines 185-187), "Research before the change exists", "A host without workspaces": the active planner/executor is the initial session placed in the change's workspace/worktree at the advance point, not a newly started planner.
+3. `capabilities/sessions.md` R7 "A session is named by its role and what it works on" — [change, light]
+   - Scenarios "A main session", "A session of a change", "A finished change": when the main/initial session becomes the change's planner/executor and later `done`, naming follows the same session through those roles.
+4. `capabilities/owner-approvals.md` R4 "Planning stops only where a decision is needed" — [change]
+   - Scenario "Approve and plan now" (lines 82-84): remove "by the change's planner, which the kit starts at that yes, or in the same session where the host cannot start one"; the same session continues into planning/execution on the change worktree.
+5. `capabilities/execution.md` R5 "A change's work is kept on its own branch" — [change]
+   - Scenario "A planner is started before the plan is approved" (lines 40-42) and "The plan of simple work"/"A plan reviewed before the owner's yes"/"Work done in place": replace planner-start moment with the initial session entering the change worktree/branch at the recorded gate; nothing committed/built before the gate's yes.
+6. `capabilities/model-selection.md` R2 "The ratings pick each role's profile" — [change]
+   - Scenarios "One planner" (line 73: one planner started on ratings profile; simple in place no planner), "The planner at the item ask" (lines 75-77: ask names profile the planner will be started on), "A session on a weaker profile", "Changing the session's model", "A task" (worker executor/cheap/architecture profile): keep the profile selection rule but make the initial/current session the planner/executor; if the current session is weaker than the profile, the existing stop/ask behavior applies rather than spawning a planner silently. "The check of the delivery" (line 102: work done in place check) aligns with Item 3 gates.
+7. `capabilities/execution.md` R1 "Tasks go to a fresh worker unless the work is small" — [change]
+   - Requirement sentence and scenarios "The tasks of a change", "One small piece of work": Gate 5 enables in-context execution by the planning session as the default/normal path for bounded tasks; Gate 6 diff-size escalation sends a task to a fresh worker when the diff/task exceeds the threshold. Define the threshold/ratings rule here (execution R1) and reference it from planning/R7 tasks; do not restate it in review/sessions.
+8. `capabilities/execution.md` R7 "Worker tasks run through a serial, code-owned execution loop" — [change, light]
+   - Scenarios "Dispatching a worker task", "Verifying a worker task return", "Profile-bounded cold retries and escalation", "Yielding to the planner": clarify loop applies to worker-dispatched tasks; in-context tasks run under Gate 5 and escalate on Gate 6 diff size. Add a scenario for Gate 6 escalation from in-context to worker if not covered by R1.
+9. `capabilities/review.md` R4 "The delivery passes only after mechanical checks and review against the plan" — [change]
+   - Scenario "Who reviews the delivery" (lines 99-104): currently a fresh session reviews when "the planning session carried out the tasks itself"; with Gate 5 in-context execution and Gate 6 escalation, restate the trigger (for example fresh reviewer on Gate 6/escalated or high-risk/large work; in-context review otherwise) so the requirement matches the new execution model.
+   - Scenario "A correction goes only as far back as it must" in R7 mentions planner context for small bounded low-risk edits; align with Gate 5/6, or cross-reference execution R1.
+10. `capabilities/planning.md` R16 "Tasks are sliced as independently verifiable units with clear edit boundaries" — [change, light]
+    - Scenarios "Self-consistent task boundary" and "Orthogonal task parameters" require Profile/Write/Read/Verify but not Where; if Gate 6 diff-size threshold or in-context default adds/changes task fields, update here. Keep `Verify:`/`Where:` fields per parenthetical in Item 2 (task template `govkit/records/plan.md`).
+11. `capabilities/planning.md` R11 "Each task says what it serves and how it will be shown" — [no change unless `Where:`/proof wording changes]; `capabilities/sessions.md` R13 "Task execution runs as a visible background loop that wakes the planner only at boundaries" — [no rule change for in-context tasks; clarify worker tasks only if needed].
+12. `capabilities/research.md` R4 "A session that plans reads little of the repository itself" — [replace/change]
+    - Requirement sentence and scenario "The limit" (line 64-65) explicitly say "up to three files unless the project sets another number"; replace `planning.read_limit` / 3-file count with a read-only bash/file budget (e.g., read-only shell commands and/or file budget). Update "Facts are needed", "Too small to hand on" to the new budget terms; keep "Research that needs judgment".
+    - Code/config surfaces: `govkit/bin/lib/config.mjs` (planning.read_limit setting), `models.mjs` / `models-core.mjs` (`readingLimitText`), `govkit.yaml` docs (`docs/install-and-update.md` line 161), tests/govkit/models.test.mjs, `govkit/design.md` line 211, `govkit/trace.md` line 120.
+13. `capabilities/research.md` R2 "Research is kept in one growing record" — [change/add]
+    - Scenario "A question is asked" (lines 26-28): new one-command `govkit research <name> "<q>"` records the question in the research record; state that it writes the question with decision/capabilities/items/plan concerns (or command-filled fields). Add a scenario if needed for the one command; do not duplicate the record-keeping rule in planning.
+    - Scenario "A question already answered" stays.
+    - Code surface: `govkit/bin/govkit.mjs` currently limits `research` to `list`/`show` (line 108) and usage lines 27, 58, 72; add the new one-command form and its handler (likely in `research.mjs`/new lib), plus tests/govkit/research.test.mjs and docs.
+14. `capabilities/kit-text.md` R2/R3/R5 — [change, surface]
+    - `govkit/cards/planning.md` (notes about handing planning to a new session; steps `approve-intent`, `develop-meaning`, `write-tasks`, delegation), `govkit/cards/execute.md` (in-context vs worker execution), `govkit/records/plan.md` (`Where:` line wording), `govkit/preamble`/AGENTS static rules "One session owns the work" (currently says intake names planner and planner owns; must be updated in kit static rules source). Any kit-text edit needs proof rows and limit updates.
+
+Cross-capability overlapping requirements that must not be duplicated:
+- Item 3 changes `planning` R15, `proportion` R2-R4, `review` R1-R2/R4, `owner-approvals` R1/R4/R8/R10, `completion` R1-R3, `execution` R5, `research` R3, `authority` R4-R5, `model-selection` R2, `sessions` R9, `kit-text` R2/R3. Put the gate rule in one capability (`proportion` R3 or a new `proportion` capability requirement "The gates decide the steps") and have others say "as the gates call for" with a cross-reference; do not restate the seven gates in each.
+- Item 4 overlaps Item 3 on planning R15/cards/execution R5 and on model-selection R2 and sessions R7-R9. Assign ownership in the item drafts: one item owns the gate/advance rule (proportion R3 + planning R15), the other owns the single-session/Gate-5/6 execution rule (sessions R9/R8 + execution R1/R7 + model-selection R2 profile continuity), each referencing the other.
+- Item 1 overlaps Item 2/3 on `planning` R5 follow-up ask and `kit-text` R2/R5; keep follow-up surfacing rule in planning R5, ask format in owner-approvals R1, template shape in records/cards, and cross-reference.
+- `capabilities/records.md` R2/R3 already owns "command checks form, missing/wrongly formed refused"; do not add duplicate form rules to planning R5/research R2 — only name the added command/worker-refusal behavior in the owning capability and cross-reference records R3.
+
+Inference/confidence/limits:
+- High confidence on exact requirement numbers/titles/scenarios and current template/card/code surfaces, from direct reads at base 667875bca.
+- Medium confidence on final placement/wording where the item description leaves a choice (e.g., whether owner-approvals R3 is removed or rewritten; whether in-place survives as a gate condition under item 3; exact Gate 7 low-risk/proof-only criteria; exact read-only bash/file budget; whether `governance-ledger` `Verify:/Where:` wording refers to task fields).
+- Limit: this pass did not edit anything, did not run tests, and did not read the full test suite or every audit/doc file; no new requirement text was drafted, only the exact current requirements/scenarios and what must change.
+
+## Repository surfaces
+
+- `capabilities/planning.md`: R1-R17; R5 follow-up triage/merge/worker fields, R8/R15 drafts/phases/gates, R16 task fields, R2 item template impact. exists.
+- `capabilities/owner-approvals.md`: R1 ask composition and removed item fields, R3 minimum-why, R4 approve-and-plan, R6 approval/hash check, R8/R10 stop/hold rules, R1/R8/R10 named paths. exists.
+- `capabilities/review.md`: R1/R2/R4 review record shape and hidden-path triggers; R7/R10 simple/in-place wording. exists.
+- `capabilities/records.md`: R1-R3 commit/form rules (cross-reference only); governance-ledger/template changes. exists.
+- `capabilities/proportion.md`: R2 ratings/path naming, R3 path-to-gate replacement, R4 trace/removed `Why this is the least`. exists.
+- `capabilities/completion.md`: R1 owner-yes/Gate 7 auto-merge relaxation, R2 acceptance/auto-merge, R3 requirement application, R4 completed artifact. exists.
+- `capabilities/execution.md`: R1 fresh-worker/in-context and Gate 6 escalation, R5 branch/worktree, R7 worker loop/Verify/Where. exists.
+- `capabilities/sessions.md`: R7/R8/R9 session naming/workspace/single owner, R13 background loop/Where boundary. exists.
+- `capabilities/research.md`: R2 one-command `govkit research`, R3 simple-path wording, R4 read limit/budget. exists.
+- `capabilities/kit-text.md`: R1/R2/R3/R5 template/card/rules changes, size limits and proof rows. exists.
+- `capabilities/authority.md`: R4/R5 named path references (not in packet's where-to-look but affected by item 3). exists.
+- `capabilities/model-selection.md`: R2 "One planner", "The planner at the item ask", "The check of the delivery" path/planner wording (not in packet's where-to-look but affected by items 3/4). exists.
+- `capabilities/distribution.md`: no requirement changes found; only draft-folder ignore reference at line 47. exists.
+- `govkit/records/items.md`: required `## Contributes to`, `## Why this is the least`, item template; item 1 changes. exists.
+- `govkit/records/plan.md`: Meaning/tasks template, `Verify:`/`Where:` task fields (lines 120, 128), `Research relied on`; item 2 progressive artifact/Where-Verify preservation. exists.
+- `govkit/records/plan-ledger.md`: essay plan-review/delivery-review sections; item 1 exception-only template, item 3/4 gate references. exists.
+- `govkit/records/governance-ledger.md`: essay approval sections `How it was worked out`, `Research relied on`, `Capabilities and overlaps`, `Why these items`, `What comes next`, `Follow-ups read`; item 2 removal. exists.
+- `govkit/cards/planning.md`: Phase 1/2 steps, follow-up line, cards/text-limits; items 1/3/4. exists.
+- `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`: review step/record essay prompts; item 1 exception-only. exists.
+- `govkit/cards/execute.md`, `govkit/cards/completion.md`, `govkit/cards/worker.md`: execution/gate/card text surfaces; items 3/4. exists.
+- `govkit/rules/follow-ups.md`, `govkit/rules/capabilities.md`, `govkit/rules/ratings.md`, `govkit/rules/research.md`, `govkit/rules/workers.md`, `govkit/rules/findings.md`: shared rules affected by follow-up merge/refusal, placement, path/gate wording. exists.
+- `govkit/bin/lib/follow-up.mjs`: `add()` refuses empty why/seen; `fileImprovements()` defaults empty why/seen; `merge()` refuses kept `taken`. exists.
+- `govkit/bin/lib/follow-up-core.mjs`: `STATUSES`, `MOVES`, `improvementsOf` (tolerates missing why/seen). exists.
+- `govkit/bin/lib/record-cmd.mjs`: item labels `Contributes to`/`Why this is the least`, `followUpsStatus` full-capability check, review/plan/ledger section checks and `draftedItems`/`analyseItem` surfaces. exists.
+- `govkit/bin/lib/start-inputs.mjs`: planning inputs capability-scoped follow-ups/research; `collapsed` stage rendering; `planSection`/`itemsSection` surfaces. exists.
+- `govkit/bin/lib/record-core.mjs`, `records-core.mjs`, `records.mjs`: `SHORT_SECTIONS`, `DELIVERY_SHORT_SECTIONS`, `sectionsFor` and validation templates; item 1/3 surface. exists.
+- `govkit/bin/lib/action.mjs`, `action-core.mjs`: governance-ledger/plan approval composition, `AFTER_SHOWN`, routes, `planningView`, item ask composition. exists.
+- `govkit/bin/lib/plan.mjs`, `plan-state.mjs`: `MEANING_LABELS`, path/due sections, `Path:` handling, follow-up read parsing. exists.
+- `govkit/bin/lib/config.mjs`, `models.mjs`, `models-core.mjs`: `planning.read_limit` setting and printed reading-limit text. exists.
+- `govkit/bin/lib/level.mjs`, `complete.mjs`, `deliver.mjs`, `deliver-core.mjs`, `hand.mjs`, `hand-core.mjs`, `loop.mjs`, `loop-core.mjs`, `text-size.mjs`, `render.mjs`, `paths.mjs`, `govkit.mjs`: named paths/phase projection, hand-over/planner start, merge/complete, limit and usage surfaces. exists.
+- `govkit/text-limits.txt`, `govkit/start-limits.txt`: current card/file/start limits that fall when templates/cards shrink and need owner yes for additions. exists.
+- `govkit.yaml`: project settings file present at repo root; source the config parser reads for `planning.read_limit` and checks. exists.
+- `govkit/docs/install-and-update.md` line 161, `govkit/docs/hand-over.md`, `govkit/docs/what-every-record-asks.md`, `govkit/docs/completion.md`, `govkit/docs/ratings-policy.md`, `govkit/design.md`, `govkit/trace.md`: docs referencing read_limit, paths, hand-over/planner, review/records; need follow-up updates when code/requirements change. exists.
+- `tests/govkit/follow-up.test.mjs`, `action-intent.test.mjs`, `action-corrections.test.mjs`, `record.test.mjs`, `records.test.mjs`, `start-inputs.test.mjs`, `plan.test.mjs`, `loop.test.mjs`, `hand-packets.test.mjs`, `models.test.mjs`, `research.test.mjs`, `text-limits.test.mjs`, `render.test.mjs`, `delivery-gates.test.mjs`, `complete-merge.test.mjs`: affected test files (not run or modified in this pass). exists.
+
+## External sources
+
+none needed.
+
+## What this changes
+
+Rules in: exact requirement/scenario map for all four items; ownership split to avoid duplicated rules; specific code gaps for follow-up merge into `taken`, worker empty why/seen, follow-up triage scope, review templates, governance-ledger essay sections, read_limit and one-command research.
+Rules out: treating the four items as independent edits to `planning.md` alone — `authority.md` and `model-selection.md` also carry named-path/single-planner wording, and items 2/3/4 overlap on `planning` R15, `proportion` R2-R4, `review`, `execution`, `sessions` and `kit-text` limits/proofs.
+Leaves open for Phase 1 owner/planner decisions: final wording for `owner-approvals` R3, whether named in-place/simple artifacts disappear completely, exact Gate 7 criteria, exact read-only bash/file budget, and the ambiguous `Verify:`/`Where:` parenthetical.
+
+## Not checked
+
+Did not run any tests or checks; this was a single read-only mapping pass. Did not read the full `tests/`, `govkit/docs/`, `govkit/audit/`, open plans on the `records` branch, or all 154 open follow-ups (Question 2 covers follow-ups/queued items). Did not inspect code paths for Gate 7/7 gates (they do not exist yet at this base); their implementation surfaces are inferred from current path/action/complete/merge modules. Did not read `govkit/preamble/` files in full or every rule file beyond greps; static AGENTS rule text was read in the project instructions.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 318
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-16
+session: b3e17ffe-11b6-450e-abb0-2452452ce231
+authority: none needed
+base: 667875bca
+summary: 86 of 154 open follow-ups belong to the 10 touched capabilities; 12 are taken up by the 4 items, 2 are duplicates to merge into taken items, 72 stay open, and all 11 queued-item overlap boundaries are stated.
+concerns: planning, owner-approvals, review, records, proportion, completion, execution, sessions, research, kit-text
+answers: 2
+outcome: answered
+
+## Answer
+
+### Question 1 — open follow-ups for the touched capabilities
+
+Observation: on `records` (tip `151d2248b`, base `667875bca`), `follow-ups/` holds 154 `open` and 0 `offered` follow-ups. By the `for:` field, 86 of the 154 are in the 10 touched capabilities: planning 18, sessions 13, review 11, records 9, kit-text 8, execution 7, completion 6, owner-approvals 6, research 5, proportion 3. The other 68 are for `new capability` (36), `distribution` (16), `model-selection` (13), `authority` (2), `project-processes` (1), and are outside this intent's touched capabilities.
+
+Inference and recommendation: take up 12 directly overlapping follow-ups across the 4 items, merge 2 duplicates into 2 of those kept targets, and leave the remaining 72 open. The exact paste-ready `Follow-ups read` text is:
+
+````markdown
+#### Follow-ups read
+Taken up:
+- by `slim-ceremony-and-triage`: `allow-govkit-follow-up-merge-to-merge-a-20261214` (merge into taken), `reduce-information-shown-to-the-owner-at-20261214` (slim asks), `the-one-ask-for-simple-work-is-long-for-20261207` (slim asks), `when-an-item-changes-a-requirement-the-t-20261208` (show only new/changed scenarios), `a-plan-s-scenario-table-needs-a-row-for-20261207` (drop unchanged-scenario boilerplate), `omit-full-research-reports-and-duplicate-20261214` (exception-only review packets/templates).
+- by `single-change-artifact`: `a-wanted-item-is-the-first-section-of-it-20261207` (one progressive item/plan artifact).
+- by `mechanical-gates-and-advance`: `stale-texts-after-levels-the-where-here-20261207` (stale texts from the four named paths), `add-a-check-mode-to-govkit-bin-text-limi-20261215` (mechanical `--check` exit for kit text).
+- by `unified-planner-and-fast-execution`: `for-simple-work-of-a-few-lines-with-a-co-20261207` (in-context execution and self-checklist for tiny work), `the-limit-on-what-a-planning-session-rea-20261208` (replace the read limit with a read-only budget), `ensure-planners-use-govkit-hand-unit-res-20261215` (one-command kit research instead of host-native subagents).
+
+Duplicates to merge (owner yes at the stop):
+- `govkit-bin-text-limits-mjs-exits-0-even-20261210` into `add-a-check-mode-to-govkit-bin-text-limi-20261215` (both require `text-limits.mjs` to fail non-zero on over/under/missing/stale entries; keep the newer follow-up whose `--check` path is already called by the loop).
+- `main-session-did-not-use-govkit-planning-20261214` into `ensure-planners-use-govkit-hand-unit-res-20261215` (both record a planner using host-native subagents instead of the kit's research hand-over; keep the one naming the command surface).
+
+Offered: none on the records branch.
+
+Left open:
+- Completion: `a-host-level-publication-setting-that-pr-20261207` (publication-setting design, not one of the 4 items); `a-route-done-in-place-that-is-killed-dur-20261209` (in-place crash recovery; revisit or obsolete after item 3 replaces the named paths); `completion-s-record-can-say-follow-ups-r-20261207` (completion-record bug, outside); `the-ask-to-accept-a-change-is-written-by-20261209` (acceptance-ask recording, outside); `the-route-not-accepted-wrote-none-under-20261209` (route bug, outside); `when-main-moves-while-the-project-s-chec-20261209` (check reuse after main moves, outside).
+- Execution: `a-later-item-on-model-selection-and-cont-20261204` (model/context research, outside); `a-project-s-slow-lane-runs-apart-from-th-20261206` (slow-lane orchestration, outside); `a-trial-harness-script-that-makes-the-pr-20261209` (trial harness, outside); `an-escalation-ladder-and-an-inbox-where-20261207` (escalation/inbox, outside); `choose-the-tests-a-change-runs-from-the-20261209` (path-based test selection, outside); `no-test-makes-a-workspace-s-archive-fail-20261208` (missing archive-failure test, outside); `the-fake-paseo-s-base-answers-have-no-ag-20261208` (test-fixture cleanup, belongs with queued test items).
+- Kit-text: `count-a-removal-s-words-the-same-way-as-20261209` (proof word-count bug, outside); `give-task-workers-the-kit-text-requireme-20261212` (task-packet kit-text input, outside); `govkit-design-md-how-guidance-is-deliver-20261209-2` (design.md stale list, outside); `the-ask-on-a-kit-text-plan-counts-growth-20261209` (kit-text ask accounting, outside); `the-kit-text-requirements-reach-the-plan-20261209` (input timing, outside); `the-plan-check-could-list-every-size-lim-20261209` (plan-check listing, outside).
+- Owner-approvals: `a-one-word-yes-is-recorded-with-a-long-a-20261207` (approval-record fidelity, outside); `count-how-often-a-plan-review-sends-an-a-20261207` (measurement, outside); `what-the-agent-says-to-the-owner-at-the-20261207` (check shown ask equals composed ask, outside).
+- Planning: `a-change-that-adds-a-setting-cannot-use-20261208` (settings key on main, outside); `a-follow-up-filed-from-a-project-the-lis-20261206` (follow-up list/message, outside); `a-plan-has-no-command-to-add-or-revise-o-20261207` (task-editing command, outside); `a-planning-hand-over-can-open-with-a-ver-20261207` (large hand-over summary; item 4 removes the routine planner hand-over, keep for remaining hand-overs); `a-test-for-the-two-10-2-items-that-have-20261208` (missing tests, outside); `a-way-for-a-scratch-project-to-be-given-20261207` (scratch-project purpose ask, outside); `git-apply-of-a-patch-kept-under-govkit-i-20261213` (planner patch workflow, outside); `grep-downstream-test-fixtures-before-wri-20261213` (planner practice, outside); `show-the-wanted-items-as-one-dependency-20261205` (dependency graph view, outside); `the-messages-of-the-mark-show-the-look-i-20261208` (in-place mark quoting; revisit or obsolete after item 3 replaces named paths); `the-planner-is-shown-for-each-file-a-tas-20261207` (planner test map, outside); `this-repository-s-agent-rules-list-the-k-20261209` (AGENTS.md capability list, outside); `work-whose-result-a-person-reads-or-uses-20261206` (human-facing output factor, outside).
+- Proportion: `the-rating-criteria-do-not-see-that-work-20261208` (rating floor for instruction work, outside); `the-ratings-rule-gives-no-anchor-for-mid-20261207` (rating anchors, outside); `this-project-s-settings-list-the-kit-s-d-20261208` (project settings follow-up, outside).
+- Records: `a-session-s-use-is-recorded-under-one-mo-20261207` (model/cost record bug, outside); `govkit-trace-md-and-govkit-needs-md-are-20261207` (manual trace/needs checks, outside); `regenerate-govkit-docs-what-every-record-20261209` (regenerate docs, outside); `small-faults-in-what-the-commands-print-20261207` (command-output faults, outside); `the-cost-measure-gives-a-change-s-own-sh-20261207` (cost measure bug, outside); `the-follow-up-template-s-seen-in-line-na-20261208` (follow-up template wording; item 1 only rejects empty why/seen); `the-planning-only-test-every-field-line-20261208` (test pruning, outside); `the-reader-drops-with-nothing-said-a-lin-20261208` (card-parser warning, outside); `two-plan-written-commits-for-change-tags-20261208` (double-count check, outside).
+- Research: `a-plan-written-after-another-change-merg-20261208` (recheck after base moves, outside); `govkit-measure-reports-how-many-reposito-20261208` (measurement of the old read limit; revisit after item 4 replaces the read limit); `open-ended-exploration-needs-its-own-way-20261208` (exploration practice, outside).
+- Review: `a-change-that-the-plan-says-must-merge-a-20261208` (merge-after plan check, outside); `allow-govkit-to-recover-or-clear-a-deliv-20261214` (detached-check recovery, outside); `avoid-crediting-unrelated-test-count-cha-20261212` (completion test count, outside); `design-a-fast-slow-test-lane-split-and-p-20261215` (test lanes, outside); `detached-delivery-check-dies-without-wri-20261215` (detached-check terminal state, outside); `do-not-mark-unchanged-earlier-tasks-evid-20261215` (evidence staleness on appended tasks, outside); `language-agnostic-mechanical-enforcement-20261214` (code-design enforcement, outside); `start-independent-delivery-review-only-w-20261214` (delivery-review proof gating, outside); `the-correction-evidence-guard-red-for-du-20261213` (fixture coupling, outside).
+- Sessions: `a-later-kit-command-closes-the-workspace-20261208` (workspace close, outside); `a-planner-on-a-stronger-profile-than-the-20261208` (profile switch at first look; revisit after item 4 removes the routine second planner); `a-planner-whose-change-was-withdrawn-is-20261208` (withdrawn planner rename, outside); `ask-paseo-s-makers-for-a-finish-notice-o-20261208` (upstream Paseo request, outside); `automatically-start-independent-intake-f-20261212` (independent intake, outside); `check-lock-mjs-s-treestate-and-stopowned-20261214` (check-lock process state, outside); `correct-the-separate-branch-created-noti-20261211` (branch notices wording, outside); `delivery-check-240-s-ceiling-and-lingeri-20261215` (delivery-check ceiling/heartbeat, outside); `govkit-design-md-what-the-kit-does-not-g-20261208` (design.md wording, outside); `status-shows-whole-minutes-only-a-hand-o-20261208` (status display, outside); `tests-govkit-move-from-old-kit-test-mjs-20261209` (migration-helper test under launcher none, outside); `the-kit-omits-the-background-mark-so-a-w-20261208` (background mark propagation, outside); `when-govkit-open-and-the-route-that-star-20261208` (duplicate Paseo workspaces, outside).
+````
+
+### Question 2 — overlap boundaries with the 11 queued items
+
+Observation: the 11 queued items are all in `records:items/` as wanted items. Their requirement surfaces are: `automatic-in-place` — proportion R3/R4, authority R4, owner-approvals R1, review R1, sessions R9, model-selection R2; `wanted-items-compatible` — adds planning requirement “The wanted items are compatible”; `research-completeness` — adds two research requirements, changes research R3, changes sessions R2, adds review requirement “Reviewers receive complete and attributable research”; `verification-integrity` — changes review R4 (planning has no requirement change); `general-hand-over` — adds sessions requirement for a project tool's hand-over; `scratch-runs-leave-nothing` — adds sessions requirement for hidden/cleaned scratch runs; `split-oversized-bin-modules`, `deduplicate-test-helpers`, `split-oversized-test-files` — review has no requirement change (code/test organization); `public-interface` — adds distribution requirement; `project-defined-processes` — adds project-processes requirement.
+
+Inference and recommendation: keep all 11 queued records untouched. New items must be drafted against disjoint requirement surfaces where possible; where a same-requirement collision is unavoidable with `automatic-in-place`, state that the queued item remains untouched now and must be replanned after the overlapping new item is delivered or dropped, because planning's compatibility rule forbids two wanted items changing the same requirement. The exact paste-ready `Capabilities and overlaps` text is:
+
+````markdown
+#### Capabilities and overlaps
+Capability placement: `slim-ceremony-and-triage` lives in planning (follow-up triage and merge into taken), owner-approvals (ask slimming), review (exception-only plan/delivery review templates), and kit-text (shrinking cards/templates); `single-change-artifact` lives in planning and records (one progressive change artifact, section hashes, governance-ledger template) and kit-text; `mechanical-gates-and-advance` lives in planning, proportion, completion (Gate 7 relaxes R1), records (compact trailers), and kit-text; `unified-planner-and-fast-execution` lives in sessions (initial session remains planner/executor), execution (in-context Gate 5 and diff-size Gate 6), research (read-only budget and `govkit research`), and kit-text.
+
+Overlaps with queued items, kept apart and untouched in this intent:
+- `automatic-in-place`: kept untouched. It owns automatic in-place eligibility, the scoped owner waiver, and its edits to proportion R3/R4, authority R4, owner-approvals R1, review R1, sessions R9 and model-selection R2. Boundary: item 1 limits itself to ask/template presentation and must not absorb the waiver scenarios; item 3 must not take over automatic selection/waiver or edit the same R3/R4 scenarios; item 4 must not change the in-place session-ownership scenarios. If item 1 (owner-approvals R1), item 3 (proportion R3/R4) or item 4 (sessions R9) must change the same requirement, `automatic-in-place` stays untouched as a queued record and is replanned after that item is delivered, since two wanted items cannot both change one requirement.
+- `wanted-items-compatible`: kept untouched. It adds the planning compatibility requirement. Boundary: none of the 4 items changes that requirement; each new item draft must be mutually compatible and compatible with the queued items' requirement changes when this intent is checked, and item 2 changes the storage/parsing shape of items and plans, not the compatibility rule.
+- `research-completeness`: kept untouched. It owns research R3, the two added research requirements, the sessions R2 loop-return changes, and the added review requirement on complete attributable research. Boundary: item 4 owns research R4 (read-only budget) and the one-command research surface only, not R3 or the added research requirements; item 1 changes review templates/packets only and must preserve the evidence scope the added review requirement demands, removing duplication rather than evidence.
+- `verification-integrity`: kept untouched. It owns review R4 (mechanical checks, independent re-review, seam/real-topology evidence). Boundary: item 1 changes plan/delivery review templates and packet duplication only, not R4's verification judgments; item 4's Gate 5/6 in-context execution and item 3's Gate 7 auto-merge do not alter R4's required proof or independent-review triggers, and Gate 7 relaxes completion R1 only.
+- `general-hand-over`: kept untouched. It adds the sessions requirement for a project tool's hand-over outside a plan. Boundary: item 4 changes sessions R9 for in-plan planner/executor ownership and does not touch the external hand-over command, records or added requirement.
+- `scratch-runs-leave-nothing`: kept untouched. It adds the sessions requirement for hidden and cleaned-up scratch runs. Boundary: none of the 4 items changes scratch-run hiding, cleanup or host-list behavior.
+- `split-oversized-bin-modules`: kept untouched. It has no requirement change and reorganizes oversized `govkit/bin/lib/` modules. Boundary: the new items make their edits inside the existing modules and do not split, rename or restructure those modules; if both touch one file, the queued item stays untouched and is rebased after the new items.
+- `deduplicate-test-helpers`: kept untouched. It has no requirement change and consolidates test stubs/fixtures. Boundary: new tests use existing helpers and do not consolidate or replace shared test fixtures as part of the 4 items.
+- `split-oversized-test-files`: kept untouched. It has no requirement change and splits the seven oversized test files. Boundary: new tests for the 4 items stay in small/new focused files or existing appropriate files without performing the queued splits.
+- `public-interface`: kept untouched. It adds the distribution requirement for public parts across releases. Boundary: the new commands (`govkit advance`, `govkit research`) and changed templates are internal/trial mechanics not declared public parts by these items; no item changes distribution or the public-parts promise.
+- `project-defined-processes`: kept untouched. It adds the project-processes requirement. Boundary: none of the 4 items touches project-defined processes or declares a project process interface.
+````
+
+### Taken up and Depends on lists for the 4 item drafts
+
+````markdown
+#### slim-ceremony-and-triage
+Follow-ups taken up:
+- `allow-govkit-follow-up-merge-to-merge-a-20261214`
+- `reduce-information-shown-to-the-owner-at-20261214`
+- `the-one-ask-for-simple-work-is-long-for-20261207`
+- `when-an-item-changes-a-requirement-the-t-20261208`
+- `a-plan-s-scenario-table-needs-a-row-for-20261207`
+- `omit-full-research-reports-and-duplicate-20261214`
+Depends on: none
+
+#### single-change-artifact
+Follow-ups taken up:
+- `a-wanted-item-is-the-first-section-of-it-20261207`
+Depends on:
+- `slim-ceremony-and-triage` (shares owner-facing item/plan/approval templates and kit-text surfaces; settles removed boilerplate first)
+
+#### mechanical-gates-and-advance
+Follow-ups taken up:
+- `stale-texts-after-levels-the-where-here-20261207`
+- `add-a-check-mode-to-govkit-bin-text-limi-20261215` (merge `govkit-bin-text-limits-mjs-exits-0-even-20261210` into it first)
+Depends on:
+- `single-change-artifact` (gates, section hashes and advance transitions operate on the single progressive change artifact)
+
+#### unified-planner-and-fast-execution
+Follow-ups taken up:
+- `for-simple-work-of-a-few-lines-with-a-co-20261207`
+- `the-limit-on-what-a-planning-session-rea-20261208`
+- `ensure-planners-use-govkit-hand-unit-res-20261215` (merge `main-session-did-not-use-govkit-planning-20261214` into it first)
+Depends on:
+- `mechanical-gates-and-advance` (enables Gate 5 in-context execution with Gate 6 diff-size escalation and uses the advance transitions)
+````
+
+## Repository surfaces
+- `records:follow-ups/*.md` (read via Git, 154 open, 0 offered; 86 open in the 10 touched capabilities): shows the candidate inventory and exact `for:`/`seen-in:` fields; `exists`.
+- `records:items/automatic-in-place.md`, `wanted-items-compatible.md`, `research-completeness.md`, `verification-integrity.md`, `general-hand-over.md`, `scratch-runs-leave-nothing.md`, `split-oversized-bin-modules.md`, `deduplicate-test-helpers.md`, `split-oversized-test-files.md`, `public-interface.md`, `project-defined-processes.md`: shows the 11 queued items' capabilities, changes, dependencies and taken-up follow-ups; `exists`.
+- `govkit/bin/lib/record-cmd.mjs` (`followUpsStatus`, lines 483–488): shows the `#### Follow-ups read` check requires every `open` or `offered` follow-up whose `for` is in `intentCapabilities(dir, stage)` for the drafted approval; `exists`.
+- `.govkit/drafts/plan-slim-ceremony-and-triage/governance-ledger.approval.md`: shows empty `#### Capabilities and overlaps` and `#### Follow-ups read` sections waiting for these entries; `exists`.
+- `.govkit/drafts/plan-slim-ceremony-and-triage/research.question.md`: shows the two questions and the settled decision; `exists`.
+- `capabilities/planning.md`, `owner-approvals.md`, `review.md`, `records.md`, `proportion.md`, `completion.md`, `execution.md`, `sessions.md`, `research.md`, `kit-text.md`: headings confirm the requirement surfaces the 4 items and queued items touch; `exists`.
+
+## External sources
+none needed: the questions are settled entirely from the repository records and kit source named in the packet.
+
+## What this changes
+Rules in: 12 follow-ups as taken up by the 4 items (6 by item 1, 1 by item 2, 2 by item 3, 3 by item 4), with two duplicate merges recommended; all 11 queued items remain untouched, with exact requirement/code boundaries; new item dependencies form the chain item 1 -> item 2 -> item 3 -> item 4. Rules out: taking up the other 72 open follow-ups in this intent, absorbing automatic-in-place's waiver/automatic-selection changes, touching any queued item record, or treating offered follow-ups as present (none exist).
+
+## Not checked
+I did not execute `govkit follow-up merge` or any route command (committing nothing, as instructed); duplicate merges need the owner's yes and the item 1 merge fix. I did not read the full bodies of the 68 open follow-ups outside the touched capabilities beyond their `for:` classification. I did not verify that the 4 new item requirement drafts avoid every same-requirement collision with `automatic-in-place` beyond naming the required boundary above; exact R-number edits belong to the companion question 1 research and the planner's draft.
+
+## Supersedes
+none
