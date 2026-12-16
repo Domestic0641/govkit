@@ -59,5 +59,5 @@ A later verified task may change the same files without making the earlier task 
 - authority: Yes
 - base: 667875bca147a139740995dc13b77d2d3d1a8933
 - summary: Keep completed work when verified tasks edit the same files
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: yes, but now i want an investgiation of how this issue escalated from the original agent into a whole failed change wasitng $100 in tokens
