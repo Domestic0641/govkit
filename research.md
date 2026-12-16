@@ -27143,3 +27143,121 @@ No reproduction, original run, worker launch, tests, host calls or project chang
 
 ## Supersedes
 Qualifies the overlap diagnosis (331) and supersedes the prerequisite conclusion (333), not their path analysis: the proposed edits never ran, a findings review is not a pass, and independent history shows recovery without rebuilding. Recommend dropping the standalone item with the owner's yes. Reconsider if the owner requires zero repeat hands despite changed inputs, or measured current cases show governed refresh and faithful slicing cannot meet the safeguards at acceptable cost.
+
+---
+
+entry: 342
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: Reconstruct how a preventive warning became a costly withdrawn change and identify the earliest missed stop
+concerns: evidence-reuse
+status: open
+
+## Question
+Trace the chain from the initial execution-cost-guard worker abort and preventive overlap finding to a standalone wanted item, plan approval, builds, reviews, repeat proofs, withdrawal, and the later no-code conclusion. Which actor or gate made each escalation decision, what was known at the time, what test of necessity or no-code alternative was skipped, and where would the cheapest defensible stop have been? Separate owner choices as actually presented and approved from planner/worker judgments; do not infer private motives or blame the worker who first flagged a legitimate risk. Diagnose process versus software failure and recommend at most three targeted controls, preferring existing gates and habits over drafting a new change. The owner estimates about $100: distinguish measured usage, rate-card estimates, actual billed cost and missing attribution. Quantify phase/model totals from the evidence that exists; never invent prices or claim the $100 verified if not. Do not assume the item was always pointless just because it was later dropped.
+
+## Where to look
+Read the two plans' committed ledgers and plans (`change/execution-cost-guard`, withdrawn `change/evidence-reuse`), records-branch `ledger.md`, `items/evidence-reuse.md`, the overlap follow-up, and research 331, 333, 339, 341. Read the earliest durable approval with what was shown, the intake rationale, the planning and review findings, and the actual ledger and git timestamps. Use `bin/govkit measure evidence-reuse --json` (or text) for recorded usage; inspect local pricing and missing-session limits only as needed. Separate original execution-cost-guard spend and post-withdrawal diagnosis from withdrawn implementation spend; report any overlap or attribution limits. Use existing hand artifacts only where needed to settle an attribution gap; no raw transcripts or personal data in records. No external pricing guesses and no tests.
+
+## Budget and stop
+One low-cost DeepSeek Flash worker, six minutes. Read-only inventory, calculation and causal timeline from existing evidence. Stop after identifying the earliest warning that should have interrupted escalation, the strongest later missed stop, and a reconciled cost subtotal or a clear explanation why dollars cannot be reconciled. No code, branch or plan edits, reruns, installs, external actions or new agents; state any missing records. The planner will judge recommendations and final wording.
+
+## Handed to
+DeepSeek Flash at low effort for bounded collection and arithmetic. The prior Astra permission was for the now-complete original-incident diagnostic only.
+
+---
+
+entry: 343
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: A real worker abort and a preventive plan-review warning were escalated into a high-risk standalone capability without a necessity test; the cheapest stop was at the preventive findings review, before intake created the new item, and the recorded hand costs total about $14 with planning sessions unpriced.
+concerns: evidence-reuse
+answers: 1
+outcome: answered
+
+
+## Answer
+
+### Causal chain (observed; all times UTC, 2026-12-16)
+1. **Worker abort in execution-cost-guard (12:51-13:02).** The intent for execution-cost-guard had been approved (records ledger entry 80, checked 05:40, recorded 12:28; research 320). Planning wrote the plan (7d4b69c21, 12:41), an independent plan review raised findings (f5659ef07, 12:43), the owner approved the revised Meaning (plan ledger entry 3, 12:47), and the fresh review passed (34a244d4e, 12:48). Task 1 (classification) ran on DeepSeek Flash and filed done evidence with 11 passing cases (entry 5, base 34a244d4e, commit 713993a7f at 13:03). The next grouped task (original task 2, executor, ten steps/ten writes) failed twice without a usable return: 12:51:08-12:52:58 (5 compactions; hand cost $0.209944) and 12:52:59-13:02:26 (15 compactions; $0.766912). The loop stopped with no grouped proof and no done entry. The finding in entry 5 correctly asked to split the oversized task and preserve task 1.
+2. **Owner reaction and revised plan (13:21-13:25).** The owner directed smallest independently verifiable units and cheap-first assignment, and chose a host-level compaction ceiling rather than project monitoring (plan ledger entry 6, 13:22; records ledger entry 81). The planner rewrote the plan (edf53b48a, 13:22) with 5 cheap, 14 regular Flash and one Astra writer. A second plan review raised seven open task findings (a75dc7bcf, 13:25; reviewer Astra). One was preventive: the revised task 2 would edit all three files written by completed task 1, while revision task 9 could not edit the delivery freshness owner (`deliver.mjs`), so the prior proof could later be invalidated (finding 7.1). No later edit, redispatch, stale-delivery verdict or delivery attempt had occurred.
+3. **Escalation to a standalone item (13:26-13:42).** Research 331 (session 01a27ed3, 13:26-13:27, committed 13:29) confirmed the overlap rule and explicitly listed options: a separately governed prerequisite, widening task 9, or re-slicing so later tasks avoid task 1's files; it also warned that a branch fix cannot govern that run and that re-running task 1 is not reuse. It noted no inevitable immediate redispatch before commit. Planning blocked at fbb877d5f/889831308 (13:29). The planner filed follow-up `preserve-earlier-evidence-across-verifie-20261216` (8e0500779, 13:36; owner "Yes" to planning only), then intake recorded a new wanted item, evidence-reuse, at 13:42 (records ledger entry 82, session 01a27f11, checked 13:41). The owner saw one item ("Keep completed work when verified tasks edit the same files") and a proposal to start it first; the ask did not present no-code alternatives or say the failure was still hypothetical.
+4. **Planning and build of evidence-reuse (13:42-18:19).** Planning session 01a27f17 (gpt-6.2-sol, owner choice "continue w 6.2 medium.") ran research 34321/35155, wrote the receipt design, and the owner approved its Meaning (plan ledger entry 1, "approve.", 17:34). A fresh plan review raised three task-design findings (entry 2, 17:36), corrected without another owner ask (e7a1a002c, 17:37). Workers implemented tasks 1-4 (17:37-18:18; commits through a1683aa01, execute delivered 18:19). All four focused proofs passed and the project check passed (entry 7 mechanical: 1191 tests, 301.3 s).
+5. **First delivery review and correction (18:25-19:34).** The first delivery review (entry 7, reviewer Astra, 18:27) found 13 task findings despite green proofs: unsafe credit, draft overrides, staged drift, duplicate attempts, disjoint work blocked, proof-path gaps, retry drift, old-pass fallback, merged-tree gap, observation review default, missing discriminating fixture, duplicate owners, cleanup. Research 336/337 followed (18:35-18:38, Flash). Planning corrected (18:39) and dispatched task 5 to an Astra worker (18:39-18:58; hand cost $4.582628, state failed; entry 9 "partly done", commit 28ebecc37 19:06), then the owner answered findings including "compose the tasks ... cheapest possible executor. do not delegate to astra again" (entry 10, base 28ebecc37, 19:06). Planning preserved the repair and added a hook-compatible receipt commit task (entry 16), dispatched six small Flash workers (19:21-19:32, total hand cost $0.0766), and committed delivery (64bbbc9bd, 19:34).
+6. **Second delivery review, withdrawal and diagnosis (19:58-20:16).** The second delivery review (entry 17, reviewer gpt-6.2-sol, 20:01) reported all six task proofs passing but the project check failing in nine cases (ordinary routes, loop controls, cleanup, no-op delivery; 367.4 s vs 360 s) and listed eight dropped findings after withdrawal. The owner withdrew the plan at 20:09 (ledger entry 83, session 01a28041, authority "yes"; changes 61485b0fc/268e31aff kept the branch/worktree). The item was dropped at 20:15 (records commit 9cf7dcd1b) with the owner note asking for this investigation about how the issue escalated into a failed change "wasting $100 in tokens". Investigation research 340 (Astra hand 200944, 20:09-20:14, $1.568707) produced report 341: the original stop preceded any overlapping edit, no stale-delivery refusal in execution-cost-guard ever occurred, current main would refuse only a genuine stale proof, and cancel/refresh/re-slice were cheaper than a new feature. This unit is the next research.
+
+### Owner choices versus planner/worker judgments (observation)
+- Owner approvals actually shown: execution-cost-guard intent (ledger entry 80), its first plan Meaning and revised Meanings (plan ledger entries 1, 3, 6); the decomposition/cheap-first direction and host compaction ceiling (entry 6 words); the follow-up "Yes" to plan the prerequisite; the evidence-reuse item (records ledger entry 82); the evidence-reuse plan Meaning ("approve.", plan entry 1); the correction answers including no further Astra (plan entry 10); withdrawal "yes" and item drop note.
+- Planner/reviewer/worker judgments not separately approved as choices: the second plan review's seven findings, research 331's overlap diagnosis, the planner's selection of a new standalone prerequisite instead of re-slicing or refresh (the owner was asked only whether to plan it and then whether to approve the item/plan), the receipt architecture, the 13-finding correction loop, task 5's Astra assignment (later forbidden), the task 6 hook scope, and the refile/proof-repeat assignments. The first worker abort was a legitimate cost/run failure, not the worker's fault; the first overlap warning was a legitimate preventive review of an unexecuted plan.
+- Gates that acted: worker abort -> planner finding -> owner-approved revision; plan review findings -> planning blocked; intake item approval; plan review findings -> correction; delivery review findings -> correction; second delivery review -> withdrawal; owner drop -> this investigation. None of the gates demanded a reproduction or a cheapest-no-code comparison before the new item was opened.
+
+### Where the escalation should have stopped
+- **Earliest warning that should have interrupted escalation:** the preventive overlap finding at plan review a75dc7bcf (13:25), confirmed by research 331 (13:27). At that moment no overlapping write existed, execution-cost-guard was already stopped for the worker abort, and research 331 itself gave cheaper routes. The planner turned one finding into a new high-risk capability without first resolving the other six findings or testing the no-code options.
+- **Cheapest defensible stop:** at planning block fbb877d5f (13:29) or before intake committed the new item (13:42): keep the finding inside execution-cost-guard, resolve its seven findings, and either (a) re-slice/reorder later tasks so they do not write task 1's three files, or (b) accept one cheap proof-refresh hand per invalidated task using the existing governed route. Cost: planning closure, a bounded revision/review and at most a few cheap Flash hands, instead of a new high-risk change and its reviews/builds. A new automatic-reuse feature could remain parked as a wanted item only after a real recurrence or measured cost justified it.
+- **Strongest later missed stop:** the first delivery review findings at 6a0576d00 (18:27, entry 7), when green task proofs coexisted with 13 structural gaps in a feature the original incident never needed; withdrawing or returning to the no-code route there would have avoided the Astra task 5 ($4.58), the hook task/refiles and the second review. The second delivery review at c913d8a84 (20:01) was the last stop before withdrawal and confirmed the design was not close.
+
+### Diagnosis and targeted controls (recommendation, at most three)
+Process failure dominates; the software gates behaved as designed (plan review caught the preventive issue, worker failures stopped the run, delivery review rejected unsafe work, nothing merged, no stale-delivery event occurred). The task-reuse behavior in main was real but its need here was predicted, not demonstrated. Recommended controls, using existing gates and habits rather than a new change:
+1. **Necessity/no-code gate before opening a prerequisite:** at plan review/planning correction, require the finding to name the cheapest existing governed route (re-slice, proof refresh, defer) and why it is insufficient. If the failure is preventive, park it as a trigger-based follow-up until it occurs; do not approve a new wanted item on prediction alone. Add this to the existing plan-review challenge and plan "Simpler alternatives considered" habit, not a new command.
+2. **Continuation checkpoint after review findings:** reuse the existing owner-stop/finding rounds to ask continue/withdraw/rescope whenever a review produces blocking findings (especially a second round), showing measured tokens and hand costs already spent and the no-code alternative. The two-round/owner and findings rules already provide the stop; this makes withdrawal/cancel an explicit option before another correction build.
+3. **Cross-task Write-overlap challenge at plan review:** surface shared Write paths between proposed tasks in the existing plan review check (the Write lists are already parsed) and require an explicit keep/re-slice/refresh decision before dispatch. This keeps the legitimate overlap risk visible without creating automatic-reuse machinery.
+
+### Cost: measured usage, rate-card fields, billed cost and gaps
+`bin/govkit measure` returns `cost: null` for every session because `govkit/config/prices.yaml` (dated 2026-11-30) prices only Claude models; these sessions used `deepseek-flash`, `gpt-6.3-astra`, and `gpt-6.2-sol`. The hand records (`hand.json`) carry a recorded `cost` field for returned/failed worker and reviewer hands; its rate basis is not documented locally and it is not an invoice. Planning sessions have no hand cost, and some sessions are missing from the host logs. Therefore the $100 owner estimate is **not verified**; actual billed cost is unavailable, and no external pricing was guessed. Recorded totals from `measure` and hand records:
+
+- **execution-cost-guard (12 logged sessions, 459 turns; missing `planning session unknown` and worker hand `planning-20261216122902`):**
+  - pre-intent research (1 Flash session, 36 turns): in 486,955; cache-read 1,538,816; out 30,242; recorded $0.238179
+  - planning (1 Astra session, 153 turns): in 290,934; cache-read 18,339,167; out 45,915; unpriced
+  - plan reviews (2 Astra sessions, 35 turns): in 167,084; cache-read 1,769,429; out 7,101; recorded $2.328484
+  - post-intent research (5 Flash sessions, 117 turns): in 597,295; cache-read 5,645,696; out 57,122; recorded $0.312000
+  - tasks (3 Flash sessions, 118 turns; task 1 done + two failed grouped attempts): in 2,156,824; cache-read 6,153,856; out 70,547; recorded $1.041236 (failed attempts $0.976857)
+  - total: in 3,699,092; cache-write 0; cache-read 33,446,964; out 210,927; recorded hand cost $3.919895, plus unpriced planning and missing logs.
+- **withdrawn evidence-reuse implementation/correction (20 logged sessions excluding the diagnosis planner, 674 turns):**
+  - research (4 Flash sessions, 115 turns): in 848,534; cache-read 7,457,792; out 92,386; recorded $0.440058
+  - planner (1 gpt-6.2-sol session 01a27f17, 103 turns): in 180,036; cache-read 7,210,042; out 18,248; unpriced
+  - reviews (3 sessions: 2 Astra + 1 sol, 55 turns): in 283,131; cache-read 2,967,910; out 12,216; recorded $2.465524
+  - tasks (12 sessions: 11 Flash + 1 Astra, 401 turns): in 1,579,533; cache-read 38,332,865; out 346,381; recorded $5.658394 (Astra task 5 alone $4.582628; Flash tasks $1.075766, of which the six no-edit refile/task-6 hands were $0.076596)
+  - total: in 2,891,234; cache-write 0; cache-read 55,968,609; out 469,231; recorded hand cost $8.563976, plus unpriced planner and missing worker hand `planning-20261216134240`.
+- **post-withdrawal diagnosis/withdrawal (partly overlapping the correction timeline):**
+  - planning/withdrawal session 01a28041 (gpt-6.2-sol, 98 turns, 19:08-20:16; session 01a28041 also performs the 20:09 withdrawal, so its tokens cannot be divided between pre- and post-withdrawal turns from `measure`): in 156,842; cache-read 9,233,163; out 16,884; unpriced.
+  - research 340 Astra hand 200944 (20:09-20:14): hand usage in 99,494; cached 1,082,887; out 8,490; recorded $1.568707.
+  - current research 341 worker 201613 (this unit, running at measurement) excluded as incomplete/unpriced.
+- **Reconciliation:** recorded hand costs across the three phases total **$14.052578** (execution-cost-guard $3.919895 + withdrawn evidence-reuse $8.563976 + diagnosis research $1.568707). This excludes three unpriced gpt planning sessions (153+103+98 turns, about 34.78M cache-read tokens total), missing sessions, and any incomplete worker. Applying only the local audit note's DeepSeek peak rate ($0.30/M uncached input, $0.006/M cached, $1.20/M output) to Flash tokens gives roughly $1.24 for execution-cost-guard and $1.42 for withdrawn evidence-reuse; that is a documented trial assumption, not a bill, and no local rate exists for gpt-6.2-sol or gpt-6.3-astra. The $100 figure is therefore an owner estimate not established by recorded usage; billed provider statements and missing session logs would be needed to verify it. Attribution limits: the shared withdrawal/diagnosis planner session, missing planning/worker sessions, hand-cost rate basis, and the fact that task 5's failed Astra worker cost $4.58 while the project check still failed.
+
+## Repository surfaces
+- `plans/execution-cost-guard/ledger.md` (on `change/execution-cost-guard`): entries 1-7; approvals, worker abort, revised approval and preventive findings; `exists`.
+- `plans/execution-cost-guard/plan.md` (same worktree): tasks 1, 2, 9 and 21; task 2 writes all three task-1 files; `exists`.
+- `plans/evidence-reuse/ledger.md` (on `change/evidence-reuse`): entries 1-17; approval, review findings, build/evidence, two delivery reviews, refile and hook task; `exists`.
+- `plans/evidence-reuse/plan.md` (same worktree): receipt design, six tasks, actions none, tests/refiles; `exists`.
+- `records:ledger.md`: entries 80-83 (execution-cost-guard intent, revised intent, evidence-reuse item approval, withdrawal); `exists`.
+- `records:items/evidence-reuse.md`, `records:items/execution-cost-guard.md`, `records:follow-ups/preserve-earlier-evidence-across-verifie-20261216.md`: item scope, dropped note with $100 words, taken follow-up; `exists`.
+- `records:research.md` entries 320, 322, 324, 327-329, 331, 333, 336, 337, 339-341: incident, overlap, reuse design and no-code conclusion; `exists`.
+- `govkit/config/prices.yaml`: Claude-only price table, no DeepSeek/gpt prices; `exists`.
+- `hand.json` under `.govkit/hand/`, `.govkit/worktrees/execution-cost-guard/.govkit/hand/`, `.govkit/worktrees/evidence-reuse/.govkit/hand/`: recorded worker/reviewer usage and cost fields; `exists`.
+- `govkit/audit/rules-trimmed-trial.md` and `govkit/audit/templates-trimmed-trial.md`: local DeepSeek peak-rate assumption used only as a labelled sensitivity; `exists`.
+- `plans/evidence-reuse-diagnosis` has no committed plan ledger yet (`measure` refuses no-such-plan); diagnosis records are in the active research/planning drafts; `missing`.
+- `git log --all` timestamps and commits `401b6f72d`, `34a244d4e`, `713993a7f`, `a75dc7bcf`, `fbb877d5f`, `8e0500779`, `0973b280c`, `8b42b604a`, `ad3fdf7ef`, `e7a1a002c`, `a1683aa01`, `6a0576d00`, `28ebecc37`, `acb65baf9`, `64bbbc9bd`, `c913d8a84`, `61485b0fc`, `52d0af901`, `9cf7dcd1b`: timeline anchors; `exists`.
+
+## External sources
+none needed. No external pricing or source was used; local price table and existing audit rate note only.
+
+## What this changes
+Rules out treating the $100 owner estimate as verified or the planned overlap failure as an actual execution-cost-guard occurrence. Confirms the incident is mainly process escalation of a preventive finding, not a software gate failure, and that the cheapest stop was before the standalone evidence-reuse item/plan; later stop was the first delivery-review findings. Supports at most the three existing-gate controls above and no new software change from this diagnosis.
+
+## Not checked
+No tests, rebuilds, reproduction runs, host calls, branch edits or commits were made. Did not inspect raw session transcripts or provider billing; did not read every session turn, only `measure` metadata and existing hand records. Some sessions are missing from host logs (`planning session unknown`, `planning-20261216122902`, `planning-20261216134240`); the diagnosis planning/withdrawal session cannot be split by turn; the current research worker is incomplete and unpriced. No external prices or rate-card guesses for gpt-6.x or DeepSeek beyond the existing local audit note.
+
+## Supersedes
+none.
