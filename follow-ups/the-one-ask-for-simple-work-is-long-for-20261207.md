@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: slim-ceremony-and-triage (the owner said: Yes)
