@@ -1,0 +1,6 @@
+# The owner's model choices for the change execution-cost-guard (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "openai-codex/gpt-6.3-astra"
+  thinking: "medium"
+  profile: "strong-planner"
+  owner: "use astra medium for planning nd sol medium for review."
