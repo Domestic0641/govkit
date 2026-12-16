@@ -47,5 +47,5 @@ none
 - seen-in: unified-execution-loop
 - project: none
 - raised-by: agent
-- status: open
-- note: open: yes
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Yes)
