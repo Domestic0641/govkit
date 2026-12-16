@@ -26707,3 +26707,227 @@ No tests, launches, edits or host actions. Did not inspect every historical comm
 
 ## Supersedes
 none
+
+---
+
+entry: 334
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 667875bca
+summary: Trace verified edit attribution through filing and current proof through delivery
+concerns: evidence-reuse
+status: open
+
+## Question
+Which repository surfaces can establish verified per-task before/after edits and current affected proof across a batch, re-review and restart? Decide whether existing records suffice or what minimum machine evidence and gates are missing, including old earlier evidence, same-path drift before/between/after tasks, assignment identity and delivery bypasses. Distinguish skipping implementation from accepting proof.
+
+## Where to look
+Build on #331 and #333 and approved item evidence-reuse, not a repeat inventory. Trace actual hand/loop verification through draft, commit, reload and all review/check consumers, evidence schema, tests, standards and relevant project records. Identify exact files, functions, feasible isolated proofs and constraints. Briefly check established input-bound reuse practice in a primary external source per middle depth. Read only; no host or test runs.
+
+## Budget and stop
+Up to 15 minutes; stop when the record and gate choice is settled with source evidence or further reading cannot change it.
+
+## Handed to
+Research worker for cross-file fact finding beyond the planning read limit.
+
+---
+
+entry: 335
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 667875bca
+summary: Find the simplest safe overlap check without retaining interrupted work or per-file histories
+concerns: evidence-reuse
+status: open
+
+## Question
+Which repository surfaces let us simplify the draft meaning after the owner asked “Would it be easier just to discard edits from interrupted tasks?” and agreed to investigate revision only? Can existing rollback and snapshot checks at filing/commit establish verified overlap without a new evidence format, or would one compact kit-issued batch seal or pair of tree digests suffice instead of a per-file history? Show a minimal safe design and counterexample to any unsafe shortcut. Separate verified committed work, verified draft work and interrupted edits. Identify what can safely be discarded and when to stop instead, especially pre-existing unrelated edits and shared files. No permission to discard anything now.
+
+## Where to look
+Build on the first draft report and #331/#333. Inspect execution and records requirements (including commit boundaries), actual retry/stop/restart cleanup, pinned snapshots, draft checks and commit route; check how existing delivery verification can simply rerun affected proofs. Identify narrowest gates, tests, and any requirement or scope conflict. Include same-path drift before, between and after tasks, batched commits, older earlier evidence, assignment changes and the blocked three-file case. Use the existing external input-identity research. Read only, no tests, host actions or changes.
+
+## Budget and stop
+Up to 10 minutes; stop once the simplest safe mechanism and limits are clear from code and requirements or further reading cannot change the decision.
+
+## Handed to
+Research worker to verify recovery and commit constraints not settled by the first report.
+
+---
+
+entry: 336
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 667875bca
+summary: Existing records bind committed task evidence, hand pins and delivery checks, but no committed per-task edit/proof record survives draft filing, overlap or reload; current gates can skip implementation without accepting proof
+concerns: evidence-reuse
+answers: 1
+outcome: answered
+
+## Answer
+**Observation (high confidence):** There are three distinct existing surfaces, and none alone establishes verified per-task before/after edits plus current affected proof across draft, commit and reload.
+
+1. **Committed task evidence and git trees.** `deliveredTasks` (`govkit/bin/lib/deliver.mjs:227-245`) keeps a task only from its latest committed evidence entry (outcome `done`), matching current task terms (`termsOf`, `deliver-core.mjs:143-150`), and one code condition: same `codeId`, `sameOwnCode`, or `laterTaskFiles`. `laterTaskFiles` (`deliver.mjs:306-312`) ignores changed paths outside the task's Write and non-observation Proof paths only if every changed path is in *some current task's* Write list. It does not require another task's evidence, assignment, commit attribution or proof. Evidence entries themselves (`govkit/records/plan-ledger.md:99-123`) carry only task, outcome, worker, base, authority, summary and prose `Proof observed`; no assignment hash, pre-edit snapshot, post-edit tree, changed-path manifest or proof-input fingerprint. The entry's `base` can reconstruct the pre-entry tree only when it matches the entry commit's parent (`action.mjs:688-707`).
+
+2. **Hand and loop verification, mostly local.** A hand pins `assignmentOf` plus commit, task block hash (`taskSha1`) and pre-hand worktree snapshot (`hand-core.mjs:123,219,341-382`), and checks return branch, terms, boundary and pinned proof fields. This is real before/after boundary evidence for that attempt, but lives in `.govkit/hand/<id>/hand.json`, is uncommitted, and is not copied into the evidence entry. The loop additionally records each attempt's baseline, `changed` paths, proof result (`at.proof`) and write-boundary decision in `.govkit/hand/loop-<plan>.json` (`loop-core.mjs:352-377,401-423`; `loop.mjs:110-127`). Its proof runs on the worktree (`worktreeProof`) and only a pass is filed, so it supplies verified before/after edits and proof locally — but the local loop state is ignored/uncommitted and lost on a fresh clone or cleanup. Filing copies only the worker entry into `.govkit/drafts/.../plan-ledger.evidence.md` (`hand.mjs:764-791`), not the machine proof record.
+
+3. **Delivery check and typed reuse identity.** `verification-inputs.mjs:37-52` defines `projectInputs` (version, code id, base, default tip `onto`, checker, env key, trusted settings hash) and `proofInputs` (version, code id, proof-text hash, checker, env key). `deliverCheck`/`checkInputs` (`deliver.mjs:421-465,689-700`) runs proofs and the project check at a HEAD snapshot and produces typed verdicts and input fingerprints. A passed delivery review commits those structured lines in its ledger entry (`recordedCheck`/`passOfEntries`, `deliver-core.mjs:105-139`), so the latest passed check survives clone/restart; the full run record and diagnostics live in the git common dir under `govkit/verification/<plan>/` (`verification-run.mjs:18-28,76-83`), local only. Proof reuse requires exact current `proofInputs` including the whole candidate code id, so any code-tree change invalidates a prior proof input. However, proof inputs omit base, default tip and settings, with a comment assuming "a proof that reads no settings" (`verification-inputs.mjs:46-51`); nothing machine-checks that assumption. A proof that reads settings/default-branch content can therefore be reused across changed settings or default tip.
+
+**Observation: old earlier evidence.** Reuse always reads the *latest* evidence entry per task (`deliveredTasks`, `pendingSelection`, `passEvidenceGate`); an older pass cannot rescue a later incomplete or unverified entry (`tests/govkit/deliver.test.mjs:548-555`). At the passing gate, evidence must either be at/after the current plan review base (`afterReview`), settle the exact code parent (`settled`), or be a deliberate historical red baseline (`action.mjs:688-707`). Thus a genuine earlier task whose worker-start `base` predates its implementation commit, after a later plan-only review moves the review base, can fail `evidence-stale` even though terms and code are unchanged — the recorded fast-test-suite defect (`records:follow-ups/do-not-mark-unchanged-earlier-tasks-evid-20261215.md`). Also, `passOfEntries` reads only the newest delivery-review entry and does not fall back to an older complete one; an incomplete newest entry discards older structured pass evidence (`deliver-core.mjs:133-140`).
+
+**Observation: same-path drift and assignment identity.** Uncommitted drift during an ordinary hand is caught against the pinned snapshot and Write boundary at return. After return, nothing in the ledger binds the committed diff to that checked snapshot: the planner commits the worktree, and evidence/delivered checks compare only the code at the evidence-added commit with current code. `laterTaskFiles` treats any edit in another task's current Write path as attributable to that other task even if that task is unstarted, has no evidence, changed assignment, or was unverified. Conversely, an overlapping edit always drops the earlier task even when the edit and later proof were verified. The "other tasks' Write" list comes from the current plan, so a later plan revision widening a Write list can retroactively make earlier drift look like another task's work. Transitive proof inputs not listed in the task's Write/Proof paths also look disjoint to `laterTaskFiles`; full delivery checks catch this only when that task's proof is in the chosen check subset.
+
+Assignment identity is split: hand pinning compares `assignmentOf` plus `taskSha1`; `termsOf` compares `assignmentOf` plus proof text, realizes, steps, where, profile and verify, but not `taskSha1` (`deliver-core.mjs:143-150`; `hand-core.mjs:356-365`). This is the existing follow-up `records:follow-ups/the-legacy-and-new-format-reuse-terms-ar-20261212.md`. Committed evidence itself records no assignment identity, so later consumers recompute terms from the plan at the entry commit/current plan rather than verifying what the worker was handed.
+
+**Observation: skipping implementation is not accepting proof.** `pendingSelection` (`deliver-core.mjs:188-214`) marks any task done when the latest draft evidence entry has outcome `done` — before checking terms, code, boundary or machine proof — so a hand-written or worker-written draft can skip dispatch/implementation. The ordinary hand's take-in also files worker proof prose without running a proof; only the loop runs proof before filing, and only locally. Conversely, proof acceptance at delivery is gated elsewhere: a passing delivery review requires latest `done` evidence, non-placeholder `Proof observed` prose, valid authority and base/review relation (`action.mjs:682-707`), plus preflight requiring a passing check/project coverage and rejecting present failed/timed-out/unknown proof verdicts (`action.mjs:894-898`; `complete-core.mjs:48-72`). A passing check for only corrected tasks is accepted; preflight checks project coverage and proof verdicts that are present, not that every task has a current proof included. Thus a corrected code change can pass with earlier delivered tasks' proofs not rerun, relying on path attribution (`laterTaskFiles`) for their retention. Draft filing can skip implementation, but it is not a sound proof acceptance record; the current acceptance gap is that no committed per-task machine proof/affectation record exists to prove which proofs are current after partial checks or reload.
+
+**Observation from external practice (medium depth).** Bazel's primary documentation says correctness requires knowing every single input to a build step so the step reruns if any input changes, and remote caching requires all inputs declared ahead of time so the scheduler can compute a unique action fingerprint; sandboxing prevents reads of undeclared inputs (Bazel, *Challenges of Writing Rules*, 8.3.1, sections "Aim for correctness..." and "Remote execution and caching are hard"). This supports the inference that path membership alone is not a safe input identity unless proofs are hermetic over declared inputs.
+
+**Inference (high confidence): minimum missing machine evidence and gates.** Keep reuse decisions in existing owners (`deliveredTasks`/`pendingSelection`, delivery check/preflight, completion), but add a committed, structured per-task verification record (in evidence entries or an equivalent committed ledger section) carrying at least: task number, the same assignment identity/digest used by hand pinning, verified before and after code tree/commit or changed-path manifest with blob ids scoped to that task, proof-input fingerprint including version/checker/env and every input the proof may read (code, base/settings/default tip for non-hermetic proofs; or an explicit hermetic declaration), typed verdict/result, and verifier/run identity. Distinct rules are needed for the two decisions:
+
+- **Skipping implementation:** may use retained earlier evidence only when one verified task edit record accounts for the path/input difference, with matching assignment identity and inside that task's pinned Write boundary; an unverified edit, plan-only Write widening, changed assignment/task terms, or out-of-scope drift must invalidate or requeue. Later verified overlapping edits should preserve the earlier task's implementation record, not require repeating it.
+- **Accepting proof:** must require a current proof result for every task whose declared proof inputs differ from its verified result, or a whole-candidate proof fingerprint match; a subset corrected-task check, stale/uncertain result, changed settings/base, or proof prose alone cannot stand for an earlier task whose inputs may have changed. Re-review without code/input change must not stale a task just because the plan review base moved; bind freshness to assignment + verified code/input identity, while old incomplete entries remain non-delivered. Draft evidence may skip dispatch only with a machine proof record, and bare draft/worker prose must remain pending proof at the gate.
+
+**Limits:** no tests, launches, edits or host actions were run; source trace covered the current baseline and relevant records/tests, not every historical commit. Exact schema/CLI shape is a planning decision; these findings rule out path-only widening and local-only proof records.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs`: `deliveredTasks` 227-245, `sameOwnCode`/`ownPaths`/`laterTaskFiles` 295-312, `deliverCheck` 421-560, `checkFor` 588-601, `checkCurrent` 640-650, `checkInputs` 689-700 — committed reuse and check identity; `exists`
+- `govkit/bin/lib/deliver-core.mjs`: `recordedCheck`/`passOfEntries` 105-140, `termsOf` 143-150, `draftOutcomes`/`pendingSelection` 183-214, `repairFreshness` 200-230, `sameInputs`/`projectCoverage` 282-302 — latest-entry, draft and structured-record gates; `exists`
+- `govkit/bin/lib/verification-inputs.mjs`: `INPUT_VERSION`/`projectInputs`/`proofInputs` 13-52 — typed input fingerprints; settings/base omitted from proof inputs; `exists`
+- `govkit/bin/lib/verification-run.mjs`: local run store `run.json` 18-28, 76-105 — restartable same-clone record, not committed; `exists`
+- `govkit/bin/lib/hand-core.mjs`: assignment pin 123, 219; `pinProofFields`/`pinnedProblemOf` 341-382 — snapshot/boundary/pinned proof checks; `exists but local only`
+- `govkit/bin/lib/hand.mjs`: take-in filing 615-791 — draft evidence filing without proof run; `exists`
+- `govkit/bin/lib/loop-core.mjs`: attempt changed baseline/proof/writeBoundary 330-425; `govkit/bin/lib/loop.mjs`: queue and proof policy 62-135 — verified local loop attempts; `exists but not committed`
+- `govkit/bin/lib/action.mjs`: delivered map and start `doneTasksNow` 860-875, `passEvidenceGate` 670-711, delivery pass preflight 890-899, repair gate 1200-1210 — queue/delivery gates and subset check; `exists`
+- `govkit/bin/lib/complete-core.mjs`: `preflightBlockers` 48-72 — completion/project check coverage; `exists`
+- `govkit/bin/lib/complete.mjs`: project pass reuse 245-256 — exact structured project coverage; `exists`
+- `govkit/records/plan-ledger.md`: evidence template 99-123 — prose proof fields only; `missing` structured per-task verification record
+- `capabilities/review.md`: R4 70-95, R4 reuse 125-135 — mechanical check, worker account as account, matching reuse; `exists`
+- `capabilities/planning.md`: R16 252-267 — pinned assignment/Write, allows sequential overlap; `exists`
+- `capabilities/execution.md`, `capabilities/completion.md` — pinned execution and merge input revalidation; `exists`
+- `govkit/standards/test-operations.md:15`; `tests/TESTING.md:33` — reuse only evidence whose basis/assumptions/claims apply and record why; `exists`
+- `tests/govkit/loop-prerequisites.test.mjs:64-89`; `tests/govkit/deliver.test.mjs:329-349,518-555`; `tests/govkit/delivery-gates.test.mjs:333-415`; `tests/govkit/hand-return.test.mjs:848+` — closest existing disjoint/overlap, term, latest-outcome and pin tests; `exists`
+- `records:research.md` entries 331 and 333; `records:follow-ups/preserve-earlier-evidence-across-verifie-20261216.md`; `records:follow-ups/do-not-mark-unchanged-earlier-tasks-evid-20261215.md`; `records:follow-ups/the-legacy-and-new-format-reuse-terms-ar-20261212.md` — prior reports and separate re-review/term follow-ups; `exists`
+- `change/execution-cost-guard` task 1/2 overlap record (per 331/333) — motivating blocked case; `exists`
+
+## External sources
+- Bazel Documentation, *Challenges of Writing Rules*, version 8.3.1, https://bazel.build/versions/8.3.1/rules/challenges (fetched 2026-12-16). Sections "Aim for correctness, throughput, ease of use & latency" and "Remote execution and caching are hard": correctness requires knowing every input to a step so it reruns on any input change; remote caching computes a unique action fingerprint only when all inputs are declared ahead of time; sandboxing prevents reads of undeclared files. Supports requiring complete input identity (or recheck) rather than path-list attribution.
+
+## What this changes
+Rules out relying on `laterTaskFiles` path membership as proof that a later overlapping/disjoint edit was verified; rules out local hand/loop records or draft evidence as durable proof acceptance; rules out reopening implementation merely because a plan-only review moved the review base when assignment and code/input identity are unchanged. Rules in committed per-task assignment + before/after edit + proof-input/verdict records, separate implementation-skip and proof-acceptance gates, all-task/subset-aware current-proof checks at delivery, and tests extending the existing loop/delivery/hand fixtures.
+
+## Not checked
+No tests, launches, edits, commits or host calls were run (read-only research packet). Did not inspect every historical fix or full text of every adjacent follow-up; command behavior was traced from source at baseline `667875bca` and named records. Exact schema, storage format and migration of legacy evidence remain for planning.
+
+## Supersedes
+none
+
+---
+
+entry: 337
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-16
+session: 01a27f17-5348-759c-9694-a9ef5b7c640b
+authority: none needed
+base: 667875bca
+summary: Existing local snapshots and the batch commit route cannot certify verified overlap; a compact kit-issued ordered tree seal can, and only unverified uncommitted edits wholly inside a confirmed-stopped attempt's pinned boundary can safely be restored to its baseline
+concerns: evidence-reuse
+answers: 2
+outcome: answered
+
+## Answer
+**Observation (high confidence): existing snapshots and commit checks do not establish verified overlap.** The kit takes worktree snapshots, but they stay local and never bind a committed task's verified edit set to the ledger:
+
+- An ordinary task hand pins `assignmentOf` (task, title, exact `Write`/`Read`, verification, proof, actions), the plan commit and `taskSha1`, plus `snapshotOf(repo)` in `.govkit/hand/<id>/hand.json` (`hand.mjs:366-374`, `hand-core.mjs:123,219,341-382`). `snapshotOf` records the real index and the worktree as `path -> "mode blob-id"`, including non-ignored untracked files, without changing either (`deliver.mjs:239-288`). At return, `pinnedProblemOf` checks HEAD still equals the pinned commit, the committed task terms still match, the current snapshot differs only inside the task's `Write` paths, and the returned proof fields equal the pinned Command/Expected (`hand-core.mjs:353-384`). This is a real pre/post boundary check for one attempt, but the hand record is uncommitted and ignored, and no part of it is copied into the evidence entry.
+- The loop keeps per-attempt `baseline`, `changed`, write-boundary decision and `at.proof` in `.govkit/hand/loop-<plan>.json` (`loop-core.mjs:352-424`). Its ordinary `worktreeProof` runs the proof on the uncommitted worktree (`deliver.mjs:94-127`), but `worktreeProof` calls `proofInputs` without a snapshot, so the recorded fingerprint uses `codeId(HEAD)`, not the edited worktree tree (`deliver.mjs:100`; `verification-inputs.mjs:46-52`). Its verdict and input record are not copied to the ledger either; filing writes only the worker's prose entry (`hand.mjs:764-791`).
+- The evidence template carries only task, outcome, worker, base, authority, summary and prose sections; there is no before/after code identity, changed-path list, assignment digest or proof-input record (`govkit/records/plan-ledger.md:99-123`).
+- The ordinary commit route for non-review actions stages the whole worktree with `git add -A` and commits it, so one commit can contain several tasks, plan changes, and any unrelated or post-return edit (`action.mjs:1399-1407`). Review routes refuse a dirty worktree and commit only their ledger/times files (`action.mjs:1222-1225`, `1390-1400`).
+- Delivery proofs run only on the committed candidate, materialized from HEAD, never on worktree bytes (`deliver.mjs:410-425,560-575`). `checkFor` defaults its task selection to `correctedTasks(es)`, the tasks whose evidence was added after the newest delivery review (`deliver.mjs:657-663`; `deliver-core.mjs:301-306`), so an overlap that adds no old-task evidence can omit that old task's proof. `deliveredTasks`/`laterTaskFiles` then attributes later changes only by current `Write` path membership (`deliver.mjs:227-245,295-312`).
+
+**Observation (high confidence): no existing path discards interrupted task edits.** `handStop` interrupts the worker, records the hand failed and drops wake-ups, leaving its edits (`hand.mjs:898-921`). `endHands` closes sessions/wake-ups/loops and never touches worktree files (`hand.mjs:837-887`). A failed or returned result whose return cannot count explicitly leaves edits as they are (`hand.mjs:704,722`). `retryProblemOf` refuses a retry over edits outside the earlier `Write` list and says "Nothing is reset: the earlier work stays where it is"; it accepts a retry over edits inside that list, which become part of the next baseline (`hand-core.mjs:243-262`; `hand.mjs:366-375`). The loop's `dirtyBlocker` stops a fresh task on any dirty path not authorized by `authorizedPaths`; authorization is path-level, derived from `Write` paths of tasks whose *draft* evidence says done (`loop-core.mjs:111-132`). On a retry (`rec.retry`) `startTask` skips the dirty check and takes a fresh baseline of the already-edited tree (`loop-core.mjs:310-330`), so the retry is checked only against that new baseline. `cleanup` removes a worktree only at change removal/withdrawal, and keeps a dirty worktree unless forced (`integrate.mjs:205-223`; `complete.mjs:315-350`). Thus the current kit neither discards interrupted edits nor records a safe per-task discard boundary.
+
+**Observation: the three states are not equivalent.**
+
+1. **Verified committed work.** A task is counted only from its latest committed `done` evidence entry whose terms still match and whose code condition holds (`sameOwnCode` or `laterTaskFiles` or unchanged code) (`deliver.mjs:227-245`). Delivery's independent proof of record is a passing check on HEAD with typed inputs/verdicts committed in the delivery-review entry (`deliver-core.mjs:105-151`; `delivery.mjs:421-560`). That survives clone/restart, but it proves the whole candidate, not which task verified which edit; and earlier committed work loses credit on an overlapping later commit even when the later edit was verified.
+2. **Verified draft work.** Loop/hand-local proof and boundary checks can establish a local verified attempt in the current worktree, and loop filing writes evidence into the uncommitted draft (`hand.mjs:764-791`). But the machine proof record is local and ignored; ordinary hand take-in files prose without running a proof (`hand.mjs:671-759`); and `pendingSelection` treats the latest draft evidence saying `done` as done before terms/code/boundary/proof checks (`deliver-core.mjs:188-214`). Under records R1, a draft is not committed source of truth and cannot authorize reliance or restart across clone/cleanup (`capabilities/records.md:5-16`).
+3. **Interrupted edits.** A stopped/failed/unknown hand or loop attempt has no passing result; its worktree delta is unverified. If the hand is still running, launching or unknown, its worker may still write and any touch would race it (`hand.mjs:571-610,904-906`; `loop-core.mjs:278-286,381-391`). The only trustworthy before-state is the pinned snapshot in the local hand.json/loop record, and only while that snapshot is usable and HEAD has not moved.
+
+**Observation — why rollback/snapshot at filing or commit cannot certify overlap.** The hand check happens before routing and only compares the worktree to one local baseline. The planner then runs a route that can commit all worktree changes in one `git add -A` batch, including a post-return edit, another task's work, or a pre-existing dirty edit inside a `Write` path. No committed artifact says which delta belonged to which verified attempt. `snapshotOf` captures pre-existing dirt in the baseline, so the check deliberately ignores edits that were already there; it cannot distinguish a pre-existing unrelated edit in a shared `Write` file from that task's work. Delivery checks on HEAD can rerun proofs, but they do not know which old tasks the overlap affected when the default selection is only corrected tasks.
+
+**Inference (high confidence): the simplest safe mechanism does not need per-file history, but it does need a kit-issued committed seal binding an ordered chain of trees to assignments and proofs.** A pair of whole-worktree tree ids per accepted attempt is sufficient only with all of the following:
+
+- **Kit-issued and committed/durable.** Record, inside the existing evidence entry or a committed ledger section, a versioned kit-written seal per accepted attempt (or one seal over the batch): task number; the same assignment identity/hash and plan commit the hand pins; `before` and `after` full worktree tree ids covering modes, content and deletions (equivalently the changed path/mode/blob deltas derived from them); proof-input fingerprint computed from the *after worktree tree*, not HEAD; typed proof verdict; run/verifier identity. Reject any worker-written seal. Tree objects must stay reachable/persisted (or the seal must carry the compact changed-path mode/blob list); if the tree objects are missing, fail closed and do not reuse.
+- **Chained from a committed verified base.** A later verified attempt's `before` tree must equal the chain's prior `after` state (ignoring only the plan folder), or the committed code tree it starts from. Its `before -> after` delta must lie inside its pinned `Write` paths, and its assignment terms must match the approved task then and now. The final committed candidate's code tree must equal the chain's last `after` tree except for plan-only commits or recorded allowances. Any gap, duplicate claim, HEAD/branch move outside the chain, missing/ambiguous pre-existing dirt, or path outside the pinned boundary stops reuse and delivery rather than widening the path rule. Batched commits are safe only when this final-tree equality holds; multiple verified tasks in one commit still need their ordered seals. One single before/after pair for a whole batch is not enough to attribute changes to tasks or check each task's Write boundary.
+- **Counterexample to a digest pair without chaining/boundary:** task 1 is verified at tree A. Before task 2, an external edit changes shared file `x` (or an earlier task's uncommitted edit is present). Task 2's baseline is recorded but not compared to A, or its own delta is computed only from a later hand snapshot. Task 2's proof passes on the final tree B, which still contains the external edit. If only path membership or a single before/after digest is checked, `x` is inside task 2's `Write` list, so the external edit rides into the batched commit and task 1 may be retained without its proof being rerun on the changed file. If the pair is chained, `before(task 2) != A` fails and stops.
+- **Counterexample to trusting a proof without the exact tree:** the loop runs `worktreeProof` on edited bytes but fingerprints `HEAD`; a later edit to the same file leaves `proofInputs` unchanged, so a result could be reused for a tree it never ran on. The seal must bind the verdict to the exact post-edit tree and capture it atomically at proof completion; a change after proof and before commit breaks final-tree equality.
+- **Counterexample to pre-existing-dirt tolerance:** a pre-existing unrelated edit sits in a shared file inside the next task's `Write`. The hand snapshot accepts it as baseline, the task's proof passes on top, and a later `git add -A` commits both. Whole-tree equality to the verified after tree does not make the pre-existing edit verified; the chain must either start from a clean committed tree, or record and separately account for pre-existing edits (and stop if they are inside a task's Write with no known owner). Merely checking the task's own before/after boundary hides them.
+
+**Inference — proof rechecking.** Existing delivery verification can simply rerun proofs: `deliverCheck` already runs chosen task proofs and the project check on HEAD with typed input identities (`deliver.mjs:421-560,689-700`). The safe minimal rule is to require a current result whenever the candidate code tree differs from the tree the result was recorded on; using the full candidate code id in `proofInputs` invalidates all task proofs on any code change. That is coarser than path-filtering but safe without assuming proof dependencies from filenames; only a proof proven not to read changed paths could be retained. At minimum, an overlap must include the affected earlier tasks in the check selection, not leave `correctedTasks` as the default. This rechecks checks, not implementation.
+
+**Discarding interrupted edits — safe boundary.** With a usable pinned pre-attempt snapshot, discarding is safe only when all of these hold:
+
+- the worker is confirmed stopped/finished (never while `running`, `launching`, `unknown`, timeout, or a loop host may still write);
+- HEAD is still the pinned commit (or the code tree is exactly the pinned/committed verified tree) and none of the attempt's edits have already been committed, including in a batch; a commit cannot be undone by a worktree restore;
+- every path changed since the pinned snapshot is inside that attempt's pinned `Write` boundary; any path outside is unattributed and means stop;
+- no other hand/loop/verified draft or committed evidence claims or changed any of those paths after the snapshot; on a shared file whose verified uncommitted work is already in the baseline, restoring to the pinned baseline preserves that work, but any verified edit made after the baseline means stop;
+- the pinned snapshot is usable and its blobs/content can be restored; otherwise stop.
+
+Restoring each changed path to its pinned pre-attempt content/mode and removing new paths created after that snapshot discards only the interrupted attempt's delta. It preserves pre-existing unrelated edits that were already in the snapshot, because the target is the snapshot, not HEAD. It does not preserve edits made after the snapshot by another writer in the same `Write` path; the kit cannot attribute an actor from content alone, so require a confirmed single-writer turn (no other worker/session/commit since the snapshot) and stop on any sign of concurrent edits, a dirty path outside Write, or ambiguous provenance. Never discard:
+
+- pre-existing unrelated edits outside or inside shared `Write` paths (they must be accounted for, not erased);
+- another task's verified committed or verified draft work on a shared file made after the snapshot;
+- anything already committed, including a batched commit containing interrupted or unverified edits;
+- edits of a possibly-running/unknown worker.
+
+**Discarding does not replace verified-overlap support.** Even if interrupted task 2 edits are discarded, a later task that completes and edits task 1's shared files still invalidates path-based retention unless a sealed verified chain preserves task 1's implementation credit, and delivery still needs current proof for the changed candidate. In the blocked three-file case (`change/execution-cost-guard`: task 1 wrote/proved the three files; revised task 2 overlaps them), discarding failed task 2 edits could return the worktree to task 1's committed state and make a retry clean, but it neither repairs the append-only/review-base staleness nor establishes reuse after task 2 commits. It also needs new behavior and owner authority: currently no route discards edits and the owner gave no permission to discard anything now (investigate revision only).
+
+**Inference — minimal safe design choice.** Keep the plan's core: a kit-issued committed seal per accepted attempt, but it may be compact: pair of full worktree trees plus assignment identity, proof input/verdict bound to the after tree, and ordered chain/final-commit check, with changed paths derived from trees on demand (or stored compactly as mode/blob deltas). Avoid a per-file edit history across all files and avoid relying on local hand/loop records or `git add -A` batches. Do not add automatic discard now; if the owner later allows it, restrict it to the narrow confirmed-stopped/uncommitted/inside-Write/baseline-restore case above and stop otherwise. The plan currently says "Capture actual worktree content, not HEAD" and per-path old/new modes; the seal must also fix the worktree-proof input bug (fingerprint HEAD) and force affected tasks into delivery checks.
+
+**Requirements and scope checks.** Execution R7 requires pre-launch index/worktree snapshots, pinned assignment identity, Write-boundary enforcement and code-run proofs for command verification (`capabilities/execution.md:73-89`); those support the seal but do not require per-file history or forbid compact tree identities. Review R4 requires only corrected/reworded/invalidated proofs rerun and reuse only for same code/base/checks/proofs/settings, with worker evidence as account not proof (`capabilities/review.md:70-95,125-135`); whole-candidate identity satisfies this safely by marking all proofs invalidated on code change. Records R1 requires committed reliance (`capabilities/records.md:5-16`), which local hand/loop snapshots fail. Planning R16 permits sequential tasks sharing `Write` paths and requires green boundaries (`capabilities/planning.md:252-267`). Completion R6 requires invalidating affected evidence without discarding unrelated valid results (`capabilities/completion.md:90-101`). No requirement mandates per-file history. Adding discard would be new behavior and is outside the current investigation/approval; automatic deletion/overwrite outside the change's own branch also falls under the owner-only action rules.
+
+**Confidence and limits.** Observations are high confidence from source at baseline `667875bca`, the earlier reports (#331/#333), and the blocked ledger/plan. No tests, launches, edits, commits or host actions were run; exact seal schema/CLI and whether tree objects should be retained via refs or compact path deltas left to planning. The rule about another writer inside the same Write path is an inference from snapshot mechanics, not something current code can prove; hence the stop rule.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs`: `snapshotOf` 239-288 (index/worktree mode+blob snapshot, includes pre-existing dirt), `worktreeProof` 94-127 (worktree command proof with HEAD-based `proofInputs`), `deliverCheck`/`checkFor` 421-663, `checkInputs` 689-700 (HEAD candidate proofs), `deliveredTasks`/`sameOwnCode`/`laterTaskFiles` 227-245,295-312 (path-only retention); `exists`
+- `govkit/bin/lib/hand-core.mjs`: `retryProblemOf` 243-262 (no reset, boundary-only retry), `pinnedProblemOf` 353-384 (return snapshot/branch/terms/boundary); `exists`
+- `govkit/bin/lib/hand.mjs`: hand pin snapshot 366-374; take-in/filing 671-791 (prose evidence, no machine record; failed return leaves edits 704,722); `handStop` 898-921 (stop without discard); `endHands` 837-887 (close only); `exists`
+- `govkit/bin/lib/loop.mjs`: `executionPolicy` 104-131, `executionHost` 240-257 (attempt snapshot/changed/dirty); `exists`
+- `govkit/bin/lib/loop-core.mjs`: `dirtyBlocker`/`authorizedPaths` 111-132 (path-level dirty authorization), `startTask` 310-330 (retry skips dirty check and takes new baseline), `dispatch`/`collect` 341-453, `accept`/`ownedPaths` 418-463, `recoverLoop` 480-525; `exists`
+- `govkit/bin/lib/action.mjs`: non-review commit `git add -A` 1399-1407, review dirty refusal 1222-1225, evidence stale gate 682-707, `doneTasksNow` 860-870; `exists`
+- `govkit/bin/lib/complete.mjs`: `removeChange` 315-343, `retryCleanup` 345-368; `exists`
+- `govkit/bin/lib/integrate.mjs`: `cleanup` 205-223 keeps dirty worktrees unless forced; `exists`
+- `govkit/bin/lib/deliver-core.mjs`: `pendingSelection` 188-214 (draft done skips queue before proof), `changedPaths`/`usableSnapshot` 225-239, `correctedTasks` 301-306, `recordedCheck`/`passOfEntries` 105-151; `exists`
+- `govkit/bin/lib/verification-inputs.mjs`: `projectInputs`/`proofInputs` 37-52 (full code id; proof omits base/settings/default tip); `exists`
+- `govkit/records/plan-ledger.md`: evidence template 99-123 (no machine fields); `exists`
+- `capabilities/execution.md`: R7 73-95; `capabilities/records.md`: R1 5-16; `capabilities/review.md`: R4 70-95,125-135; `capabilities/planning.md`: R16 252-267; `capabilities/completion.md`: R6 90-101; `exists`
+- `records:research.md` entries 331 and 333; `records:follow-ups/preserve-earlier-evidence-across-verifie-20261216.md`, `do-not-mark-unchanged-earlier-tasks-evid-20261215.md`, `the-legacy-and-new-format-reuse-terms-ar-20261212.md`, `a-hand-left-unresolved-by-an-interrupted-20261212.md`, `a-loop-record-is-only-as-safe-as-every-p-20261214.md`; `exists`
+- `change/execution-cost-guard:plans/execution-cost-guard/ledger.md` entry 5/6/7 and `plan.md` task 1/task 2 (blocked three-file overlap); `exists`
+
+## External sources
+none needed; #335's external input-identity evidence still applies (whole-input fingerprints favor full input identity, not path-name attribution).
+
+## What this changes
+Rules out existing local hand/loop snapshots and the `git add -A` commit route as evidence of verified overlap. Rules in a kit-issued committed tree seal / ordered tree chain with proof bound to the exact after tree, and current proof rerun for changed candidate code. Rules out automatic discard as a substitute for overlap reuse; if later authorized, limits discard to confirmed-stopped, uncommitted, snapshot-attributable changes inside the pinned Write boundary with no intervening/shared verified work, and requires stopping on pre-existing ambiguity, outside-Write drift, HEAD/batch commits, or concurrent writers. No per-file history is required if tree ids are retained or compact mode/blob deltas are sealed.
+
+## Not checked
+No tests, reproduction, launches, edits, commits or host calls were run (read-only research packet). Did not inspect every historical fix or test fixture; did not design exact CLI/schema or migration for legacy evidence. Snapshot/restore feasibility for unreachable blobs after gc was reasoned from git object reachability and not exercised.
+
+## Supersedes
+none
