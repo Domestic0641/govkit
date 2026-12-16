@@ -30,5 +30,5 @@ No comparison of cost or failure rates across worker profiles has been run for t
 - seen-in: delivery-check-coordination
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: execution-cost-guard (the owner said: Yes)
