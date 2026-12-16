@@ -26521,3 +26521,85 @@ Can I truthfully promise progress checks on this host after the owner approved a
 
 ## Answer
 High confidence for these attempts: 126 and 317 events include 5 and 15 automatic completions respectively, each paired with loading. Count only completed events, never sum overlapping tails. No stable compaction ID: require a known complete prefix or reliable cursor and report gaps as unknown. Pi DeepSeek Flash has 1M context, 880k reserve and 20k retention; project override 800k/40k would target 200k/40k for that model, not change global settings or enforce a task budget.
+
+---
+
+entry: 330
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Establish how main handles overlapping verified edits after partial execution and what can safely resume
+concerns: execution-cost-guard
+status: open
+
+## Question
+Under the current governing kit on committed main, when will this change actually lose earlier proof after a second task edits a file of the first? This determines whether we need a separate prerequisite, can use a supported revalidation path, or can continue. Focus on review finding 7.1, not a general audit.
+
+## Where to look
+Compare deliver.mjs deliveredTasks/laterTaskFiles, action.mjs evidence validation and re-entry, loop queue and draft vs committed filing, existing focused tests and historical fixes. Check task 1 at 713993a7f and revised tasks at edf53b48a. Identify the cheapest faithful isolated public reproduction for a worker and any existing sanctioned solution without bypassing the governor. Check what acceptance of overlapping changes the current requirements actually permit. No test runs, launches, changes or host calls. Do not use worktree changes to govern.
+
+## Budget and stop
+Up to 5 minutes; use rg plus bounded source excerpts only, 500 lines max. Stop when the first blocking point and safe options are supported or sources run out. Report under 700 words with path and line citations.
+
+## Handed to
+Ordinary executor to trace evidence ownership across git commits, dispatch and review; not a one-command mechanical inventory. Planner decides the correction.
+
+---
+
+entry: 331
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: a75dc7bcf
+summary: Overlapping later-task edits invalidate earlier task evidence and send it back to the queue; no sanctioned reuse path exists
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+**Observation (high confidence):** `deliveredTasks` counts a task delivered only when its terms match, the code tree is unchanged, `sameOwnCode` holds, or `laterTaskFiles` holds (`govkit/bin/lib/deliver.mjs:227-239`). `laterTaskFiles` (`govkit/bin/lib/deliver.mjs:306-312`) requires a fresh-format task (`govkit/bin/lib/plan.mjs:599`) and returns true only when every changed path is outside the task's own paths (its Write list plus non-observation proof paths) and inside another task's Write list. Therefore any later task that edits a file the earlier task wrote or proves invalidates the earlier task's evidence.
+
+**Applied to this plan:** Task 1 at `713993a7f` writes `tests/govkit/allocation.test.mjs`, `govkit/bin/lib/allocation-core.mjs` and `govkit/bin/lib/plan.mjs`, proving `allocation.test.mjs` (`plans/execution-cost-guard/plan.md:150-161`; done evidence entry 5, `ledger.md:266-279` at `713993a7f`). Revised task 2 at `edf53b48a` writes those same three files plus `govkit/bin/lib/unit-core.mjs` (`plan.md:214-227`). Task 1's terms are unchanged by the revision. Once the overlapping work commits, task 1 leaves `deliveredTasks` and re-enters the queue.
+
+**Queue/reload:** Loop queue and ordinary start read `pendingTaskList`/`pendingSelection` (`deliver.mjs:168-176`, `deliver-core.mjs:188-205`, `loop.mjs:62-82`). `pendingSelection` removes a task only via delivered map, draft evidence, or named repairs; no overlap revalidation path exists. After a commit including task 2 and reload, task 1 is pending and would be dispatched again. Before commit, `doneTasksNow` uses `worktreeTree` (`action.mjs:861`), so the loss can appear earlier.
+
+**Finding 7.1 confirmed (high confidence):** Task 9 at `edf53b48a` writes `deliver-core.mjs`, `plan-state.mjs` and `action-core.mjs` for unchanged prefixes on revision, but cannot edit `deliver.mjs`'s `laterTaskFiles`; its inline tests do not cover committed evidence plus an overlapping later task. It does not solve this. No existing sanctioned reuse path avoids bypassing the governor. Safe options: add a separate prerequisite (or widen task 9) owning `deliver.mjs`, proving retained evidence after verified overlapping writes plus a negative unverified edit; or reorder/re-slice so later tasks avoid task 1's files. Re-running task 1 re-dispatches it against files task 2 already changed; that is not reuse.
+
+**Requirement permission:** R16 (`capabilities/planning.md:252-267`) requires each task's Write list to keep the repo green at its boundary and exact boundaries, but does not forbid sequential tasks sharing Write paths. `taskBoundaryProblems` (`govkit/bin/lib/plan.mjs:797-822`) refuses Write/Read overlap only within one task, not across tasks. So the current requirements permit this overlapping plan structure while the machinery loses the earlier proof.
+
+**Cheapest faithful isolated public reproduction:** Extend `tests/govkit/loop-prerequisites.test.mjs:64-89`, which seeds a scratch repo, commits task 1 evidence via `openAndPlan`/`passPlanReview`/`execute`, commits a later file and checks `deliveredTasks`. Add a task 2 whose Write list overlaps task 1's file, commit it, then check `pendingTaskList` and `loopTasks` after reload (plus an unverified-edit negative). No host.
+
+**Inference (medium):** Tasks 1 and 2 are a required dependency chain, so the plan cannot rely on task 1's saved proof as written; it needs the prerequisite fix or reordering before execution.
+
+**Planner verification and limit:** The ordinary loop files passes into a draft, not one commit per task (hand.mjs:763–791, loop.mjs:62–69). This is not evidence of immediate redispatch during an uninterrupted run. At delivery review action.mjs:674–707 also accepts genuine post-review evidence, but the earlier entry predates this review, is not a red baseline and loses settled status on overlap. A fix on this change branch cannot govern this run. Open finding 7.1 therefore needs either a separately governed prerequisite on main or a changed execution strategy (new focused verification of invalidated proof rather than assuming reuse). The owner can authorize a prerequisite; do not repeat the original implementation or start workers on stale evidence.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs`: `deliveredTasks` 227-239, `ownPaths`/`laterTaskFiles` 306-312 — evidence invalidation rule; `exists`
+- `govkit/bin/lib/deliver-core.mjs`: `pendingSelection` 188-205 — no overlap handling; `exists`
+- `govkit/bin/lib/loop.mjs`: queue 62-82 — reads same pending selection; `exists`
+- `govkit/bin/lib/action.mjs`: `doneTasksNow` 861, start 313 — shares delivered map; `exists`
+- `tests/govkit/loop-prerequisites.test.mjs`: 64-89 — closest existing overlap test, direct import; `exists`
+- `capabilities/planning.md`: R16 252-267 and scenarios — permits sequential overlap; `exists`
+- `govkit/bin/lib/plan.mjs`: `fresh` 599; `taskBoundaryProblems` 797-822 — only intra-task overlap refused; `exists`
+- `plans/execution-cost-guard/plan.md` at `713993a7f` and `edf53b48a`, and `plans/execution-cost-guard/ledger.md` at `713993a7f`: task 1 evidence and revised overlapping task 2; `exists`
+
+## External sources
+none needed
+
+## What this changes
+Rules out relying on task 1's retained proof under the revised plan without a fix; a separate prerequisite or expanded task 9 owning `deliver.mjs` is required, or tasks must be re-sliced so later work does not edit task 1's files.
+
+## Not checked
+No tests, launches, changes or host calls (per packet). Read only bounded excerpts; did not inspect every historical fix or the full fixture plan text.
+
+## Supersedes
+none
