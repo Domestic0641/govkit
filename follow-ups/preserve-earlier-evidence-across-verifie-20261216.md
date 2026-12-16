@@ -30,5 +30,5 @@ Source inspection only; reproduce in isolated fixture.
 - seen-in: execution-cost-guard
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: evidence-reuse (the owner said: Yes)
