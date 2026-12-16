@@ -4,24 +4,24 @@
 Every change currently reads and triages unrelated open follow-ups in Phase 1, authors repetitive boilerplate in items and owner asks, and writes multi-section review essays. Worker follow-ups with empty `why` or `seen` silently file placeholders, and `govkit follow-up merge` refuses to merge duplicates into `taken` follow-ups.
 
 ## Contributes to
-- planning: keeps Phase 1 focused on directly linked follow-ups, allows merging duplicates into taken follow-ups, and blocks empty worker follow-ups.
+- planning: finds candidates for new requests without making Phase 1 triage the backlog, allows merging duplicates into taken follow-ups, and blocks empty worker follow-ups.
 - owner-approvals: shortens owner asks by removing repetitive boilerplate that adds reading load without aiding decisions.
 - review: switches plan and delivery reviews to exception-only records so reviewers report findings instead of repeating prose.
 - kit-text: lowers template and card byte limits as boilerplate is removed.
 - Objective: cuts Cost and Owner's time on every change while keeping Self-improvement backlog triage clean.
 
 ## What changes
-- Phase 1 surfaces and checks only follow-ups directly linked to the request or items, leaving the rest of the open backlog for periodic triage.
+- For an ad-hoc request, Phase 1 shows a short list of potentially relevant open follow-ups. For a wanted item or an explicit follow-up scope, it shows only the linked or named records. The planner can take up directly related matches and ignore the rest without accounting for them.
 - Plan and delivery reviews use an exception-only record (`Checked`, `Judgment`, `Findings`) without duplicating research reports or command-run proof prose.
 - Owner asks and item templates drop `Why this is the least`, `Contributes to`, and repetitive boilerplate while keeping `Not included`, `Simpler alternatives considered` (on plans), and the Definition of Done (`You will see`, changed requirement scenarios, `owner`-confirmed observations, `### Tests`, and per-task `Verify:`/`Proof:`).
 - `govkit follow-up merge` allows merging a duplicate follow-up into one already marked `taken`.
 - Worker-originated follow-ups with empty `why` or `seen` are rejected rather than filed with placeholder text.
 
 ## Why this is the least
-These five small, independent ceremony fixes carry no state-machine risk and immediately cut token spend, review churn, and owner reading load on every subsequent change. Dropping any one leaves either Phase 1 backlog drag, verbose asks/reviews, or broken follow-up hygiene behind.
+These five small, independent ceremony fixes carry no state-machine risk and immediately cut token spend, review churn, and owner reading load on every subsequent change. Dropping any one leaves either Phase 1 discovery or backlog drag, verbose asks/reviews, or broken follow-up hygiene behind.
 
 ## You will see
-- Starting Phase 1 on a new request prints only directly linked follow-ups and a count of the rest, with no requirement to list unrelated open follow-ups.
+- Starting Phase 1 on a new request shows a short list of open matches, owner-raised first, with a count and a way to list the rest; starting with a wanted item or explicit follow-up scope shows only its links. No accounting for ignored matches is required.
 - Composed owner asks omit `Contributes to` and `Why this is the least`, and plan/delivery reviews record only `Checked`, `Judgment`, and `Findings`.
 - `govkit follow-up merge` succeeds when the kept follow-up is `taken`, and worker improvements without `why` or `seen` are rejected.
 
@@ -29,7 +29,8 @@ These five small, independent ceremony fixes carry no state-machine risk and imm
 - Collapsing `item` and `plan` into `change.md` (covered by `single-change-artifact`).
 - Replacing the four named paths with stateless mechanical gates (covered by `mechanical-gates-and-advance`).
 - Changing planner session spawning or read limits (covered by `unified-planner-and-fast-execution`).
-- Periodic strategy-triage CLI commands (`triage-digest`, batch `follow-up apply`).
+- Full backlog auditing, deduplication and prioritization, and periodic strategy-triage commands (`triage-digest`, batch `follow-up apply`).
+- How follow-ups raised during a change are settled at completion.
 - Automatic in-place selection or owner waivers (remains with `automatic-in-place`).
 
 ## Depends on
@@ -56,9 +57,13 @@ The agent looks for what could improve the project or the way it works, and offe
 - WHEN a follow-up is offered
 - THEN it is kept only if the owner agrees, and the owner's words are recorded with it; a follow-up raised by the owner is marked as coming from the owner and keeps that mark
 
-##### Scenario: New work is planned
-- WHEN Phase 1 planning works out what is wanted, on any path
-- THEN it surfaces and checks only follow-ups directly linked to the request or items, leaving unrelated open follow-ups for separate triage; any linked offered, duplicate or obsolete follow-ups are put to the owner to keep, merge or drop in the same Phase 1 ask
+##### Scenario: An ad-hoc request is planned
+- WHEN Phase 1 starts without an existing wanted item or an explicit list of follow-up IDs as the complete scope
+- THEN the command shows a bounded shortlist of open follow-ups matching the touched capabilities, named files or request terms, owner-raised matches first, and the planner may add matches that address the same work to the item’s `Follow-ups taken up` and ignore the rest without accounting for them
+
+##### Scenario: Pre-scoped work is planned
+- WHEN Phase 1 starts from an existing wanted item or an explicit list of follow-up IDs as the complete scope
+- THEN the command shows only the linked or named follow-ups and skips the broader lookup
 
 ##### Scenario: A follow-up is taken up
 - WHEN the owner approves an item that takes up a follow-up
@@ -76,6 +81,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 ##### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
 - THEN the command composes a slim ask from the items, with the ratings for what starts now (each with its reason): for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included (omitting `Contributes to`, `Why this is the least`, and repetitive boilerplate); and last, what a yes does: the items recorded, their order, the recommendation of what comes next, and for the item or items to begin on, the path their ratings give and when the owner is next asked or told
+- THEN the ask names the follow-ups the items take up, but does not require a `Follow-ups read` accounting or keep, merge or drop decisions for unabsorbed or unrelated follow-ups
 
 ##### Scenario: A new capability
 - WHEN the intent proposes a new capability
@@ -225,11 +231,11 @@ The review judges the delivery task by task using independently checked evidence
 ## Capability: kit-text
 ### Changed requirements
 #### Requirement: An action is shown only what its stage needs (R5)
-The start of an action shows the inputs its stage reads and the directly linked follow-ups and research of the capabilities the work touches; anything else is counted and can be fetched by one command.
+The start of an action shows only the inputs its stage reads; other relevant records are counted and can be fetched by one command.
 
-##### Scenario: Follow-ups of other capabilities
-- WHEN planning starts for a request
-- THEN the start shows only follow-ups directly linked to the request or items, and the number of other open follow-ups with the command that lists them
+##### Scenario: Other open follow-ups
+- WHEN planning starts and shows the follow-ups due under planning’s lookup or pre-scoped rule
+- THEN the start counts open follow-ups not shown and names the command that lists them
 
 ##### Scenario: Research of other work
 - WHEN planning starts
@@ -252,9 +258,9 @@ The start of an action shows the inputs its stage reads and the directly linked 
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan approved
 - date: 2026-12-16
-- session: 01a27d1d-585f-7556-a9bf-11a12626c86b
+- session: 01a27d1f-0d91-7776-82a2-e202f6ada3ee
 - authority: Yes
 - base: 667875bca147a139740995dc13b77d2d3d1a8933
 - summary: Decouple Phase 1 backlog triage and slim owner and review ceremony
