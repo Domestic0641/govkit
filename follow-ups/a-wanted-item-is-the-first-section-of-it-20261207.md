@@ -29,5 +29,5 @@ How several items delivered by one plan, stale items and the item list would wor
 - for: planning
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: single-change-artifact (the owner said: Yes)
