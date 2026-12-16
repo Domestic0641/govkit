@@ -27050,3 +27050,96 @@ No tests were run (packet says read only), so all red/green expectations are sou
 ## Supersedes
 
 none.
+
+---
+
+entry: 340
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: Establish whether the original overlap incident needs any govkit code change
+concerns: evidence-reuse
+status: open
+
+## Question
+Is there a demonstrated need to change govkit to resolve the original execution-cost-guard incident? Reconstruct the exact state from the historical branches: what ran and was committed, the later assignment and exact shared writes, what stopped the work, and whether any redispatch or blocked delivery actually occurred. Contrast with what current committed main would do, distinguishing actual evidence from prediction. Rank: cancel with no kit change; use an existing governed proof-refresh route; re-slice the blocked work preserving its approved meaning, evidence and owner-visible safeguards; only then the smallest new behavior. For any zero-code route give the exact supported sequence and its costs, prerequisites, and stop points, without taking it. Identify any independent evidence of recurrence, or say what you searched and did not find. Finish with one recommendation and what would change it.
+
+## Where to look
+Read the original execution-cost-guard plan/ledger from `change/execution-cost-guard`: commits `34a244d4e`, `713993a7f`, `edf53b48a`, `a75dc7bcf`, `fbb877d5f`; compare task scopes/assignments, evidence and findings. Read research 331 and 333 as leads, not proof; compare committed `main` at `667875bca` including queue, evidence-attribution, review/correction and delivery gates and relevant tests. The withdrawn evidence-reuse branch and its two delivery reviews are negative evidence about approach/cost, not authority for how the original incident happened. No external service or source is needed for this repository-specific decision.
+
+## Budget and stop
+One worker; eight minutes. Start with committed records and source. Stop once a faithful no-code path is established and the decision no longer depends on reproduction. Only if no supported no-code path is found and one concrete uncertainty would change the recommendation, run one minimal, isolated local scratch reproduction using current main and public gates, with cleanup; never run the original blocked plan, its workers, or any broad suite. No production, plan, test, or branch edits; no commits. Distinguish observed, inferred and not checked. If budget runs out or a needed fact cannot be established, state it rather than assuming a feature is required.
+
+## Handed to
+One Astra medium research worker, because the owner explicitly approved this one diagnostic after asking whether to cancel. It must not implement or start the replacement. No other Astra delegation was approved.
+
+---
+
+entry: 341
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: Cancel the standalone prerequisite: the original stop preceded any overlapping edit; a separate real stale-evidence refusal was cleared without rebuilding.
+concerns: evidence-reuse, execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+No demonstrated need to change the governor to resolve this incident. High confidence on history and gate conditions; the recovery paths below are conditional, not runs. Automatic avoidance of every extra hand is a different objective from preserving the implementation.
+
+### Observed on change/execution-cost-guard
+- The first passed review (34a244d4e, entry 4) preceded the sole execution commit (713993a7f, findings). Classification (task 1, entry 5) was done by DeepSeek Flash, base 34a244d4e. The commit contains the allocation validator, optional Workers parsing/validation, tests and ledger. `node --test --test-name-pattern="worker allocation" tests/govkit/allocation.test.mjs`: 11 matched passes, no failures or skips per entry, not rerun here.
+- Grouped approval (original task 2, executor, ten steps/ten writes) already proposed sharing `govkit/bin/lib/allocation-core.mjs` and `govkit/bin/lib/plan.mjs`, not the first test file. Both attempts aborted without usable return (5 and 15 compactions per finding; two additional worker usage records); no grouped proof or done entry. That stopped execution. No separately attributable second-task implementation committed. This does not establish what a failed attempt touched locally.
+- Revised approval (edf53b48a, entry 6) settled the execution findings. The complete first block is byte-identical (old lines 150–161, new 201–212). Affordable boundaries (replacement task 2, cheap-executor) would edit BOTH modules AND `tests/govkit/allocation.test.mjs`, add `govkit/bin/lib/unit-core.mjs`, and test `cheap first|minimum unit`, not the old selection. Identity (3) also writes plan.mjs, grouping (6) both modules, comparison (7) allocation-core.mjs. Moving only the new tests does not solve this. Revision handling (9) proposes inline tests and changes to deliver-core, plan-state and action-core, not the upstream attribution decision; branch code cannot govern this run anyway.
+- The next plan review (a75dc7bcf, entry 7) raised seven open task findings, not a delivery refusal. Preservation through verified overlap/restart and refusal of drift (7.1) was one; the others require the actual wording guard, standalone exception grounds, self-contained inputs, independent outcomes, failing template/limits checks and consistent guides. Planning blocked (fbb877d5f) is a route-only commit back to planning after research. From first evidence to branch tip only plan and ledger changed. No replacement task ran on the record, no later shared write, no re-dispatch of classification, no delivery attempt or stale verdict. The overlap stop was preventive.
+
+### What committed main would do (source inference)
+- On that tip, unchanged terms and code retain the done entry. The latest review was findings, NOT a new pass. `reviewedPlan` still selects the original pass; `standingPlan` can reflect later corrections but `checkReviewedPlan` refuses a newer plan write after that pass, and checks item identity. A task-only `corrected` is not itself a new passed review here. Do not infer that execution is now allowed or that the evidence already predates the effective passed review. Obtain a current pass before relying on execution.
+- `deliveredTasks` matches latest done, task number and exact terms at filing, then unchanged code, same branch-owned bytes at HEAD, or only other tasks' declared changes outside own Write and command-proof paths. A net shared change fails all three code alternatives here, even if verified; a declared path alone neither changes bytes nor proves anything. `pendingSelection` adds current draft outcomes and special current-round repairs. The loop files into a draft; execute commits the batch at its route. No inevitable immediate repeat within a run or on a restart before that commit. After committing that delta, a newly computed execution queue without fresh evidence includes classification again; only entry into execution and dispatch would actually spend another hand. `doneTasksNow` also evaluates the worktree for correction routing, not an automatic mid-loop dispatch.
+- `execute delivered` checks outstanding named repairs, not a universal stale-base refusal. At actual delivery pass, independent current checks/preflight and genuine evidence are separate. With a NEW passed review after the old entry, its base is too early, it is no longer settled on changed files, and the green implementation is not a deliberate test-only red. Expect `evidence-stale` if earlier gates pass and nothing refreshes it. A green `deliver-check` alone cannot replace that entry. A genuine post-review base can instead satisfy the ancestry arm; not every overlap blocks delivery. Current proof, scope and authority still matter at review and candidate checks at completion.
+
+### Independent evidence and cost
+A close real analogue exists, not just append-only staleness. In the standards change, earlier done work (43ebdc654), second pass (26fbf514e), then testing-standard split (42e55b1cf) and wiring (d10017c15) shared testing.md with task 1 and size/limit/render/start-inputs and packet tests with tasks 3 and 4. Delivery explicitly recorded a refused pass for stale evidence (e8c751b72, finding 17.1). Correction (f43d91255) mapped that line to 1,3,4; three fresh entries (18–20, two worker IDs, c8a352759) changed only the ledger. Recheck passed (473972af4), accepted (ffdfe2dac). Evidence of real cost and recovery, not proof that overlap alone caused every refusal or that today's single-task loop batches workers. The levels ledger records older repeats for read-file edits; fast-test-suite-under-2m records revision staleness. Neither is a second exact modern reproduction.
+
+The withdrawn experiment (61485b0fc) changed 18 kit/test files (+1747/−133). First delivery review (6a0576d00) found unsafe credit, stale reuse and correction/merge gaps despite passing checks. Second (c913d8a84) reported six passing task proofs but nine project failures, ordinary-route regressions and circular observation approval. Its no-edit refile tasks show a pattern, not authority or a passed solution. No reason to absorb that risk for this incident.
+
+### Ranked options, not taken
+1. Cancel the standalone change. Already withdrawn, not merged; the wanted item remains. If the owner explicitly drops it, in primary checkout confirm `bin/govkit item show evidence-reuse`, then `bin/govkit item drop evidence-reuse --owner "<their words>"`; stop if active, moved or not authorized. Otherwise leave wanted/parked. One records change, no build, no automatic change to the taken follow-up, no deletion of history. Neither choice resumes or cancels execution-cost-guard. The owner must separately direct any resumption.
+2. Existing proof refresh if shared edits are needed. This costs another hand per invalidated task, focused verification and possibly a correction/review round; it is NOT transparent reuse. Do not promise it under the old worker count or turn a delivery-only check into new worker evidence.
+   - On authorization, in the original worktree use `bin/govkit next execution-cost-guard`, `bin/govkit start planning execution-cost-guard`, `bin/govkit finding list execution-cost-guard`. Resolve all seven individually with `bin/govkit finding settle execution-cost-guard <entry.line> corrected --touches <tasks|meaning> --why "<reason>"` as actually warranted. Only settle preservation when the approved execution/proof strategy answers it; otherwise stay blocked. Preserve the original assignment and evidence through the split. Explicitly agree how later changed inputs get rechecked without rebuilding. Disclose any extra workers, counts, tuples and changed promise; if incompatible with the item revise that first with owner approval. Use `bin/govkit route planning execution-cost-guard "plan written" --check`, show revised ask, only on yes repeat without --check with `--owner "<words>"`, get the new plan review passed. No wording waiver for a changed safeguard. Task-only changes with identical approved Meaning use `corrected`; if the old pass is refused as moved follow the required `start plan-review`, never skip it. Stop on refusal, failed review, unclear permission or the correction-round owner stop.
+   - At `start execute` confirm first work is skipped; `bin/govkit loop start execution-cost-guard` only for authorized pending workers, `next` on wake, inspect actual deltas and results. If committed overlap makes the task pending on correction, do not blindly relaunch its original implementation instructions. For a genuine stale-delivery finding use `route delivery-review … findings`, then planning and settle the actual line. Under today's findings rule evidence alone is `route planning … "delivery corrected" --disposition <line>=review` (map every due line); it is NOT permission to invent an implementation repair. `correctedTo` still sends unfinished tasks to execute. A real implementation repair names its task instead and needs genuine new-round evidence. The historical numeric mapping is not a blanket instruction today.
+   - For an explicit no-rebuild hand, at a real task correction after the shared writes, amend the affected task **at its own number** to a `(no file)` re-verification step, retain original implementation scope for attribution and exact command/expectation, cite original entry, forbid edits, require a blocker on failure. That changes terms intentionally; do not claim the old proof now covers new bytes. Use `route planning … corrected` for approved unchanged Meaning with real task amendment (include any due delivery dispositions); otherwise return for revised approval/review as above. A separate appended test number cannot refresh the stale entry. Check the full pending list before starting: other shared edits can reopen more work. With no permitted no-edit assignment, stop rather than dispatch. Run the normal execute loop on final inputs, verify no extra delta and the original matched cases, file genuine current-base done evidence via `route execute … delivered`, then independent current checks, delivery review and owner acceptance. Never copy an old result, backdate, loosen proof, ignore drift or claim a guaranteed pass. If already delivered, only a real finding warrants correction; no synthetic round. No standalone proof-only queue switch found.
+3. Re-slice instead if no repeat hand is acceptable. Same planning/settlement and review sequence. Freeze the whole first block and all three outputs. Put cheap-first and size checks in separate validators/tests consuming the existing parsed rows; integrate at both action and record validation callers. Put grouping/comparison in new helpers, guard protected allocations on actual approval/correction paths, and bind range/exception identity at every assignment, hand and reuse consumer. Keep later writers off ALL three paths, not just task 2. Require bounded independent public checks for legacy/current forms, same-count swap, exact split/restart and unverified drift. This is a candidate, not a proven drop-in: parser metadata, canonical identity and protected presentation currently live in plan.mjs. Stop if it needs duplicate parsing, missed callers, weakened protection or hidden expansion. Reordering alone cannot undo existing committed writes. Extra design/testing and other shared-path risks may cost more than refresh. Retain cheap-first, size/reading limits, exact exceptions/retries, disclosure (5 cheap, 14 regular Flash, one Astra medium writer unless reapproved), cancellation fences and simulations, no live trials/settings change. No extra worked task or altered promise without approval.
+4. Only if needed, consider a narrowly governed way to re-run an invalidated command and file current evidence without an implementation hand. Require unchanged assignment, attributable authorized changes, failure/uncertainty stops and public restart and delivery proof; never simply trust another Write list. That narrower goal is not the whole wanted automatic-reuse item. No implementation here.
+
+## Repository surfaces
+- `plans/execution-cost-guard/plan.md`, `plans/execution-cost-guard/ledger.md` — exists on change/execution-cost-guard, missing on main; original and revised assignments, approvals and stop above.
+- `research.md` (reports 331, 333), `items/execution-cost-guard.md`, `items/evidence-reuse.md`, `follow-ups/preserve-earlier-evidence-across-verifie-20261216.md` — exists on records; split requirement versus proposed automatic overlap credit and authority.
+- `govkit/bin/lib/deliver.mjs:31–43,168–240,295–312`, `govkit/bin/lib/deliver-core.mjs:143–150,188–206`, `govkit/bin/lib/loop.mjs:62–85,130–135`, `govkit/bin/lib/hand.mjs:763–791` — exists; review base, attribution, draft vs committed queue.
+- `govkit/bin/lib/plan-state.mjs:109–119,187–205,369–380`, `govkit/bin/lib/action.mjs:660–711,860–898,919–1024,1205–1218`, `govkit/bin/lib/action-core.mjs:96–110,287–315`, `govkit/bin/lib/complete-core.mjs:48–80` — exists; admission, dispositions, evidence and current readiness. `govkit/bin/lib/items.mjs:188–198` — exists; owner drop.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs:528`, `govkit/bin/lib/action.mjs:1023,1627` — exists; validator, protected changes and candidate integration seams. `govkit.yaml` — exists; project check, not a substitute for task evidence.
+- `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/rules/findings.md`, `govkit/records/plan.md`, `govkit/docs/action-command.md:205–288`, `capabilities/execution.md:73–91`, `capabilities/review.md:178–200` — exists; correction, serial worker, evidence-only and batch rules.
+- `tests/govkit/loop-prerequisites.test.mjs:64–89`, `tests/govkit/delivery-gates.test.mjs:321–337,538–567`, `tests/govkit/action-corrections.test.mjs:644–723,918–921` — exists; disjoint/own-file, revised-base and repair controls, not an end-to-end replay of this branch.
+- `plans/code-design-and-test-separation-standard/plan.md`, `plans/code-design-and-test-separation-standard/ledger.md`, `plans/levels/ledger.md`, `plans/fast-test-suite-under-2m/ledger.md` — exists; historical comparison from main ledger and records follow-up searches for stale evidence, redispatch, refile, refresh, earlier proof and overlap. `plans/evidence-reuse/plan.md`, `plans/evidence-reuse/ledger.md` — exists on withdrawn branch; negative cost evidence only.
+
+## External sources
+none needed
+
+## What this changes
+The approved split protects unchanged completed work when splitting pending work. It does not establish that later changed inputs must count as unchanged forever. The broader wanted item adds automatic restart semantics. Neither the original abort nor its preventive review proves that broader feature necessary. Do not close the open finding merely by cancelling this item.
+
+## Not checked
+No reproduction, original run, worker launch, tests, host calls or project changes. Historical recovery and the current gate decisions suffice for the cancellation decision. No live worktree/session forensics, exhaustive history census, measured modern cost or validated re-slice. No claim of an unchanged-budget automatic workaround.
+
+## Supersedes
+Qualifies the overlap diagnosis (331) and supersedes the prerequisite conclusion (333), not their path analysis: the proposed edits never ran, a findings review is not a pass, and independent history shows recovery without rebuilding. Recommend dropping the standalone item with the owner's yes. Reconsider if the owner requires zero repeat hands despite changed inputs, or measured current cases show governed refresh and faithful slicing cannot meet the safeguards at acceptable cost.
