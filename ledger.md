@@ -9417,3 +9417,114 @@ Preserve the first proven unit and split the rest under fresh review. No externa
 ## Follow-ups read
 Keep the three previously taken cost follow-ups with this item. The prior multi-guard decomposition belongs to unified-execution-loop. Leave the broader model-selection-and-context follow-up open. No offers or duplicates to settle.
 - Leave all other open follow-ups in planning, model selection, approvals and sessions unchanged. None is required for the new safeguards.
+
+---
+
+entry: 82
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27f11-82a9-766b-802d-0ef0e17a78a5
+authority: Yes
+base: 667875bca
+summary: Keep completed work across verified shared edits and require current proof for delivery.
+concerns: evidence-reuse (review)
+checked: 2026-12-16T13:41:04.265Z
+recorded: 2026-12-16T13:42:05.689Z
+
+
+## Approved
+- item evidence-reuse
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: A false pass could admit unchecked changes in projects using the kit.
+- Openness: middle: A few ways to link later verified edits to earlier work and recheck affected proofs.
+- Reach: middle: Queue restart and delivery review depend on shared evidence and verification.
+
+### Item 1 of 1: Keep completed work when verified tasks edit the same files
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Make the same evidence count at restart and delivery without accepting unchecked edits.
+- Objective: Cost — repeat affected checks rather than paying to rebuild finished work.
+
+**Why**
+
+A later task can send completed work back to a worker just by editing the same files. Simply trusting those edits could hide a broken result.
+
+**What changes**
+
+- Keep a finished task off the work queue after a verified later task edits the same files, even after a restart.
+- Check affected results again before delivery unless current proof already covers them.
+- Refuse reuse for changed assignments or edits that cannot be traced to verified work within the approved boundaries.
+
+**You will see**
+
+- After a plan is reviewed again and a later task edits all three earlier files, a restart skips the completed work and delivery accepts current passing evidence.
+- An extra unchecked edit or a changed assignment prevents reuse, and a failing check blocks delivery.
+
+**Not included**
+
+- Revisions that only append tasks without overlapping edits.
+- Changing worker costs, approvals or cancellation, or resuming the blocked change.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Taken up by evidence-reuse: preserve-earlier-evidence-across-verifie-20261216. Leave do-not-mark-unchanged-earlier-tasks-evid-20261215 open: appending tasks alone is distinct. Leave the-legacy-and-new-format-reuse-terms-ar-20261212 open: broader identity refactor. None offered. Other review records not applicable (check lifecycle, test operations, standards, fixtures and merge timing):
+- detached-delivery-check-dies-without-wri-20261215
+- design-a-fast-slow-test-lane-split-and-p-20261215
+- start-independent-delivery-review-only-w-20261214
+- language-agnostic-mechanical-enforcement-20261214
+- allow-govkit-to-recover-or-clear-a-deliv-20261214
+- the-correction-evidence-guard-red-for-du-20261213
+- avoid-crediting-unrelated-test-count-cha-20261212
+- a-change-that-the-plan-says-must-merge-a-20261208
+
+Planner: when you say yes, it starts on the strong-planner (pi · openai-codex/gpt-6.3-astra · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Keep completed work when verified tasks edit the same files (evidence-reuse).
+
+Recommended next step: Start evidence-reuse first, no dependency. It must land on main before execution-cost-guard resumes; do not change that branch here.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner: “Plan the evidence-reuse prerequisite recorded in `preserve-earlier-evidence-across-verifie-20261216`. It blocks execution-cost-guard.” Planning only. Propose keeping implementation credit distinct from proof validity.
+
+## Research relied on
+#331 identified the three-file overlap and governing-main constraint. #333 maps queue and delivery gates, distinguishes plan-only changes and rules out path-only credit. No reproduction claimed; verify in an isolated fixture. Check established practice in design research before choosing a method.
+
+## Capabilities and overlaps
+Review owns whether prior evidence counts; execution consumes that decision without changing dispatch or worker verification policy. Review R4 requires current checks but does not cover retaining implementation credit after overlap. Keep execution-cost-guard separate: its revision work consumes this rule, not a second solution; allocation, exceptions and cancellation stay there. Verification-integrity retains broader review and trial coverage. No change to research-completeness, slim-ceremony-and-triage or planned workflow simplifications, test helper or module splits.
+
+## Why these items
+One outcome: the same verified work counts on restart and at delivery. Either gate alone leaves the blocker.
+
+## What comes next
+Start evidence-reuse first, no dependency. It must land on main before execution-cost-guard resumes; do not change that branch here.
+
+## Follow-ups read
+Taken up by evidence-reuse: preserve-earlier-evidence-across-verifie-20261216. Leave do-not-mark-unchanged-earlier-tasks-evid-20261215 open: appending tasks alone is distinct. Leave the-legacy-and-new-format-reuse-terms-ar-20261212 open: broader identity refactor. None offered. Other review records not applicable (check lifecycle, test operations, standards, fixtures and merge timing):
+- detached-delivery-check-dies-without-wri-20261215
+- design-a-fast-slow-test-lane-split-and-p-20261215
+- start-independent-delivery-review-only-w-20261214
+- language-agnostic-mechanical-enforcement-20261214
+- allow-govkit-to-recover-or-clear-a-deliv-20261214
+- the-correction-evidence-guard-red-for-du-20261213
+- avoid-crediting-unrelated-test-count-cha-20261212
+- a-change-that-the-plan-says-must-merge-a-20261208

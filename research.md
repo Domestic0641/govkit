@@ -26603,3 +26603,107 @@ No tests, launches, changes or host calls (per packet). Read only bounded excerp
 
 ## Supersedes
 none
+
+---
+
+entry: 332
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27f11-82a9-766b-802d-0ef0e17a78a5
+authority: none needed
+base: 667875bca
+summary: Map remaining evidence-reuse surfaces, requirements and follow-up boundaries beyond report 331
+concerns: evidence-reuse
+status: open
+
+## Question
+Which repository surfaces and existing obligations determine the smallest standalone prerequisite for retaining completed work across verified overlap without trusting stale proofs? Decide intent scope, including whether append-only re-review is the same outcome or separate, and boundaries with execution-cost-guard and other items.
+
+## Where to look
+Build on research 331 and preserve-earlier-evidence-across-verifie-20261216, not a repeat investigation. Check current main capabilities and scenario matches, queue/reload, evidence attribution, assignment identity, proof freshness and delivery gates, relevant tests and past evidence. Compare the blocked plan and ledger in change/execution-cost-guard (read only), queued items and open plans. Inventory open and offered follow-ups for affected capabilities by id grouped by disposition; identify any other matches. Cite exact locations and gaps, including isolated public proof candidates. Repository-specific scope only; no outside material needed.
+
+## Budget and stop
+Up to 12 minutes read-only on Linux, no tests, launches or edits beyond the report. Stop once all related surfaces, scope boundaries and follow-ups are accounted for or at cap; state gaps.
+
+## Handed to
+Research worker for cross-repository inventory beyond the intake reading limit; planner judges scope.
+
+---
+
+entry: 333
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-16
+session: 01a27f11-82a9-766b-802d-0ef0e17a78a5
+authority: none needed
+base: 667875bca
+summary: Smallest standalone prerequisite is governed delivery freshness that retains earlier evidence after independently verified overlapping writes and rejects unverified drift or changed terms
+concerns: evidence-reuse
+answers: 1
+outcome: answered
+
+## Answer
+**Observation (high confidence):** On current main, reuse is decided in one place, `deliveredTasks` (`govkit/bin/lib/deliver.mjs:227-241`). A task's latest committed evidence entry still counts only when its outcome is done, its task terms match, and one of three code conditions holds: the code id is unchanged, `sameOwnCode` holds for the change's own files (`deliver.mjs:295-301`), or `laterTaskFiles` holds. `laterTaskFiles` (`deliver.mjs:302-312`) accepts later changes only when every changed path is outside the evidence task's `Write` and non-observation proof paths and inside another task's `Write` list. The queue (`pendingTaskList`, `deliver.mjs:167-176`; `pendingSelection`, `deliver-core.mjs:187-206`; `loop.mjs:62-82`) has no separate overlap-revalidation step: an invalidated task simply becomes pending. Before commit, `doneTasksNow` uses `worktreeTree` (`action.mjs:860-870`).
+
+`laterTaskFiles` therefore already implements the smallest path-attribution rule for **disjoint** later work. For **overlapping** later work it always returns false, so earlier evidence is dropped even when the overlapping edit was verified. Conversely, widening the path rule alone would be unsafe: nothing in `deliveredTasks` proves the earlier task's proof still holds on the later tree. Evidence is bound to task terms by `termsOf` (`deliver-core.mjs:143-150`), and the hand checks pinned terms, branch, snapshot and proof fields at return (`hand-core.mjs:353-375`), but those checks occur at the earlier hand's time. The independent proof of record at delivery is required by review R4 (`capabilities/review.md:70-95`), and cumulative reuse is limited to the same relevant code, base, checks, proofs and settings, with stale or uncertain results unable to pass (`review.md:129-135`). Worker evidence is only the worker's account (`review.md:89-91`).
+
+**Inference (high confidence):** The smallest standalone prerequisite is therefore a governed change owning delivery freshness and its public gates, not a new evidence store. It should retain earlier evidence across a later overlapping edit only when it can name the **current** verification for the affected inputs: the later change must match an approved task assignment and have current verified proof covering the affected paths/inputs, and the earlier task's current proof must either still apply on the later tree or have been rechecked for those affected inputs. It must reject or requeue when the later work is unverified, changes a path outside the later task's Write scope, changes either task's terms/assignment, lacks current proof, or the proof result is stale/uncertain. This reuses `deliveredTasks`/`laterTaskFiles`, `termsOf`, `pendingSelection`, loop verification and the delivery gates rather than adding a parallel attribution decision. The existing loop proves the later task it runs (`loop.mjs:84-123`) and files evidence only after its proof passes (`loop.mjs:130-135`); the missing piece is recording enough verified, path/input-specific proof basis for an **overlap** and consulting it in `deliveredTasks` and the delivery review.
+
+**Scope boundary — append-only re-review is separate.** The fast-test-suite defect (`do-not-mark-unchanged-earlier-tasks-evid-20261215`) invalidated unchanged earlier tasks after a plan revision appended Tasks 7-10, with no overlapping code edit: evidence entries had to be refreshed to satisfy `evidence-stale` (`plans/fast-test-suite-under-2m/ledger.md:2312-2315`; `action.mjs:688-707`). That is about re-review/baseline identity after a plan change. The preserve-earlier follow-up is about code changed by another task after the earlier evidence was filed. They share freshness vocabulary and possibly a helper, but have different acceptance cases and fixtures. Keep append-only re-review as a separate follow-up/item unless the planner deliberately widens scope; do not let it become an unnamed requirement of the smallest overlap prerequisite.
+
+**Boundary with execution-cost-guard (observed).** Its worktree is blocked at ledger entry 7, first open finding (tasks): task 2 edits all three files written and proved by completed task 1, while revision task 9 cannot edit `deliver.mjs` (`change/execution-cost-guard:plans/execution-cost-guard/ledger.md`, entry 7; plan task 2 at `plan.md:214-227`). Research 331 (`records:research.md:26554-26600`; also `.govkit/worktrees/execution-cost-guard/.govkit/hand/research-20261216132614/result.md`) established the exact invalidation and that task 1 would re-enter the queue. The owner asked for a prerequisite change; `preserve-earlier-evidence-across-verifie-20261216` records "Yes" to planning it only. Because the wrapper governs from committed main, this must be planned, built and merged separately before execution-cost-guard resumes; it cannot be repaired inside that change. The prerequisite owns delivery evidence reuse and overlap verification; execution-cost-guard keeps its own allocation, approval and cancellation scope and must not rerun completed task 1 implementation.
+
+**Evidence-read confidence and limits:** High from source inspection and the recorded run. No tests or reproduction were run here. The exact record shape for verified overlap proof is a design decision for planning; this research rules out a path-only widening and rules in a proof-backed freshness owner.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs:227-241` — `deliveredTasks`; current owner of evidence retention. `exists`
+- `govkit/bin/lib/deliver.mjs:295-312` — `sameOwnCode`, `ownPaths`, `laterTaskFiles`; path-only later-task rule, no overlap proof. `exists but not used for overlap`
+- `govkit/bin/lib/deliver-core.mjs:143-150` — `termsOf`; task evidence identity. `exists`
+- `govkit/bin/lib/deliver-core.mjs:187-222` — `pendingSelection`, repair freshness; queue and correction handling, no ordinary overlap revalidation. `exists`
+- `govkit/bin/lib/action.mjs:688-707`, `860-870`, `963-981`, `1205-1210` — stale-evidence refusal, pre-commit delivered map, correction routing, repair-outstanding gate. `exists`
+- `govkit/bin/lib/loop.mjs:62-123`, `130-135` — shared queue and proof-before-filing. `exists`
+- `govkit/bin/lib/hand-core.mjs:353-375` — pinned term/branch/snapshot/proof checks at hand return. `exists`
+- `govkit/bin/lib/plan.mjs:565-578`, `586-604`, `797-822` (task boundary checks; per 331) — assignment projection and fresh task fields; intra-task overlap only. `exists`
+- `capabilities/review.md:70-95`, `125-135` — proof-of-record, rerun invalidated proofs, trustworthy cumulative reuse, stale cannot pass. `exists`
+- `capabilities/planning.md:252-267` (R16 per 331) — permits sequential tasks sharing Write paths. `exists`
+- `capabilities/execution.md:72-92` — pinned assignment, snapshot/boundary verification, loop queue. `exists`
+- `capabilities/completion.md:90-101` — revalidate merge inputs and invalidate affected evidence without discarding unrelated valid results. `exists`
+- `tests/govkit/loop-prerequisites.test.mjs:64-89` — closest delivered/later-task test, but only disjoint later files and a negative own-file edit. `exists`
+- `tests/govkit/deliver.test.mjs:329-349`, `518-555` — deliveredTasks term/code changes, folder attribution and latest-outcome cases. `exists`
+- `tests/govkit/delivery-gates.test.mjs:385-415` — pendingSelection and repair freshness units. `exists`
+- `tests/govkit/hand-return.test.mjs:848+` — pinned return checks. `exists`
+- `records:research.md:26554-26600` — research 331 full report and surfaces. `exists`
+- `records:follow-ups/preserve-earlier-evidence-across-verifie-20261216.md` — primary open review follow-up, owner yes to planning only. `exists`
+- `change/execution-cost-guard:plans/execution-cost-guard/ledger.md` entry 7 and `plan.md:214-227` — blocked overlap case. `exists`
+- `records:items/delivery-check-reuse.md`, `delivery-evidence-convergence.md`, `delivery-convergence.md` — adjacent records, not on the current wanted list. `exists`
+- No item or plan `evidence-reuse` exists on main (`plans/` has no such plan); plan must be created by this intake. `missing`
+
+### Follow-up inventory (matches; records branch)
+Grouped by disposition:
+- **Open, in scope:** `preserve-earlier-evidence-across-verifie-20261216` (review; primary).
+- **Open, adjacent/separate:** `do-not-mark-unchanged-earlier-tasks-evid-20261215` (append-only re-review, separate outcome); `the-legacy-and-new-format-reuse-terms-ar-20261212` (new capability; two reuse projections could drift from hand pins); `start-independent-delivery-review-only-w-20261214` (review; reviewer start gated on terminal proof); `the-correction-evidence-guard-red-for-du-20261213` (review; fixture coupling only).
+- **Taken/historical, not scope:** `check-the-outcome-of-evidence-before-reu-20261211` (outcome check is now in latest-entry logic of `deliveredTasks`); `make-unresolved-evidence-only-delivery-f-20261213` (decision classification); `tasks-handed-one-after-another-lose-thei-20261208` (earlier disjoint-task loss); `hold-and-release-commits-should-not-inva-20261213`; `revising-a-simple-multi-task-plan-deadlo-20261213`; `do-not-flag-pre-implementation-red-basel-20261213`.
+- **Open completion-adjacent:** `when-main-moves-while-the-project-s-chec-20261209` (check rerun after main moves) — separate check-reuse concern.
+No other open follow-up matched delivery evidence retention by title/body search; unrelated review/execution/planning follow-ups remain outside this item.
+
+### Isolated public proof candidates
+- Extend `tests/govkit/loop-prerequisites.test.mjs:64-89` with an isolated scratch repo where task 2's Write overlaps task 1's file, task 2's proof passes, its evidence is committed, and after reload `pendingQueue`/`loopTasks` keep task 1 out while `deliveredTasks` retains its entry. Add negative cases: unverified edit, path outside task 2 Write scope, changed task terms/assignment, and a stale/missing current proof requeue or refuse. This exercises the committed path, not just `pendingSelection` inputs.
+- Add a public delivery-route case in `tests/govkit/delivery-gates.test.mjs` or `action-corrections.test.mjs` using real ledger/draft evidence so the delivery gate agrees with the queue after overlap.
+- Keep `tests/govkit/deliver.test.mjs:329-349,518-555` as regression coverage for no-overlap invalidation and latest outcome.
+
+## External sources
+none needed
+
+## What this changes
+Rules in a standalone, proof-backed delivery freshness prerequisite before execution-cost-guard resumes; rules out merely relaxing `laterTaskFiles` on path membership and rules out repairing it on the execution-cost-guard branch. Rules in queue reload and delivery routes as required public gates, and separate append-only re-review from verified overlapping code edits.
+
+## Not checked
+No tests, launches, edits or host actions. Did not inspect every historical commit or the full contents of all follow-ups/items beyond matching records; follow-up dispositions came from headers on the `records` branch. Exact proof-basis schema and implementation owner split are left to planning.
+
+## Supersedes
+none
