@@ -29,5 +29,5 @@ How the limit meets the rule that tasks are written from the code they change, w
 - for: research
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: unified-planner-and-fast-execution (the owner said: Yes)
