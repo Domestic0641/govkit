@@ -144,3 +144,270 @@ Astra’s review entry 3 and its three settlements, the plan at f4d9192c2, and t
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: approval
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: planning
+route: plan approved
+date: 2026-12-16
+session: 01a27d1f-0d91-7776-82a2-e202f6ada3ee
+authority: Yes
+base: f20c55280
+summary: A new request gets a short, owner-first list of related open follow-ups; work already scoped to an item or named follow-ups shows only those records.
+approved: meaning
+checked: 2026-12-16T05:11:31.908Z
+recorded: 2026-12-16T05:16:56.221Z
+
+
+## Approved
+The plan plans/slim-ceremony-and-triage/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint 0cd325ab7ec8; the plan at f20c55280).
+## Shown to the owner
+### Item 1 of 1: Decouple Phase 1 backlog triage and slim owner and review ceremony
+
+- Capability: planning (existing), owner-approvals (existing), review (existing), kit-text (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: finds candidates for new requests without making Phase 1 triage the backlog, allows merging duplicates into taken follow-ups, and blocks empty worker follow-ups.
+- owner-approvals: shortens owner asks by removing repetitive boilerplate that adds reading load without aiding decisions.
+- review: switches plan and delivery reviews to exception-only records so reviewers report findings instead of repeating prose.
+- kit-text: lowers template and card byte limits as boilerplate is removed.
+- Objective: cuts Cost and Owner's time on every change while keeping Self-improvement backlog triage clean.
+
+**Why**
+
+Every change currently reads and triages unrelated open follow-ups in Phase 1, authors repetitive boilerplate in items and owner asks, and writes multi-section review essays. Worker follow-ups with empty `why` or `seen` silently file placeholders, and `govkit follow-up merge` refuses to merge duplicates into `taken` follow-ups.
+
+**What changes**
+
+- For an ad-hoc request, Phase 1 shows a short list of potentially relevant open follow-ups. For a wanted item or an explicit follow-up scope, it shows only the linked or named records. The planner can take up directly related matches and ignore the rest without accounting for them.
+- Plan and delivery reviews use an exception-only record (`Checked`, `Judgment`, `Findings`) without duplicating research reports or command-run proof prose.
+- Owner asks and item templates drop `Why this is the least`, `Contributes to`, and repetitive boilerplate while keeping `Not included`, `Simpler alternatives considered` (on plans), and the Definition of Done (`You will see`, changed requirement scenarios, `owner`-confirmed observations, `### Tests`, and per-task `Verify:`/`Proof:`).
+- `govkit follow-up merge` allows merging a duplicate follow-up into one already marked `taken`.
+- Worker-originated follow-ups with empty `why` or `seen` are rejected rather than filed with placeholder text.
+
+**You will see**
+
+- Starting Phase 1 on a new request shows a short list of open matches, owner-raised first, with a count and a way to list the rest; starting with a wanted item or explicit follow-up scope shows only its links. No accounting for ignored matches is required.
+- Composed owner asks omit `Contributes to` and `Why this is the least`, and plan/delivery reviews record only `Checked`, `Judgment`, and `Findings`.
+- `govkit follow-up merge` succeeds when the kept follow-up is `taken`, and worker improvements without `why` or `seen` are rejected.
+
+**Not included**
+
+- Collapsing `item` and `plan` into `change.md` (covered by `single-change-artifact`).
+- Replacing the four named paths with stateless mechanical gates (covered by `mechanical-gates-and-advance`).
+- Changing planner session spawning or read limits (covered by `unified-planner-and-fast-execution`).
+- Full backlog auditing, deduplication and prioritization, and periodic strategy-triage commands (`triage-digest`, batch `follow-up apply`).
+- How follow-ups raised during a change are settled at completion.
+- Automatic in-place selection or owner waivers (remains with `automatic-in-place`).
+
+### How it will be built
+
+- A new request gets a short, owner-first list of related open follow-ups; work already scoped to an item or named follow-ups shows only those records.
+- The planner links only follow-ups the item will resolve; ignored matches need no accounting or owner decision.
+- Owner asks lose the repeated rationale and contribution blocks, not the scope, alternatives, observable outcomes or proof.
+- Reviews keep their checks and record a short verdict and exceptions, with independent command results retained separately.
+- A duplicate can join a taken follow-up without changing its status; an incomplete worker follow-up is refused with a reason.
+- This leaves the backlog commands, change file format, approval gates and planner workflow alone.
+
+### Simpler alternatives considered
+
+- Show only named IDs in all cases: new requests could miss relevant follow-ups that existed before the item. Showing every match instead would bring back routine backlog triage.
+- Put “none” in the old review questions: it would still duplicate the form, with no clearer verdict; keep the checks and collapse just the writing.
+- Remove the design and proof fields as well: the owner could no longer see the scope trade-off or how to recognize success.
+
+### Risks and assumptions
+
+- Assumes: both intent duplicate decisions are already filed; do not repeat them (checked: their records commits precede the intent route)
+- Risk: a plausible match is missed or a noisy match is mistaken for approved scope → match across three signals, count what was omitted, and require the planner to check direct overlap. A route test proves a candidate does not block approval or get changed unless explicitly taken up.
+- Risk: less prose conceals an unchecked scenario or an invalid delivery → keep the full evidence set and current independently checked results, owner confirmation instructions, historical readers and the in-task red-before-green standard. Require a finding for any scenario, including an unchanged case, without attributable still-valid proof.
+- Risk: intertwined text and validators drift → change each boundary with its tests; ratchet bytes without relaxing limits. No extract-first task: policy belongs in the existing pure owners and validation/template code should shrink rather than grow; keep the queued module splits out.
+
+### The ratings
+
+- Risk: middle: Scoped approval validation is relaxed, so the guard-removal floor applies; existing check and verdict gates remain.
+- Openness: low: The committed item fixes the outcomes and preserved proof boundary; explicit record links and short findings use existing seams.
+- Reach: middle: Several adjacent intake, item and review seams change, but execution, proof, merge, path and session mechanics do not.
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What this does to the size of kit text
+
+- All kit text: 13012 words now, 12141 words planned (−871 words, −6.7%)
+- govkit/cards/planning.md: 2049 words now, 2026 words planned (−23 words, −1.1%)
+- govkit/rules/follow-ups.md: 195 words now, 155 words planned (−40 words, −20.5%)
+- govkit/records/governance-ledger.md: 311 words now, 281 words planned (−30 words, −9.6%)
+- govkit/records/items.md: 370 words now, 319 words planned (−51 words, −13.8%)
+- govkit/cards/plan-review.md: 466 words now, 392 words planned (−74 words, −15.9%)
+- govkit/cards/delivery-review.md: 488 words now, 422 words planned (−66 words, −13.5%)
+- govkit/records/plan-ledger.md: 1333 words now, 770 words planned (−563 words, −42.2%)
+- govkit/records/plan.md: 1059 words now, 1035 words planned (−24 words, −2.3%)
+
+Removed to pay for it:
+- govkit/cards/planning.md: "Read open and offered follow-ups on every path; take up fitting ones and bundle keep, merge or drop into the Phase 1 ask." (23 words)
+- govkit/rules/follow-ups.md: "Planning reads open follow-ups as possible work, not approved scope." (10 words)
+- govkit/rules/follow-ups.md: "Record which are taken up, left or not applicable; one taken up names the item the owner approves, and one left stays open." (23 words)
+- govkit/rules/follow-ups.md: "At the next owner stop, offer every follow-up due, with a recommendation." (12 words)
+- govkit/rules/follow-ups.md: "In simple or plan-free work, put it to the owner at the next ask about what is wanted." (18 words)
+- govkit/records/governance-ledger.md: "Each open follow-up for these capabilities: taken up (by which item), left, or not applicable; plus any offered, duplicate, or obsolete follow-ups to keep, merge, or drop." (27 words)
+- govkit/records/items.md: "## Contributes to" (3 words)
+- govkit/records/items.md: "One bullet per touched capability: - <capability>: <how this serves its purpose, one sentence>." (14 words)
+- govkit/records/items.md: "Then - Objective: <project objective from AGENTS.md or the owner's words, and how this serves it>." (16 words)
+- govkit/records/items.md: "## Why this is the least" (6 words)
+- govkit/records/items.md: "One or two plain sentences: why this is the least that delivers what is wanted, and what a smaller version would leave undone." (23 words)
+- govkit/cards/plan-review.md: "- Ask: do the tasks carry the whole meaning and nothing more" (12 words)
+- govkit/cards/plan-review.md: "- Ask: are the Tests and Documentation sections sound" (9 words)
+- govkit/cards/plan-review.md: "- Ask: are the stated risks true, and what was left out" (12 words)
+- govkit/cards/plan-review.md: "- Ask: can the tasks deliver the meaning and serve the purposes" (12 words)
+- govkit/cards/plan-review.md: "- Ask: is the research enough to judge the approach" (10 words)
+- govkit/cards/plan-review.md: "- Ask: is there a better way the plan did not list" (12 words)
+- govkit/cards/plan-review.md: "- Ask: is the plan's level right" (7 words)
+- govkit/cards/delivery-review.md: "- Ask: what was read and what the check flagged" (10 words)
+- govkit/cards/delivery-review.md: "- Ask: is each task delivered as planned" (8 words)
+- govkit/cards/delivery-review.md: "- Ask: did anything unplanned change" (6 words)
+- govkit/cards/delivery-review.md: "- Ask: was every action taken covered by an approval" (10 words)
+- govkit/cards/delivery-review.md: "- Ask: does the result stay within its listed parts, its ratings and every requirement the item did not name" (20 words)
+- govkit/cards/delivery-review.md: "- Ask: were the planned tests and documents made" (9 words)
+- govkit/cards/delivery-review.md: "- Ask: is each scenario shown by evidence" (8 words)
+- govkit/records/plan-ledger.md: "## Read" (2 words)
+- govkit/records/plan-ledger.md: "Commit and sources read (capabilities, purposes, items, research, Meaning, Tasks); add what you read beyond the printed inputs." (18 words)
+- govkit/records/plan-ledger.md: "Read nothing unapproved as approved." (5 words)
+- govkit/records/plan-ledger.md: "## Do the tasks carry the whole meaning and nothing more?" (11 words)
+- govkit/records/plan-ledger.md: "Each scenario of the items has a task that delivers it." (11 words)
+- govkit/records/plan-ledger.md: "Each proof shows what it claims and is one named test or short check (a suite or long job is a finding)." (22 words)
+- govkit/records/plan-ledger.md: "Each Where: here is a small, bounded, low-risk edit." (9 words)
+- govkit/records/plan-ledger.md: "State what you checked and what it showed, or point to a finding." (13 words)
+- govkit/records/plan-ledger.md: "## Are the Tests and Documentation sections sound?" (8 words)
+- govkit/records/plan-ledger.md: "Tests and Documentation are sound; each document names its file, reader and point." (13 words)
+- govkit/records/plan-ledger.md: "When code or tests change, check planned boundaries and tests against the code-design and testing standards." (16 words)
+- govkit/records/plan-ledger.md: "State what you checked and what it showed." (8 words)
+- govkit/records/plan-ledger.md: "## Are the stated risks true, and what was left out?" (11 words)
+- govkit/records/plan-ledger.md: "Level review." (2 words)
+- govkit/records/plan-ledger.md: "Test each risk and assumption the plan states (is it true, is damage limited as claimed?)." (16 words)
+- govkit/records/plan-ledger.md: "Check against the repository itself that research covers every surface the Meaning touches." (13 words)
+- govkit/records/plan-ledger.md: "## Can the tasks deliver the meaning and serve the purposes?" (11 words)
+- govkit/records/plan-ledger.md: "The tasks deliver the Meaning, the Meaning delivers its items and serves their purposes, and untouched requirements of touched capabilities stay true." (22 words)
+- govkit/records/plan-ledger.md: "State what you read and what it showed." (8 words)
+- govkit/records/plan-ledger.md: "## Is the research enough to judge the approach?" (9 words)
+- govkit/records/plan-ledger.md: "When: open Say whether the research is enough to judge the approach and alternatives: every decision and claim in the Meaning rests on a report, with no key question unasked." (30 words)
+- govkit/records/plan-ledger.md: "## Is there a better way the plan did not list?" (11 words)
+- govkit/records/plan-ledger.md: "When: open Test "Simpler alternatives considered": find a simpler or better unlisted way or say why none exists, state what would make the approach fail, and say what you read." (30 words)
+- govkit/records/plan-ledger.md: "## Is the plan's level right?" (6 words)
+- govkit/records/plan-ledger.md: "Rate risk, openness and reach yourself by rule ratings; state what you weighed and whether you agree (or judge the Review line and Why)." (24 words)
+- govkit/records/plan-ledger.md: "A rating or level that is too low is a finding touching the meaning." (14 words)
+- govkit/records/plan-ledger.md: "## What could be improved" (5 words)
+- govkit/records/plan-ledger.md: "Follow-ups worth offering, or "none"." (5 words)
+- govkit/records/plan-ledger.md: "## What was read and what the check flagged?" (9 words)
+- govkit/records/plan-ledger.md: "State what you read (mechanical check, plan, evidence, changed files) and what the check flagged." (15 words)
+- govkit/records/plan-ledger.md: "## Is each task delivered as planned?" (7 words)
+- govkit/records/plan-ledger.md: "Read the diff task by task against the mechanical check's proof of record (run no test; evidence is the worker's account, not proof)." (23 words)
+- govkit/records/plan-ledger.md: "A failing or timed-out proof is a finding; judge an observation proof by what it names." (16 words)
+- govkit/records/plan-ledger.md: "## Did anything unplanned change?" (5 words)
+- govkit/records/plan-ledger.md: "Every changed file no task names is explained, and each other change is inside its task." (16 words)
+- govkit/records/plan-ledger.md: "## Was every action taken covered by an approval?" (9 words)
+- govkit/records/plan-ledger.md: "Compare evidence "Actions that needed a yes" against tasks' Actions:, plan "Actions that need a yes", and later owner yeses; any uncovered action is a finding." (26 words)
+- govkit/records/plan-ledger.md: "State what you compared, or "none taken"." (7 words)
+- govkit/records/plan-ledger.md: "## Does the result stay within its listed parts, its ratings and every requirement the item did not name?" (19 words)
+- govkit/records/plan-ledger.md: "When: simple Judge in order, stating what you checked for each: 1." (12 words)
+- govkit/records/plan-ledger.md: "Result matches only the item (nothing unlisted or excluded), even if a task asked for it." (16 words)
+- govkit/records/plan-ledger.md: "2." (1 word)
+- govkit/records/plan-ledger.md: "Tasks and Parts affected stayed inside the item." (8 words)
+- govkit/records/plan-ledger.md: "3." (1 word)
+- govkit/records/plan-ledger.md: "Every changed file is in Parts affected, ratings still hold, and no unnamed requirement is made untrue." (17 words)
+- govkit/records/plan-ledger.md: "## Were the planned tests and documents made?" (8 words)
+- govkit/records/plan-ledger.md: "Each planned test was written and run." (7 words)
+- govkit/records/plan-ledger.md: "Each document makes its planned point to its reader and is true of what was built." (16 words)
+- govkit/records/plan-ledger.md: "When code or tests changed, check the diff against the code-design and testing standards." (14 words)
+- govkit/records/plan-ledger.md: "## Is each scenario shown by evidence?" (7 words)
+- govkit/records/plan-ledger.md: "When: beyond or requirement-text Each added or changed scenario is shown by evidence and the proposed Delivered text is true." (20 words)
+- govkit/records/plan-ledger.md: "For each owner-confirmed scenario, add To check: <what to look at or run, and what they should see>." (18 words)
+- govkit/records/plan-ledger.md: "## What could be improved" (5 words)
+- govkit/records/plan-ledger.md: "Follow-ups worth offering, or "none"." (5 words)
+- govkit/records/governance-ledger.md: "## Follow-ups read" (3 words)
+- govkit/rules/follow-ups.md: "A worker does not file it; return it in “What could be improved”." (13 words)
+- govkit/cards/delivery-review.md: "Check each scenario against the evidence." (6 words)
+- govkit/records/plan.md: "Fill the last two cells of each row: "What the owner will see" in the owner's terms (no test, file or command), and "Confirmed by": owner (the owner would notice it in practice) or proof (a test or check shows it)." (41 words)
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 11 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: Preserve full delivery and acceptance coverage while cutting repeated scenario rows. State how unchanged scenarios remain evidenced and how simple work with no table is handled; do not equate no rows with no requirement change.
+   Corrected: Meaning now derives the full criteria separately from authored delta rows; unchanged cases need named valid evidence and simple delivery checks all cases without a table or assumed owner observation.
+2. Found: Carry removed scenarios through the actual completion and planning callers. Include the baseline or an equivalent durable source of removed identities and text, and test a removal through to owner confirmation.
+   Corrected: The criteria task loads the stored baseline through the real callers and proves changed, unchanged and removed cases at completion.
+3. Found: Pin request-only IDs at start and check each linked disposition even when the answer section is nonempty. Prove that a link alone and answering just one of two links fail, including after re-entry without the original request.
+   Corrected: Linked-intake task pins request IDs at start and checks all linked dispositions, including partial answers after re-entry.
+4. Found: Keep every text-editing task green by assigning the exact limit update to each such task, leaving the last task to verify the aggregate and rehearse.
+   Corrected: Every text-edit task owns exact intermediate ratchets; final task checks the aggregate.
+5. Found: Add affected contract tests to Parts affected and the corresponding Write lists. Preserve the workflow checks without pinning other modules' prose.
+   Corrected: The route and review form contract tests are in the relevant Write lists and prove the actual workflow contracts.
+6. Found: Give each planned regression an executable red-before-green assignment, splitting or consolidating at the owned boundary without broadening a proof into a suite.
+   Corrected: Each planned regression now has one named red-before-green proof file on its own task; old fixture updates are compatibility maintenance.
+7. Found: Align the shared follow-up rule and the new review template on where and how to offer an improvement. Prove an actual review offer files once without treating ordinary verdict bullets as offers.
+   Corrected: Judgment has a delimited optional offer block, the rule points to the actual prompt, and the returned-review case proves one filing.
+8. Found: Remove the redundant planning-card addition and keep the scope judgment in one place.
+   Corrected: Deleted the redundant card addition; the scope judgment remains in the rule and the command selects links.
+9. Found: Reconcile the surviving next-ask instruction with take-up-only intake. Distinguish offering newly noticed work from reopening prior offers; keep completion unchanged and account for the exact rule edit in kit text proof.
+   Corrected: The intake rule no longer defers prior offers to a future intent ask; the exact text proof keeps completion unchanged and preserves separate offers of newly noticed work.
+10. Found: Cover the retired start and approval contracts in Parts affected and the relevant Write lists. Adapt existing workflow assertions, keeping the two named proofs separate and avoiding new prose pins.
+   Corrected: The shortlist and take-up tasks now own the existing start and simple/beyond form contracts they retire, with separate focused proofs unchanged.
+11. Found: Give the review-card edit task (6) write access to govkit/start-limits.txt and lower affected starts in that task alongside the text limits.
+   Corrected: The review-card task now owns the start-limit list alongside the text-limit list and verifies both at its boundary.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- do-not-mark-unchanged-earlier-tasks-evid-20261215 · Do not mark unchanged earlier tasks evidence-stale when a plan revision appends new tasks (open when the Meaning was checked)
+- detached-delivery-check-dies-without-wri-20261215 · Detached delivery check dies without writing terminal state to run.json, causing next --timed to restart it in a loop (open when the Meaning was checked)
+- design-a-fast-slow-test-lane-split-and-p-20261215 · Design a fast/slow test lane split and path-based test selection under Growing to bring everyday check under 60 s (open when the Meaning was checked)
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- grep-downstream-test-fixtures-before-wri-20261213 · Grep downstream test fixtures before writing a correction pass that tightens a shared contract (open when the Meaning was checked)
+- git-apply-of-a-patch-kept-under-govkit-i-20261213 · `git apply` of a patch kept under `.govkit/` is a manual step a planner could avoid by committing the test-only correction through a worker's own diff (open when the Meaning was checked)
+- give-task-workers-the-kit-text-requireme-20261212 · Give task workers the kit-text requirements even when the item itself names kit-text (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- this-repository-s-agent-rules-list-the-k-20261209 · This repository's agent rules list the kit's stages and concerns without `distribution` and `proportion`, and will lack `kit-text` (open when the Meaning was checked)
+- the-plan-check-could-list-every-size-lim-20261209 · The plan check could list every size-limit line a planned edit of kit text will raise, the printed-card lines included, since a plan's proof counts the files and misses the cards as printed (open when the Meaning was checked)
+- the-kit-text-requirements-reach-the-plan-20261209 · The kit-text requirements reach the planner only once the plan names kit text, after the proof rows are first written (open when the Meaning was checked)
+- the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
+- govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
+- count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+- the-messages-of-the-mark-show-the-look-i-20261208 · The messages of the mark show the look in double quotes, where a command in backticks would be run by the shell before the kit sees it (open when the Meaning was checked)
+- a-test-for-the-two-10-2-items-that-have-20261208 · A test for the two 10.2 items that have none yet: starting planning again after the first look keeps the mark of work done in place, and `next` at the meaning stage names the route `done in place` (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- a-change-that-adds-a-setting-cannot-use-20261208 · A change that adds a setting cannot use that setting in the same change, because the kit on main reads the settings file of the change's branch and refuses a key it does not know; nothing tells a planner so (open when the Meaning was checked)
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-planner-is-shown-for-each-file-a-tas-20261207 · The planner is shown, for each file a task changes, the test files that pin it (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- a-way-for-a-scratch-project-to-be-given-20261207 · A way for a scratch project to be given a purpose for an existing capability without a plan (the first change in a fresh install always needs the owner to approve a purpose text too) (open when the Meaning was checked)
+- a-planning-hand-over-can-open-with-a-ver-20261207 · A planning hand-over can open with a very large chat summary that the new session misreads (open when the Meaning was checked)
+- a-plan-has-no-command-to-add-or-revise-o-20261207 · A plan has no command to add or revise one task, so the planner types whole task blocks into the plan by script (open when the Meaning was checked)
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
+- work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
+- a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
+- show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
