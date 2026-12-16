@@ -27261,3 +27261,207 @@ No tests, rebuilds, reproduction runs, host calls, branch edits or commits were 
 
 ## Supersedes
 none.
+
+---
+
+entry: 344
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: Inventory the smallest viable cost-guard replan with no rebuild and no new prerequisite
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which exact remaining task boundaries and public proofs can settle all seven findings on the existing cost-guard branch without rebuilding classification or opening a govkit prerequisite? Inventory existing task numbers and dependencies, Write/Read and named proof paths, and every remaining collision with the completed classification task's pinned assignment. Check the least invasive split first: can cheap-first, size/reading and protected approval be isolated from all three existing outputs through supported seams, or would that duplicate parsing, omit real callers, or just move cost? If no faithful disjoint split is apparent, give the minimum explicit proof-refresh path and its actual hand/test cost, without claiming automatic reuse. Show what would make either path a stop. Return a compact proposed task/proof map for all seven findings: one outcome, exact touched files, existing fixture or candidate focused command, order and cheapest plausible profile with reasons for exceptions. Preserve the owner's approved safeguards, including cancellation and no live trial or host changes. Identify the smallest useful first unit and how current governed commands can admit only that unit, or say if staging requires a separate approval decision. Reconcile old vs proposed implementation/verification hand counts separately from planner/review and retries. Mark estimates and design choices the planner must settle, not approved counts.
+
+## Where to look
+Use this change's committed `plan.md` and `ledger.md` (approved Meaning and seven findings), classification evidence at `713993a7f`, `edf53b48a`, `a75dc7bcf` and `fbb877d5f`. Compare the actual installed governor on committed `main` and research on the no-code paths (341), cost escalation (343), scope/slicing (328) and launch and cancellation admission (322). Use the existing route/hand/loop tests, verification commands, kit-text enforcement and docs cited by each finding. No external source or host needed. Do not treat the withdrawn evidence-reuse implementation as an available interface.
+
+## Budget and stop
+One research worker, eight minutes. Read-only inventory and candidate slicing, no project test runs, code or plan edits, build dispatch, model exception or host setting change. Stop when the planner can choose between disjoint slicing and one bounded refresh, every finding is mapped or has an explicit missing fact, and preliminary counts reconcile. If budget expires, return the highest-value established facts and exact unknowns without pretending the plan is ready to review.
+
+## Handed to
+DeepSeek Flash low for bounded repository inventory and task/proof mapping. The planner owns tradeoffs and wording. Owner approved replanning only; no build worker may start.
+
+---
+
+entry: 345
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: fbb877d5f
+summary: No faithful disjoint split can keep the completed classification proof; plan.mjs and allocation-core are shared seams. Minimum explicit refresh is one extra cheap read-only hand plus the existing focused command, but current deliver freshness rejects overlaps and queues task 1 again unless finding 1's freshness fix handles it; current loop start admits the whole pending queue, so admitting one unit needs a separate decision.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+### Observation: current plan and the completed task
+
+- Task 1 (`Classify the work independently of the planner`) is done at `713993a7f` with evidence entry 5 (`plans/execution-cost-guard/ledger.md:266-279`). Its pinned assignment (`6:assignmentOf`, `govkit/bin/lib/plan.mjs:566-578`) is:
+  - Write: `tests/govkit/allocation.test.mjs`, `govkit/bin/lib/allocation-core.mjs`, `govkit/bin/lib/plan.mjs`.
+  - Read: `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/profiles.mjs`, `tests/govkit/plan.test.mjs`.
+  - Verify: `command`; Proof: `node --test --test-name-pattern="worker allocation" tests/govkit/allocation.test.mjs`.
+  - Profile: `executor`; Where: a worker.
+- `ownPaths` includes its three Write paths plus its proof path (`tests/govkit/allocation.test.mjs`). Therefore any later commit changing `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/allocation-core.mjs` or `tests/govkit/allocation.test.mjs` invalidates task 1's delivered evidence (`govkit/bin/lib/deliver.mjs:227-239,306-312`; `tests/govkit/deliver.test.mjs:329-348,518-542`; `tests/govkit/loop-prerequisites.test.mjs:69-88`).
+- Remaining approved tasks are 2-21 (20 worker hands: 5 cheap-executor, 14 executor, 1 strong-architect). Implied order is classification 1 -> boundaries/reading 2-5 -> approval/grouping/revision 6-9 -> grants/research/launch/retry 10-14 -> cancellation 15-19 -> local wording/kit-text application 20-21. There are no explicit dependency fields; dependencies are file/import and proof order.
+
+| Old task | Main writes | Collides with task 1 pinned paths? | Profile |
+|---|---|---|---|
+| 2 | `allocation.test.mjs`, `allocation-core.mjs`, `plan.mjs`, `new: unit-core.mjs` | Yes, all three | cheap-executor |
+| 3 | `split-identity.test.mjs`, `plan.mjs`, `action-core.mjs`, `hand-core.mjs` | Yes, `plan.mjs` | cheap-executor |
+| 4 | `reading-estimate.test.mjs`, `unit-core.mjs`, `unit-inputs.mjs`, `action.mjs` | No | executor |
+| 5 | `dispatch-reading.test.mjs`, `hand-core.mjs`, `hand.mjs` | No | executor |
+| 6 | `allocation-approval.test.mjs`, `allocation-core.mjs`, `plan.mjs`, `fixtures.mjs` | Yes, `allocation-core.mjs`, `plan.mjs` | cheap-executor |
+| 7 | `allocation-resolution.test.mjs`, `allocation.mjs`, `models-core.mjs`, `allocation-core.mjs` | Yes, `allocation-core.mjs` | executor |
+| 8 | `approval-snapshot.test.mjs`, `action.mjs`, `record-cmd.mjs`, `allocation.mjs` | No | executor |
+| 9 | `partial-split.test.mjs`, `deliver-core.mjs`, `plan-state.mjs`, `action-core.mjs` | No as written, but cannot settle findings 1-2 | executor |
+| 10 | `grant-identity.test.mjs`, `grant-core.mjs`, `worker-consent.mjs` | No (reads allocation-core) | executor |
+| 11 | `worker-consent.test.mjs`, `models.mjs`, `govkit.mjs` | No | executor |
+| 12 | `research-allocation.test.mjs`, `hand-core.mjs`, `hand.mjs` | No | cheap-executor |
+| 13 | `worker-launch.test.mjs`, `hand.mjs`, `launch.mjs`, `hand-packets.test.mjs` | No | executor |
+| 14 | `worker-attempt.test.mjs`, `loop-core.mjs`, `loop.mjs`, `hand.mjs` | No | executor |
+| 15-19 | `launch-core/launch`, `cancel-core/cancel`, `hand/hand-core`, `loop-core/loop/loop-host`, `action`, focused tests | No | executor each |
+| 20 | `AGENTS.md` only | No | strong-architect (owner-scoped only) |
+| 21 | `records/plan.md`, `records/plan-ledger.md`, `rules/always.md`, `AGENTS.md`, `text-limits.txt` | No | cheap-executor |
+
+### Observation: can cheap-first, size/reading and protected approval be isolated from all three outputs?
+
+No faithful disjoint split is apparent. Confidence high from the current source seams.
+
+- `govkit/bin/lib/plan.mjs` is the single parser/validator seam: `parseTask` (`:534-605`), `assignmentOf` (`:566-578`), `checkWorkers` call (`:950`), `checkPlan` (`:859+`) and `protectedChanges` (`:1288-1295`). Cheap-first residual-Profile checks, minimum-unit/reading checks and Workers wording protection all have to be called from `checkPlan`/`protectedChanges` or real callers are omitted. There is no plugin or adapter hook that avoids editing `plan.mjs`.
+- `govkit/bin/lib/allocation-core.mjs` is the existing owner of the Workers row schema, canonical scope/work class, cheap eligibility, executor default and exception grounds (`parseWorkersSection`, `workerKind`, `checkWorkers`). Extending it is required for cheap-first and standalone grant grounds; a parallel parser would duplicate the schema and risks divergence. Even moving tests to new files leaves `allocation-core.mjs` and `plan.mjs` edits.
+- `protectedChanges` is in `plan.mjs`; the real route guard is `govkit/bin/lib/action.mjs:1023` (`plan written --unchanged`). A task that only changes display/rendering (old 6) cannot settle it.
+- Adding new tests in new files can avoid editing `tests/govkit/allocation.test.mjs`, but `plan.mjs` and `allocation-core.mjs` still change, so task 1's evidence is still invalidated. Proposed finding-1 and finding-2 tasks also add further collisions: finding-2 edits `plan.mjs`; cheap-first/size and standalone-grounds tasks edit `plan.mjs`/`allocation-core.mjs`; approval/grouping and resolution tasks edit them too.
+
+### Observation: current delivery/reuse and loop admission
+
+- `deliveredTasks` rejects any later change to a file in `ownPaths`; `laterTaskFiles` only preserves evidence when every changed path is outside the earlier task's own paths and inside another task's Write list (`deliver.mjs:227-239,306-312`). Existing tests cover disjoint later files and reject edits to the earlier task's own files (`deliver.test.mjs:518-542`, `loop-prerequisites.test.mjs:69-88`). Report `.govkit/hand/research-20261216132614/result.md` already established that no sanctioned reuse path exists for overlapping edits.
+- The loop queue reads `pendingTaskList`/`pendingQueue` (`action.mjs:90-117`, `loop.mjs:67-82`, `deliver.mjs:168-176`, `deliver-core.mjs:188-205`). Once later tasks change task 1's files, task 1 leaves `deliveredTasks` and re-enters the pending queue; reload does not preserve it. No current code credits a later verified overlapping change or an explicit refresh entry.
+- `govkit loop start <plan>` admits the whole pending worker queue; there is no task-number filter. `loopTasks` includes all pending worker tasks in order (`loop.mjs:72-80`), and `loopCommand` starts the engine with that queue (`action.mjs:109-137`). `govkit hand <plan> --unit tasks --tasks <n>` can target one task, but the execute card and R7 (`capabilities/execution.md:72-94`) require worker tasks through the loop. `govkit loop stop` is a cancellation, not a clean single-task boundary.
+
+### Inference: minimum explicit proof-refresh path and its cost
+
+- Current governor cannot preserve task 1 automatically across the required overlapping edits. Do not claim automatic reuse.
+- Minimum explicit refresh path: keep task 1's block and evidence unchanged; add one final read-only refresh task R after the last task that writes any of task 1's three paths:
+  - Write: none.
+  - Read: `govkit/bin/lib/allocation-core.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/allocation.test.mjs` (bounded excerpts).
+  - Verify: `command`; Proof: `node --test --test-name-pattern="worker allocation" tests/govkit/allocation.test.mjs`, all 11 selected cases pass with no skips (command expected success; task 1's recorded proof had 11 matched cases at 713993a7f).
+  - Profile: cheap-executor, mechanical command rerun with command proof.
+  - Hand/test cost: one additional cheap-executor hand (estimated under ~1 minute for a read-only rerun; task 1's full implementation hand was recorded at 2.1 minutes, which is not a pure rerun estimate) plus one focused test command (expected seconds, 11 cases; not run in this research). No planner/review hand is added by R itself.
+- Critical limit: current `deliveredTasks` still sees task 1 as pending after later overlaps, so adding R alone does not stop the loop redisptaching task 1. The finding-1 task must either implement an explicit governed refresh/retirement path (distinguishing verified later work from unproved drift) or the planner must get an owner decision on how task 1's old evidence is retired. Without that, the refresh path is a stop, not ready to build.
+- If finding 1's deliver freshness task instead implements verified-overlap preservation and its committed-evidence/overlap/restart/negative tests pass, task 1 can remain delivered without R; that is a code behavior requiring proof, not an existing capability.
+
+### Proposed task/proof map for all seven findings
+
+Estimates and design choices below are proposals for the planner; they are not approved tasks or counts. Commands are candidate focused checks; none were run here. All are under the existing approved Meaning, suppression of live trials/host changes, and unchanged cancellation safeguards (tasks 15-19).
+
+| Finding | Proposed unit (old task link) | One outcome | Exact touched files / bounded inputs | Candidate focused proof | Order | Cheapest plausible profile and reason |
+|---|---|---|---|---|---|---|
+| 1 | F1 (replaces old 9 part 1; amend old 9) | Committed evidence survives verified overlapping later edits and reload, while unverified drift invalidates it | Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `new: tests/govkit/delivery-overlap.test.mjs`. Read: `tests/govkit/deliver.test.mjs` around 227-239/306-312 tests, `tests/govkit/loop-prerequisites.test.mjs:69-88`. Fixture: existing isolated git + flow/fixtures (`deliveredTasks`, `pendingTaskList`, `route`, committed evidence) | `node --test --test-name-pattern="overlapping freshness|unverified drift|restart" tests/govkit/delivery-overlap.test.mjs` | 1st (before any task 1-path edit) | executor: delivery-freshness policy and route/reload behavior across committed state; cannot split into mechanical command work without losing the freshness decision |
+| 2 | F2 (replaces old 9 part 2; amend old 9) | A same-count Workers swap through `plan written --unchanged` is refused before recording; unchanged legacy plan still readable | Write: `govkit/bin/lib/plan.mjs`, `new: tests/govkit/workers-protection.test.mjs`. Read: `govkit/bin/lib/action.mjs:1018-1030`, `tests/govkit/action-corrections.test.mjs:29-62` (fixture pattern) | `node --test --test-name-pattern="protected Workers" tests/govkit/workers-protection.test.mjs` | after F1 or with explicit refresh choice | cheap-executor: adding Workers to protected projection and one public route case is mechanical with command proof; no judgment exception |
+| 3 | Amend old 10, 11 and 12; no new hand required | Standalone grants and pre-plan research exceptions require the same concrete decision, cheaper-tier reasons and inseparability as plan rows, refused before recording and launch | 10: `allocation-core.mjs` shared grounds export, `grant-core.mjs`, `worker-consent.mjs`, `grant-identity.test.mjs`; 11: `models.mjs`, `govkit.mjs`, `worker-consent.test.mjs`; 12: `hand-core.mjs`, `hand.mjs`, `research-allocation.test.mjs` (Read `allocation-core.mjs`, `grant-core.mjs` excerpts) | `node --test --test-name-pattern="grant identity|grant claim" tests/govkit/grant-identity.test.mjs`; `node --test --test-name-pattern="scoped consent" tests/govkit/worker-consent.test.mjs`; `node --test --test-name-pattern="research allocation" tests/govkit/research-allocation.test.mjs` | after cheap-first validation; before launch task 13 | 10/11 executor: exact identity, grounds and atomic recording/launch boundary; 12 cheap-executor if kept to settled Budget/proof rule table with command tests, otherwise executor if study shows cross-module judgment; do not hide an upgrade |
+| 4 | Planning/tasks-only amendment to affected task Read/step text (no production task) | Every current loop assignment is self-contained with bounded source refs, proof instructions and fixture paths; text worker gets exact approved text and kit requirements | Amend tasks 4, 5, 8, F1/F2, 10-19, 20 and 21/21a: name fixture paths/line ranges in Read/steps (e.g. task 4 names the existing temporary plan route fixture instead of `Read: none`; task 21 steps quote the exact Kit text proof rows/removal and name `govkit/text-limits.txt`, `govkit/docs/placement.md`, `capabilities/kit-text.md`); no packet code change required for this run | Plan check only (`node govkit/bin/govkit.mjs route planning execution-cost-guard corrected --check` expected clean after task edits); each task keeps its own focused command | with task-map rewrite before dispatch | no additional hand; do not add a packet-redesign task as a gate because future packet changes cannot govern current assignments |
+| 5 | Split old 2 into P1+P2; F1/F2 split old 9 (above) | P1 cheap-first eligibility/residual executor reason is independently proved; P2 minimum-unit/exception parser is independently proved; reuse and wording protection are separate | P1 Write: `allocation-core.mjs`, `plan.mjs`, `new: tests/govkit/cheap-first.test.mjs`; Read `profiles.mjs`, `tests/govkit/plan.test.mjs` excerpt. P2 Write: `plan.mjs`, `new: unit-core.mjs`, `new: tests/govkit/minimum-unit.test.mjs`; Read `records/plan.md` excerpt, `profiles.mjs` | P1 `node --test --test-name-pattern="cheap first" tests/govkit/cheap-first.test.mjs`; P2 `node --test --test-name-pattern="minimum unit" tests/govkit/minimum-unit.test.mjs` | P1/P2 after F1/F2; before tasks 3-7/10-13 | P1 cheap-executor: explicit eligibility table and command proof; P2 cheap-executor if pure table/parser with inline cases, otherwise executor if real path wiring is included (keep real path in task 4). F1 executor; F2 cheap-executor |
+| 6 | Split old 21 into P6a + P6b (plus finding 7 docs below) | `text-limits.mjs --check` fails nonzero on over/under/missing/stale limits and managed-block mismatch; applied template/records/limits pass the failing checks and a fresh rendered keyed plan plus legacy rowless plan parse | P6a Write: `govkit/bin/text-limits.mjs`, `new: tests/govkit/text-limits-check.test.mjs`; Read `govkit/bin/lib/text-size.mjs` excerpt, `tests/govkit/text-limits.test.mjs` excerpt. P6b Write: `records/plan.md`, `records/plan-ledger.md`, `rules/always.md`, `AGENTS.md`, `text-limits.txt`, `new: tests/govkit/plan-workers-template.test.mjs`; Read `allocation-core.mjs` schema excerpt, `docs/placement.md`, `capabilities/kit-text.md`, `tests/govkit/plan.test.mjs` legacy controls. P6b needs a split exception if six Write paths (shared rendered/size proof and schema test with template) | P6a `node --test --test-name-pattern="text limits check" tests/govkit/text-limits-check.test.mjs`; P6b `node --test --test-name-pattern="Workers template|legacy plan|limit:" tests/govkit/plan-workers-template.test.mjs tests/govkit/text-limits-check.test.mjs` (and the focused `node govkit/bin/text-limits.mjs --check` in the step) | P6a early/independent; P6b after P6a and task 20; before final delivery check | both cheap-executor: mechanical CLI exit/check, copying approved rows and regeneration under one command proof; if template needs new kit sentences outside approved Kit text proof, stop for owner rather than hiding an assertion in code |
+| 7 | New bounded docs unit D (or fold into task 20 only with owner words; amend task 21/plan Documentation+Parts affected) | User guides no longer contradict scoped exceptions/unresolved cancellation; one authoritative explanation | Write: `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md`, `new: tests/govkit/docs-guidance.test.mjs`; plan edits add docs to Parts affected/Documentation. Read `capabilities/model-selection.md`, `capabilities/sessions.md`, `capabilities/owner-approvals.md` applicable sections | `node --test --test-name-pattern="user guide" tests/govkit/docs-guidance.test.mjs` | after task 20 wording settles, before delivery review | executor ordinary default if the exact explanation is settled from approved decisions and plan; if new judgment/final wording requires a stronger worker, that is a new owner exception (task 20's strong-architect grant is limited to its local delegation paragraph) |
+
+### Reconciliation of hand counts (estimates; planner must approve its own counts)
+
+- Old remaining implementation/verification worker hands: 20 = 5 cheap-executor + 14 executor + 1 strong-architect (owner-scoped task 20). Task 1's completed hand is excluded.
+- Proposed primary replan (F1/F2 split old 9 = +1 task; P1/P2 split old 2 = +1 task; P6a/P6b split old 21 = +1 task; D docs = +1 task; finding 3/4 are amendments): 24 remaining worker hands = 8 cheap-executor + 15 executor + 1 strong-architect. Change vs old: +4 hands (+3 cheap-executor, +1 executor; strong-architect unchanged). No new model exception beyond task 20.
+- If the explicit refresh task R is added instead of relying on finding 1's freshness preservation for task 1: 25 hands = 9 cheap-executor + 15 executor + 1 strong-architect, and it still needs the governed retirement/refresh rule to stop task 1 redisptach.
+- Separately: planner/planning correction is the current planner session (no extra planner hand unless findings require a fresh plan review/owner ask); one fresh plan review hand is likely required if the planner changes the approved Meaning/Parts affected or kit-text proof (otherwise `corrected` with unchanged Meaning needs no review/owner); task 1 review history and previous plan reviews are excluded. Retries are not counted: bounded loop retries/escalation can add up to the existing one cold retry per command task plus one cheap->executor escalation; they are uncertain and must not be presented as planned hands. All counts are estimates, not approved counts.
+
+### Smallest useful first unit and staging admission
+
+- Recommended first unit: F1 delivery freshness (one executor hand, four Write paths), because it settles finding 1 and protects every later overlapping task from losing the completed classification proof. Literal smallest unit: P6a fail-closed text check (two Write paths, cheap-executor) if the planner wants to start with the smallest independent harmless hand; it does not unblock task-1 freshness.
+- Current governed commands cannot admit only one unit from the pending queue: `govkit loop start` starts all pending worker tasks; `govkit hand --unit tasks --tasks <n>` can hand one task manually but conflicts with R7/card requirement to use the loop; `govkit loop stop` is cancellation, not a clean boundary. Therefore staging only the first unit while leaving the other approved tasks pending requires a separate approval decision (either an owner-approved governance/loop task-selection change, or an owner-approved staged plan/ordinary-hand deviation). Do not start any build worker now.
+
+### Stops / planner decisions
+
+- Stop if finding 1's freshness fix or explicit refresh cannot preserve/retire task 1 without re-dispatching it; do not claim reuse from current code.
+- Stop for owner if satisfying the keyed Workers template needs kit-text words beyond the approved Kit text proof rows, or if Parts affected/doc changes change approved Meaning/protected text in a way the route refuses.
+- Stop if standalone grounds need a new policy/decision not already in the plan's Decisions or an owner model exception beyond task 20.
+- Stop if any task cannot be made self-contained within the reading budget without adding a packet-code prerequisite; do not let future packet changes gate current assignments.
+- Stop if any test would need a live trial, real host start/stop, installation, or host setting change (approved safeguards forbid these); simulated/fake host fixtures only.
+
+## Repository surfaces
+
+- `plans/execution-cost-guard/plan.md` — approved Meaning (entry 6), 21 tasks, Kit text proof, scenario table, safeguards (`exists`, current base fbb877d5f).
+- `plans/execution-cost-guard/ledger.md` — entry 5 task 1 evidence (11 matched cases); entry 6 approval; entry 7 seven open findings; entry 1/2 history (`exists`).
+- `.govkit/hand/loop-execution-cost-guard.json` — loop run state `blocked`, task 1 `passed` with pinned write/read/profile/verify (`exists`).
+- `govkit/bin/lib/allocation-core.mjs` — completed task 1 Workers schema, canonical keys/scopes/work classes, cheap eligibility, executor default, exception grounds (`exists`; shared seam).
+- `govkit/bin/lib/plan.mjs` — `assignmentOf`, `parseTask`, `checkWorkers` call, `checkPlan`, `protectedChanges` (`exists`; shared seam and task-1 write).
+- `govkit/bin/lib/deliver.mjs` / `deliver-core.mjs` / `plan-state.mjs` — `deliveredTasks`, `laterTaskFiles`, `sameOwnCode`, `pendingSelection`, `pendingTaskList`, revision freshness (`exists`; finding 1 owner and no overlap reuse).
+- `govkit/bin/lib/action.mjs` / `action-core.mjs` — route protection at `--unchanged` (`:1023`), task terms, corrected route, loop command (`exists`; finding 2/4/loop staging).
+- `govkit/bin/lib/hand.mjs` / `hand-core.mjs` — `tasksPacket` includes Tests/Documentation/Meaning/kit text, `loopPacket` is minimal steps+pinned terms; research/task packet seams (`exists`; findings 3-4).
+- `govkit/bin/lib/loop.mjs` / `loop-core.mjs` — loop queue, retries/escalation, loop start admission (`exists`).
+- `govkit/bin/lib/models-core.mjs`, `models.mjs`, `profiles.mjs`, `launch.mjs`, `launch-core.mjs`, `cancel*` equivalents not yet created — model/allocation/cancellation surfaces (`exists` for models/launch; `cancel-core.mjs`/`cancel.mjs` are planned new files, `missing` now).
+- `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `text-size-core.mjs`, `govkit/bin/lib/render.mjs` — current text-limit CLI prints sizes and exits 0 on mismatch; `loop.mjs:120` already calls `text-limits.mjs --check` though CLI has no `--check` branch (`exists`; finding 6).
+- `govkit/records/plan.md` — template placeholder Profile advice at `:124`; no Workers section yet; template test/legacy paths in `tests/govkit/plan.test.mjs` (exists).
+- `govkit/docs/hand-over.md` (`:402-405,492-493,630,683-692`), `govkit/docs/action-command.md` (`:16-17`), `govkit/docs/install-and-update.md` (`:237`) — conflicting user guidance (`exists`; finding 7).
+- `tests/govkit/deliver.test.mjs`, `delivery-gates.test.mjs`, `loop-prerequisites.test.mjs` — existing delivered/reuse fixtures (`exists`).
+- `tests/govkit/allocation.test.mjs` — completed task 1 proof file (`exists`; task-1 ownPath).
+- `tests/govkit/action-corrections.test.mjs`, `plan.test.mjs`, `fixtures.mjs`, `flow.mjs`, `hand-packets.test.mjs`, `text-limits.test.mjs` — existing focused fixtures for findings 2, 4-7 (`exists`).
+- `.govkit/hand/research-20261216132614/result.md` — prior research read: overlapping later-task edits invalidate task 1 evidence and no sanctioned reuse path exists (`exists`; supports finding 1).
+- `capabilities/execution.md` (`:72-94` R7), `capabilities/planning.md`, `capabilities/model-selection.md`, `capabilities/owner-approvals.md`, `capabilities/sessions.md`, `capabilities/kit-text.md` — governing requirements read only (`exists`).
+- No Windows/host surface used or needed.
+
+## External sources
+
+none needed: repository and committed records were sufficient.
+
+## What this changes
+
+- Rules out a disjoint split that keeps task 1's proof without any edit to its files: `plan.mjs` and `allocation-core.mjs` are forced shared seams for cheap-first, size/reading and protected approval.
+- Rules in a bounded replan with explicit task split/amendments and an honest hand-count increase, rather than a new prerequisite or automatic reuse claim.
+- Rules out staging a single loop task with current commands; requires a separate owner/planner staging decision.
+- Keeps tasks 15-19 cancellation safeguards, simulated/no-live-trial verification, and no host changes untouched.
+- Flags finding 6 template schema/kit-text wording and finding 7 Parts affected/doc wording as possible owner/meaning stops if approved text is insufficient.
+
+## Not checked
+
+- No project tests were run (packet says read-only inventory, no test runs); candidate commands and estimated minutes are unobserved.
+- No live host, launcher, Windows, installation or settings action was taken.
+- Did not exhaustively read all of `tests/govkit/*` or every large module line-by-line; source line numbers are at base `fbb877d5f` and may shift after edits.
+- Did not inspect the installed governor separately from committed `main` except through the worktree's `govkit/bin`; no behavioral claim about an installed copy outside this repository.
+- Whether `govkit route planning ... corrected --check` accepts the exact proposed task map is expected but unrun; the planner must settle final task numbers, Write/Read bounds and kit-text wording before dispatch.
+
+## Supersedes
+
+none. Extends the earlier research report at `.govkit/hand/research-20261216132614/result.md` (which established no sanctioned overlap reuse) with the task/proof map and counts requested here.
+
+---
+
+entry: 346
+kind: note
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: none needed
+base: 667875bca
+summary: Hold dispatch pending a staged no-rebuild replan; reject automatic freshness and a separately numbered refresh
+concerns: execution-cost-guard
+
+## Question
+Can the inventory be converted into an executable replan without repeating the withdrawn prerequisite or silently admitting the whole queue?
+
+## What was read
+`plans/execution-cost-guard/plan.md` (completed classification and unchanged-prefix work), `plans/execution-cost-guard/ledger.md` (open planning findings and first proof), current report and original incident diagnosis (341), and `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/loop.mjs` (current hand selection and loop boundary).
+
+## Answer
+High confidence: the separately numbered refresh in the inventory cannot satisfy the earlier task's stale evidence, and generalized overlap preservation is out. Keep the unchanged-prefix protection; before any dispatch after an unavoidable overlapping commit, plan an explicit no-edit verification at the original task number, only if the pinned proof still tests the same outcome and the governed route accepts the revised assignment. If it doesn't, stop. The normal loop admits the pending worker queue, not a one-task pilot. The owner must choose staging or an explicit narrow exception before that promise can be made. No findings are settled, no plan is executable, and no model mix or build has been approved; approval is for planning only.
