@@ -26232,3 +26232,112 @@ The protected object is not the plan text alone but a **scoped worker allocation
 ## Supersedes
 
 none
+
+---
+
+entry: 323
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: 667875bca
+summary: Check for an existing governed runner with a hard total cost ceiling for the approved isolated trials
+concerns: execution-cost-guard
+status: open
+
+## Question
+Does an existing supported governed path permit three realistic executor trials of the usage-limit case with a provable US$1 combined ceiling including setup, simulated downstream starts and observable tools? Determines whether the last review finding can be addressed without changing the approved proof.
+
+## Where to look
+Read project sources, evidence of previous agent trials, live-check standard, local runner contracts and available documented kit/host options. Trace enforceable pre-spend bounds versus after-the-fact accounting, isolation and governance. Cite exact paths and limitations. No trials, launches, host calls, credentials, installation, edits or tests. Do not suggest ungoverned workarounds.
+
+## Budget and stop
+At most five minutes of read-only focused inventory. Stop on a supported concrete path or when candidates are ruled out. Negative result is useful. No design work.
+
+## Handed to
+Executor for repository fact finding across runner and accounting paths, not a mechanical single-command proof.
+
+---
+
+entry: 324
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-16
+session: 01a27ed3-eceb-7098-8dce-3f649111d577
+authority: none needed
+base: f5659ef07
+summary: No existing supported governed path combines three realistic executor trials, isolation, observable tool calls and simulated downstream starts with an enforceable US$1 combined pre-spend ceiling; current accounting is after the fact and the kit has no supported trial runner or hard spend cap.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+**No, not from the repository's supported governed surfaces as currently documented and implemented.** I found no existing kit command, runner contract, or documented host option that both runs three realistic executor trials of the usage-limit case (including setup, simulated downstream starts and observable tool calls) and enforces a hard US$1 combined spending ceiling before or during spend. Cost is observed and estimated after model use; live-check cost caps exist as plan/approval language, not as a kit-enforced pre-spend limit. Confidence is high that no such supported path exists in these sources; I did not probe undocumented host or provider features.
+
+### Observation: cost is after the fact, not a pre-spend ceiling
+
+- The completion document states directly that **"A plan has no budget; the cost is for measuring afterwards"** and that cost is estimated at list prices from `config/prices.yaml` (`govkit/docs/completion.md:262-275`). It also notes cache-write tokens are not reported by the launcher and that prices are estimates, not invoices.
+- Session usage is read after the fact from the host's inspect output (`LastUsage`) in `govkit/bin/lib/launch.mjs:280-291`. The worker state path returns `cost: null` for local process workers and for failed host inspection (`govkit/bin/lib/launch.mjs:251-263`); the Paseo path reads tokens in `workerStateOf` only after a session exists or has ended. No launch call checks a remaining balance or projected price before starting.
+- The displayed cost line falls back to the session log when the launcher reports no dollar figure (`govkit/bin/lib/hand.mjs:533-536`; `govkit/bin/lib/hand-core.mjs:332-337`), and `measure` computes a price from recorded session tokens with `priceOf` and `loadPrices` (`govkit/bin/lib/measure.mjs:45-56,75-104`). Pricing and cost aggregation are pure helpers over already-recorded token counts (`govkit/bin/lib/usage-core.mjs:4-17`; `govkit/bin/lib/usage.mjs:14-16,72-76`), with no enforcement or reservation.
+- The live-check standard requires a live check to be approved with its run count and cost cap (`govkit/standards/live-check.md:8-15`), but that is a plan/approval requirement; the repository surfaces I found do not connect a plan's cost cap to any run-time spending check. Prior live reports record cost after the runs or stop by wall-clock/run-count limits instead: for example `govkit/audit/loop-filing-and-timeout-trial.md` records a 30-minute watchdog and **"no currency cap"**, and `plans/live-convergence/plan.md:66,83` says the host usage interface exposes quotas/balances rather than per-run spend and explicitly left out promising a per-run dollar spend cap.
+
+### Observation: the governed worker path has no supported bounded trial runner
+
+- The governed hand units are limited to `planning`, `research`, `tasks`, `plan-review` and `delivery-review` (`govkit/bin/lib/hand.mjs:37`). `UNIT_WORKFLOW` likewise maps only those units, and `govkit/bin/lib/models-core.mjs:13` states that the `planner` and `live-check` workflows serve no unit. `govkit/config/model-roles.yaml:50-55` defines a `live-check` role, but no governed hand unit or CLI route uses it.
+- `startWorker` takes workspace, cwd, title, provider, model, thinking, labels, prompt and log options, and immediately creates the host session or detached process (`govkit/bin/lib/launch.mjs:148-205`). It has no spend cap, token budget, sandbox flag or simulated-downstream option. The only wait budget in the launcher is a wall-clock wait for a session to become idle (`govkit/bin/lib/launch.mjs:473-501`), not a spend or token bound.
+- The kit's launch records name the launcher, workspace and provider/model/effort, but the launched session is a real host session in the relevant project or worktree; the kit does not supply a disposable isolated trial runner (`govkit/bin/lib/hand.mjs:428-437`, `govkit/bin/lib/launch.mjs:184-198`). `plans/live-convergence/plan.md:13` records that a general scratch-trial CLI command was left out. Prior trial evidence itself describes manual disposable projects/checkouts and direct host sessions, not a supported kit runner: `govkit/audit/four-ways-trial.md` (set-up section) and `govkit/audit/loop-filing-and-timeout-trial.md`.
+- A realistic agent's tool calls and simulated downstream starts would run inside a real executor session. The governed path observes usage and worker state, but provides no supported mode to intercept or simulate downstream worker starts while keeping the agent's own tool calls observable and spending capped. The existing focused tests use a fake host call log through the hand entry (`plans/execution-cost-guard/plan.md:133`), which exercises kit commands rather than a live agent; the plan itself says commands cannot observe agent choice outside the kit (`plans/execution-cost-guard/plan.md:73,138`).
+
+### Inference and limits
+
+- Because plan cost caps are approval/accounting conventions, not enforcement, measured "priced usage" from `LastUsage`/session logs cannot serve as a provable US$1 ceiling: spend can exceed the cap before the next observation or stop. This matches the plan review's open finding that the approved three trials cannot be shown safe from retrospective cost evidence (`plans/execution-cost-guard/ledger.md`, last finding) and the earlier trial report's statement that no launch-side hard spend cap, separately capped scratch runner, or safe per-run bound was verified (`govkit/audit/loop-filing-and-timeout-trial.md`).
+- I did not inspect external Paseo CLI/provider billing options or try any host calls, per the packet. I also did not run tests or launches. An undocumented host capability could exist, but it is not an existing supported governed path in this repository's sources and would require the owner's approval and a governed change before use.
+
+## Repository surfaces
+
+- `govkit/docs/completion.md:262-275` — explicitly says a plan has no budget and cost is for measuring afterwards; cost is an estimate from `config/prices.yaml`. `exists`; confirms no pre-spend plan budget.
+- `govkit/standards/live-check.md:1-15` — requires one task inside the plan approved once with run count and cost cap; `exists`; cap is an approval requirement with no enforcement wiring found.
+- `govkit/config/prices.yaml:1-5` — estimated list prices per million tokens, with source and date; `exists`; used for after-the-fact estimates.
+- `govkit/bin/lib/usage-core.mjs:4-17` — pure token/cost aggregation over recorded usages; `exists`; after-the-fact accounting.
+- `govkit/bin/lib/usage.mjs:14-16,72-76` — loads prices and formats plan cost so far; `exists`.
+- `govkit/bin/lib/measure.mjs:45-56,75-104` — prices session logs for measurement; `exists`; after-the-fact.
+- `govkit/bin/lib/launch.mjs:148-205` — `startWorker` launch path with host/process options and no spend/token cap or sandbox; `exists`.
+- `govkit/bin/lib/launch.mjs:251-263,280-291` — `workerState` and `usageOf` read `LastUsage`/state after session exists; `exists`; no pre-spend check.
+- `govkit/bin/lib/launch.mjs:473-501` — `waitWorker` budget is wall-clock idle wait only; `exists`; not monetary.
+- `govkit/bin/lib/hand.mjs:37` — `UNITS` excludes `live-check`; `exists`; only planning/research/tasks/reviews are handable.
+- `govkit/bin/lib/models-core.mjs:12-14` — `UNIT_WORKFLOW` and note that `planner` and `live-check` serve no unit; `exists`.
+- `govkit/config/model-roles.yaml:50-55` — `live-check` role default model/thinking, with no runner or cap; `exists but not used` by any hand unit.
+- `govkit/bin/lib/hand.mjs:533-536`; `govkit/bin/lib/hand-core.mjs:332-337` — cost display from launcher or session-log fallback; `exists`; reporting only.
+- `govkit/audit/loop-filing-and-timeout-trial.md` — prior trial report: usage interface reports quotas/balances; wait limits caller wait; no launch-side hard spend cap, separately capped scratch runner or safe per-run bound verified; later trial had 30-minute watchdog and no currency cap; `exists`.
+- `govkit/audit/four-ways-trial.md` — prior live trial used manually prepared disposable project/sessions and scored cost from session files; `exists`; not an enforceable ceiling.
+- `plans/live-convergence/plan.md:13,66,83` — records omission of a scratch-trial CLI command and per-run dollar spend cap because host usage interface reports quotas/balances rather than per-run spend; `exists`.
+- `plans/execution-cost-guard/plan.md:72-73,138,297-306` — approved trial task requires proving enforceable US$1 ceiling before starting or block; notes commands cannot observe agent choice outside the kit; `exists`; the task itself does not name a runner.
+- `plans/execution-cost-guard/ledger.md` last finding — open review finding asks to establish a supported, governed, cost-bounded trial path before scheduling the live proof, or report the blocker; `exists`.
+- `capabilities/` and `govkit/docs/hand-over.md` — searched for spend/budget/quota/ceiling references; only wait budgets, test budgets and general reporting found; no pre-spend monetary launch command. `missing` for a governed bounded trial runner.
+
+## External sources
+
+None needed. The packet permitted repository fact finding; the local supported surfaces were sufficient to answer the question, and host/provider probing was excluded by the packet.
+
+## What this changes
+
+- Rules out treating after-the-fact `LastUsage`/session-log pricing, `govkit measure`, or a plan's stated cost cap as a provable US$1 pre-spend ceiling.
+- Rules out the existing hand units and model-role configuration as a supported isolated trial runner for three realistic executor trials; no current unit/workflow runs `live-check`, and no launch option provides a spend cap, isolation mode or simulated downstream boundary.
+- Rules out proceeding with the usage-limit live proof on the claim that an existing supported governed path already enforces the approved cap. The blocker should be reported or the path separately governed before scheduling; this report does no design work and proposes no ungoverned workaround.
+
+## Not checked
+
+- No trials, host launches, host calls, credentials, installation, edits to code, tests, or test runs were performed, as the packet required.
+- I did not inspect undocumented Paseo host options, provider billing APIs, or live subscription/quota screens; the conclusion is limited to the repository's supported documented and implemented surfaces.
+- I did not redo the baseline research in `.govkit/hand/research-20261216122947/result.md` beyond checking its relevant binding/cancellation facts; its scope was worker allocation rather than spend enforcement.
+- The repository's earlier live trials were read as records; their actual host-side cost controls were not independently verified.
+
+## Supersedes
+
+None.
