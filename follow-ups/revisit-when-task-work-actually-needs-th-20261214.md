@@ -30,5 +30,5 @@ No changes to the rule or profiles; comparative results and cost are not yet mea
 - seen-in: delivery-check-coordination
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: execution-cost-guard (the owner said: Yes)
