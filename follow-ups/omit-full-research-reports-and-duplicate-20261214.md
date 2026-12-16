@@ -30,5 +30,5 @@ none
 - seen-in: code-design-and-test-separation-standard
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: slim-ceremony-and-triage (the owner said: Yes)
