@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: levels
 - project: none
-- status: open
-- note: open: Approve all
+- status: taken
+- note: taken: slim-ceremony-and-triage (the owner said: Yes)
