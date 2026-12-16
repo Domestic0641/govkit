@@ -47,5 +47,5 @@ none
 - seen-in: fast-test-suite-under-2m
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: unified-planner-and-fast-execution (the owner said: Yes)
