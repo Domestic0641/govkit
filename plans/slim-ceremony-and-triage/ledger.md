@@ -73,3 +73,46 @@ Fresh review entry 1 and its eight settled findings; corrected plan at 371f5a47e
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: plan-review
+route: findings
+date: 2026-12-16
+session: 01a27d1f-0d91-7776-82a2-e202f6ada3ee
+authority: none needed
+base: 63905d7ca
+summary: The discovery change fits the pending item revision, but offer guidance, affected test contracts and start-limit ownership need correction.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: review
+meaning-unchanged: yes
+
+## Read
+At 63905d7ca I compared the packet plan with HEAD and the last passed plan at 084185919. Read the four purposes, recorded item and pending item diff, relevant planning, kit-text, completion and approval requirements, research (317, 318), ratings, design, testing, documentation and live-check standards. Traced changed start, record, approval, rendering and size boundaries and downstream tests. Neither the revision nor the plan is approved.
+
+## Do the tasks carry the whole meaning and nothing more?
+The shortlist and take-up tasks separate candidate selection from approval, retain explicit scope on re-entry and leave completion alone. The changed proofs are bounded named checks, all work delegated. The omitted test surface and limit boundary below prevent a clean delivery.
+
+## Are the Tests and Documentation sections sound?
+The pure selector and thin records adapter fit the design standard. Start and approval prove different behaviours; actual records are justified for persisted status. Parts affected assigns discovery to the route test while Tests and the tasks assign it to the start test. Align those descriptions. Document readers and purposes are clear but a surviving instruction contradicts the new ask.
+
+## Are the stated risks true, and what was left out?
+The duplicate merges precede the intent in records (abcf30fcc and 47a60fbc1 before 8bc3faa0b). Open-only ranking can miss matches but the count and list permit recovery. The explicit take-up check limits false positives. Research names the corrections fixture but the plan misses its contrary assertion. The new start-limit allocation stops before the final card edits.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The pending Phase 2 revision covers discovery, explicit scope and no accounting. The recorded item still requires linked dispositions: include the revision with the plan at the next ask as planning requires. Keeping ignored matches out of the decision serves owner time without conferring authority. Preserve the separate duty to offer newly noticed work without reintroducing a backlog stop.
+
+## Is the plan's level right?
+Agree: middle risk because an approval guard is removed but the checked snapshot and explicit take-up remain; low openness because the revised request fixes the two modes and decision boundary, leaving ranking details; middle reach because start, approval and review share a few contracts without changing execution or publication. Review first, then owner approval.
+
+## What could be improved
+none
+
+## Findings
+- [open] Reconcile the surviving next-ask instruction with take-up-only intake. Distinguish offering newly noticed work from reopening prior offers; keep completion unchanged and account for the exact rule edit in kit text proof. · evidence: govkit/rules/follow-ups.md:10 still directs simple or plan-free offers to the next ask about what is wanted. The planned edits change only the worker and backlog paragraphs while tasks 1–2 remove both the offered input and its decision block. · touches: tasks
+- [open] Cover the retired start and approval contracts in Parts affected and the relevant Write lists. Adapt existing workflow assertions, keeping the two named proofs separate and avoiding new prose pins. · evidence: tests/govkit/action-corrections.test.mjs:309–323 requires unrelated project, direct and finished-plan offers on a normal Phase 1 start; no task can edit it. tests/govkit/record.test.mjs:311–323 requires Follow-ups read even on simple drafts, but its assigned work (6.9) covers only review forms. · touches: tasks
+- [open] Give the review-card edit task (6) write access to govkit/start-limits.txt and lower affected starts in that task alongside the text limits. · evidence: govkit/bin/lib/text-size.mjs:120–128 includes both review cards in measured starts and lines 148–153 write the two lists. Task 6 removes rendered Ask lines after the only authorized start-limit edits (1–2); the final exact-size proof (8) has no writes. · touches: tasks
