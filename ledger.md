@@ -9528,3 +9528,22 @@ Taken up by evidence-reuse: preserve-earlier-evidence-across-verifie-20261216. L
 - the-correction-evidence-guard-red-for-du-20261213
 - avoid-crediting-unrelated-test-count-cha-20261212
 - a-change-that-the-plan-says-must-merge-a-20261208
+
+---
+
+entry: 83
+kind: withdrawn
+record: governance-ledger
+action: planning
+route: withdrawn
+date: 2026-12-16
+session: 01a28041-ac77-7725-b63b-69ef297e9bae
+authority: yes
+base: c913d8a84
+summary: the plan evidence-reuse was withdrawn; change/evidence-reuse holds commits and was kept
+concerns: evidence-reuse
+
+> Any section may be answered "not applicable: <why>".
+
+## What was withdrawn
+The plan evidence-reuse, for the items evidence-reuse. change/evidence-reuse holds commits, so the command kept it and its worktree.
