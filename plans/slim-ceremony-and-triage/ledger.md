@@ -47,3 +47,29 @@ none
 - [corrected] Give each planned regression an executable red-before-green assignment, splitting or consolidating at the owned boundary without broadening a proof into a suite. · evidence: the worker card permits only the Proof file. The linked-intake, slim-asks and review tasks (1, 3, 4) respectively omit their planned start-inputs.test.mjs, plan.test.mjs and hand-packets.test.mjs from their named commands. The testing standard, “The plan's tests and the executor's”, requires each planned test red before its fix. · touches: tasks · why: Each planned regression now has one named red-before-green proof file on its own task; old fixture updates are compatibility maintenance.
 - [corrected] Align the shared follow-up rule and the new review template on where and how to offer an improvement. Prove an actual review offer files once without treating ordinary verdict bullets as offers. · evidence: govkit/rules/follow-ups.md still directs every worker to “What could be improved”; the proof changes only its planning paragraph. Task 4 removes that heading, records-core.mjs:193 emits the format hint only for that heading, and follow-up-core.mjs:64 uses it to find offers. · touches: tasks · why: Judgment has a delimited optional offer block, the rule points to the actual prompt, and the returned-review case proves one filing.
 - [corrected] Remove the redundant planning-card addition and keep the scope judgment in one place. · evidence: the proof adds both “Use the linked follow-ups” and “Planning considers linked follow-ups” while the command already selects them. The card row does not explain why the rule and record are insufficient (kit-text R1 and R3). · touches: tasks · why: Deleted the redundant card addition; the scope judgment remains in the rule and the command selects links.
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: plan-review
+route: passed
+date: 2026-12-16
+session: 01a27d1f-0d91-7776-82a2-e202f6ada3ee
+authority: none needed
+base: 667875bca
+summary: Corrections preserve full scenario evidence and make the shorter workflow checkable.
+reviewer: same context · gpt-6.2-sol
+level: review
+meaning-unchanged: yes
+
+## What was corrected
+The scenario table records only the delta but delivery and acceptance use the full criteria, derived from the approved item and the old requirement text. Simple work still checks all cases without a table. The intake test now covers two pinned request links, partial answers and re-entry. The plan assigns exact limit updates to each text-editing task and one red-before-green proof file to each planned regression. The review template names an optional structured offer block, and the redundant planning instruction was dropped.
+
+## Checked against
+Fresh review entry 1 and its eight settled findings; corrected plan at 371f5a47e. Checked the scenario boundary parts and completion test against the completion criteria for simple and owner-confirmed work; the intake recurrence against the checked intent route; the revised proof commands and Write lists against the worker and testing rules; and the changed template/ratchet rows against kit-text placement. The correction keeps the same item, ratings and delivery safeguards. No code or tests were run.
+
+## Findings
+none
