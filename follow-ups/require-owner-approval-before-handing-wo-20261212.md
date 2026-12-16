@@ -29,5 +29,5 @@ Other hand-over paths and the configured profile mappings still need an audit; t
 - for: model-selection
 - seen-in: delivery-convergence
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: execution-cost-guard (the owner said: Yes)
