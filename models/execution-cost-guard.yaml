@@ -8,3 +8,7 @@ plan-reviewer:
   model: "openai-codex/gpt-6.2-sol"
   thinking: "medium"
   owner: "use astra medium for planning nd sol medium for review."
+delivery-reviewer:
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "medium"
+  owner: "use astra medium for planning nd sol medium for review."
