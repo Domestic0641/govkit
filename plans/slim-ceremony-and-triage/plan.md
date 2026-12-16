@@ -7,7 +7,8 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 
 ## Executive summary
 
-- Phase 1 shows and checks follow-ups named by the request or items, with a count and a way to find the rest.
+- A new request gets a short, owner-first list of related open follow-ups; work already scoped to an item or named follow-ups shows only those records.
+- The planner links only follow-ups the item will resolve; ignored matches need no accounting or owner decision.
 - Owner asks lose the repeated rationale and contribution blocks, not the scope, alternatives, observable outcomes or proof.
 - Reviews keep their checks and record a short verdict and exceptions, with independent command results retained separately.
 - A duplicate can join a taken follow-up without changing its status; an incomplete worker follow-up is refused with a reason.
@@ -15,22 +16,23 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 
 ## Parts affected
 
-- `govkit/bin/lib/follow-up-core.mjs`: Own the pure selector: exact existing IDs explicitly named in the request, item follow-up references or the intent linkage list; no inference by capability. · used by: the affected kit workflow
-- `govkit/bin/lib/inputs.mjs`: Gather request IDs (including the pinned start IDs) and item links, passing the shared selection to the renderer. · used by: the affected kit workflow
-- `govkit/bin/lib/start-inputs.mjs`: Show linked open/offered entries and counts for the rest; keep the explicit full/list view and research scoping. · used by: the affected kit workflow
-- `govkit/bin/lib/plan-state.mjs`: Use pinned request IDs and explicit item links for intent ask proposals and keep the plan-approval trace from enumerating unrelated entries. · used by: the affected kit workflow
-- `govkit/bin/lib/action.mjs`: Persist exact IDs from --request/--request-file at the first Phase 1 start in the existing start record, never the request itself; retain them on re-entry without a request. Bind the selected IDs and checked decisions to the existing intent check snapshot. · used by: the affected kit workflow
-- `govkit/bin/lib/record-cmd.mjs`: Validate every linked open/offered entry even for a nonempty section: exactly one allowed disposition per due ID or an explicit item take-up. A link is never an answer; incomplete answers refuse the route. Preserve kept-target and owner authority checks. · used by: the affected kit workflow
-- `govkit/cards/planning.md`: Delete the capability-backlog triage instruction; the existing intake step and command already supply the narrowed input. · used by: the affected kit workflow
-- `govkit/rules/follow-ups.md`: State that planning considers linked follow-ups only; the command and template own selection and answer shape. · used by: the affected kit workflow
-- `govkit/records/governance-ledger.md`: Limit Follow-ups read to linked entries and their dispositions; the command already retains explicit request IDs. · used by: the affected kit workflow
-- `tests/govkit/action-intent.test.mjs`: One end-to-end case uses two request-only links and an unrelated same-capability entry, starts again without the request, refuses links alone and one of two answers, then checks the complete ask and commits it. Replace the old same-capability approval guard assertion rather than duplicating it. · used by: focused regression evidence
-- `tests/govkit/start-inputs.test.mjs`: Adjust existing renderer contract fixtures to expect linked input and omitted counts rather than capability matching. The named workflow regression exercises the renderer through start; no separate planned renderer regression. · used by: focused regression evidence
-- `govkit/text-limits.txt`: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit. · used by: the affected kit workflow
+- `govkit/bin/lib/follow-up-state.mjs`: Provide searchable observation text from the existing read-only record boundary for discovery; pre-scoped rendering needs only named records and the open count. · used by: Phase 1 lookup.
+- `govkit/bin/lib/follow-up-core.mjs`: Own pure mode selection, path and normalized-term matching, deterministic owner-first ranking, and the discovery cap. Restrict candidates to open records; explicit links are not candidate matches. · used by: the affected kit workflow
+- `govkit/bin/lib/inputs.mjs`: Gather touched capabilities, request paths/terms and the searchable summary and observation, using the existing records view; do not inspect nonlinked bodies in pre-scoped mode. · used by: the affected kit workflow
+- `govkit/bin/lib/start-inputs.mjs`: Show only the bounded shortlist or explicit links, the omitted-open count and list command. Do not spill ignored offers or candidates into Phase 1, even on repeat starts; preserve other stages and the separate list command. · used by: the affected kit workflow
+- `govkit/bin/lib/plan-state.mjs`: Resolve existing wanted-item take-up links, pass explicit item take-ups to the ask, and keep Phase 2 trace item-scoped. Remove the Phase 1 disposition projection without changing completion handling. · used by: the affected kit workflow
+- `govkit/bin/lib/action.mjs`: Use known wanted-item selection (including an explicit `Item: <id>` in the request), or a request consisting of an exact ID list or declaring `Follow-ups: <ids>` as complete scope. Resolve and validate all IDs, fail clearly for invalid explicit scope instead of falling back, and carry explicit scope over re-entry without retaining the request text. Keep the check-before-yes snapshot and existing take-up transition; remove Phase 1 backlog disposition application only. · used by: the affected kit workflow
+- `govkit/bin/lib/record-cmd.mjs`: Remove capability-wide Phase 1 follow-up accounting; validate actual take-up references by the existing item and status rules. Do not ask for dispositions for other records. · used by: the affected kit workflow
+- `govkit/cards/planning.md`: Delete the capability-backlog triage instruction; the command supplies the scoped inputs. · used by: the affected kit workflow
+- `govkit/rules/follow-ups.md`: Retain only the judgment that an item takes up what it will resolve; no recording of ignored matches, and no change to closure. · used by: the affected kit workflow
+- `govkit/records/governance-ledger.md`: Remove the Phase 1 Follow-ups read section from new drafts; leave historical records readable. · used by: the affected kit workflow
+- `tests/govkit/action-intent.test.mjs`: One scoped workflow regression covers open matches by capability, path and terms, owner-first ranking, cap and omitted count; pre-scoped item and explicit ID list bypass lookup. It checks that a take-up appears in the checked ask and is marked taken on yes, while skipped open/offered records remain unchanged and need no answer. · used by: the affected kit workflow
+- `tests/govkit/start-inputs.test.mjs`: Update existing renderer fixtures to expect scoped candidate input and omitted counts, without new prose snapshots. · used by: the affected kit workflow
+- `govkit/text-limits.txt`: Lower the changed source and rendered card limits to their exact sizes in this task. · used by: the affected kit workflow
 - `govkit/bin/lib/follow-up.mjs`: Require nonblank why and seen before worker filing, reporting each refusal without discarding valid siblings or task evidence; allow taken as a kept target, preserving its status and item link, owner authority and atomicity. · used by: the affected kit workflow
 - `tests/govkit/follow-up.test.mjs`: Exercise the new taken-target and worker-refusal cases using the existing temporary-records fixture. · used by: focused regression evidence
-- `govkit/bin/lib/plan.mjs`: Keep old records readable; slim new asks and item validation, and show exclusions with simpler alternatives in the plan ask. Own the pure scenario difference by requirement identity and normalized scenario name and WHEN/THEN (including deleted text) for consumers in the next task. · used by: the affected kit workflow
-- `govkit/bin/lib/action-core.mjs`: Compose simple asks with only the scenario delta and the item’s scope, observable outcome and approval actions; non-simple intent keeps its concise item block. · used by: the affected kit workflow
+- `govkit/bin/lib/plan.mjs`: Print item take-ups in the Phase 1 ask, not optional discoveries, unrelated offers or disposition prompts. Keep the checked ask and actual approval aligned. · used by: the affected kit workflow
+- `govkit/bin/lib/action-core.mjs`: Stop filling Phase 1 `Follow-ups read` and remove old disposition wiring without rewriting historical approvals. Compose the shortlist-free approval from item take-ups. · used by: the affected kit workflow
 - `govkit/records/items.md`: Remove the two essay prompts; retain Why, including a brief reason it is enough where no separate plan approval is due. · used by: the affected kit workflow
 - `tests/govkit/check-route.test.mjs`: Adapt the existing checked-to-recorded owner route fixture and add one focused regression for an item without the retired fields, an unchanged scenario omitted from the simple ask, and design scope/outcomes kept in the checked and recorded summary. · used by: focused regression evidence
 - `tests/govkit/plan.test.mjs`: Align existing formatter/form tests with the stable field contract; the workflow delta regression belongs to the checked-route proof, not a second planned test here. · used by: focused regression evidence
@@ -43,12 +45,13 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 - `govkit/cards/plan-review.md`: Keep the same review steps and level gates without per-question required prose. · used by: the affected kit workflow
 - `govkit/cards/delivery-review.md`: Keep the same checks; explicitly judge unchanged cases on named still-valid evidence and derived simple cases even without a table. Missing or stale evidence is a finding, not a shorter verdict. · used by: the affected kit workflow
 - `govkit/bin/lib/records-core.mjs`: Preserve verbose historical readers and short correction validation; a present new Judgment must carry a verdict, not merely an optional Improvements block. Retain all due gates and offer-format guidance. · used by: the affected kit workflow
-- `govkit/docs/what-every-record-asks.md`: Replace duplicate instructions for changed item, intent and review entries with links to their authoritative templates. · used by: the affected kit workflow
+- `govkit/docs/what-every-record-asks.md`: Remove the retired Phase 1 accounting instruction and link to the authoritative template; do not change the completion guidance. · used by: the affected kit workflow
 - `tests/govkit/records.test.mjs`: Replace the older essay-heading and conditional-subset fixtures. Add one named form-contract case for short reviews with preserved mechanical fields; a bare offer block, no verdict or nonterminal result does not stand in for completed review. · used by: focused regression evidence
 - `tests/govkit/record.test.mjs`: Update existing review form/gate fixtures where they assume essay sections; retain the submission and route-gate assertions and explicit legacy fixture coverage. · used by: focused regression evidence
 - `govkit/bin/lib/hand.mjs`: Pass full criteria to independent delivery review; give fresh plan review full cited sources once, and give delivery or bounded re-review stable locators for already available research. Preserve current independent check and granular failures. Use existing result taking and filing path for an optional review offer. · used by: the affected kit workflow
 - `tests/govkit/hand-packets.test.mjs`: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources. · used by: focused regression evidence
-- Evidence read: committed intent and chosen item, duplicate-merge dispositions, requirement and repository map (#317), backlog and boundary map (#318).
+- `govkit/start-limits.txt`: Lower any smaller measured start-output limit to its exact size; do not raise the limit to accommodate the shortlist. · used by: Phase 1 lookup and approval.
+- Evidence read: committed intent and chosen item, duplicate-merge dispositions, requirement and repository map (#317), backlog and boundary map (#318), and the owner’s targeted-discovery clarification checked against the three current main requirements.
 
 ## Actions that need a yes
 
@@ -61,7 +64,7 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 | govkit/cards/planning.md | remove | Read open and offered follow-ups on every path; take up fitting ones and bundle keep, merge or drop into the Phase 1 ask. | action step | The scoped command provides the links and ask; the backlog has its own triage. |
 | govkit/rules/follow-ups.md | remove | Planning reads open follow-ups as possible work, not approved scope. | shared judgment | Phase 1 no longer reads the backlog. |
 | govkit/rules/follow-ups.md | remove | Record which are taken up, left or not applicable; one taken up names the item the owner approves, and one left stays open. | shared judgment | The intent template holds the response shape. |
-| govkit/rules/follow-ups.md | add | Planning considers linked follow-ups; leave the rest for separate triage. | shared judgment | Guides what planning considers without approving it. |
+| govkit/rules/follow-ups.md | add | Take up only follow-ups the item will resolve; leave other matches alone. | shared judgment | Similarity is a lead, never authority or a reason to triage. |
 | govkit/records/governance-ledger.md | remove | Each open follow-up for these capabilities: taken up (by which item), left, or not applicable; plus any offered, duplicate, or obsolete follow-ups to keep, merge, or drop. | record shape | Capability-wide inventory is not approval evidence. |
 | govkit/records/items.md | remove | ## Contributes to | record shape | Capability sections and Why carry the useful material. |
 | govkit/records/items.md | remove | One bullet per touched capability: `- <capability>: <how this serves its purpose, one sentence>`. | record shape | Capability sections name the capabilities. |
@@ -147,7 +150,7 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 | govkit/records/plan-ledger.md | add | ## Judgment | record shape | One short reviewer verdict. |
 | govkit/records/plan-ledger.md | add | Give the verdict; detail exceptions only. | record shape | Records judgment without repeating the evidence. |
 | govkit/records/plan-ledger.md | add | Check scope, approvals, standards, proof and scenarios due; keep owner observation instructions. | record shape | Preserves the previous delivery review checks in brief. |
-| govkit/records/governance-ledger.md | add | Record dispositions only for linked follow-ups. | record shape | Link identity is pinned by the command; this is the human answer. |
+| govkit/records/governance-ledger.md | remove | ## Follow-ups read | record shape | Item take-up references are sufficient; unabsorbed matches require no accounting. |
 | govkit/rules/follow-ups.md | remove | A worker does not file it; return it in “What could be improved”. | shared judgment | The evidence and review now have different sections. |
 | govkit/rules/follow-ups.md | add | Workers return it under the record’s improvement prompt. | shared judgment | Keeps filing policy while letting each template supply its own field. |
 | govkit/records/plan-ledger.md | add | If needed, use `### Improvements` here: `- <what> · why: <why> · seen: <where> · for: <capability>`. | record shape | Gives an unambiguous optional location and format for actual offers. |
@@ -160,21 +163,21 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 
 ## Simpler alternatives considered
 
-- Hide the backlog in the start output only: the approval check would still demand unrelated dispositions.
+- Show only named IDs in all cases: new requests could miss relevant follow-ups that existed before the item. Showing every match instead would bring back routine backlog triage.
 - Put “none” in the old review questions: it would still duplicate the form, with no clearer verdict; keep the checks and collapse just the writing.
 - Remove the design and proof fields as well: the owner could no longer see the scope trade-off or how to recognize success.
 
 ## Decisions
 
-### Explicit links and short records
-- **Choice:** Persist exact request IDs at start and combine them with explicit item links. Require a disposition for each linked open or offered entry; no link means nothing is due. Only added, changed or removed scenarios are repeated in new asks and authored proof rows. The command derives the complete criteria from the item and the pinned pre-change requirement text, including removed scenarios and the unchanged cases. Evidence for unchanged cases can use a named existing test or human observation if still valid; otherwise plan and produce proof. A missing row is not proof. Simple work has no table: its delivery review judges the full derived criteria before merge, without inventing an owner observation. Standing rows and full requirement text remain authoritative.
-- **Why:** The existing start record and item base carry the link and attribution; presentation does not remove acceptance coverage. Short human reviews can point to actual research and machine output without replacing either.
-- **Rejected:** Capability-wide or similarity-based backlog selection, deleting proof sections, or migrating prior items and reviews.
+### Targeted discovery, explicit take-up and short records
+- **Choice:** Use the existing selected-item context or an explicit complete list of valid follow-up IDs in the request to select pre-scoped mode; otherwise use ad-hoc discovery. Use a small default cap of eight for discovery, not a requirement value or a new setting. Match only open records by touched capability, exact repository-relative file path named in the request and found in the follow-up observation or summary, or normalized significant request terms matched against the follow-up summary using the existing lexical similarity rule. Sort owner-raised matches first, then exact path, term, capability, newest date and ID as deterministic tie-breaks. Pre-scoped mode does not run the matcher or cap explicit links. Show selected records, omitted-open count and the existing list command. The planner checks direct overlap before recording a take-up; a shortlist match never becomes scope or changes status by itself. Delete the Phase 1 `Follow-ups read` requirement and generated disposition prompts. The checked ask records only item take-ups; unselected records are untouched. Completion follow-up handling stays as is. Only added, changed or removed scenarios are repeated in new asks and authored proof rows. The command derives the complete criteria from the item and the pinned pre-change requirement text, including removed scenarios and the unchanged cases. Evidence for unchanged cases can use a named existing test or human observation if still valid; otherwise plan and produce proof. A missing row is not proof. Simple work has no table: its delivery review judges the full derived criteria before merge, without inventing an owner observation. Standing rows and full requirement text remain authoritative.
+- **Why:** Deterministic matches are leads, not decisions; the item stores what was actually taken up. The existing start record keeps explicit scope IDs over re-entry and the item base preserves evidence attribution; presentation does not remove acceptance coverage. Short human reviews can point to actual research and machine output without replacing either.
+- **Rejected:** A full backlog review, automatic take-up, deleting proof sections, or migrating prior items and reviews.
 
 ## Risks and assumptions
 
 - Assumes: both intent duplicate decisions are already filed; do not repeat them (checked: their records commits precede the intent route)
-- Risk: a linked offer disappears or an unrelated entry still blocks → one shared selector and route-level tests with both families present.
+- Risk: a plausible match is missed or a noisy match is mistaken for approved scope → match across three signals, count what was omitted, and require the planner to check direct overlap. A route test proves a candidate does not block approval or get changed unless explicitly taken up.
 - Risk: less prose conceals an unchecked scenario or an invalid delivery → keep the full evidence set and current independently checked results, owner confirmation instructions, historical readers and the in-task red-before-green standard. Require a finding for any scenario, including an unchanged case, without attributable still-valid proof.
 - Risk: intertwined text and validators drift → change each boundary with its tests; ratchet bytes without relaxing limits. No extract-first task: policy belongs in the existing pure owners and validation/template code should shrink rather than grow; keep the queued module splits out.
 
@@ -186,10 +189,11 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 | slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | The agent is asked | Complete improvement suggestions are offered without adopting them. | proof |
 | slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | A worker's follow-up omits why or what was seen | An incomplete worker suggestion is reported and is not filed. | proof |
 | slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | The owner decides | Only agreed offers are kept; owner-raised entries keep their mark. | proof |
-| slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | New work is planned | Only linked follow-ups need a decision; other open entries are counted. | proof |
+| slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | An ad-hoc request is planned | A short owner-first list helps find relevant open follow-ups; skipped matches do not need a decision. | proof |
+| slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | Pre-scoped work is planned | Only follow-ups linked to the selected item or explicitly named are shown. | proof |
 | slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | A follow-up is taken up | An approved item is named by each follow-up it takes up. | proof |
 | slim-ceremony-and-triage | Every opportunity to improve is offered as a follow-up | A follow-up is merged into another | A duplicate points to the kept entry, which remains taken and retains its item link. | proof |
-| slim-ceremony-and-triage | An approval is a plain summary | An intent to approve | The brief intent still says why, what changes, what is out and what yes does. | owner |
+| slim-ceremony-and-triage | An approval is a plain summary | An intent to approve | The brief intent shows what the item takes up, not a list of skipped follow-ups, and still shows scope and what yes does. | owner |
 | slim-ceremony-and-triage | An approval is a plain summary | A new capability | A new capability is explained once. | proof |
 | slim-ceremony-and-triage | An approval is a plain summary | A meaning to approve | The plan shows its design check, risks, ratings and effect of yes. | proof |
 | slim-ceremony-and-triage | An approval is a plain summary | The decisions that are the owner's | Any owner decision appears first with a recommendation. | proof |
@@ -223,14 +227,15 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 | slim-ceremony-and-triage | The delivery passes only after mechanical checks and review against the plan | A proof states an expected result | Unexpected results do not pass, and human observations still need verification. | proof |
 | slim-ceremony-and-triage | The delivery passes only after mechanical checks and review against the plan | Review overlaps a check | No verdict passes before current required evidence is available. | proof |
 | slim-ceremony-and-triage | The delivery passes only after mechanical checks and review against the plan | Trustworthy cumulative checks | Proof reuse still depends on trustworthy matching inputs. | proof |
-| slim-ceremony-and-triage | An action is shown only what its stage needs | Follow-ups of other capabilities | Only directly linked entries are shown; a count and fetch route remain. | proof |
+| slim-ceremony-and-triage | An action is shown only what its stage needs | Other open follow-ups | Other open follow-ups are counted and can be listed when needed. | proof |
 | slim-ceremony-and-triage | An action is shown only what its stage needs | Research of other work | The research relevant to this work is available without printing unrelated entries. | proof |
 | slim-ceremony-and-triage | An action is shown only what its stage needs | An input the stage does not read | Inputs not read at this stage are represented by one short line. | proof |
 
 ## Not included
 
 - The queued single change artifact, mechanical gates, and single-session/planner execution changes.
-- New periodic triage commands, automatic in-place selection, owner waivers, historical record rewrites, or new approval or reviewer rules.
+- Full backlog auditing, deduplication and prioritization; periodic triage commands; or any change to settling new follow-ups at completion.
+- Automatic in-place selection, owner waivers, historical record rewrites, or new approval or reviewer rules.
 - A different testing rule, check lane, proof contract or release trial.
 
 ## Research relied on
@@ -242,141 +247,162 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 
 ### Tests
 
-- `tests/govkit/action-intent.test.mjs`: One end-to-end case uses two request-only links and an unrelated same-capability entry, starts again without the request, refuses links alone and one of two answers, then checks the complete ask and commits it. Replace the old same-capability approval guard assertion rather than duplicating it. · One real intent lifecycle is the cheapest proof of persistence and gate behavior. · task 1.
-- `tests/govkit/follow-up.test.mjs`: Exercise the new taken-target and worker-refusal cases using the existing temporary-records fixture. · A scratch records fixture is necessary for status, atomicity and filing. · task 2.
-- `tests/govkit/check-route.test.mjs`: Adapt the existing checked-to-recorded owner route fixture and add one focused regression for an item without the retired fields, an unchanged scenario omitted from the simple ask, and design scope/outcomes kept in the checked and recorded summary. · One checked route proves the composed and persisted decision without prose snapshots. · task 3.
-- `tests/govkit/complete-merge.test.mjs`: One bounded completion workflow exercises a requirement with unchanged, changed and removed scenarios, verifying retained proof and that owner confirmation includes the removed case and original promised text; exercise the existing simple no-table path with the same fixture facts. · Only a workflow reaching completion proves call-site coverage; reuse existing completion fixtures. · task 4.
-- `tests/govkit/records.test.mjs`: Replace the older essay-heading and conditional-subset fixtures. Add one named form-contract case for short reviews with preserved mechanical fields; a bare offer block, no verdict or nonterminal result does not stand in for completed review. · Use the form-validation boundary and existing fixtures, no real agent. · task 5.
-- `tests/govkit/hand-packets.test.mjs`: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources. · A fake launcher and scratch records are the minimum needed to exercise packet assembly and taking a result. · task 6.
+- `tests/govkit/start-inputs.test.mjs`: One named regression covers open-only matching by capability, exact path and significant terms, owner-first stable ranking with overflow/count, no unrelated candidates, and both pre-scoped starts (including no broader lookup on re-entry). Update existing formatting fixtures without prose snapshots. · Use the start boundary with deterministic fixtures and no agent. · task 1.
+- `tests/govkit/action-intent.test.mjs`: One named route test shows and records only an item’s explicit take-up, refuses invalid take-up identities, and proves an ignored open match and an offered follow-up stay unchanged without a Follow-ups read answer. Preserve approval guard and no-build behavior. · Approval and status side effects need the existing real-records fixture. · task 2.
+- `tests/govkit/follow-up.test.mjs`: Exercise the new taken-target and worker-refusal cases using the existing temporary-records fixture. · A scratch records fixture is necessary for status, atomicity and filing. · task 3.
+- `tests/govkit/check-route.test.mjs`: Adapt the existing checked-to-recorded owner route fixture and add one focused regression for an item without the retired fields, an unchanged scenario omitted from the simple ask, and design scope/outcomes kept in the checked and recorded summary. · One checked route proves the composed and persisted decision without prose snapshots. · task 4.
+- `tests/govkit/complete-merge.test.mjs`: One bounded completion workflow exercises a requirement with unchanged, changed and removed scenarios, verifying retained proof and that owner confirmation includes the removed case and original promised text; exercise the existing simple no-table path with the same fixture facts. · Only a workflow reaching completion proves call-site coverage; reuse existing completion fixtures. · task 5.
+- `tests/govkit/records.test.mjs`: Replace the older essay-heading and conditional-subset fixtures. Add one named form-contract case for short reviews with preserved mechanical fields; a bare offer block, no verdict or nonterminal result does not stand in for completed review. · Use the form-validation boundary and existing fixtures, no real agent. · task 6.
+- `tests/govkit/hand-packets.test.mjs`: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources. · A fake launcher and scratch records are the minimum needed to exercise packet assembly and taking a result. · task 7.
 - Each named regression is run red before its task fix and green unchanged afterward, using only that task’s single proof file. Other listed test changes update existing contracts for the changed surface; the independent project check remains the suite of record.
 
 ### Documentation
 
-- `govkit/cards/planning.md` · kit planner, reviewer or record author · user guidance · Delete the capability-backlog triage instruction; the existing intake step and command already supply the narrowed input. · task 1.
-- `govkit/rules/follow-ups.md` · kit planner, reviewer or record author · user guidance · State that planning considers linked follow-ups only; the command and template own selection and answer shape. · task 1.
-- `govkit/records/governance-ledger.md` · kit planner, reviewer or record author · user guidance · Limit Follow-ups read to linked entries and their dispositions; the command already retains explicit request IDs. · task 1.
-- `govkit/records/items.md` · kit planner, reviewer or record author · user guidance · Remove the two essay prompts; retain Why, including a brief reason it is enough where no separate plan approval is due. · task 3.
-- `govkit/records/plan.md` · kit planner, reviewer or record author · user guidance · Clarify that only delta rows are authored and unchanged cases still have to be evidenced. · task 4.
-- `govkit/records/plan-ledger.md` · kit planner, reviewer or record author · user guidance · Replace reviewer essays with Checked, Judgment and Findings; retain machine proof and existing correction shape. Judgment may contain an optional `### Improvements` block with the existing structured offer format. · task 5.
-- `govkit/cards/plan-review.md` · kit planner, reviewer or record author · user guidance · Keep the same review steps and level gates without per-question required prose. · task 5.
-- `govkit/cards/delivery-review.md` · kit planner, reviewer or record author · user guidance · Keep the same checks; explicitly judge unchanged cases on named still-valid evidence and derived simple cases even without a table. Missing or stale evidence is a finding, not a shorter verdict. · task 5.
-- `govkit/docs/what-every-record-asks.md` · kit planner, reviewer or record author · user guidance · Replace duplicate instructions for changed item, intent and review entries with links to their authoritative templates. · task 5.
-- `govkit/rules/follow-ups.md` · kit planner, reviewer or record author · user guidance · Point workers and reviewers to the improvement prompt in their current template; retain the distinction between findings and other work. · task 5.
+- `govkit/docs/what-every-record-asks.md` · intent author · user guidance · Remove the retired Phase 1 accounting prompt and link to the source template. · task 2.
+- `govkit/cards/planning.md` · kit planner or intent author · user guidance · Delete the capability-backlog triage instruction; the command supplies the scoped inputs. · task 2.
+- `govkit/rules/follow-ups.md` · kit planner or intent author · user guidance · Retain only the judgment that an item takes up what it will resolve; no recording of ignored matches, and no change to closure. · task 2.
+- `govkit/records/governance-ledger.md` · kit planner or intent author · user guidance · Remove the Phase 1 Follow-ups read section from new drafts; leave historical records readable. · task 2.
+- `govkit/records/items.md` · kit planner, reviewer or record author · user guidance · Remove the two essay prompts; retain Why, including a brief reason it is enough where no separate plan approval is due. · task 4.
+- `govkit/records/plan.md` · kit planner, reviewer or record author · user guidance · Clarify that only delta rows are authored and unchanged cases still have to be evidenced. · task 5.
+- `govkit/records/plan-ledger.md` · kit planner, reviewer or record author · user guidance · Replace reviewer essays with Checked, Judgment and Findings; retain machine proof and existing correction shape. Judgment may contain an optional `### Improvements` block with the existing structured offer format. · task 6.
+- `govkit/cards/plan-review.md` · kit planner, reviewer or record author · user guidance · Keep the same review steps and level gates without per-question required prose. · task 6.
+- `govkit/cards/delivery-review.md` · kit planner, reviewer or record author · user guidance · Keep the same checks; explicitly judge unchanged cases on named still-valid evidence and derived simple cases even without a table. Missing or stale evidence is a finding, not a shorter verdict. · task 6.
+- `govkit/docs/what-every-record-asks.md` · kit planner, reviewer or record author · user guidance · Replace remaining duplicate instructions for changed item and review entries with links to their authoritative templates. · task 6.
+- `govkit/rules/follow-ups.md` · kit planner, reviewer or record author · user guidance · Point workers and reviewers to the improvement prompt in their current template; retain the distinction between findings and other work. · task 6.
 
-### 1. Scope Phase 1 to explicit follow-up links
+### 1. Find a short list for new requests
 Realizes: Every opportunity to improve is offered as a follow-up; An action is shown only what its stage needs
-Write: `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/start-inputs.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/cards/planning.md`, `govkit/rules/follow-ups.md`, `govkit/records/governance-ledger.md`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `govkit/text-limits.txt`
-Read: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/follow-up-state.mjs`
+Write: `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/follow-up-state.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/start-inputs.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan-state.mjs`, `tests/govkit/start-inputs.test.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt`
+Read: `govkit/bin/lib/text-size.mjs`
 Verify: command
 Actions: none
-- 1.1 govkit/bin/lib/follow-up-core.mjs: Own the pure selector: exact existing IDs explicitly named in the request, item follow-up references or the intent linkage list; no inference by capability.
-- 1.2 govkit/bin/lib/inputs.mjs: Gather request IDs (including the pinned start IDs) and item links, passing the shared selection to the renderer.
-- 1.3 govkit/bin/lib/start-inputs.mjs: Show linked open/offered entries and counts for the rest; keep the explicit full/list view and research scoping.
-- 1.4 govkit/bin/lib/plan-state.mjs: Use pinned request IDs and explicit item links for intent ask proposals and keep the plan-approval trace from enumerating unrelated entries.
-- 1.5 govkit/bin/lib/action.mjs: Persist exact IDs from --request/--request-file at the first Phase 1 start in the existing start record, never the request itself; retain them on re-entry without a request. Bind the selected IDs and checked decisions to the existing intent check snapshot.
-- 1.6 govkit/bin/lib/record-cmd.mjs: Validate every linked open/offered entry even for a nonempty section: exactly one allowed disposition per due ID or an explicit item take-up. A link is never an answer; incomplete answers refuse the route. Preserve kept-target and owner authority checks.
-- 1.7 govkit/cards/planning.md: Delete the capability-backlog triage instruction; the existing intake step and command already supply the narrowed input.
-- 1.8 govkit/rules/follow-ups.md: State that planning considers linked follow-ups only; the command and template own selection and answer shape.
-- 1.9 govkit/records/governance-ledger.md: Limit Follow-ups read to linked entries and their dispositions; the command already retains explicit request IDs.
-- 1.10 tests/govkit/action-intent.test.mjs: One end-to-end case uses two request-only links and an unrelated same-capability entry, starts again without the request, refuses links alone and one of two answers, then checks the complete ask and commits it. Replace the old same-capability approval guard assertion rather than duplicating it.
-- 1.11 tests/govkit/start-inputs.test.mjs: Adjust existing renderer contract fixtures to expect linked input and omitted counts rather than capability matching. The named workflow regression exercises the renderer through start; no separate planned renderer regression.
-- 1.12 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
-Proof: `node --test --test-name-pattern="Phase 1 checks only linked follow-ups" tests/govkit/action-intent.test.mjs` exits 0: the real start, re-entry and approval enforce two linked decisions and ignore the unrelated neighbor.
+- 1.1 govkit/bin/lib/follow-up-core.mjs: Own pure mode selection, path and normalized-term matching, deterministic owner-first ranking, and the discovery cap. Restrict candidates to open records; explicit links are not candidate matches.
+- 1.2 govkit/bin/lib/follow-up-state.mjs: Provide searchable observation text from the existing read-only record boundary for discovery; pre-scoped rendering needs only named records and the open count.
+- 1.3 govkit/bin/lib/inputs.mjs: Gather touched capabilities, request paths/terms and the searchable summary and observation, using the existing records view; do not inspect nonlinked bodies in pre-scoped mode.
+- 1.4 govkit/bin/lib/start-inputs.mjs: Show only the bounded shortlist or explicit links, the omitted-open count and list command. Do not spill ignored offers or candidates into Phase 1, even on repeat starts; preserve other stages and the separate list command.
+- 1.5 govkit/bin/lib/action.mjs: Use known wanted-item selection (including an explicit `Item: <id>` in the request), or a request consisting of an exact ID list or declaring `Follow-ups: <ids>` as complete scope. Resolve and validate all IDs, fail clearly for invalid explicit scope instead of falling back, and carry explicit scope over re-entry without retaining the request text.
+- 1.6 govkit/bin/lib/plan-state.mjs: Resolve take-up links from the existing wanted item for the selected start mode; discovery never creates an item link.
+- 1.7 tests/govkit/start-inputs.test.mjs: One named regression covers open-only matching by capability, exact path and significant terms, owner-first stable ranking with overflow/count, no unrelated candidates, and both pre-scoped starts (including no broader lookup on re-entry). Update existing formatting fixtures without prose snapshots.
+- 1.8 govkit/text-limits.txt: Lower any changed source and rendered-card limit to its exact size in this task without a raise.
+- 1.9 govkit/start-limits.txt: Measure the rendered starts and lower any smaller limit to its exact size. If a start would grow, trim the rendered input rather than raising a limit.
+Proof: `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` exits 0: the command output distinguishes capped ad-hoc matches from both pre-scoped modes.
 Where: a worker
-Profile: strong-architect: judgment across the record, wording or verification boundary.
+Profile: strong-architect: judgment about the scope, record and approval boundaries.
 
-### 2. Fix follow-up filing and merging
+### 2. Record take-ups without backlog accounting
+Realizes: Every opportunity to improve is offered as a follow-up; An action is shown only what its stage needs; An approval is a plain summary
+Write: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/cards/planning.md`, `govkit/rules/follow-ups.md`, `govkit/records/governance-ledger.md`, `govkit/docs/what-every-record-asks.md`, `tests/govkit/action-intent.test.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt`
+Read: `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/follow-up-core.mjs`
+Verify: command
+Actions: none
+- 2.1 govkit/bin/lib/plan-state.mjs: Pass only item take-ups to the ask and keep the Phase 2 trace item-scoped. Remove Phase 1 disposition projection without changing completion.
+- 2.2 govkit/bin/lib/action.mjs: Keep the check-before-yes snapshot and existing approved item take-up transition. Remove Phase 1 backlog disposition application only; completion handling is untouched.
+- 2.3 govkit/bin/lib/action-core.mjs: Stop filling Phase 1 `Follow-ups read` and remove old disposition wiring without rewriting historical approvals. Compose the shortlist-free approval from item take-ups.
+- 2.4 govkit/bin/lib/plan.mjs: Print item take-ups in the Phase 1 ask, not optional discoveries, unrelated offers or disposition prompts. Keep the checked ask and actual approval aligned.
+- 2.5 govkit/bin/lib/record-cmd.mjs: Remove capability-wide Phase 1 follow-up accounting; validate actual take-up references by the existing item and status rules. Do not ask for dispositions for other records.
+- 2.6 govkit/cards/planning.md: Delete the capability-backlog triage instruction; the command supplies the scoped inputs.
+- 2.7 govkit/rules/follow-ups.md: Retain only the judgment that an item takes up what it will resolve; no recording of ignored matches, and no change to closure.
+- 2.8 govkit/records/governance-ledger.md: Remove the Phase 1 Follow-ups read section from new drafts; leave historical records readable.
+- 2.9 govkit/docs/what-every-record-asks.md: Remove the retired Phase 1 accounting instruction and link to the authoritative template; do not change the completion guidance.
+- 2.10 tests/govkit/action-intent.test.mjs: One named route test shows and records only an item’s explicit take-up, refuses invalid take-up identities, and proves an ignored open match and an offered follow-up stay unchanged without a Follow-ups read answer. Preserve approval guard and no-build behavior.
+- 2.11 govkit/text-limits.txt: Lower any changed source and rendered-card limit to its exact size in this task without a raise.
+- 2.12 govkit/start-limits.txt: Measure the rendered starts and lower any smaller limit to its exact size. If a start would grow, trim the rendered input rather than raising a limit.
+Proof: `node --test --test-name-pattern="Phase 1 records only actual take-ups" tests/govkit/action-intent.test.mjs` exits 0: only the selected take-up is shown and marked taken; skipped items and offers require no answer.
+Where: a worker
+Profile: strong-architect: judgment about the scope, record and approval boundaries.
+
+### 3. Fix follow-up filing and merging
 Realizes: Every opportunity to improve is offered as a follow-up
 Write: `govkit/bin/lib/follow-up.mjs`, `tests/govkit/follow-up.test.mjs`
 Read: `govkit/bin/lib/follow-up-core.mjs`
 Verify: command
 Actions: none
-- 2.1 govkit/bin/lib/follow-up.mjs: Require nonblank why and seen before worker filing, reporting each refusal without discarding valid siblings or task evidence; allow taken as a kept target, preserving its status and item link, owner authority and atomicity.
-- 2.2 tests/govkit/follow-up.test.mjs: Exercise the new taken-target and worker-refusal cases using the existing temporary-records fixture.
+- 3.1 govkit/bin/lib/follow-up.mjs: Require nonblank why and seen before worker filing, reporting each refusal without discarding valid siblings or task evidence; allow taken as a kept target, preserving its status and item link, owner authority and atomicity.
+- 3.2 tests/govkit/follow-up.test.mjs: Exercise the new taken-target and worker-refusal cases using the existing temporary-records fixture.
 Proof: `node --test --test-name-pattern="taken target or incomplete worker follow-up" tests/govkit/follow-up.test.mjs` passes: a taken target retains its original disposition, and missing/blank reasons or observations do not file.
 Where: a worker
 Profile: executor: focused stateful boundary with one command-run proof.
 
-### 3. Slim items and asks while retaining observable proof
+### 4. Slim items and asks while retaining observable proof
 Realizes: An approval is a plain summary; The minimum is shown before the approval
 Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/records/items.md`, `tests/govkit/check-route.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/plan.test.mjs`, `govkit/text-limits.txt`
 Read: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/complete.mjs`
 Verify: command
 Actions: none
-- 3.1 govkit/bin/lib/plan.mjs: Keep old records readable; slim new asks and item validation, and show exclusions with simpler alternatives in the plan ask. Own the pure scenario difference by requirement identity and normalized scenario name and WHEN/THEN (including deleted text) for consumers in the next task.
-- 3.2 govkit/bin/lib/action-core.mjs: Compose simple asks with only the scenario delta and the item’s scope, observable outcome and approval actions; non-simple intent keeps its concise item block.
-- 3.3 govkit/bin/lib/action.mjs: Supply the trusted pre-change requirement baseline to the ask and bind the same checked text to approval.
-- 3.4 govkit/bin/lib/record-cmd.mjs: Stop requiring retired headings without erasing old recorded fields; retain Why, You will see and Not included.
-- 3.5 govkit/records/items.md: Remove the two essay prompts; retain Why, including a brief reason it is enough where no separate plan approval is due.
-- 3.6 tests/govkit/check-route.test.mjs: Adapt the existing checked-to-recorded owner route fixture and add one focused regression for an item without the retired fields, an unchanged scenario omitted from the simple ask, and design scope/outcomes kept in the checked and recorded summary.
-- 3.7 tests/govkit/action-intent.test.mjs: Adjust existing item-form and intent assertions to stop requiring the retired heading blocks; keep workflow and approval assertions.
-- 3.8 tests/govkit/plan.test.mjs: Align existing formatter/form tests with the stable field contract; the workflow delta regression belongs to the checked-route proof, not a second planned test here.
-- 3.9 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
+- 4.1 govkit/bin/lib/plan.mjs: Keep old records readable; slim new asks and item validation, and show exclusions with simpler alternatives in the plan ask. Own the pure scenario difference by requirement identity and normalized scenario name and WHEN/THEN (including deleted text) for consumers in the next task.
+- 4.2 govkit/bin/lib/action-core.mjs: Compose simple asks with only the scenario delta and the item’s scope, observable outcome and approval actions; non-simple intent keeps its concise item block.
+- 4.3 govkit/bin/lib/action.mjs: Supply the trusted pre-change requirement baseline to the ask and bind the same checked text to approval.
+- 4.4 govkit/bin/lib/record-cmd.mjs: Stop requiring retired headings without erasing old recorded fields; retain Why, You will see and Not included.
+- 4.5 govkit/records/items.md: Remove the two essay prompts; retain Why, including a brief reason it is enough where no separate plan approval is due.
+- 4.6 tests/govkit/check-route.test.mjs: Adapt the existing checked-to-recorded owner route fixture and add one focused regression for an item without the retired fields, an unchanged scenario omitted from the simple ask, and design scope/outcomes kept in the checked and recorded summary.
+- 4.7 tests/govkit/action-intent.test.mjs: Adjust existing item-form and intent assertions to stop requiring the retired heading blocks; keep workflow and approval assertions.
+- 4.8 tests/govkit/plan.test.mjs: Align existing formatter/form tests with the stable field contract; the workflow delta regression belongs to the checked-route proof, not a second planned test here.
+- 4.9 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
 Proof: `node --test --test-name-pattern="slim item preserves the decision" tests/govkit/check-route.test.mjs` exits 0: the checked and recorded ask match, scope and outcomes survive, and unchanged scenarios do not repeat in the simple ask.
 Where: a worker
 Profile: strong-architect: judgment across the record, wording or verification boundary.
 
-### 4. Keep full criteria without hand-copying unchanged scenarios
+### 5. Keep full criteria without hand-copying unchanged scenarios
 Realizes: An approval is a plain summary; The minimum is shown before the approval; The delivery passes only after mechanical checks and review against the plan
 Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/complete-core.mjs`, `govkit/records/plan.md`, `tests/govkit/complete-merge.test.mjs`, `govkit/text-limits.txt`
 Read: `capabilities/completion.md`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/items.mjs`
 Verify: command
 Actions: none
-- 4.1 govkit/bin/lib/plan.mjs: Use the shared scenario comparison for new authored rows and explicitly separate omitted unchanged scenarios from uncovered changed/deleted scenarios; keep historical rows and full-text acceptance.
-- 4.2 govkit/bin/lib/plan-state.mjs: Load the pre-change requirements at the stored item base already used for staleness; pass original scenario identity and text through criteria generation and completion instead of recomputing from proposed text alone.
-- 4.3 govkit/bin/lib/place-state.mjs: Seed authored rows for additions, changes and removals only, with a locator to the complete criteria; do not rewrite standing plans.
-- 4.4 govkit/bin/lib/inputs.mjs: Show the same authored delta and retrievable full criteria to planning and both reviews.
-- 4.5 govkit/bin/lib/action.mjs: Supply the same baseline at plan write/check, and expose full review criteria on the local delivery start.
-- 4.6 govkit/bin/lib/record-cmd.mjs: Check delta coverage in newly authored tables, preserve explicit legacy rows and refuse a missing baseline rather than dropping an unclassifiable case.
-- 4.7 govkit/bin/lib/complete.mjs: Pass full criteria and pinned old text to both owner-facing confirmation paths and the simple completion path.
-- 4.8 govkit/bin/lib/complete-core.mjs: Enumerate full criteria including unchanged cases and removed WHEN/THEN text; preserve explicit owner-confirmed rows. For simple work with no table, derive all cases from item and baseline without inventing owner observations. Do not treat absence of a row as proof or lack of requirement change.
-- 4.9 govkit/records/plan.md: Clarify that only delta rows are authored and unchanged cases still have to be evidenced.
-- 4.10 tests/govkit/complete-merge.test.mjs: One bounded completion workflow exercises a requirement with unchanged, changed and removed scenarios, verifying retained proof and that owner confirmation includes the removed case and original promised text; exercise the existing simple no-table path with the same fixture facts.
-- 4.11 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
+- 5.1 govkit/bin/lib/plan.mjs: Use the shared scenario comparison for new authored rows and explicitly separate omitted unchanged scenarios from uncovered changed/deleted scenarios; keep historical rows and full-text acceptance.
+- 5.2 govkit/bin/lib/plan-state.mjs: Load the pre-change requirements at the stored item base already used for staleness; pass original scenario identity and text through criteria generation and completion instead of recomputing from proposed text alone.
+- 5.3 govkit/bin/lib/place-state.mjs: Seed authored rows for additions, changes and removals only, with a locator to the complete criteria; do not rewrite standing plans.
+- 5.4 govkit/bin/lib/inputs.mjs: Show the same authored delta and retrievable full criteria to planning and both reviews.
+- 5.5 govkit/bin/lib/action.mjs: Supply the same baseline at plan write/check, and expose full review criteria on the local delivery start.
+- 5.6 govkit/bin/lib/record-cmd.mjs: Check delta coverage in newly authored tables, preserve explicit legacy rows and refuse a missing baseline rather than dropping an unclassifiable case.
+- 5.7 govkit/bin/lib/complete.mjs: Pass full criteria and pinned old text to both owner-facing confirmation paths and the simple completion path.
+- 5.8 govkit/bin/lib/complete-core.mjs: Enumerate full criteria including unchanged cases and removed WHEN/THEN text; preserve explicit owner-confirmed rows. For simple work with no table, derive all cases from item and baseline without inventing owner observations. Do not treat absence of a row as proof or lack of requirement change.
+- 5.9 govkit/records/plan.md: Clarify that only delta rows are authored and unchanged cases still have to be evidenced.
+- 5.10 tests/govkit/complete-merge.test.mjs: One bounded completion workflow exercises a requirement with unchanged, changed and removed scenarios, verifying retained proof and that owner confirmation includes the removed case and original promised text; exercise the existing simple no-table path with the same fixture facts.
+- 5.11 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
 Proof: `node --test --test-name-pattern="completion keeps unchanged and removed scenarios" tests/govkit/complete-merge.test.mjs` exits 0: a retained regression proof is named, the removed case is still confirmable, and the simple no-table path does not lose any criterion.
 Where: a worker
 Profile: strong-architect: judgment across the proof or record boundary.
 
-### 5. Record review exceptions without dropping checks
+### 6. Record review exceptions without dropping checks
 Realizes: Every opportunity to improve is offered as a follow-up; A plan beyond the simple path is reviewed by a fresh reviewer; The delivery passes only after mechanical checks and review against the plan
 Write: `govkit/records/plan-ledger.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/docs/what-every-record-asks.md`, `govkit/rules/follow-ups.md`, `tests/govkit/records.test.mjs`, `tests/govkit/record.test.mjs`, `govkit/text-limits.txt`
 Read: `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/deliver-core.mjs`
 Verify: command
 Actions: none
-- 5.1 govkit/records/plan-ledger.md: Replace reviewer essays with Checked, Judgment and Findings; retain machine proof and existing correction shape. Judgment may contain an optional `### Improvements` block with the existing structured offer format.
-- 5.2 govkit/cards/plan-review.md: Keep the same review steps and level gates without per-question required prose.
-- 5.3 govkit/cards/delivery-review.md: Keep the same checks; explicitly judge unchanged cases on named still-valid evidence and derived simple cases even without a table. Missing or stale evidence is a finding, not a shorter verdict.
-- 5.4 govkit/bin/lib/record-cmd.mjs: Validate concise new review drafts through the existing route gate without accepting placeholder verdicts or nonterminal delivery proof.
-- 5.5 govkit/bin/lib/records-core.mjs: Preserve verbose historical readers and short correction validation; a present new Judgment must carry a verdict, not merely an optional Improvements block. Retain all due gates and offer-format guidance.
-- 5.6 govkit/docs/what-every-record-asks.md: Replace duplicate instructions for changed item, intent and review entries with links to their authoritative templates.
-- 5.7 govkit/rules/follow-ups.md: Point workers and reviewers to the improvement prompt in their current template; retain the distinction between findings and other work.
-- 5.8 tests/govkit/records.test.mjs: Replace the older essay-heading and conditional-subset fixtures. Add one named form-contract case for short reviews with preserved mechanical fields; a bare offer block, no verdict or nonterminal result does not stand in for completed review.
-- 5.9 tests/govkit/record.test.mjs: Update existing review form/gate fixtures where they assume essay sections; retain the submission and route-gate assertions and explicit legacy fixture coverage.
-- 5.10 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
+- 6.1 govkit/records/plan-ledger.md: Replace reviewer essays with Checked, Judgment and Findings; retain machine proof and existing correction shape. Judgment may contain an optional `### Improvements` block with the existing structured offer format.
+- 6.2 govkit/cards/plan-review.md: Keep the same review steps and level gates without per-question required prose.
+- 6.3 govkit/cards/delivery-review.md: Keep the same checks; explicitly judge unchanged cases on named still-valid evidence and derived simple cases even without a table. Missing or stale evidence is a finding, not a shorter verdict.
+- 6.4 govkit/bin/lib/record-cmd.mjs: Validate concise new review drafts through the existing route gate without accepting placeholder verdicts or nonterminal delivery proof.
+- 6.5 govkit/bin/lib/records-core.mjs: Preserve verbose historical readers and short correction validation; a present new Judgment must carry a verdict, not merely an optional Improvements block. Retain all due gates and offer-format guidance.
+- 6.6 govkit/docs/what-every-record-asks.md: Replace remaining duplicate instructions for changed item and review entries with links to their authoritative templates.
+- 6.7 govkit/rules/follow-ups.md: Point workers and reviewers to the improvement prompt in their current template; retain the distinction between findings and other work.
+- 6.8 tests/govkit/records.test.mjs: Replace the older essay-heading and conditional-subset fixtures. Add one named form-contract case for short reviews with preserved mechanical fields; a bare offer block, no verdict or nonterminal result does not stand in for completed review.
+- 6.9 tests/govkit/record.test.mjs: Update existing review form/gate fixtures where they assume essay sections; retain the submission and route-gate assertions and explicit legacy fixture coverage.
+- 6.10 govkit/text-limits.txt: Run `node govkit/bin/text-limits.mjs --lower` for this task’s text edits; verify exact source and rendered sizes with no added, removed or raised limit.
 Proof: `node --test --test-name-pattern="exception-only review records" tests/govkit/records.test.mjs` exits 0: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not.
 Where: a worker
 Profile: strong-architect: judgment across the record, wording or verification boundary.
 
-### 6. Keep review evidence reachable and file structured review offers
+### 7. Keep review evidence reachable and file structured review offers
 Realizes: Every opportunity to improve is offered as a follow-up; A plan beyond the simple path is reviewed by a fresh reviewer; The delivery passes only after mechanical checks and review against the plan
 Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `tests/govkit/hand-packets.test.mjs`
 Read: `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/deliver-core.mjs`
 Verify: command
 Actions: none
-- 6.1 govkit/bin/lib/hand.mjs: Pass full criteria to independent delivery review; give fresh plan review full cited sources once, and give delivery or bounded re-review stable locators for already available research. Preserve current independent check and granular failures. Use existing result taking and filing path for an optional review offer.
-- 6.2 govkit/bin/lib/follow-up-core.mjs: Accept review offers only under the explicitly delimited Judgment Improvements subheading; continue reading worker evidence in What could be improved. Ordinary verdict bullets are never offers.
-- 6.3 tests/govkit/hand-packets.test.mjs: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources.
+- 7.1 govkit/bin/lib/hand.mjs: Pass full criteria to independent delivery review; give fresh plan review full cited sources once, and give delivery or bounded re-review stable locators for already available research. Preserve current independent check and granular failures. Use existing result taking and filing path for an optional review offer.
+- 7.2 govkit/bin/lib/follow-up-core.mjs: Accept review offers only under the explicitly delimited Judgment Improvements subheading; continue reading worker evidence in What could be improved. Ordinary verdict bullets are never offers.
+- 7.3 tests/govkit/hand-packets.test.mjs: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources.
 Proof: `node --test --test-name-pattern="review keeps evidence and offers once" tests/govkit/hand-packets.test.mjs` exits 0: the review can fetch the sources, sees independent check results, and only the explicit offer is filed once.
 Where: a worker
 Profile: strong-architect: judgment across the proof or record boundary.
 
-### 7. Verify cumulative limits and rehearse the change
+### 8. Verify cumulative limits and rehearse the change
 Realizes: Every opportunity to improve is offered as a follow-up; An approval is a plain summary; The minimum is shown before the approval; A plan beyond the simple path is reviewed by a fresh reviewer; The delivery passes only after mechanical checks and review against the plan; An action is shown only what its stage needs
 Write: none
-Read: `govkit/text-limits.txt`, `govkit/standards/live-check.md`, `govkit/docs/placement.md`, `tests/govkit/text-limits.test.mjs`
+Read: `govkit/text-limits.txt`, `govkit/start-limits.txt`, `govkit/standards/live-check.md`, `govkit/docs/placement.md`, `tests/govkit/text-limits.test.mjs`
 Verify: structural
 Actions: none
-- 7.1 (no file): Compare the limit list to the change base and require no raised, added or removed lines. In a disposable Linux repository, run the changed kit with synthetic records and realistic intake/review prompts. One rehearsal cycle: one intake, one fresh plan review, one delivery review; cap five total real-agent sessions including at most two setup fixes, $2 total, 8 minutes per session. Count only sessions reaching the decision point; retain failures and report n of m from tool calls and resulting records. Pass: linked-only approval, short review records with usable check references, and a deliberate delivery exception recorded as a finding. An unavailable or incomplete run is not a pass.
+- 8.1 (no file): Compare the limit list to the change base and require no raised, added or removed lines. In a disposable Linux repository, run the changed kit with synthetic records and realistic intake/review prompts. One rehearsal cycle: one intake, one fresh plan review, one delivery review; cap five total real-agent sessions including at most two setup fixes, $2 total, 8 minutes per session. Count only sessions reaching the decision point; retain failures and report n of m from tool calls and resulting records. Pass: ad-hoc discovery with approval limited to the actual take-up, short review records with usable check references, and a deliberate delivery exception recorded as a finding. An unavailable or incomplete run is not a pass.
 Proof: `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` exits 0 with exact source and rendered limits. Record the live observation separately.
 Where: a worker
 Profile: strong-architect: judgment across the record, wording or verification boundary.
