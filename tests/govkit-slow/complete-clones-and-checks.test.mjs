@@ -20,9 +20,9 @@ import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems, itemBody, PLAN} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf, seededIntent} from './flow.mjs';
-import {tmp, commitOnMain, ITEMS, reviewed, readyReviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
+import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems, itemBody, PLAN} from '../govkit/fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf, seededIntent} from '../govkit/flow.mjs';
+import {tmp, commitOnMain, ITEMS, reviewed, readyReviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from '../govkit/complete-shared.mjs';
 
 after(cleanup);
 

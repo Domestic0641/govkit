@@ -16,15 +16,15 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings} from '../../govkit/bin/lib/finding.mjs';
 import {roundsSince} from '../../govkit/bin/lib/ledger-state.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
-import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning} from './fixtures.mjs';
-import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from './flow.mjs';
+import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning} from '../govkit/fixtures.mjs';
+import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from '../govkit/flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
 import {nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, withoutRouteLines, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {PLAN} from './fixtures.mjs';
-import {plan, take, records, findingsOnDelivery, started} from './action-shared.mjs';
+import {PLAN} from '../govkit/fixtures.mjs';
+import {plan, take, records, findingsOnDelivery, started} from '../govkit/action-shared.mjs';
 
 test('plan written with --unchanged records the reason and needs no owner; the next plan review quotes it', () => inRepo(repo => {
   seededIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});

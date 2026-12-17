@@ -8,9 +8,9 @@ import {dirname, join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {endHands} from '../../govkit/bin/lib/hand.mjs';
-import {route, checked, openChange, seed, approveIntent, git, intentDir, itemBody, writeItem, KIT, NOLAUNCH, built} from './fixtures.mjs';
-import {toCompletion, readyCompletion, wtOf, OWNER, seededIntent} from './flow.mjs';
-import {fake, inRepo, ctx, begin, P, HPLAN, cleanup, fill, question, handJson, writeResult} from './hand-shared.mjs';
+import {route, checked, openChange, seed, approveIntent, git, intentDir, itemBody, writeItem, KIT, NOLAUNCH, built} from '../govkit/fixtures.mjs';
+import {toCompletion, readyCompletion, wtOf, OWNER, seededIntent} from '../govkit/flow.mjs';
+import {fake, inRepo, ctx, begin, P, HPLAN, cleanup, fill, question, handJson, writeResult} from '../govkit/hand-shared.mjs';
 
 after(cleanup);
 

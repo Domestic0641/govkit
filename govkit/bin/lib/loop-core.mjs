@@ -385,7 +385,7 @@ function collect(loop, rec) {
 const withinWrite = (rec, p) => pathIn(p, rec.write);
 function ownedPaths(loop, rec, at, changed = []) {
   const out = new Set((changed ?? []).filter(p => withinWrite(rec, p)));
-  const snap = [at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
+  const snap = [rec.attempts?.[0]?.baseline, at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
   // No baseline to compare with (a run recovered from a restart): only the paths the worktree itself shows as changed are taken as this task's own
   // work, so a Write path nothing wrote is never authorized unseen.
   if (!snap) {

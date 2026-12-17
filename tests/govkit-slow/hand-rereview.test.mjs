@@ -19,12 +19,12 @@ import {sizeOf, packetDiffSection, settledFindings, meaningReReview, costLine} f
 import {findingsOf, settle} from '../../govkit/bin/lib/finding.mjs';
 import {readLedger} from '../../govkit/bin/lib/ledger-state.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up-state.mjs';
-import {git, built, fill as fillFile, seed, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
+import {git, built, fill as fillFile, seed, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from '../govkit/fixtures.mjs';
 import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {openAndPlan, passPlanReview, planSimple, draftsIn, seededIntent} from './flow.mjs';
-import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, reviewed, deliveredAt, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
-import {started} from './action-shared.mjs';
+import {openAndPlan, passPlanReview, planSimple, draftsIn, seededIntent} from '../govkit/flow.mjs';
+import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, reviewed, deliveredAt, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from '../govkit/hand-shared.mjs';
+import {started} from '../govkit/action-shared.mjs';
 
 after(cleanup);
 

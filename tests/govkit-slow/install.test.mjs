@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {locateBlock, withBlock, blockText, BEGIN, END, parseManifest, sha256} from '../../govkit/bin/lib/install.mjs';
-import {inRepo} from './fixtures.mjs';
+import {inRepo} from '../govkit/fixtures.mjs';
 
 const here = join(import.meta.dirname, '..', '..');
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});

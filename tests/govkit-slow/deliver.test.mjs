@@ -21,8 +21,8 @@ import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route, built} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
+import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route, built} from '../govkit/fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn} from '../govkit/flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
 // A change delivered up to the delivery review, with `proof` as its Proof line; `level` is the plan's Review line.

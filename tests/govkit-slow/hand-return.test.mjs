@@ -11,9 +11,9 @@ import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResu
 import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 import {usageTrailers, start, stageOf, sha1, hand, handCheck} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
-import {git, KIT, toMeaning, built} from './fixtures.mjs';
+import {git, KIT, toMeaning, built} from '../govkit/fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, reviewed, passReview, P, fillText, HPLAN} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, reviewed, passReview, P, fillText, HPLAN} from '../govkit/hand-shared.mjs';
 
 after(cleanup);
 
