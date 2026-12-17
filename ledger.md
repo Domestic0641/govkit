@@ -9759,3 +9759,118 @@ concerns: execution-cost-guard
 
 ## What was withdrawn
 The plan execution-cost-guard, for the items execution-cost-guard. change/execution-cost-guard holds commits, so the command kept it and its worktree.
+
+---
+
+entry: 86
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 3e8e0db6-f73b-44da-9485-45adc829aaf0
+authority: Approve
+base: 667875bca
+summary: Intent for difficulty-model-pairs (explicit low/medium/high planner-reviewer pairs)
+concerns: difficulty-model-pairs (model-selection)
+checked: 2026-12-17T02:50:20.507Z
+recorded: 2026-12-17T02:56:28.751Z
+
+
+## Approved
+- item difficulty-model-pairs
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes the host and project model-roles config schema used by all projects on this host, though fully reversible by git revert and caught by tests
+- Openness: middle: Core pair structure and defaults are settled, with a few schema, migration, and task-slot syntax choices to resolve in Phase 2
+- Reach: middle: Touches profile picking, settings parsing, hand-over resolution, config defaults, docs, and tests that other kit commands depend on
+
+### Item 1 of 1: Replace the profile ladder with explicit difficulty pairs
+
+- Capability: model-selection (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- model-selection: Lets the owner name each difficulty tier's planner and reviewer directly alongside the two worker tiers, without an artificial six-rung rank.
+- Objective: Cost and Outcome — match model strength to difficulty cleanly, avoid overpaying for medium plan reviews, and ensure every difficulty tier has a distinct reviewer.
+
+**Why**
+
+The six-profile ladder leaves `normal-architect` unused by ratings, jumps medium-difficulty plan reviews straight to `strong-architect`, and makes the highest tier review itself with the same model and effort. Defining explicit planner/reviewer pairs per difficulty tier avoids linear ranking across mixed models and removes the unused `intake` profile setting.
+
+**What changes**
+
+- Each profile set defines three difficulty tiers (`low`, `medium`, `high`), each with an explicit `planner` and `reviewer` (provider, model, thinking), plus two worker tiers (`cheap-executor` and `executor`).
+- Openness and reach pick the difficulty tier (`low`, `medium`, or `high`); risk continues to govern whether reviews happen, never model strength.
+- Plan review runs in a fresh session on the selected tier's `reviewer`; fresh delivery review runs on the selected tier's `planner`.
+- Unrated work defaults to the `low` tier, and the `intake` profile setting is removed so intake runs on whatever session the owner starts without warnings.
+- Tasks run on `executor` by default, `cheap-executor` for mechanical tasks with command-run proof, or any explicit tier slot (`low.planner` through `high.reviewer`) named with a reason.
+
+**You will see**
+
+- `govkit models` shows the active set's `low`, `medium`, and `high` planner/reviewer pairs and the two worker tiers, with `low` as the unrated default.
+- Rated work starts its planner on the tier's `planner`, its plan reviewer on the tier's `reviewer`, and any fresh delivery reviewer on the tier's `planner`.
+- Intake sessions start without any `intake` profile warning or comparison.
+
+**Not included**
+
+- Changing how `risk` triggers plan review, owner acceptance, or fresh delivery review.
+- Changing one-off change or hand-over overrides (`--model`, `--thinking`) or `roles.live-check`.
+- Automatic cross-provider strength ranking (session checks compare against the called-for slot's provider, model, and effort).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- reserve-strong-architect-plan-review-for-20261213 (open, for model-selection): taken up by difficulty-model-pairs.
+- when-risk-is-rated-high-the-plan-s-revie-20261207 (open, for model-selection): recommend drop — owner confirmed risk should govern whether review happens, not model strength.
+- Other open model-selection follow-ups (narrow-dispatch-safeguards-before-the-pr-20261217, on-retry-move-up-a-profile-tier-instead-20261214, the-offer-of-a-cheaper-planner-is-put-as-20261208, the-capability-table-in-govkit-design-md-20261207, test-the-profile-rules-by-replaying-fini-20261207, setting-a-model-for-one-task-takes-the-p-20261207, govkit-models-and-the-session-reading-de-20261207, the-live-check-has-no-fixed-default-mode-20261206, a-relative-xdg-config-home-is-silently-i-20261206): left open (outside this item's scope).
+- Offered follow-ups (compare-the-project-check-s-367-4-s-agai-20261216 for new capability, carry-successful-retry-edits-into-the-ne-20261216 for execution): recommend keep (unrelated to model-selection).
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Replace the profile ladder with explicit difficulty pairs (difficulty-model-pairs).
+
+Recommended next step: Start `difficulty-model-pairs` next (no dependencies) so the host's `antigravity` configuration can use explicit `low`/`medium`/`high` planner-reviewer pairs directly.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner initially asked to wire `normal-architect` into the existing ladder (medium plan review and high planning) and then expanded the goal: "While we are doing this I would prefer to specify a low meidum high pair explicitly / Instead of ladder", adding "I don't think i need an intake selection . Normally just use neon low or medium .", "I also don't know if risk shoudk decide model strength. It shoukd ensure review happens tho .", and "Fresh delivery review shoukd use the selected planner profile .unrated work shoudk run on low . Agree with your other posts".
+
+Settled:
+- Three difficulty tiers (`low`, `medium`, `high`), each naming an explicit `planner` and `reviewer`, plus two worker profiles (`cheap-executor`, `executor`).
+- Openness and reach pick the difficulty tier (`low`, `medium`, `high`); `risk` does not affect model strength.
+- Plan review uses the tier's `reviewer`; fresh delivery review uses the tier's `planner`.
+- Unrated work defaults to the `low` tier; `intake` profile setting is dropped.
+- Tasks default to `executor`, use `cheap-executor` for mechanical tasks with command proof, or name any worker profile or tier slot (`low.planner` … `high.reviewer`) with a reason.
+
+## Research relied on
+none needed: the current profile picking rules in `govkit/bin/lib/profiles.mjs`, the requirements in `capabilities/model-selection.md`, and the open follow-ups and queued items touching `model-selection` were inspected directly and settled all Phase 1 scope and boundary questions.
+
+## Capabilities and overlaps
+- `model-selection` (existing): owns how difficulty ratings and host/project/change settings choose each role's model and effort (R2). No new capability is needed.
+- Overlap with `automatic-in-place` (queued, touches `model-selection` R2 `One planner`): kept apart — `difficulty-model-pairs` changes the tier/pair structure and drops the `intake` setting without changing in-place eligibility; `automatic-in-place` adds automatic in-place selection on top.
+- Overlap with `execution-cost-guard` (queued, touches `model-selection` R1 and R2 `A task`): kept apart — `difficulty-model-pairs` defines the worker and tier slot names; `execution-cost-guard` enforces worker launch approval safeguards on top.
+- No overlap with open plans (`slim-ceremony-and-triage`, `research-completeness`).
+
+## Why these items
+One item (`difficulty-model-pairs`) delivers the whole outcome as a single coherent schema and rule change; splitting the config format from the rating picker or intake removal would leave the kit in an inconsistent half-migrated state.
+
+## What comes next
+Start `difficulty-model-pairs` next (no dependencies) so the host's `antigravity` configuration can use explicit `low`/`medium`/`high` planner-reviewer pairs directly.
+
+## Follow-ups read
+- `reserve-strong-architect-plan-review-for-20261213` (open, for `model-selection`): taken up by `difficulty-model-pairs`.
+- `when-risk-is-rated-high-the-plan-s-revie-20261207` (open, for `model-selection`): recommend drop — owner confirmed risk should govern whether review happens, not model strength.
+- Other open `model-selection` follow-ups (`narrow-dispatch-safeguards-before-the-pr-20261217`, `on-retry-move-up-a-profile-tier-instead-20261214`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `the-capability-table-in-govkit-design-md-20261207`, `test-the-profile-rules-by-replaying-fini-20261207`, `setting-a-model-for-one-task-takes-the-p-20261207`, `govkit-models-and-the-session-reading-de-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `a-relative-xdg-config-home-is-silently-i-20261206`): left open (outside this item's scope).
+- Offered follow-ups (`compare-the-project-check-s-367-4-s-agai-20261216` for new capability, `carry-successful-retry-edits-into-the-ne-20261216` for execution): recommend keep (unrelated to `model-selection`).
