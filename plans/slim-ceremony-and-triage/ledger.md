@@ -896,3 +896,86 @@ none
 
 ## Findings
 - [corrected] Downgrade Task 1 profile from strong-architect to cheap-executor and add verify-only guard so proof refresh does not re-implement or revert Tasks 2–7 · evidence: tasks-20261217030116 hand.json (strong-architect -> gemini-4-carbon medium, failed without result) · touches: tasks · why: Downgraded Task 1 from strong-architect to cheap-executor and added verify-only guard so it refreshes proof without reverting Tasks 2-7.
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 3673f39bc
+summary: Refreshed proof evidence for Task 1; existing committed code passes without edits.
+task: 1
+outcome: done
+worker: tasks-20261217031110 · gemini-4-hydrogen
+
+## Done
+No files edited; ran the pinned proof command against the existing committed implementation on the branch and confirmed it passes.
+
+## Proof observed
+- Command: node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs
+- Expected: exits 0: the command output distinguishes capped ad-hoc matches from both pre-scoped modes.
+- Observed: exited 0; `Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs` passed (1 pass, 0 fail, 0 skipped).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 3673f39bc
+summary: Verified cumulative limit lists have no raised, added or removed lines vs main, and rehearsed the changed kit live (3 of 3 counted runs passed).
+task: 11
+outcome: done
+worker: tasks-20261217031125 · gemini-4-hydrogen
+
+## Done
+- Compared `govkit/text-limits.txt` and `govkit/start-limits.txt` against `main` (`667875bca`): 0 raised, 0 added, 0 removed lines; 18 lines lowered (`start-limits.txt`: 3 lowered; `text-limits.txt`: 15 lowered).
+- Rehearsed the changed kit in a disposable Linux repository (`/tmp/govkit-live-proj`, installed from `/tmp/govkit-live-kit` tagged `govkit-v0.5.0`) using `pi -p --mode json --no-session --model deepseek/deepseek-flash:low`.
+- 5 total `pi` sessions run (within the 5-session cap): 2 uncounted setup-fault runs (sessions 1–2 ran against `govkit-v0.4.0` from `main` because `govkit install` was invoked from the change worktree CWD; fixed by running `install` from `/tmp/govkit-live-kit` with `govkit-v0.5.0` and verifying `govkit/records/plan-ledger.md` had `## Checked` / `## Judgment` / `## Findings`), followed by 3 of 3 counted runs passing:
+  1. Intake (`subtract-calc`, session 3, 52s): ad-hoc discovery of two offered follow-ups (`support-subtract-a-b-in-calc-20261217`, `guard-divide-a-b-against-division-by-zer-20261217`); `route planning subtract-calc "intent approved" --check` passed with approval limited to `calc`, `subtract`, and `support-subtract-a-b-in-calc-20261217` (actual take-up only).
+  2. Fresh plan review (`plan-review-20261217032203`, session 4, 48s): short review record (`## Checked`, `## Judgment`, `## Findings`, 28 lines) with usable check references (`62d6432e2886f5c1c2c3cd98422ec50457710831`, `plans/subtract-calc/plan.md`, `plans/subtract-calc/ledger.md`, `capabilities/calc.md`, `src/calc.js`, `test/calc.test.js`, `govkit/rules/ratings.md`, `govkit/standards/testing.md`, `govkit/standards/documentation.md`), submitted cleanly via `bin/govkit record submit`.
+  3. Delivery review (`subtract-calc`, session 5, 44s): short review record (`## Checked`, `## Judgment`, `## Findings`) with usable check references (`703439c96`, `plans/subtract-calc/plan.md`, `plans/subtract-calc/ledger.md`, `src/calc.js`, `test/calc.test.js`), catching both deliberate delivery exceptions (unplanned `multiply(a, b)` export in `src/calc.js` and omitted `subtract(4, 4) === 0` zero-result test in `test/calc.test.js`) as open `[open]` findings and routing to `findings` (commit `409a973`).
+
+## Proof observed
+- Command: node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with exact source and rendered limits. Record the live observation separately.
+
+Observed:
+- `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` exited 0 (1 passed, 0 failed).
+- `git diff main...HEAD -- govkit/text-limits.txt govkit/start-limits.txt` showed only lowered limits (0 raised, 0 added, 0 removed).
+- Live rehearsal in `/tmp/govkit-live-proj`: 3 of 3 counted `pi` sessions passed (5 total sessions including 2 setup-fault runs; 0 setup fixes remaining; all durations 44s–52s within 8-minute cap; logs retained in `/tmp/govkit-live-session1.jsonl` through `/tmp/govkit-live-session5.jsonl` and `/tmp/govkit-live-session4-result.md`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
