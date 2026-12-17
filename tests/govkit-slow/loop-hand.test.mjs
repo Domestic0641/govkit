@@ -16,8 +16,8 @@ import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
 import {snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
-import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
-import {built} from './fixtures.mjs';
+import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from '../govkit/hand-shared.mjs';
+import {built} from '../govkit/fixtures.mjs';
 
 after(cleanup);
 

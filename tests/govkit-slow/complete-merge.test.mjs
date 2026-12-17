@@ -15,14 +15,14 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built, toMeaning} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview, seededIntent} from './flow.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built, toMeaning} from '../govkit/fixtures.mjs';
+import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview, seededIntent} from '../govkit/flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
-import {PLAN} from './fixtures.mjs';
-import {fake} from './hand-shared.mjs';
-import {commitOnMain, reviewed, readyReviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
+import {PLAN} from '../govkit/fixtures.mjs';
+import {fake} from '../govkit/hand-shared.mjs';
+import {commitOnMain, reviewed, readyReviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from '../govkit/complete-shared.mjs';
 
 after(cleanup);
 

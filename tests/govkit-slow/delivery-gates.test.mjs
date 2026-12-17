@@ -18,11 +18,11 @@ import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts,
 import {preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {keyOf as inputKey, resultDigest} from '../../govkit/bin/lib/verification-run.mjs';
-import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from './fixtures.mjs';
+import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from '../govkit/fixtures.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
-import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from './flow.mjs';
-import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from './hand-shared.mjs';
-import {reviewed, commitOnMain, hv, cleanup as completeCleanup} from './complete-shared.mjs';
+import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from '../govkit/flow.mjs';
+import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from '../govkit/hand-shared.mjs';
+import {reviewed, commitOnMain, hv, cleanup as completeCleanup} from '../govkit/complete-shared.mjs';
 
 after(() => { handCleanup(); completeCleanup(); });
 const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };

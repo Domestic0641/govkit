@@ -13,8 +13,8 @@ import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today, splitInputs} from '../../govkit/bin/lib/inputs.mjs';
-import {seed, PURPOSE, approveIntent, read, route, inRepo as freshInRepo, built} from './fixtures.mjs';
-import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
+import {seed, PURPOSE, approveIntent, read, route, inRepo as freshInRepo, built} from '../govkit/fixtures.mjs';
+import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from '../govkit/flow.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']});

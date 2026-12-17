@@ -16,11 +16,11 @@ import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
-import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from './fixtures.mjs';
+import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from '../govkit/fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {draftsIn} from './flow.mjs';
+import {draftsIn} from '../govkit/flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
-import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, reviewed, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, reviewed, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from '../govkit/hand-shared.mjs';
 
 after(cleanup);
 

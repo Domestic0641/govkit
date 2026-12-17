@@ -19,16 +19,17 @@ shared one machine, and a release depends on the run.
   `tests/govkit/`. A test's size is seen from what its file sets up.
 - **Lanes.** The everyday run is every file in `tests/govkit/`
   (`node --test "tests/govkit/*.test.mjs"`, the check in `govkit.yaml`),
-  one run at a time on this machine. The slow lane is the scratch trial
-  (`tests/scratch-trial/README.md`), started by the planning session with
-  the owner's yes, before a release that changes cards, records or routes.
-  A slow-lane failure is filed as a follow-up and blocks no change.
-  The trial of the four ways (`govkit/audit/four-ways-trial.md`) is in the
-  slow lane too: real sessions at the six moments where a way can go wrong.
-  It is made again when a change alters the planning card's steps for a
-  way or the routes of that way, and then only for the ways the change
-  touches. A way is retired from it once two changes in a row pass it
-  without touching it.
+  scoped per project (`exclusive: project`). The slow lane holds the
+  17 long test files (`≥ 15 s` in `plans/normal-architect-ladder/test-times.json`,
+  moved to `tests/govkit-slow/` by owner decision on 2026-12-17) plus the
+  scratch trial (`tests/scratch-trial/README.md`) and the trial of the four
+  ways (`govkit/audit/four-ways-trial.md`). Agents never run the slow lane;
+  `tests/govkit-slow/*.test.mjs` runs in CI and before releases. A slow-lane
+  failure is filed as a follow-up and blocks no change.
+  The trial of the four ways is made again when a change alters the planning
+  card's steps for a way or the routes of that way, and then only for the
+  ways the change touches. A way is retired from it once two changes in a
+  row pass it without touching it.
 - **Once per change.** The everyday run is made once, by the delivery
   check, on the change merged with `main`. Acceptance and the merge reuse
   that result; it runs once more at the merge only when `main` has moved
@@ -36,13 +37,13 @@ shared one machine, and a release depends on the run.
   its own task. Reviewers and the planning session run none by hand.
 - **Limits.** Each has one source, a setting in `govkit.yaml`; the figures
   here repeat it for the reader.
-  - A test file: 150 s (`check.file_limit`), compared with the file's time
+  - A test file: 30 s (`check.file_limit`), compared with the file's time
     in the everyday run. A time in the run is not the file's time alone: it
     leaves out the start of the process and depends on what runs beside it.
-  - The everyday run: 360 s expected (`check.timeout`, with its ceiling), on
+  - The everyday run: 90 s expected (`check.timeout`, with its ceiling), on
     Node 22 on this host (4 cores).
   - A run over its limit passes and is reported; it is never failed for
-    its time. The everyday run is stopped only at 1,440 s, four times its
+    its time. The everyday run is stopped only at 360 s, four times its
     limit, as a hang.
 - **Measured times.** None is kept here. The delivery check of each change
   records the everyday run's time and each file's time in the run

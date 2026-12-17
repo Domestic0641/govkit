@@ -14,8 +14,8 @@ import {processRef} from '../../govkit/bin/lib/launch.mjs';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {removeChange} from '../../govkit/bin/lib/complete.mjs';
-import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot, ctx, fill, route} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
+import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot, ctx, fill, route} from '../govkit/fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn} from '../govkit/flow.mjs';
 
 async function plannedModule(name) {
   try { return await import(`../../govkit/bin/lib/${name}.mjs`); }
@@ -26,7 +26,7 @@ const V = await plannedModule('verification-inputs');
 
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
-import {fake, cleanup, ctx as hostCtx, packetOf} from './hand-shared.mjs';
+import {fake, cleanup, ctx as hostCtx, packetOf} from '../govkit/hand-shared.mjs';
 after(cleanup);
 
 const T = {name: 'p1', label: 'plan p1'};
