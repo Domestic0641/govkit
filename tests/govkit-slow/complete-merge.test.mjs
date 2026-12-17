@@ -665,7 +665,7 @@ Notes are kept in a file.
       '## Scenarios',
       '- alpha · Notes survive a restart · A note is saved on exit: accepted on the proof: test',
       '- alpha · Notes survive a restart · A note is backed up: observed: the owner confirmed backup removal',
-    ].join('\n') + '\n'));
+    ].join('\n') + '\n').replace(/## Not accepted\n[\s\S]*?(?=\n## |$)/, '## Not accepted\nnone\n'));
     assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
     assert.match(finish(wt).output, /^merged: /);
   });
@@ -673,13 +673,7 @@ Notes are kept in a file.
     seedThree(repo);
     const wt = openAndPlan(repo, {plan: SIMPLE(false).replace(/^Realizes: .*/m, 'Realizes: Notes survive a restart')});
     execute(wt, 'p1', undefined, 'no', 'w1 · test'); passDeliveryReview(wt);
-    const out = merge(wt).output;
-    assert.match(out, /^merged: /);
-    const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
-    assert.match(c.body, /- alpha · Notes survive a restart · A note is kept after the terminal closes: accepted on the delivery review/);
-    assert.match(c.body, /- alpha · Notes survive a restart · A note is saved on exit: accepted on the delivery review/);
-    assert.match(c.body, /- alpha · Notes survive a restart · A note is backed up: accepted on the delivery review/);
-    assert.doesNotMatch(c.body, /observed:/i);
+    assert.throws(() => merge(wt), /gate-failed.*Gate 7 blocked auto-merge/);
   });
 });
 
@@ -733,3 +727,80 @@ test('progressive change.md simple completion: merges without a new stop and rec
   assert.match(c.body, /## Shown to the owner\nnone: simple work merged on the owner's earlier yes; nobody was asked at completion\./);
   assert.match(c.body, /## Follow-ups raised\nnone\n/);
 }));
+
+test('Gate 7 auto-merge: succeeds on gates-core verdict (low risk + low reach + affirmative current proof + scope fit + HEAD equality) and prints diff, proof report, and cost', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo);
+  const out = merge(wt).output;
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.match(git(repo, 'log', '-1', '--format=%B', 'main'), /Govkit-Gate: gate=7 status=pass mode=auto-merge digest=sha256:[0-9a-f]{64}/);
+  const rep = reportOf(out);
+  assert.match(rep, /Gate 7: auto-merge/);
+  assert.match(rep, /The change:\n[\s\S]*?\n {4}\+DELIVERED-FILE/);
+  assert.match(rep, /Cost:\n- cost so far:/);
+}));
+
+test('Gate 7 auto-merge fails closed on human-only, missing, or stale scenarios, excluded edit in allowed file, zero-scenario missing proof, changed merge candidate, or open findings', () => {
+  // 1. Human-only scenario (Confirmed by: owner) fails closed without --owner
+  inRepo(repo => {
+    seededIntent(repo, {items: {alpha: {noChange: false}}});
+    const plan = SIMPLE(false).replace('| proof |', '| owner |');
+    const wt = openAndPlan(repo, {plan});
+    execute(wt, 'p1', undefined, 'no', 'w1 · test'); passDeliveryReview(wt);
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|human-only|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 2. Unmarked (missing) scenario fails closed without --owner
+  inRepo(repo => {
+    seededIntent(repo, {items: {alpha: {noChange: false}}});
+    const plan = SIMPLE(false).replace('| proof |', '|  |');
+    const wt = openAndPlan(repo, {plan});
+    execute(wt, 'p1', undefined, 'no', 'w1 · test'); passDeliveryReview(wt);
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|missing-proof|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 3. Stale check (default branch moved after delivery-review check) fails closed without --owner
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    commitOnMain(repo, {'other.txt': 'main moved\n'}, 'move main');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|stale|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 4. Excluded change inside an allowed file fails closed without --owner
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt, {gateSnapshot: {allowedEdits: [{file: 'search.txt', withinScope: true, excludedEdit: true}]}}), /gate-failed|excluded-edit/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 5. Zero-scenario item lacking project/task proof fails closed without --owner
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo, {noChange: true});
+    const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+    writeFileSync(ledger, text.replace(/- Verdicts: .*/m, '- Verdicts: project passed; task 1 missing'));
+    git(wt, 'commit', '-qa', '--amend', '--no-edit');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|fallback-task|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 6. Changed merge candidate (branch tip moves before merge) fails closed
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt, {beforeMerge: () => { writeFileSync(join(wt, 'extra.txt'), 'sneak\n'); git(wt, 'add', 'extra.txt'); git(wt, 'commit', '-q', '-m', 'sneak'); }}), /candidate-moved/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 7. Open finding fails closed even on direct acceptedRoute call
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+    const entry = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence').at(-1);
+    writeFileSync(ledger, appendEntry(text, entry.raw.replace(/^entry:.*$/m, 'entry: ?').replace(/^## Findings\n[\s\S]*$/m, '## Findings\n- [open] unresolved flaw · evidence: search.txt · touches: delivery\n')));
+    git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'open finding');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => acceptedRoute(ctx(wt), {t: {kind: 'plan', name: 'p1', label: 'plan p1'}, entries: [], message: 'completion: accepted (plan p1)'}), /open-findings/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+});

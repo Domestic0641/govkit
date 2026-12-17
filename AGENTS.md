@@ -24,7 +24,7 @@ them.
 - Start each session with `bin/govkit next`; for work in progress use
   `bin/govkit next <name>`. From the root or a change worktree run
   `govkit …` as `bin/govkit …`. Read `start <action> <name>` whole, never
-  piped short. Stop at an owner question and wait. End with `route`.
+  piped short. Stop at an owner question and wait. End with `govkit advance`.
 - The wrapper governs from committed `main`. Try changes with focused
   tests or `node govkit/bin/govkit.mjs`, never as their own governor.
   Only if a merge breaks the kit, set `GOVKIT_SELF_COMMIT` to a good
@@ -58,7 +58,7 @@ Take `blocked` if a step's `Blocked if` holds or a record cannot be completed tr
 
 ## The default findings route
 
-An open finding stops work at the next non-review step, before any approval or write. Take no route other than `findings` while a line is open.
+An open finding stops work before any approval, build, or write on `govkit advance` and every route until resolved.
 
 ## Always-on rules
 
@@ -87,15 +87,10 @@ Work belonging elsewhere never joins the work in hand. Record and offer it as th
 
 Classify the owner's request before writing. With no direction, write nothing. Operational work uses existing tools without changing the project; read-only work reads, analyses or answers without changes. Do either on the owner's word, with no item or plan.
 
-All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. The first ask names the path. Build nothing before the yes that path requires:
+All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. Gates 0–7 in `govkit/config/gates.yaml` govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with `govkit advance <name>`. Build nothing before Gate 0 approval (and any due pre-build gate):
 
 - **Direct change (owner override):** when the owner explicitly directs a direct change, edit and commit directly on the current branch with no item, plan, worktree, or delivery check. Still ask before any action on the always-ask list, and run only the focused checks the owner asks for.
-- **Done in place:** approved wording or setting edit on the safe list, no requirement change. Intake edits only after the kit marks it in place.
-- **Simple:** approve the item, then its planner plans, builds through a worker, checks and closes without another ask. The owner may name this path for the scope they specify; record their words with the ratings.
-- **Beyond simple with a choice:** approve the plan, then review it.
-- **Beyond simple without a choice:** review the plan, then approve it.
-
-Beyond simple, the owner accepts the result. Before building simple work that would go outside the approved item or make an unnamed requirement untrue, stop and get the owner's yes for that change.
+- **Governed change:** start in planning (Gate 0), then advance through Gates 1–7 with `govkit advance <name>`. Do not edit outside approved `# Intent` or make an unnamed requirement untrue without the owner's yes.
 
 ## Speaking with the owner
 
@@ -109,7 +104,7 @@ An unqualified choice among offered options needs no second yes. If the owner as
 
 A main session or a planner whose change was accepted owns new intake until the owner directs work on a change (`govkit name <keyword>` for a new topic).
 
-One planner owns the change through the end, simple work included. Intake names the planner to the owner and writes nothing more for the change. It keeps work done in place or when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
+One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
 
 Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start `planning` first if none is open), never through a host's native subagent tool. They commit nothing and return to the session that handed them the work, which directs blocked workers.
 
@@ -121,8 +116,7 @@ At a finish notice or timed wake, run `govkit next <name>` before anything else,
 - Read `govkit/docs/placement.md` before editing cards, rules, templates
   or standards. Read `govkit/rules/capabilities.md` before writing a
   requirement. Here the stages are planning, execution, review and
-  completion; authority, model-selection, owner-approvals, records,
-  research and sessions apply throughout.
+  completion; the other capabilities in `capabilities/` apply across them.
 - Under `govkit/`, `cards/` holds actions and the worker, `rules/` shared
   judgments, `preamble/` default routes and `records/` templates including
   `testing-guide.md`. Standards in `standards/` cover testing,

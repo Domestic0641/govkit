@@ -16,11 +16,10 @@ any other work, asked of what that requirement governs.
 - How much do the project's objectives stand to gain or lose on the work
   being done well? Low when little rides on it.
 
-Two floors hold whatever the answers:
+Two stakes anchors hold whatever the answers:
 
-- Work that weakens or removes a check or a guard is at least middle.
-- Work that cannot be undone, or whose mistake would affect other people,
-  other projects, live data, money or anything published, is high.
+- Rate risk middle or high when changing agent-facing instructions, review/approval sequencing, or core gates, or when weakening a check or guard.
+- Rate risk high when work cannot be undone, or a mistake could affect other people, other projects, live data, money, or anything published.
 
 **Openness.** Rate the problem as the owner brings it: low when it allows
 one obvious answer, middle when it allows a few, high when it allows many
@@ -32,13 +31,11 @@ work touches that are in use and depend on each other: low for one part,
 middle for a few or for one part that others depend on, high for many or
 for a part that everything uses. Removing what nothing uses adds no reach.
 
-Rate what starts in Phase 1; make it firm in Phase 2 from the parts and approach. A worker or reviewer flags a rating that is too low. After approval, raise on new facts and meet the higher rating before building more; tell the owner at the next ask or report. Only the owner lowers a rating. Use `govkit level` to record ratings or path.
+Rate what starts before Gate 0; make it firm in `# Plan` from Parts affected and approach. A worker or reviewer flags a rating that is too low. Only the owner lowers a rating or overrides a gate. Use `govkit level` to record ratings or overrides.
 
 A fresh reviewer receives the work and its evidence, without the author's summary. The owner can name a fresh or in-context delivery reviewer; record their words.
 
 An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
-
-Mark in-place at Phase 1 end only with all ratings low: wording or a setting value in one or two safe-listed files, no code or requirement change, and one look or command shows it right.
 
 A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
 

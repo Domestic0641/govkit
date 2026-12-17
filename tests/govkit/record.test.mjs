@@ -771,3 +771,26 @@ test('completion prefill defaults Follow-ups raised to none only for simple plan
     else assert.doesNotMatch(section, /\bnone\b/, `${label}: non-simple completion does not default Follow-ups raised to none`);
   });
 });
+
+
+test('completion prefill leaves rejection reasons for the not accepted route to answer', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openPlanBranch(repo, {text: RATED_PLAN()}), c = ctx(wt);
+  const blank = newEntry(KIT, 'plan-ledger', 'completion', {plan: 'p1', action: 'completion', route: 'pending', date: '2026-12-14', session: 's1', base: 'abc'});
+  const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
+  const section = sectionsOf(draft).find(s => s.heading === '## Not accepted');
+  assert.equal(answerOf(section.lines), '', 'the rejection is not answered before the owner gives reasons');
+  const answered = draft.replace('## Not accepted\n', '## Not accepted\n- The owner rejected the result.\n');
+  assert.equal(answerOf(sectionsOf(prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', answered)).find(s => s.heading === '## Not accepted').lines), '- The owner rejected the result.');
+}));
+
+test('completion prefill matches gates-core on protected low-rated vs clean small in-context work', () => inRepo(repo => {
+  seededIntent(repo);
+  const protectedLow = CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: safe\nOpenness: low: clear\nReach: low: one file\n')
+    + '\n## Tasks\n\n### 1. Edit card\nRealizes: alpha\nWrite: `govkit/cards/planning.md`\nRead: `govkit/cards/planning.md`\nVerify: command\nActions: none\n- 1.1 `govkit/cards/planning.md`: tweak.\nProof: `node --test tests/govkit/render.test.mjs` passes.\nWhere: a worker\n';
+  const wt = openPlanBranch(repo, {rel: 'plans/p1/change.md', text: protectedLow}), c = ctx(wt);
+  const blank = newEntry(KIT, 'plan-ledger', 'completion', {plan: 'p1', action: 'completion', route: 'pending', date: '2026-12-14', session: 's1', base: 'abc'});
+  const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
+  const section = /## Follow-ups raised\n([\s\S]*?)(?=\n## |$)/.exec(draft)?.[1] ?? '';
+  assert.doesNotMatch(section, /\bnone\b/, 'protected low-rated plan is not treated as simple auto-merge');
+}));

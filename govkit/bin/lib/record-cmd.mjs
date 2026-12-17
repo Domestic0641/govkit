@@ -23,6 +23,7 @@ import {heldBy, remember} from './session.mjs';
 import {draftPlan} from './place-state.mjs';
 import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
 import {MOVES} from './follow-up-core.mjs';
+import {loadGatesConfig, planGateSnapshot} from './gates-config.mjs';
 import {NAME, CHANGE_PREFIX} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded, hasBranch} from './target.mjs';
@@ -413,8 +414,9 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
     const plan = parsePlan(planText(repo, t.name) ?? ''), tasks = plan.tasks, proofOf = key => collapse(tasks.find(x => realizesOf(x.realizes).includes(key.split(' · ')[1]))?.proof ?? '');
     const rows = scenarioRowsSafe(ctx, t);
     text = addToSection(text, '## Scenarios', rows.map(r => `- ${r.key}: ${r.by === 'owner' ? `${WHO.owner} · observed:` : r.by === 'proof' ? `${WHO.proof} · accepted on the proof${proofOf(r.key) ? `: ${proofOf(r.key)}` : ''}` : ''}`.trimEnd()));
-    const simple = plan.ratings?.present && follows(plan).path === 'simple';
-    for (const h of simple ? ['## Waived', '## Follow-ups raised', '## Not accepted'] : ['## Waived', '## Not accepted']) text = fillSection(text, h, 'none');
+    const gatesConfig = loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config;
+    const simple = plan.ratings?.present && follows({...plan, gateSnapshot: planGateSnapshot(plan)}, gatesConfig).path === 'simple';
+    for (const h of simple ? ['## Waived', '## Follow-ups raised'] : ['## Waived']) text = fillSection(text, h, 'none');
     return text;
   }
   if (entry === 'evidence') {
@@ -549,8 +551,10 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), records = effectiveItemRecords(repo, t, stage, dir, plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
   const kitText = kitTextOf(repo), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
   // A plan written on the simple path and raised since is still the short plan: the same relaxation as checkPlanWritten.
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const followOf = p => follows({...p, gateSnapshot: planGateSnapshot(p)}, gatesConfig);
   const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(resolveArtifactAt((r, p) => readAt(repo, r, p), written.commit, t.name)?.text ?? '') : null;
-  const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && !!prior?.ratings?.present && follows(prior).path === 'simple';
+  const raised = hasBranch(repo, t.name) && plan.ratings?.present && followOf(plan).path !== 'simple' && !!prior?.ratings?.present && followOf(prior).path === 'simple';
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
   const checkedPlan = plan.format === 'change' && !asShort.name ? {...asShort, name: t.name} : asShort;
   const due = dueOf(kitRoot, asShort, kitText), blocks = dueBlocksOf(kitRoot, asShort, kitText);

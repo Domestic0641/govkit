@@ -1,5 +1,7 @@
 // Pure rating reason, validation, merge, and hold-text helpers from level.mjs. No I/O imports.
 import {FACTORS, RATINGS, parsePlan} from './plan.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+import {hv} from './target-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {collapse} from './target-core.mjs';
 
@@ -43,9 +45,44 @@ export function ratingReasons(changes, why, owner) {
     [supplied.length ? oneLine(supplied[i], '--why') : '', said].filter(Boolean).join(' · ')]));
 }
 
+// Line-index predicate covering the rating block: inside `## Ratings & models` for change.md, or above the first `## ` for legacy plan.md.
+export function ratingsRange(lines, text) {
+  if (isChangeFormat(text)) {
+    const start = lines.findIndex(l => /^##[ \t]+Ratings & models[ \t]*$/i.test(l));
+    if (start < 0) return () => false;
+    let end = lines.findIndex((l, i) => i > start && /^#{1,2}[ \t]+/.test(l));
+    if (end < 0) end = lines.length;
+    return i => i > start && i < end;
+  }
+  const end = lines.findIndex(l => /^## /.test(l));
+  return i => end < 0 || i < end;
+}
+
+// Compute the monotonic post-Gate-0 ratchet floor for each factor from branch commits and ledger entries (never trusting trailers alone).
+export function ratchetFloorFromHistory(commits = [], ledgerEntries = []) {
+  const ownerOverrides = (ledgerEntries ?? []).filter(e =>
+    hv(e, 'kind') === 'owner-answer' && hv(e, 'action') === 'level' && hv(e, 'route') === 'owner-override'
+    && hv(e, 'authority') && !/^(none|none needed|agent)\b/i.test(hv(e, 'authority').trim())
+  ).map(e => ({authority: hv(e, 'authority').trim(), body: e.body ?? ''}));
+  const floor = {};
+  for (const c of commits) {
+    for (const f of FACTORS) {
+      const r = c.ratings?.[f]?.rating;
+      if (!RATINGS.includes(r)) continue;
+      if (!floor[f] || RATINGS.indexOf(r) > RATINGS.indexOf(floor[f])) { floor[f] = r; continue; }
+      if (RATINGS.indexOf(r) < RATINGS.indexOf(floor[f])) {
+        const reason = c.ratings?.[f]?.reason ?? '';
+        const authorized = ownerOverrides.some(o => reason.includes(`set by the owner: ${o.authority}`) && o.body.includes(`${f} `) && o.body.includes(r));
+        if (authorized) floor[f] = r;
+      }
+    }
+  }
+  return floor;
+}
+
 // The plan text with the rating lines of `changes` set (each rewritten as one line; `reasonOf(factor, old)` gives its reason) or, for `simple`, a Path line after the last of them.
 export function rewriteRatings(text, form, reasonOf, words) {
-  const lines = text.split('\n'), end = lines.findIndex(l => /^## /.test(l)), top = i => end < 0 || i < end, parsed = parsePlan(text).ratings;
+  const lines = text.split('\n'), top = ratingsRange(lines, text), parsed = parsePlan(text).ratings;
   const span = label => { const at = lines.findIndex((l, i) => top(i) && new RegExp(`^${label}:`).test(l)); if (at < 0) return null; let j = at; while (top(j + 1) && /^[ \t]+\S/.test(lines[j + 1])) j++; return [at, j]; };
   if (form.simple) {
     const old = span('Path'), line = `Path: simple: ${words}`;
@@ -64,9 +101,9 @@ export const MARK_OFF = 'The mark of work done in place is taken off: the work n
 export const withoutMark = o => { const x = {...(o ?? {})}; delete x.inPlace; return x; };
 // The plan text without its Path line (and the indented lines that run on from it).
 export function dropPathLine(text) {
-  const lines = text.split('\n'), end = lines.findIndex(l => /^## /.test(l)), at = lines.findIndex((l, i) => (end < 0 || i < end) && /^Path:/.test(l));
+  const lines = text.split('\n'), top = ratingsRange(lines, text), at = lines.findIndex((l, i) => top(i) && /^Path:/.test(l));
   if (at < 0) return text;
-  let j = at; while (j + 1 < lines.length && (end < 0 || j + 1 < end) && /^[ \t]+\S/.test(lines[j + 1])) j++;
+  let j = at; while (j + 1 < lines.length && top(j + 1) && /^[ \t]+\S/.test(lines[j + 1])) j++;
   lines.splice(at, j - at + 1);
   return lines.join('\n');
 }

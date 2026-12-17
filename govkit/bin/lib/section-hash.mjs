@@ -10,7 +10,7 @@ const digest = (name, text) => {
 export function parseChangeSections(text) {
   const lines = canonical(text).split('\n');
   lines.pop();
-  const sections = {intent: [], plan: {meaning: [], exceptions: [], tasks: []}, delivery: []};
+  const sections = {intent: [], intentScope: [], ratings: [], plan: {meaning: [], exceptions: [], tasks: []}, delivery: []};
   let top = null, part = null, fence = null;
   const seen = new Set(), subsections = new Set(), preamble = [];
   for (const line of lines) {
@@ -28,7 +28,12 @@ export function parseChangeSections(text) {
             const name = new Map([['Intent', 'intent'], ['Plan', 'plan'], ['Delivery', 'delivery']]).get(title);
             if (!name) throw new Error(`unknown top-level heading: ${title}`);
             if (seen.has(name)) throw new Error(`duplicate section: ${title}`);
-            seen.add(name); top = name; part = name === 'plan' ? 'meaning' : null;
+            seen.add(name); top = name; part = name === 'plan' ? 'meaning' : name === 'intent' ? 'scope' : null;
+          } else if (top === 'intent' && h[1].length === 2) {
+            if (/^Ratings & models$/i.test(title)) {
+              if (subsections.has('intent.ratings')) throw new Error(`duplicate intent section: ${title}`);
+              subsections.add('intent.ratings'); part = 'ratings';
+            } else part = 'scope';
           } else if (top === 'plan' && h[1].length === 2) {
             const special = new Map([['Execution exceptions', 'exceptions'], ['Tasks', 'tasks']]).get(title);
             if (special) {
@@ -41,20 +46,29 @@ export function parseChangeSections(text) {
     }
     if (!top) preamble.push(line);
     else if (top === 'plan') sections.plan[part].push(line);
-    else sections[top].push(line);
+    else if (top === 'intent') {
+      sections.intent.push(line);
+      if (part === 'ratings') sections.ratings.push(line);
+      else sections.intentScope.push(line);
+    } else sections[top].push(line);
   }
   if (fence) throw new Error('unclosed fence');
   if (!seen.has('intent')) throw new Error('missing Intent section');
   sections.intent.unshift(...preamble);
-  return {intent: sections.intent.join('\n'), plan: Object.fromEntries(Object.entries(sections.plan).map(([k, v]) => [k, v.join('\n')])), delivery: sections.delivery.join('\n')};
+  sections.intentScope.unshift(...preamble);
+  return {intent: sections.intent.join('\n'), intentScope: sections.intentScope.join('\n'), ratings: sections.ratings.join('\n'), plan: Object.fromEntries(Object.entries(sections.plan).map(([k, v]) => [k, v.join('\n')])), delivery: sections.delivery.join('\n')};
 }
 export const hashExecutionExceptions = text => digest('plan.exceptions', text);
+export function hashLegacyIntent(text) {
+  const s = typeof text === 'string' ? parseChangeSections(text) : text;
+  return digest('intent', s.intent);
+}
 export function hashSections(text) {
   const s = typeof text === 'string' ? parseChangeSections(text) : text;
-  return {intent: digest('intent', s.intent), plan: {meaning: digest('plan.meaning', s.plan.meaning), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
+  return {intent: digest('intent', s.intentScope ?? s.intent), ratings: digest('ratings', s.ratings ?? ''), plan: {meaning: digest('plan.meaning', s.plan.meaning), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
 }
 export function diffSectionHashes(a, b) {
-  return ['intent', 'plan.meaning', 'plan.exceptions', 'plan.tasks', 'delivery'].filter(key => {
+  return ['intent', 'ratings', 'plan.meaning', 'plan.exceptions', 'plan.tasks', 'delivery'].filter(key => {
     const get = obj => key.split('.').reduce((v, k) => v?.[k], obj);
     return get(a) !== get(b);
   });

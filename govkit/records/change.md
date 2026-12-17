@@ -11,7 +11,7 @@ Items: <item id>[, <item id>]
 - <capability and owner intent>
 
 ## Ratings & models
-> Rule `ratings`; Phase 1 ratings stay `(first guess)` until made firm from Parts affected.
+> Rule `ratings`; pre-Gate-0 ratings stay `(first guess)` until firm from Parts affected.
 Risk: <low | middle | high> (first guess): <why>
 Openness: <low | middle | high> (first guess): <why>
 Reach: <low | middle | high> (first guess): <why>

@@ -1,16 +1,17 @@
 // `govkit route ... --check` and the hint and research number that `start` prints. Scratch repositories; no launcher.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds} from '../../govkit/bin/lib/action.mjs';
+import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds, followsOf, routeDue} from '../../govkit/bin/lib/action.mjs';
+import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow, NO_ACTIONS, NO_ACTIONS_KNOWN, ACTIONS_ONLY, WAY_SAID} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, CHANGE_PLAN as RAW_CHANGE_PLAN, CHANGE_DELIVERY, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
+import {firstLook, draftChecked, git, inRepo, ctx, kitRoot, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, CHANGE_PLAN as RAW_CHANGE_PLAN, CHANGE_DELIVERY, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
 const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`);
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -186,7 +187,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
   refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
   assert.deepEqual(Object.keys(startOf(d).check.drafts).sort(), ['approval metadata', 'item:alpha', 'plan-ledger.approval.md']);
-  assert.deepEqual(Object.keys(startOf(d).check.sections).sort(), ['intent', 'plan.exceptions', 'plan.meaning']);
+  assert.deepEqual(Object.keys(startOf(d).check.sections).sort(), ['intent', 'plan.exceptions', 'plan.meaning', 'ratings']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, CHANGE_PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);
@@ -241,7 +242,7 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   assert.equal(h('re-check'), undefined, 'a first approval has no re-check line');
   assert.match(h('recorded'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   assert.match(h('checked'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
-  assert.match(e.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
+  assert.match(e.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nratings: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
   assert.ok(e.body.includes(`## Shown to the owner\n${shown}\n`), 'the command wrote what the owner was shown, from the plan');
   assert.match(e.body, /## What changed\nfirst approval\n/);
   // a revised meaning: the ask and the record show only what changed, with its re-check line under it
@@ -404,4 +405,45 @@ test('owner-approvals R6: alternate next step preserves the checked ask while re
   assert.equal(h('route'), 'intent approved');
   assert.equal(h('authority'), 'approve and hold');
   assert.ok(entry.body.includes(`## Shown to the owner\n${checkedAsk}\n`), 'checked ask is preserved');
+}));
+
+test('compatibility routes: gate-backed routing, trusted policy change invalidation, and rating/model tampering refusal', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const gatesDir = join(repo, 'govkit', 'config'), gatesPath = join(gatesDir, 'gates.yaml');
+  mkdirSync(gatesDir, {recursive: true});
+  const orig = readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8');
+  writeFileSync(gatesPath, orig);
+  git(repo, 'add', 'govkit/config/gates.yaml');
+  git(repo, 'commit', '-m', 'seed trusted gates policy');
+
+  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/change.md');
+  const ratedText = CHANGE_PLAN()
+    .replace(/^Review:.*\nWhy:.*\n?/m, '')
+    .replace('# Plan', '## Ratings & models\n\nRisk: middle: test\nOpenness: low: test\nReach: low: test\n\n# Plan')
+    .replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered')
+    .replaceAll('Where: here', 'Where: a worker');
+  writeFileSync(plan, ratedText);
+  fill(join(d, 'plan-ledger.approval.md'));
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+
+  // Gate-backed followsOf & routeDue respect trusted gatesConfig
+  const loaded = loadGatesConfig(repo, {kitRoot});
+  const fol = followsOf(ratedText, false, false, loaded.config);
+  assert.ok(fol.gates && fol.gates.byGate[3].mode === 'required');
+  assert.equal(routeDue({id: 'plan-review', steps: []}, {name: 'passed', decided: []}, fol, loaded.config), true);
+
+  // Valid trusted policy change on main invalidates prior --check
+  writeFileSync(gatesPath, orig.replace(/in_context_max_lines:\s*\d+/, 'in_context_max_lines: 60'));
+  git(repo, 'add', 'govkit/config/gates.yaml');
+  git(repo, 'commit', '-m', 'update trusted gates policy');
+  refused('changed-since-check', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}), 'stop');
+
+  // Re-check and approve under new policy
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+
+  // Manual rating lowering without govkit level is refused on route
+  start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  writeFileSync(plan, read(plan).replace(/^Risk:.*$/m, 'Risk: low: tampered'));
+  refused('rating-lowered', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
 }));

@@ -10,6 +10,7 @@ import {heldLine} from './level-core.mjs';
 import {standingLine} from './models-core.mjs';
 import {BLOCKED_TARGET, FINDINGS_TARGET} from './framework-core.mjs';
 import {didYouMean} from './suggest.mjs';
+import {evaluateGates} from './gates-core.mjs';
 
 // One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
 export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;
@@ -138,38 +139,39 @@ const runLine = (to, t) => `Run: govkit start ${to} ${t.name}`;
 // A step that is not due for this work (its `When:` does not hold for the plan's ratings, `fol`) does not stop it: simple work's yes was given at the plan.
 const ownerRoutes = (a, fol) => a.routes.filter(r => r.decided.some(d => { const s = a.steps.find(x => x.label === d.label); return String(s?.stop ?? '').trim() && (!fol?.rated || isDue(s.when?.trim(), fol.holds)); })).map(r => r.name);
 
-export function nextDecision({doc, t, stage, last = null, rec = null, inPlace = false, heldMark = null, folder = '', reviewed = false, again = '', unapproved = false, itemYes = false, held = null}) {
+export function nextDecision({doc, t, stage, last = null, rec = null, inPlace = false, heldMark = null, folder = '', reviewed = false, again = '', unapproved = false, itemYes = false, held = null, gatesConfig = null, gateSnapshot = null, openFindings = false}) {
   const ids = doc.actions.map(a => a.id).filter(i => i !== 'worker');
+  const gates = gatesConfig && gateSnapshot ? evaluateGates(gateSnapshot, gatesConfig) : null;
   if (stage === 'meaning') {
     // The place is made and the plan not approved: nothing is committed on the branch, so the routes taken so far are on the records branch.
-    return {action: 'planning', last: rec, stage, why: `${t.label} is at meaning, not approved (${CHANGE_PREFIX}${t.name}, nothing committed on it yet)${rec ? `; the last route was ${rec.action}: ${rec.route}, on the records branch` : ''}.${inPlace ? ` It is done in place: the session that took it makes the edit in ${folder}, then closes it: govkit route planning ${t.name} "${DONE_IN_PLACE}".` : ''}`};
+    return {action: 'planning', last: rec, stage, ...(gates ? {gates} : {}), why: `${t.label} is at meaning, not approved (${CHANGE_PREFIX}${t.name}, nothing committed on it yet)${rec ? `; the last route was ${rec.action}: ${rec.route}, on the records branch` : ''}.${inPlace ? ` It is done in place: the session that took it makes the edit in ${folder}, then closes it: govkit route planning ${t.name} "${DONE_IN_PLACE}".` : ''}`};
   }
   if (!last) {
-    if (stage === 'open') return {action: 'planning', last, why: 'no route has been committed for the plan yet.'};
+    if (stage === 'open') return {action: 'planning', last, ...(gates ? {gates} : {}), why: 'no route has been committed for the plan yet.'};
     // Work done in place whose yes was recorded on a route that holds it: the mark stands, and the edit is next, with no second ask.
-    return {action: 'planning', last: rec, stage: 'intent', why: (rec ? `no change is open for ${t.label}; the last route was ${rec.action}: ${rec.route}, on the records branch.` : `no route has been committed for ${t.label}, and no change is open for it.`)
+    return {action: 'planning', last: rec, stage: 'intent', ...(gates ? {gates} : {}), why: (rec ? `no change is open for ${t.label}; the last route was ${rec.action}: ${rec.route}, on the records branch.` : `no route has been committed for ${t.label}, and no change is open for it.`)
       + (heldMark ? ` It is marked as done in place and the owner's yes to what is wanted is recorded ("${heldMark.words}"): no new ask and no plan. Unless the owner said to hold it, open the change for the edit (${inPlaceOpen(t, heldMark.items)}), make the edit in the folder that names, then close it: govkit route planning ${t.name} "${DONE_IN_PLACE}".` : '')};
   }
   const via = `the last route was ${last.action}: ${last.route}, which goes to ${last.to}.`;
-  if (last.route === 'findings' || last.route === 'blocked') return {action: 'planning', last, why: via};
+  if (openFindings || last.route === 'findings' || last.route === 'blocked') return {action: 'planning', last, ...(gates ? {gates} : {}), why: openFindings ? `${via} An open finding must be settled in planning.` : via};
   const unapprovedWhyHere = () => itemYes
     ? `${via} The work left the simple path and its plan was reviewed; the owner's yes to what is wanted is not an approval of the plan, so the reviewed plan is put to the owner next (planning), before more is built: ${planYesLine(t)}.`
     : `${via} The plan was reviewed before the owner was asked, and they have not approved it yet, so the reviewed plan is put to the owner next (planning), before anything is built: ${planYesLine(t)}.`;
   // A rating raised after the plan was written, or the plan checked again for a raise of openness: work that is not on the simple path and has no passed plan review goes to the plan review first.
   if (stage === 'open' && ['execute', 'delivery-review', 'completion'].includes(last.to)) {
-    if (!reviewed) return {action: 'plan-review', last, why: `${via} A rating was raised after the plan was written, so the work is off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built; the owner is to be told now and accepts at the end.`};
-    if (again) return {action: 'plan-review', last, why: `${via} ${again}: the plan review is next.`};
-    if (unapproved) return {action: 'planning', last, why: unapprovedWhyHere()};
+    if (!reviewed || gates?.byGate?.[3]?.status === 'fail') return {action: 'plan-review', last, ...(gates ? {gates} : {}), why: `${via} A rating was raised after the plan was written, so the work is off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built; the owner is to be told now and accepts at the end.`};
+    if (again) return {action: 'plan-review', last, ...(gates ? {gates} : {}), why: `${via} ${again}: the plan review is next.`};
+    if (unapproved || gates?.byGate?.[4]?.status === 'fail') return {action: 'planning', last, ...(gates ? {gates} : {}), why: unapprovedWhyHere()};
   }
   // A review that passed a plan the owner has not approved, or a correction of it, goes to planning, which puts the reviewed plan to them.
-  if (stage === 'open' && last.to === 'planning' && unapproved && reviewed) return {action: 'planning', last, why: unapprovedWhyHere()};
+  if (stage === 'open' && last.to === 'planning' && (unapproved || gates?.byGate?.[4]?.status === 'fail') && reviewed) return {action: 'planning', last, ...(gates ? {gates} : {}), why: unapprovedWhyHere()};
   if (ids.includes(last.to)) {
     // Approved work the owner holds waits at the build: the plan is still written and reviewed, and `held` is the next, in a shape of its own.
     const heldNow = last.to === 'execute' && stage === 'open' ? held : null;
-    if (heldNow?.state === 'held') return {action: null, held: heldNow, last, why: heldLine(t, heldNow)};
-    return {action: last.to, last, why: via};
+    if (heldNow?.state === 'held') return {action: null, held: heldNow, last, ...(gates ? {gates} : {}), why: heldLine(t, heldNow)};
+    return {action: last.to, last, ...(gates ? {gates} : {}), why: via};
   }
-  return {action: null, last, ended: last.route, why: via};
+  return {action: null, last, ended: last.route, ...(gates ? {gates} : {}), why: via};
 }
 
 // ---- the drafts a card asks for: [{file, id, entry, whens}], one per ledger entry kind. The plan's ledger is drafted only
@@ -219,7 +221,18 @@ export function nextUnit(tasks) {
 // What follows from a plan's ratings, for the card and the routes: null for a plan with none (a Review line, or no plan yet), so every step is due.
 // `requirementText`: whether the plan's items hold requirement text (the delivery review's step on scenarios is due for it, on the simple path too).
 // `kitText`: whether the project keeps a size list for its kit text (`kitTextOf(repo)`), which makes the proof of kit text due.
-export const followsOf = (text, requirementText = false, kitText = false) => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows({...p, requirementText, kitText}) : null; };
+export const followsOf = (text, requirementText = false, kitText = false, gatesConfig = null) => {
+  const p = parsePlan(text ?? '');
+  if (!p.ratings?.present) return null;
+  const r = p.ratings;
+  const gateSnapshot = {
+    files: [...new Set((p.tasks ?? []).flatMap(t => t.write ?? []).filter(Boolean))],
+    capabilityDeltas: Boolean(p.items?.length && requirementText),
+    taskCount: (p.tasks ?? []).filter(t => t.n !== null).length,
+    ratings: {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'},
+  };
+  return follows({...p, requirementText, kitText, gateSnapshot}, gatesConfig);
+};
 // The conditions a draft is made under before the change is open: those of the plan draft's ratings once it holds them, else those of the first look; while neither is known,
 // those of work with no ratings (beyond the simple path, as `follows` gives them).
 const lookFollows = (look, kitText = false) => look && FACTORS.every(f => RATINGS.includes(look[f]?.rating)) ? {...follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating, kitText}), source: 'look'} : null;
@@ -240,7 +253,12 @@ export function draftHolds({open = false, started = null, file = '', making = fa
 }
 
 // A route decided only by steps that are not due (their `When:` does not hold) is not offered for that work.
-export const routeDue = (a, r, fol) => !fol?.rated || !r.decided.length || r.name === 'blocked' || r.name === 'findings' || r.decided.some(d => { const s = a.steps.find(x => x.label === d.label); return !s || isDue(s.when?.trim(), fol.holds); });
+export const routeDue = (a, r, fol, gatesConfig = null, gateSnapshot = null) => {
+  if (!fol?.rated || !r.decided.length || r.name === 'blocked' || r.name === 'findings') return true;
+  const effectiveFol = gatesConfig && !fol.gates && gateSnapshot ? {...fol, gates: evaluateGates(gateSnapshot, gatesConfig)} : fol;
+  if (a?.id === 'plan-review' && effectiveFol?.gates?.byGate?.[3]?.mode === 'skipped' && r.name === 'passed') return false;
+  return r.decided.some(d => { const s = a.steps.find(x => x.label === d.label); return !s || isDue(s.when?.trim(), effectiveFol.holds); });
+};
 // The routes of an action as `name → target`, with findings and blocked.
 const routesOf = (a0, fol) => [...a0.routes.filter(r => routeDue(a0, r, fol)).map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])].map(([name, to]) => `${name} → ${to}`).join(' · ');
 
@@ -315,6 +333,7 @@ export function correctedTo({tasks = [], delivered = [], reopened = 0}) {
 // The check gate of an owner-decided route: section digests and checked inputs compared with the stored check.
 export const SECTION_LABELS = {
   intent: '# Intent',
+  ratings: '## Ratings & models',
   'plan.meaning': '# Plan',
   'plan.exceptions': '## Execution exceptions',
   'plan.tasks': '## Tasks',
@@ -325,6 +344,7 @@ export function flatSections(sections) {
   if (sections.plan && typeof sections.plan === 'object') {
     return {
       ...(sections.intent !== undefined ? {intent: sections.intent} : {}),
+      ...(sections.ratings !== undefined ? {ratings: sections.ratings} : {}),
       ...(sections.plan.meaning !== undefined ? {'plan.meaning': sections.plan.meaning} : {}),
       ...(sections.plan.exceptions !== undefined ? {'plan.exceptions': sections.plan.exceptions} : {}),
       ...(sections.plan.tasks !== undefined ? {'plan.tasks': sections.plan.tasks} : {}),
@@ -335,14 +355,19 @@ export function flatSections(sections) {
 }
 export function checkedSectionsFor(sections, keys = []) {
   const flat = flatSections(sections);
-  return Object.fromEntries(keys.filter(k => flat[k] !== undefined).map(k => [k, flat[k]]));
+  const want = keys.includes('intent') && !keys.includes('ratings') && flat.ratings !== undefined ? [...keys, 'ratings'] : keys;
+  return Object.fromEntries(want.filter(k => flat[k] !== undefined).map(k => [k, flat[k]]));
 }
-export function changedDraftKeys({drafts = {}, sections = null, inputs = null, was = null} = {}) {
+export function changedDraftKeys({drafts = {}, sections = null, legacyIntent = null, inputs = null, was = null} = {}) {
   const changed = [];
   if (was?.sections || sections) {
     const nowSec = flatSections(sections), wasSec = flatSections(was?.sections);
     const keys = was?.sections ? Object.keys(wasSec) : Object.keys(nowSec);
-    for (const k of keys) if (nowSec[k] !== wasSec[k]) changed.push(SECTION_LABELS[k] ?? k);
+    for (const k of keys) {
+      if (nowSec[k] === wasSec[k]) continue;
+      if (k === 'intent' && wasSec.ratings === undefined && legacyIntent !== null && legacyIntent === wasSec.intent) continue;
+      changed.push(SECTION_LABELS[k] ?? k);
+    }
   }
   const nowDrafts = inputs ? {...(drafts ?? {}), ...inputs} : (drafts ?? {});
   const wasDrafts = was?.inputs ? {...(was?.drafts ?? {}), ...was.inputs} : (was?.drafts ?? {});
@@ -351,11 +376,13 @@ export function changedDraftKeys({drafts = {}, sections = null, inputs = null, w
   }
   return changed;
 }
-export function routeCheckGate({action, name, t, stopped = false, byItem = false, drafts = null, sections = null, inputs = null, was = null}) {
+export function routeCheckGate({action, name, t, stopped = false, byItem = false, drafts = null, sections = null, legacyIntent = null, inputs = null, policyDigest = null, was = null}) {
   if (!CHECKED_ROUTES.includes(name) || !stopped || byItem) return;
   if (!was || was.group !== checkGroup(name))
     throw refuse('no-check', 'stop', `no check was run for ${name}; run govkit route ${action} ${t.name} "${name}" --check, show the owner what it checked, and ask again.`);
-  const changed = changedDraftKeys({drafts, sections, inputs, was});
+  if (policyDigest && was.policyDigest && policyDigest !== was.policyDigest)
+    throw refuse('changed-since-check', 'stop', `gates policy changed since the check; check again: govkit route ${action} ${t.name} "${name}" --check, and show the owner the changed text.`);
+  const changed = changedDraftKeys({drafts, sections, legacyIntent, inputs, was});
   if (changed.length)
     throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route ${action} ${t.name} "${name}" --check, and show the owner the changed text.`);
 }

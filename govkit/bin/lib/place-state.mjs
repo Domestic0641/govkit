@@ -18,7 +18,8 @@ import {ensureWorkspace, ownSession, operationsOf} from './launch.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {heldBy, remember} from './session.mjs';
 import {checkIntentDrafts, draftText} from './items.mjs';
-import {rated, itemsOf, readyItemChecks, inPlaceOf, lookFollows, draftPlanRefusal, LEDGER_DRAFT} from './action-core.mjs';
+import {rated, itemsOf, readyItemChecks, inPlaceOf, draftPlanRefusal, LEDGER_DRAFT} from './action-core.mjs';
+import {loadGatesConfig} from './gates-config.mjs';
 import {checkDiverged, configOf, trailersWhere, acceptedCompletionOf, hasAcceptedCompletion} from './plan-state.mjs';
 import {requirementChanges} from './complete-core.mjs';
 import {ID as HAND_ID} from './hand-core.mjs';
@@ -238,12 +239,19 @@ function draftPlanRun(ctx, opts) {
   const locator = `Complete criteria: the item texts and the requirements at each recorded base (${bases}); ${missingBaseline.length ? `the baseline is missing, so ${missingBaseline[0].replace(/^How each scenario is shown: /, '')}` : 'only added, changed and removed scenarios are listed above, and the inputs list every criterion.'}`;
   const asked = rated(started) ? phaseOneRatingsOf(started) : null;
   const modelsLine = asked ? Object.entries(resolveModels({kitRoot, repo, env: env ?? {}, ratings: asked})).map(([role, r]) => `${role}=${r.profile ?? r.model}`).join(', ') : '';
-  const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating, kitText: kitTextOf(repo)}).holds : null;
+  const gatesConfig = asked ? loadGatesConfig(repo, {kitRoot}).config : null;
+  const capabilityDeltas = wanted.flatMap(id => (parsed[id]?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+  const gateSnapshot = asked ? {files: [], capabilityDeltas, taskCount: Math.max(1, wanted.length), verify: 'command',
+    ratings: {risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating}} : null;
+  const fol = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating, kitText: kitTextOf(repo), gateSnapshot}, gatesConfig) : null;
+  const holds = fol ? fol.holds : null;
   const intentBody = intentDraft(templateOf(kitRoot, 'plan', 'intent'), {ids: wanted, parsed, asked, modelsLine});
   const meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds)
     .replace(/^\|.*<scenario>.*\|[ \t]*$/m, '| <item id> | <requirement name> | <scenario name> | <what the owner will see> |  |');
-  // The tasks part holds the blocks its template makes due, by the conditions the template carries.
-  const simpleWork = lookFollows(asked)?.path === 'simple', tasksTemplate = ((x) => simpleWork ? x.replace(/^Where: <.*>$/m, 'Where: a worker') : x)(dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds));
+  // The tasks part holds the blocks its template makes due, by the gate-driven execution mode and template conditions.
+  const execMode = fol?.gates?.byGate?.[5]?.mode ?? null;
+  const whereDefault = asked?.risk?.rating === 'low' && asked?.openness?.rating === 'low' && (execMode === 'worker' || execMode === 'loop') ? 'Where: a worker' : null;
+  const tasksTemplate = (x => whereDefault ? x.replace(/^Where: <.*>$/m, whereDefault) : x)(dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds));
   const shared = sharedGuidance([]).map(l => `> ${l}`).join('\n');
   const text = `${intentBody.trimEnd()}\n\n${shared}\n${meaningDraft(meaningTemplate, wanted, authored, {locator}).trimEnd()}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`).trimEnd()}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
@@ -251,7 +259,7 @@ function draftPlanRun(ctx, opts) {
   writeFileSync(approvalPath, approval);
   updateStart(dir, cur => { const o = cur ?? started; return {...o, items: wanted, drafts: {...(o.drafts ?? {}), 'change.md': {path, sha1: sha1(text)}, 'plan-ledger.approval.md': {path: approvalPath, sha1: sha1(approval)}}}; });
   const enteringPhaseTwo = stage === 'intent' && !started.items?.length && !canStartPlanner(ctx.launcher) && wanted.every(id => !(id in intent.overlay));
-  const card = enteringPhaseTwo ? `\n${phaseCard(load(kitRoot), kitRoot, {phase: 2, way: lookFollows(asked).way})}` : '';
+  const card = enteringPhaseTwo ? `\n${phaseCard(load(kitRoot), kitRoot, {phase: 2, way: fol.way})}` : '';
   return {output: `draft: ${path}\nitems: ${wanted.join(', ')}\n${stageOf(repo, t) === 'meaning' ? `The plan's Meaning is written here, in the change's folder; nothing is committed on ${CHANGE_PREFIX}${t.name} until the owner says yes.` : "The plan's Meaning is written here; no branch or worktree exists until the owner says yes."} Check it: govkit route planning ${t.name} "plan written" --check\n${card}`, path};
 }
 

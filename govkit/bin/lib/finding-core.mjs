@@ -18,28 +18,38 @@ export function findingsOf(parseLedger, text, label = null) {
 // a new round. Any non-evidence entry breaks the run. The count restarts at an approval, an owner-answer or a completion entry holding the
 // owner's words. A ledger that cannot be parsed throws, so that a count never falls to zero by mistake.
 const RESTARTS = ['approval', 'owner-answer', 'completion'];
-export function roundsSince(parseLedger, text) {
+const cycleOf = (kind, action) => kind === 'plan-review' ? 'plan-review' : kind === 'delivery-review' ? 'delivery-review' : (kind === 'evidence' || action === 'execute') ? 'execution' : 'other';
+export function roundsSince(parseLedger, text, cycle = null) {
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
   const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
   const attemptOf = e => ({task: get(e, 'task'), base: get(e, 'base'), summary: get(e, 'summary')});
   const sameAttempt = (a, b) => a.task === b.task && a.base === b.base && a.summary === b.summary;
-  let entries = [], last = null, lastRoute = null, seen = new Map();
-  const startRound = n => { entries.push(n); seen = new Map(); };
+  const byCycle = {'plan-review': [], 'delivery-review': [], execution: [], other: []}, entryCycle = new Map();
+  let last = null, lastRoute = null, lastCycle = null, seen = new Map();
+  const resetAll = () => { for (const k of Object.keys(byCycle)) byCycle[k] = []; last = null; lastRoute = null; seen = new Map(); };
   ledger.entries.forEach((e, k) => {
-    const authority = get(e, 'authority'), kind = get(e, 'kind'), route = get(e, 'route');
-    // An owner-answer entry that answers no round (the owner's words on a route that needed none) does not restart the count.
-    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; lastRoute = null; seen = new Map(); }
-    else if (['findings', 'blocked'].includes(route)) {
-      const n = e.number ?? k + 1, a = attemptOf(e);
-      if (kind !== 'evidence' || last !== 'evidence' || lastRoute !== route) startRound(n);
+    const authority = get(e, 'authority'), kind = get(e, 'kind'), action = get(e, 'action'), route = get(e, 'route'), n = e.number ?? k + 1;
+    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) {
+      if (kind !== 'owner-answer') resetAll();
+      else {
+        const cited = [...e.body.matchAll(/^- entry (\d+)/gm)].map(m => Number(m[1]));
+        const cycles = new Set(cited.map(id => entryCycle.get(id)).filter(Boolean));
+        if (!cycles.size) resetAll(); else for (const c of cycles) byCycle[c] = [];
+        last = null; lastRoute = null; seen = new Map();
+      }
+    } else if (['findings', 'blocked'].includes(route)) {
+      const c = cycleOf(kind, action), a = attemptOf(e);
+      entryCycle.set(n, c); lastCycle = c;
+      const startRound = () => { byCycle[c].push(n); seen = new Map(); };
+      if (kind !== 'evidence' || last !== 'evidence' || lastRoute !== route) startRound();
       else if (!seen.has(a.task) || sameAttempt(seen.get(a.task), a)) { if (!seen.has(a.task)) seen.set(a.task, a); }
-      else startRound(n);
-      seen.set(a.task, a);
-      last = kind; lastRoute = route;
+      else startRound();
+      seen.set(a.task, a); last = kind; lastRoute = route;
     } else { last = null; lastRoute = null; seen = new Map(); }
   });
-  return {count: entries.length, entries};
+  const picked = cycle && cycle !== 'latest' ? (byCycle[cycle] ?? []) : (lastCycle ? byCycle[lastCycle] : []);
+  return {count: picked.length, entries: picked};
 }
 // The `touches` classification of a finding: its delimited `· touches: <meaning|tasks|delivery>` field only, never the claim, reason or
 // evidence prose. A settlement that the reviewer classified differently carries `· touches: <the planner's> (the reviewer said <theirs>)`.

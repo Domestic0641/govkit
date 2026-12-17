@@ -19,10 +19,12 @@ const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, it
 import {stageOf, targetOf} from '../../govkit/bin/lib/target.mjs';
 import {list as findingList} from '../../govkit/bin/lib/finding.mjs';
 import {deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
-import {level} from '../../govkit/bin/lib/level.mjs';
+import {level, hold} from '../../govkit/bin/lib/level.mjs';
 import {recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
+import {follows} from '../../govkit/bin/lib/plan.mjs';
+import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -577,7 +579,7 @@ test('simple work: the check requires the tasks, with no fingerprint of the whol
   const dir = begin(repo);
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   const file = planPath(dir);
-  assert.ok(!/## (Executive summary|Simpler alternatives|Tests|Documentation)/.test(read(file)), 'a simple plan draft holds no Meaning sections, no Tests and no Documentation');
+  assert.ok(/## (Executive summary|Simpler alternatives)/.test(read(file)), 'a low-rated item with a capability delta triggers the protected floor and drafts full Meaning sections');
   // the template's tasks are not written: the check before the ask refuses
   refused('plan-invalid', () => route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}));
   rmSync(join(dir, 'change.md'), {force: true});
@@ -705,3 +707,33 @@ test('pure: openPlanDraft refuses a missing draft and wrong items, and returns t
   assert.doesNotThrow(() => openCheckGate({t: T6, itemYes: {words: 'yes'}, startedCheck: null, changed: ['plan.md']}));
   assert.doesNotThrow(() => openCheckGate({t: T6, reviewFirst: true, startedCheck: null, changed: ['plan.md']}));
 });
+
+test('Gate 7 auto-merge vs owner-accept routing and hold preservation', () => inRepo(repo => {
+  const loaded = loadGatesConfig(repo, {kitRoot: join(process.cwd(), 'govkit')});
+  const baseGateSnapshot = {
+    files: ['search.txt'], taskCount: 1, verify: 'command', capabilityDeltas: [],
+    sections: ['intent', 'plan.meaning', 'plan.tasks', 'delivery'],
+    records: {changeArtifact: true, planReview: true, planApproval: true, ownerApprovalForProtected: true},
+    policyDigest: loaded.digest, projectCheck: {status: 'passed'}, taskProofs: [{task: 1, status: 'passed'}],
+  };
+  const auto = follows({
+    ratings: {present: true, risk: {rating: 'low'}, openness: {rating: 'low'}, reach: {rating: 'low'}, path: {}},
+    gateSnapshot: {...baseGateSnapshot, ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+  }, loaded.config);
+  assert.equal(auto.path, 'simple');
+  assert.equal(auto.gates.byGate[7].mode, 'auto-merge');
+
+  const ownerAcceptReach = follows({
+    ratings: {present: true, risk: {rating: 'low'}, openness: {rating: 'low'}, reach: {rating: 'middle'}, path: {}},
+    gateSnapshot: {...baseGateSnapshot, ratings: {risk: 'low', openness: 'low', reach: 'middle'}},
+  }, loaded.config);
+  assert.equal(ownerAcceptReach.path, 'beyond');
+  assert.equal(ownerAcceptReach.gates.byGate[7].mode, 'owner-accept');
+
+  const wt = planned(repo);
+  passReview(wt);
+  hold(ctx(wt), {name: 'p1', owner: 'pause for check'});
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /hold|held/i);
+  hold(ctx(wt), {name: 'p1', go: true, owner: 'resume work'});
+  assert.equal(next(ctx(wt), {name: 'p1'}).action, 'execute');
+}));

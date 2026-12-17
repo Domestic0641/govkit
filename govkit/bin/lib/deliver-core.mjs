@@ -1,5 +1,6 @@
 // Pure delivery decisions and text composition from deliver.mjs. No I/O imports.
 import {VERSION as INPUT_VERSION} from './verification-core.mjs';
+import {evaluateGates} from './gates-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {parseDeclaration, dispositionLine} from './action-core.mjs';
 import {findingsOf as coreFindingsOf, touchesOf} from './finding-core.mjs';
@@ -107,9 +108,10 @@ const VERDICTS_LINE = /^- Verdicts: (.*)$/m;
 function inputsOfMech(mech) {
   const m = INPUTS_LINE.exec(mech ?? '');
   if (!m) return null;
+  const policy = /· policy (sha256:[0-9a-f]{64})/.exec(m[3])?.[1] ?? null;
   const proofs = {};
   for (const x of m[3].matchAll(/· proof (\d+) ([0-9a-f]{64})/g)) proofs[Number(x[1])] = x[2];
-  return {version: Number(m[1]), project: m[2], proofs};
+  return {version: Number(m[1]), project: m[2], ...(policy ? {policyDigest: policy} : {}), proofs};
 }
 export function verdictsOfMech(mech) {
   const m = VERDICTS_LINE.exec(mech ?? '');
@@ -252,7 +254,7 @@ export function mechanicalCheck({reuse = null, files = [], size = {add: 0, del: 
     `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${project}`,
     ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed, and a follow-up is offered`] : []),
     ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
-    `- Inputs: version ${inputs.version} · project ${inputs.project}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
+    `- Inputs: version ${inputs.version} · project ${inputs.project}${inputs.policyDigest ? ` · policy ${inputs.policyDigest}` : ''}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
     `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
     `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
@@ -280,8 +282,9 @@ export const fillDelivery = (raw, dc) => !dc ? raw : raw
   .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`)
   .replace(/(^## Findings\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => dc.openLines?.length ? `${head}${body.replace(/\n+$/, '')}\n${dc.openLines.join('\n')}\n` : all);
 
-// Two input records are the same result's only when the version, the project and every proof agree.
+// Two input records are the same result's only when the version, the project, the policy digest and every proof agree.
 export const sameInputs = (was, now) => !!was && !!now && was.version === now.version && was.project === now.project
+  && (was.policyDigest ?? null) === (now.policyDigest ?? null)
   && JSON.stringify(was.proofs ?? {}) === JSON.stringify(now.proofs ?? {});
 // A recorded result's project-check component, when it is typed, full-candidate coverage for `expected`.
 // `expected` is the projectInputs record computed from the actual candidate and effective trusted settings.
@@ -292,6 +295,7 @@ export function projectCoverage(pass, expected, {allowNone = false} = {}) {
   if (!pass || typeof pass !== 'object' || !got || typeof got !== 'object' || !want || typeof want !== 'object') return null;
   if (got.version !== INPUT_VERSION || want.version !== INPUT_VERSION) return null;
   if (typeof got.project !== 'string' || typeof want.id !== 'string' || got.project !== want.id) return null;
+  if (want.policyDigest && (got.policyDigest ?? null) !== want.policyDigest) return null;
   const allowed = allowNone ? ['passed', 'none declared'] : ['passed'];
   const verdict = pass.verdicts?.project, state = pass.state;
   if (!allowed.includes(verdict) || state !== verdict) return null;
@@ -313,24 +317,64 @@ export function correctedTasks(es) {
 // than half of the delivered lines: then it is a first review again.
 // Work done in place has no delivery review (`{none: true}`): its plan's Path line marks it and no task was carried out under it. A task the planning session
 // carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
-// The delivery reviewer choice from plain facts: no repo or git read lives here. `current` says whether `dc` is the
-// completed check for this code; `since` and `moved` describe what changed after an independent delivery review.
-export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, was = null, since = null, moved = 0, over = FRESH_OVER_LINES} = {}) {
-  if (plan?.ratings?.present && follows(plan).way === 'in-place' && !es.some(e => hv(e, 'kind') === 'evidence')) return {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'};
+// The delivery reviewer choice from plain facts and Gate 5/6 verdicts against trusted gates.yaml:
+// {missing} when no check is current, else {fresh, mode, ...} where mode is 'isolated', 'same-context', or 'none'.
+export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null} = {}) {
   if (!current) return {missing: true, ...(wait ? {wait} : {})};
   if (since) {
     const how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
-    return moved * 2 > lines ? {fresh: true, why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
+    return moved * 2 > lines ? {fresh: true, mode: 'isolated', why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, mode: 'same-context', recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
   }
-  const evidence = es.filter(e => hv(e, 'kind') === 'evidence'), own = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].filter(n => /^this session\b/i.test(hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')));
-  const high = plan?.ratings?.present && follows(plan).freshDelivery ? plan.ratings.risk : null;
-  const asks = [high ? `the work's risk is rated high${high.reason ? ` (${high.reason})` : ''}` : null, own.length ? `the planning session carried out ${own.length === 1 ? 'task' : 'tasks'} ${own.join(', ')} itself (the evidence says "this session")` : null,
-    dc?.flags?.length ? `the mechanical check flagged: ${dc.flags.join('; ')}` : null, lines > over ? `the change is large: ${lines} changed lines, over the ${over} that review.fresh_delivery_over_lines allows` : null].filter(Boolean);
-  return asks.length ? {fresh: true, why: asks.join('; and ')} : {fresh: false};
+  if (!gatesConfig) throw new Error(`freshDecision(${name || 'unknown'}): gatesConfig is required`);
+  const tasks = (plan?.tasks ?? []).filter(t => t.n !== null);
+  const planFiles = [...new Set(tasks.flatMap(t => assignmentOf(t, {actions: t.actions}).write ?? []).filter(Boolean))];
+  const touchedFiles = files && files.length ? [...new Set([...files, ...planFiles])] : planFiles;
+  const count = Number.isInteger(fileCount) ? Math.max(fileCount, files?.length ?? 0) : touchedFiles.length;
+  const r = plan?.ratings ?? {};
+  const levelRisk = plan?.review?.level === 'challenge' ? 'high' : plan?.review?.level === 'review' ? 'middle' : 'low';
+  const ratings = plan?.ratings?.present
+    ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'}
+    : {risk: levelRisk, openness: plan?.review?.level === 'challenge' ? 'high' : 'low', reach: 'low'};
+  const verify = tasks.length === 1 ? assignmentOf(tasks[0], {actions: tasks[0].actions}).verify : (tasks.some(t => assignmentOf(t, {actions: t.actions}).verify !== 'command') ? 'observation' : 'command');
+  const verdicts = dc?.verdicts;
+  const projStatus = verdicts ? (['passed', 'none declared'].includes(verdicts.project) ? 'passed' : verdicts.project ?? 'missing') : (dc?.state && dc.state !== 'passed' ? dc.state : 'passed');
+  const taskProofs = verdicts ? Object.entries(verdicts.tasks ?? {}).map(([task, status]) => ({task: Number(task), status})) : (tasks.length ? tasks : [{n: 1}]).map(t => ({task: t.n, status: projStatus}));
+  const evidence = es.filter(e => hv(e, 'kind') === 'evidence');
+  const workers = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].map(n => hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')).filter(Boolean);
+  const hasThisSession = workers.some(w => /^this session\b|^in-context\b/i.test(w));
+  const hasWorker = workers.some(w => !/^this session\b|^in-context\b/i.test(w));
+  const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
+  const gates = evaluateGates({
+    files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, ratings, verify, mixedAuthorship: mixed,
+    capabilityDeltas: Array.isArray(capabilityDeltas) ? capabilityDeltas : [],
+    sections: ['intent', 'plan.meaning', 'plan.tasks', 'delivery'],
+    records: {changeArtifact: true, planReview: true, planApproval: true, ownerApprovalForProtected: true},
+    policyDigest: policyDigest ?? dc?.inputs?.policyDigest ?? 'policy',
+    priorPolicyDigest: dc?.inputs?.policyDigest ?? null,
+    reusedProofs: Boolean(dc?.reused),
+    projectCheck: {status: projStatus},
+    taskProofs,
+    scenarios: [],
+  }, gatesConfig);
+  const g5 = gates.byGate[5], g6 = gates.byGate[6];
+  const asks = [];
+  if (gates.ratchet.risk === 'high') asks.push(`the work's risk is rated high${r.risk?.reason ? ` (${r.risk.reason})` : ''}`);
+  if (gates.protectedSurface.protected) asks.push(`protected surface touched (${gates.protectedSurface.reasons.join('; ')})`);
+  if (g6.status === 'fail') asks.push(`Gate 6 failed (${g6.reasons.join('; ')})`);
+  if (dc?.flags?.length) asks.push(`the mechanical check flagged: ${dc.flags.join('; ')}`);
+  if (mixed) asks.push('mixed authorship across in-context and worker execution');
+  const maxFiles = gatesConfig.thresholds?.localized?.maxFiles ?? 5;
+  if (g5.mode === 'in-context' && !hasWorker) {
+    if (g5.isolated && !gates.protectedSurface.protected && !mixed) asks.push(`in-context diff exceeds isolation bounds (${lines} lines, ${count} files)`);
+    return asks.length ? {fresh: true, mode: 'isolated', why: asks.join('; and '), gates}
+      : {fresh: false, none: true, mode: 'none', why: 'clean small in-context change passes Gate 6: no delivery review is needed', gates};
+  }
+  if (lines > 150 || count > maxFiles) asks.push(`the change exceeds same-context review bounds (${lines} lines, ${count} files, limit 150L/${maxFiles}F)`);
+  return asks.length ? {fresh: true, mode: 'isolated', why: asks.join('; and '), gates} : {fresh: false, mode: 'same-context', gates};
 }
 // The one line the start of a delivery review gives: who reviews, and what to do.
 export function whoReviews(repo, name, need) {
-  if (need.none) return `Who reviews: nobody: ${need.why}; it is closed by the route done in place.`;
+  if (need.none) return `Who reviews: nobody: ${need.why}.`;
   if (need.missing) return need.wait
     ? `Who reviews: nobody chosen yet: ${need.wait}, so its result is not available; the reviewer is chosen from it when it ends (govkit next ${name} --timed). No reviewer is handed from a check with no result.`
     : `Who reviews: not known until the mechanical check is made for this commit: govkit deliver-check ${name}.`;

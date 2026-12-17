@@ -50,7 +50,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.deepEqual(templates(p), []);
   assert.ok(p.includes('QUESTION-TWO') && !p.includes('QUESTION-ONE'));
   assert.ok(!p.includes('## Why') && !p.includes('governance-ledger'), 'nothing of the other drafts');
-  assert.ok(p.includes('## Rule `research` · Research') && p.includes('## Rule `findings` · Findings') && !p.includes('govkit rule'), 'a worker gets its rules whole: it cannot run a command to read one');
+  assert.ok(p.includes('## Rule `research` · Research') && p.includes('## Rule `findings` · Findings') && p.includes('## Rule `follow-ups` · Follow-ups') && !p.includes('## Not included here'), 'a worker gets its rules whole: it cannot run a command to read one');
   assert.match(p, /^# Inputs\n\n- Target: plan p1\n- Unit: research 2\n/);
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing in the change worktree.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
@@ -851,6 +851,8 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
   const noBlock = text.replace(/### 1\. [^\n]*/, '### One');
   assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
+  const localText = text.replace('Where: a worker', 'Where: here: small local edit');
+  assert.throws(() => tasksPacket({text: localText, plan: parsePlan(localText), tasks: [1], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('planner-only ('));
 });
 
 test('pure loop packet and inputs: minimal eligible packet, bounded previous attempt, and delivery correction lines over plain data', () => {

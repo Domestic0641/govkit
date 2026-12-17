@@ -5,7 +5,9 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {load, check, parse, serialize, stepLines} from '../../govkit/bin/lib/framework.mjs';
+import {execFileSync} from 'node:child_process';
+import {assemble, inspectFramework, load, check, parse, serialize, stepLines} from '../../govkit/bin/lib/framework.mjs';
+import {renderStatic} from '../../govkit/bin/lib/render.mjs';
 import {templateConditionProblems} from '../../govkit/bin/lib/records.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -19,10 +21,10 @@ test('the kit loads whole and passes the schema checks', () => {
   const doc = load(kit);
   assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'worker']);
   const planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 21);
-  // The last steps are each way's own: simple work's tasks, the ask on the Meaning and its tasks (a design choice), the tasks written for review and the ask on the reviewed plan (none).
-  assert.deepEqual(planning.steps.slice(-6).map(s => [s.label, s.when]), [['write-simple-tasks', 'simple'], ['write-meaning', 'ask-first'], ['approve-meaning', 'ask-first'], ['write-tasks', 'ask-first'], ['write-tasks-for-review', 'review-first'], ['approve-reviewed-plan', 'review-first']]);
-  for (const l of ['write-simple-tasks', 'write-tasks', 'write-tasks-for-review']) assert.deepEqual(planning.steps.find(s => s.label === l).produces, [{id: 'plan', entry: 'tasks'}], l);
+  assert.equal(planning.steps.length, 15);
+  // Expanded View steps follow Intent View: findings settlement (when findings), plan development, gate advance, and conditional Gate 4 approval.
+  assert.deepEqual(planning.steps.slice(-4).map(s => [s.label, s.when]), [['settle-findings', 'findings'], ['develop-plan', ''], ['advance-plan', ''], ['approve-plan', '']]);
+  assert.deepEqual(planning.steps.find(s => s.label === 'develop-plan').produces, [{id: 'plan', entry: 'meaning'}, {id: 'plan', entry: 'tasks'}]);
   assert.equal(planning.routes.find(r => r.name === 'done in place').kind, 'end');
   assert.equal(planning.routes.find(r => r.name === 'withdrawn').kind, 'end');
   assert.equal(planning.routes.find(r => r.name === 'intent approved').kind, 'end');
@@ -30,6 +32,25 @@ test('the kit loads whole and passes the schema checks', () => {
   assert.equal(doc.rules.find(r => r.id === 'always').fields.Applies, 'always');
   assert.deepEqual(doc.information.find(r => r.id === 'plan-ledger').entries.map(e => e.name), ['approval', 'plan-review', 'evidence', 'delivery-review', 'owner-answer', 'completion']);
   assert.deepEqual(check(doc), []);
+});
+
+test('review and completion cards align with mechanical gates without retired simple-path steps', () => {
+  const doc = load(kit);
+  const completion = doc.actions.find(a => a.id === 'completion');
+  assert.deepEqual(completion.steps.map(s => [s.label, s.when]), [
+    ['read-evidence', ''], ['accept', ''], ['record-answer', ''], ['apply-delivered', ''],
+  ]);
+  assert.ok(!completion.routes.find(r => r.name === 'accepted').decided.some(d => d.label === 'merge-on-yes'));
+  const delivery = doc.actions.find(a => a.id === 'delivery-review');
+  assert.equal(delivery.steps.find(s => s.label === 'stays-within-plan').when, '');
+  assert.equal(delivery.steps.find(s => s.label === 'criteria-shown').when, '');
+  const planReview = doc.actions.find(a => a.id === 'plan-review');
+  assert.equal(planReview.steps.find(s => s.label === 'level-right').type, 'review');
+  assert.ok(planReview.records[0].steps.includes('level-right'));
+  const staticBlock = renderStatic(doc);
+  assert.ok(!staticBlock.includes('**Done in place:**'));
+  assert.ok(!staticBlock.includes('**Beyond simple with a choice:**'));
+  assert.ok(!staticBlock.includes('**Beyond simple without a choice:**'));
 });
 
 test('a card that cites a rule the kit does not have is reported', () => {
@@ -93,4 +114,21 @@ test('phase tags round-trip as schema metadata but do not print on a card', () =
   }
   assert.ok(check(tagged('3')).some(e => /execute: step `read-tasks` has Phase: 3/.test(e)));
   assert.ok(check(tagged('')).some(e => /execute: step `read-tasks` has Phase:/.test(e)));
+});
+
+test('framework assemble and CLI inspect render # Gates with policy source and support slices', () => {
+  const full = assemble(kit);
+  assert.match(full, /^# Gates$/m);
+  assert.match(full, /\*\*Policy source:\*\*\ngoverning-kit/);
+  assert.match(full, /## gate-0 · Gate 0:/);
+  assert.match(full, /## gate-7 · Gate 7:/);
+  assert.match(full, /Required sections:/);
+  assert.match(full, /Required records:/);
+  assert.deepEqual(check(load(kit)), []);
+  for (const [slice, heading] of [['gates', '# Gates'], ['cards', '# Actions'], ['rules', '# Rules'], ['records', '# Information'], ['profiles', '# Profiles']]) {
+    assert.match(inspectFramework(kit, {slice}), new RegExp(`^${heading}$`, 'm'));
+  }
+  const cliOut = execFileSync(process.execPath, [join(kit, 'bin/govkit.mjs'), 'framework', 'gates'], {encoding: 'utf8'});
+  assert.match(cliOut, /^# Gates$/m);
+  assert.match(cliOut, /Gate 7: completion-and-merge/);
 });

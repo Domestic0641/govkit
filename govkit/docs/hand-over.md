@@ -24,12 +24,10 @@ Status: approved by the owner on 2026-12-04; built (step 7f).
    estimated time should be realistic and based on evidence").
 6. A change has one place and one owning session (the wanted item
    `work-has-one-place-and-owner`, 2026-12-08). The intake session takes
-   the request and shows the item. At the owner's yes to what is wanted,
-   the kit starts a planner in the change's own workspace, to own the change
-   to its end ("The planner of a change", below). Simple work stayed with
-   the main session at first; the wanted item
-   `simple-work-approved-by-its-item` (2026-12-08) gave it a planner too,
-   and left with the main session only work done in place, which has none.
+   the request and shows `# Intent` (`Intent View`) for Gate 0 approval. At
+   Gate 0 approval, the kit starts a planner in the change's own workspace
+   with `Expanded View` (unlocking `# Plan` and execution-prep instructions
+   with `# Intent` locked by default) to own the change to its end.
 
 ## What the old kit had
 
@@ -127,12 +125,11 @@ spoke of items and capabilities); the title is the plan's name. `govkit
 start` makes none. The plan's one workspace is made with the change's place
 (its branch and its folder), on that folder, found by its folder and title
 before any is made, and every later `govkit hand` starts its session there.
-The place is made at the owner's yes to what is wanted, so that the planner
-can be started in it ("The planner of a change"), and for work done in
-place, so that the main session has a branch to make its edit on. Where the
-place could not be made then, `govkit open` makes it at the yes to the
-plan. Look for Phase 1 research in the primary checkout, even when the
-request comes from a finished change's workspace.
+The place is made at Gate 0 approval, so that the planner can be started in it
+with `Expanded View` ("The planner of a change"). Where the place could not be
+made then, `govkit open` (compatibility adapter) makes it at plan approval.
+Look for Gate 1 research in the primary checkout, even when the request comes
+from a finished change's workspace.
 
 A running session cannot be moved to another workspace (tried live and
 read from Paseo's source, research entry 48). That is why the planner is
@@ -239,11 +236,21 @@ none ("Handing planning on", below).
   line) pick for its role, or on the choice the owner named for that role (see
   "Models" below). The output names the model, the slot and what picked it. A
   model the host does not offer on the chosen provider is refused.
-- **Roles.** Research and tasks run on the worker role. An independent plan
-  review runs on the plan-reviewer role. A fresh delivery review runs on the
-  delivery-reviewer role. Planning handed on runs on the `planner` role. No
-  hand-over runs on the `live-check` role; it can be chosen like the
-  others, and the choice is shown, but it changes nothing the kit starts.
+- **Roles and Gate 3 / Gate 6 isolated review dispatch.** Research runs on
+  `researcher` and tasks run on `executor` (or the task's `Profile:` slot).
+  Gate 3 (`plan-review`) dispatches an `isolated` plan reviewer on
+  `<tier>.reviewer` whenever risk or openness is above `low`, the change is
+  not localized (`> 5` files or `> 3` tasks), or any protected surface or
+  declared capability delta is touched (`govkit/config/gates.yaml`). Gate 6
+  (`delivery-and-evidence`) always runs `deliver-check` first and dispatches
+  an `isolated` delivery reviewer on `<tier>.planner` whenever risk is high,
+  `deliver-check` flags issues, a protected surface is touched, or diff
+  isolation thresholds trigger (`> 50` lines or `> 2` files in-context, mixed
+  authorship, or middle-risk in-context). Planning handed on runs on
+  `<tier>.planner` with `Expanded View` after Gate 0 (delta block in the same
+  session, full once in a fresh session). No hand-over runs on the
+  `live-check` role; it can be chosen like the others, and the choice is
+  shown, but it changes nothing the kit starts.
 - **Tasks of different profiles** are not handed in one call. The hand is
   refused and names which task numbers go together; hand each group on its
   own.

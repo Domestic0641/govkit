@@ -28,15 +28,10 @@ Work belonging elsewhere never joins the work in hand. Record and offer it as th
 
 Classify the owner's request before writing. With no direction, write nothing. Operational work uses existing tools without changing the project; read-only work reads, analyses or answers without changes. Do either on the owner's word, with no item or plan.
 
-All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. The first ask names the path. Build nothing before the yes that path requires:
+All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. Gates 0–7 in `govkit/config/gates.yaml` govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with `govkit advance <name>`. Build nothing before Gate 0 approval (and any due pre-build gate):
 
 - **Direct change (owner override):** when the owner explicitly directs a direct change, edit and commit directly on the current branch with no item, plan, worktree, or delivery check. Still ask before any action on the always-ask list, and run only the focused checks the owner asks for.
-- **Done in place:** approved wording or setting edit on the safe list, no requirement change. Intake edits only after the kit marks it in place.
-- **Simple:** approve the item, then its planner plans, builds through a worker, checks and closes without another ask. The owner may name this path for the scope they specify; record their words with the ratings.
-- **Beyond simple with a choice:** approve the plan, then review it.
-- **Beyond simple without a choice:** review the plan, then approve it.
-
-Beyond simple, the owner accepts the result. Before building simple work that would go outside the approved item or make an unnamed requirement untrue, stop and get the owner's yes for that change.
+- **Governed change:** start in planning (Gate 0), then advance through Gates 1–7 with `govkit advance <name>`. Do not edit outside approved `# Intent` or make an unnamed requirement untrue without the owner's yes.
 
 ## Speaking with the owner
 
@@ -50,7 +45,7 @@ An unqualified choice among offered options needs no second yes. If the owner as
 
 A main session or a planner whose change was accepted owns new intake until the owner directs work on a change (`govkit name <keyword>` for a new topic).
 
-One planner owns the change through the end, simple work included. Intake names the planner to the owner and writes nothing more for the change. It keeps work done in place or when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
+One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
 
 Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start `planning` first if none is open), never through a host's native subagent tool. They commit nothing and return to the session that handed them the work, which directs blocked workers.
 

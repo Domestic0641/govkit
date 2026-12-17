@@ -508,3 +508,619 @@ summary: single-hand execution exception for tasks-20261217201955 (task 15: anti
 - model: gemini-4-neon
 - effort: low
 - owner: Yes
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 96aafd14e
+summary: task 1: Create declarative govkit/config/gates.yaml, trusted loader gates-config.mjs, and single pure verdict owner gates-core.mjs
+task: 1
+outcome: done
+worker: tasks-20261217184434 · gemini-4-hydrogen
+
+## Done
+- Created `govkit/config/gates.yaml` declaring Gates 0-7, protected surface prefixes (including `govkit/config/gates.yaml`), localized/research/execution/diff thresholds, monotonic ratchet rules, and Gate 7 `auto-merge` policy.
+- Created pure zero-I/O `govkit/bin/lib/gates-core.mjs` implementing `parseGatesConfig`, `evaluateGates`, `protectedSurfaceTouched`, `effectiveRatchet`, `formatGateTrace`, `formatGateTrailer`, and `parseGateTrailers`.
+- Created thin loader `govkit/bin/lib/gates-config.mjs` implementing `loadGatesConfig`, `readGatesConfigFromText`, and `sha256Digest` to load `govkit/config/gates.yaml` from the trusted governing revision and fail closed on missing or invalid config.
+- Created `tests/govkit/gates-core.test.mjs` covering schema validation, trusted revision loading with SHA-256 digest binding, policy-change invalidation, Gates 0-7 verdicts, protected floors, evidence/veto/scope-exclusion binding, monotonic ratchet, and `Govkit-Gate:` trailer round-trip.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes (verified red before 1.3, green after).
+- Observed: verified red before 1.3 (`ERR_MODULE_NOT_FOUND` for `gates-core.mjs`, exit 1); green after 1.2-1.4 with all 15 tests passing (4 in `tests/govkit/code-boundaries.test.mjs`, 11 in `tests/govkit/gates-core.test.mjs`, 0 failed, 0 skipped).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 96aafd14e
+summary: Split Ratings & models digest from Intent scope digest, bound both across route/approval checks with legacy compatibility, and enforced the ledger-backed post-Gate-0 rating ratchet in level.
+task: 2
+outcome: done
+worker: tasks-20261217184712 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/section-hash.mjs`: updated `parseChangeSections` to track `intentScope` (`# Intent` excluding `## Ratings & models`) and `ratings` (`## Ratings & models`, rejecting duplicates) while preserving full `intent`; updated `hashSections` to return `ratings` separately from `intent` scope, added `hashLegacyIntent`, and added `ratings` to `diffSectionHashes`.
+- `govkit/bin/lib/action-core.mjs`: added `ratings` to `SECTION_LABELS` and `flatSections`, bound `ratings` alongside `intent` in `checkedSectionsFor`, and updated `changedDraftKeys` / `routeCheckGate` to accept legacy whole-Intent checks (no `ratings` key) via `legacyIntent`.
+- `govkit/bin/lib/plan-state.mjs`: included `ratings:` in `fillApproval` (`## Approved`), added `verifyApprovalHashes` to verify split `intent` + `ratings` digests while preserving legacy whole-Intent entries, and kept `simpleOnBranch` exported.
+- `govkit/bin/lib/level-core.mjs`: added `ratingsRange` so `rewriteRatings` and `dropPathLine` read and rewrite ratings inside `change.md` (`## Ratings & models`) as well as legacy `plan.md`, plus `ratchetFloorFromHistory` to compute the monotonic floor from commits and ledger entries without trusting trailers alone.
+- `govkit/bin/lib/level.mjs`: enforced the post-Gate-0 ratchet floor in `setRatings` and recorded attributable `--why` raises and `--owner` overrides as `owner-answer` entries in `plans/<name>/ledger.md` alongside the plan commit.
+- `tests/govkit/section-hash.test.mjs`: added red-first tests covering split `intent`/`ratings` hashing, `checkedSectionsFor` + `routeCheckGate` refusal on manual rating/model edits, legacy whole-Intent checks and persisted approvals, `level-core` rewriting inside `change.md`, and `level` attributable raises, agent downgrade refusal, forged trailer rejection, and owner-word overrides.
+
+## Proof observed
+- Command: node --test tests/govkit/section-hash.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes.
+
+Observed: 17/17 tests passed (4 code-boundaries checks, 13 section-hash tests).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 3: Align plan.mjs and ask-composer.mjs on trusted gates.yaml decisions
+task: 3
+outcome: done
+worker: this session
+
+## Done
+Consolidated `follows` in `govkit/bin/lib/ask-composer.mjs` (re-exported by `govkit/bin/lib/plan.mjs`, keeping `WAYS` until Task 13) so when `gatesConfig` is supplied, `follows()` derives `path`, `planReview.due`, `freshDelivery`, and gate projection from `evaluateGates()` in `gates-core.mjs` (zero I/O imports in `plan.mjs` and `ask-composer.mjs`), and `intentShown` emits the matching 1-line projected gate trace. Added public agreement assertions in `tests/govkit/plan.test.mjs` covering `auto-merge`, `owner-accept`, and protected-surface floors. (Outer I/O callers pass `gatesConfig` in Tasks 7 and 10.)
+
+## Proof observed
+- Command: `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Expected: passes.
+
+Passed 219 of 219 tests (0 failures), including zero-I/O import closure and observable agreement between `follows()` and `intentShown()`.
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 4: Added text-limits --check and extended changesBetween to both limit lists
+task: 4
+outcome: done
+worker: executor
+
+## Done
+Added `--check` mode to `govkit/bin/text-limits.mjs` exiting non-zero when `!isClean(compared)`, extended `changesBetween` in `govkit/bin/lib/text-size-core.mjs` to inspect both `LIST_PATH` (`govkit/text-limits.txt`) and `START_LIST_FILE` (`govkit/start-limits.txt`), and added red-first tests in `tests/govkit/text-limits.test.mjs` (both new tests failed before the fix and all 20 tests passed after).
+
+## Proof observed
+- Command: `node --test tests/govkit/text-limits.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Expected: passes.
+
+Passed 20 of 20 tests (0 failures), including `--check` mismatch cases and both-list `changesBetween`.
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 5: Preserved Not accepted rejection text and wired record-cmd.mjs to trusted gates-config and gates-core
+task: 5
+outcome: done
+worker: this session
+
+## Done
+Removed unconditional `none` prefill for `## Not accepted` in `govkit/bin/lib/record-cmd.mjs`, wired `prefill` and `analysePlan` to `loadGatesConfig` + `planGateSnapshot` (with governing `kitRoot` fallback in `govkit/bin/lib/gates-config.mjs` when `gates.yaml` is not yet on the project's default branch), and added red-first tests in `tests/govkit/record.test.mjs` proving rejection text preservation and gate parity on protected low-rated vs clean small work.
+
+## Proof observed
+- Command: `node --test tests/govkit/gates-core.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Expected: passes.
+
+Passed 268 of 268 tests (0 failures).
+
+## Differs from the task
+Also added `kitRoot` governing-kit fallback and `planGateSnapshot` in `govkit/bin/lib/gates-config.mjs` and refined `gateBlocksSimple` in `govkit/bin/lib/ask-composer.mjs` so pre-execution callers without `projectCheck` still evaluate protected floors and rating bounds cleanly.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 6: Separated plan-review, delivery-review, and execution recovery round counters through finding-core and action.mjs
+task: 6
+outcome: done
+worker: this session
+
+## Done
+Updated `roundsSince` in `govkit/bin/lib/finding-core.mjs` (and forwarded optional `cycle` in `govkit/bin/lib/ledger-state.mjs`) so plan-review, delivery-review, and execution recovery rounds are counted separately with applicable-only owner-answer resets while preserving `STOP_AT = 2` per cycle. Wired `govkit/bin/lib/action.mjs` (`988, 996, 1063`) with zero net line growth, and verified the red-first delivery-correction route test plus updated `roundsSince` per-cycle assertions in `tests/govkit-slow/action-corrections.test.mjs`.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="roundsSince|delivery correction is not stopped" tests/govkit-slow/action-corrections.test.mjs && node --test tests/govkit/code-boundaries.test.mjs` (plus full 45-test run of `action-corrections.test.mjs` immediately prior where all other 42 tests passed)
+- Expected: passes.
+
+Passed 3/3 targeted tests and 4/4 `code-boundaries.test.mjs` tests (0 failures).
+
+## Differs from the task
+Also forwarded the optional `cycle` parameter in the 1-line wrapper `govkit/bin/lib/ledger-state.mjs`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 96aafd14e
+summary: Cut over reviewer choice, draft selection, and hand-off consumers to gates-core/gates.yaml and proved reviewReadiness and policy-digest invalidation.
+task: 7
+outcome: done
+worker: tasks-20261217191337 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/deliver-core.mjs`: replaced legacy `in-place` exemption, own-task `this session` fresh-review rule, and old `FRESH_OVER_LINES` limit in `freshDecision` with `evaluateGates` (Gate 5/6) verdicts (`isolated`, `none`, `same-context`); updated `inputsOfMech`, `mechanicalCheck`, `sameInputs`, and `projectCoverage` to carry and verify `policyDigest`; updated `whoReviews` for `need.none`.
+- `govkit/bin/lib/deliver.mjs`: retired `simpleOnBranch` guard in `reviewBase`; bound trusted `govkit/config/gates.yaml` SHA-256 `policyDigest` into `checkInputs`, `deliverCheck` reuse checks (`projectPrior`, `proofPrior`), `checkFor`, `checkCurrent`, and `reviewReadiness`; wired `needsFresh` to `loadGatesConfig` and `freshDecision`.
+- `govkit/bin/lib/place-state.mjs`: replaced `simpleWork` / `lookFollows` template selection in `draftPlanRun` with `loadGatesConfig` + `follows(..., gatesConfig)` Gate 5 `Where:` selection (`Where: here` for `in-context`, `Where: a worker` for `worker`/`loop`).
+- `govkit/bin/lib/hand.mjs`: updated `reviewInputs`, `handRun` (`reviewReadiness`), and `handPlannerFor` to evaluate `follows` and `reviewReadiness` with `loadGatesConfig` and `planGateSnapshot`.
+- `tests/govkit-slow/deliver.test.mjs`: updated `freshDecision` unit test for Gate 6 verdicts and added tests for Gate 6 reviewer choice (`isolated`, `none`, `same-context`), `reviewReadiness` rejecting running/non-current checks, trusted `gates.yaml` policy-digest invalidation of reused checks, and `deliver`/`hand`/`place-state`/`record` agreement with hold and pre-delivery guards preserved.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes.
+- Observed: exited with code 0; 40 tests passed, 0 failed, 0 skipped.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 8: Extracted pure publication and completion report formatting from complete.mjs into complete-core.mjs
+task: 8
+outcome: done
+worker: executor
+
+## Done
+Extracted pure publication, simple-work, and in-place completion report formatting helpers from `govkit/bin/lib/complete.mjs` (trimmed from 598 to 575 lines) into `govkit/bin/lib/complete-core.mjs` with zero behaviour change, verified against `tests/govkit/complete-times.test.mjs` and `tests/govkit/code-boundaries.test.mjs`.
+
+## Proof observed
+- Command: `node --test tests/govkit/complete-times.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Expected: passes.
+
+Passed 7 of 7 tests (0 failures); pre-existing non-failing `code-limits` warnings on existing files remain warnings only.
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 96aafd14e
+summary: task 9: Wired complete.mjs to consume gates-core Gate 7 verdicts and aligned slow completion tests
+task: 9
+outcome: done
+worker: Gemini 4 Hydrogen (Medium)
+
+## Done
+Wired `govkit/bin/lib/complete.mjs` to consume `gates-core.mjs` (`evaluateGates`, `formatGateTrailer`) and `gates-config.mjs` (`loadGatesConfig`) for Gate 7 `auto-merge` vs `owner-accept`, preserving HEAD equality, requirement-delta application, and diff/proof/cost reporting. Added new Gate 7 tests in `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, and `tests/govkit-slow/open.test.mjs`, and updated the 5 legacy test assertions affected by Tasks 5–7 (`Not accepted` fill, per-cycle `roundsSince`, `place-state.mjs` `Where` default for non-simple plans, and Gate 7 blocking unproved capability-delta auto-merge).
+
+## Proof observed
+- Command: `node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/open.test.mjs` (worker run passed all new Gate 7 tests; targeted rerun of all 5 updated tests passed 5/5)
+- Expected: passes.
+
+All new Gate 7 tests and all 5 updated legacy assertions passed (0 failures).
+
+## Differs from the task
+Narrowed `whereDefault` in `govkit/bin/lib/place-state.mjs:253` to low-risk/low-openness drafts so non-simple drafts keep their `Where: <...>` placeholder.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 96aafd14e
+summary: task 10: Implemented govkit advance orchestrator, trailers, idempotent dispatch, and real-git CLI smoke test
+task: 10
+outcome: done
+worker: tasks-20261217193854 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/action-core.mjs`: aligned `nextDecision`, `followsOf`, and `routeDue` to accept trusted `gatesConfig` and delegate to `gates-core.mjs`; updated `routeCheckGate` to invalidate prior `--check` when `policyDigest` changes.
+- `govkit/bin/lib/action.mjs`: loaded trusted `gatesConfig` at the I/O boundary and passed it into `followsOf`, `routeDue`, and `routeCheckGate`; added `Models:` tampering detection in `checkRatingsHeld` and open-finding refusal on open-stage non-findings routes.
+- `govkit/bin/lib/advance.mjs`: implemented `advance(ctx, name, opts)` loading trusted `gates-config.mjs` with SHA-256 digest binding, evaluating `gates-core.mjs`, enforcing non-bypass guards (open findings, rating/model tampering, hold, `# Intent` scope invalidation), coordinating `hand.mjs`, `loop.mjs`, and `complete.mjs`, writing `Govkit-Gate:` trailers via `git interpret-trailers`, recovering idempotently before/after dispatch via `.govkit/hand/advance-<name>.json`, and printing the 1-line gate trace.
+- `govkit/bin/govkit.mjs`: wired `govkit advance <name> [--owner "<words>"] [--check]` into CLI dispatch, options, and usage help.
+- `tests/govkit/check-route.test.mjs`: updated existing `ratings` section/approval assertions and added compatibility-route tests for gate-backed routing, trusted policy change invalidation, and rating tampering refusal.
+- `tests/govkit/advance.test.mjs`: added tests for trusted `gates.yaml` binding, weaker branch edit ignoring, invalid config fail-closed, manual rating/model tampering refusal, `# Intent` scope invalidation, open-finding block, hold/review/proof non-bypass, protected floor, late diff expansion ratchet, policy change invalidation, idempotent restart before/after dispatch, cross-command agreement, and a real non-mocked `node govkit/bin/govkit.mjs advance` CLI smoke run in a temp git repo with cleanup verification.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs tests/govkit/check-route.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes.
+
+Observed: 28 passed, 0 failed (exit code 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 3ec340239
+summary: Rewrite planning.md as additive-reveal card with render, action, limit lists, and tests
+task: 11
+outcome: done
+worker: high.planner
+
+## Done
+- `govkit/cards/planning.md`: replaced the 21-step 4-way projected card (12,576 bytes) with the 15-step additive-reveal card (7,841 bytes, -4,735 bytes):
+  - Retained: Intent View steps 1–11 (`read-context`, `understand`, `plan-research`, `conduct-research`, `scope`, `shape-items`, `shape-requirements`, `order`, `write-intent`, `rate-starting`, `approve-intent`), re-entry `settle-findings` (When: findings), compatibility routes (`plan written`, `plan approved`, `corrected`, `delivery corrected`, `intent approved`, `intent approved and planning`, `done in place`, `withdrawn`), and concise intent-conversation and planning hand-over notes.
+  - Replaced/Added: consolidated Phase 2 into `develop-plan` (noting `# Intent` locked by default and Gate 0 invalidation on edit), `advance-plan` (`govkit advance <name>` evaluating Gates 2–5 from `govkit/config/gates.yaml`), and `approve-plan` (conditional Gate 4 owner approval); updated `conduct-research` for Gate 1 worker-vs-inline research and `approve-intent` for Gate 0 `govkit advance <name>` + 1-line gate trace.
+  - Removed: all 4-way path branching (`in-place`, `simple`, `ask-first`, `review-first`), legacy steps `edit-in-place`, `develop-meaning`, `compare-with-item`, `write-simple-tasks`, `write-meaning`, `approve-meaning`, `write-tasks`, `write-tasks-for-review`, `approve-reviewed-plan`, and `in-place` marking instructions in `rate-starting`.
+- `govkit/bin/lib/render.mjs` (189 lines, under 201 limit): replaced 4-way `projectPlanning` with additive-reveal `Intent View` (`view: 'intent'`) and `Expanded View` (`view: 'expanded'`, `delta: true` same-session delta vs `delta: false` fresh-session combined view) with `# Intent` locked-by-default banners and legacy `{phase: 1|2}` compatibility for callers outside this task (`record-cmd.mjs`, `place-state.mjs`).
+- `govkit/bin/render.mjs` (22 lines, within 22 limit): wired `--view intent|expanded` and `--delta` CLI flags.
+- `govkit/bin/lib/action.mjs`: wired `start planning` and `next` to additive-reveal views (`planning:intent`, `planning:expanded`, same-session delta when `planning:intent` is already held, fresh-session combined otherwise, `view: intent|expanded` on `next`), added the `## Projected gates` 1-line gate trace from `gates-core.mjs`/`gates-config.mjs` to `start planning`, and removed `simpleOnBranch` import and usage (`action.mjs:40, 1645`).
+- `govkit/bin/lib/plan-state.mjs`: removed the temporary `simpleOnBranch` export (kept internal `skipsReviewOnBranch` helper for `reviewedPlan` and `planUnapproved`).
+- `govkit/bin/lib/text-size.mjs` (151 lines, under 157 limit): replaced the 4 legacy planning keys with `card planning intent`, `card planning expanded`, `start planning intent`, and `start planning expanded`.
+- `govkit/text-limits.txt` and `govkit/start-limits.txt`: lowered shrunk entries via `node govkit/bin/text-limits.mjs --lower`, removed the 5 retired keys (`card planning meaning|open|simple`, `start planning meaning|open`), and added `card planning expanded 8972` and `start planning expanded 11170`.
+- Red-first test updates across `tests/govkit/render.test.mjs`, `tests/govkit/text-limits.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/inputs.test.mjs`, and `tests/govkit-slow/action-intent.test.mjs` (all verified red before production edits, then green).
+
+## Proof observed
+- Command: node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit-slow/action-intent.test.mjs
+- Expected: passes and text-limits --check exits 0 with planning.md under 12,576 bytes.
+
+Observed:
+- `node govkit/bin/text-limits.mjs --check` exited 0 (`file cards/planning.md: 7841 bytes, limit 7841`; `card planning intent: 6388 bytes`; `card planning expanded: 8972 bytes`; `start planning intent: 8466 bytes`; `start planning expanded: 11170 bytes`).
+- `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit-slow/action-intent.test.mjs` exited 0 (110/110 passed, 0 failed).
+
+## Differs from the task
+- In `tests/govkit-slow/action-intent.test.mjs` line 1104, also updated the `## Approved` regex to include the `ratings: sha256:...` line introduced by Task 2 so the slow-lane test passes cleanly, and updated two `edit-in-place` step assertions to match the additive-reveal Expanded View delta (`advance-plan`).
+- Kept legacy `{phase: 1|2}` normalization in `projectPlanning` so callers outside Task 11's `Write:` list (`record-cmd.mjs`, `place-state.mjs`) continue working without modification.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: f2873aff0
+summary: task 12: Update review/completion cards, kit rules, preamble, regenerate AGENTS.md last, and keep both limit lists and framework.test.mjs green
+task: 12
+outcome: done
+worker: 750d2910-408e-4fa4-9c70-4a46d50498f4
+
+## Done
+- `tests/govkit/framework.test.mjs`: added red-first structural test (`review and completion cards align with mechanical gates without retired simple-path steps`) ahead of card/rule/preamble edits, verified red before edits and green after.
+- `govkit/cards/plan-review.md`: aligned `Purpose` and `level-right` with Gate 3 and provisional task-readiness signals (`>5` steps, `>4` files, `~60k` tokens as review prompts) without repeating `gates.yaml` floors.
+- `govkit/cards/delivery-review.md`: aligned `Purpose`, `stays-within-plan`, and `criteria-shown` with Gate 6 scope-fit judgment against `# Intent` and `Not included` in `change.md` when Gate 3 returned `none` (removed retired `When: simple` and `When: beyond or requirement-text`).
+- `govkit/cards/completion.md`: removed retired `merge-on-yes` (`When: simple`) and aligned `Purpose`, `accept`, `record-answer`, and `apply-delivered` to hand off to `govkit advance <name>` at Gate 7 without duplicating command-owned merge/report mechanics.
+- `govkit/rules/ratings.md`: added concrete middle/high stakes anchors (agent-facing instructions, review/approval sequencing, core gates), removed retired `in-place` paragraph, and aligned Gate 0 / `# Plan` rating wording without repeating enforced floors/ratchet.
+- `govkit/rules/always.md`: replaced the four named paths (`Done in place`, `Simple`, `Beyond simple with a choice`, `Beyond simple without a choice`) with Gates 0–7 in `govkit/config/gates.yaml` and `govkit advance <name>` while preserving `Direct change (owner override)`.
+- `govkit/rules/findings.md`: removed retired `simple` path reference, added necessity-before-escalation judgment rule (distinguish observed failure, unavoidable safety constraint, and prediction; try local correction, re-slicing, in-scope replanning, or deferral first while preserving genuine preventive safety stops), and tightened wording without repeating mechanical round counters.
+- `govkit/rules/follow-ups.md`: added concise cross-reference to `govkit rule findings` with zero duplication and tightened prose under its byte limit.
+- `govkit/preamble/findings-route.md`: aligned open-finding stop wording across both `govkit advance` and every route before regenerating `AGENTS.md`.
+- `AGENTS.md` (document · reader: every agent session in this repository · point: project agent rules and regenerated managed static block replacing the four named paths with Gates 0–7, `govkit/config/gates.yaml`, and `govkit advance`, and cleaning stale capability-count text): updated `End with route.` to `End with govkit advance.`, replaced the incomplete capability list with a reference to `capabilities/`, and regenerated the managed static block last via `node govkit/bin/render.mjs --static`.
+- `govkit/text-limits.txt` and `govkit/start-limits.txt`: lowered 23 limits via `node govkit/bin/text-limits.mjs --lower` (0 raised, 0 added, 0 removed).
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs tests/govkit/text-limits.test.mjs
+- Expected: passes and text-limits --check exits 0.
+- Observed: red-first run of `tests/govkit/framework.test.mjs` failed on the new test (8 pass, 1 fail) before card/rule/preamble edits; after edits and `node govkit/bin/text-limits.mjs --lower`, `node govkit/bin/text-limits.mjs --check` exited 0 (all 48 entries matched exact limits) and `node --test tests/govkit/framework.test.mjs tests/govkit/text-limits.test.mjs` exited 0 (25 pass, 0 fail).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 4c94f7e59
+summary: task 13: Update templates, remove temporary WAYS export, ratchet both limit lists, and align hand-packets
+task: 13
+outcome: done
+worker: high.planner
+
+## Done
+- `tests/govkit-slow/hand-packets.test.mjs`: updated the red-first research packet expectation to check that `research`, `findings`, and `follow-ups` rules are included whole with no `## Not included here` section (replacing the stale `!p.includes('govkit rule')` check tripped by `rules/follow-ups.md`'s cross-reference to `govkit rule findings`), and added a pure `tasksPacket` assertion confirming `Where: here: <reason>` is refused with `planner-only`.
+- `govkit/records/change.md`: replaced Phase 1 wording on the `Ratings & models` hint with pre-Gate-0 wording while preserving the existing `Where: a worker | here: <reason>` grammar.
+- `govkit/records/items.md`: replaced `simple or in-place` wording with low-risk localized proof-only guidance and replaced `Phase 1 recommendation` in `## Priority` with `Gate 0`.
+- `govkit/bin/lib/plan.mjs`: removed the temporary `WAYS` compatibility export (confirmed zero remaining callers in `govkit/` and `tests/`).
+- `govkit/text-limits.txt` and `govkit/start-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower` (lowered `file records/change.md` 5422 -> 5420 and `file records/items.md` 1903 -> 1902; zero raises, zero removals) and confirmed `node govkit/bin/text-limits.mjs --check` exits 0 across all 42 text-limit entries and all 6 start-limit entries.
+
+## Proof observed
+- Command: node --test tests/govkit/text-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs
+- Expected: passes and text-limits --check exits 0.
+- Observed:
+  - Baseline run before edits: 67/68 passed, 1 failed (`Phase 1 research uses verified primary placement` at `tests/govkit-slow/hand-packets.test.mjs:53` on `!p.includes('govkit rule')`).
+  - `node govkit/bin/text-limits.mjs --lower && node govkit/bin/text-limits.mjs --check`: exited 0 (`text-limits.txt: 2 limit(s) lowered, 0 line(s) removed`; `file records/change.md: 5422 -> 5420`, `file records/items.md: 1903 -> 1902`; all 48 file/card/start limits matched).
+  - Final `node --test tests/govkit/text-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs`: exited 0 (`tests 68`, `pass 68`, `fail 0`, duration 54.2s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 4c94f7e59
+summary: task 14: Exposed human-readable govkit framework inspector rendering # Gates from trusted gates.yaml
+task: 14
+outcome: done
+worker: this session
+
+## Done
+Preserved `required_sections`, `required_records`, and `modes` on parsed gates in `govkit/bin/lib/gates-core.mjs`, added pure `gateSections(gatesConfig, revisionLabel)` and `gates` catalogue to `govkit/bin/lib/framework-core.mjs`, extended `govkit/bin/lib/framework.mjs` (`assemble` + `inspectFramework` with slice support for `gates`, `cards`, `rules`, `records`, `profiles` and policy-source labeling), wired `govkit framework [gates|cards|rules|records|profiles]` (and `--owner` on `hand`) into `govkit/bin/govkit.mjs`, and added unit + CLI tests in `tests/govkit/framework.test.mjs`.
+
+## Proof observed
+- Command: `node --test tests/govkit/gates-core.test.mjs tests/govkit/framework.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Expected: passes.
+
+Passed 25 of 25 tests (0 failures); `node govkit/bin/govkit.mjs framework gates` prints readable `# Gates` with policy source, thresholds, floors, ratchet, and Gates 0–7.
+
+## Differs from the task
+Also preserved `required_sections`, `required_records`, and `modes` in `govkit/bin/lib/gates-core.mjs:92` (flagged by Task 14 worker blocker) and carried the `--owner` flag fix for `hand` in `govkit/bin/govkit.mjs`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 42634ec87
+summary: Updated four maintained policy and user guides under govkit/docs/ to align with Gates 0-7, govkit advance, govkit framework, Gate 7 auto-merge vs owner-accept, and Gate 3/6 isolated review + additive-reveal planning.
+task: 15
+outcome: done
+worker: worker
+
+## Done
+- `govkit/docs/ratings-policy.md` (reader: owners and maintainers; policy guide): replaced the retired four named paths with Gates 0–7 (`intake-and-localization` through `completion-and-merge`), `govkit/config/gates.yaml`, protected-surface floors, concrete middle/high risk anchors, and the one-way post-Gate-0 ratchet (`shrink_does_not_downgrade: true`), marking earlier four-ways sections as superseded historical context.
+- `govkit/docs/action-command.md` (reader: CLI users and maintainers; command reference): documented `govkit advance <name> [--owner "<words>"] [--check]`, `govkit framework [gates|cards|rules|records|profiles]`, `Govkit-Gate:` trailers, compatibility adapters (`route`, `record submit`, `open`, legacy `plan.md` readers), and additive-reveal planning (`Intent View` / `Expanded View`), verified against `node govkit/bin/govkit.mjs --help`.
+- `govkit/docs/completion.md` (reader: owners and maintainers; completion guide): replaced the retired `simple` and `in-place` completion sections with Gate 7 `auto-merge` (low risk + low reach + all prior gates pass + no protected surface + affirmative proof + scope fit + no manual scenarios/waivers/limit raises) vs `owner-accept`.
+- `govkit/docs/hand-over.md` (reader: maintainers; hand-over and review guide): aligned Gate 3 (`plan-review`) and Gate 6 (`delivery-and-evidence`) isolated review dispatch with `govkit/config/gates.yaml` floors/thresholds and aligned planning hand-over with additive-reveal `Intent View` / `Expanded View`.
+
+## Proof observed
+- Command: node govkit/bin/govkit.mjs framework gates
+- Expected: prints Gates 0-7 matching the four updated guides and no maintained doc prescribes the retired four named paths.
+
+Observed: exited 0 and printed `# Gates` with policy source `governing-kit (kit-root, sha256:66af8ea67006)`, protected prefixes, localized/research/execution/diff-isolation/ratchet rules, and `gate-0` through `gate-7` matching all four updated guides; `node govkit/bin/govkit.mjs --help` also exited 0 confirming `govkit advance` and `govkit framework` CLI syntax.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

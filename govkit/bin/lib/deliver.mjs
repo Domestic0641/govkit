@@ -10,8 +10,10 @@ import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, rmSync, mkdirSync, chmodSync, writeFileSync, renameSync, statSync, existsSync, copyFileSync, symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
+import {loadGatesConfig} from './gates-config.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, invalidate as invalidateRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
@@ -25,14 +27,15 @@ import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
-import {reviewedPlan, checkReviewedPlan, simpleOnBranch, writtenPlan, trailersWhere} from './plan-state.mjs';
-// The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
-// On the simple path a later `plan written` commit that leaves intent + plan.meaning + plan.tasks unchanged (e.g. a ledger-only or # Delivery commit)
+import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
+const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const gatesPolicy = (repo, kitRoot = DEFAULT_KIT_ROOT) => loadGatesConfig(repo, {kitRoot});
+// The commit the delivery check and the count of changed lines both start from: the passed plan review, or when none passed, the `plan written` commit.
+// A later `plan written` commit that leaves intent + plan.meaning + plan.tasks unchanged (e.g. a ledger-only or # Delivery commit)
 // keeps the earliest such commit; a changed plan moves the base to the new commit that wrote its current content.
 const planAt = (repo, ref, name) => resolveArtifactAt((r, path) => readAt(repo, r, path), ref, name)?.text ?? null;
 export const reviewBase = (repo, t) => {
   const reviewed = reviewedPlan(repo, t), commit = reviewed.commit;
-  if (!simpleOnBranch(repo, t)) return commit;
   const written = writtenPlan(repo, t);
   if (!written || written.commit !== commit) return commit;
   const atCommit = planAt(repo, commit, t.name);
@@ -436,10 +439,10 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   // What an earlier check gives back: only typed results whose own recorded inputs are exactly the current ones. A legacy
   // or forged entry, a mutated pass field, a warm start record or a matching commit label qualifies nothing.
   const structured = prior.filter(p => p && p.inputs && p.verdicts);
-  const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
+  const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
   const taskCommands = t => t.verify === 'observation' ? [] : commandsFor(t.proof);
-  const proofPrior = t => taskCommands(t).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
-  const projectExpected = {version: INPUT_VERSION, id: inputs.project, code, onto};
+  const proofPrior = t => taskCommands(t).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
+  const projectExpected = {version: INPUT_VERSION, id: inputs.project, code, onto, policyDigest: inputs.policyDigest};
   const projectState = !project || bad ? 'unavailable' : !c ? 'none'
     : projectPrior ? (projectCoverage(projectPrior, projectExpected) ? 'passed' : 'failed') : 'pending';
   const choices = new Map(chosen.map(t => [t.n, chooseProof({commands: taskCommands(t), prior: proofPrior(t), checkCommand: c?.command ?? null, projectState})]));
@@ -594,9 +597,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
 export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, clock = ctx?.clock ?? Date.now, again = false, prior = []} = {}) {
   if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) {
-    // The same commit is not enough: the trusted settings, the base or the context may have moved around it.
-    const now = projectInputs(repo, {name: t.name, base: reviewBase(repo, t)});
-    if (held.inputs?.project === now.id) return held;
+    // The same commit is not enough: the trusted settings, gates policy, base or context may have moved around it.
+    const now = checkInputs(repo, {name: t.name, base: reviewBase(repo, t), context: {...(ctx?.verification ?? {}), ...(ctx?.kitRoot ? {kitRoot: ctx.kitRoot} : {})}});
+    if (sameInputs(held.inputs, now)) return held;
   }
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
@@ -644,42 +647,43 @@ const WAITING = ['starting', 'running', 'uncertain'];
 // Whether `dc` is the completed result for the code and inputs the plan has now: one made at this commit, or one whose recorded
 // inputs are exactly the current ones. A hold, or a plan-only commit, moves HEAD without changing the code the check read; it keeps
 // the result. A pending, running or uncertain record is never current, and its own headline never makes it one.
-export function checkCurrent(repo, {name, base, dc}) {
+export function checkCurrent(repo, {name, base, dc, kitRoot = DEFAULT_KIT_ROOT}) {
   if (!dc || dc.pending || WAITING.includes(dc.state)) return false;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
-  if (dc.head === head) return true;
-  if (!dc.inputs) return false;
-  return sameInputs(dc.inputs, checkInputs(repo, {name, base, tasks: dc.tasks ?? null, context: {}}));
+  if (dc.inputs) return sameInputs(dc.inputs, checkInputs(repo, {name, base, tasks: dc.tasks ?? null, context: {kitRoot}}));
+  return dc.head === head;
 }
 // The reviewer's one admission: the current terminal result of this plan's whole delivery check, or why there is none yet.
 // `held`: the start's own stored check, used only when it is still the completed result for this code. `{ready, state, dc}` or
 // `{ready: false, state, why}`. A failing result is a result: its doubts go to the reviewer, and it is never read as a pass.
-export function reviewReadiness(repo, t, {base = null, held = null, limit = 120, project = true} = {}) {
+export function reviewReadiness(repo, t, {base = null, held = null, limit = 120, project = true, kitRoot = DEFAULT_KIT_ROOT} = {}) {
   const name = t.name, at = base ?? reviewBase(repo, t);
-  if (held && checkCurrent(repo, {name, base: at, dc: held})) return {ready: true, state: held.state, dc: held};
+  if (held && checkCurrent(repo, {name, base: at, dc: held, kitRoot})) return {ready: true, state: held.state, dc: held};
   const rec = readRun(repo, name);
   if (!rec) return {ready: false, state: 'none', why: `no mechanical check has been made for this code (govkit deliver-check ${name})`};
   if (WAITING.includes(rec.state)) return {ready: false, state: rec.state, runId: rec.id, why: `the delivery check of ${name} is ${rec.state} (run ${rec.id})`};
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
   const planNow = parsePlan(planAt(repo, 'HEAD', name) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null);
-  const inputs = checkInputs(repo, {name, base: at, tasks: null, context: {}}), current = currentResult(rec, {inputs, request: scopeOf(project, null, chosen, limit)});
+  const inputs = checkInputs(repo, {name, base: at, tasks: null, context: {kitRoot}}), current = currentResult(rec, {inputs, request: scopeOf(project, null, chosen, limit)});
   if (!current) return {ready: false, state: rec.state, runId: rec.id, why: `the last delivery check of ${name} (run ${rec.id}) is not the completed result for this code (govkit deliver-check ${name})`};
   return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(repo, rec, current, {head, inputs})};
 }
 
 
-export function needsFresh(repo, {name, es, dc, base}) {
-  const thePlan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), current = checkCurrent(repo, {name, base, dc});
+export function needsFresh(repo, {name, es, dc, base, kitRoot = DEFAULT_KIT_ROOT}) {
+  const thePlan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), current = checkCurrent(repo, {name, base, dc, kitRoot});
   const wait = WAITING.includes(dc?.state) ? `the delivery check of ${name} is ${dc.state}${dc.runId ? ` (run ${dc.runId})` : ''}` : null;
-  let lines = 0, was = null, since = null, moved = 0, over = FRESH_OVER_LINES;
+  const gatesLoaded = gatesPolicy(repo, kitRoot);
+  let lines = 0, fileCount = 0, files = [], was = null, since = null, moved = 0;
   if (current) {
-    const ch = changedLines(repo, name, base); lines = ch.add + ch.del;
+    const ch = changedLines(repo, name, base); lines = ch.add + ch.del; fileCount = ch.files;
+    const own = ownFiles(repo, 'HEAD');
+    files = (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, 'HEAD')], {soft: true}) ?? '').split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
     was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer')));
     since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
     if (since) { const now = changedLines(repo, name, since); moved = now.add + now.del; }
-    else { try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ } }
   }
-  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, was, since, moved, over});
+  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {
@@ -697,7 +701,8 @@ function checkInputs(repo, {name, base, tasks = null, context = {}, snapshot = n
   const code = snapshot ?? codeId(repo, name, 'HEAD'), checker = context.checker ?? CHECKER, env = context.env ?? {};
   const proj = projectInputs(repo, {name, base, checker, env, snapshot: code});
   const proofs = Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, checker, env, snapshot: code}).id]));
-  return {version: INPUT_VERSION, project: proj.id, proofs};
+  const policyDigest = gatesPolicy(repo, context.kitRoot ?? DEFAULT_KIT_ROOT).digest;
+  return {version: INPUT_VERSION, project: proj.id, policyDigest, proofs};
 }
 // The current generation's published terminal result, when it is the evidence for exactly this request: the same pinned inputs, the
 // same project mode and task selection, and an output that is the very text published with it, whose typed verdicts agree with the

@@ -1,0 +1,107 @@
+# Declarative gate policy for govkit (Gates 0-7).
+# Read from the trusted governing kit/default revision, never from a change branch or working tree.
+version: 1
+protected_surfaces:
+  prefixes:
+    - govkit/
+    - bin/govkit
+    - .github/
+    - capabilities/
+    - AGENTS.md
+    - govkit.yaml
+    - govkit/config/gates.yaml
+  capability_deltas_always_protected: true
+thresholds:
+  localized:
+    max_files: 5
+    max_tasks: 3
+  research:
+    inline_max_files: 3
+    inline_max_min_risk_openness: low
+  execution:
+    in_context_max_tasks: 1
+    in_context_max_files: 2
+    in_context_risk: low
+    in_context_verify: command
+    in_context_require_unprotected: true
+    worker_max_tasks: 2
+    loop_min_tasks: 3
+  diff_isolation:
+    in_context_max_lines: 50
+    in_context_max_files: 2
+    isolate_on_mixed_authorship: true
+    isolate_on_middle_risk_in_context: true
+    isolate_on_protected: true
+ratchet:
+  monotonic: true
+  shrink_does_not_downgrade: true
+  tier_order:
+    - low
+    - middle
+    - high
+  escalation_order:
+    - in-context
+    - worker
+    - loop
+    - isolated
+gates:
+  0:
+    name: intake-and-localization
+    required_sections:
+      - intent
+    required_records:
+      - changeArtifact
+  1:
+    name: research-mode
+    modes:
+      - inline
+      - worker
+  2:
+    name: planning-and-ratings
+    required_sections:
+      - intent
+      - plan.meaning
+      - plan.tasks
+    required_records:
+      - ratings
+      - tasks
+  3:
+    name: plan-review
+    required_sections:
+      - intent
+      - plan.meaning
+      - plan.tasks
+    required_records:
+      - planReview
+  4:
+    name: pre-build-floor
+    required_records:
+      - planApproval
+      - policyDigest
+  5:
+    name: execution-mode
+    modes:
+      - in-context
+      - worker
+      - loop
+  6:
+    name: delivery-and-evidence
+    required_sections:
+      - intent
+      - plan.meaning
+      - plan.tasks
+      - delivery
+    required_records:
+      - taskProofs
+      - scenarioProofs
+      - projectCheck
+  7:
+    name: completion-and-merge
+    modes:
+      - auto-merge
+      - owner-accept
+    auto_merge_requires:
+      risk: low
+      reach: low
+      require_all_prior_gates_pass: true
+      require_no_protected_surface: true

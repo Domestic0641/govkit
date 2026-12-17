@@ -1,9 +1,9 @@
 ## plan-review · Review the plan
 
 **Purpose:**
-Check the whole plan before anything is built: capabilities and requirements,
-purposes, items, research, meaning and tasks, read together. The review is
-the same before or after owner approval.
+Check the whole plan at Gate 3 before anything is built: capabilities,
+items, research, meaning and tasks, read together, before or after owner
+approval.
 
 **Context:**
 same
@@ -48,7 +48,7 @@ by independent-review
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Produces: `plan-ledger` › plan-review
-8. review `level-right` · Confirm the three ratings (risk, openness, reach), each with its reason, and with them the route. A rating that is too low is a finding.
+8. review `level-right` · Confirm the three ratings and provisional task-readiness signals (`>5` steps, `>4` files, `~60k` tokens as review prompts); an under-rated dimension is a finding.
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Ref: rules `ratings`

@@ -1,12 +1,9 @@
 // Renders one action of the kit as the Markdown card an agent works from, and the static text of a session's instruction file.
-// Reads only: the parsed document and the template and standard files under the kit root. Every line of text comes from the kit's files;
-// the card adds headings and the input slot. An agent's card prints each thing once and only when needed: the steps of the stage it is at,
-// one line per record (the draft file holds the template), per rule and per standard (a command prints each whole). The whole form
-// (`whole`: every template, rule and standard in full) is what a worker's packet carries, since a worker cannot run kit commands.
+// Reads only: the parsed document and the template and standard files under the kit root.
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
-import {inLevel, isDue, WAYS} from './plan.mjs';
+import {inLevel, isDue} from './plan.mjs';
 
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 const appliesOf = r => String(r.fields.Applies).trim();
@@ -53,43 +50,21 @@ export const firstSentence = text => { const t = String(text ?? '').replace(/\s+
 // The first sentence of a standard's opening paragraph: when it is given.
 const standardLine = (kitRoot, id) => firstSentence(standardText(kitRoot, id).split(/\n\s*\n/).slice(1).find(p => !/^(#|<!--)/.test(p.trim())) ?? '');
 
-// Project a planning action without changing the source document.
-export function projectPlanning(doc, {phase, way, hasOpenFindings = false, correctionDue = false, reviewPassed = false, approved = false, hasRevisionDraft = true}) {
-  phase = String(phase);
-  if (!['1', '2'].includes(phase)) throw new Error('planning phase must be 1 or 2');
-  if (phase === '2' && !WAYS.includes(way)) throw new Error(`planning Phase 2 needs a way: ${WAYS.join(', ')}`);
-  const a = doc.actions.find(x => x.id === 'planning');
+const planningViewOf = (opts = {}) => {
+  const view = opts.view ?? (String(opts.phase ?? '') === '1' ? 'intent' : String(opts.phase ?? '') === '2' ? 'expanded' : '');
+  if (!['intent', 'expanded'].includes(view)) throw new Error('planning view must be intent or expanded');
+  return {view, delta: view === 'expanded' && Boolean(opts.delta), hasOpenFindings: Boolean(opts.hasOpenFindings), correctionDue: Boolean(opts.correctionDue), hasRevisionDraft: opts.hasRevisionDraft !== false};
+};
+
+// Project planning into additive-reveal Intent View or Expanded View (delta or combined).
+export function projectPlanning(doc, opts = {}) {
+  const {view, delta, hasOpenFindings, correctionDue, hasRevisionDraft} = planningViewOf(opts), a = doc.actions.find(x => x.id === 'planning');
   if (!a) throw new Error('no action planning');
-  const inPlace = phase === '2' && way === 'in-place';
-  const holds = {[way]: true, simple: way === 'simple', beyond: ['ask-first', 'review-first'].includes(way), findings: hasOpenFindings};
-  const readyForReviewedAsk = reviewPassed && !hasOpenFindings && !correctionDue;
-  const steps = a.steps.filter(s => {
-    if (s.phase?.trim() !== phase && s.phase?.trim() !== '1 or 2') return false;
-    if (inPlace) return s.label === 'edit-in-place';
-    if (!isDue(s.when?.trim(), phase === '1' ? {findings: hasOpenFindings} : holds)) return false;
-    if (phase === '1') return true;
-    if (s.label === 'settle-findings') return hasOpenFindings;
-    if (way === 'ask-first') {
-      if (s.label === 'write-tasks') return approved;
-      if (['write-meaning', 'approve-meaning'].includes(s.label)) return !approved;
-    }
-    if (way === 'review-first') {
-      if (s.label === 'write-tasks-for-review') return !reviewPassed || correctionDue;
-      if (s.label === 'approve-reviewed-plan') return readyForReviewedAsk && !approved;
-    }
-    return true;
-  });
-  const labels = new Set(steps.map(s => s.label));
-  const records = a.records.flatMap(r => {
-    const producers = r.steps.filter(l => labels.has(l));
-    const itemRevision = phase === '2' && !inPlace && (r.id === 'items' && r.entry === 'item' || r.id === 'governance-ledger' && r.entry === 'approval' && hasRevisionDraft);
-    return producers.length || !r.steps.length || itemRevision ? [{...r, steps: producers}] : [];
-  });
-  const routes = a.routes.flatMap(r => {
-    const decided = r.decided.filter(d => labels.has(d.label));
-    const correction = phase === '2' && !inPlace && correctionDue && ['corrected', 'delivery corrected'].includes(r.name);
-    return decided.length || !r.decided.length || correction ? [{...r, decided}] : [];
-  });
+  const holds = {findings: hasOpenFindings};
+  const steps = a.steps.filter(s => { const ph = s.phase?.trim(); return !(view === 'intent' && ph !== '1' && ph !== '1 or 2') && !(view === 'expanded' && delta && ph !== '2') && isDue(s.when?.trim(), holds); });
+  const labels = new Set(steps.map(s => s.label)), routeLabels = view === 'expanded' ? new Set(steps.filter(s => s.phase?.trim() === '2').map(s => s.label)) : labels;
+  const records = a.records.flatMap(r => { const producers = r.steps.filter(l => labels.has(l)), itemRevision = view === 'expanded' && (r.id === 'items' && r.entry === 'item' || r.id === 'governance-ledger' && r.entry === 'approval' && hasRevisionDraft); return producers.length || !r.steps.length || itemRevision ? [{...r, steps: producers}] : []; });
+  const routes = a.routes.flatMap(r => { const decided = r.decided.filter(d => routeLabels.has(d.label)), correction = view === 'expanded' && correctionDue && ['corrected', 'delivery corrected'].includes(r.name); return decided.length || !r.decided.length || correction ? [{...r, decided}] : []; });
   return {...a, steps, records, routes};
 }
 
@@ -122,10 +97,13 @@ const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 
 // where ({'<record> › <entry>': where its draft is}),
 // standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
-  if (actionId === 'planning' && options.planning) {
-    const a = projectPlanning(doc, options.planning);
+  const planningOpt = actionId === 'planning' && (options.planning || options.view)
+    ? planningViewOf({...options.planning, ...(options.view ? {view: options.view} : {}), ...(options.delta !== undefined ? {delta: options.delta} : {})})
+    : null;
+  if (planningOpt) {
+    const a = projectPlanning(doc, planningOpt);
     doc = {...doc, actions: doc.actions.map(x => x.id === actionId ? a : x)};
-    options = {...options, stage: undefined, follows: undefined};
+    options = {...options, planning: planningOpt, stage: undefined, follows: undefined};
   }
   if (options.whole) return wholeCard(doc, actionId, kitRoot, options);
   const a = doc.actions.find(x => x.id === actionId);
@@ -144,6 +122,11 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   const shownRoutes = a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label)));
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
+  if (planningOpt) out.push(planningOpt.view === 'intent'
+    ? 'Intent View (before Gate 0): work out scope, items, requirements, and ratings, then run `govkit advance <name>`.'
+    : planningOpt.delta
+      ? 'Expanded View (same-session delta, after Gate 0): # Intent is locked by default (editing # Intent invalidates Gate 0 on next `govkit advance`). Newly unlocked Plan and execution-prep steps:'
+      : 'Expanded View (after Gate 0): # Intent is locked by default (editing # Intent invalidates Gate 0 on next `govkit advance`); Plan and execution-prep steps are unlocked.', '');
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
     : options.stage === 'meaning' ? `Meaning stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The item was approved at the yes that made the change's place; ${meaningWay(options.follows)}`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
