@@ -30,5 +30,5 @@ none
 - seen-in: execution-loop-fixes
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Acceptn
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
