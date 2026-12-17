@@ -13,23 +13,23 @@
 import {readFileSync, writeFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, phaseOneRatingsLine, phaseOneRatingsOf, inPlaceEligible, researchLine, follows} from './plan.mjs';
-import {itemsHoldText, kitTextOf, standardsFor, readItem, resolveDraftIn} from './inputs.mjs';
+import {itemsHoldText, kitTextOf, standardsFor, readItem, resolveDraftIn, sessionOf, today, shortRef} from './inputs.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
-import {seedDuePlanSections, parseLedger} from './records.mjs';
+import {seedDuePlanSections, parseLedger, newEntry, appendEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {findingsOf, readLedger, draftFindings} from './finding.mjs';
 import {planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
-import {resolveArtifactAt} from './change-artifact.mjs';
+import {resolveArtifactAt, isChangeFormat} from './change-artifact.mjs';
+import {hashSections} from './section-hash.mjs';
 import {git, readAt} from './git-store.mjs';
 import {readRecord} from './store.mjs';
-import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
 import {startPlanner, plannerNotStarted} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder, hv} from './target.mjs';
-import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText} from './level-core.mjs';
+import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText, ratchetFloorFromHistory} from './level-core.mjs';
 import {holdOf} from './plan-state.mjs';
 export {ratingReasons, heldLine} from './level-core.mjs';
 
@@ -66,8 +66,13 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   const reasons = ratingReasons(form.changes, why, owner);
   const now = f => RATINGS.indexOf(k[f].rating), todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating);
   for (const c of form.changes) if (!k[c.factor].line) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no ${LABEL[c.factor]} line to change.`, NOTHING_WRITTEN);
-  if (stage === 'open' && ownerWords === undefined)
-    for (const c of todo) if (RATINGS.indexOf(c.rating) < now(c.factor)) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${k[c.factor].rating}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+  if (stage === 'open' && ownerWords === undefined) {
+    const floor = branchRatchetFloor(repo, t, rel);
+    for (const c of todo) {
+      const minAllowed = Math.max(now(c.factor), RATINGS.indexOf(floor[c.factor]));
+      if (RATINGS.indexOf(c.rating) < minAllowed) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${RATINGS[minAllowed]}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+    }
+  }
   if (!todo.length) return {output: `${form.changes.map(c => `${c.factor} is already ${c.rating}`).join('; ')} for ${t.label}.\n`};
   const reasonOf = (f, old) => stage !== 'open' ? reasons[f]
     : [old, ownerWords !== undefined ? reasons[f] : `raised: ${reasons[f]}`].filter(Boolean).join(' · ');
@@ -99,6 +104,27 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
 const hasPlanApproval = (repo, t) => { try { return parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(e => hv(e, 'kind') === 'approval'); } catch { return false; } };
 // Whether a plan review has passed on the change's branch.
 const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
+// Monotonic post-Gate-0 ratchet floor across branch history, verified against ledger entries (never trailers alone).
+function branchRatchetFloor(repo, t, rel) {
+  const shas = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean);
+  const commits = shas.map(c => ({commit: c, ratings: parsePlan(readAt(repo, c, rel) ?? '').ratings}));
+  let entries = []; try { entries = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  return ratchetFloorFromHistory(commits, entries);
+}
+// Record an attributable raise or owner-word override in the plan's ledger alongside the plan file commit.
+function recordLevelLedger(ctx, t, head, note, out) {
+  const {repo, kitRoot, env} = ctx, isOwner = note.startsWith(OWNER_MARK);
+  const authority = isOwner ? note.slice(OWNER_MARK.length).trim() : 'none needed';
+  const route = isOwner ? 'owner-override' : 'raised';
+  let raw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'level', route, date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority, summary: `level: ${head} (${t.label})`});
+  const lines = [`- ${head}${note}`, ...(isChangeFormat(out) ? [`- ratings: ${hashSections(out).ratings}`] : [])].join('\n');
+  raw = withoutInstructions(raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (_a, h) => `${h}${lines}\n`));
+  const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
+  if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the level ledger entry: ${bad[0]}.`, NOTHING_WRITTEN);
+  const lpRel = planLedger(t.name), lp = join(repo, lpRel), prev = existsSync(lp) ? readFileSync(lp, 'utf8') : `# Plan ledger: ${t.name}\n`;
+  writeFileSync(lp, appendEntry(prev, raw));
+  return lpRel;
+}
 function finish(ctx, t, stage, file, rel, out, {before, head, note, said, after = []}) {
   const {repo} = ctx;
   const dir = draftDir(repo, t, stage), started = readStart(dir), plan = parsePlan(out);
@@ -115,9 +141,10 @@ function finish(ctx, t, stage, file, rel, out, {before, head, note, said, after 
   }
   writeFileSync(file, out);
   if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n${after.map(l => l + '\n').join('')}`};
+  const lpRel = recordLevelLedger(ctx, t, head, note, out);
   const message = `level: ${head} (${t.label})\n\nGovkit-Level: ${head}${note}\nGovkit-Session: ${sessionOf(ctx.env)}\n`;
-  git(repo, ['add', '--', rel]);
-  git(repo, ['commit', '-q', '-F', '-', '--', rel], {input: message});
+  git(repo, ['add', '--', rel, lpRel]);
+  git(repo, ['commit', '-q', '-F', '-', '--', rel, lpRel], {input: message});
   return {output: `${said} Committed on its own; the Meaning's approval is not touched.\n${after.map(l => l + '\n').join('')}`};
 }
 

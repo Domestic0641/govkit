@@ -19,15 +19,9 @@ const PATHS = [{}, {risk: 'low', openness: 'low', reach: 'middle'}, {risk: 'low'
   {risk: 'low', openness: 'middle', reach: 'low'}, {risk: 'middle', openness: 'low', reach: 'low'}]
   .flatMap(p => [false, true].map(requirementText => ({...p, requirementText})));
 const FLAGS = [false, true];
-const phaseTwo = (...ways) => ways.flatMap(way => FLAGS.flatMap(hasOpenFindings => FLAGS.flatMap(correctionDue =>
-  (way === 'review-first' ? FLAGS : [false]).flatMap(reviewPassed =>
-    (way === 'ask-first' || (reviewPassed && !hasOpenFindings && !correctionDue) ? FLAGS : [false])
-      .map(approved => ({phase: 2, way, hasOpenFindings, correctionDue, reviewPassed, approved}))))));
 const planningVariants = {
-  intent: FLAGS.map(hasOpenFindings => ({phase: 1, hasOpenFindings})),
-  simple: phaseTwo('simple', 'in-place'),
-  meaning: phaseTwo('ask-first'),
-  open: phaseTwo('review-first'),
+  intent: FLAGS.map(hasOpenFindings => ({view: 'intent', hasOpenFindings})),
+  expanded: FLAGS.flatMap(delta => FLAGS.flatMap(hasOpenFindings => FLAGS.map(correctionDue => ({view: 'expanded', delta, hasOpenFindings, correctionDue})))),
 };
 const STANDARDS = ['code-design', 'documentation', 'test-operations', 'testing'];
 
@@ -117,11 +111,11 @@ function startFixture(action, stage) {
     cited: [1, 2],
   };
 }
-// The seven start entries: the inputs a stage reads plus the card it prints, in bytes. The card is the largest one the stage can print.
+// The six start entries: the inputs a stage reads plus the card it prints, in bytes. The card is the largest one the stage can print.
 function startSizes(doc, kitRoot) {
   const out = new Map(), planningCard = key => Math.max(...planningVariants[key].map(planning => bytes(renderCard(doc, 'planning', kitRoot, {planning}))));
   const add = (name, action, stage, options = {}) => out.set(name, bytes(renderInputs(startFixture(action, stage))) + bytes(renderCard(doc, action, kitRoot, options)));
-  for (const stage of ['intent', 'meaning', 'open']) out.set(`start planning ${stage}`, bytes(renderInputs(startFixture('planning', stage))) + planningCard(stage));
+  for (const [key, stage] of [['intent', 'intent'], ['expanded', 'open']]) out.set(`start planning ${key}`, bytes(renderInputs(startFixture('planning', stage))) + planningCard(key));
   add('start plan-review whole', 'plan-review', 'open', {standards: STANDARDS});
   add('start execute whole', 'execute', 'open', {standards: STANDARDS});
   add('start delivery-review whole', 'delivery-review', 'open', {standards: STANDARDS});

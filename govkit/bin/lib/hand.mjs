@@ -20,6 +20,7 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase} from './deliver.mjs';
+import {loadGatesConfig, planGateSnapshot} from './gates-config.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {canStartPlanner} from './launch-core.mjs';
@@ -198,8 +199,8 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const notApproved = {heading: 'Approval', body: itemOnly
     ? `Not yet approved: the work left the simple path after the plan was recorded, and the owner's yes to what is wanted is not an approval of this plan. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`
     : `Not yet approved: this plan is reviewed before the owner is asked. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`};
-  // A plan with ratings: the steps are those its ratings make due (for the delivery review, with the requirement text of its items read), and the plan review is told the three ratings with their reasons beside its level.
-  const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan), kitText: kitTextOf(repo)}).holds : undefined;
+  // A plan with ratings: the steps are those its ratings and gate verdicts make due (for the delivery review, with the requirement text of its items read).
+  const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan), kitText: kitTextOf(repo), gateSnapshot: planGateSnapshot(plan)}, loadGatesConfig(repo, {kitRoot: ctx?.kitRoot}).config).holds : undefined;
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present
     ? `\n\nThe plan's ratings, each with its reason. Judge whether the three are right, and whether Parts affected lists every part the work touches:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}${plan.ratings[f].guess ? ' (first guess)' : ''}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}${plan.ratings.path.line ? `\n- Path: ${plan.ratings.path.line}` : ''}` : '';
   const told = levelText(doc, plan, unit, true, holds);
@@ -390,7 +391,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   // A delivery reviewer is chosen only from the current completed check: while the check has no result, or its result is not this
   // code's, the hand waits or is refused here, before a packet is made or a worker is launched. Nothing starts a check from here.
   if (unit === 'delivery-review') {
-    const admitted = reviewReadiness(repo, t, {base: reviewBase(repo, t), held: started?.deliverCheck ?? null});
+    const admitted = reviewReadiness(repo, t, {base: reviewBase(repo, t), held: started?.deliverCheck ?? null, kitRoot: ctx?.kitRoot});
     if (!admitted.ready) throw refuse('check-not-ready', 'stop', `no delivery reviewer can be handed yet: ${admitted.why}. This hand never starts a check; it is handed once the check has a completed result: ${admitted.state === 'none' ? `govkit deliver-check ${t.name}` : `govkit next ${t.name} --timed`}.`, NOTHING_WRITTEN);
     started = {...started, deliverCheck: admitted.dc};
   }
@@ -1330,9 +1331,16 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   if (stage === 'intent') checkout(repo, t, NOTHING_WRITTEN, 'intent');
   const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? phaseOneRatingsOf(started) : null;
   if (!look || !FACTORS.every(f => look[f]?.rating && look[f]?.reason)) throw no('no-first-look', `the Phase 1 ratings and their reasons are needed to choose the planner: run govkit start planning ${t.name}, then rate the starting items with a separate --why for each factor, and hand again.`);
-  const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
+  const view = stage === 'intent' ? projectItems(repo, defaultOrHead(repo), {except: t.name}) : null;
+  const capabilityDeltas = wanted.flatMap(id => {
+    const raw = view?.wanted?.[id] ?? readRecord(repo, itemFile(id));
+    const parsed = raw ? readItem(raw) : null;
+    return (parsed?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name);
+  });
+  const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating,
+    gateSnapshot: {files: [], capabilityDeltas, taskCount: Math.max(1, wanted.length), verify: 'command',
+      ratings: {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}}}, loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config).path === 'simple';
   if (stage === 'intent') {
-    const view = projectItems(repo, defaultOrHead(repo), {except: t.name});
     for (const id of wanted) {
       if (!(id in view.wanted)) throw no('no-such-item', `"${id}" is not a wanted item; the wanted items are ${Object.keys(view.wanted).sort().join(', ') || 'none'}.`);
       if (view.states?.[id] !== 'ready') throw no('item-not-ready', `the item ${id} is not ready: ${view.states?.[id] ?? 'unknown'}.`, 'stop');

@@ -1,6 +1,6 @@
 // Pure completion decisions and text composition from complete.mjs. No I/O imports.
 import {join, sep} from 'node:path';
-import {CHANGE_PREFIX} from './paths.mjs';
+import {CHANGE_PREFIX, RECORDS_BRANCH} from './paths.mjs';
 import {parseLedger} from './records-core.mjs';
 import {criteriaOf, scenariosOf, shownFor, applyRequirements, FACTORS, RATINGS} from './plan.mjs';
 import {hv} from './target-core.mjs';
@@ -276,4 +276,35 @@ export function endLines(t, primary, emptied, intake = null) {
       `For general use, run govkit from the main folder: ${primary}.`);
   } else lines.push(`Run later commands from the main folder: ${primary}.`);
   return lines;
+}
+
+export function pushLines(pub, {def, change, hasRemote = false} = {}) {
+  const out = [];
+  if (pub.skipped) {
+    out.push(`not pushed: ${pub.skipped}`);
+    if (/manual/.test(pub.skipped) && hasRemote && def)
+      out.push(`  to publish: git push origin ${def} ${RECORDS_BRANCH}${change ? ` && git push origin --delete ${change}` : ''}`);
+    return out;
+  }
+  if (pub.pushed.length) out.push(`pushed: ${pub.pushed.join(', ')}${pub.deleted.length ? `; deleted on origin: ${pub.deleted.join(', ')}` : ''}`);
+  else if (pub.deleted.length) out.push(`deleted on origin: ${pub.deleted.join(', ')}`);
+  for (const f of pub.failed) {
+    if (/^not deleted/.test(f.why)) { out.push(`kept on origin: ${f.branch} (${f.why.replace(/^not deleted: /, '')})`); continue; }
+    const del = /^delete failed/.test(f.why);
+    out.push(`not pushed: ${f.branch ?? '?'}: ${f.why}${f.branch ? `; run: ${del ? `git push origin --delete ${f.branch}` : `git push origin ${f.branch}`}` : ''}`);
+  }
+  return out;
+}
+
+export function simpleReportLines(s, delivered, costed) {
+  return ['', ...reportHeading(), '', `Merged on the owner's yes ${s.where ?? 'given at the plan'} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
+    `The ratings${s.where === 'to what is wanted' ? ', as its planner set them firm,' : ''} and any raise since the approval:`, ...s.ratings, '', 'The requirement text applied:', ...(appliedText(delivered?.changes ?? []).length ? appliedText(delivered.changes) : ['- none: the item changes no requirement']), '',
+    ...(s.limits?.length ? ['Kit text limits changed:', ...s.limits, ''] : []),
+    ...(s.tests?.length ? ['What the tests cost:', ...s.tests.map(x => `- ${x}`), ''] : []),
+    'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered];
+}
+export function inPlaceReportLines(p, check, costed) {
+  return ['', ...reportHeading(), '', `Done in place by this session on the owner's yes to what is wanted (${p.yes}); no planner and no reviewer was started.`, '', `Files changed: ${p.files.join(', ')}`, '',
+    'What the checks showed:', `- the recorded look: ${p.look}`, `- the kit's check of the files against the list: passed (${p.files.length} of at most 2, each in the list, no requirement)`, `- project check: ${check}`, '',
+    'The change:', ...p.diff, '', 'Cost:', `- ${costed}`];
 }

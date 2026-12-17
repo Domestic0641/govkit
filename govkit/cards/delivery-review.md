@@ -1,7 +1,7 @@
 ## delivery-review · Review the delivery
 
 **Purpose:**
-Check what was built against the plan and the evidence, task by task.
+Check what was built at Gate 6 against `change.md` and the evidence, task by task.
 
 **Context:**
 same
@@ -29,17 +29,15 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-5. review `stays-within-plan` · The owner approved the item of simple work, and was shown no parts and no tasks: the planner wrote those after the yes, and no one reviewed them. Read the result against the item, then against the planner's tasks and Parts affected. Did the result stay within what the item says changes, and clear of what it lists as not included? A result that goes outside the item is a finding, also where a task asked for it.
-   - When: simple
+5. review `stays-within-plan` · When Gate 3 returned `none`, judge whether the delivery stays within `# Intent` and clear of `Not included` in `change.md`. A result outside `# Intent` is a finding, even if a task asked for it.
    - Of: `read-delivery`
-   - Against: `items` › item; `plan` › tasks; `plan-ledger` › evidence
+   - Against: `items` › item; `plan` › meaning; `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
 6. review `tests-and-documents` · Check the planned tests and documents.
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
 7. review `criteria-shown` · Check all criteria against evidence, with or without a plan table.
-   - When: beyond or requirement-text
    - Of: `read-delivery`
    - Against: `items` › item; `plan` › meaning; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review

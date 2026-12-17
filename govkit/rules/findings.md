@@ -1,17 +1,19 @@
 # Findings
 
 Applies: pasted
-Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it.
+Summary: A finding is one ledger line, settled once by whoever may settle it.
 
-Owner feedback on written work is a finding in the owner's words.
+Owner feedback is a finding in the owner's words.
 
-A worker corrects only what is inside its unit and returns other findings open. The planner settles all others, decides what they touch and records why, including where it disagrees. Diagnose together; settle each on its own evidence. Use `govkit finding settle` on the same line.
+A worker fixes only its unit and returns other findings open. The planner settles the rest with `govkit finding settle`, stating what each touches and why (including disagreements). Diagnose together; settle each on its evidence.
 
-- **Purpose, items or approved meaning:** revise the affected meaning as a whole in planning, ask the owner once and then update the tasks.
-- **Unapproved plan meaning:** correct it and take `corrected`; the one ask follows the review. This does not bypass approval for a purpose or item.
-- **Tasks:** amend in planning; stop for the owner if the simple path bars amendment.
-- **Delivery:** under unchanged tasks, name those needing implementation work; reserve review for evidence or a decision alone.
+- **Purpose, items or approved meaning:** revise as a whole in planning, ask the owner once, then update tasks.
+- **Unapproved plan meaning:** correct and take `corrected`; the ask follows review without bypassing intent approval.
+- **Tasks:** amend in planning; editing approved `# Intent` stops at Gate 0.
+- **Delivery:** under unchanged tasks, name those needing implementation; reserve review for evidence or a decision.
+
+Before escalating a finding into separate work, distinguish observed failure, unavoidable safety constraint, and prediction, and try local correction, re-slicing, in-scope replanning, or deferral first (preserving genuine preventive safety stops).
 
 ## Two rounds, then the owner
 
-After two unsupervised rounds since the owner last answered at a stop, do not send it back. Show what keeps failing and why; ask how to go on. Record the answer as the route says.
+When stopped after two unsupervised rounds, show what keeps failing and why, and ask how to go on.

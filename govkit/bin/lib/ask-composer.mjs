@@ -1,6 +1,7 @@
 // Pure (no-I/O) owner-ask composer for intent, plan, reviewed, revised, and completion stops.
 // Enforces the tight above-the-line vs. below-the-line boundary.
 import {tierRank} from './profiles.mjs';
+import {evaluateGates} from './gates-core.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const normLines = list => (list ?? []).map(collapse);
@@ -25,15 +26,23 @@ const LEVEL_HOW = { check: 'checked here, by the planner, that it is complete an
 export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
 export const SIMPLE_YES = 'It is built by a worker you can see, checked, merged and published as the project\'s policy says; no further ask is made.';
 
-function followsBasic(input) {
+export function follows(input, gatesConfig) {
+  const gates = gatesConfig ? evaluateGates(input?.gateSnapshot ?? input, gatesConfig) : null;
   const x = input ?? {}, isPlan = x.ratings !== undefined || x.review !== undefined, src = isPlan ? (x.ratings ?? {}) : x;
   const word = v => String(typeof v === 'object' && v !== null ? v.rating : v ?? '').toLowerCase(), rate = f => RATINGS.includes(word(src[f])) ? word(src[f]) : 'high';
   const pathLine = src.path, said = pathLine === true || (typeof pathLine === 'string' ? /^simple\b/i.test(pathLine) : Boolean(pathLine?.simple));
   const marked = Boolean(src.inPlace ?? x.inPlace) || (typeof pathLine === 'string' ? /^in[ \t-]+place\b/i.test(pathLine) : Boolean(pathLine?.inPlace));
-  const requirementText = Boolean(x.requirementText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
-  if (!hasRatings) return {path: 'beyond', way: 'ask-first', freshDelivery: false, research: 'as-today', afterYes: PLAN_YES};
-  const [risk, openness, reach] = FACTORS.map(rate), simple = said || (risk === 'low' && openness === 'low' && reach !== 'high'), open = openness !== 'low';
-  const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)], freshDelivery = risk === 'high';
+  const requirementText = Boolean(x.requirementText), kitText = Boolean(x.kitText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
+  if (!hasRatings) {
+    const level = (isPlan ? x.review?.level : x.level) || 'review', open = level === 'challenge';
+    return {...(gates ? {gates} : {}), rated: false, path: 'beyond', way: 'ask-first', inPlace: false, askFirst: true, planReview: {due: true, level}, research: 'as-today', freshDelivery: false, afterYes: PLAN_YES,
+      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText, 'kit-text': kitText, 'in-place': false, 'ask-first': true, 'review-first': false}};
+  }
+  const [risk, openness, reach] = FACTORS.map(rate);
+  const gateBlocksSimple = Boolean(gates && (gates.protectedSurface?.protected || gates.byGate?.[3]?.mode === 'isolated' || (gates.byGate?.[7]?.mode === 'owner-accept' && (risk !== 'low' || reach !== 'low'))));
+  const simple = !gateBlocksSimple && (said || (risk === 'low' && openness === 'low' && reach !== 'high')), open = openness !== 'low';
+  const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)];
+  const freshDelivery = risk === 'high' || Boolean(gates && gates.byGate?.[6]?.mode === 'isolated');
   const inPlace = marked && simple && [risk, openness, reach].every(r => r === 'low') && !requirementText, way = inPlace ? 'in-place' : simple ? 'simple' : open ? 'ask-first' : 'review-first';
   const afterYes = {
     'in-place': 'After your yes: this session makes the edit on a branch of its own; the kit checks it against the files safe to edit in place and runs the project\'s check, then it is merged and published as the project\'s policy says, and you get a report that shows the change.',
@@ -41,17 +50,17 @@ function followsBasic(input) {
     'ask-first': `After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
     'review-first': `After your yes: the plan is written and a fresh reviewer reviews it; then you are asked once, on the reviewed plan, with what the review found. Nothing is built before that yes; then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
   }[way];
-  return {path: simple ? 'simple' : 'beyond', way, freshDelivery, research, afterYes};
+  return {...(gates ? {gates} : {}), rated: true, path: simple ? 'simple' : 'beyond', way, inPlace, askFirst: simple ? null : open, planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
+    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText, 'kit-text': kitText, 'in-place': inPlace, 'ask-first': !simple && open, 'review-first': !simple && !open}};
 }
-
-export const yesOf = plan => plan?.ratings?.present && followsBasic(plan).path === 'simple' ? SIMPLE_YES : PLAN_YES;
+export const yesOf = plan => plan?.ratings?.present && follows(plan).path === 'simple' ? SIMPLE_YES : PLAN_YES;
 export const reviewedAfterYes = (plan, {delivered = false} = {}) => delivered
-  ? `After your yes: the work is already built and no further build is planned; it is checked${followsBasic(plan).freshDelivery ? ' by a fresh session' : ''} and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.`
-  : `After your yes: it is built and checked${followsBasic(plan).freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it. The plan is written and was reviewed before this ask.`;
+  ? `After your yes: the work is already built and no further build is planned; it is checked${follows(plan).freshDelivery ? ' by a fresh session' : ''} and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.`
+  : `After your yes: it is built and checked${follows(plan).freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it. The plan is written and was reviewed before this ask.`;
 
 const ratingsShown = (plan, reviewed = false, delivered = false) => {
   const k = plan.ratings, cap = f => f[0].toUpperCase() + f.slice(1);
-  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', reviewed ? reviewedAfterYes(plan, {delivered}) : followsBasic(plan).afterYes];
+  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', reviewed ? reviewedAfterYes(plan, {delivered}) : follows(plan).afterYes];
 };
 
 function workerMixLines(plan, slots = null) {
@@ -91,7 +100,7 @@ const actionsBlock = plan => {
 export const REVIEWED_YES = 'It is built next, then checked, and you are asked to accept it.';
 const REVIEWED_DELIVERED_YES = 'The work is already built and no further build is planned; it is checked and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.';
 const choiceBlock = (plan, reviewed = false, delivered = false) => {
-  const simple = plan?.ratings?.present && followsBasic(plan).path === 'simple';
+  const simple = plan?.ratings?.present && follows(plan).path === 'simple';
   const [one, two, four] = reviewed && delivered
     ? ['no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).', 'your yes is recorded and nothing moves forward until you say to go ahead.', 'the change is dropped without merging.']
     : reviewed
@@ -254,7 +263,7 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
 
 export const firstLookLine = look => `First look (a first guess): ${FACTORS.map(f => `${f} ${look?.[f]?.rating ?? '?'}`).join(', ')}.`;
 export function researchLine(look) {
-  const how = followsBasic({risk: look?.risk?.rating, openness: look?.openness?.rating, reach: look?.reach?.rating}).research;
+  const how = follows({risk: look?.risk?.rating, openness: look?.openness?.rating, reach: look?.reach?.rating}).research;
   return `Research goes ${{repository: 'as far as the repository and the project\'s own evidence', practice: 'to the repository, the project\'s own evidence and the established practice outside it', alternatives: 'to the repository, the project\'s own evidence, the options found outside it, and a look for a better way'}[how]}.`;
 }
 export const phaseOneRatingsOf = record => record?.phaseOneRatings ?? record?.firstLook;
@@ -269,7 +278,7 @@ export function wayOfLook(spec) {
   const look = phaseOneRatingsOf(spec);
   if (WAYS.includes(spec?.way)) return spec.way;
   if (!look || !FACTORS.every(f => RATINGS.includes(look[f]?.rating))) return null;
-  return followsBasic({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating,
+  return follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating,
     inPlace: Boolean(spec.inPlace) && inPlaceEligible(look, startingItems(spec))}).way;
 }
 
@@ -298,7 +307,8 @@ export function intentShown(spec = {}) {
   const known = once ? [knownActionsBlock(spec.actions)] : (spec.actions ?? []).length ? [`${knownActionsBlock(spec.actions)}\n\n${KNOWN_LATER}`] : [];
   const ordering = (spec.items ?? []).length > 1 && spec.ordering ? [`### Ordering\n\n${String(spec.ordering).trim()}`] : [];
   const ratingsModels = spec.ratingsAndModels ? [`### Ratings & models\n\n${String(spec.ratingsAndModels).trim()}`] : [];
-  return [...lookBlock(spec), ...ratingsModels, ...p.blocks, ...ordering, ...known, yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length, startingItems(spec).map(it => spec.items.indexOf(it) + 1)))].join('\n\n');
+  const projection = spec.gatesConfig ? [`### Projected gates\n\n${follows(spec.gateSnapshot ?? {}, spec.gatesConfig).gates.trace}`] : [];
+  return [...lookBlock(spec), ...ratingsModels, ...p.blocks, ...ordering, ...known, ...projection, yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length, startingItems(spec).map(it => spec.items.indexOf(it) + 1)))].join('\n\n');
 }
 
 export function askShown(spec, plan, {sizes, slots = null} = {}) {

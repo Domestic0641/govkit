@@ -4,15 +4,14 @@ Status: built (step 7g). The publication policy is the owner's (2026-12-04:
 "balanced", as in the old kit); the rest is proposed and awaits the owner's
 read.
 
-## What the route `accepted` does
+## What Gate 7 (`accepted` / `govkit advance`) does
 
 Everything is checked before the owner is asked, and again before anything
-is written. After the owner's yes the command does the rest, in this order,
-and each step can be taken again safely if a later one fails. For simple
-work the yes is the one given to what is wanted, before its plan was
-written ("The end of simple work", below); the steps are the same. Work
-done in place does not take this route: its own route merges it ("The end
-of work done in place", below).
+is written. Gate 7 (`completion-and-merge` in `govkit/config/gates.yaml`)
+evaluates two modes: `auto-merge` and `owner-accept` ("Gate 7: auto-merge vs
+owner-accept", below). After the required approval holds, the command does the
+rest in this order, and each step can be taken again safely if a later one
+fails.
 
 1. **Builds the merge apart.** In a scratch worktree at the default
    branch's tip it merges the change's branch without committing. A
@@ -102,116 +101,35 @@ follow-ups.
 `hand-over.md`, "When a session is closed", says when each other session
 is closed.
 
-## The end of simple work
+## Gate 7: `auto-merge` vs `owner-accept`
 
-Simple work (`rules/ratings.md`, "Who reviews") is asked once, about what
-is wanted, and that ask says what a yes does: the work is planned, built,
-checked, merged and published as the project's policy says. So completion
-asks nothing. The session that owns the change, its planner, takes the
-route `accepted` with no owner words, and the command:
+Gate 7 (`completion-and-merge`) replaces the retired `simple` and `in-place`
+completion paths with a single mechanical decision evaluated by
+`evaluateGates` against trusted `govkit/config/gates.yaml`:
 
-- **Takes the yes from the plan's own ledger.** It is the owner's words in
-  the latest approval entry there. For simple work that entry says
-  `approved: what is wanted`: the route `plan written` wrote it when the
-  planner recorded the plan, from the words of the owner's yes to the item
-  and the ask as it was shown, which were kept with the change's place. The
-  entry claims no approval of the plan, which the owner did not see. Where
-  the plan itself was put to the owner (it went outside its item, or the
-  item was approved earlier with nothing started), the entry says
-  `approved: meaning` and holds the words of that yes. The completion entry
-  and the report say which it was: "the owner's yes to what is wanted" or
-  "the owner's yes given at the plan". With no such entry the route is
-  refused (`no-yes`) and the owner is asked.
-- **Why the plan's ledger.** The yes to the item is first recorded in the
-  project's governance ledger, on the records branch. A merge reads only
-  the change's own branch, so the words are copied to the plan's ledger
-  when the plan is recorded, marked as a yes to what is wanted. Reading
-  them from the governance ledger at the merge was rejected: the change's
-  branch would then hold a plan with no approval beside it.
-- **Merges only on a clean check of the result.** The delivery review must
-  have passed, and no finding may be open: with one open, nothing is merged
-  (`open-findings`) and the owner is asked what to do with it. The project's
-  check must have passed on the code being merged, as for any merge.
-- **Writes the completion entry itself**, with the yes as its authority.
-  Each scenario of a requirement the item adds or changes is recorded as
-  judged by the delivery review, which asked whether it is shown by evidence;
-  an item that changes no requirement records "none".
-- **Applies the item's requirement text** in the merge, exactly as the owner
-  approved it in the ask about what is wanted, by the steps above.
-- **Does not wait for follow-ups.** A follow-up the work offered does not
-  hold the merge. It is named in the report and put to the owner at the next
-  ask about what is wanted (`rules/follow-ups.md`).
-- **Prints the report**, which the agent shows the owner: that the work was
-  merged on their yes; what was done, task by task, with the worker of each;
-  what the delivery review and the project's check found; the ratings as
-  the planner set them firm, and any raise since; the requirement text
-  applied; the cost; and the follow-ups offered.
+- **`auto-merge`** is eligible only when every condition holds:
+  - `risk: low` and `reach: low` (firm ratings, never lowered after Gate 0 without owner words),
+  - all prior gates (Gates 0–6) pass with no open findings,
+  - no protected surface (`govkit/`, `bin/govkit`, `.github/`, `capabilities/`, `AGENTS.md`, `govkit.yaml`, `govkit/config/gates.yaml`) or declared capability delta is touched,
+  - affirmative proof and scope fit hold: current `deliver-check` + project check passed on the merge-candidate `HEAD`, every task proof passed, every requirement scenario is confirmed by passing proof (no `owner` / human-only scenarios), and no unplanned or excluded edits exist,
+  - no waiver or text-limit raise is requested.
+  When eligible, completion merges on the owner's Gate 0 approval (recorded in
+  the plan's ledger), applies any approved requirement deltas, does not wait
+  for offered follow-ups (they are named in the report and offered at the next
+  ask), and prints the diff, proof report, ratings, and cost.
+- **`owner-accept`** is required whenever any `auto-merge` condition fails:
+  middle or high risk or reach, any protected surface or capability delta, any
+  manual (`owner`) scenario, any waiver or limit raise, missing/stale/failing
+  proof, or any open finding. Nothing merges until the owner explicitly
+  accepts (`govkit advance <name> --owner "<words>"` or the compatibility
+  adapter `govkit route completion <name> accepted --owner "<words>"`) and
+  the project's check passes on the merged code.
+- **Open findings always block.** An open finding stops both `auto-merge` and
+  `owner-accept` (`open-findings`) until settled.
 
-Work whose rating was raised off the simple path does not end this way: its
-plan is reviewed and put to the owner, and it ends with the owner's
-acceptance, like any other. Until the owner has approved that plan (the
-route `plan approved` of `planning`), the delivery review and this route
-are refused (`plan-not-approved`): the yes to what is wanted is not an
-approval of the plan. The acceptance ask of work beyond the simple path
-names the ratings and any raise.
-
-## The end of work done in place
-
-Work done in place (`rules/ratings.md`, "Who reviews") has no tasks, no
-delivery review and no completion action. The session that made the edit
-closes it from the change's folder with one route of `planning`:
-
-    govkit route planning <name> "done in place"
-
-`--check` runs the comparison and the look and merges nothing. The route
-does this, in order, and merges nothing unless every step passes:
-
-1. **Finds the mark and the yes.** The work must be marked as done in place
-   and its place made at the owner's yes to what is wanted, whose words the
-   place holds. Otherwise it refuses (`not-in-place`, `no-yes`).
-2. **Compares the edit with the test.** It lists every file changed or
-   added in the change's folder and refuses (`not-in-place`), naming each
-   file and why, when one is under `capabilities/`, one is not on the
-   project's list of files safe to edit in place, there are more than two,
-   or `govkit.yaml` changes that list, the project's check or the
-   publishing setting. The list is read from the default branch as it stood
-   when the branch was cut. An item that holds requirement text is refused
-   too (`in-place-requirement`), and a folder with no edit (`no-edit`).
-3. **Runs the look recorded in Phase 1.** A command written first in
-   the mark, in backticks, is run in the change's folder, with 600 seconds
-   to finish; a failure refuses (`look-failed`). Any other look is the
-   session's own: the route records that the session took it as made.
-4. **Records the work on the change's branch,** in one commit: the edit, a
-   plan that holds the item, the three ratings, the line `Path: in place:
-   <the look>` and the files changed, and an approval entry that says
-   `approved: what is wanted`, with the owner's words and the ask as shown.
-5. **Builds the merge and runs the project's check on it,** as the route
-   `accepted` does, with a completion entry that names the files, what the
-   look showed, the kit's check of the files and the project's check.
-6. **Merges, publishes as the policy says, ends the change's place and
-   prints the report,** which the session shows the owner: that the work
-   was done in place on their yes to what is wanted, with no planner and no
-   reviewer; the files changed; what the look, the kit's check of the files
-   and the project's check showed; the change itself, as a diff (its first
-   120 lines when it is longer, with the command that shows the rest); and
-   the cost.
-
-A refusal or a failing check merges nothing, and the edit stays in the
-change's folder, uncommitted. There are two ways on: correct the edit and
-take the route again; or put the edit back and take the mark off (`govkit
-level <name> in-place off`), which sends the work to a planner as simple
-work. The mark is not taken off while the folder holds an edit
-(`edit-in-folder`), so that the planner starts from the folder as it was
-cut.
-
-- **Why the refusals are the review.** No second session reads this work.
-  What stands in for one is a test a command can apply, the project's
-  check, and a report that puts the change itself in front of the owner; a
-  revert undoes it.
-- **Why a branch for two lines.** Nothing in the kit merges without a
-  change branch, and an item counts as delivered when a completion entry
-  merged from such a branch names it. A merge straight onto the default
-  branch would have needed a second way to do both.
+Legacy plans created under the retired `simple` or `in-place` routes remain
+readable through compatibility adapters, but new changes use Gate 7
+`auto-merge` or `owner-accept` via `govkit advance <name>`.
 
 ## Publication policy
 

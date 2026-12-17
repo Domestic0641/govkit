@@ -309,7 +309,7 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
   const c = ctx(repo), draft = text => text.includes('\n## Decisions\n');
   started(repo);
   const dir = intentDir(repo);
-  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({noChange: true}));
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
   const text = read(join(dir, 'change.md')), planPart = text.slice(text.indexOf('\n# Plan\n'));
   assert.ok(planPart.includes('\n## Parts affected\n') && planPart.includes('\n## Actions that need a yes\n') && !draft(planPart) && !planPart.includes('\n## Executive summary\n') && !planPart.includes('\n## Not included\n'), 'the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due');
@@ -324,10 +324,10 @@ test('the approval draft drops governance essay and duplicate manual field check
   planning(repo);
   assert.deepEqual(heads(), ['Approved', 'Shown to the owner'], 'the approval draft keeps only command-filled Approved and Shown to the owner');
   firstLook(c);
-  const again = start(c, {action: 'planning', name: 'p1'}).output;
+  const again = start(c, {action: 'planning', name: 'p1', full: true}).output;
   assert.deepEqual(heads(), ['Approved', 'Shown to the owner'], 'no essay or duplicate manual sections are added after Phase 1 ratings');
   assert.ok(!read(file).includes('When:'), 'the condition line is not left in the draft');
-  assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-(meaning|reviewed-plan)`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the card of simple work holds the ask about what is wanted, and no ask on a plan');
+  assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-plan`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the Intent View holds Gate 0 approve-intent and no post-Gate-0 plan ask');
   assert.match(again, /check the drafts\. [^\n]* govkit route planning p1 "intent approved" --check\n/, 'the check before its one ask is the check of the ask about what is wanted');
   assert.doesNotMatch(again, /route planning p1 "plan written" --check/);
   const asked = recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).output;
@@ -745,9 +745,17 @@ test('progressive change.md drafting populates # Intent and derives actions and 
   assert.match(text, /^## Tasks\n/m);
   const withAction = text
     .replace('- none: none known at intent', '- push: push release tag, because owner asked')
+    .replace('- <what the owner reviews and approves>', '- Add note search to notes.')
+    .replace('### <decision>\n- **Choice:** <what was chosen>\n- **Why:** <why>\n- **Rejected:** <alternative and why not>', '### Search method\n- **Choice:** Plain substring match\n- **Why:** Simplest\n- **Rejected:** Regex, unnecessary')
+    .replace('- <simpler way and why not chosen>', '- None simpler.')
+    .replace('- Assumes: <taken as true> (checked: <how> | not checked)\n- Risk: <what could go wrong> → <what limits damage>', '- Assumes: Notes fit in memory (checked: yes)\n- Risk: Case mismatch → normalize case')
+    .replace('| <what the owner will see> |  |', '| Searching finds the note | proof |')
     .replace(/\n- none: <why>/, '\n- none: no actions in plan')
+    .replace('- <what this change will not do>', '- Regex search')
     .replace('- `<path>`: <what changes> · used by: <what uses it>', '- `README.md`: update notes · used by: readers')
-    .replace('- Evidence read: <evidence read, or "none bears on this work", with reason>', '- Evidence read: none bears on this work, because small');
+    .replace('- Evidence read: <evidence read, or "none bears on this work", with reason>', '- Evidence read: none bears on this work, because small')
+    .replace('| <part> | <place> | <what changes> |', '| Notes | README.md | Document search |')
+    .replace('- <`#n` and what it settled; or "none needed", with reason>', '- none needed: direct change');
   writeFileSync(changePath, withAction);
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   assert.equal(r.complete, true, r.output);
@@ -771,3 +779,26 @@ test('completion prefill defaults Follow-ups raised to none only for simple plan
     else assert.doesNotMatch(section, /\bnone\b/, `${label}: non-simple completion does not default Follow-ups raised to none`);
   });
 });
+
+
+test('completion prefill leaves rejection reasons for the not accepted route to answer', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openPlanBranch(repo, {text: RATED_PLAN()}), c = ctx(wt);
+  const blank = newEntry(KIT, 'plan-ledger', 'completion', {plan: 'p1', action: 'completion', route: 'pending', date: '2026-12-14', session: 's1', base: 'abc'});
+  const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
+  const section = sectionsOf(draft).find(s => s.heading === '## Not accepted');
+  assert.equal(answerOf(section.lines), '', 'the rejection is not answered before the owner gives reasons');
+  const answered = draft.replace('## Not accepted\n', '## Not accepted\n- The owner rejected the result.\n');
+  assert.equal(answerOf(sectionsOf(prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', answered)).find(s => s.heading === '## Not accepted').lines), '- The owner rejected the result.');
+}));
+
+test('completion prefill matches gates-core on protected low-rated vs clean small in-context work', () => inRepo(repo => {
+  seededIntent(repo);
+  const protectedLow = CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: safe\nOpenness: low: clear\nReach: low: one file\n')
+    + '\n## Tasks\n\n### 1. Edit card\nRealizes: alpha\nWrite: `govkit/cards/planning.md`\nRead: `govkit/cards/planning.md`\nVerify: command\nActions: none\n- 1.1 `govkit/cards/planning.md`: tweak.\nProof: `node --test tests/govkit/render.test.mjs` passes.\nWhere: a worker\n';
+  const wt = openPlanBranch(repo, {rel: 'plans/p1/change.md', text: protectedLow}), c = ctx(wt);
+  const blank = newEntry(KIT, 'plan-ledger', 'completion', {plan: 'p1', action: 'completion', route: 'pending', date: '2026-12-14', session: 's1', base: 'abc'});
+  const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
+  const section = /## Follow-ups raised\n([\s\S]*?)(?=\n## |$)/.exec(draft)?.[1] ?? '';
+  assert.doesNotMatch(section, /\bnone\b/, 'protected low-rated plan is not treated as simple auto-merge');
+}));

@@ -3,23 +3,23 @@
 ## Requirements
 
 ### Requirement: Everything written is checked at least once, and the ledger attests to it (R1)
-Every part of a plan and every part of a delivery is checked before it is relied on, and the plan's ledger holds an entry that says so.
+Every plan and delivery that Gate 3 or Gate 6 requires to be reviewed is checked before it is relied on, and the ledger or gate trailer attests to it.
 
-#### Scenario: A plan is written
-- WHEN the tasks of work beyond the simple path are written
-- THEN the plan is reviewed, and the review is recorded in the ledger, before any task is carried out
+#### Scenario: Gate 3 plan review
+- WHEN Gate 3 returns `isolated`
+- THEN an isolated reviewer reviews the plan, and the review is recorded, before any task is carried out
 
-#### Scenario: A delivery is made
-- WHEN the tasks are delivered
-- THEN the delivery is checked, and the check is recorded in the ledger, before the owner is asked to accept it, or on the simple path before it is merged
+#### Scenario: Gate 6 delivery review
+- WHEN tasks are delivered
+- THEN `deliver-check` runs and Gate 6 runs any required `same-context` or `isolated` review before Gate 7 completion
 
-#### Scenario: Tasks on the simple path
-- WHEN the tasks of simple work are written
-- THEN no separate review of them is made and they are not put to the owner; the check of the delivery reads the result against the item and against them
+#### Scenario: Gate 3 returns none
+- WHEN Gate 3 returns `none`
+- THEN no plan review is run and Gate 6 checks the delivery against `change.md`
 
-#### Scenario: Work done in place
-- WHEN simple work is done in place by the session that took the request
-- THEN its check of the delivery is this: that session runs the look or the command that shows it right and the project's check, the kit compares the change with the test for work done in place, and the change and the results are recorded before the merge; no reviewer is started, and the report shows the owner the change itself
+#### Scenario: Gate 6 returns none
+- WHEN Gate 6 returns `none` for a small, low-risk, clean in-context edit
+- THEN `deliver-check` and its proof results are recorded before Gate 7 and no separate reviewer is started
 
 #### Scenario: A correction after a review
 - WHEN a plan or a delivery is corrected after a review and the meaning is unchanged
@@ -33,7 +33,7 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - WHEN a correction changes again more than half of the delivered lines
 - THEN the delivery is reviewed as if for the first time
 
-(plan `simple-work-approved-by-its-item`)
+(plan `mechanical-gates-and-advance`)
 
 ### Requirement: A plan beyond the simple path is reviewed by a fresh reviewer (R2)
 A fresh reviewer reviews every plan beyond the simple path, and on an open problem also asks whether a better way exists.
@@ -99,8 +99,8 @@ The review judges the delivery task by task using independently checked evidence
 - THEN it is not run again at acceptance or at the merge, unless relevant inputs including code or the default branch have changed since
 
 #### Scenario: Who reviews the delivery
-- WHEN a delivery is to be reviewed
-- THEN the planning session reviews it in its own context; a fresh session reviews it instead when the work's risk is rated high, when the planning session carried out the tasks itself, when the mechanical check raises a doubt, or when the change is too large to read without crowding the planning session's context; work done in place has no tasks and is checked as its own scenario says, with no reviewer
+- WHEN a delivery is checked at Gate 6
+- THEN `deliver-check` runs first; Gate 6 requires an `isolated` fresh reviewer when risk is high, `deliver-check` raises flags, a protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`) is touched, or the diff exceeds threshold (`>50` lines or `>2` files for in-context edits; `>150` lines or `>5` files for worker/loop deliveries); `same-context` review runs only when an isolated worker or loop wrote the code within threshold; and `none` is permitted only for small (`<=50` lines and `<=2` files), low-risk, non-protected in-context edits with clean `deliver-check` and affirmative current proof of every scenario and intent fit
 
 #### Scenario: A reviewed delivery is corrected
 - WHEN a delivery that a fresh session has reviewed is corrected
@@ -132,7 +132,7 @@ The review judges the delivery task by task using independently checked evidence
 - THEN use trusted default project settings, never a branch's weaker substitute, and reuse matching results across stages only for the same relevant code, base, checks, proofs and settings; stale or uncertain results cannot pass
 - THEN distinguish actual deviations from explanatory wording and judge the complete outcome against the approval
 
-(plan `slim-ceremony-and-triage`)
+(plan `mechanical-gates-and-advance`)
 
 ### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
 A fresh reviewer works in a separate context from whoever wrote the work.
@@ -210,8 +210,8 @@ A change is not sent back for another try a third time without the owner, and th
 - THEN the planning session shows the owner what keeps failing and why, and asks how to go on
 
 #### Scenario: Every unsupervised retry counts
-- WHEN a review of the plan or of the delivery sends the change back with findings, or an action is blocked and the work is tried again
-- THEN each is one round, and they count together
+- WHEN plan-review findings, delivery-review findings, or execution blocks/replans send the work back
+- THEN plan-review failure rounds, delivery-review failure rounds, and execution recovery rounds are each counted separately from the owner's last answer at a stop (so a first delivery review is round 1), and any cycle reaching a third unsupervised retry stops for the owner
 
 #### Scenario: The owner answers
 - WHEN the owner answers at a stop on the change, and the answer is recorded with the change
@@ -234,7 +234,7 @@ A change is not sent back for another try a third time without the owner, and th
 - THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
 - THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
 
-(plan `simple-revision-no-extra-stop`)
+(plan `mechanical-gates-and-advance`)
 
 ### Requirement: The delivery check shows what the tests cost (R9)
 The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.

@@ -237,29 +237,33 @@ A follow-up about the kit, noticed in a project that uses it, is offered in the 
 (plan `projects-stay-current`)
 
 ### Requirement: Planning runs in two code-rendered phases (R15)
-Planning is one card rendered in two phases: Phase 1 works out and approves what is wanted on every path, and Phase 2 renders only the steps, routes and record sections that the recorded path requires.
+Planning uses one compact additive-reveal card and one transition command (`govkit advance <name>`): before Gate 0 approval it reveals only Intent instructions, and after Gate 0 it unlocks Plan and execution-prep instructions while keeping Intent visible as a locked-by-default reference.
 
-#### Scenario: Phase 1 runs on every path
-- WHEN planning begins for a request
-- THEN the card shows only Phase 1 steps (read context, clarify, research proportionally, shape and order items, rate what starts now, and ask for approval), with no upfront first-look step and no Phase 2 steps
+#### Scenario: Intent View before Gate 0 approval
+- WHEN planning begins before Gate 0 approval
+- THEN the card shows only `# Intent` instructions and `govkit advance <name>`, preventing premature design or task slicing
 
 #### Scenario: Approving a sequence of items
 - WHEN the owner approves a proposed sequence of items and chooses what to work on now
-- THEN the whole sequence is recorded as wanted items with its dependencies, not only the item starting now
+- THEN the whole sequence is recorded as lightweight wanted items with its dependencies, and the starting item becomes `change.md`
 
-#### Scenario: Phase 2 is shaped by the path
-- WHEN Phase 1 ends with approval to work on an item
-- THEN Phase 2 renders only the steps, routes and record sections for that item's path: in-place shows only edit, verify and close (printed directly at approval); simple shows parts affected, item-fit check and tasks without the in-place step; review-first and ask-first show only their own stop order
+#### Scenario: Expanded View after Gate 0 approval
+- WHEN Gate 0 is approved
+- THEN planning unlocks `# Plan` and execution-prep instructions while keeping Intent visible as a locked-by-default reference (printing only the newly unlocked block when the same session continues, or the full combined card once for a fresh session)
 
-#### Scenario: Revising an item during Phase 2
-- WHEN a planner in Phase 2 revises its own item draft
-- THEN it stays in the Phase 2 card, the record check validates the plan against the drafted item revision, and the next owner ask includes the item change with the plan
+#### Scenario: Single transition command
+- WHEN the agent finishes a step and runs `govkit advance <name>`
+- THEN the command validates, commits, evaluates the seven gates from top to bottom, auto-skips `none`/`skip` gates, dispatches due reviewers or execution loops, and prints a one-line gate trace (`record submit` is optional on the happy path)
 
-#### Scenario: Findings step only on re-entry
-- WHEN planning starts with no open findings on the change
-- THEN the settle-findings step is not shown
+#### Scenario: Revising Intent after Gate 0
+- WHEN `# Intent` in `change.md` is edited after Gate 0 approval
+- THEN its hash change automatically invalidates Gate 0 on the next `govkit advance` and triggers a targeted re-approval
 
-(plan `planning-redesign`)
+#### Scenario: Findings stop work
+- WHEN an open finding exists
+- THEN `govkit advance` surfaces findings resolution before allowing approval or build gates to pass
+
+(plan `mechanical-gates-and-advance`)
 
 ### Requirement: Tasks are sliced as independently verifiable units with clear edit boundaries (R16)
 Every worker task is an independently verifiable unit whose `Write` list keeps the repository self-consistent and green at its boundary, with explicit profile, scope, and verification mode.

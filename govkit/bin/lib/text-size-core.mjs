@@ -70,7 +70,7 @@ export function describe(r) {
 
 // The changes to the list between two commits of a repository (`readAt(ref, path)` gives a file's text there, or null): the default branch's and
 // the branch's or the merge result's.
-export const changesBetween = (readAt, fromRef, toRef) => { const at = ref => { const t = readAt(ref, LIST_PATH); return t === null || t === undefined ? null : parseList(t); }; return changes(at(fromRef), at(toRef)); };
+export const changesBetween = (readAt, fromRef, toRef) => { const out = {raised: [], added: [], removed: []}; for (const path of [LIST_PATH, `govkit/${START_LIST_FILE}`]) { const at = ref => { const t = readAt(ref, path); return t == null ? null : parseList(t); }; const c = changes(at(fromRef), at(toRef)); for (const key of Object.keys(out)) out[key].push(...c[key]); } return out; };
 // The same change as lines for the completion entry and the report: each with both sizes and the owner's words.
 export const changeLines = (c, words) => [...c.raised.map(x => `raised ${x.name} from ${x.from} to ${x.to} bytes`), ...c.added.map(x => `added ${x.name} at ${x.size} bytes`), ...c.removed.map(x => `removed ${x.name}, which was ${x.limit} bytes`)].map(l => `${l}, on the owner's words: "${words}"`);
 

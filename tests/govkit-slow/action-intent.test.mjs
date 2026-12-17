@@ -43,9 +43,9 @@ test('next: with no name the project view and how to start; with a name, plannin
   seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes are tidy'}}});
   const all = next(ctx(repo), {});
   assert.equal(all.output, '- alpha: outcome of alpha — ready · touches notes · depends on nothing\n- beta: outcome of beta — waiting on alpha · touches notes · depends on alpha\nnext: planning (govkit start planning <a name> --request "<what the owner asks>")\n');
-  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno route has been committed for plan p1, and no change is open for it\.\n$/);
+  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno route has been committed for plan p1, and no change is open for it\.\nview: intent\n$/);
   approveIntent(repo, {items: {gamma: {add: 'Notes have tags'}}});
-  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno change is open for plan p1; the last route was planning: intent approved, on the records branch\.\n$/);
+  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno change is open for plan p1; the last route was planning: intent approved, on the records branch\.\nview: intent\n$/);
   refused('bad-name', () => next(ctx(repo), {name: 'Bad'}), 'retry-safe');
 }));
 
@@ -76,12 +76,14 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /Before you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p1 "intent approved" --check\n$/);
 }));
 
-test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
+test('start planning at the intent stage prints Intent View, projected 1-line gate trace, and no Expanded View steps; no template is printed', () => inRepo(repo => {
   seeded(repo);
   const o = plan(repo).output;
   const stepped = l => new RegExp('^\\d+\\. \\w+ `'+l+'`', 'm').test(o);
   for (const l of ['read-context', 'understand', 'shape-items', 'rate-starting', 'approve-intent']) assert.ok(stepped(l), l);
-  for (const l of ['develop-meaning', 'approve-meaning', 'write-tasks', 'settle-findings']) assert.ok(!stepped(l), l);
+  for (const l of ['develop-plan', 'advance-plan', 'approve-plan', 'settle-findings']) assert.ok(!stepped(l), l);
+  assert.match(o, /Intent View/);
+  assert.match(o, /^Gates \[sha256:[0-9a-f]+\]: G0=.* G7=/m);
   assert.doesNotMatch(o, /## First look/);
   assert.ok(o.includes('- **intent approved**') && !o.includes('- **plan written**'));
   assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
@@ -109,8 +111,8 @@ test('start twice in one session with nothing committed between: the second prin
   assert.ok(card(none()) && card(none()), 'no session id: nothing is remembered');
   assert.ok(!existsSync(join(repo, '.govkit', 'sessions', 'unknown.json')));
   const file = join(repo, '.govkit', 'sessions', 's1.json'), held = JSON.parse(read(file));
-  assert.deepEqual(Object.keys(held.procedures), ['planning:1:ask-first']);
-  writeFileSync(file, JSON.stringify({procedures: {'planning:1:ask-first': 'changed'}}));
+  assert.deepEqual(Object.keys(held.procedures), ['planning:intent']);
+  writeFileSync(file, JSON.stringify({procedures: {'planning:intent': 'changed'}}));
   assert.ok(card(plan(repo).output), 'a card that is not the one held (the kit changed) is printed again');
   assert.equal(git(repo, 'status', '--porcelain'), '');
 }));
@@ -706,8 +708,8 @@ test('the mark of work done in place survives a new start of planning after the 
   assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
   fill(join(intentDir(repo), 'governance-ledger.approval.md'));
   const approved = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, edit it'}).output;
-  assert.match(approved, /^\d+\. act `edit-in-place`/m);
-  assert.doesNotMatch(approved, /^\d+\. (?:judge|act) `develop-meaning`/m);
+  assert.match(approved, /Expanded View.*delta/i);
+  assert.match(approved, /^\d+\. act `advance-plan`/m);
   const said = next(c, {name: 'p1'}).output;
   assert.match(said, /It is done in place: the session that took it makes the edit in [^\n]+, then closes it: govkit route planning p1 "done in place"\./);
 }));
@@ -751,7 +753,8 @@ test('work done in place: a yes recorded on the holding route keeps the mark and
   start(c, {action: 'planning', name: 'p1'});   // a new start keeps the mark and the yes
   const out = open(c, {name: 'p1', items: 'alpha'}).output;
   assert.match(out, /^opened for the edit: change\/p1 /m); assert.match(out, /govkit route planning p1 "done in place"/);
-  assert.match(out, /^\d+\. act `edit-in-place`/m);
+  assert.match(out, /Expanded View.*delta/i);
+  assert.match(out, /^\d+\. act `advance-plan`/m);
   assert.match(out, /^next: the route done in place for plan p1/m);
   const st = startOf(join(wt, '.govkit', 'drafts', 'plan-p1'));
   assert.deepEqual(st.inPlace, {check: 'the read-me shows the line'}); assert.equal(st.itemYes.words, 'yes, fix it now');
@@ -1098,7 +1101,7 @@ test('change.md open/withdraw, essay-free approvals, and unchanged Meaning proce
   const approval = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.find(e => /^kind: approval$/m.test(e.raw));
   assert.ok(approval, 'approval entry recorded');
   assert.equal(approval.header.find(h => h.key === 'authority')?.value, 'yes', 'no [to: ...] annotation in authority');
-  assert.match(approval.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
+  assert.match(approval.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nratings: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
   assert.match(approval.body, /## Shown to the owner\n### How it will be built/);
   // Withdraw a draft change.md at meaning stage deletes change.md and its branch
   inRepo(repo2 => {

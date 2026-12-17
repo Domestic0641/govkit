@@ -231,10 +231,11 @@ const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(
 test('pure: roundsSince counted from the ledger text alone', () => {
   const same = (es, count, entries) => assert.deepEqual(roundsSince(ledgerOf(...es)), {count, entries});
   same([], 0, []);
-  // plan and delivery reviews with findings count together, after the approval
-  same([['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'], ['plan-review', 'findings']], 3, [2, 5, 6]);
-  // every retry counts: an execute entry with route findings, a blocked entry; the evidence entries of one route are one round
-  same([['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings']], 3, [2, 4, 5]);
+  // plan-review, delivery-review, and execution recovery cycles count separately
+  const interleaved = ledgerOf(['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'], ['plan-review', 'findings']);
+  assert.deepEqual(roundsSince(interleaved), {count: 2, entries: [2, 6]});
+  assert.deepEqual(roundsSince(ledgerOf(['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'])), {count: 1, entries: [5]});
+  assert.deepEqual(roundsSince(ledgerOf(['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings'])), {count: 1, entries: [5]});
   same([['approval', 'plan written', 'yes'], ['evidence', 'blocked'], ['plan-review', 'passed'], ['evidence', 'blocked']], 2, [2, 4]);
   // owner words that are not an answer at a stop (a reviewer line, an entry of another kind) do not restart the count
   same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['question', 'plan written', 'carry on'], ['plan-review', 'findings']], 2, [2, 4]);
@@ -804,6 +805,20 @@ function thirdRound(repo) {
   settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
   return {wt, c, ledger, back: {action: 'planning', name: 'p1', route: 'delivery corrected'}};
 }
+
+test('delivery correction is not stopped by earlier plan-review rounds', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt);
+  findingsOnPlan(wt);
+  settle(c, {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'fixed'});
+  route(c, {action: 'planning', name: 'p1', route: 'corrected'});
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const ref = deliveryFinding(c);
+  settle(c, {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'fixed'});
+  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output;
+  assert.match(out, /^next: delivery-review for plan p1$/m);
+}));
 
 test('governance approval: repeated simple plan written keeps one governance-ledger entry, while a real Phase 2 item revision records its approval', () => {
   inRepo(repo => {

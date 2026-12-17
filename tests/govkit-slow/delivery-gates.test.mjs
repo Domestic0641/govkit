@@ -16,6 +16,8 @@ import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound, currentDeliveryReview, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairEntryGenuine} from '../../govkit/bin/lib/deliver-core.mjs';
 import {preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
+import {evaluateGates} from '../../govkit/bin/lib/gates-core.mjs';
+import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {keyOf as inputKey, resultDigest} from '../../govkit/bin/lib/verification-run.mjs';
 import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from '../govkit/fixtures.mjs';
@@ -179,14 +181,14 @@ const settlementRoute = (wt, disposition = [], routeName = 'delivery corrected')
 
 test('pure: correction count only a recorded answer at the stop resets the attempt count', () => {
   const answered = ledgerOf([
-    entry(1, '## Findings\n\n- [open] bad', {kind: 'plan-review', route: 'findings'}),
+    entry(1, '## Findings\n\n- [open] bad', {kind: 'delivery-review', route: 'findings'}),
     entry(2, '', {kind: 'evidence', route: 'delivered'}),
     entry(3, '## Rounds answered\n\n- entry 1\n\n## Report\n\nThe owner said: change the approach.', {kind: 'owner-answer', route: 'not accepted'}),
     entry(4, '## Findings\n\n- [open] still bad', {kind: 'delivery-review', route: 'findings'}),
   ]);
   assert.equal(finding.roundsSince(answered).count, 1, 'an answer to the stop restarts the current count');
   const notAnAnswer = ledgerOf([
-    entry(1, '## Findings\n\n- [open] bad', {kind: 'plan-review', route: 'findings'}),
+    entry(1, '## Findings\n\n- [open] bad', {kind: 'delivery-review', route: 'findings'}),
     entry(2, '', {kind: 'evidence', route: 'delivered'}),
     entry(3, '## Report\n\nThe owner said: nice work, carry on.', {kind: 'owner-answer', route: 'not accepted'}),
     entry(4, '## Findings\n\n- [open] still bad', {kind: 'delivery-review', route: 'findings'}),
@@ -197,7 +199,7 @@ test('pure: correction count only a recorded answer at the stop resets the attem
 test('pure: correction count reaches the stop from the recorded entries, and the history survives an answer', () => {
   assert.equal(STOP_AT, 2);
   const rounds = ledgerOf([
-    entry(1, '## Findings\n\n- [open] bad one', {kind: 'plan-review', route: 'findings'}),
+    entry(1, '## Findings\n\n- [open] bad one', {kind: 'delivery-review', route: 'findings'}),
     entry(2, '## Findings\n\n- [open] bad one · recurred', {kind: 'delivery-review', route: 'findings'}),
   ]);
   assert.deepEqual(finding.roundsSince(rounds), {count: 2, entries: [1, 2]}, 'two rounds are read from the same entries');
@@ -566,4 +568,44 @@ function buildRedBaseline(repo, {breakHow = null} = {}) {
 test('coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour', () => inRepo(repo => {
   const wt = buildRedBaseline(repo);
   assert.doesNotThrow(() => passDeliveryReview(wt), 'the red baseline stands, and the current evidence proves the final behaviour');
+}));
+
+test('Gate 6/7 affirmative proof and mechanical floors from trusted gates config', () => inRepo(repo => {
+  const loaded = loadGatesConfig(repo, {kitRoot: join(process.cwd(), 'govkit')});
+  const base = {
+    files: ['search.txt'],
+    fileCount: 1,
+    taskCount: 1,
+    diffLines: 10,
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+    verify: 'command',
+    capabilityDeltas: [],
+    sections: ['intent', 'plan.meaning', 'plan.tasks', 'delivery'],
+    records: {changeArtifact: true, planReview: true, planApproval: true, ownerApprovalForProtected: true},
+    policyDigest: loaded.digest,
+    priorPolicyDigest: loaded.digest,
+    reusedProofs: true,
+    allowedEdits: [{file: 'search.txt', withinScope: true, excludedEdit: false}],
+    projectCheck: {status: 'passed'},
+    taskProofs: [{task: 1, status: 'passed'}],
+    scenarios: [{id: 's1', proofStatus: 'passed', task: 1}],
+  };
+  const pass = evaluateGates(base, loaded.config);
+  assert.equal(pass.byGate[6].status, 'pass');
+  assert.equal(pass.byGate[7].mode, 'auto-merge');
+  assert.equal(pass.byGate[7].status, 'pass');
+
+  for (const badStatus of ['missing', 'stale', 'human-only']) {
+    const fail = evaluateGates({...base, scenarios: [{id: 's1', proofStatus: badStatus, task: 1}]}, loaded.config);
+    assert.equal(fail.byGate[6].status, 'fail');
+    assert.equal(fail.byGate[7].status, 'fail');
+  }
+  const reachFloor = evaluateGates({...base, ratings: {risk: 'low', openness: 'low', reach: 'middle'}}, loaded.config);
+  assert.equal(reachFloor.byGate[7].mode, 'owner-accept');
+  assert.equal(reachFloor.byGate[7].status, 'fail');
+
+  const protectedFloor = evaluateGates({...base, files: ['govkit/bin/lib/complete.mjs']}, loaded.config);
+  assert.equal(protectedFloor.protectedSurface.protected, true);
+  assert.equal(protectedFloor.byGate[7].mode, 'owner-accept');
+  assert.equal(protectedFloor.byGate[7].status, 'fail');
 }));

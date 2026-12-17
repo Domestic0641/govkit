@@ -92,6 +92,7 @@ export const CATALOGUES = [
   {key: 'facts', heading: 'Facts', fields: ['Status', 'Definition', 'Observed by', 'Use', 'Kit source'], optional: ['Kit source'], use: ['always', 'selective']},
   {key: 'commands', heading: 'Commands', fields: ['Kind', 'Status', 'Definition', 'Effects', 'Kit source'], optional: ['Kit source'], kinds: ['action', 'route', 'helper']},
   {key: 'profiles', heading: 'Profiles', fields: ['Status', 'Model', 'Definition', 'Kit source'], optional: ['Kit source']},
+  {key: 'gates', heading: 'Gates', fields: ['Policy source', 'Modes', 'Required sections', 'Required records', 'Rules'], optional: ['Policy source', 'Modes', 'Required sections', 'Required records', 'Rules']},
 ];
 // The default blocked and findings routes (schema §6): every action has them unless it names its own (owner 2026-10-26: both go to the disposer).
 export const BLOCKED_TARGET = 'planning';
@@ -462,4 +463,35 @@ export function profileSections(yamlText) {
     const r = l.match(/^ {2}([a-z][a-z0-9-]*):\s*$/); if (r) { names.add(r[1]); inFlows = false; continue; }
     if (/^ {4}workflows:/.test(l)) { inFlows = true; continue; } const w = l.match(/^ {6}- ([a-z0-9-]+)/); if (inFlows && w) names.add(w[1]); else if (/^ {4}\S/.test(l)) inFlows = false; }
   return [...names].map(n => `## ${n} · ${n}\n\n**Status:**\ndraft\n\n**Model:**\nFrom config/model-roles.yaml.\n\n**Definition:**\nThe ${n} profile.\n`);
+}
+export function gateSections(gatesConfig, revisionLabel = 'governing-kit') {
+  if (!gatesConfig?.gates) return [];
+  const ps = gatesConfig.protectedSurfaces ?? {}, th = gatesConfig.thresholds ?? {}, rt = gatesConfig.ratchet ?? {};
+  const policyBlock = [
+    `## policy · Gate policy`,
+    '',
+    `**Policy source:**`,
+    revisionLabel,
+    '',
+    `**Rules:**`,
+    `- Protected prefixes: ${(ps.prefixes ?? []).join(', ') || 'none'} (capability deltas protected: ${ps.capabilityDeltasAlwaysProtected ? 'yes' : 'no'})`,
+    `- Localized: <=${th.localized?.maxFiles ?? '?'} files, <=${th.localized?.maxTasks ?? '?'} tasks`,
+    `- Research inline: <=${th.research?.inlineMaxFiles ?? '?'} files, min(risk, openness) <= ${th.research?.inlineMaxMinRiskOpenness ?? '?'}`,
+    `- Execution: in-context <=${th.execution?.inContextMaxTasks ?? '?'} task / <=${th.execution?.inContextMaxFiles ?? '?'} files (risk ${th.execution?.inContextRisk ?? '?'}, verify ${th.execution?.inContextVerify ?? '?'}, unprotected: ${th.execution?.inContextRequireUnprotected ? 'yes' : 'no'}); worker <=${th.execution?.workerMaxTasks ?? '?'} tasks; loop >=${th.execution?.loopMinTasks ?? '?'} tasks`,
+    `- Diff isolation: in-context <=${th.diffIsolation?.inContextMaxLines ?? '?'} lines / <=${th.diffIsolation?.inContextMaxFiles ?? '?'} files; mixed authorship isolated: ${th.diffIsolation?.isolateOnMixedAuthorship ? 'yes' : 'no'}; middle-risk in-context isolated: ${th.diffIsolation?.isolateOnMiddleRiskInContext ? 'yes' : 'no'}`,
+    `- Ratchet: monotonic=${rt.monotonic ? 'yes' : 'no'}, shrink_does_not_downgrade=${rt.shrinkDoesNotDowngrade ? 'yes' : 'no'}`,
+    '',
+  ].join('\n');
+  const perGate = Object.entries(gatesConfig.gates).sort((a, b) => Number(a[0]) - Number(b[0])).map(([n, g]) => {
+    const out = [`## gate-${n} · Gate ${n}: ${g.name}`, ''];
+    if (g.modes?.length) out.push('**Modes:**', g.modes.join(', '), '');
+    if (g.requiredSections?.length) out.push('**Required sections:**', g.requiredSections.join(', '), '');
+    if (g.requiredRecords?.length) out.push('**Required records:**', g.requiredRecords.join(', '), '');
+    if (g.autoMergeRequires) {
+      const am = g.autoMergeRequires;
+      out.push('**Rules:**', `auto-merge requires risk=${am.risk}, reach=${am.reach}, all_prior_gates_pass=${am.requireAllPriorGatesPass}, no_protected_surface=${am.requireNoProtectedSurface}`, '');
+    }
+    return out.join('\n');
+  });
+  return [policyBlock, ...perGate];
 }

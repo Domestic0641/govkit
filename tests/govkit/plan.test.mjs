@@ -1,3 +1,4 @@
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs';
@@ -1822,4 +1823,19 @@ test('parseItem parses optional ## Priority and composePhaseOneOrdering orders m
   assert.match(composed.text, /1\. item-c \(ready, priority: high\)/);
   const whenInProgress = composePhaseOneOrdering(items, {delivered: [], inProgress: {'item-c': 'p1'}});
   assert.equal(whenInProgress.next, 'item-a');
+});
+
+
+test('gate projection agrees between follows and intent for protected and unprotected work', () => {
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  for (const [files, risk, reach, mode] of [[['src/a.mjs'], 'low', 'low', 'auto-merge'], [['capabilities/a.md'], 'low', 'low', 'owner-accept'], [['src/a.mjs'], 'middle', 'low', 'owner-accept']]) {
+    const snapshot = {files, taskCount: 1, ratings: {risk, openness: 'low', reach}, sections: ['intent', 'plan.meaning', 'plan.tasks', 'delivery'], records: {changeArtifact: true, planReview: true, planApproval: true, ownerApprovalForProtected: true}, policyDigest: 'digest', projectCheck: {status: 'passed'}, taskProofs: [{status: 'passed'}]};
+    const result = follows({risk, openness: 'low', reach, gateSnapshot: snapshot}, config);
+    const shown = intentShown({gatesConfig: config, gateSnapshot: snapshot});
+    assert.equal(result.gates.byGate[7].mode, mode);
+    assert.equal(result.gates.protectedSurface.protected, files[0].startsWith('capabilities/'));
+    assert.equal(result.path, mode === 'auto-merge' ? 'simple' : 'beyond');
+    assert.equal(result.planReview.due, mode !== 'auto-merge');
+    assert.ok(shown.includes(result.gates.trace));
+  }
 });

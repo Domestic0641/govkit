@@ -14,11 +14,15 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof, reviewReadiness} from '../../govkit/bin/lib/deliver.mjs';
 import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay, termsOf} from '../../govkit/bin/lib/deliver-core.mjs';
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
+import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
+import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {hold} from '../../govkit/bin/lib/level.mjs';
 import {commandsOf, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
-import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
+import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, CHANGE_PLAN, kitRoot, KIT, NOLAUNCH, route, built} from '../govkit/fixtures.mjs';
@@ -72,24 +76,30 @@ test('pure: whoReviews gives every review choice from plain need facts', () => {
   assert.equal(whoReviews(null, 'p1', {fresh: false}), 'Who reviews: you, the planning session, in your own context: no task of yours was done here, no flag, and the change is not large.');
 });
 
-test('pure: freshDecision chooses the reviewer from plain check, evidence and line facts', () => {
+test('pure: freshDecision chooses the reviewer from plain check, evidence, line facts, and gates.yaml', () => {
+  const gatesCfg = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
   const ev = worker => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: worker}]}];
-  const rated = risk => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\nPath: simple: yes\n\n## Meaning\n\nA thing.\n`);
-  const inPlace = parsePlan('# Plan: p1\n\nItems: alpha\nRisk: low: one way\nOpenness: low: one way\nReach: low: one file\nPath: in place: the read-me reads right\n\n## Meaning\n\nA thing.\n');
-  assert.deepEqual(freshDecision({name: 'p1', plan: inPlace, es: [], dc: {}, current: false}), {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'});
+  const rated = (risk, write = '`README.md`') => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\n\n## Meaning\n\nA thing.\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: ${write}\nRead: \`README.md\`\nVerify: command\n- 1.1 ${write}: change\nProof: \`test -f README.md\` passes\nWhere: a worker\n`);
   assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {state: 'running', runId: 'r1'}, current: false, wait: 'the delivery check of p1 is running (run r1)'}),
     {missing: true, wait: 'the delivery check of p1 is running (run r1)'});
   assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 32, was: {number: 4}, since: 'abcdef1234567890', moved: 7}),
-    {fresh: false, recheck: {since: 'abcdef1234567890', entry: 4}, why: 'a fresh session reviewed this delivery (entry 4); 7 lines changed since the fresh review (entry 4, at abcdef123), against 32 since the plan review'});
+    {fresh: false, mode: 'same-context', recheck: {since: 'abcdef1234567890', entry: 4}, why: 'a fresh session reviewed this delivery (entry 4); 7 lines changed since the fresh review (entry 4, at abcdef123), against 32 since the plan review'});
   assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 37, was: {number: 4}, since: 'abcdef1234567890', moved: 60}),
-    {fresh: true, why: '60 lines changed since the fresh review (entry 4, at abcdef123), against 37 since the plan review: more than half, so it is reviewed as for the first time'});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: false});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('high'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: true, why: "the work's risk is rated high (REASON-OF-RISK)"});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('this session'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: true, why: 'the planning session carried out task 1 itself (the evidence says "this session")'});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, over: 10}), {fresh: true, why: 'the mechanical check flagged: unplanned file (1)'});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: []}, current: true, lines: 32, over: 10}), {fresh: true, why: "the change is large: 32 changed lines, over the 10 that review.fresh_delivery_over_lines allows"});
-  assert.deepEqual(freshDecision({name: 'p1', plan: rated('high'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, over: 10}),
-    {fresh: true, why: "the work's risk is rated high (REASON-OF-RISK); and the mechanical check flagged: unplanned file (1)"});
+    {fresh: true, mode: 'isolated', why: '60 lines changed since the fresh review (entry 4, at abcdef123), against 37 since the plan review: more than half, so it is reviewed as for the first time'});
+  const sameCtx = freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(sameCtx.fresh, false); assert.equal(sameCtx.mode, 'same-context');
+  const highRisk = freshDecision({name: 'p1', plan: rated('high'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(highRisk.fresh, true); assert.equal(highRisk.mode, 'isolated');
+  assert.match(highRisk.why, /the work's risk is rated high \(REASON-OF-RISK\)/);
+  const flagged = freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(flagged.fresh, true); assert.equal(flagged.mode, 'isolated');
+  assert.match(flagged.why, /the mechanical check flagged: unplanned file \(1\)/);
+  const tooBig = freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: []}, current: true, lines: 151, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(tooBig.fresh, true); assert.equal(tooBig.mode, 'isolated');
+  assert.match(tooBig.why, /the change exceeds same-context review bounds/);
+  const both = freshDecision({name: 'p1', plan: rated('high'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(both.fresh, true); assert.equal(both.mode, 'isolated');
+  assert.match(both.why, /the work's risk is rated high \(REASON-OF-RISK\); and the mechanical check flagged: unplanned file \(1\)/);
 });
 
 test('pure: verdictFlag names each typed verdict and mechanicalCheck composes every report line from plain facts', () => {
@@ -620,4 +630,79 @@ test('worktreeProof reads the assignment Verify mode: observation and command-fr
   // Legacy callers passing only a proof object keep the command proof path.
   const old = worktreeProof(repo, {name: 'p1', proof: {command: 'test -f f.txt', expected: 'shows it'}});
   assert.equal(old.ok, true); assert.equal(old.command, 'test -f f.txt');
+}));
+
+test('Gate 6 reviewer choice follows trusted gates.yaml (protected low -> isolated, clean small in-context -> none, worker within 150L/5F -> same-context)', () => {
+  const gatesCfg = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const ev = worker => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: worker}]}];
+  const planWith = ({risk = 'low', write = '`README.md`'} = {}) => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: ${write}\nRead: \`README.md\`\nVerify: command\n- 1.1 ${write}: change\nProof: \`test -f README.md\` passes\nWhere: a worker\n`);
+  const prot = freshDecision({name: 'p1', plan: planWith({risk: 'low', write: '`govkit/bin/x.mjs`'}), es: ev('w1'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['govkit/bin/x.mjs'], gatesConfig: gatesCfg});
+  assert.equal(prot.fresh, true); assert.equal(prot.mode, 'isolated');
+  const inCtx = freshDecision({name: 'p1', plan: planWith({risk: 'low', write: '`README.md`'}), es: ev('this session'), dc: {flags: []}, current: true, lines: 12, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  assert.equal(inCtx.fresh, false); assert.equal(inCtx.none, true); assert.equal(inCtx.mode, 'none');
+  const workerOk = freshDecision({name: 'p1', plan: planWith({risk: 'middle', write: '`src/a.js`'}), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 120, fileCount: 4, files: ['src/a.js', 'src/b.js', 'src/c.js', 'src/d.js'], gatesConfig: gatesCfg});
+  assert.equal(workerOk.fresh, false); assert.equal(workerOk.mode, 'same-context');
+  const workerOverLines = freshDecision({name: 'p1', plan: planWith({risk: 'middle', write: '`src/a.js`'}), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 151, fileCount: 4, files: ['src/a.js', 'src/b.js', 'src/c.js', 'src/d.js'], gatesConfig: gatesCfg});
+  assert.equal(workerOverLines.fresh, true); assert.equal(workerOverLines.mode, 'isolated');
+});
+
+test('reviewReadiness rejects running or non-current checks and trusted gates.yaml policy change invalidates prior reused check results', () => inRepo(repo => {
+  const gatesText = readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8');
+  mkdirSync(join(repo, 'govkit', 'config'), {recursive: true});
+  writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), gatesText);
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["true"]\n  timeout: 20\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'seed trusted gates.yaml and govkit.yaml');
+  const wt = delivered(repo);
+  const base = reviewBase(wt, T);
+  const dc1 = deliverCheck(wt, {name: 'p1', base});
+  assert.equal(dc1.state, 'passed');
+  const ready1 = reviewReadiness(wt, T, {base, held: dc1});
+  assert.equal(ready1.ready, true);
+  // Running check is rejected
+  const runningClaim = beginRun(wt, {name: 'p1', inputs: {version: 1, project: 'a'.repeat(64), proofs: {1: 'b'.repeat(64)}}, request: {project: true, tasks: null, limit: 120}, ceiling: 60});
+  assert.equal(runningClaim.started, true);
+  const whileRunning = reviewReadiness(wt, T, {base});
+  assert.equal(whileRunning.ready, false);
+  assert.equal(whileRunning.state, 'running');
+  finishRun(wt, {name: 'p1', id: runningClaim.id, state: 'failed', output: 'failed'});
+  // Non-current check (code moved) is rejected
+  writeFileSync(join(wt, 'search.txt'), 'moved\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'move code');
+  const nonCurrent = reviewReadiness(wt, T, {base, held: dc1});
+  assert.equal(nonCurrent.ready, false);
+  // Trusted gates.yaml policy change on main invalidates prior reused check results
+  const dc2 = deliverCheck(wt, {name: 'p1', base});
+  assert.equal(dc2.state, 'passed');
+  assert.ok(dc2.inputs.policyDigest, 'check inputs bind trusted gates.yaml policyDigest');
+  writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), gatesText.replace('in_context_max_lines: 50', 'in_context_max_lines: 40'));
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'tighten trusted gates.yaml');
+  const afterPolicy = reviewReadiness(wt, T, {base, held: dc2});
+  assert.equal(afterPolicy.ready, false, 'trusted policy change invalidates prior held check');
+  const dc3 = deliverCheck(wt, {name: 'p1', base, prior: [dc2]});
+  assert.equal(dc3.reused, false, 'trusted policy change prevents reusing prior check results');
+}));
+
+test('deliver, hand, place-state, and record agree on gate verdicts while preserving hold, planner ownership, and pre-approval guards', () => inRepo(repo => {
+  const gatesText = readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8');
+  mkdirSync(join(repo, 'govkit', 'config'), {recursive: true});
+  writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), gatesText);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'seed trusted gates.yaml');
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p0'});
+  setLevel(ctx(repo), {name: 'p0', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'],
+    why: ['one file', 'one way', 'one file']});
+  const drafted = read(draftPlan(ctx(repo), {name: 'p0', items: 'alpha'}).path);
+  assert.match(drafted, /^Where: a worker$/m, 'Gate 5 protected capability delta selects Where: a worker in drafted plan');
+  const wt = openAndPlan(repo, {plan: PLAN()});
+  passPlanReview(wt);
+  // Pre-approval / hold preservation
+  hold(ctx(wt), {name: 'p1', owner: 'wait for owner check'});
+  refused('held', () => hand(ctx(wt), {name: 'p1', unit: 'tasks'}), 'stop');
+  hold(ctx(wt), {name: 'p1', go: true, owner: 'resume'});
+  // Pre-delivery check guard: hand refuses delivery-review when no current check is ready
+  execute(wt, 'p1');
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  beginRun(wt, {name: 'p1', inputs: {version: 1, project: 'a'.repeat(64), proofs: {1: 'b'.repeat(64)}}, request: {project: true, tasks: null, limit: 120}, ceiling: 60});
+  const startFile = join(draftsIn(wt), '.start.json'), st = JSON.parse(read(startFile));
+  delete st.deliverCheck; writeFileSync(startFile, JSON.stringify(st));
+  refused('check-not-ready', () => hand({...ctx(wt), launcher: {kind: 'cli'}}, {name: 'p1', unit: 'delivery-review'}), 'stop');
 }));

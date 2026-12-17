@@ -8,7 +8,7 @@
 ## Why
 > What is wrong today, in the owner's terms (at most two short sentences,
 > ~60 words). What is wanted instead goes under What changes.
-> For simple or in-place work, say briefly why this is enough.
+> For low-risk localized work, state briefly why proofs cover every scenario.
 
 ## What changes
 > Three to five bullets in plain words (no file or function names): what
@@ -24,7 +24,7 @@
 > "none", or `- <id>: <reason>` for each item that must be delivered first.
 
 ## Priority
-> Optional. Owner priority or ordering note for Phase 1 recommendation.
+> Optional. Owner priority or ordering note for Gate 0.
 
 ## Capability: <name>
 > One section per touched capability; omit unused groups below. If no

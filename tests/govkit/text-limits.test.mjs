@@ -1,11 +1,14 @@
 // The kit's text is held to its list of limits (govkit/text-limits.txt), and the functions that compare, lower and diff the list.
 import {test} from 'node:test';
+import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
+import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesBetween, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const map = o => new Map(Object.entries(o));
@@ -15,19 +18,14 @@ test('limit: the kit\'s text matches its list of limits', () => {
   assert.ok(isClean(r), `\n${describe(r)}\n`);
 });
 
-test('limit: the four planning keys cover the projected variants', () => {
-  const doc = load(kit), measured = measure(kit, doc), candidates = {intent: [], simple: [], meaning: [], open: []};
+test('limit: the two planning keys cover the additive-reveal variants', () => {
+  const doc = load(kit), measured = measure(kit, doc), candidates = {intent: [], expanded: []};
   const sample = (key, planning) => candidates[key].push(Buffer.byteLength(renderCard(doc, 'planning', kit, {planning})));
   for (const hasOpenFindings of [false, true]) {
-    sample('intent', {phase: 1, hasOpenFindings});
-    for (const correctionDue of [false, true]) {
-      const state = {phase: 2, hasOpenFindings, correctionDue};
-      for (const way of ['simple', 'in-place']) sample('simple', {...state, way});
-      for (const approved of [false, true]) {
-        sample('meaning', {...state, way: 'ask-first', approved});
-        for (const reviewPassed of [false, true]) {
-          if (!approved || (reviewPassed && !hasOpenFindings && !correctionDue)) sample('open', {...state, way: 'review-first', reviewPassed, approved});
-        }
+    sample('intent', {view: 'intent', hasOpenFindings});
+    for (const delta of [false, true]) {
+      for (const correctionDue of [false, true]) {
+        sample('expanded', {view: 'expanded', delta, hasOpenFindings, correctionDue});
       }
     }
   }
@@ -72,10 +70,10 @@ test('limit: parseList accepts start action and stage lines alongside file and c
   assert.equal(formatList(parseList(text)), 'card p q 9\nfile a.md 5\nstart plan-review whole 456\nstart planning intent 123\n');
 });
 
-test('limit: measure produces all seven start stage entries deterministically in memory', () => {
+test('limit: measure produces all six start stage entries deterministically in memory', () => {
   const doc = load(kit), a = measure(kit, doc), b = measure(kit, load(kit));
   const names = [...a.keys()].filter(k => k.startsWith('start '));
-  assert.deepEqual(names, ['start completion whole', 'start delivery-review whole', 'start execute whole', 'start plan-review whole', 'start planning intent', 'start planning meaning', 'start planning open']);
+  assert.deepEqual(names, ['start completion whole', 'start delivery-review whole', 'start execute whole', 'start plan-review whole', 'start planning expanded', 'start planning intent']);
   for (const name of names) assert.equal(a.get(name), b.get(name), name);
 });
 
@@ -153,4 +151,42 @@ test('kit text: words are counted for a file, a removal and the whole of kit tex
   assert.equal(proofSizes(rows, texts).kit, undefined, 'no words of all kit text given: none worked out');
   const q = proofSizes([{file: 'govkit/records/x.md', change: 'remove', sentence: 'the way the work goes'}], {'govkit/records/x.md': '> the way\n> the work goes\nKept.'});
   assert.equal(q.removed[0].words, 5, 'quote marks are not words');
+});
+
+// A copied kit is needed: the CLI resolves its inputs relative to its own file.
+test('limit: --check succeeds only when all measured limits match', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-limits-'));
+  try {
+    const copy = join(dir, 'govkit');
+    cpSync(kit, copy, {recursive: true});
+    const list = join(copy, 'text-limits.txt'), original = readFileSync(list, 'utf8');
+    const entries = parseList(original), [name, size] = entries.entries().next().value;
+    const run = () => spawnSync(process.execPath, [join(copy, 'bin/text-limits.mjs'), '--check'], {encoding: 'utf8'});
+    const clean = run();
+    assert.equal(clean.status, 0, clean.stderr);
+    for (const kind of ['over', 'under', 'missing', 'stale']) {
+      const altered = new Map(entries);
+      if (kind === 'over') altered.set(name, size - 1);
+      if (kind === 'under') altered.set(name, size + 1);
+      if (kind === 'missing') altered.delete(name);
+      if (kind === 'stale') altered.set('file nonexistent.md', 1);
+      writeFileSync(list, formatList(altered));
+      const result = run();
+      assert.notEqual(result.status, 0, `${kind} must fail: ${result.stderr}`);
+      assert.notEqual(result.status, null, `${kind}: ${result.error}`);
+    }
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('limit: changes between refs include both independent limit lists', () => {
+  const files = {
+    old: {'govkit/text-limits.txt': 'file a.md 10\nfile gone.md 3\n', 'govkit/start-limits.txt': 'start planning intent 20\nstart execute whole 4\n'},
+    next: {'govkit/text-limits.txt': 'file a.md 11\nfile new.md 2\n', 'govkit/start-limits.txt': 'start planning intent 21\nstart completion whole 5\n'},
+  };
+  const result = changesBetween((ref, path) => files[ref][path] ?? null, 'old', 'next');
+  assert.deepEqual(result.raised, [{name: 'file a.md', from: 10, to: 11}, {name: 'start planning intent', from: 20, to: 21}]);
+  assert.deepEqual(result.added, [{name: 'file new.md', size: 2}, {name: 'start completion whole', size: 5}]);
+  assert.deepEqual(result.removed, [{name: 'file gone.md', limit: 3}, {name: 'start execute whole', limit: 4}]);
+  const missingOld = changesBetween((ref, path) => ref === 'old' && path.endsWith('start-limits.txt') ? null : files[ref][path] ?? null, 'old', 'next');
+  assert.equal(missingOld.added.some(x => x.name.startsWith('start ')), false);
 });

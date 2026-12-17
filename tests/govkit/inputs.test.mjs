@@ -2,7 +2,14 @@
 // path detection that brings code-design. No repository, disk or git is used.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {standardsFor} from '../../govkit/bin/lib/inputs.mjs';
+import {renderInputs} from '../../govkit/bin/lib/start-inputs.mjs';
+import {load} from '../../govkit/bin/lib/framework.mjs';
+import {renderCard} from '../../govkit/bin/lib/render.mjs';
+
+const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
 const doc = '- none: no documentation changes';
 const noTests = '- none: no tests';
@@ -142,4 +149,28 @@ test('standardsFor includes test-operations when Tests names suite, lane, budget
   ]) {
     assert.deepEqual(standardsFor(plan({tests})), ['code-design', 'testing', 'test-operations'], tests);
   }
+});
+
+test('planning start inputs pair Intent View and Expanded View with their stage-appropriate sections', () => {
+  const loaded = load(kit);
+  const base = {
+    action: 'planning', name: 'p1', date: '2026-12-17', session: 's1',
+    next: {action: 'planning', why: 'planning continues'},
+    capabilities: [{name: 'notes', whatItIs: 'keeps notes.', requirements: [{n: 1, name: 'Notes survive'}]}],
+    wantedItems: ['- alpha: search notes — ready · touches notes · depends on nothing'],
+    followUps: [], offeredFollowUps: [], research: {readable: true, total: 0, entries: [], names: []}, openPlans: [],
+  };
+  const intentInputs = renderInputs({...base, stage: 'intent'});
+  const intentCard = renderCard(loaded, 'planning', kit, {view: 'intent'});
+  assert.match(intentInputs, /## Capabilities\n\n- notes: keeps notes\./);
+  assert.match(intentInputs, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>/);
+  assert.doesNotMatch(intentInputs, /## The plan as it stands/);
+  assert.match(intentCard, /Intent View/);
+
+  const expandedInputs = renderInputs({...base, stage: 'open', plan: {path: 'plans/p1/change.md', text: '# Plan: p1\n'}, planItems: {ids: ['alpha'], items: [], scenarios: []}, findings: []});
+  const expandedDelta = renderCard(loaded, 'planning', kit, {view: 'expanded', delta: true});
+  assert.match(expandedInputs, /## Capabilities\n\n1 capabilities; collapsed at this stage/);
+  assert.match(expandedInputs, /## The plan as it stands\n\nPath: plans\/p1\/change\.md/);
+  assert.match(expandedDelta, /Expanded View.*delta/i);
+  assert.match(expandedDelta, /# Intent is locked by default/);
 });

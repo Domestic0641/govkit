@@ -139,22 +139,22 @@ Every ask to the owner lays out the options, recommends one, and says what a one
 (plan `observed-proofs-and-cheap-corrections`)
 
 ### Requirement: The owner is stopped only to approve what is wanted, to approve the plan and to accept the change (R8)
-A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once, and no work stops at any other point unless only the owner can settle it or an action on the list that the owner has not approved is needed.
+A change stops for the owner only at the gates that return `owner-stop` or `owner-accept` (Gate 0 Intent, Gate 2 Design Stop or Gate 4 Pre-Build Stop, and Gate 7 Completion when not auto-merged), and never at any other point unless only the owner can settle it or an unapproved always-ask action is needed.
 
-#### Scenario: Simple work
-- WHEN work on the simple path runs from request to merge
-- THEN the owner is asked once, before anything is built, and is given a report at the end
+#### Scenario: Auto-merged low-risk change
+- WHEN a change passes with Gate 2 skipped, Gate 4 auto-proceeding, and Gate 7 returning `auto-merge`
+- THEN the owner is asked once at Gate 0 before anything is built and given a diff and proof report at the end
 
-#### Scenario: A change with nothing unusual
-- WHEN work beyond the simple path runs from request to merge and no finding touches what the owner approved
-- THEN the owner is asked at those three points only, or at two when one small item is approved together with its plan
+#### Scenario: Change with design or pre-build stop and acceptance
+- WHEN a change triggers Gate 2 or Gate 4 and Gate 7 returns `owner-accept`
+- THEN the owner is stopped only at those due gates (at most three stops on the happy path, since Gate 2 and Gate 4 are mutually exclusive)
 
 #### Scenario: What is wanted is worked out in conversation
-- WHEN planning works out what is wanted
-- THEN the agent may talk it through with the owner for as long as it takes, and the result is approved once, at the end
+- WHEN planning works out what is wanted before Gate 0
+- THEN the agent may talk it through with the owner for as long as it takes, and the result is approved once at Gate 0
 
 #### Scenario: Several things to ask in one action
-- WHEN an action needs more than one answer from the owner
+- WHEN a gate needs more than one answer from the owner
 - THEN the agent works out all of them first and asks them in one stop, each with its own recommendation, and a yes is taken only for the decision it answers
 
 #### Scenario: A question the agent can settle
@@ -165,7 +165,7 @@ A change stops for the owner to approve what is wanted, to approve the plan and 
 - WHEN the work cannot go on truthfully without something only the owner knows or decides
 - THEN the agent stops and asks that one question
 
-(plan `risky-effects-and-hold`)
+(plan `mechanical-gates-and-advance`)
 
 ### Requirement: The owner is spoken to in plain everyday words (R9)
 Whatever the agent writes for the owner can be read quickly by someone who does not know the kit.

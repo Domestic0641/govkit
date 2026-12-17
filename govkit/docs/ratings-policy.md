@@ -20,7 +20,7 @@ low, middle or high, each with one line of reason.
 
 | Rating | The question | Low | Middle | High |
 |---|---|---|---|---|
-| Risk | Can it be undone? Would a mistake be noticed at once? How much do the project's objectives stand to gain or lose on it being done well? The worst answer is the rating. | reverting undoes all of it, a check or the first use would show a mistake, and little rides on it | at least this when the work weakens or removes a check or a guard | always this when the work cannot be undone, or a mistake would affect other people, other projects, live data, money or anything published |
+| Risk | Can it be undone? Would a mistake be noticed at once? How much do the project's objectives stand to gain or lose on it being done well? The worst answer is the rating. | reverting undoes all of it, a check or the first use would show a mistake, and little rides on it | at least this when changing agent-facing instructions, review/approval sequencing, or core gates, or when weakening or removing a check or a guard | always this when the work cannot be undone, or a mistake would affect other people, other projects, live data, money or anything published |
 | Openness | How many workable answers does the problem allow, as the owner brings it? | one obvious answer | a few | many, or the problem itself is still to be defined |
 | Reach | How many parts in use that depend on each other does the work touch, counted from the plan's list of parts affected? | one part | a few, or one part that others depend on | many, or a part that everything uses |
 
@@ -32,66 +32,55 @@ low, middle or high, each with one line of reason.
 - Neither urgency, nor small size, nor that the work would be cheaper,
   lowers a rating.
 
-**Who rates, and when.** The session taking the request rates only the
-item or items proposed to start now at the end of Phase 1, after context,
-clarification, proportionate research and item shaping. It gives a separate
-reason for risk, openness and reach before the ask; queued items need not
-be rated yet. The planner firms the ratings from the parts affected before
-recording or asking on a plan. On simple work this follows the one yes; the
-report gives the firm ratings. In-place work keeps the recorded Phase 1 look.
+**Who rates, and when.** Before Gate 0 approval, `# Intent` carries `risk`,
+`openness`, and `reach` ratings with a separate reason for each; queued items
+need not be rated yet. The Gate 0 ask displays those ratings with their reasons
+and a 1-line projected gate trace. After Gate 0, `# Plan` firms `reach` from
+`Parts affected` and `risk` from the chosen approach; Gate 2 and Gate 4 stops
+show the firm ratings.
 
-After a yes, an agent may raise a rating with its reason, and the new steps
-run before work continues; the next ask or report names the raise. Only the
-owner may lower a rating or choose the simple path, without changing the
-underlying ratings.
+**One-way post-Gate-0 ratchet.** After Gate 0 approval, ratings and gate rigor
+are monotonic: new facts can escalate a rating or gate mode (`low` → `middle` →
+`high`; `in-context` → `worker` → `loop` → `isolated`) without invalidating the
+approved `# Intent` scope hash, record why, and run any newly required gates
+before work continues. Shrinking a diff or removing files later does not
+downgrade an escalated gate (`shrink_does_not_downgrade: true`). An agent may
+note that a rating looks too high, but gate rigor stays unchanged without the
+owner's words. Only the owner may lower a rating or override a gate, recorded
+with `govkit level`.
 
-## What the ratings decide
+## What the ratings decide: Gates 0–7
 
-**The path.** Work rated low for risk, low for openness, and low or middle
-for reach is simple work and takes the simple path. So does work the owner
-says takes it, for the scope they name; its ratings stay as rated. All
-other work is beyond the simple path.
+The kit replaces the retired four named paths with pure stateless mechanical
+gates (Gates 0–7) declared in schema-validated `govkit/config/gates.yaml` and
+inspected with `govkit framework gates`. The policy is read from the trusted
+governing kit/default revision, never from a change branch or working tree, so
+a branch edit cannot weaken its own gates.
 
-**The four ways.** Each path divides in two, and the way says who plans
-the work, who checks it and where the owner is asked. Every way starts
-with one ask about what is wanted, which shows the Phase 1 ratings with reasons and
-ends by naming the way and when the owner next hears of the work. Nothing
-is built before the owner's yes: on the simple path the yes to what is
-wanted, beyond it the yes to the plan.
+| Gate | Name | What it decides |
+|---|---|---|
+| Gate 0 | `intake-and-localization` | New or scope-hash-changed `# Intent` stops for owner approval with ratings and a 1-line gate projection; unchanged scope hash passes. Requires `intent` and `changeArtifact`. |
+| Gate 1 | `research-mode` | Runs `inline` when bounded (`<= 3` files and `min(risk, openness) <= low`) or dispatches a `worker` for broad audits or outside sources. |
+| Gate 2 | `planning-and-ratings` | Stops for owner design decisions when `Ask:` tradeoffs, unapproved always-ask actions, or middle/high openness apply; otherwise skips. Requires `intent`, `plan.meaning`, `plan.tasks`, `ratings`, and `tasks`. |
+| Gate 3 | `plan-review` | Returns `none` only when risk is low, openness is low, the change is localized (`<= 5` files, `<= 3` tasks), and no protected surface or declared capability delta is touched; otherwise dispatches an `isolated` plan review. |
+| Gate 4 | `pre-build-floor` | Stops before build when Gate 2 was skipped and Gate 3 ran `isolated`, or when Gate 3 altered meaning/scope; otherwise auto-proceeds once `planApproval` and `policyDigest` are satisfied. |
+| Gate 5 | `execution-mode` | Blocks build before Gate 4 passes. Routes to `in-context` (`<= 1` task, `<= 2` files, `risk: low`, `verify: command`, unprotected), `worker` (`<= 2` tasks), or `loop` (`>= 3` tasks). |
+| Gate 6 | `delivery-and-evidence` | Always runs `deliver-check` first. Returns `isolated`, `same-context`, or `none` per risk, flags, protected-surface floor, diff thresholds (`> 50` lines or `> 2` files in-context, mixed authorship, middle-risk in-context), and affirmative proof + intent-fit verification. |
+| Gate 7 | `completion-and-merge` | Returns `auto-merge` when `risk: low`, `reach: low`, all prior gates pass, no protected surface is touched, no manual scenarios or waivers/limit raises exist, and affirmative proof + scope fit hold; otherwise `owner-accept`. |
 
-| | Work done in place | Simple work | A plan with a design choice | A plan with no design choice |
-|---|---|---|---|---|
-| Which work | simple work rated low on all three, marked in Phase 1: an edit to wording or to the value of a setting, in one or two files on the project's list of files safe to edit in place, that changes no requirement | all other simple work | beyond the simple path, openness middle or high | beyond the simple path, openness low: its risk or reach is what puts it there |
-| The asks | one, about what is wanted: the item whole, the Phase 1 ratings with reasons, each known action that needs a yes, and what a yes does | the same one ask; it shows no parts and no tasks | what is wanted; the plan, before its review, with the decisions that are the owner's first; acceptance at the end | what is wanted; the plan, once, after its review, with what the review found and what was corrected; acceptance at the end |
-| Who plans | nobody: the session that took the request makes the edit | a planner of its own, started at the yes; it lists the parts, sets the ratings firm and writes the tasks | its planner, started at the yes to what is wanted | its planner, started at the yes to what is wanted |
-| Review of the plan | none: there is no plan | none, and the tasks are not put to the owner | by a fresh reviewer, after the owner's yes and before any task is carried out; the reviewer also judges whether the research is enough and whether a better way exists | by a fresh reviewer, before the owner is asked |
-| Research | none beyond the edit | the list of parts affected and of the project's own evidence that was read | the same list, and beyond the repository as far as the lower of openness and risk says: low, nothing; middle, a short look for established practice; high, the alternatives compared from outside sources, or new evidence | the same list; nothing beyond the repository, since openness is low |
-| The record | the item; a plan that holds the ratings and the files changed; the owner's words; what the checks showed; the cost | the item, a plan of three parts (ratings, parts affected, tasks), the owner's yes to what is wanted, the evidence, the review of the delivery, the cost | the item, the full plan, its review, the evidence, the review of the delivery, the acceptance, the cost | the same |
-| Who checks the result | the session, by the look or command it named; the kit, which compares the edit with the list and runs the project's check; no reviewer | the planner; it asks first whether the result is what the item asks for and nothing more, then whether its own tasks and listed parts stayed inside the item | the planner | the planner |
-| The end | merged by the route that checked it; a report that shows the change itself | merged on the one yes when the review of the delivery has no open finding and the project's check passed; then a report | merged on the owner's acceptance | merged on the owner's acceptance |
-
-On every way that has tasks a fresh session reviews the delivery in place
-of the planner when risk is rated high, when the planner carried out the
-tasks itself, when the mechanical check has a flag, or when the change is
-too large to read in the planner's context.
-
-**Work that outgrows its way moves up.** Work done in place that needs a
-third file, a file off the list, code or a requirement goes to a planner
-as simple work, and the owner is told. Simple work whose ratings rise
-takes the way they now give: its plan is reviewed and put to the owner
-before more is built. A plan of simple work that goes outside its item is
-put to the owner before anything is built.
+**Protected-surface floors.** Touching any protected prefix (`govkit/`,
+`bin/govkit`, `.github/`, `capabilities/`, `AGENTS.md`, `govkit.yaml`,
+`govkit/config/gates.yaml`) or any declared capability delta
+(`capability_deltas_always_protected: true`) forces `isolated` review at Gates
+3 and 6 and disables Gate 5 `in-context` and Gate 7 `auto-merge`, regardless of
+low self-ratings.
 
 **Who runs on what.** A slot (profile) is a provider (default `pi`), a model
 and an effort (`thinking`). The kit defines three difficulty tiers (`low`,
 `medium`, `high`), each naming an explicit `planner` and `reviewer` pair,
-alongside two worker profiles (`cheap-executor` and `executor`), and ships a
-default for each: `cheap-executor` (Haiku 5.5, medium), `executor` (Sonnet
-5.5, medium), `low.planner` (Opus 5.5, low), `low.reviewer` (Opus 5.5,
-medium), `medium.planner` (Opus 5.5, medium), `medium.reviewer` (Fable 5.2,
-low), `high.planner` (Fable 5.2, low), and `high.reviewer` (Fable 5.2,
-medium). The ratings pick the slot for each role; a choice the owner names for
-a role wins over the pick.
+alongside three worker profiles (`executor`, `strong-executor`, `researcher`).
+The ratings pick the slot for each role; a choice the owner names for a role
+wins over the pick.
 
 Openness and reach alone pick the difficulty tier (`max(openness, reach)`);
 risk governs whether reviews and owner acceptance happen, never model strength:
@@ -106,36 +95,14 @@ risk governs whether reviews and owner acceptance happen, never model strength:
 |---|---|
 | The planner | `<tier>.planner` (`low.planner`, `medium.planner`, or `high.planner`) |
 | The plan's reviewer | a fresh session on `<tier>.reviewer` (`low.reviewer`, `medium.reviewer`, or `high.reviewer`) |
-| The delivery review | `<tier>.planner`, whether in the planner's own context or in a fresh session (work done in place is checked by the session that did it, on the model it is on) |
-| A task | `executor` by default, or the slot its `Profile: <slot>: <reason>` line names: `cheap-executor` for small mechanical work whose proof a command runs, or any tier slot (`low.planner` through `high.reviewer`) named with a reason |
-| Research | `executor` |
+| The delivery review | `<tier>.planner`, whether in the planner's own context or in a fresh session |
+| A task | `executor` by default, or the slot its `Profile: <slot>: <reason>` line names (`strong-executor` or any tier slot `low.planner` through `high.reviewer` with a reason) |
+| Research | `researcher` |
 | Work with no ratings | the `low` tier (`low.planner` for the planner and delivery reviewer, `low.reviewer` for the plan reviewer), and `executor` for the worker |
 | Taking in a request | whatever session the owner starts, with no `intake` setting, warning or comparison |
 
-The session that writes the plan is compared directly against `<tier>.planner`:
-a change's planner from its start, and a main session after the Phase 1 ratings
-when it does the work in place or no planner can be started. A session matches
-on the same provider, model and effort, counts as stronger on the same provider
-and model at a strictly higher effort, and counts as weaker on any lower effort
-or any different provider or model. When weaker, it stops and asks the owner:
-change the session's model (recommended), hand the planning on, or carry on
-(recorded for that tier and lower tiers; raising ratings to a higher tier asks
-again). When stronger, it carries on and offers the slot's lower effort at its
-next ask. A main session whose change goes to a planner, simple work included,
-is not compared: the kit starts the planner on `<tier>.planner` at the owner's
-yes to what is wanted, and the Phase 1 ask names the tier, `<tier>.planner`,
-its provider, model and effort, and the ratings that picked it. How to set
-tiers, workers and profile sets, and the order of what wins, is in
+How to set tiers, workers and profile sets, and the order of what wins, is in
 `docs/hand-over.md`, "Models".
-
-**What stops simple work for the owner.** Besides a question only the owner
-can answer and a third round of findings: its plan would go outside what
-the item says, or into what it lists as not included (the plan is put to
-the owner before anything is built); a rating rises so that the work no
-longer fits the simple path (its plan is then reviewed by a fresh reviewer
-and approved by the owner before more is built, and the owner accepts at
-the end); a finding cannot be settled within what the owner approved; or
-the work would make untrue a requirement its item did not name.
 
 **What is outside the scheme.** Operational work, which uses what the
 project can already do and changes none of it, and read-only work are done
@@ -147,7 +114,8 @@ wholly as it was approved.
 ## The decisions, with their reasons
 
 Historical decisions and dated trial observations below describe the policy
-at the time; the current rating timing is given above and supersedes them.
+at the time (including the retired four named paths); Gates 0–7 and
+`govkit/config/gates.yaml` above supersede them.
 
 The evidence for the decisions in this section is in two research entries
 of the project's research record: entry 18 (outside practice, and thirteen pieces of this project's own work
