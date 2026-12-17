@@ -343,7 +343,7 @@ test('atomic task lifecycle: the next pending worker task is selected alone, nev
   const g = nextUnit(groupTasks(
     GTASK(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
     GTASK(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
-    GTASK(3, {profile: 'strong-architect: final wording'})));
+    GTASK(3, {profile: 'high.reviewer: final wording'})));
   assert.equal(g.kind, 'worker'); assert.equal(g.task.n, 1, 'the next worker task goes alone');
   assert.equal(g.remaining, true, 'the task after it still remains');
   assert.equal(nextUnit([]).kind, 'none');

@@ -409,7 +409,7 @@ Due only when the work is beyond the simple path.
 
 **<n>. <task>**
 
-Realizes: exact requirement names, separated by semicolons. Mechanical: `eligible` only for a small task with one short proof command and no judgment or final wording. Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`. Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result. Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason. Profile: optional `<profile>: <reason>` (default `executor`; `normal-planner` for judgment, or another profile with why).
+Realizes: exact requirement names, separated by semicolons. Mechanical: `eligible` only for a small task with one short proof command and no judgment or final wording. Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`. Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result. Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason. Profile: optional `<slot>: <reason>` (default `executor`; `cheap-executor` or `low.planner`..`high.reviewer` with why).
 
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>`

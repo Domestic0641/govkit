@@ -203,7 +203,7 @@ const isReview = a => !a.steps.some(s => s.type === 'act') && a.steps.some(s => 
 export function cheaperPlannerPrompt(called, call, name) {
   return ['Cheaper planner (offer this with the rest):', `This session is stronger than the work calls for (the ${called}: ${call}). Offer the owner a cheaper planner, two ways, and carry on as it is if they decline:`,
       `- Change this session's model to ${call} (recommended: it keeps what has been learned; the agent changes it itself where its host has a tool for it, then runs govkit models ${name}; Paseo's agent tool takes the Paseo agent ID, not the printed session ID; on a host without a model-change tool, tell the owner how to change it).`,
-      `- Hand the planning to a new session on that profile: govkit hand ${name} --unit planning --brief <file>.`,
+      `- Hand the planning to a new session on that slot: govkit hand ${name} --unit planning --brief <file>.`,
       `Record the answer with their words, carry on included: govkit models set ${name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n');
 }
 
@@ -325,10 +325,10 @@ export function routeCheckGate({action, name, t, stopped = false, byItem = false
     throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route ${action} ${t.name} "${name}" --check, and show the owner the changed text.`);
 }
 
-// The refusal for a session weaker than the planner's profile: nothing is put to the owner from it.
+// The refusal for a session weaker than the planner's tier slot: nothing is put to the owner from it.
 function weakerRefusal(planning, t, route) {
   const m = planning.st.calledModel, call = `${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}`;
-  return refuse('planner-weaker', 'retry-safe', `this session is weaker than the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call}, which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on it (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
+  return refuse('planner-weaker', 'retry-safe', `this session is weaker than the tier slot ${planning.st.called} the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call} (slot ${planning.st.called}), which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on ${planning.st.called} (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
 }
 
 // A revised Meaning's "What changed" as the command writes it when the draft has none: the parts of the Meaning that differ from the approved plan.

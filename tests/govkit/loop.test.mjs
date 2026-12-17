@@ -534,8 +534,8 @@ test('profile-bounded cold retries: cheap-executor retries once and escalates, e
   });
   assert.deepEqual(launchesFor('cheap-executor'), [[1, 'cheap-executor'], [2, 'cheap-executor'], [3, 'executor']]);
   assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'executor']], 'executor gets one cold retry and never escalates to a planner');
-  assert.deepEqual(launchesFor('normal-planner'), [[1, 'normal-planner']], 'normal-planner takes no automatic retry');
-  assert.deepEqual(launchesFor('strong-architect'), [[1, 'strong-architect']], 'strong-architect takes no automatic retry');
+  assert.deepEqual(launchesFor('low.planner'), [[1, 'low.planner']], 'low.planner takes no automatic retry');
+  assert.deepEqual(launchesFor('high.reviewer'), [[1, 'high.reviewer']], 'high.reviewer takes no automatic retry');
   assert.deepEqual(launchesFor('cheap-executor', 'structural'), [[1, 'cheap-executor']], 'structurally verified failures stop straight to the planner');
   assert.deepEqual(launchesFor('cheap-executor', 'observation'), [[1, 'cheap-executor']], 'observed failures stop straight to the planner');
 });

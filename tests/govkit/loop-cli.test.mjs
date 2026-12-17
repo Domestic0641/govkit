@@ -50,7 +50,7 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 ${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
 const NONCHEAP = PLAN_TEXT.replace('Mechanical: eligible', 'Mechanical: ineligible: the wording needs judgment')
-  .replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: strong-architect: the wording needs judgment');
+  .replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: high.reviewer: the wording needs judgment');
 // Opened for the plan, the plan reviewed, and execute started: a cached snapshot per plan text, copied per case.
 function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }
 const readyWith = (repo, text) => built(repo, buildReady, text);
@@ -322,7 +322,7 @@ test('`next` prints the loop before the next command, and names the loop command
 // ---- the loop and the rest of the change
 test('`execute` names the loop for pending worker tasks, including non-cheap and Mechanical: ineligible ones', () => inRepo(repo => {
   const wt = reviewed(repo, NONCHEAP);
-  assert.deepEqual(loopTasks(wt, 'p1').map(t => [t.n, t.profile]), [[1, 'strong-architect'], [2, 'cheap-executor']]);
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'cheap-executor']]);
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.match(out, /by the mechanical loop/);
   assert.match(out, /- Start it: govkit loop start p1/);
@@ -333,7 +333,7 @@ test('`execute` names the loop for pending worker tasks, including non-cheap and
 test('`loop start` admits non-cheap profiles and Mechanical: ineligible tasks in its unified queue', () => inRepo(repo => {
   const wt = reviewed(repo, NONCHEAP);
   start(ctx(wt), {action: 'execute', ...P});
-  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => [t.n, t.profile]), [[1, 'strong-architect'], [2, 'cheap-executor']]);
+  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'cheap-executor']]);
   const {policy, host} = engineOf();
   const r = loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't1'})});
   assert.match(r.output, /started in a terminal \(t1\)/);

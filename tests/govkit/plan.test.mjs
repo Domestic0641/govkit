@@ -1107,13 +1107,17 @@ test('a path with a slash needs no extension; a bare word does', () => {
   assert.equal(parsePlan(mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 `word`: the find command exists')).tasks[0].steps[0].file, null);
 });
 
-test('checkPlan: a task\'s Profile line names a known profile and gives its reason; a task without one is untouched', () => {
+test('checkPlan: a task\'s Profile line names a known slot and gives its reason; a task without one is untouched', () => {
   const withLine = line => PLAN.replace('Where: here\n\n### 2.', `Where: here\n${line}\n\n### 2.`);
   const good = parsePlan(withLine('Profile: cheap-executor: a mechanical rename whose proof a command runs'));
   assert.deepEqual(good.tasks[0].profile, {name: 'cheap-executor', reason: 'a mechanical rename whose proof a command runs'});
   assert.deepEqual(checkPlan(good, planCtx()), []);
+  assert.deepEqual(checkPlan(parsePlan(withLine('Profile: high.reviewer: needs careful review')), planCtx()), []);
   assert.equal(parsePlan(PLAN).tasks[0].profile, null);
-  assert.match(checkPlan(parsePlan(withLine('Profile: mighty: needs it')), planCtx()).join('\n'), /task 1: the Profile line names "mighty", which is not a profile/);
+  assert.match(checkPlan(parsePlan(withLine('Profile: mighty: needs it')), planCtx()).join('\n'), /task 1: the Profile line names "mighty", which is not a slot/);
+  for (const legacy of ['normal-planner', 'strong-planner', 'normal-architect', 'strong-architect']) {
+    assert.match(checkPlan(parsePlan(withLine(`Profile: ${legacy}: legacy`)), planCtx()).join('\n'), new RegExp(`task 1: the Profile line names "${legacy}", which is not a slot`));
+  }
   assert.match(checkPlan(parsePlan(withLine('Profile: executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
 });
 const TWO_ACTIONS = '## Actions that need a yes\n\n- Push the branch `change/p1` to the remote, to share it · where: origin · why: the owner reads it there\n- Delete the scratch folder `tmp/` · where: the worktree · why: the build leaves it behind\n\n';

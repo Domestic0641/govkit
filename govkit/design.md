@@ -78,14 +78,18 @@ kit.
 - **Finding:** anything a review, a worker or the owner raises against the
   work. A blocker is a finding that stops the action that raised it.
 - **Follow-up:** something noticed that belongs to other work.
-- **Profile:** a model and an effort, under one of six names the kit
-  fixes, weakest to strongest: cheap executor, executor, normal planner,
-  strong planner, normal architect, strong architect. The work's ratings
-  pick the profile each role runs on. A settings file may change a
-  profile's model or effort, and may not add or remove a profile. A
-  **role** is what a session does in a change (planner, plan reviewer,
-  delivery reviewer, worker); a card names its role, and a role runs on a
-  profile.
+- **Profile:** a provider, a model and an effort, in one of eight fixed
+  slots: three difficulty tiers (`low`, `medium`, `high`), each naming a
+  `planner` and a `reviewer` pair, alongside two worker profiles
+  (`cheap-executor` and `executor`). Openness and reach pick the
+  difficulty tier (`low` when unrated), giving the planner and a fresh
+  delivery reviewer `<tier>.planner` and a fresh plan reviewer
+  `<tier>.reviewer`; tasks run on `executor` by default, `cheap-executor`
+  when mechanical with a command-run proof, or a named tier slot with a
+  reason. A settings file may change a slot's provider, model or effort,
+  and may not add or remove one. A **role** is what a session does in a
+  change (planner, plan reviewer, delivery reviewer, worker); a card names
+  its role, and a role runs on a profile.
 - **Small, bounded, low-risk edit:** work small enough to do and check
   in one pass, confined to named lines or files, whose mistake would be
   easy to see and undo and would reach no data, money, security or
