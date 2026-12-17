@@ -430,3 +430,29 @@ summary: single-hand execution exception for tasks-20261217195813 (task 11: anti
 - model: gemini-4-neon
 - effort: medium
 - owner: Yes
+
+---
+
+entry: 8
+kind: owner-answer
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: single-hand exception
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: Yes
+base: 3ec340239
+summary: single-hand execution exception for tasks-20261217200817 (task 12: antigravity · gemini-4-neon · medium)
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- none: single-hand execution exception
+- hand: tasks-20261217200817
+- unit: tasks
+- task: 12
+- provider: antigravity
+- model: gemini-4-neon
+- effort: medium
+- owner: Yes
