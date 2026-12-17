@@ -30,5 +30,5 @@ none
 - seen-in: execution-cost-guard
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: execution-cost-guard (the owner said: Approve)
