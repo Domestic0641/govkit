@@ -7,7 +7,7 @@ import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, sharedGuidance, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
-import {footEntry} from './foot.mjs';
+import {startScope} from './follow-up-core.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
@@ -15,7 +15,7 @@ import {intakeText, standing, standingLine, standingText, readingLimitLine, choi
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
 import {readLedger, roundsSince} from './ledger-state.mjs';
-import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
+import {set as setFollowUp, openFor, followUpsOf, followUpIds} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair} from './inputs.mjs';
 import {capabilitiesFromRequest} from './start-inputs.mjs';
@@ -36,7 +36,7 @@ import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, simpleOnBranch, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, intentCaps, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan} from './plan-state.mjs';
+import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, simpleOnBranch, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, intentCaps, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan} from './plan-state.mjs';
 import {SLOT, phaseCard, makePlace, removePlace, readyToPlan, folderTaken, checkApplicable, checkIntakeCaller, currentPlannerHands, bindContinuation, releaseContinuation, ensurePlaceToken, placeToken, plannerProof} from './place-state.mjs';
 export {draftPlan, checkIntakeCaller} from './place-state.mjs';
 import {purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
@@ -297,10 +297,17 @@ function startRun(ctx, opts) {
   const look = action === 'planning' && (keep || stage !== 'intent') ? phaseOneRatingsOf(prior) : undefined;
   const planningView = action === 'planning' ? planningViewOf(repo, t, stage, same ? prior : null, stage === 'open' ? planText(repo, t.name) : planDrafted ? readFileSync(planPath, 'utf8') : null) : undefined;
   const effectiveStage = stage === 'open' ? 'open' : stage === 'meaning' || planningView?.phase === 2 || planDrafted ? 'meaning' : 'intent';
-  const capabilities = items.length ? capsOfItems(repo, t.name, items)
-    : opts.capability != null ? String(opts.capability).split(',').map(c => c.trim()).filter(Boolean)
-    : request != null ? capabilitiesFromRequest(request, capabilityNames(repo)) : [];
-  let inputs = inputsBlock(ctx, t, action, n, request, {stage: effectiveStage, capabilities, full: !!opts.full, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
+  const view = action === 'planning' && effectiveStage === 'intent' ? projectItems(repo, ref, {except: t.name}) : null;
+  const scope = view ? startScope(request, followUpIds(repo), view.wanted, keep ? prior.scope : undefined) : undefined;
+  const links = scope?.item !== undefined ? wantedLinks(view, scope.item) : scope;
+  if (links?.error) throw refuse('bad-scope', 'retry-safe', links.error, NOTHING_WRITTEN);
+  const selected = scope?.item ? [scope.item] : items;
+  const capabilities = selected.length ? capsOfItems(repo, t.name, selected)
+    : String(opts.capability ?? '').split(',').map(c => c.trim()).filter(Boolean);
+  if (!selected.length && request && (view || opts.capability == null)) {
+    for (const cap of capabilitiesFromRequest(request, capabilityNames(repo))) if (!capabilities.includes(cap)) capabilities.push(cap);
+  }
+  let inputs = inputsBlock(ctx, t, action, n, request, {stage: effectiveStage, view, links, capabilities, full: !!opts.full, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
   // The start of planning says which profile this session is measured against and where it stands: the profile the project takes requests in on for a session that
   // takes in a request, the planner's profile the ratings give for the change's planner (profileText); it stops nothing.
   if (action === 'planning') { let line; try { line = profileText(ctx, t, planningView.phase === 2 && stage === 'intent' ? 'meaning' : stage); } catch (e) { line = `The profile this project takes requests in on could not be worked out: ${firstLine(e)}.`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }
@@ -349,6 +356,7 @@ function startRun(ctx, opts) {
   // Nothing has been written so far. Build the drafts to write.
   const record = {action, target: t.label, stage, date: today(), head: commitOf(repo, 'HEAD'), recordsTip: tip,
     ...(stage === 'open' || planDrafted || items.length ? {items} : {}), ...(dc ? {deliverCheck: dc} : {}), drafts: {}};
+  if (scope) record.scope = scope;
   const retained = stage === 'open' && planUnapproved(repo, t) ? itemRevisionFiles(dir, prior) : [];
   const toWrite = [];
   for (const d of drafts.filter(x => x.id !== 'research')) {   // a research question waits on the planner's choice: `record new <name> question`
@@ -1598,11 +1606,9 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
 function takeFollowUps(ctx, items, owner) {
   const out = [];
   for (const x of items) {
-    const section = /^## Follow-ups taken up\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(footEntry(x.text)?.body ?? '')?.[1] ?? '';
-    for (const m of section.matchAll(/^- (\S+)(.*)$/gm)) {
-      const id = m[1].replace(/^`|`$/g, ''), rest = m[2].trim();
+    for (const {id, rest, answered} of takeUpLinks(x.text)) {
       if (!NAME.test(id)) continue;
-      if (/^\(\s*answered\b/.test(rest)) { out.push(`not marked: ${id} ${rest}`); continue; }
+      if (answered) { out.push(`not marked: ${id} ${rest}`); continue; }
       try {
         // The owner's yes to the item is their yes to an offered follow-up it takes up: it is opened with their words, then taken.
         if (owner && followUpsOf(ctx.repo).find(f => f.id === id)?.status === 'offered') setFollowUp(ctx, {id, status: 'open', owner});

@@ -411,3 +411,44 @@ first approval, on the plan as reviewed
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 6e9e37ba3
+summary: Bound Phase 1 discovery to five open matches and keep wanted-item links and explicit ID starts scoped on re-entry.
+task: 1
+outcome: done
+worker: tasks-20261216051704 · openai-codex/gpt-6.3-astra
+
+## Done
+- In govkit/bin/lib/follow-up-core.mjs and follow-up-state.mjs, select scope, match by touched capability, exact path or two distinct significant terms across summary and observation, and rank owner first then by ID. Scoped reads load named records and count open statuses without fetching unrelated bodies.
+- In action.mjs, plan-state.mjs, inputs.mjs and start-inputs.mjs, validate scope, share take-up parsing with approval, retain IDs rather than request text, and show the omitted-open count and list command without unrelated offers, including on full Phase 1 starts.
+- Updated tests/govkit/start-inputs.test.mjs and tests/govkit/action-corrections.test.mjs. Lowered govkit/start-limits.txt planning intent from 9168 to 9057 bytes. No source or card limit changed in govkit/text-limits.txt.
+
+## Proof observed
+- Command: node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs
+- Expected: exits 0: the command output distinguishes capped ad-hoc matches from both pre-scoped modes.
+
+Observed red before implementation: four capability matches instead of the wanted item's single link. Final exit 0, one pass: capped ad-hoc matches vs wanted item and explicit IDs. The regression also checked invalid scope, repeat full starts and Git reads of an unrelated record. Size comparison found no mismatches; git diff --check passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Replan pending assignments economically before dispatch. Owner: “Yes and ensure you have captured all of these recommendations linked them to the appropsote items so they get incorporated into the planning” (yes to re-sequencing and recovery planning only, not resuming execution). · evidence: Seven of eight assignments select strong architect; five have at least nine writes. Keep the first outcome and proof, check overlap, bound reads, settle judgment before handing down focused command-proven work, compare shared setup and total cost, and show remaining mix and exceptions before any restart. Do not add replacement safeguards to ceremony. · touches: tasks
+- [open] Account for the interrupted take-up test and worker state before reuse. · evidence: Loop stopped; tasks-20261216052059 hand marked running, local turn ended aborted. Comparing its pre-launch worktree snapshot to current files found only tests/govkit/action-intent.test.mjs changed since then. Preserve it without credit; the prior nine changed files still match the snapshot. No take-up proof observed. Confirm the hand is settled and require current proof before counting that test. · touches: tasks

@@ -11,8 +11,8 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './ledger-state.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
 import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
-import {followUpsOf} from './follow-up-state.mjs';
-import {countsLine} from './follow-up-core.mjs';
+import {followUpsOf, linkedFollowUps} from './follow-up-state.mjs';
+import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {keepsSizeList} from './text-size.mjs';
 import {renderInputs} from './start-inputs.mjs';
 import {collapse, hv, fence, levelText, namesKitText, whatItIs, readItem, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs} from './inputs-core.mjs';
@@ -305,12 +305,19 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
       whatItIs: whatItIs(readRecord(repo, purposeFile(c)) ?? ''),
       requirements: requirementsAt(repo, ref, c).filter(x => !x.removed).map(r => ({n: r.n, name: r.name})),
     }));
-    const view = projectItems(repo, ref, {except: t.name});
+    const view = o.view ?? projectItems(repo, ref, {except: t.name});
     data.wantedItems = itemLines(view);
-    const all = followUpsOf(repo);
-    data.followUps = all;
-    const openPlans = new Set([t.name, ...view.plans.filter(p => !p.ended).map(p => p.plan)]);
-    data.offeredFollowUps = all.filter(f => f.status === 'offered' && !openPlans.has(f.seenIn));
+    if (o.links) {
+      const linked = linkedFollowUps(repo, o.links.ids);
+      if (linked.error) throw refuse('bad-scope', 'retry-safe', linked.error, NOTHING_WRITTEN);
+      Object.assign(data, linked);
+    } else {
+      data.followUps = followUpsOf(repo, stage === 'intent');
+      if (stage !== 'intent') {
+        const openPlans = new Set([t.name, ...view.plans.filter(p => !p.ended).map(p => p.plan)]);
+        data.offeredFollowUps = data.followUps.filter(f => f.status === 'offered' && !openPlans.has(f.seenIn));
+      }
+    }
     const entries = researchEntries(repo);
     data.research = entries === null ? {readable: false, entries: [], total: 0, names: []} : {
       readable: true, total: entries.length, names: [t.name, ...ids],

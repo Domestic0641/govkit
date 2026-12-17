@@ -1,4 +1,5 @@
 // Read-only plan state and approval/review helpers shared by action, completion, delivery, hand and record commands.
+import {footEntry} from './foot.mjs';
 import {commitOf, git, branchTip, readAt, listAt} from './git-store.mjs';
 import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, itemFile} from './paths.mjs';
@@ -386,4 +387,18 @@ export function approvalCommit(repo, t) {
 export function approvedPlan(repo, t) {
   const c = approvalCommit(repo, t);
   return c ? readAt(repo, c, planFile(t.name)) : null;
+}
+
+// The same links drive both the start and the later status transitions on approval.
+export function takeUpLinks(raw) {
+  const section = /^## Follow-ups taken up\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(footEntry(raw)?.body ?? '')?.[1] ?? '';
+  return [...section.matchAll(/^- (\S+)(.*)$/gm)].map(([, token, note]) => ({
+    id: token.replace(/^`|`$/g, ''), rest: note.trim(), answered: /^\s*\(\s*answered\b/.test(note),
+  }));
+}
+export function wantedLinks(view, id) {
+  if (!NAME.test(id) || !Object.hasOwn(view.open, id)) return {error: `not a wanted item: ${id || '(empty)'}`};
+  const ids = takeUpLinks(view.open[id].raw).filter(x => !x.answered).map(x => x.id);
+  const bad = ids.filter(i => !NAME.test(i));
+  return bad.length ? {error: `invalid follow-up: ${bad.join(', ')}`} : {ids: [...new Set(ids)]};
 }

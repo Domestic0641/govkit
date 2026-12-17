@@ -1,12 +1,15 @@
 // Fast in-memory tests of the pure start inputs renderer: stage filtering, capability scoping, one-line collapses
-// with preserved headings, `--full`, and matching live capability names in a request. No repository or git is used.
+// with preserved headings, `--full`, and matching live capability names in a request. Start lifecycle checks use a temporary repository.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {renderInputs, capabilitiesFromRequest} from '../../govkit/bin/lib/start-inputs.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS} from '../../govkit/bin/lib/inputs.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
-import {inRepo, seed, ctx, approveIntent, rateStartingItems} from './fixtures.mjs';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {commitRecords} from '../../govkit/bin/lib/store.mjs';
+import {inRepo, foot, itemRecord, seed, ctx, approveIntent, rateStartingItems} from './fixtures.mjs';
 
 const PLAN = `# Plan: p1
 
@@ -80,10 +83,10 @@ test('capabilitiesFromRequest matches live capability names as whole tokens only
 
 test('planning intent keeps its sections and scopes follow-ups and research to touched capabilities', () => {
   const out = renderInputs(fixture());
-  // Capabilities, wanted items, offered follow-ups, open plans, standards and drafting are full at intent.
+  // Capabilities, wanted items, open plans, standards and drafting are full at intent.
   assert.match(section(out, 'Capabilities'), /- notes: keeps notes\.\n  - R1 · Notes survive/);
   assert.match(section(out, 'Wanted items'), /- alpha: outcome of alpha/);
-  assert.match(section(out, 'Offered follow-ups to put to the owner'), /- f-offer · for notes/);
+  assert.ok(!out.includes('f-offer'));
   assert.match(section(out, 'Open plans'), /- p0: items beta\n  - Files: a\.txt/);
   assert.match(section(out, 'Standards'), /govkit standard code-design/);
   assert.match(section(out, 'Standards'), /govkit standard testing/);
@@ -93,7 +96,6 @@ test('planning intent keeps its sections and scopes follow-ups and research to t
   assert.match(section(out, 'Drafting'), /- govkit draft p1 item <id>/);
   // Open follow-ups: only notes shown, with the count and fetch command for the rest.
   const fu = section(out, 'Open follow-ups');
-  assert.match(fu, /Follow-ups: 1 offered, 2 open, 0 taken, 0 dropped, 0 done, 0 merged/);
   assert.match(fu, /- f-notes \[owner\] · for notes · Notes follow-up\n  note: n1/);
   assert.doesNotMatch(fu, /f-other · for other · Other follow-up/);
   assert.match(fu, /Other open follow-ups: 1 — list them: govkit follow-up list --status open/);
@@ -254,3 +256,42 @@ test('startRun threads --capability, --request capability tokens and the Phase 2
     assert.match(section(out, 'Capabilities'), /collapsed at this stage/);
   });
 });
+
+// The records branch and saved start determine both the reads and what a second session sees.
+test('Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs', () => inRepo(repo => {
+  const base = seed(repo);
+  const row = (id, {summary = 'unrelated', seen = '', cap = 'new', status = 'open', by = 'agent'} = {}) => ({
+    path: `follow-ups/${id}.md`, content: `# ${summary}\n\n## What was seen\n${seen}\n\n${foot('follow-up', 'follow-ups', {summary, status})}- for: ${cap}\n- raised-by: ${by}\n`,
+  });
+  commitRecords({repo, message: 'scope', files: [
+    row('a-cap', {cap: 'notes'}), row('b-path', {seen: 'See `lib/cache.mjs`.'}),
+    row('c-terms', {summary: 'Broker', seen: 'RETRY'}), row('d-agent', {cap: 'notes'}),
+    row('e-overflow', {cap: 'notes'}), row('z-owner', {cap: 'notes', by: 'owner'}),
+    row('aa-near', {seen: 'the broker in lib/cache.mjs.bak', by: 'owner'}),
+    row('ab-closed', {cap: 'notes', status: 'done'}), row('ac-offer', {cap: 'notes', status: 'offered'}),
+    {path: 'items/alpha.md', content: itemRecord('alpha', {base}).replace('## Follow-ups taken up\nnone', '## Follow-ups taken up\n- aa-near\n- d-agent (answered elsewhere)')},
+  ]});
+  let session = 0;
+  const run = (name, request, full = false) => start(ctx(repo, {GOVKIT_SESSION: `session-${++session}`}), {action: 'planning', name, request, full, capability: 'notes'});
+  const check = ({output}, ids, omitted) => {
+    const block = section(output, 'Open follow-ups');
+    assert.deepEqual([...block.matchAll(/^- ([\w-]+)/gm)].map(m => m[1]), ids);
+    assert.match(block, new RegExp(`\\b${omitted}\\b.*govkit follow-up list --status open`));
+    assert.ok(!output.includes('ac-offer'));
+  };
+  const trace = join(repo, '.git', 'reads.log'), old = process.env.GIT_TRACE;
+  try {
+    process.env.GIT_TRACE = trace;
+    for (const [name, request, ids] of [['p1', 'Item: alpha', ['aa-near']], ['p2', 'Follow-ups: aa-near, b-path', ['aa-near', 'b-path']], ['p3', 'aa-near b-path', ['aa-near', 'b-path']]]) {
+      const first = run(name, request);
+      check(first, ids, 7 - ids.length);
+      assert.ok(!readFileSync(join(first.dir, '.start.json'), 'utf8').includes(request));
+      check(run(name, undefined, true), ids, 7 - ids.length);
+    }
+    assert.doesNotMatch(readFileSync(trace, 'utf8'), /:follow-ups\/a-cap\.md/);
+  } finally {
+    if (old === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = old;
+  }
+  for (const request of ['Item: missing', 'Follow-ups: aa-near, missing', 'aa-near, missing']) assert.throws(() => run('bad', request), /missing/);
+  for (const full of [false, true]) check(run('discover', 'The BROKER-retry in lib/cache.mjs', full), ['z-owner', 'a-cap', 'b-path', 'c-terms', 'd-agent'], 2);
+}));
