@@ -320,7 +320,7 @@ export function removeChange(ctx, t, {force = false} = {}) {
     // The check's timed wake-up goes with the change, so that no timer remains for a change that has ended; a failure stops nothing.
     // A check that may still be live keeps its timer and record as evidence for the deferred cleanup retry.
     let liveCheck = false;
-    try { const r = readRun(primary, t.name); liveCheck = !!r && ['starting', 'running', 'uncertain'].includes(r.state); } catch { /* no readable check */ }
+    try { const r = readRun(primary, {name: t.name}); liveCheck = !!r && ['starting', 'running', 'uncertain'].includes(r.state); } catch { /* no readable check */ }
     if (!liveCheck) try { const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env}); removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${t.name}`)); kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${t.name} (${f.why})`)); } catch (e) { kept.push(`the check's wake-up of ${t.name} (${firstLine(e)})`); }
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
@@ -350,7 +350,7 @@ export function retryCleanup(ctx, t) {
   try {
     const mark = retained(primary, {name});
     if (!mark) return {removed, kept};
-    const rec = readRun(primary, name);
+    const rec = readRun(primary, {name});
     const blocked = !!rec && ['starting', 'running', 'uncertain'].includes(rec.state);
     if (!blocked && rec && rec.id === mark.id) {
       try {
