@@ -1633,8 +1633,10 @@ function takeFollowUps(ctx, items, owner) {
       if (!NAME.test(id)) continue;
       if (answered) { out.push(`not marked: ${id} ${rest}`); continue; }
       try {
+        const cur = followUpsOf(ctx.repo).find(f => f.id === id);
+        if (cur?.status === 'taken' && new RegExp(`^taken: ${x.id}(?:$|\\s|\\()`).test(cur.note ?? '')) continue;
         // The owner's yes to the item is their yes to an offered follow-up it takes up: it is opened with their words, then taken.
-        if (owner && followUpsOf(ctx.repo).find(f => f.id === id)?.status === 'offered') setFollowUp(ctx, {id, status: 'open', owner});
+        if (owner && cur?.status === 'offered') setFollowUp(ctx, {id, status: 'open', owner});
         out.push(setFollowUp(ctx, {id, status: 'taken', item: x.id, owner}).output.split('\n')[0]);
       }
       catch (e) { if (!(e instanceof Refusal)) throw e; out.push(`not marked: ${id} (${firstLine(e.message.replace(/^[a-z-]+ \([a-z-]+\): /, '')).replace(/ Nothing was (written|committed)\.$/, '')})`); }
