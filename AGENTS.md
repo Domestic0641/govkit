@@ -42,6 +42,12 @@ them.
   (see `govkit rule ratings`).
 - Run only affected tests, once, at most ten minutes per command.
   Never rerun a failure to see if it passes.
+- Temporary slow-lane rule (remove when `split-oversized-test-files`
+  reorganizes the test suite after `unified-planner-and-fast-execution`):
+  when a change touches code covered by `tests/govkit-slow/`, name the
+  affected slow test file(s) in a task's `Proof:` so the worker and
+  `deliver-check` verify them without running the whole slow lane. Run
+  `node --test tests/govkit-slow/*.test.mjs` once before cutting a release.
 
 <!-- BEGIN GOVKIT STATIC RULES (from `node govkit/bin/render.mjs --static`; do not edit here) -->
 > Managed by govkit. This section is replaced on every update; put the project's own rules outside it.

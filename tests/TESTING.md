@@ -23,9 +23,17 @@ shared one machine, and a release depends on the run.
   17 long test files (`≥ 15 s` in `plans/normal-architect-ladder/test-times.json`,
   moved to `tests/govkit-slow/` by owner decision on 2026-12-17) plus the
   scratch trial (`tests/scratch-trial/README.md`) and the trial of the four
-  ways (`govkit/audit/four-ways-trial.md`). Agents never run the slow lane;
-  `tests/govkit-slow/*.test.mjs` runs in CI and before releases. A slow-lane
-  failure is filed as a follow-up and blocks no change.
+  ways (`govkit/audit/four-ways-trial.md`). **Temporary rule (remove when
+  `split-oversized-test-files` reorganizes the test suite after
+  `unified-planner-and-fast-execution`):** do not run the whole slow lane
+  on every change, and do not rely on GitHub CI for it; instead, whenever a
+  change touches code covered by a file in `tests/govkit-slow/`, pin the
+  affected slow test file(s) in a task's `Proof:` so the worker and
+  `deliver-check` verify them once, and run
+  `node --test tests/govkit-slow/*.test.mjs` once before cutting a release.
+  Defer reorganizing `tests/govkit-slow/` until after
+  `unified-planner-and-fast-execution` lands. A slow-lane failure outside a
+  change's scope is filed as a follow-up and blocks no unrelated change.
   The trial of the four ways is made again when a change alters the planning
   card's steps for a way or the routes of that way, and then only for the
   ways the change touches. A way is retired from it once two changes in a
