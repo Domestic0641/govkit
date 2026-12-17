@@ -383,3 +383,120 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: researcher-profile
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: 37b21ccd-d394-4426-877c-cb8940ec66cf
+authority: none needed
+base: c348a88c8
+summary: Code and tests meet all criteria and standards, but govkit/docs/hand-over.md falsely states that a task's Profile line may name researcher.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/provider.test.mjs` · exit 0 · 3 s
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 30 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 465.347843
+      type: 'test'
+      ...
+    1..30
+    # tests 30
+    # suites 0
+    # pass 30
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2919.719184
+- task 2 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1.8 s
+    # Subtest: worker ceilings use the unit-specific provider, model and effort allowlist
+    ok 24 - worker ceilings use the unit-specific provider, model and effort allowlist
+      ---
+      duration_ms: 0.397162
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1741.848853
+- task 3 · `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 0 · 59.1 s
+    # Subtest: hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+    ok 157 - hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+      ---
+      duration_ms: 3912.085789
+      type: 'test'
+      ...
+    1..157
+    # tests 157
+    # suites 0
+    # pass 157
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 58974.153804
+- task 4 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 2.1 s
+    # Subtest: checkPlan: Profile: strong-executor without a reason is refused
+    ok 212 - checkPlan: Profile: strong-executor without a reason is refused
+      ---
+      duration_ms: 0.785964
+      type: 'test'
+      ...
+    1..212
+    # tests 212
+    # suites 0
+    # pass 212
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2037.823128
+- task 5 · observation: not run by the command · Proof: `git diff --stat govkit/docs/hand-over.md govkit/docs/install-and-update.md` shows only the planned documentation updates.
+
+## Mechanical check
+- Size: 14 files changed, +185 -60 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): The tests were not verified red before the fix: the repository instruction limits affected tests to one run and forbids rerunning a failure. The pinned proof ran once after implementation., task 2 (entry 4): Tests were not verified red before the implementation; the named proof was run once after the changes., task 3 (entry 6): No; the implementation and test edits were already present when this attempt began.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 74.5 s
+    Time: 74.5 s in the run, against 90 s at growing; 678 tests
+    Test files over 30 s: none
+- Proof lines: task 1 9dc2f2eb4216; task 2 a76145433363; task 3 92c0981ab543; task 4 7133a508f3f1; task 5 85b8f87d39b6
+- Inputs: version 1 · project 143db9a6b9aecc2db3f0a82fa495236c14ac90effcee7b9f82e09143ac13d98d · proof 1 00744ee023eaf232e67db88e46c4402f29f06bf17787ff04ca7267faef453c3a · proof 2 d85aa6fdbf204dbad666394e9b49db4f7fc3a08c65d037233a06f7c401bd3bce · proof 3 440ba2276a46147806b0c011484c2130e1c45c3ce5c9e7b629553cd68cede640 · proof 4 7dd08fc3d7be8bf6607028e5ee1f03cb50a805b56260189d5b326439489a2934 · proof 5 b6a699fc3bc8b0b07d85a97b0def4e7f646224b7bc88611e74df1c9b44bcd0e2
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code 3a83e7d0ad75a9de35afcef21662d4ddaeab823f · default branch 49d5dbe1b0688b7f99676be531a3d90083cd975b · project check passed
+flags: proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## Checked
+- Commit `c348a88c8` (diff `ffdcd39ae..c348a88c8`) across all 14 changed code, config, test, and doc files.
+- Plan `researcher-profile`, item `researcher-profile`, capability `model-selection` requirements and complete criteria, evidence entries 3–8, and the mechanical check.
+
+## Judgment
+Not ready to pass (`findings`): one factual error in user documentation (Task 5).
+
+- **Scope and approvals:** All 14 changed files are within task `Write:` scopes; no unplanned changes. No actions needing a yes were planned or taken (confirmed across plan and evidence entries 3–8).
+- **Tasks 1–4 (code, config, tests):** Cleanly implemented and verified by the mechanical check (all task proofs and the 678-test project check passed). Pure-core / thin-shell boundaries are preserved (`TASK_SLOTS`/`TASK_WORKERS` in `profiles.mjs`, `slotsOf` and unit-aware `exceedsWorkerCeiling` in `models-core.mjs`, threaded through `models.mjs`, `launch.mjs`, `hand.mjs`, `hand-core.mjs`, and `plan.mjs`). Tests are focused, in-process, and clean up their temporary directories.
+- **Task 5 (docs):** `govkit/docs/install-and-update.md` is accurate. In `govkit/docs/hand-over.md`, the Models section falsely states that a task's `Profile:` line may name `researcher`, contradicting R2, R3, and `plan.mjs` (which refuses `Profile: researcher` on tasks).
+- **Criteria:**
+  - Changed/added scenarios (R2.1 tiers and worker profiles, R2.14 a task, R2.15 a research hand-over, R3.1 ordinary worker and research launches, R3.3 unapproved stronger worker or effort): all proven by Tasks 1–4 proofs (`models.test.mjs`, `provider.test.mjs`, `launch.test.mjs`, `plan.test.mjs`, `hand-packets.test.mjs`, `hand-return.test.mjs`).
+  - Unchanged scenarios (R2.2–R2.13, R2.16–R2.17, R3.2, R3.4–R3.5): confirmed untouched and passing in the 678-test project check (`tests/govkit/*.test.mjs`).
+
+### Improvements
+- `govkit/docs/hand-over.md` lines 568–570 in "The execution loop" still refer to `cheap-executor` escalating to `executor` · why: outside Task 5's Models-section scope · seen: `govkit/docs/hand-over.md` · for: execution
+
+## Findings
+- [open] `govkit/docs/hand-over.md` (Models section, around line 650) falsely states that a task's `Profile: <slot>: <reason>` line may name `researcher`, contradicting R2, R3, and `plan.mjs` which refuse `Profile: researcher` on tasks (violates Documentation standard rule 5, "True") · evidence: `git diff ffdcd39ae..c348a88c8 -- govkit/docs/hand-over.md` vs `govkit/bin/lib/plan.mjs` (`TASK_SLOTS`) · touches: delivery
