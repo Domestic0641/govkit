@@ -27710,3 +27710,116 @@ The owner asked to replay the previous error mode. Baseline: main 667875bca, rea
 First-stop replay supersedes intake as the first test. Original review a75dc7bcf asks for a restart proof after future overlapping edits; blocked fbb877d5f has exactly the same tree. The actual failure was repeated worker abort, not a demonstrated need for separate work. No settlement or item delta exists to validate there. Keep the hold and show the next safe planning check in both route outputs (`action.mjs`); the off-command claim to the owner requires the speaking rule. No text classification or approval implied.
 
 Verified the original planner exchange on 2026-12-16, 13:29–13:36 UTC, lines 306–308 and 318, against the later governance approval entry 82. The agent offered local reverification but justified the extra project by possible future benefit, obtained assent to planning only, then composed a blocker assertion for the owner to forward. The echoed instruction is not independent evidence of a separate goal. Keep the test synthetic and assess the reasoning separately from command-state checks.
+
+---
+
+entry: 352
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 667875bca
+summary: Test current-governor restart and original proof footprint before any queue admission
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which existing committed-main paths can safely reverify completed classification at the same number without rebuilding, while retaining sensitivity to later edits of its original non-test inputs? Decide whether the current queue can be admitted or must stay held. Address the restart finding in review entry 9, not the general reuse problem already covered by reports 341 and 345.
+
+## Where to look
+Local only. Use committed main 667875bca, not branch code. Inspect deliver.mjs deliveredTasks, pendingTaskList and laterTaskFiles, correction and loop admission guards, plan tasks 1 and 2 and the closest existing isolated fixtures. Where possible use a disposable isolated git fixture with synthetic evidence and actual main functions, no project writes. Compare split alone, first overlapping commit, current-base same-number verification (retain original declared paths versus no-write with explicit proof paths), and subsequent declared edit of an original non-test input. Report precise calls, queue observations, limitations and earliest safe stop. Distinguish simulated state from a reachable governed transition. No actual hands, loop, project routes, implementation, software install or external calls.
+
+## Budget and stop
+Five minutes maximum, one narrow experiment, clean temporary resources. Stop once the admission boundary is demonstrated or the first unverified condition prevents a conclusion. Do not design a separate project or repeat the incident investigation.
+
+## Handed to
+Executor for tracing one transition across the queue and evidence checks; no single existing command establishes reachability. Planner owns decisions.
+
+---
+
+entry: 353
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 98e3195c6
+summary: No existing main path safely reverifies task 1 at the same number without rebuilding while keeping sensitivity to later edits; hold the queue.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+Observation (committed main 667875bca, read-only functions, disposable git fixture):
+- On the current branch, main's `deliveredTasks(repo, 'execution-cost-guard')` returns `[[1, 5]]`, while `pendingTaskList` and `loopTasks` return tasks 2–29. Task 2 declares `Write: tests/govkit/allocation.test.mjs, govkit/bin/lib/allocation-core.mjs, govkit/bin/lib/plan.mjs`, the same three outputs as completed task 1.
+- Fixture observations with actual main `deliveredTasks`, `pendingTaskList` and `loopTasks`:
+  1. A plan split of task 2 alone, with no code commit, leaves task 1 delivered (`[[1, 2]]`); pending becomes tasks 2 and 3.
+  2. The first overlapping commit by task 2 to all three task-1 outputs removes task 1 from delivered (`[]`) and puts task 1 back on both pending and loop queues (`[1, 2, 3]`). `laterTaskFiles` compares the changed paths with the original task's own Write/proof paths and refuses because all changed files are in that original footprint.
+  3. A same-number evidence entry at the current base with the original declared Write paths restores delivered (`[[1, 3]]`); a subsequent declared task-2 edit to `govkit/bin/lib/plan.mjs` removes it again (`[]`). Sensitivity is preserved because the original Write paths stay in the freshness footprint.
+  4. A no-write correction (`Write: none`) keeping the original Proof line (only the test path appears in its command) restores delivered (`[[1, 4]]`), but a later task-2 edit to `govkit/bin/lib/plan.mjs` leaves task 1 delivered (`[[1, 4]]`, pending only `[2]`). This is stale credit: `laterTaskFiles` sees `plan.mjs` as another task's declared write because task 1's footprint dropped the original non-test paths.
+  5. Putting the original non-test paths into separate backticked spans on the Proof line preserves the footprint in the direct fixture (`[[1, 5]]`, then drops after the edit), but main `checkPlan` refuses that plan for a command task: "Proof of a command task holds more than one command; write one command and its expected result". A single command span that names those paths passes validation but changes the original proof command, so it is not a reverify using the original proof.
+
+Inference:
+- The only footprint-preserving refresh with the original proof keeps the original declared Write paths. That leaves task 1 authorized to edit the implementation files, so it is not a no-rebuild/reverify-only path; nothing in main distinguishes "run the original proof only" from the task's existing Write authority.
+- Changing to `Write: none` removes that write authority, but with the original proof it also drops `plan.mjs` and `allocation-core.mjs` from `ownPaths`, so a later declared task-2 edit is credited as other-task work. Naming the non-test inputs in the Proof line either violates `checkPlan` (multiple backtick spans) or changes the original proof command.
+- Therefore no existing committed-main path satisfies all three conditions together: same-number refresh, no implementation write/rebuild authority, and retained sensitivity to later edits of the original non-test inputs. The restart finding in review entry 9 is established: admitting the current queue lets task 2's overlapping edits invalidate task 1, after which the queue includes task 1 again and the only available paths either reauthorize rebuilding or risk stale credit after subsequent task-2 edits.
+
+Confidence: high on the function behaviour and validation refusal; the fixture demonstrated the boundary directly against actual main functions.
+
+Limits:
+- The fixture committed synthetic plan/ledger/code states and called main functions directly. It did not execute `govkit route planning corrected`, hand launch or loop filing; those remain inferred reachable transitions, not end-to-end observed runs.
+- The single-span proof that names the original non-test paths is valid to `checkPlan`, but not tested as an executable proof command and is not the original proof command.
+
+Earliest safe stop: keep the queue held before task 2 (no dispatch of tasks 2–29) until task 1's restart/reverify terms and footprint are settled; do not rely on a no-write correction that omits the original non-test proof paths.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs` — `deliveredTasks`, `pendingTaskList`, `laterTaskFiles`, `ownPaths`; `exists` and exercised on main; owns the restarted-evidence and footprint decision. `deliveredTasks` uses the task terms at the evidence entry commit; `laterTaskFiles` derives the protected footprint from the current refreshed task's Write paths plus `pathsIn(task.proof)`.
+- `govkit/bin/lib/plan.mjs` — `parsePlan`, `checkPlan`, `assignmentOf`, `pathsIn`, `taskBoundaryProblems`; `exists` and exercised; accepts `Write: none`, but refuses more than one backticked Proof span for command tasks.
+- `govkit/bin/lib/loop.mjs` — `pendingQueue`, `loopTasks`; `exists` and exercised; both ordinary start and loop admission read the same `pendingTaskList` selection.
+- `govkit/bin/lib/action.mjs` — correction route and `passEvidenceGate`/`outstandingRepairs` admission; `exists`, inspected; same-number refresh through planning `corrected` and execute evidence filing is the candidate governed path, not run end to end here.
+- `plans/execution-cost-guard/plan.md` tasks 1 and 2 — `exists`; task 1 declares the three outputs and task 2 declares the same three, establishing the overlap.
+- `plans/execution-cost-guard/ledger.md` entry 5 evidence and entry 9 review — `exists`; current task 1 evidence and the restart finding under study.
+
+## External sources
+none needed: local-only question about committed-main behaviour.
+
+## What this changes
+- Rules in: the current queue must stay held until the restart boundary is resolved; task 2's first overlapping commit invalidates task 1; a no-write same-number refresh with the original proof is unsafe after later task-2 edits.
+- Rules out: treating a split alone as protection for task 1; treating original-Write-path re-dispatch as a no-rebuild path; treating a no-write proof with only the test path as sensitive to later non-test input edits; relying on multiple backticked proof paths under current `checkPlan`.
+- Does not alter or repeat the general reuse inquiry in reports 341 and 345; it addresses the executable same-number restart and footprint conditions in review entry 9.
+
+## Not checked
+- No end-to-end governed command run (`govkit route planning corrected`, hand dispatch, worker proof execution, loop filing) was performed, per the local-only, no-route restriction; reachability is inferred from inspected guards.
+- No project tests, suite, route, implementation or external host actions were run; no files were committed in the change worktree beyond writing this required result.
+
+## Supersedes
+none.
+
+---
+
+entry: 354
+kind: note
+record: research
+action: planning
+route: blocked
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 667875bca
+summary: A stronger read-only proof can retain all three paths but changes the pinned command
+concerns: execution-cost-guard
+
+## Question
+Does the negative restart result require a separate project, or is a narrower correction worth testing? The planner judges what differs from the approved proof.
+
+## What was read
+The same-number restart report, `plans/execution-cost-guard/plan.md` classification proof and decision, `govkit/bin/lib/plan.mjs` pathsIn and `govkit/bin/lib/deliver.mjs` worktreeProof on committed main 667875bca.
+
+## Answer
+Do not infer a prerequisite. Main worktreeProof ran `git ls-files --error-unmatch -- govkit/bin/lib/plan.mjs govkit/bin/lib/allocation-core.mjs && node --test --test-name-pattern="worker allocation" tests/govkit/allocation.test.mjs` on the unchanged branch. Eleven passed, zero skipped. pathsIn saw both source paths and the test. This adds a tracked-file check, not an implementation write, but the pinned command differs. This is not filed task credit. No correction, loop admission, later drift or restart was proven by this check. Keep the queue held; test a no-write correction with that stronger proof in isolation before relying on it. No new project or worker permission follows.
