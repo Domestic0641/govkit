@@ -120,6 +120,9 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const current = store.load();
       if (loopActive(current))
         throw refuse('loop-active', 'stop', `the loop of ${t.label} is already ${current.state} (run ${current.run}); watch it with govkit loop status ${t.name}, or stop it: govkit loop stop ${t.name}.`, NOTHING_WRITTEN);
+      const blockingWorker = (current?.run ? readLoopHands(repo, current.run) : []).find(h => h && (h.state === 'out' || h.state === 'launching' || h.unresolved));
+      if (blockingWorker)
+        throw refuse('worker-unresolved', 'stop', `cannot start loop for ${t.label}: worker ${blockingWorker.id} (${blockingWorker.ref ?? 'no ref'}) is ${blockingWorker.unresolved ? 'unresolved' : blockingWorker.state}; settle or stop it before starting a new loop.`, NOTHING_WRITTEN);
       const pending = pendingQueue(repo, t.name), unit = nextUnit(pending), tasks = loopTasks(repo, t.name);
       if (!tasks.length)
         throw refuse('no-loop-tasks', 'retry-safe', `the loop runs the plan's pending Where: a worker tasks, and ${t.label} has ${unit.kind === 'planner' ? `task ${unit.task.n} done Where: here first, so the planner does it in this session` : 'no pending worker tasks left'}`, NOTHING_WRITTEN);
@@ -165,10 +168,16 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const current = store.load();
       if (!current) return {output: `no loop is recorded for ${t.label}; nothing was stopped.\n`};
       if (!loopActive(current)) return {output: `the loop of ${t.label} is ${current.state} already (run ${current.run}); nothing was stopped.\n`};
-      const stopped = stopHost({launcher: ctx.launcher, host: current.host, env});
+      const workers = readLoopHands(repo, current.run).filter(h => h && (h.state === 'out' || h.state === 'launching' || h.unresolved));
+      const stopped = stopHost({launcher: ctx.launcher, host: current.host, workers, env});
       const at = new Date().toISOString();
+      const unresolved = stopped.unresolved ?? [];
       store.save({...current, state: 'blocked', notified: true, updatedAt: at,
-        blocker: {...(current.blocker ?? {}), kind: current.blocker?.kind ?? 'stopped', why: 'stopped by a govkit command', at}});
+        blocker: {...(current.blocker ?? {}), kind: unresolved.length ? 'unresolved' : (current.blocker?.kind ?? 'stopped'), why: unresolved.length ? stopped.why : 'stopped by a govkit command', ...(unresolved.length ? {unresolved} : {}), at}});
+      if (unresolved.length) {
+        return {output: [`loop ${current.run} of ${t.label}: not stopped — unresolved worker(s): ${unresolved.map(u => `${u.id} (${u.ref ?? 'no ref'}: ${u.state})`).join(', ')}`,
+          `recorded: ${current.state} → blocked, so nothing goes on from it`, `settle or stop the unresolved worker(s), then: govkit next ${t.name}`].join('\n') + '\n', state: 'unresolved', unresolved};
+      }
       return {output: [`loop ${current.run} of ${t.label}: ${stopped.ok === true ? (stopped.did === false ? 'its host was already gone' : 'stopped') : `its host could not be stopped (${stopped.why})`}`,
         `recorded: ${current.state} → blocked, so nothing goes on from it`, `look at what it left, then settle it: govkit next ${t.name}`].join('\n') + '\n', state: 'blocked'};
     });
@@ -1697,7 +1706,7 @@ export const open = (...a) => inCommand(() => openRun(...a));
 // since the owner was not shown it.
 // `reviewFirst` (from plan written only): a plan with no design choice, opened with no owner's words so that it is reviewed before they are asked; the route checked it whole.
 function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
-  const {repo, kitRoot} = ctx;
+  const {repo, kitRoot, env} = ctx;
   load(kitRoot);
   const t = targetOf(opts.name, NOTHING_WRITTEN), wanted = itemsOf(opts), words = collapse(opts.approved);
   if (!itemYes && !reviewFirst && markedNoPlan(repo, t)) return openInPlace(ctx, t, wanted, words);

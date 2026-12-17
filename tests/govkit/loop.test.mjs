@@ -10,7 +10,8 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {engine, memoryStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
   dirtyBlocker, writeBoundary, failureSignature, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
-import {fileStore, loopHostState} from '../../govkit/bin/lib/loop-host.mjs';
+import {fileStore, loopHostState, stopLoopHost} from '../../govkit/bin/lib/loop-host.mjs';
+import {loopCommand} from '../../govkit/bin/lib/action.mjs';
 import {usableSnapshot, worktreeProof, snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
 import {loopInputsOf} from '../../govkit/bin/lib/hand.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -142,16 +143,16 @@ test('an in-scope proof failure costs one cheap retry, handed the bounded failur
   assert.deepEqual(filed.map(x => x.task), [1, 2], 'only the passing attempt of task 1 is filed');
 });
 
-test('a second failure escalates once to the executor, and a third stops the loop on the escalated failure', () => {
+test('a second failure escalates once to the strong-executor, and a third stops the loop on the escalated failure', () => {
   let n = 0;
   const proof = () => failedProof(`failure number ${++n}`);
   const {host, calls} = hostOf({result: results({'1:1': returned(1), '1:2': returned(1), '1:3': returned(1)})});
   const {p, filed} = policyOf({proof});
-  const loop = make({policy: p, host});
+  const loop = make({policy: {...p, profileFor: () => 'executor'}, host});
   const r = runLoop(loop);
   assert.equal(r.state, 'blocked');
   assert.equal(loop.state.blocker.kind, 'escalated-failure');
-  assert.deepEqual(calls.launch.map(x => [x.attempt, x.profile]), [[1, 'cheap-executor'], [2, 'cheap-executor'], [3, 'executor']], 'one cheap retry, then one escalation, and nothing past executor');
+  assert.deepEqual(calls.launch.map(x => [x.attempt, x.profile]), [[1, 'executor'], [2, 'executor'], [3, 'strong-executor']], 'one executor retry, then one escalation, and nothing past strong-executor');
   assert.equal(filed.length, 0);
   assert.equal(calls.notify.length, 1);
   assert.match(calls.notify[0], /stopped/);
@@ -335,17 +336,18 @@ test('a worker that reports a blocker, a malformed result and a mismatched resul
   assert.equal(validate(state, taskRec(state, 1), {state: 'returned', hand: 'other', text: '', run: 'r1', task: 1}).verdict, 'malformed');
 });
 
-test('the retry and escalation decision is one cheap retry, then one step to the executor, then a stop', () => {
-  const cheap = {profile: 'cheap-executor', verdict: 'failed'};
-  assert.deepEqual(decideAttempt({attempts: [cheap]}), {action: 'retry', profile: 'cheap-executor'});
-  assert.deepEqual(decideAttempt({attempts: [cheap, cheap]}), {action: 'escalate', profile: 'executor'});
-  assert.equal(decideAttempt({attempts: [cheap, cheap, {profile: 'executor', verdict: 'failed'}]}).action, 'stop');
-  assert.equal(decideAttempt({attempts: [cheap, cheap], verdict: 'passed'}).action, 'accept');
-  assert.equal(decideAttempt({attempts: [cheap], verdict: 'timed out'}).blocker.kind, 'timeout');
+test('the retry and escalation decision is one executor retry, then one step to the strong-executor, then a stop', () => {
+  const exec = {profile: 'executor', verdict: 'failed'};
+  assert.deepEqual(decideAttempt({attempts: [exec]}), {action: 'retry', profile: 'executor'});
+  assert.deepEqual(decideAttempt({attempts: [exec, exec]}), {action: 'escalate', profile: 'strong-executor'});
+  assert.equal(decideAttempt({attempts: [exec, exec, {profile: 'strong-executor', verdict: 'failed'}]}).action, 'stop');
+  assert.equal(decideAttempt({attempts: [exec, exec], verdict: 'passed'}).action, 'accept');
+  assert.equal(decideAttempt({attempts: [exec], verdict: 'timed out'}).blocker.kind, 'timeout');
+  assert.equal(decideAttempt({attempts: [exec], verdict: 'no-return'}).blocker.kind, 'no-return');
   const signature = failureSignature('not ok 1 - same\n  1.2 s');
-  assert.equal(decideAttempt({attempts: [{...cheap, signature}, {...cheap, signature}], signature}).blocker.kind, 'same-failure');
-  assert.equal(decideAttempt({attempts: [cheap, cheap], escalate: false}).action, 'stop', 'a policy without escalation stops after the retry');
-  assert.equal(decideAttempt({attempts: [cheap], retries: 0, escalate: false}).action, 'stop', 'a read-only policy retries nothing');
+  assert.equal(decideAttempt({attempts: [{...exec, signature}, {...exec, signature}], signature}).blocker.kind, 'same-failure');
+  assert.equal(decideAttempt({attempts: [exec, exec], escalate: false}).action, 'stop', 'a policy without escalation stops after the retry');
+  assert.equal(decideAttempt({attempts: [exec], retries: 0, escalate: false}).action, 'stop', 'a read-only policy retries nothing');
 });
 
 test('a restart reconciles saved attempts: filed work is never repeated, a returned result is settled by the proof, and a failure stays a failure', () => {
@@ -518,7 +520,7 @@ test('executionPolicy verifies command, structural, structural-kit and observati
   assert.equal(kitLoop.state.tasks[0].attempts[0].proof.command, 'node govkit/bin/text-limits.mjs --check');
 }));
 
-test('profile-bounded cold retries: cheap-executor retries once and escalates, executor retries once, and judgment or non-command modes never retry', () => {
+test('profile-bounded cold retries: executor retries once and escalates, strong-executor retries once, and judgment or non-command modes never retry', () => {
   const launchesFor = (profile, verify = 'command') => inRepo(repo => {
     mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
     const proof = verify === 'command' ? '`test -f f1.txt` shows the file' : verify === 'structural' ? 'none' : 'a reviewer reads the change';
@@ -532,18 +534,18 @@ test('profile-bounded cold retries: cheap-executor retries once and escalates, e
     assert.equal(r.state, 'blocked');
     return host.calls.launch.map(x => [x.attempt, x.profile]);
   });
-  assert.deepEqual(launchesFor('cheap-executor'), [[1, 'cheap-executor'], [2, 'cheap-executor'], [3, 'executor']]);
-  assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'executor']], 'executor gets one cold retry and never escalates to a planner');
+  assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'executor'], [3, 'strong-executor']]);
+  assert.deepEqual(launchesFor('strong-executor'), [[1, 'strong-executor'], [2, 'strong-executor']], 'strong-executor gets one cold retry and never escalates to a planner');
   assert.deepEqual(launchesFor('low.planner'), [[1, 'low.planner']], 'low.planner takes no automatic retry');
   assert.deepEqual(launchesFor('high.reviewer'), [[1, 'high.reviewer']], 'high.reviewer takes no automatic retry');
-  assert.deepEqual(launchesFor('cheap-executor', 'structural'), [[1, 'cheap-executor']], 'structurally verified failures stop straight to the planner');
-  assert.deepEqual(launchesFor('cheap-executor', 'observation'), [[1, 'cheap-executor']], 'observed failures stop straight to the planner');
+  assert.deepEqual(launchesFor('executor', 'structural'), [[1, 'executor']], 'structurally verified failures stop straight to the planner');
+  assert.deepEqual(launchesFor('executor', 'observation'), [[1, 'executor']], 'observed failures stop straight to the planner');
 });
 
 test('Where: here stops the unified queue at the yield point, and routine retries do not wake the planner before that boundary', () => inRepo(repo => {
   mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
   writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), UNIFIED_PLAN([
-    {verify: 'command', proof: '`test -f f1.txt` shows the file'},
+    {profile: 'executor', verify: 'command', proof: '`test -f f1.txt` shows the file'},
     {where: 'here', verify: 'observation', proof: 'a reviewer reads the wording'},
     {verify: 'observation', proof: 'a reviewer reads the rest'},
   ]));
@@ -928,5 +930,78 @@ test('a finished error whose hand cannot be settled is a stop, not leave to laun
       assert.equal(taskRec(loop.state, 1).retry, null);
       assert.deepEqual(calls.launch, [], 'no second worker is launched over it');
     } finally { rmSync(waits.dir, {recursive: true, force: true}); }
+  });
+});
+
+test('an unchanged no-return assignment stops the loop for re-slicing, while a transient launcher/provider error still retries', () => {
+  const {host: noReturnHost, calls: noReturnCalls} = hostOf({
+    result: results({'1:1': {state: 'failed', why: 'the worker exited without writing a result'}}),
+  });
+  const noReturnLoop = make({policy: policyOf({tasks: [1]}).p, host: noReturnHost});
+  const r1 = runLoop(noReturnLoop);
+  assert.equal(r1.state, 'blocked');
+  assert.equal(noReturnLoop.state.blocker.kind, 'no-return');
+  assert.equal(noReturnCalls.launch.length, 1, 'no-return stops immediately for re-slicing without retrying');
+
+  const {host: transientHost, calls: transientCalls} = hostOf({
+    result: results({'1:1': {state: 'failed', transient: true, why: '429 rate limit exceeded'}, '1:2': returned(1)}),
+  });
+  const transientLoop = make({policy: policyOf({tasks: [1]}).p, host: transientHost});
+  const r2 = runLoop(transientLoop);
+  assert.equal(r2.state, 'finished');
+  assert.equal(transientCalls.launch.length, 2, 'transient launcher/provider error retries and then passes');
+});
+
+test('loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved', () => {
+  inRepo(repo => {
+    git(repo, 'checkout', '-b', 'change/demo');
+    const planText = PLAN_OF(['eligible']);
+    mkdirSync(join(repo, '.govkit', 'drafts', 'plan-demo'), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'drafts', 'plan-demo', 'plan.md'), planText);
+    git(repo, 'add', '-A');
+    git(repo, 'commit', '-q', '-m', 'plan');
+    writeFileSync(join(repo, '.git', 'info', 'exclude'), '.govkit/\n', {flag: 'a'});
+
+    const runId = 'run-1';
+    const handId = 'tasks-20261217000001';
+    const store = fileStore(repo, 'demo');
+    store.save({...emptyLoop({plan: 'demo', run: runId}), state: 'running', host: {kind: 'detached', pid: 999999}});
+    mkdirSync(join(repo, '.govkit', 'hand', handId), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'hand', handId, 'hand.json'), JSON.stringify({
+      id: handId, plan: 'demo', target: 'demo', action: 'execute', unit: 'tasks', numbers: [1],
+      state: 'out', owner: 'loop', ref: 'sess-open', loop: {run: runId, task: 1, attempt: 1},
+    }));
+
+    const cliDir = mkdtempSync(join(tmpdir(), 'loop-stop-cli-'));
+    const openCli = join(cliDir, 'open-cli.mjs');
+    const closedCli = join(cliDir, 'closed-cli.mjs');
+    writeFileSync(openCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "running"}));\n');
+    writeFileSync(closedCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "closed", Archived: true}));\n');
+    chmodSync(openCli, 0o755);
+    chmodSync(closedCli, 0o755);
+    try {
+      const openLauncher = {kind: 'paseo', cli: openCli, operations: {wakeup: true, close: true}};
+      const unresolved = loopCommand({repo, launcher: openLauncher, env: {}, kitRoot: join(repo, 'govkit')}, {sub: 'stop', name: 'demo'});
+      assert.equal(unresolved.state, 'unresolved');
+      assert.ok(Array.isArray(unresolved.unresolved) && unresolved.unresolved.length === 1);
+      assert.equal(unresolved.unresolved[0].id, handId);
+      assert.equal(unresolved.unresolved[0].ref, 'sess-open');
+      assert.match(unresolved.output, new RegExp(`unresolved.*${handId}.*sess-open`));
+
+      assert.throws(
+        () => loopCommand({repo, launcher: openLauncher, env: {}, kitRoot: join(repo, 'govkit')}, {sub: 'start', name: 'demo'}),
+        e => e.message.includes('worker-unresolved') && e.message.includes(handId) && e.message.includes('sess-open'),
+      );
+
+      // Once terminal exit is confirmed, loop stop reports stopped.
+      store.save({...emptyLoop({plan: 'demo', run: runId}), state: 'running', host: {kind: 'detached', pid: 999999}});
+      const closedLauncher = {kind: 'paseo', cli: closedCli, operations: {wakeup: true, close: true}};
+      const stopped = loopCommand({repo, launcher: closedLauncher, env: {}, kitRoot: join(repo, 'govkit')}, {sub: 'stop', name: 'demo'});
+      assert.equal(stopped.state, 'blocked');
+      assert.match(stopped.output, /stopped|host was already gone/);
+      assert.doesNotMatch(stopped.output, /unresolved/);
+    } finally {
+      rmSync(cliDir, {recursive: true, force: true});
+    }
   });
 });

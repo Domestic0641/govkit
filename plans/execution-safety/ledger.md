@@ -420,3 +420,123 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: bf51648a4
+summary: Destructured env from ctx in openRun (action.mjs) so openCheckGate does not fail with changed-since-check; verified record-cmd.mjs planWarnings and open.test.mjs executor profile; all 242 pinned tests pass.
+task: 4
+outcome: done
+worker: tasks-20261217123429 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/action.mjs`: destructured `env` from `ctx` in `openRun` so `resolveProfiles({kitRoot, repo, env})` in the `openCheckGate` fingerprint check does not throw `ReferenceError: env is not defined` and falsely trigger `changed-since-check` on `plan-ledger.approval.md`.
+- `govkit/bin/lib/record-cmd.mjs`: verified `planWarnings(plan)` is already surfaced as non-blocking `notes` on submit at `tasksStage` (lines 452, 560).
+- `tests/govkit-slow/open.test.mjs`: verified line 572 already uses `Profile: executor: one small edit a command proves`.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 242 tests passed, 0 failed (duration 33827.85ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: bf51648a4
+summary: Stop loop on unchanged no-return assignment while preserving transient retries
+task: 5
+outcome: done
+worker: tasks-20261217123637 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/loop-core.mjs`: updated `decideAttempt` and the `got.state === 'failed'` handling in `stepLoop` / `failAttempt` so a worker ending without a usable result on an unchanged assignment (`verdict === 'no-return' && !transient`) stops the loop with `blocker.kind === 'no-return'` for re-slicing, while transient errors (`transient === true`) still retry.
+- `govkit/bin/lib/loop.mjs`: updated the worker profile list in `executionPolicy` to `['executor', 'strong-executor']` (and escalation check to `'executor'`) and added `isTransientError` to classify transient launcher/provider errors vs no-return in `workerCheck` and `settleThroughHand`.
+- `tests/govkit/loop.test.mjs`: updated the three existing profile-escalation tests to `executor` -> `strong-executor` and added a test proving an unchanged no-return assignment stops the loop for re-slicing while a transient launcher/provider error still retries.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 43 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: bf51648a4
+summary: Enforced cancellation fencing, terminal worker confirmation, and unresolved reporting across launch, hand, loop-host, and action
+task: 6
+outcome: done
+worker: tasks-20261217123818 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/launch.mjs`: added `confirmWorkerStopped(l, ref)` checking `refOwner(ref) === 'gone'` for `pid:` refs and terminal `workerState`/`sessionOpen` (`gone`, `closed`, `archived`, `failed`) for Paseo refs, never treating an interrupt receipt, `unknown`, or `idle` as confirmed stop.
+- `govkit/bin/lib/hand.mjs`: updated `handStop` and `endHands` to confirm terminal state via `confirmWorkerStopped`; unconfirmed stops are recorded/reported as unresolved (naming hand ID and reference) with `isOut` / `unresolved` preserved as a fence against new starts.
+- `govkit/bin/lib/loop-host.mjs`: updated `stopLoopHost` to coordinate with active/launching `workers`, stopping and confirming each via `stopSession` and `confirmWorkerStopped` and returning `{ok: false, unresolved, why}` when any worker is unresolved.
+- `govkit/bin/lib/action.mjs`: updated `loopCommand` `start` to refuse when an active or unresolved worker exists, and `stop` to pass active/launching/unresolved workers to `stopHost` and report any unresolved worker with its hand ID and reference.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 87 tests passed, 0 failed (`Command exited with code 0`).
+
+## Differs from the task
+- In `govkit/bin/lib/hand.mjs`, the worker-ending function is `endHands` (no `endWorkers` symbol exists in the module), so `endHands` was updated alongside `handStop`.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none

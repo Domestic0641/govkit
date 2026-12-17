@@ -14,7 +14,7 @@ import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, delivery
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
 import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere, confirmWorkerStopped} from './launch.mjs';
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
@@ -898,8 +898,14 @@ export function endHands(ctx, {name}) {
         }
         if (h.ref && !h.closed) {
           const c = closeWorker({style: 'end', id: h.id, unit: h.unit, ref: h.ref, launcher: l});
-          if (c.line) (c.ok ? ended : failed).push(c.line);
-          if (c.closed) rec = {...rec, closed: true};
+          const confirmed = confirmWorkerStopped(l, h.ref);
+          if (confirmed.stopped) {
+            if (c.line) (c.ok ? ended : failed).push(c.line);
+            if (c.closed) rec = {...rec, closed: true};
+          } else {
+            failed.push(`${h.id} (${h.ref}) is unresolved: stop/close is not confirmed (${confirmed.state}${confirmed.detail ? `: ${confirmed.detail}` : ''})`);
+            rec = {...rec, closed: false, unresolved: true};
+          }
         }
         if (isOut(rec) && rec.closed) rec = {...rec, state: 'failed', why: 'the change ended', ended: new Date().toISOString()};
         if (JSON.stringify(rec) !== JSON.stringify(h)) { try { writeJson(file, rec); } catch { /* the folder is already gone */ } }
@@ -952,6 +958,11 @@ export function handStop(ctx, {id, why}) {
     if (h.ref) {
       const r = stopSession(l, h.ref);
       if (!r.ok) throw refuse(r.cannot ? 'cannot-stop' : 'stop-failed', 'stop', `the worker ${id} was not stopped: ${r.why}. Nothing was changed.`, NOTHING_WRITTEN);
+      const confirmed = confirmWorkerStopped(l, h.ref);
+      if (!confirmed.stopped) {
+        writeJson(file, {...h, unresolved: true, stopRequested: true, stopWhy: reason, stopState: confirmed.state, stopDetail: confirmed.detail, stopAt: new Date().toISOString()});
+        return {output: `${id}: unresolved: stop was sent to ${h.ref}, but terminal stop is not confirmed (${confirmed.state}${confirmed.detail ? `: ${confirmed.detail}` : ''}); the fence against new starts is preserved.\n`, state: 'unresolved', unresolved: true};
+      }
     }
     const s = h.ref ? workerState(l, h.ref) : {state: 'unknown', cost: null, detail: ''};
     const words = markFailed(ctx, {repo, folder, file, h, why: `stopped: ${reason}`, s, extra: {stopped: true}});

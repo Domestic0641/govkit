@@ -3,8 +3,9 @@
 // and a stub of the local service in the OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
+import {writeFileSync, readFileSync, existsSync, rmSync, renameSync, mkdirSync, mkdtempSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {handWait, handStop, handAgain, handReconcile, status, wakeTimesOf, firstCheckOf, timerName, kindOfWork, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
 import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResult, resultProblem, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
@@ -977,4 +978,45 @@ test('pure timer math: wake-up times from times, legacy first plus ten-minute st
   assert.equal(kindOfWork({unit: 'tasks', numbers: [2]}), 'tasks');
   assert.equal(timerName({unit: 'research', numbers: [2], plan: 'p1'}), 'check · research 2 · p1');
   assert.equal(timerName({unit: 'delivery-review', plan: 'p1'}), 'check · delivery-review · p1');
+});
+
+test('hand stop records stopped only after terminal confirmation and reports unresolved when worker may still be running', () => {
+  inRepo(repo => {
+    const id = 'research-20261217000002';
+    const handDir = join(repo, '.govkit', 'hand', id);
+    mkdirSync(handDir, {recursive: true});
+    writeFileSync(join(handDir, 'hand.json'), JSON.stringify({
+      id, plan: 'demo', target: 'demo', action: 'research', unit: 'research',
+      state: 'running', ref: 'sess-still-open', session: 'me',
+    }));
+
+    const cliDir = mkdtempSync(join(tmpdir(), 'hand-stop-cli-'));
+    const openCli = join(cliDir, 'open-cli.mjs');
+    const closedCli = join(cliDir, 'closed-cli.mjs');
+    writeFileSync(openCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "running"}));\n');
+    writeFileSync(closedCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "closed", Archived: true}));\n');
+    chmodSync(openCli, 0o755);
+    chmodSync(closedCli, 0o755);
+    try {
+      const stillOpen = {kind: 'paseo', cli: openCli, operations: {wakeup: true, close: true}};
+      const unresolved = handStop({repo, launcher: stillOpen, env: {PASEO_AGENT_ID: 'me'}}, {id, why: 'no longer needed'});
+      assert.equal(unresolved.state, 'unresolved');
+      assert.equal(unresolved.unresolved, true);
+      assert.match(unresolved.output, new RegExp(`${id}: unresolved.*sess-still-open`));
+      const hUnresolved = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hUnresolved.state, 'running');
+      assert.equal(hUnresolved.unresolved, true);
+      assert.equal(hUnresolved.stopRequested, true);
+
+      const confirmed = {kind: 'paseo', cli: closedCli, operations: {wakeup: true, close: true}};
+      const stopped = handStop({repo, launcher: confirmed, env: {PASEO_AGENT_ID: 'me'}}, {id, why: 'no longer needed'});
+      assert.equal(stopped.state, 'failed');
+      assert.match(stopped.output, new RegExp(`${id}: stopped and recorded as failed: no longer needed`));
+      const hStopped = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hStopped.state, 'failed');
+      assert.equal(hStopped.stopped, true);
+    } finally {
+      rmSync(cliDir, {recursive: true, force: true});
+    }
+  });
 });

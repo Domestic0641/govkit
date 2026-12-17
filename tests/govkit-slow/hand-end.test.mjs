@@ -3,8 +3,9 @@
 // OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync} from 'node:fs';
+import {mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync, mkdtempSync, chmodSync} from 'node:fs';
 import {dirname, join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {endHands} from '../../govkit/bin/lib/hand.mjs';
@@ -362,4 +363,44 @@ test('completed session intake: the fixture cleans up even when a step throws', 
     assert.equal(host.calls().length, 1);
     throw injected;
   }), e => e === injected);
+});
+
+test('hand end respects terminal confirmation and preserves unresolved state when a worker cannot be confirmed stopped', () => {
+  inRepo(repo => {
+    const id = 'tasks-20261217000003';
+    const handDir = join(repo, '.govkit', 'hand', id);
+    mkdirSync(handDir, {recursive: true});
+    writeFileSync(join(handDir, 'hand.json'), JSON.stringify({
+      id, plan: 'demo', target: 'demo', action: 'execute', unit: 'tasks', numbers: [1],
+      state: 'running', ref: 'sess-unconfirmed',
+    }));
+
+    const cliDir = mkdtempSync(join(tmpdir(), 'hand-end-cli-'));
+    const openCli = join(cliDir, 'open-cli.mjs');
+    const closedCli = join(cliDir, 'closed-cli.mjs');
+    writeFileSync(openCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "running"}));\n');
+    writeFileSync(closedCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "closed", Archived: true}));\n');
+    chmodSync(openCli, 0o755);
+    chmodSync(closedCli, 0o755);
+    try {
+      const unconfirmedLauncher = {kind: 'paseo', cli: openCli, operations: {wakeup: true, close: true}};
+      const resUnconfirmed = endHands({repo, launcher: unconfirmedLauncher, env: {}}, {name: 'demo'});
+      assert.equal(resUnconfirmed.failed.length, 1);
+      assert.match(resUnconfirmed.failed[0], new RegExp(`${id}.*sess-unconfirmed.*unresolved`));
+      const hUnconfirmed = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hUnconfirmed.state, 'running');
+      assert.equal(hUnconfirmed.closed, false);
+      assert.equal(hUnconfirmed.unresolved, true);
+
+      const confirmedLauncher = {kind: 'paseo', cli: closedCli, operations: {wakeup: true, close: true}};
+      const resConfirmed = endHands({repo, launcher: confirmedLauncher, env: {}}, {name: 'demo'});
+      assert.deepEqual(resConfirmed.failed, []);
+      const hConfirmed = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hConfirmed.state, 'failed');
+      assert.equal(hConfirmed.why, 'the change ended');
+      assert.equal(hConfirmed.closed, true);
+    } finally {
+      rmSync(cliDir, {recursive: true, force: true});
+    }
+  });
 });

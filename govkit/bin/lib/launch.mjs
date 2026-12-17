@@ -368,6 +368,33 @@ export function stopSession(l, ref) {
   } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 
+const TERMINAL_WORKER_STATES = new Set(['gone', 'closed', 'archived', 'failed']);
+
+// Confirms whether a worker process or Paseo session has reached a terminal stopped state. Never throws.
+// For `pid:` refs, only `refOwner(ref) === 'gone'` counts as confirmed. For Paseo refs, only terminal
+// `workerState` or `sessionOpen` (`gone`/`closed`/`archived`/`failed`) counts; interrupt receipts, `unknown`,
+// and `idle` do not confirm stop.
+export function confirmWorkerStopped(l, ref) {
+  try {
+    if (!ref) return {stopped: false, state: 'unknown', detail: 'no worker reference'};
+    const sref = String(ref);
+    if (sref.startsWith('pid:')) {
+      const owner = refOwner(sref);
+      return owner === 'gone'
+        ? {stopped: true, state: 'gone', detail: 'process ended'}
+        : {stopped: false, state: owner, detail: owner === 'owned' ? 'process still running' : 'process ownership unknown'};
+    }
+    if (!l) return {stopped: false, state: 'unknown', detail: 'no launcher'};
+    const ws = workerState(l, sref);
+    if (TERMINAL_WORKER_STATES.has(ws.state)) return {stopped: true, state: ws.state, detail: ws.detail ?? ''};
+    const so = sessionOpen(l, sref);
+    if (TERMINAL_WORKER_STATES.has(so.state)) return {stopped: true, state: so.state, detail: so.detail ?? ''};
+    return {stopped: false, state: ws.state !== 'unknown' ? ws.state : (so.state ?? 'unknown'), detail: ws.detail || so.detail || ''};
+  } catch (e) {
+    return {stopped: false, state: 'unknown', detail: firstLine(e?.message)};
+  }
+}
+
 // ---- The timed wake-up of a session: ONE Paseo heartbeat. A heartbeat is made for the session in PASEO_AGENT_ID of the process that makes it, takes a
 // five-field cron line (a list of minutes is the finest it takes; it has no start time) and is dropped when it falls in a running turn. So one timer carries the
 // first check and the later ten-minute times of its hour, ends by its own expiry, and is moved in place (`heartbeat update`) to the next times at each check.

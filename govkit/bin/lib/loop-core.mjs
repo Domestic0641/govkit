@@ -145,9 +145,10 @@ export function failureSignature(text) {
 }
 // The next step after a failed attempt: accept, retry once, escalate once to the next profile, or stop. `attempts` includes the failure just read.
 // A failure that repeats exactly is never retried again, and nothing escalates past what the policy allows.
-export function decideAttempt({attempts = [], verdict = 'failed', signature = null, retries = 1, escalate = escalateProfile} = {}) {
+export function decideAttempt({attempts = [], verdict = 'failed', signature = null, retries = 1, escalate = escalateProfile, transient = false} = {}) {
   if (verdict === 'passed') return {action: 'accept'};
   if (verdict === 'timed out') return {action: 'stop', blocker: {kind: 'timeout', why: 'the proof did not finish in the time allowed'}};
+  if (verdict === 'no-return' && !transient) return {action: 'stop', blocker: {kind: 'no-return', why: 'the worker ended without a usable result on an unchanged assignment; re-slice the task'}};
   const last = attempts.at(-1) ?? null, prev = attempts.at(-2) ?? null, tried = attempts.filter(a => a.verdict === 'failed').length;
   if (signature && prev?.signature && prev.signature === signature)
     return {action: 'stop', blocker: {kind: 'same-failure', why: 'the same failure came back, so another attempt would run the same thing'}};
@@ -357,8 +358,8 @@ function collect(loop, rec) {
     if (!b.ok) { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside}); }
     at.changed = changed;
   }
-  // A worker that failed to return anything usable is a failed attempt; a return is validated entry by entry.
-  const v = got.state === 'failed' ? {verdict: 'failed', why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
+  // A worker that failed to return anything usable is a failed attempt (retried only if transient; otherwise stopped for re-slicing); a return is validated entry by entry.
+  const v = got.state === 'failed' ? {verdict: got.transient ? 'failed' : 'no-return', transient: got.transient === true, why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
   if (v.verdict === 'duplicate') {
     at.state = 'duplicate'; at.settled = true;
     if (rec.state === 'passed') { loop.save(); return {action: 'duplicate', task: rec.n, attempt: at.attempt}; }
@@ -366,7 +367,7 @@ function collect(loop, rec) {
   }
   if (v.verdict === 'malformed' || v.verdict === 'mismatch') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'bad-result', task: rec.n, attempt: at.attempt, why: v.why}); }
   if (v.verdict === 'blocked') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'worker-blocked', task: rec.n, attempt: at.attempt, why: v.why, findings: v.text ?? null}); }
-  if (v.verdict === 'failed') return failAttempt(loop, rec, at, {verdict: 'failed', output: v.why ?? null, hand: got.hand ?? at.hand});
+  if (v.verdict === 'failed' || v.verdict === 'no-return') return failAttempt(loop, rec, at, {verdict: v.verdict, transient: v.transient === true, output: v.why ?? null, hand: got.hand ?? at.hand});
   // The task's own proof runs in code: only it, and never the worker's own claim, settles the task.
   let proof;
   try { proof = loop.policy?.proof?.(loop, rec, got) ?? {ok: false, verdict: 'failed', boundedOutput: 'this policy runs no proof'}; }
@@ -419,13 +420,13 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof};
 }
 
-function failAttempt(loop, rec, at, {verdict = 'failed', output = null, hand = null, proof = null}) {
+function failAttempt(loop, rec, at, {verdict = 'failed', transient = false, output = null, hand = null, proof = null}) {
   const st = loop.state;
   at.state = 'failed'; at.settled = true; at.verdict = verdict;
   at.signature = failureSignature(output);
   at.hand = hand ?? at.hand;
   const history = rec.attempts.map(a => ({profile: a.profile, verdict: a.verdict ?? 'failed', signature: a.signature ?? null}));
-  const d = decideAttempt({attempts: history, verdict, signature: at.signature, retries: retryLimit(loop, rec, at.profile), escalate: escalateFor(loop, rec)});
+  const d = decideAttempt({attempts: history, verdict, signature: at.signature, retries: retryLimit(loop, rec, at.profile), escalate: escalateFor(loop, rec), transient});
   if (d.action === 'accept') return accept(loop, rec, {got: {hand: at.hand}, changed: at.changed ?? []});
   if (d.action === 'stop') return blockLoop(loop, {task: rec.n, attempt: at.attempt, ...d.blocker, why: `${d.blocker.why}${output ? `: ${firstLine(output)}` : ''}`});
   let diff = null;
