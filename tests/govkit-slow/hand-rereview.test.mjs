@@ -341,8 +341,8 @@ const groupTasks = (...tasks) => parsePlan(GTPLAN(...tasks)).tasks;
 
 test('atomic task lifecycle: the next pending worker task is selected alone, never batched', () => {
   const g = nextUnit(groupTasks(
-    GTASK(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
-    GTASK(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
+    GTASK(1, {mechanical: 'eligible', profile: 'executor: one mechanical edit'}),
+    GTASK(2, {mechanical: 'eligible', profile: 'executor: one mechanical edit'}),
     GTASK(3, {profile: 'high.reviewer: final wording'})));
   assert.equal(g.kind, 'worker'); assert.equal(g.task.n, 1, 'the next worker task goes alone');
   assert.equal(g.remaining, true, 'the task after it still remains');
@@ -382,8 +382,8 @@ const MIXED = first => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 - none, because no user-facing text changes.
 
-${first === 'worker' ? MX(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}) : MX(1, {where: 'here: one small correction'})}
-${first === 'worker' ? MX(2, {where: 'here: one small correction'}) : MX(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'})}
+${first === 'worker' ? MX(1, {mechanical: 'eligible', profile: 'executor: one mechanical edit'}) : MX(1, {where: 'here: one small correction'})}
+${first === 'worker' ? MX(2, {where: 'here: one small correction'}) : MX(2, {mechanical: 'eligible', profile: 'executor: one mechanical edit'})}
 `);
 
 // ---- correction evidence guard: each repair hand gets its own linked lines and its approved assignment, and no planner-only task.
@@ -394,7 +394,7 @@ const failHand = (wt, id) => {
 // Two repair tasks: task 1 is handed to a worker, task 2 is the planner's own work.
 const REPAIR_MIXED = HPLAN()
   .replace(/Where: a worker(\n?)$/, 'Where: here$1')
-  .replace('Mechanical: ineligible: the find command needs judgment about its wording', 'Mechanical: eligible\nProfile: cheap-executor: a mechanical edit a command proves');
+  .replace('Mechanical: ineligible: the find command needs judgment about its wording', 'Mechanical: eligible\nProfile: executor: a mechanical edit a command proves');
 test('correction evidence guard: an ordinary and a loop repair hand carry only their task\'s own lines, keep the assignment, and refuse the planner-only task', () => inRepo(repo => {
   const wt = reviewed(repo, REPAIR_MIXED);
   start(ctx(wt), {action: 'execute', ...P});
@@ -423,11 +423,11 @@ test('correction evidence guard: an ordinary and a loop repair hand carry only t
   assert.match(op, /The pinned terms of task 1[\s\S]*Write: [^\n]*README\.md/, 'the approved assignment is given unchanged');
   failHand(wt, ordinary);
   // The loop's own hand of task 1: the same one line, not the other task's.
-  const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 1, attempt: 1, profile: 'cheap-executor'}}).id, lp = packetOf(wt, looped);
+  const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 1, attempt: 1, profile: 'executor'}}).id, lp = packetOf(wt, looped);
   assert.match(lp, /REPAIR-ONE-MARK/); assert.doesNotMatch(lp, /REPAIR-TWO-MARK/, 'the loop packet carries only its own repair line');
   failHand(wt, looped);
   // Task 2 is the planner's own work: neither hand may take it.
-  assert.throws(() => hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'cheap-executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
+  assert.throws(() => hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
   assert.throws(() => hand(x, {...P, unit: 'tasks', tasks: '2'}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the ordinary hand cannot take a planner-only task');
 }));
 

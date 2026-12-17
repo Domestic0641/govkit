@@ -55,10 +55,10 @@ test('a retrying or escalated loop packet carries the bounded failure output and
 });
 
 test('a loop hand is identified by its run, task, attempt and any policy profile, and an unknown profile is refused', () => {
-  assert.deepEqual(loopIdentity({run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'}),
-    {run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'});
+  assert.deepEqual(loopIdentity({run: 'r1', task: 3, attempt: 1, profile: 'executor', failure: 'x', diff: 'y'}),
+    {run: 'r1', task: 3, attempt: 1, profile: 'executor', failure: 'x', diff: 'y'});
   assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 2, profile: 'executor'}).attempt, 2);
-  for (const profile of ['cheap-executor', 'executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer'])
+  for (const profile of ['executor', 'strong-executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer'])
     assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 1, profile}).profile, profile);
   for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'unknown-profile'}, {run: 'r1', task: 3, attempt: 1, profile: 'normal-planner'}, {run: 'r1', task: 3, attempt: 1},
     {run: 'r1', task: 0, attempt: 1, profile: 'executor'}, {run: '', task: 3, attempt: 1, profile: 'executor'}, {task: 3, attempt: 1, profile: 'executor'}])
@@ -66,8 +66,8 @@ test('a loop hand is identified by its run, task, attempt and any policy profile
 });
 
 test('escalation is one step from the cheap executor to the executor and no further', () => {
-  assert.equal(escalateProfile('cheap-executor'), 'executor');
-  for (const profile of ['executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'unknown', undefined])
+  assert.equal(escalateProfile('executor'), 'strong-executor');
+  for (const profile of ['strong-executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'unknown', undefined])
     assert.equal(escalateProfile(profile), null, `${profile} does not escalate`);
 });
 
@@ -85,7 +85,7 @@ Mechanical: eligible
 - 1.1 \`new: search.txt\`: TASK-ONE-MARK
 Proof: \`test -f search.txt\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const ATASK2 = `### 2. Do more
 
@@ -100,7 +100,7 @@ Mechanical: ineligible: it needs judgment about the wording
 - 2.1 \`README.md\`: TASK-TWO-MARK
 Proof: \`test -f README.md\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit
+Profile: executor: a mechanical edit
 `;
 const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
@@ -121,10 +121,10 @@ const ready = (repo, text = PLAN_TEXT) => built(repo, buildReady, text);
 test('a loop-owned hand sets no planner notice or timer, its packet is minimal, and its valid result returns to the loop unfiled', () => inRepo(repo => {
   const wt = ready(repo);
   const {l, calls} = fake(), x = ctx(wt, {launcher: l});
-  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const h = handJson(wt, r.id);
-  assert.equal(h.owner, 'loop'); assert.deepEqual(h.loop, {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'});
-  assert.equal(h.profile, 'cheap-executor');
+  assert.equal(h.owner, 'loop'); assert.deepEqual(h.loop, {run: 'r1', task: 1, attempt: 1, profile: 'executor'});
+  assert.equal(h.profile, 'executor');
   assert.equal(h.notice, undefined, 'no planner notice'); assert.equal(h.wakeups, undefined, 'no planner timer');
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'the host is asked for no timer');
   const p = packetOf(wt, r.id);
@@ -152,7 +152,7 @@ test('a loop-owned hand sets no planner notice or timer, its packet is minimal, 
 test('filing a loop-owned result closes the loop worker\'s session and marks it closed', () => inRepo(repo => {
   const wt = ready(repo);
   const {l, calls} = fake({archive: {out: {}}}), x = ctx(wt, {launcher: l});
-  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const ref = handJson(wt, r.id).ref;
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'CLOSE-MARK'));
   assert.equal(handWait(x, {id: r.id}).state, 'returned');
@@ -182,7 +182,7 @@ test('task evidence filed by the loop survives a later start of execute and a la
   const {l} = fake(), x = ctx(wt, {launcher: l}), evidence = join(drafts(wt), 'plan-ledger.evidence.md');
   const pieces = t => t.replace(/\n+$/, '').split('\n\n---\n\n');
   const fileTask = (run, mark) => {
-    const r = hand(x, {...P, unit: 'tasks', loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}});
+    const r = hand(x, {...P, unit: 'tasks', loop: {run, task: 1, attempt: 1, profile: 'executor'}});
     writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, mark));
     assert.equal(handWait(x, {id: r.id}).state, 'returned');
     assert.equal(fileLoopEvidence(x, {id: r.id}).filed, true);
@@ -222,7 +222,7 @@ Mechanical: eligible
 - ${n}.1 \`new: ${file}\`: ${mark}
 Proof: \`test -f ${file}\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const TWO_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
@@ -308,7 +308,7 @@ test('real filing receipt: a real negative receipt blocks without filing or adva
 test('a task revised on a new commit after a failed attempt is handed again rather than refused by retry-boundary', () => inRepo(repo => {
   const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
-  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const result = doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done');
   writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), result);
   assert.equal(handWait(x, {id: first.id}).state, 'returned');
@@ -322,14 +322,14 @@ test('a task revised on a new commit after a failed attempt is handed again rath
   writeFileSync(review, fillText(readFileSync(review, 'utf8')));
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
   start(ctx(wt), {action: 'execute', ...P});
-  const again = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'cheap-executor'}});
+  const again = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'executor'}});
   assert.ok(again.id, 'the retry starts a fresh attempt chain');
 }));
 
 test('a failed attempt pinned at the same commit still refuses a retry whose pinned terms drifted', () => inRepo(repo => {
   const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
-  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done'));
   assert.equal(handWait(x, {id: first.id}).state, 'returned');
   // The same hand-over read as pinned at the current commit while its pinned terms are the ones the plan no longer holds.
@@ -337,7 +337,7 @@ test('a failed attempt pinned at the same commit still refuses a retry whose pin
   mkdirSync(dir, {recursive: true});
   writeFileSync(join(dir, 'hand.json'), JSON.stringify({...head, id, started: '2027-01-01T00:00:00.000Z', state: 'returned', taken: true, passed: false,
     assignment: {...head.assignment, taskSha1: 'the terms the plan no longer holds'}}, null, 2));
-  refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'cheap-executor'}}), /taskSha1/);
+  refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'executor'}}), /taskSha1/);
 }));
 
 // A folder Write target reads the same on both sides of a hand-over: the return check and the retry check both accept a file under it, and both still
@@ -360,7 +360,7 @@ Mechanical: eligible
 
 Proof: \`test -f notes/a.txt\` shows the notes file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const pinnedReturn = () => `entry: 1
 kind: evidence
@@ -424,7 +424,7 @@ test('coordination: write scope — an explicit folder passes planning and hand 
 test('a close refused after the filing is retried by the next filing, and the evidence is not appended again', () => inRepo(repo => {
   const wt = ready(repo);
   const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
-  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'REFUSED-CLOSE-MARK'));
   assert.equal(handWait(x, {id: r.id}).state, 'returned');
@@ -447,7 +447,7 @@ test('a close refused after the filing is retried by the next filing, and the ev
 test('a filing on a host that cannot close a session says the worker was left open, and still files the entry once', () => inRepo(repo => {
   const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
-  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const ref = handJson(wt, r.id).ref;
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'NO-CLOSE-MARK'));
   assert.equal(handWait(x, {id: r.id}).state, 'returned');
@@ -464,7 +464,7 @@ test('a filing on a host that cannot close a session says the worker was left op
 test('a recovered filed pass retries the close its filing never finished, without filing the entry again', () => inRepo(repo => {
   const wt = ready(repo);
   const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
-  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
   const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'RECOVERED-CLOSE-MARK'));
   assert.equal(handWait(x, {id: r.id}).state, 'returned');
@@ -488,12 +488,12 @@ test('a recovered filed pass retries the close its filing never finished, withou
 // ---- pure loop decisions over plain tasks, attempts and records, with no repository, host or clock.
 test('pure: decideAttempt accepts a pass, stops on timeout or the same failure, retries once, escalates once, then stops', () => {
   assert.deepEqual(decideAttempt({attempts: [], verdict: 'passed'}), {action: 'accept'});
-  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}], verdict: 'timed out'}).blocker.kind, 'timeout');
-  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed', signature: 'same'}, {profile: 'cheap-executor', verdict: 'failed', signature: 'same'}], verdict: 'failed', signature: 'same'}).blocker.kind, 'same-failure');
-  assert.deepEqual(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: 's1', retries: 1}), {action: 'retry', profile: 'cheap-executor'});
-  assert.deepEqual(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1}), {action: 'escalate', profile: 'executor'});
-  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 0}).blocker.kind, 'escalated-failure');
-  assert.equal(decideAttempt({attempts: [{profile: 'cheap-executor', verdict: 'failed'}, {profile: 'cheap-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1, escalate: false}).blocker.kind, 'escalated-failure');
+  assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}], verdict: 'timed out'}).blocker.kind, 'timeout');
+  assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed', signature: 'same'}, {profile: 'executor', verdict: 'failed', signature: 'same'}], verdict: 'failed', signature: 'same'}).blocker.kind, 'same-failure');
+  assert.deepEqual(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: 's1', retries: 1}), {action: 'retry', profile: 'executor'});
+  assert.deepEqual(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1}), {action: 'escalate', profile: 'strong-executor'});
+  assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'strong-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 0}).blocker.kind, 'escalated-failure');
+  assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1, escalate: false}).blocker.kind, 'escalated-failure');
 });
 
 test('pure: failureSignature drops timing lines, keeps three lines and caps the text', () => {

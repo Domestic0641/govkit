@@ -716,3 +716,155 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 7
 - entry 13
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 7eba6cb78
+summary: Task 4 verified: record-cmd.mjs, action.mjs, plan-state.mjs, and open.test.mjs already implement 4.1–4.3 and pass all 243 tests
+task: 4
+outcome: done
+worker: tasks-20261217131601 · gemini-4-hydrogen
+
+## Done
+- Verified 4.1 in `govkit/bin/lib/record-cmd.mjs`: `planWarnings(plan)` is already returned in `notes` and printed as `note: <n>` on submit without treating warnings as refusals.
+- Verified 4.2 in `govkit/bin/lib/action.mjs` and `govkit/bin/lib/plan-state.mjs`: `planShown(pl, {sizes, slots})` in `action.mjs` (lines 1292, 1724) and `fillApproval` in `plan-state.mjs` (lines 333-335) already align `Shown to the owner` generation.
+- Verified 4.3 in `tests/govkit-slow/open.test.mjs`: line 572 already uses `Profile: executor: one small edit a command proves`.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs
+- Expected: passes with 0 failures.
+
+243 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 7eba6cb78
+summary: Verified text-limits, AGENTS.md, provider.test.mjs, and hold.test.mjs are already updated and passing.
+task: 9
+outcome: done
+worker: tasks-20261217131732 · gemini-4-hydrogen
+
+## Done
+- `govkit/text-limits.txt` and `govkit/start-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower` (0 limit(s) lowered, 0 line(s) removed; all byte counts already match).
+- `AGENTS.md`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`: verified `cheap-executor` is already absent and `executor`/`strong-executor` are in place.
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs --check && node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs
+- Expected: passes with 0 failures.
+Observed: `text-limits.mjs --check` passed with exact byte matches across all cards, files, and starts; `node --test` passed 9/9 tests with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 7eba6cb78
+summary: Updated remaining fast and slow-lane loop/hand tests for the executor/strong-executor profile rename.
+task: 10
+outcome: done
+worker: tasks-20261217131757 · gemini-4-hydrogen
+
+## Done
+- Updated `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/render.test.mjs`, and `tests/govkit-slow/loop-hand.test.mjs` to replace `cheap-executor` with `executor` and escalated `executor` references with `strong-executor`.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/render.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes with 0 failures.
+Observed: passes with 0 failures (66/66 passed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 7eba6cb78
+summary: Updated remaining cheap-executor profile and model expectations in the four slow-lane test files to executor/strong-executor and verified all 141 tests pass.
+task: 11
+outcome: done
+worker: tasks-20261217132132 · gemini-4-hydrogen
+
+## Done
+- Updated `tests/govkit-slow/hand-packets.test.mjs` model/thinking/worker expectations from `claude-sonnet-5-5`/`claude-opus-5-5`/`claude-fable-5-2` to `claude-haiku-5-5`/`claude-sonnet-5-5` (medium) to match the `executor` and `strong-executor` profile rename and ceiling, complementing the `cheap-executor` -> `executor`/`strong-executor` fixture updates already in `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, and `tests/govkit-slow/action-corrections.test.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/action-corrections.test.mjs
+- Expected: passes with 0 failures.
+Observed: 141 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -60,7 +60,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.equal(run[run.indexOf('--workspace') + 1], 'primary');
   assert.equal(run[run.indexOf('--cwd') + 1], repo);
   assert.ok(!run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
-  assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
+  assert.ok(run.includes('claude-bridge/claude-haiku-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing in the change worktree\./);
   assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'the verified primary workspace is reused');
   assert.match(r.output, /^workspace: primary checkout \(primary\)$/m);
@@ -117,19 +117,19 @@ test('model: --model runs one hand-over on that model, a change\'s choice reache
   const wt = reviewed(repo); start(ctx(wt), {action: 'execute', ...P});
   const used = f => { const run = f.calls().find(c => c[0] === 'run'); return [run[run.indexOf('--model') + 1], run[run.indexOf('--thinking') + 1]]; };
   const handOnce = (extra, over) => { const f = fake(over); const r = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1', ...extra}); return {f, r}; };
-  const one = handOnce({model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
-  assert.deepEqual(used(one.f), ['claude-bridge/claude-opus-5-5', 'high']);
+  const one = handOnce({model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'});
+  assert.deepEqual(used(one.f), ['claude-bridge/claude-sonnet-5-5', 'medium']);
   assert.equal(handJson(wt, one.r.id).modelLevel, 'hand-over'); assert.equal(handJson(wt, one.r.id).thinkingLevel, 'hand-over');
   const next = handOnce({});
-  assert.deepEqual(used(next.f), ['claude-bridge/claude-sonnet-5-5', 'medium'], 'the next hand-over is back on the role\'s choice');
+  assert.deepEqual(used(next.f), ['claude-bridge/claude-haiku-5-5', 'medium'], 'the next hand-over is back on the role\'s choice');
   assert.equal(handJson(wt, next.r.id).modelLevel, 'kit');
-  modelsSet(ctx(repo), {plan: 'p1', role: 'worker', model: 'claude-bridge/claude-fable-5-2', owner: 'fable for p1'});
+  modelsSet(ctx(repo), {plan: 'p1', role: 'worker', model: 'claude-bridge/claude-sonnet-5-5', owner: 'sonnet for p1'});
   const changed = handOnce({});
-  assert.deepEqual(used(changed.f), ['claude-bridge/claude-fable-5-2', 'medium']);
+  assert.deepEqual(used(changed.f), ['claude-bridge/claude-sonnet-5-5', 'medium']);
   assert.equal(handJson(wt, changed.r.id).modelLevel, 'change');
   const count = () => readdirSync(join(wt, '.govkit', 'hand')).length, before = count();
-  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1'}), /claude-fable-5-2.*chosen at the change level/);
-  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1', model: 'gone'}), /gone.*chosen at the hand-over level/);
+  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1'}), /claude-sonnet-5-5.*chosen at the change level/);
+  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-haiku-5-5'}), /claude-haiku-5-5.*chosen at the hand-over level/);
   assert.equal(count(), before, 'nothing was written');
   writeFileSync(join(repo, 'govkit.yaml'), 'models:\n  worker: {model: x}\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'bad models');
   refused('bad-model-choice', () => hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}), /govkit\.yaml.*inline/);
@@ -212,7 +212,7 @@ test('a taken evidence entry names its worker', () => inRepo(repo => {
   assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
   const entries = readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8').split(SEP);
   assert.equal(entries.length, 1);
-  for (const e of entries) assert.ok(e.includes(`\nworker: ${t.id} · claude-bridge/claude-sonnet-5-5\n`), e.slice(0, 400));
+  for (const e of entries) assert.ok(e.includes(`\nworker: ${t.id} · claude-bridge/claude-haiku-5-5\n`), e.slice(0, 400));
 }));
 
 for (const [level, challenge] of [['challenge', true], ['review', false]]) test(`B the plan-review packet at the level ${level} holds ${challenge ? 'every step' : 'the steps up to review'}`, () => inRepo(repo => {
@@ -644,7 +644,7 @@ Mechanical: eligible
 - 1.1 \`new: search.txt\`: the search file is made
 Proof: \`test -f search.txt\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const ATASK2 = (o = {}) => `### 2. Do more
 
@@ -659,7 +659,7 @@ Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
 - 2.1 \`README.md\`: TASK-TWO-MARK
 Proof: \`test -f README.md\` shows the file is there
 Where: a worker
-Profile: ${o.profile ?? 'cheap-executor: a mechanical edit'}
+Profile: ${o.profile ?? 'executor: a mechanical edit'}
 `;
 const ATOMIC_PLAN = (o = {}) => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 

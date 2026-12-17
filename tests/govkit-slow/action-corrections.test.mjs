@@ -681,7 +681,7 @@ Mechanical: eligible
 - 2.1 \`new: notes.txt\`: the notes file is made
 Proof: \`test -f notes.txt\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
   const LOOP_PLAN = PLAN().replace(/### 1\. Add search[\s\S]*$/, `${DTASK(1, 'Add search', 'search.txt')}${eligible}`);
   // Both tasks delivered in one round; task 1 is ineligible and stays delivered, and only task 2 is reopened by the correction.
