@@ -648,7 +648,7 @@ research before Phase 1 ratings) defaults to the `low` tier, as each role's
 `delivery-reviewer`, `low.reviewer` for `plan-reviewer`, and `executor` for
 `worker`. Research (`--unit research`) defaults to `researcher`. A task without
 a `Profile:` line runs on `executor`; a task may carry `Profile: <slot>:
-<reason>` naming `executor`, `strong-executor`, `researcher`, or any tier slot
+<reason>` naming `executor`, `strong-executor`, or any tier slot
 (`low.planner` through `high.reviewer`) with a non-empty reason (for example,
 judgment or final wording).
 

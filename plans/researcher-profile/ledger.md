@@ -520,3 +520,40 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 3
 - entry 9
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: d9dc7ba95
+summary: task 5: Update user documentation for researcher profile (delivery finding fix)
+task: 5
+outcome: done
+worker: tasks-20261217144557 · gemini-4-neon
+
+## Done
+- `govkit/docs/hand-over.md` (reader: agents handing work and the owner choosing models; point: accurately document allowed task `Profile:` slots): removed `researcher` from the list of slots allowed on a task's `Profile: <slot>: <reason>` line in the Models section (lines 649-653), matching `TASK_SLOTS` in `govkit/bin/lib/profiles.mjs`.
+
+## Proof observed
+- Command: git diff --stat govkit/docs/hand-over.md govkit/docs/install-and-update.md
+- Expected: shows only the planned documentation updates.
+- Observed: exited 0 with `govkit/docs/hand-over.md | 2 +-` (`1 file changed, 1 insertion(+), 1 deletion(-)`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
