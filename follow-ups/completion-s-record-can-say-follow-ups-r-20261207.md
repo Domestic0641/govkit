@@ -29,5 +29,5 @@ none
 - for: completion
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: single-change-artifact (the owner said: Okay, that's approved.)
