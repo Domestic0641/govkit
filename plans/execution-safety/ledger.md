@@ -80,3 +80,40 @@ Findings remain (3 open, 1 note).
 - [corrected] `govkit/bin/lib/plan-state.mjs` is missing from `Parts affected`, `What changes where`, and Task 3's `Write:` even though `fillApproval` (`plan-state.mjs:334`) calls `planShown`/`revisedShown` to populate `## Shown to the owner` in committed `approval` entries; without passing resolved slot metadata there, `ask-first` and revised approvals cannot record the resolved `(provider, model, effort)` tuples that Task 2.3 verifies in `hand.mjs` · evidence: `govkit/bin/lib/plan-state.mjs:334`; `govkit/bin/lib/plan.mjs:1149,1163`; `plans/execution-safety/plan.md:23,42,168` · touches: tasks · why: Added govkit/bin/lib/plan-state.mjs to Parts affected, What changes where, and Task 3 Write: so fillApproval passes resolved slot metadata to planShown/revisedShown.
 - [corrected] `tests/govkit-slow/open.test.mjs` uses `Profile: cheap-executor: one small edit a command proves` on line 572 (validated by `plan written --check` on line 582) and will fail once `cheap-executor` is removed from `SLOTS`, but Task 10 lists it only under `Read:` rather than `Write:` while running it in `Proof:` · evidence: `tests/govkit-slow/open.test.mjs:572,582`; `plans/execution-safety/plan.md:257-265` · touches: tasks · why: Moved tests/govkit-slow/open.test.mjs into Task 4 Write: and Proof: to update Profile: cheap-executor on line 572, and aligned Documentation task numbers.
 - [note] `### Documentation` (`plans/execution-safety/plan.md:138`) attributes the `AGENTS.md` edit to Task 7, whereas `AGENTS.md` is edited in Task 8 (`plans/execution-safety/plan.md:231,236`).
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: execution-safety
+action: plan-review
+route: findings
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: b6476599d
+summary: Re-review at b6476599d: entry 2 findings are resolved, but splitting tests/govkit/plan.test.mjs into Task 4 leaves Task 3 with an unpassable Proof.
+reviewer: independent · gemini-4-neon
+level: review
+meaning-unchanged: yes
+
+## Checked
+- Re-reviewed `plans/execution-safety/plan.md` at `b6476599d` against diff `6ab451000..b6476599d` and the entry 2 findings and settlements.
+- Verified `Kit text proof` byte deltas against `govkit/cards/planning.md` (lines 129–177) and `govkit/text-limits.txt`.
+- Checked `govkit/bin/lib/plan-state.mjs` (`fillApproval`, line 334), `govkit/bin/lib/plan.mjs` (`planShown`, `reviewedShown`, `revisedShown`, `askShown`), `govkit/bin/lib/action.mjs` (lines 1252–1284, 1563, 1715), `govkit/bin/lib/action-core.mjs` (`shownBlock`, line 68), `tests/govkit/plan.test.mjs` (lines 1110, 1292, 1331–1342, 1506), and `tests/govkit-slow/open.test.mjs` (line 572).
+
+## Judgment
+Verdict: `findings` (1 open finding touching `tasks`, plus 2 notes).
+
+- Entry 2 settlements verified:
+  - `govkit/cards/planning.md` Step 16 (`write-simple-tasks`) now shrinks by 3 bytes wrapped (6 bytes single-line), and Steps 19 (-6 bytes) and 20 (-8 bytes) also shrink, so both `file cards/planning.md` and `card planning simple` stay strictly under `govkit/text-limits.txt`.
+  - `govkit/bin/lib/plan-state.mjs` is now listed in `Parts affected`, `What changes where`, and Task 3 `Write:`, and the Meaning update matches the tasks.
+  - `tests/govkit-slow/open.test.mjs` (only occurrence of `cheap-executor` is line 572) is now in Task 4 `Write:` and `Proof:`, and `### Documentation` task numbers match Tasks 8 and 9.
+- New defect introduced by the Task 3/4 split: moving `tests/govkit/plan.test.mjs` out of Task 3 into Task 4 while keeping `node --test tests/govkit/plan.test.mjs` as Task 3's `Proof:` makes Task 3's `Proof:` impossible to pass, because `tests/govkit/plan.test.mjs` still asserts `Profile: cheap-executor` as valid and `Profile: executor` as failing `/cheap-executor/` (lines 1292, 1331–1336, 1506) until Task 4 updates it. Either keep `tests/govkit/plan.test.mjs` in the same task that edits `govkit/bin/lib/plan.mjs` (moving `record-cmd.mjs`/`action.mjs` into the next task to stay at <=4 `Write:` files) or give Task 3 a `Proof:` that does not fail on those un-updated assertions.
+- Ratings, scope, and unchanged Meaning sections: unchanged since entry 2.
+
+## Findings
+- [open] Task 3's `Proof:` (`node --test tests/govkit/plan.test.mjs`) cannot pass within Task 3's `Write:` boundary because `tests/govkit/plan.test.mjs` was moved to Task 4 while still asserting `Profile: cheap-executor` as valid and `Profile: executor` as failing `/cheap-executor/` (lines 1292, 1331–1336, 1506), which will fail once Task 1 removes `cheap-executor` from `SLOTS` and Task 3 updates `atomicTaskProblems` · evidence: `plans/execution-safety/plan.md:167-189`; `tests/govkit/plan.test.mjs:1292,1331-1336,1506` · touches: tasks
+- [note] `## Risks and assumptions` (`plans/execution-safety/plan.md:95`) still references `Tasks 8, 9, and 10` for the profile-rename test updates; after inserting Task 4, those tasks are now `Tasks 4, 9, 10, and 11` (as in `### Tests` line 132).
+- [note] Task 3.4 (`govkit/bin/lib/action.mjs`) should also pass resolved slot metadata into `planShown`/`askShown`/`reviewedShown`/`revisedShown` (lines 1256, 1257, 1263, 1282, 1283, 1563, 1715; note line 1263 currently delegates through `action-core.mjs:68` `shownBlock`) so `review-first` `reviewed.shown` and `Put this to the owner` fingerprints stay consistent with `fillApproval` in `plan-state.mjs`.
