@@ -9874,3 +9874,115 @@ Start `difficulty-model-pairs` next (no dependencies) so the host's `antigravity
 - `when-risk-is-rated-high-the-plan-s-revie-20261207` (open, for `model-selection`): recommend drop — owner confirmed risk should govern whether review happens, not model strength.
 - Other open `model-selection` follow-ups (`narrow-dispatch-safeguards-before-the-pr-20261217`, `on-retry-move-up-a-profile-tier-instead-20261214`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `the-capability-table-in-govkit-design-md-20261207`, `test-the-profile-rules-by-replaying-fini-20261207`, `setting-a-model-for-one-task-takes-the-p-20261207`, `govkit-models-and-the-session-reading-de-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `a-relative-xdg-config-home-is-silently-i-20261206`): left open (outside this item's scope).
 - Offered follow-ups (`compare-the-project-check-s-367-4-s-agai-20261216` for new capability, `carry-successful-retry-edits-into-the-ne-20261216` for execution): recommend keep (unrelated to `model-selection`).
+
+---
+
+entry: 87
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 77c4794e-dea5-45b2-89a8-b09db9550c4d
+authority: Yes , and skip review , execute in context, and then go right to checks and complete
+base: 667875bca
+summary: Accept reviewed item revisions committed at plan approval during completion
+concerns: completion-item-blob (completion)
+checked: 2026-12-17T04:18:39.927Z
+recorded: 2026-12-17T04:20:45.565Z
+
+## Approved
+- item completion-item-blob
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Pure bug fix restoring parity with checkReviewedPlan; still refuses any item change after plan approved.
+- Openness: low: Exact 2-line pattern already exists in plan-state.mjs.
+- Reach: low: Touches only complete.mjs and one regression test in complete-merge.test.mjs.
+
+### Item 1 of 1: Accept reviewed item revisions at completion
+
+- Capability: completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- completion: Aligns completion's item-change check with execute and delivery review so an approved, reviewed item revision can be accepted and merged.
+- Objective: Outcome and Owner's time — unblocks accepting completed review-first changes without redundant plan re-review cycles.
+
+**Why**
+
+When a review-first change revises its item before review and commits that reviewed revision at plan approval, completion still compares against the pre-approval item version and falsely refuses with plan-moved.
+
+**What changes**
+
+- Completion checks whether an item changed since the owner approved the plan's reviewed item version, matching what execute and delivery review already check.
+- Any item change made after plan approval (or after review when no later plan approval recorded item versions) is still refused at completion.
+- A dropped item is still refused at completion.
+
+**Why this is the least that does it**
+
+Only completion's item-version lookup differs from the rest of the lifecycle; fixing that single check unblocks review-first completion without altering any other gate.
+
+**You will see**
+
+- A review-first change whose item was revised before review and committed on plan approval passes completion's check and merges on acceptance, while an item edited after plan approval is still refused.
+
+**Not included**
+
+- Changing how plan reviews record item drafts or how execute and delivery review check them.
+- Any other completion follow-ups or workflow changes.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- when-main-moves-while-the-project-s-chec-20261209: left (done-in-place check reuse, unrelated)
+- the-route-not-accepted-wrote-none-under-20261209: left (not-accepted route bug, unrelated)
+- the-ask-to-accept-a-change-is-written-by-20261209: left (completion ask recording, unrelated)
+- a-route-done-in-place-that-is-killed-dur-20261209: left (killed done-in-place recovery, unrelated)
+- completion-s-record-can-say-follow-ups-r-20261207: left (follow-ups raised line, unrelated)
+- a-host-level-publication-setting-that-pr-20261207: left (host publication setting, unrelated)
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Accept reviewed item revisions at completion (completion-item-blob).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Plan, build through a worker, verify, and merge completion-item-blob on the simple path, then immediately complete and merge slim-ceremony-and-triage.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner: "Fix it now" after slim-ceremony-and-triage hit `plan-moved` at completion because complete.mjs compared against the pre-approval review blob instead of the approved item blob committed by plan approved.
+
+## Research relied on
+none needed: exact 2-line pattern already verified in govkit/bin/lib/plan-state.mjs lines 197–199 vs govkit/bin/lib/complete.mjs lines 203–206.
+
+## Capabilities and overlaps
+Belongs in completion (existing R1/R6, no requirement change). No overlap with open plans: slim-ceremony-and-triage does not modify complete.mjs lines 203–206.
+
+## Why these items
+One minimal item fixes the single completion bug blocking review-first changes without altering any other gate.
+
+## What comes next
+Plan, build through a worker, verify, and merge completion-item-blob on the simple path, then immediately complete and merge slim-ceremony-and-triage.
+
+## Follow-ups read
+- when-main-moves-while-the-project-s-chec-20261209: left (done-in-place check reuse, unrelated)
+- the-route-not-accepted-wrote-none-under-20261209: left (not-accepted route bug, unrelated)
+- the-ask-to-accept-a-change-is-written-by-20261209: left (completion ask recording, unrelated)
+- a-route-done-in-place-that-is-killed-dur-20261209: left (killed done-in-place recovery, unrelated)
+- completion-s-record-can-say-follow-ups-r-20261207: left (follow-ups raised line, unrelated)
+- a-host-level-publication-setting-that-pr-20261207: left (host publication setting, unrelated)
