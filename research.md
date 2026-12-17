@@ -27823,3 +27823,35 @@ The same-number restart report, `plans/execution-cost-guard/plan.md` classificat
 
 ## Answer
 Do not infer a prerequisite. Main worktreeProof ran `git ls-files --error-unmatch -- govkit/bin/lib/plan.mjs govkit/bin/lib/allocation-core.mjs && node --test --test-name-pattern="worker allocation" tests/govkit/allocation.test.mjs` on the unchanged branch. Eleven passed, zero skipped. pathsIn saw both source paths and the test. This adds a tracked-file check, not an implementation write, but the pinned command differs. This is not filed task credit. No correction, loop admission, later drift or restart was proven by this check. Keep the queue held; test a no-write correction with that stronger proof in isolation before relying on it. No new project or worker permission follows.
+
+---
+
+entry: 355
+kind: note
+record: research
+action: planning
+route: corrected
+date: 2026-12-17
+session: 01a2818d-59d2-72f8-b46b-be96bb639eca
+authority: none needed
+base: 667875bca
+summary: Owner-approved planning order and recommendation index: ceremony recovery, minimal safety, progressive artifact, gates, then warm execution; no reuse prerequisite.
+concerns: slim-ceremony-and-triage, execution-cost-guard, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, automatic-in-place, research-completeness, verification-integrity, planning, execution, model-selection, owner-approvals, sessions, review, research, proportion
+
+## Question
+Where should the owner’s execution-cost and escalation recommendations be planned without duplicating the roadmap? This is the planner’s sequencing judgment, not authorization to build.
+
+## What was read
+`plans/slim-ceremony-and-triage/plan.md`, its ledger and interrupted hand, the withdrawn cost guard and evidence reuse histories, records research on the incident (#341, #343) and restart limits (#353, #354), and the linked item records on records. Owner: “Yes and ensure you have captured all of these recommendations linked them to the appropsote items so they get incorporated into the planning”
+
+## Answer
+Keep ceremony first; preserve the implementation, not stale proof. The initial shortlist passed its test but shortlist in `govkit/bin/lib/follow-up-core.mjs` caps at five and orders by owner/ID, not the approved eight and signal order. Correct that narrow gap. Keep interrupted test edits uncredited. For every later item below read the named records before fixing scope (govkit follow-up list --plan NAME, then govkit follow-up show ID). The sequence is a priority, not a new hard dependency. Do not reopen evidence-reuse or the withdrawn combined plan. Scope, model exceptions and execution remain separately governed.
+- execution-cost-guard: Narrow dispatch safeguards before the progressive artifact — `follow-ups/narrow-dispatch-safeguards-before-the-pr-20261217.md`.
+- execution-cost-guard: Verify worker cancellation separately from dispatch policy — `follow-ups/verify-worker-cancellation-separately-fr-20261217.md`.
+- single-change-artifact: Keep execution exceptions and approval scope in the progressive record — `follow-ups/keep-execution-exceptions-and-approval-s-20261217.md`.
+- mechanical-gates-and-advance: Require necessity before escalating a finding into separate work — `follow-ups/require-necessity-before-escalating-a-fi-20261217.md`.
+- mechanical-gates-and-advance: Calibrate task readiness on accepted delivery cost — `follow-ups/calibrate-task-readiness-on-accepted-del-20261217.md`.
+- unified-planner-and-fast-execution: Optimize whole delivery cost with warm context and bounded assignments — `follow-ups/optimize-whole-delivery-cost-with-warm-c-20261217.md`.
+- automatic-in-place: Reassess quick edits against gate and warm-planner coverage — `follow-ups/reassess-quick-edits-against-gate-and-wa-20261217.md`.
+- research-completeness: Reassess research completeness against bounded planner research — `follow-ups/reassess-research-completeness-against-b-20261217.md`.
+- verification-integrity: Reassess verification gaps after mechanical gate design — `follow-ups/reassess-verification-gaps-after-mechani-20261217.md`.
