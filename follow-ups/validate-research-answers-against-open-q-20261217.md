@@ -30,5 +30,5 @@ none
 - seen-in: normal-architect-ladder
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: Yes
