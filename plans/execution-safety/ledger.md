@@ -43,3 +43,40 @@ Verdict: **findings** (do not put to the owner until the six open findings below
 - [corrected] `Parts affected`, `Tests`, and tasks omit existing code and tests broken by removing `cheap-executor` from `SLOTS` and changing `escalateProfile`: `govkit/bin/lib/plan.mjs:905` (`atomicTaskProblems`), fast tests (`tests/govkit/provider.test.mjs`, `hold.test.mjs`, `loop-cli.test.mjs`, `loop-integration.test.mjs`, `render.test.mjs`), and slow-lane tests (`tests/govkit-slow/loop-hand.test.mjs`, `hand-rereview.test.mjs`, `hand-packets.test.mjs`, `deliver.test.mjs`, `action-corrections.test.mjs`, `open.test.mjs`, which also need naming in a task `Proof:` per `AGENTS.md`) · evidence: `rg -l cheap-executor` on `974ceb4ab`; `govkit/bin/lib/plan.mjs:905`; `tests/govkit/provider.test.mjs:105-168`; `tests/govkit-slow/loop-hand.test.mjs:69` · touches: tasks · why: Added plan.mjs atomicTaskProblems to Task 3 and added Tasks 8, 9, and 10 covering all affected fast and slow-lane tests with slow-lane files named in Proof:.
 - [corrected] Kit text and documentation coverage is incomplete: `govkit/records/plan.md:123` still instructs `cheap-executor` and is missing from `Parts affected`, `Kit text proof`, `Documentation`, and Task 7 (`kit-text` R3); `govkit/cards/planning.md` only updates Step 20 (`When: review-first`), missing `simple` (Step 16) and `ask-first` (Step 19); and `AGENTS.md:38` plus `govkit/docs/{hand-over,install-and-update,action-command,ratings-policy,what-every-record-asks}.md` still document `cheap-executor` without being listed in `Documentation` or explicitly deferred · evidence: `govkit/records/plan.md:123`; `govkit/cards/planning.md:129-177`; `AGENTS.md:38`; research `#322` · touches: meaning · why: Added govkit/records/plan.md and all three planning.md task-writing steps (16, 19, 20) to Kit text proof and Task 7; added AGENTS.md to Task 8; explicitly deferred the 5 govkit/docs/ reference guides in Not included.
 - [corrected] Task 3 splits the plan-ask boundary into `action-core.mjs` instead of extending `plan.mjs`'s existing `planShown`/`reviewedShown` owner (`Code design standard` rule 1), and omits `govkit/bin/lib/record-cmd.mjs` and a separate non-blocking warning channel for the >4 `Write:` / >5 steps review-trigger warning so `checkPlan` does not treat warnings as refusals · evidence: `govkit/bin/lib/plan.mjs:933,1107-1163`; `govkit/bin/lib/record-cmd.mjs:541`; `govkit/bin/lib/action.mjs:1644`; plan Task 3 · touches: tasks · why: Kept plan-ask summary in plan.mjs (planShown/reviewedShown), removed action-core.mjs, and added record-cmd.mjs plus a separate non-blocking warnings channel in plan.mjs.
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: execution-safety
+action: plan-review
+route: findings
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 6ab451000
+summary: Re-review of execution-safety plan at 6ab451000: 3 open findings (kit-text byte growth in planning.md, missing plan-state.mjs in Task 3, open.test.mjs in Read instead of Write in Task 10)
+reviewer: independent · gemini-4-neon
+level: review
+meaning-unchanged: yes
+
+## Checked
+- Base commit `6ab451000` (`plans/execution-safety/plan.md`, diff `974ceb4ab..6ab451000`).
+- `records:items/execution-cost-guard.md`, `main:capabilities/kit-text.md`.
+- Code and tests touched by the Meaning changes and entry-1 corrections: `govkit/bin/govkit.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `govkit/text-limits.txt`, and `tests/govkit-slow/open.test.mjs`.
+
+## Judgment
+Findings remain (3 open, 1 note).
+
+- **Corrections verified:** Default-deny `exceedsWorkerCeiling` and committed approval-ledger verification in `hand.mjs`, `--owner` forwarding in `govkit.mjs`, two-tier legacy `cheap-executor` + `executor` mapping in `models-core.mjs`, keeping `planShown`/`reviewedShown` and non-blocking warnings in `plan.mjs` + `record-cmd.mjs`, and deferring the five `govkit/docs/` guides in `Not included` all address entry 1's findings cleanly.
+- **Kit text (`kit-text` R2/R3):** The `Kit text proof` rows for `govkit/cards/planning.md` grow `file cards/planning.md` by +3 bytes net and grow the rendered `card planning simple` stage by +17 bytes (Step 16 adds +17 bytes while Steps 19 and 20 are excluded from `simple`), violating `kit-text` R2 and Task 7's zero-growth Proof.
+- **Parts affected and tasks:** `govkit/bin/lib/plan-state.mjs` calls `planShown` and `revisedShown` to write `## Shown to the owner` into committed `approval` entries (`fillApproval`), so it must be updated alongside `action.mjs` to pass resolved slot metadata for proposed exceptions; it is missing from `Parts affected`, `What changes where`, and Task 3's `Write:`. In Task 10, `tests/govkit-slow/open.test.mjs:572` contains `Profile: cheap-executor` and will fail when `cheap-executor` is removed from `SLOTS`, but it is listed only under `Read:`, not `Write:`.
+- **Ratings and route:** `Risk: middle`, `Openness: low`, `Reach: middle`, and the `review-first` route remain appropriate for the revised Meaning.
+- **Unchanged parts:** unchanged since entry 1.
+
+## Findings
+- [open] `Kit text proof` for `govkit/cards/planning.md` grows `file cards/planning.md` by +3 bytes (12545 -> 12548) and `card planning simple` by +17 bytes (6351 -> 6368) because Step 16 (`write-simple-tasks`) replaces 88 bytes with 105 bytes (+17) while Steps 19 (-6) and 20 (-8) are not rendered in `simple`, violating `kit-text` R2 and Task 7's zero-growth Proof · evidence: `plans/execution-safety/plan.md:57-62`; `govkit/cards/planning.md:129-177`; `govkit/text-limits.txt:11,18` · touches: meaning
+- [open] `govkit/bin/lib/plan-state.mjs` is missing from `Parts affected`, `What changes where`, and Task 3's `Write:` even though `fillApproval` (`plan-state.mjs:334`) calls `planShown`/`revisedShown` to populate `## Shown to the owner` in committed `approval` entries; without passing resolved slot metadata there, `ask-first` and revised approvals cannot record the resolved `(provider, model, effort)` tuples that Task 2.3 verifies in `hand.mjs` · evidence: `govkit/bin/lib/plan-state.mjs:334`; `govkit/bin/lib/plan.mjs:1149,1163`; `plans/execution-safety/plan.md:23,42,168` · touches: tasks
+- [open] `tests/govkit-slow/open.test.mjs` uses `Profile: cheap-executor: one small edit a command proves` on line 572 (validated by `plan written --check` on line 582) and will fail once `cheap-executor` is removed from `SLOTS`, but Task 10 lists it only under `Read:` rather than `Write:` while running it in `Proof:` · evidence: `tests/govkit-slow/open.test.mjs:572,582`; `plans/execution-safety/plan.md:257-265` · touches: tasks
+- [note] `### Documentation` (`plans/execution-safety/plan.md:138`) attributes the `AGENTS.md` edit to Task 7, whereas `AGENTS.md` is edited in Task 8 (`plans/execution-safety/plan.md:231,236`).
