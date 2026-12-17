@@ -32,7 +32,8 @@ export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
 // ---- A child tree that can outlive the process that started it. A dead parent, or a stop that said nothing, does not show that the
 // tree stopped: only a tree the host can see to be gone does. `treeState` answers 'live', 'stopped' (proved) or 'unknown', and
 // `stopOwnedTree` stops the process group the kit itself started (a detached child is its group's leader), then reports what it sees.
-const groupAlive = pid => { try { process.kill(-pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const isZombie = pid => { if (process.platform !== 'linux') return false; try { return /\)\s+Z\b/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return false; } };
+const groupAlive = pid => { if (isZombie(pid)) return false; try { process.kill(-pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 export function treeState(pid) {
   const n = Number(pid);
   if (!Number.isInteger(n) || n <= 0) return 'unknown';

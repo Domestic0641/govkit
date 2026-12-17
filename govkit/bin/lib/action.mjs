@@ -721,7 +721,8 @@ function passEvidenceGate(repo, t) {
     const scope = genuine && at && added ? (git(repo, ['diff', '--name-only', '-z', '--no-renames', at, added], {soft: true}) ?? '').split('\0').filter(Boolean).filter(p => p !== `plans/${t.name}` && !p.startsWith(`plans/${t.name}/`)) : [];
     const testOnly = scope.length > 0 && scope.every(isTestPath);
     const historicalRed = genuine && redProof && testOnly && !!termsAt && termsOfTask(termsAt) === termsOfTask(task);
-    if (!afterReview && !settled && !historicalRed)
+    const unchangedTask = genuine && done.has(task.n) && !!termsAt && termsOfTask(termsAt) === termsOfTask(task);
+    if (!afterReview && !settled && !historicalRed && !unchangedTask)
       throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is neither at or after the plan review (${String(rb).slice(0, 9)}) nor the code its entry (${added ? String(added).slice(0, 9) : 'none found'}) was added on; that evidence is stale: check the correction again.`);
     const who = hv(e, 'authority') || '';
     if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))
