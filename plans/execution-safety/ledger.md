@@ -164,3 +164,138 @@ Passed (owner-directed in-context re-check after 3 prior isolated reviews). Find
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: approval
+record: plan-ledger
+plan: execution-safety
+action: planning
+route: plan approved
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: Approve
+base: 56e413e9a
+summary: Rename worker profiles from `cheap-executor`/`executor` to `executor` (default for tasks and research) and `strong-executor` (sparingly used with a mechanically
+approved: meaning
+checked: 2026-12-17T12:10:31.597Z
+recorded: 2026-12-17T12:13:12.733Z
+
+
+## Approved
+The plan plans/execution-safety/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint fe682143ba24; the plan at 56e413e9a).
+## Shown to the owner
+### How it will be built
+
+- Rename worker profiles from `cheap-executor`/`executor` to `executor` (default for tasks and research) and `strong-executor` (sparingly used with a mechanically required stated reason), keeping backward-compatible reading of legacy `cheap-executor` config entries (including two-tier `cheap-executor` + `executor` collisions) and never inheriting planner model or effort.
+- Enforce the `strong-executor` model and effort ceiling (default-deny for any model not matching `executor` or `strong-executor`, or strictly higher effort) at the common launch seam (`hand.mjs` / `models-core.mjs` / `govkit.mjs`) for all task and research launches—including overrides, retries, and fallbacks—refusing unapproved stronger launches with no silent downgrade unless covered by a verified, non-transferable owner exception.
+- Update plan checking and the plan ask in `plan.mjs` (`planShown`/`reviewedShown`), `record-cmd.mjs`, and `action.mjs` to require a reason on `Profile: strong-executor`, emit a non-blocking review-trigger warning for tasks with >4 `Write:` files or >5 steps, and mechanically print the worker mix summary and proposed exceptions above `strong-executor`.
+- Update the execution loop to stop for re-slicing on an unchanged no-return assignment while preserving retries on transient launcher/provider errors, and tighten planning (all three task-writing paths), plan-review, ratings, and plan-template kit text with zero `text-limits.txt` growth.
+- Update `govkit loop stop` and `govkit hand stop` to fence new starts, signal active workers, confirm an identity-bound terminal state, and report any unconfirmed worker as unresolved (naming its hand ID and session/process reference) rather than stopped.
+- Left out: planner/reviewer rating changes, provider switching, spending caps, a new parallel allocation-approval ledger, automatic evidence reuse, host-software changes, and updating the five `govkit/docs/` reference guides (deferred to a follow-up).
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Worker profiles | `profiles.mjs`, `models-core.mjs`, `model-roles.yaml` | `WORKERS` becomes `['executor', 'strong-executor']`, `FIXED.worker` stays `'executor'`, `escalateProfile` maps `'executor' -> 'strong-executor'`, legacy `'cheap-executor'` + `'executor'` config maps to `'executor'` + `'strong-executor'` without collision |
+| Launch ceiling | `models-core.mjs`, `hand.mjs`, `govkit.mjs` | Default-deny `exceedsWorkerCeiling` allows only `executor` or `strong-executor` `(provider, model)` at or below configured effort; `hand.mjs` verifies committed owner approval covering that exact task + resolved tuple (or single-hand `--owner` forwarded by `govkit.mjs`) before `startWorker` |
+| Plan check & ask | `plan.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `action.mjs` | `Profile: strong-executor` without reason refused; >4 `Write:` files or >5 steps emits non-blocking warning via separate channel; `planShown`/`reviewedShown` in `plan.mjs` (and `fillApproval` in `plan-state.mjs`) prints and records worker mix and proposed exceptions with resolved `(provider, model, effort)` |
+| Loop no-return | `loop-core.mjs`, `loop.mjs` | Unchanged no-return worker failure stops loop for re-slicing; transient launcher/provider errors still retry |
+| Cancellation | `launch.mjs`, `hand.mjs`, `loop-host.mjs`, `action.mjs` | `loop stop` and `hand stop` fence new starts, signal active workers, confirm identity-bound terminal state (`refOwner` / terminal `workerState`/`sessionOpen`), or record/report unresolved worker (hand ID + ref) |
+| Kit text & docs | `cards/planning.md`, `cards/plan-review.md`, `rules/ratings.md`, `records/plan.md`, `text-limits.txt`, `AGENTS.md` | Tighten wording for `executor` default, `strong-executor` justification, bounded slicing across all three paths, and plan-review challenge with zero byte-limit growth |
+
+### Simpler alternatives considered
+
+- Enforcing the ceiling only at plan-check time was rejected because `hand` overrides (`--provider`/`--model`/`--thinking`), retries, and direct research hand-overs bypass plan check; enforcing at the common launch seam (`hand.mjs` after `resolveRole`) closes all paths in one place.
+- Treating `stopSession` `{ok: true}` or loop host exit as worker termination was rejected because `stopSession` is only an interrupt receipt and leaves running workers unconfirmed; confirming an identity-bound terminal state (or reporting unresolved) is the minimum truthful contract.
+
+### Not included
+
+- Changing planner or reviewer ratings, switching providers, adding spending caps, or creating a new parallel allocation-approval ledger.
+- Enabling-item justification, finding dispositions, task-readiness calibration, or durable approval-record redesign (tracked in `single-change-artifact` and `mechanical-gates-and-advance` follow-ups).
+- Automatic evidence reuse after overlapping edits (`evidence-reuse` remains dropped).
+- Changing host software or claiming control over sessions started outside the kit.
+- Updating the five `govkit/docs/` reference guides (`hand-over.md`, `install-and-update.md`, `action-command.md`, `ratings-policy.md`, `what-every-record-asks.md`) that mention `cheap-executor` (deferred to a follow-up to keep this change narrow).
+
+### Risks and assumptions
+
+- Assumes: Legacy configs may define `cheap-executor` alone or both `cheap-executor` and `executor` (without `strong-executor`) under `workers:` (checked: `govkit/config/model-roles.yaml` and `tests/govkit/models.test.mjs`).
+- Risk: Renaming `cheap-executor` -> `executor` and `executor` -> `strong-executor` breaks existing tests that assert the old profile names → Tasks 4, 9, 10, and 11 update all affected fast and slow-lane tests and name each slow-lane test file in `Proof:`.
+- Risk: Overly strict cancellation confirmation could flag an already-exited Paseo session as unresolved if `inspect` returns `unknown` → `confirmWorkerStopped` treats explicit `gone`/`closed`/`archived`/`failed` as terminal and only reports `unresolved` when the host cannot confirm termination.
+
+### The ratings
+
+- Risk: middle: Enforces launch-time model/effort authorization and worker-stop truth; defects could allow unapproved spend or misreport live workers.
+- Openness: low: Exact narrow scope is settled by the owner and prior analysis (follow-ups narrow-dispatch-safeguards and verify-worker-cancellation).
+- Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop, hand/launch cancellation, and kit text across two capabilities (model-selection and sessions).
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What this does to the size of kit text
+
+- All kit text: 12133 words now, 12104 words planned (−29 words, −0.2%)
+- govkit/rules/ratings.md: 528 words now, 524 words planned (−4 words, −0.8%)
+- govkit/cards/plan-review.md: 392 words now, 377 words planned (−15 words, −3.8%)
+- govkit/cards/planning.md: 2026 words now, 2017 words planned (−9 words, −0.4%)
+- govkit/records/plan.md: 1031 words now, 1030 words planned (−1 words, −0.1%)
+
+Removed to pay for it:
+- govkit/rules/ratings.md: "Use a cheap executor only for a small mechanical task with a command-run proof." (14 words)
+- govkit/cards/plan-review.md: "The review is the same whether the owner has approved the plan or is asked after it." (17 words)
+- govkit/cards/plan-review.md: "2. review check-tasks · Check the tasks against the meaning, and that Parts affected lists every part the work touches." (20 words)
+- govkit/cards/planning.md: "16. act write-simple-tasks · Write the tasks in the plan draft, as the template asks." (15 words)
+- govkit/cards/planning.md: "19. act write-tasks · In the worktree, write the plan's Tests and Documentation sections, then the tasks, as the template asks." (21 words)
+- govkit/cards/planning.md: "20. act write-tasks-for-review · In the plan draft, write the plan's Tests and Documentation sections, then the tasks, as the template asks." (22 words)
+- govkit/records/plan.md: "Profile: optional slot: reason (default executor; cheap-executor or low.planner..high.reviewer with why)." (11 words)
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 10 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: Launch-time exception verification and ceiling comparison leave a post-approval loophole: Decision 2 accepts a task's Profile: line as an approved exception without verifying that the owner's approval commit actually covered that task (on ask-first plans tasks are written after approval, and after review tasks can be edited via corrected), and Task 2.1 does not specify default-deny when a resolved (provider, model) matches neither executor nor strong-executor
+   Corrected: Added default-deny exceedsWorkerCeiling in models-core.mjs and verified committed approval ledger matching exact task + resolved tuple (or single-hand --owner) in Decisions and Task 2.
+2. Found: govkit/bin/govkit.mjs is missing from Parts affected and Task 2 even though Decision 2 relies on govkit hand ... --owner "<words>" for single-hand scoped exceptions
+   Corrected: Added govkit/bin/govkit.mjs to Parts affected and Task 2.2 to forward --owner to hand(ctx, ...).
+3. Found: Legacy cheap-executor compatibility in Task 1.2 does not handle the collision when an existing workers: block defines both cheap-executor and executor (without strong-executor), risking overwriting executor with the stronger model or dropping strong-executor
+   Corrected: Specified two-tier legacy mapping in Task 1.2: when both cheap-executor and executor exist without strong-executor, map cheap-executor to executor and executor to strong-executor.
+4. Found: Parts affected, Tests, and tasks omit existing code and tests broken by removing cheap-executor from SLOTS and changing escalateProfile: govkit/bin/lib/plan.mjs:905 (atomicTaskProblems), fast tests (tests/govkit/provider.test.mjs, hold.test.mjs, loop-cli.test.mjs, loop-integration.test.mjs, render.test.mjs), and slow-lane tests (tests/govkit-slow/loop-hand.test.mjs, hand-rereview.test.mjs, hand-packets.test.mjs, deliver.test.mjs, action-corrections.test.mjs, open.test.mjs, which also need naming in a task Proof: per AGENTS.md)
+   Corrected: Added plan.mjs atomicTaskProblems to Task 3 and added Tasks 8, 9, and 10 covering all affected fast and slow-lane tests with slow-lane files named in Proof:.
+5. Found: Kit text and documentation coverage is incomplete: govkit/records/plan.md:123 still instructs cheap-executor and is missing from Parts affected, Kit text proof, Documentation, and Task 7 (kit-text R3); govkit/cards/planning.md only updates Step 20 (When: review-first), missing simple (Step 16) and ask-first (Step 19); and AGENTS.md:38 plus govkit/docs/{hand-over,install-and-update,action-command,ratings-policy,what-every-record-asks}.md still document cheap-executor without being listed in Documentation or explicitly deferred
+   Corrected: Added govkit/records/plan.md and all three planning.md task-writing steps (16, 19, 20) to Kit text proof and Task 7; added AGENTS.md to Task 8; explicitly deferred the 5 govkit/docs/ reference guides in Not included.
+6. Found: Task 3 splits the plan-ask boundary into action-core.mjs instead of extending plan.mjs's existing planShown/reviewedShown owner (Code design standard rule 1), and omits govkit/bin/lib/record-cmd.mjs and a separate non-blocking warning channel for the >4 Write: / >5 steps review-trigger warning so checkPlan does not treat warnings as refusals
+   Corrected: Kept plan-ask summary in plan.mjs (planShown/reviewedShown), removed action-core.mjs, and added record-cmd.mjs plus a separate non-blocking warnings channel in plan.mjs.
+7. Found: Kit text proof for govkit/cards/planning.md grows file cards/planning.md by +3 bytes (12545 -> 12548) and card planning simple by +17 bytes (6351 -> 6368) because Step 16 (write-simple-tasks) replaces 88 bytes with 105 bytes (+17) while Steps 19 (-6) and 20 (-8) are not rendered in simple, violating kit-text R2 and Task 7's zero-growth Proof
+   Corrected: Shortened Step 16 replacement in planning.md to 84 bytes (-3 bytes vs 87 bytes) so both file cards/planning.md and card planning simple shrink.
+8. Found: govkit/bin/lib/plan-state.mjs is missing from Parts affected, What changes where, and Task 3's Write: even though fillApproval (plan-state.mjs:334) calls planShown/revisedShown to populate ## Shown to the owner in committed approval entries; without passing resolved slot metadata there, ask-first and revised approvals cannot record the resolved (provider, model, effort) tuples that Task 2.3 verifies in hand.mjs
+   Corrected: Added govkit/bin/lib/plan-state.mjs to Parts affected, What changes where, and Task 3 Write: so fillApproval passes resolved slot metadata to planShown/revisedShown.
+9. Found: tests/govkit-slow/open.test.mjs uses Profile: cheap-executor: one small edit a command proves on line 572 (validated by plan written --check on line 582) and will fail once cheap-executor is removed from SLOTS, but Task 10 lists it only under Read: rather than Write: while running it in Proof:
+   Corrected: Moved tests/govkit-slow/open.test.mjs into Task 4 Write: and Proof: to update Profile: cheap-executor on line 572, and aligned Documentation task numbers.
+10. Found: Task 3's Proof: (node --test tests/govkit/plan.test.mjs) cannot pass within Task 3's Write: boundary because tests/govkit/plan.test.mjs was moved to Task 4 while still asserting Profile: cheap-executor as valid and Profile: executor as failing /cheap-executor/ (lines 1292, 1331–1336, 1506), which will fail once Task 1 removes cheap-executor from SLOTS and Task 3 updates atomicTaskProblems
+   Corrected: Moved tests/govkit/plan.test.mjs back into Task 3 Write: (moving record-cmd.mjs to Task 4) so Task 3's Proof passes within its own Write boundary, and incorporated both notes.
+
+It also left 3 notes for the build, which change nothing you are asked to approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- narrow-dispatch-safeguards-before-the-pr-20261217 · Narrow dispatch safeguards before the progressive artifact (taken up by item execution-cost-guard)
+- verify-worker-cancellation-separately-fr-20261217 · Verify worker cancellation separately from dispatch policy (taken up by item execution-cost-guard)
