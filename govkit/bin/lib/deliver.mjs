@@ -409,7 +409,8 @@ function snapshotAt(repo, ref = 'HEAD') {
   try {
     git(repo, ['read-tree', ref], {env});
     git(repo, ['checkout-index', '-a', '-f', `--prefix=${dir}/`], {env});
-    if (existsSync(join(repo, 'node_modules')) && !existsSync(join(dir, 'node_modules'))) try { symlinkSync(join(repo, 'node_modules'), join(dir, 'node_modules')); } catch { /* best-effort */ }
+    const nm = [resolve(repo, 'node_modules'), ...(commonDir(repo) ? [resolve(commonDir(repo), '..', 'node_modules')] : [])].find(p => existsSync(p));
+    if (nm && !existsSync(join(dir, 'node_modules'))) try { symlinkSync(nm, join(dir, 'node_modules')); } catch { /* best-effort */ }
     return dir;
   } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
   finally { rmSync(idx, {recursive: true, force: true}); }

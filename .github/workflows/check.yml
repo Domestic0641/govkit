@@ -28,3 +28,5 @@ jobs:
           cmd=$(node -e 'const t=require("fs").readFileSync("govkit.yaml","utf8");const m=t.match(/^\s*command:\s*(\[.*\])\s*$/m);process.stdout.write(JSON.parse(m[1]).join(" "))')
           echo "$cmd"
           sh -c "$cmd"
+      - name: Run the slow-lane tests
+        run: node --test tests/govkit-slow/*.test.mjs

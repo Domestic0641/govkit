@@ -1,6 +1,6 @@
 // One project check at a time: a lock file taken before the project's check runs (check.exclusive: `project`, the default, in the repository's git common
 // dir; `host`, in ~/.cache/govkit). A holder whose process is gone loses it. The wait is not part of the run's time. Node built-ins only.
-import {openSync, writeSync, closeSync, readFileSync, rmSync, mkdirSync, statSync} from 'node:fs';
+import {openSync, writeSync, closeSync, readFileSync, readdirSync, rmSync, mkdirSync, statSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -32,8 +32,9 @@ export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
 // ---- A child tree that can outlive the process that started it. A dead parent, or a stop that said nothing, does not show that the
 // tree stopped: only a tree the host can see to be gone does. `treeState` answers 'live', 'stopped' (proved) or 'unknown', and
 // `stopOwnedTree` stops the process group the kit itself started (a detached child is its group's leader), then reports what it sees.
-const isZombie = pid => { if (process.platform !== 'linux') return false; try { return /\)\s+Z\b/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return false; } };
-const groupAlive = pid => { if (isZombie(pid)) return false; try { process.kill(-pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const procInfo = pid => { try { const s = readFileSync(`/proc/${pid}/stat`, 'utf8'), i = s.lastIndexOf(')'); if (i < 0) return null; const f = s.slice(i + 2).split(' '); return {state: f[0], pgrp: Number(f[2])}; } catch { return null; } };
+const groupHasLiveLinux = pgid => { try { for (const e of readdirSync('/proc')) { if (!/^\d+$/.test(e)) continue; const p = procInfo(e); if (p && p.pgrp === pgid && p.state !== 'Z') return true; } return false; } catch { return true; } };
+const groupAlive = pid => { if (process.platform === 'linux' && procInfo(pid)?.state === 'Z') return groupHasLiveLinux(pid); try { process.kill(-pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 export function treeState(pid) {
   const n = Number(pid);
   if (!Number.isInteger(n) || n <= 0) return 'unknown';

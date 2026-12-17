@@ -2,12 +2,12 @@ govkit/bin/check-cards.mjs 28
 govkit/bin/govkit.mjs 217
 govkit/bin/lib/action-core.mjs 430
 govkit/bin/lib/action.mjs 1779
-govkit/bin/lib/check-lock.mjs 72
+govkit/bin/lib/check-lock.mjs 73
 govkit/bin/lib/complete-core.mjs 224
 govkit/bin/lib/complete.mjs 558
 govkit/bin/lib/config.mjs 163
 govkit/bin/lib/deliver-core.mjs 393
-govkit/bin/lib/deliver.mjs 957
+govkit/bin/lib/deliver.mjs 958
 govkit/bin/lib/finding-core.mjs 76
 govkit/bin/lib/finding.mjs 68
 govkit/bin/lib/follow-up-core.mjs 160
