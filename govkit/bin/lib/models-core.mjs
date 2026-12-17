@@ -2,6 +2,7 @@
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, ratingWords} from './profiles.mjs';
+import {FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 
 // The profile one automatic step above a failed eligible attempt in the loop: the cheap executor is escalated once to the standard executor,
 // and nothing escalates past `executor`, so null for every other slot (plan mechanical-execution-loop, "Escalation"; docs/hand-over.md).
@@ -78,9 +79,8 @@ export function resolveSlotsFrom(kit, host, project) {
 
 export const coverOf = (roles, role) => Object.entries(UNIT_WORKFLOW).filter(([, w]) => roles[role].workflows.includes(w)).map(([u]) => u);
 
-const FACTORS = ['risk', 'openness', 'reach'], RATINGS = ['low', 'middle', 'high'];
 export function phaseOneRatingWords(started) {
-  const ratings = started?.phaseOneRatings ?? started?.firstLook;
+  const ratings = phaseOneRatingsOf(started);
   return FACTORS.every(f => RATINGS.includes(ratings?.[f]?.rating)) ? ratingWords(ratings) : null;
 }
 

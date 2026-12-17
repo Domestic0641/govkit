@@ -779,3 +779,42 @@ None taken. Compared all six evidence entries' "Actions that needed a yes" (`non
 ## Findings
 - [corrected] Task 1 deleted 15 existing tests from `tests/govkit/models.test.mjs` (covering five-level `resolveModels` precedence, `hostFile`, malformed host/project/change/hand-over refusals, `modelsSet` commits and refusals, `modelsList <plan>` standing line, `ratingsOf`, `phaseOneRatingWords`, `planning.read_limit`, `in_place` config and default-branch isolation, and `cheaperPlannerPrompt`) and neither Task 2 nor Task 3 restored them, leaving accepted `model-selection` R1/R2, `research` R4, and `in_place` behaviours without test coverage · evidence: `git diff ed36b4279..a2b4f0bcb -- tests/govkit/models.test.mjs` and `rg` across `tests/govkit/` · touches: delivery · why: Re-running Task 1 to restore the 15 deleted tests in tests/govkit/models.test.mjs adapted to the new tiers/workers schema and eight slots
 - [corrected] `govkit/bin/lib/models-core.mjs` (lines 126–130) duplicates `FACTORS`, `RATINGS`, and `phaseOneRatingsOf` (`started?.phaseOneRatings ?? started?.firstLook`) inline instead of importing them from `./plan.mjs` now that Task 3 updated `plan.mjs` to `SLOTS`, breaching Code Design Standard rule 1 (one owner per boundary) · evidence: `git diff ed36b4279..a2b4f0bcb -- govkit/bin/lib/models-core.mjs` and Task 1 evidence entry 5 · touches: delivery · why: Re-running Task 1 to import FACTORS, RATINGS, and phaseOneRatingsOf from ./plan.mjs in govkit/bin/lib/models-core.mjs instead of duplicating them inline
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 663db34c9
+summary: task 1: Replace profile ladder with difficulty tiers and worker slots in core pure modules
+task: 1
+outcome: done
+worker: tasks-20261217041936 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/models-core.mjs`: imported `FACTORS`, `RATINGS`, and `phaseOneRatingsOf` from `./plan.mjs` instead of duplicating them inline, keeping one owner per boundary.
+- `tests/govkit/models.test.mjs`: kept all 6 new tier/slot unit tests and restored the 15 deleted tests (covering five-level `resolveModels` precedence, `hostFile`, malformed host/project/change/hand-over refusals, `modelsSet` commits and refusals, `slots` precedence, `provider` precedence and `placeSession`, `models <plan>` standing line, `ratingsOf`, `planning.read_limit`, `in_place` config and default-branch isolation, `phaseOneRatingWords`, and `cheaperPlannerPrompt`) adapted to the `tiers`/`workers` schema and eight slots.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Observed: exited 0 with all 25 tests passing (`pass 25`, `fail 0`), including all `code-boundaries.test.mjs` checks (zero-I/O closure, no cross-test imports, acyclic import graph, and ratcheted line limits).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
