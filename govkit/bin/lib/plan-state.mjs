@@ -46,7 +46,15 @@ export function freshPlanDecision({repo = null, t = null, action = 'plan-review'
 // `followUps`: the follow-ups the drafted items explicitly take up, for the one Phase 1 ask.
 export function intentSpec(repo, intent, raw, firstLook, planner = '', more = {}) {
   const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed]));
-  return {items: orderOf(parsed).map(id => specItem(id, parsed[id])),
+  const rawById = Object.fromEntries(intent.items.map(x => [x.id, x.text]));
+  return {items: orderOf(parsed).map(id => {
+      const item = specItem(id, parsed[id]);
+      const prevRaw = readRecord(repo, itemFile(id)), prevParsed = prevRaw ? readItem(prevRaw)?.parsed : null;
+      if (!prevParsed) return item;
+      const prevIds = new Set(takeUpLinks(prevRaw).filter(l => !l.answered).map(l => l.id));
+      const followUpsAdded = takeUpLinks(rawById[id] ?? '').some(l => !l.answered && !prevIds.has(l.id));
+      return {...item, prior: specItem(id, prevParsed), followUpsAdded};
+    }),
     newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', followUps: followUpsSpec(repo, intent), ...(firstLook ? {phaseOneRatings: firstLook} : {}), ...(planner ? {planner} : {}), ...more};
 }
 // The capabilities the intent's items and purposes draft.
@@ -54,9 +62,14 @@ export const intentCaps = intent => new Set([...intent.purposes.map(p => p.capab
 // The follow-ups the drafted items list under "## Follow-ups taken up": only these explicit take-ups reach the Phase 1 ask.
 const followUpsSpec = (repo, intent) => ({takeUps: takeUpList(repo, intent.items.map(x => ({id: x.id, raw: x.text})))});
 // The unanswered take-ups of items: [{id, item, followUp}], with the follow-up record when it is found.
+// For an item that already exists on records, only newly added take-ups are shown so unchanged links are not repeated.
 function takeUpList(repo, items) {
   const found = new Map(followUpsOf(repo).map(f => [f.id, f]));
-  return items.flatMap(({id, raw}) => takeUpLinks(raw).filter(l => !l.answered).map(l => ({id: l.id, item: id, followUp: found.get(l.id) ?? null})));
+  return items.flatMap(({id, raw}) => {
+    const prevRaw = readRecord(repo, itemFile(id));
+    const prevIds = prevRaw ? new Set(takeUpLinks(prevRaw).filter(l => !l.answered).map(l => l.id)) : new Set();
+    return takeUpLinks(raw).filter(l => !l.answered && !prevIds.has(l.id)).map(l => ({id: l.id, item: id, followUp: found.get(l.id) ?? null}));
+  });
 }
 // The spec of the items a plan names, for the ask of simple work: the drafts of this intent, else the items already recorded.
 function planSpec(repo, intent, plan) {

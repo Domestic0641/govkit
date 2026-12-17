@@ -1225,6 +1225,38 @@ export function followUpsShown(followUps) {
     return `- ${f.id}${target}${summary ? ` · ${summary}` : ''} · taken up by item ${f.item}`;
   })].join('\n')];
 }
+function updatedItemBlock(it, i, total, {number, mark, text, part, whole, starting, baseline}) {
+  const p = it.prior, norm = s => collapse(text(s)), sameList = (a, b) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
+  const deps = (it.dependsOn ?? []).map(d => number.has(d) ? `item ${number.get(d)}` : d);
+  const meta = [];
+  if (norm(it.title) !== norm(p.title)) meta.push(`- Title updated from: ${text(p.title)}`);
+  if (!sameList(it.capabilities, p.capabilities)) meta.push(`- Capability (updated): ${(it.capabilities ?? []).map(mark).join(', ')}`);
+  if (!sameList(it.dependsOn, p.dependsOn)) meta.push(`- Depends on (updated): ${deps.length ? deps.join(', ') : 'nothing'}`);
+  const fields = [['Why', 'why'], ['What changes', 'whatChanges'], ['You will see', 'see'], ['Not included', 'notIncluded']];
+  const changed = [], unchanged = [];
+  for (const [label, key] of fields) {
+    if (norm(it[key]) !== norm(p[key])) changed.push(...part(`${label} (updated)`, it[key]));
+    else if (text(it[key])) unchanged.push(label);
+  }
+  const opsChanged = JSON.stringify(it.capabilityOps ?? []) !== JSON.stringify(p.capabilityOps ?? []);
+  const before = it.before ?? baseline[it.id] ?? null;
+  const reqDeltas = opsChanged ? (whole && starting.has(it)
+    ? (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).map(o => {
+        const d = requirementDelta(c.name, [o], before?.[c.name] ?? null)[0], body = requirementDeltaBody(d);
+        return text(body) ? part(`${OPS[d.op] ?? d.op} requirement, in ${c.name}`, body) : [];
+      }).flat())
+    : ['', '**Requirements (updated)**', '', `Updated requirements in ${(it.capabilityOps ?? []).filter(c => (c.ops ?? []).length).map(c => c.name).join(', ') || 'none'}.`]) : [];
+  if (!opsChanged && (it.capabilityOps ?? []).some(c => (c.ops ?? []).length)) unchanged.push('Requirements');
+  const head = `### Item ${i + 1} of ${total}: ${text(it.title)} (updated)`;
+  if (!meta.length && !changed.length && !reqDeltas.length) {
+    const note = it.followUpsAdded
+      ? 'Existing item — scope, requirements, and dependencies are unchanged; only its linked follow-ups are updated below.'
+      : 'Existing item — no changes to scope, requirements, or dependencies.';
+    return [head, '', note].join('\n');
+  }
+  const tail = unchanged.length ? ['', `Unchanged sections omitted: ${unchanged.join(', ')}.`] : [];
+  return [head, ...(meta.length ? ['', ...meta] : []), ...changed, ...reqDeltas, ...tail].join('\n');
+}
 export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = '', whole = false, start, followUps, baseline = {}} = {}) {
   const number = new Map(items.map((it, i) => [it.id, i + 1])), fresh = new Set(newCapabilities.map(c => c.name)), old = new Set(existing), blocks = [];
   const mark = n => `${n} (${old.has(n) || !fresh.has(n) ? 'existing' : 'new'})`, text = s => String(s ?? '').trim();
@@ -1233,6 +1265,7 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
   items.forEach((it, i) => {
     const deps = (it.dependsOn ?? []).map(d => number.has(d) ? `item ${number.get(d)}` : d);
     const part = (head, body) => text(body) ? ['', `**${head}**`, '', text(body)] : [];
+    if (it.prior) { blocks.push(updatedItemBlock(it, i, items.length, {number, mark, text, part, whole, starting, baseline})); return; }
     const before = it.before ?? baseline[it.id] ?? null;
     const deltas = whole && starting.has(it) ? (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).map(o => {
       const d = requirementDelta(c.name, [o], before?.[c.name] ?? null)[0], body = requirementDeltaBody(d);

@@ -1259,6 +1259,21 @@ test('Phase 1 uses selected items for whole-item text, the way line, and in-plac
   assert.match(shown, /How items 2, 3 go, the ones to begin on:/);
 });
 
+test('intentParts presents updated existing items in concise prose rather than reprinting unchanged sections', () => {
+  const base = wanted({see: 'Notes can be read.'});
+  const followUpOnly = {...base, prior: base, followUpsAdded: true};
+  const shownFollowUp = intentParts({items: [followUpOnly], whole: true}).blocks[0];
+  assert.match(shownFollowUp, /\(updated\)/);
+  assert.match(shownFollowUp, /scope, requirements, and dependencies are unchanged; only its linked follow-ups are updated below/);
+  assert.ok(!shownFollowUp.includes('**Why**') && !shownFollowUp.includes('**What changes**') && !shownFollowUp.includes('requirement, in '));
+
+  const scopeChanged = {...base, whatChanges: 'Notes are also tagged.', prior: base};
+  const shownScope = intentParts({items: [scopeChanged], whole: true}).blocks[0];
+  assert.match(shownScope, /\*\*What changes \(updated\)\*\*\n\nNotes are also tagged\./);
+  assert.match(shownScope, /Unchanged sections omitted: Why, You will see, Not included, Requirements\./);
+  assert.ok(!shownScope.includes('**Why**') && !shownScope.includes('**You will see**'));
+});
+
 test('a broader path seeds missing sections without replacing authored text', () => {
   const draft = '## Parts affected\n\nAuthored parts.\n\n## Tasks\n\n### 1. Authored task\n\nTask details.\n';
   const holds = {beyond: true};
