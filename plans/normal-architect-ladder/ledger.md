@@ -397,4 +397,4 @@ not applicable: blocked before review because Tasks 2–6 have not been executed
 none
 
 ## Findings
-- [open] Tasks 2–6 have no evidence entries yet because `execute: delivered` was taken after Task 1 alone; return to `execute` to run Tasks 2–6 · evidence: `plans/normal-architect-ladder/ledger.md` (only task 1 evidence recorded on `2c4e8a0b9`) · touches: delivery
+- [corrected] Tasks 2–6 have no evidence entries yet because `execute: delivered` was taken after Task 1 alone; return to `execute` to run Tasks 2–6 · evidence: `plans/normal-architect-ladder/ledger.md` (only task 1 evidence recorded on `2c4e8a0b9`) · touches: delivery · why: Returning to execute to run remaining tasks 2-6 before routing delivered
