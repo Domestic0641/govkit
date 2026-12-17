@@ -24,13 +24,13 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - `govkit/bin/lib/plan.mjs`: validates task `Profile: <slot>: <reason>` against the eight canonical slots · used by: `govkit record submit`, `govkit route`, `govkit hand`.
 - `govkit.yaml`: removes `intake: normal-architect` on line 11 · used by: `govkit/bin/lib/config.mjs`.
 - `govkit/records/plan.md` and `govkit/text-limits.txt`: updates the task `Profile:` prompt line to name `<slot>` (`cheap-executor`, `executor`, `low.planner`..`high.reviewer`) instead of `normal-planner` and lowers the matching byte limit · used by: `govkit record new <plan> plan` and `text-limits.mjs`.
-- `AGENTS.md`: updates the project's local delegation note (outside the managed static rules block) to name difficulty tier slots instead of `strong architect` · used by: sessions working in this repository.
-- `govkit/design.md`, `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md`, `govkit/docs/what-every-record-asks.md`: updates user and policy documentation for `tiers:`/`workers:`, removal of `intake`, unrated `low` default, task `Profile:` slots, and plan/delivery review pairing · used by: owners and maintainers.
-- `tests/govkit/` (core: `models.test.mjs`, `provider.test.mjs`, `plan.test.mjs`, `loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs`, `action-intent.test.mjs`, `launch.test.mjs`; secondary fixture updates in 14 test files): updates assertions and fixtures to the new schema, slot names, direct session comparison, and `intake` removal · used by: project test suite.
-- Evidence read: host `/home/ubuntu/.config/govkit/model-roles.yaml` (four `profile_sets` including `antigravity`, `anthropic`, `plus-hybrid`, `openai`, plus `roles.live-check`), repo `govkit.yaml`, `govkit/config/model-roles.yaml`, `govkit/records/plan.md`, `capabilities/model-selection.md`, and research reports `#356` and `#357`.
+- `AGENTS.md`: updates the project's local delegation note (lines 38–40) to name difficulty tier slots instead of `strong architect`, and removes `and intake` from line 127 · used by: sessions working in this repository.
+- `govkit/design.md`, `govkit/trace.md`, `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md`, `govkit/docs/what-every-record-asks.md`: updates user, policy, and trace documentation for `tiers:`/`workers:`, removal of `intake`, unrated `low` default, task `Profile:` slots, and plan/delivery review pairing · used by: owners and maintainers.
+- `tests/govkit/` (core: `models.test.mjs`, `provider.test.mjs`, `plan.test.mjs`, `loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs`, `action-intent.test.mjs`, `launch.test.mjs`; secondary fixture updates in 4 affected test files: `hand-rereview.test.mjs`, `hand-packets.test.mjs`, `action-corrections.test.mjs`, `check-route.test.mjs`): updates assertions and fixtures to the new schema, slot names, direct session comparison, and `intake` removal · used by: project test suite.
+- Evidence read: host `/home/ubuntu/.config/govkit/model-roles.yaml` (four `profile_sets`: `anthropic`, `antigravity`, `plus-hybrid`, `openai`, plus `roles.live-check`), repo `govkit.yaml`, `govkit/config/model-roles.yaml`, `govkit/records/plan.md`, `capabilities/model-selection.md`, research reports `#358` and `#359`, and plan-review entry 2 evidence (six active `govkit-v0.4.0` projects on this host sharing `/home/ubuntu/.config/govkit/model-roles.yaml` and zero-headroom entries in `tests/govkit/code-limits.txt`).
 
 ## Actions that need a yes
-- Update `/home/ubuntu/.config/govkit/model-roles.yaml` (outside this repository and change branch, affecting all projects on this host) from the old six-profile `profiles:` keys to the new `tiers:` + `workers:` schema, immediately after this change merges to `main` (not before, because `bin/govkit` runs from committed `main` during this change).
+- none: `/home/ubuntu/.config/govkit/model-roles.yaml` is not edited by this change; its migration is sequenced after cutting a govkit release and updating the six sibling projects on this host (`govkit update --all`).
 
 ## What changes where
 
@@ -47,7 +47,7 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 | File | Change | Sentence | Place | Why |
 |---|---|---|---|---|
 | `govkit/records/plan.md` | remove | > Profile: optional … for judgment, or another profile with why). | plan record template (`govkit/records/plan.md`) | Names the removed `normal-planner` profile from the old six-rung ladder |
-| `govkit/records/plan.md` | add | > Profile: optional slot and reason (default executor; cheap-executor or low.planner..high.reviewer with why). | plan record template (`govkit/records/plan.md`) | Names the new valid task slot syntax where plans are drafted (shorter than removed line, no limit raise) |
+| `govkit/records/plan.md` | add | > Profile: optional slot: reason (default executor; cheap-executor or low.planner..high.reviewer with why). | plan record template (`govkit/records/plan.md`) | Names the new valid task slot syntax where plans are drafted (shorter than removed line, no limit raise) |
 
 ## Simpler alternatives considered
 - Flat eight-key `profiles:` map (`low.planner`, `low.reviewer`, …) instead of structured `tiers:` + `workers:`: slightly smaller parser diff, but repeats tier names across six flat keys and mixes worker tiers with planner/reviewer pairs rather than expressing each difficulty pair directly.
@@ -61,11 +61,22 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - **Why:** Directly expresses explicit planner/reviewer pairs per difficulty tier without repeating tier names or mixing workers with planning tiers, while keeping compact dot-names (`low.planner`, `medium.reviewer`) for `govkit models` output and task `Profile:` lines.
 - **Rejected:** Flat dot-keys under `profiles:` — slightly smaller config-parser diff, but harder to read and edit as pairs.
 
-### Clean schema cut and host config migration timing
-- **Ask:** Should the kit reject legacy six-profile `profiles:` and `intake:` keys outright (with a clear error naming the new `tiers:`/`workers:` schema) and migrate `/home/ubuntu/.config/govkit/model-roles.yaml` right after merging to `main`, or keep a temporary fallback reader for legacy six-profile configs?
-- **Choice:** Clean cut: reject legacy `profiles:` and `intake:` keys with a clear error message naming the new `tiers:`/`workers:` schema, remove `intake:` from this repo's `govkit.yaml` in this change, and update `/home/ubuntu/.config/govkit/model-roles.yaml` immediately after merge to `main` (under the always-ask approval above).
-- **Why:** Keeps one schema owner with no dual-format ambiguity, honours R1's refusal rule for unreadable choices, and avoids breaking `bin/govkit` (which governs from committed `main`) while this change is in progress.
-- **Rejected:** Dual-schema fallback reader — adds permanent complexity and hides stale config across projects; migrating the host file before merge — would break `bin/govkit` on `main` mid-change.
+### Clean schema cut and post-release host migration sequencing
+- **Ask:** Six active `govkit-v0.4.0` projects on this host share `/home/ubuntu/.config/govkit/model-roles.yaml` and would break if it were rewritten on merge before they update. Should this change make a clean schema cut (rejecting legacy `profiles:` and `intake:` keys) and defer rewriting `/home/ubuntu/.config/govkit/model-roles.yaml` until after cutting a release and running `govkit update --all` across those six projects, or add a temporary legacy fallback reader?
+- **Choice:** Clean cut: reject legacy `profiles:` and `intake:` keys with a clear error naming `tiers:`/`workers:`, remove `intake:` from this repo's `govkit.yaml` in this change, and leave `/home/ubuntu/.config/govkit/model-roles.yaml` untouched by this change until after cutting a release and verifying `govkit update --all` on the six sibling projects (`adr-delivery`, `adr-production`, `arbor-docs-library`, `dagster-etl`, `paseo-remote-exec`, `test-offload`).
+- **Why:** Keeps one schema owner with no dual-format ambiguity, honours R1's refusal rule for unreadable choices, and protects the six active `govkit-v0.4.0` projects on this host from breaking before they are updated to the new release.
+- **Rejected:** Rewriting `/home/ubuntu/.config/govkit/model-roles.yaml` immediately on merge — breaks all six `govkit-v0.4.0` projects on this host; adding a dual-schema fallback reader — adds lasting complexity and masks stale config.
+
+### Default model/effort pairs for kit defaults and post-release host profile sets
+- **Ask:** Confirm the `{provider, model, thinking}` mapping for `govkit/config/model-roles.yaml` (and the target mapping for the four host `profile_sets` when migrated after release):
+  - **Kit defaults (`govkit/config/model-roles.yaml`, provider `pi`):** `workers`: `cheap-executor` = `claude-haiku-5-5/medium`, `executor` = `claude-sonnet-5-5/medium`; `tiers`: `low` = `claude-opus-5-5/low` → `claude-opus-5-5/medium`, `medium` = `claude-opus-5-5/medium` → `claude-fable-5-2/low`, `high` = `claude-fable-5-2/low` → `claude-fable-5-2/medium`.
+  - **Host `antigravity`:** `workers`: `gemini-4-hydrogen` (`low`/`medium`); `low`: `gemini-4-neon` (`low` → `medium`); `medium`: `gemini-4-neon/medium` → `gemini-4-carbon/low`; `high`: `gemini-4-carbon` (`low` → `medium`).
+  - **Host `anthropic`:** same as kit defaults above.
+  - **Host `plus-hybrid`:** `workers`: `pi/deepseek/deepseek-flash` (`low`/`low`); `low`: `antigravity/gemini-4-neon` (`low` → `medium`); `medium`: `pi/openai-codex/gpt-6.2-sol/medium` → `pi/openai-codex/gpt-6.3-astra/medium`; `high`: `pi/openai-codex/gpt-6.3-astra` (`medium` → `high`).
+  - **Host `openai`:** `workers`: `pi/deepseek/deepseek-flash` (`minimal`/`low`); `low`: `pi/openai-codex/gpt-6.2-sol` (`low` → `medium`); `medium`: `pi/openai-codex/gpt-6.2-sol/medium` → `pi/openai-codex/gpt-6.3-astra/medium`; `high`: `pi/openai-codex/gpt-6.3-astra` (`medium` → `high`).
+- **Choice:** Use the mappings above so every tier (`low`, `medium`, `high`) in both the kit defaults and all four host sets has a distinct reviewer stronger than its planner.
+- **Why:** Model and effort choices belong to the owner under R1, and giving `high.reviewer` a distinct higher effort (`medium` on `fable-5-2`/`gemini-4-carbon`, `high` on `gpt-6.3-astra`) satisfies the item's goal that the highest tier never reviews itself on the same model and effort.
+- **Rejected:** Leaving slot mappings unspecified for workers to invent, or keeping `high.planner` and `high.reviewer` identical in `plus-hybrid`/`openai`.
 
 ### Session standing and owner-choice coverage without a six-rung rank
 - **Choice:** Compare the current session's `{provider, model, thinking}` directly against the called-for slot (`matching` on same provider+model+effort, `stronger` on same provider+model+strictly higher effort, `weaker` otherwise); `coversChoice` checks `tierRank(recordedSlot) >= tierRank(calledSlot)` across `low < medium < high` so raising a rating to a higher tier asks the owner again.
@@ -78,8 +89,9 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - **Rejected:** Silently mapping old six-profile names to new slots — hides stale records and splits policy across two naming schemes.
 
 ## Risks and assumptions
-- Assumes: No other active project on this host is pinned to an older govkit release that shares `/home/ubuntu/.config/govkit/model-roles.yaml` and cannot be updated alongside this host config migration (not checked)
-- Risk: Updating `/home/ubuntu/.config/govkit/model-roles.yaml` before merging to `main` would break `bin/govkit` on `main` → keep the host file unchanged until immediately after merge to `main`, and verify `govkit models` right after.
+- Assumes: Cutting a govkit release immediately after merging this change and running `govkit update --all` across the six active `govkit-v0.4.0` projects on this host (`adr-delivery`, `adr-production`, `arbor-docs-library`, `dagster-etl`, `paseo-remote-exec`, `test-offload`) will precede rewriting `/home/ubuntu/.config/govkit/model-roles.yaml` (checked: six sibling projects verified at `govkit-v0.4.0` with eight open change worktrees in plan-review entry 2)
+- Risk: Rewriting `/home/ubuntu/.config/govkit/model-roles.yaml` before cutting a release and updating the six sibling projects would break all six projects immediately → this change does not modify `/home/ubuntu/.config/govkit/model-roles.yaml`; host migration is sequenced after release + `govkit update --all` verification.
+- Risk: Six edited JS modules (`profiles.mjs`, `models-core.mjs`, `models.mjs`, `config.mjs`, `level.mjs`, `hand-core.mjs`) sit at 0 lines of headroom in `tests/govkit/code-limits.txt` → Tasks 1–3 run `tests/govkit/code-boundaries.test.mjs` in their Proofs and stay within current line limits (removing `intake` and ladder-rank code frees headroom).
 - Risk: `slim-ceremony-and-triage` has uncommitted edits touching `govkit/records/plan.md`, `govkit/docs/what-every-record-asks.md`, `govkit/text-limits.txt`, and `govkit/start-limits.txt` → keep our `govkit/records/plan.md` edit to the single `Profile:` line (shorter than before, no limit raise) and coordinate merge order cleanly.
 
 ## How each scenario is shown
@@ -109,8 +121,8 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - Automatic cross-provider strength ranking (session checks compare directly against the called-for slot's provider, model, and effort).
 
 ## Research relied on
-- `#356`: Inventoried every code module, kit/host/project config file, and test file implementing the six-profile ladder, `profile_sets`/`active_set`, `intake`, session comparison, and task `Profile:` validation, and documented the host's current `/home/ubuntu/.config/govkit/model-roles.yaml` and repo `govkit.yaml`.
-- `#357`: Inventoried every non-code surface (cards, rules, templates, docs, `AGENTS.md`, `text-limits.txt`, `start-limits.txt`) referencing the six-profile ladder or `intake`, and confirmed file overlap with `slim-ceremony-and-triage`.
+- `#358`: Inventoried every code module, kit/host/project config file, and test file implementing the six-profile ladder, `profile_sets`/`active_set`, `intake`, session comparison, and task `Profile:` validation, and documented the host's current `/home/ubuntu/.config/govkit/model-roles.yaml` and repo `govkit.yaml`.
+- `#359`: Inventoried every non-code surface (cards, rules, templates, docs, `AGENTS.md`, `text-limits.txt`, `start-limits.txt`) referencing the six-profile ladder or `intake`, and confirmed file overlap with `slim-ceremony-and-triage`.
 
 ## Tasks
 
@@ -118,9 +130,9 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - Openness/reach rating matrix -> `low`/`medium`/`high` planner, plan-reviewer, and delivery-reviewer slots, plus unrated `low` default · regression in tier mapping or unrated fallback · pure in-process unit test in `tests/govkit/models.test.mjs` · Task 1
 - `tiers:`/`workers:` schema parsing, layer merging (`kit -> host -> project`), and refusal of legacy `profiles:` or `intake:` keys · malformed or stale configs silently accepted or mis-merged · pure in-process unit test in `tests/govkit/models.test.mjs` and `tests/govkit/provider.test.mjs` · Task 1 and Task 2
 - Direct single-slot `placeSession` comparison (matching, strictly higher effort, different provider/model, unreadable) and `tierRank`-based `coversChoice` · reintroducing linear cross-provider ranking or failing to re-ask when tier rises · pure in-process unit test in `tests/govkit/models.test.mjs` · Task 1
-- `govkit models`, `govkit models use <set>`/`default`, intake start without profile warning, and Phase 1 ask naming `<tier>.planner` · broken CLI output, broken host-file rewrite, or leftover `intake` warning · targeted CLI/action tests in `tests/govkit/provider.test.mjs` and `tests/govkit/action-intent.test.mjs` · Task 2
+- `govkit models` listing `low`/`medium`/`high` planner/reviewer pairs and `cheap-executor`/`executor` (with provider, model, effort, and source level), `govkit models use <set>`/`default`, intake start without profile warning while keeping `readingLimitLine(ctx.repo)`, and Phase 1 ask naming `<tier>.planner` · broken CLI output, broken host-file rewrite, missing reading limit line, or leftover `intake` warning · targeted CLI/action tests in `tests/govkit/provider.test.mjs` and `tests/govkit/action-intent.test.mjs` · Task 2
 - Task `Profile: <slot>: <reason>` validation, hand-over slot resolution, and loop retry/escalation bounds (`cheap-executor` -> `executor`, zero retries on tier slots) · invalid slot accepted or valid tier slot rejected during planning/hand-over · targeted unit/integration tests in `tests/govkit/plan.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/loop*.test.mjs` · Task 3
-- Secondary test fixtures across the remaining 14 test files · stale six-profile fixtures breaking the suite after schema switch · direct fixture updates in `tests/govkit/` · Task 4
+- Secondary test fixtures across the 4 affected test files (`hand-rereview.test.mjs`, `hand-packets.test.mjs`, `action-corrections.test.mjs`, `check-route.test.mjs`) · stale six-profile fixtures breaking the suite after schema switch · direct fixture updates in `tests/govkit/` · Task 4
 
 ### Documentation
 - `govkit/docs/hand-over.md` · project owners and operators · user documentation · documents the `tiers:`/`workers:` schema in `model-roles.yaml` and `govkit.yaml`, `profile_sets`/`active_set`, `govkit models use`, removal of `intake`, task `Profile:` slots, and retry bounds · Task 6
@@ -129,80 +141,85 @@ Reach: middle: Touches profile picking, settings parsing, session comparison, ha
 - `govkit/docs/install-and-update.md` · project owners installing or updating govkit · user documentation · updates the model-roles configuration overview to `tiers:`/`workers:` and removes the `intake` setting · Task 6
 - `govkit/docs/what-every-record-asks.md` · planners and reviewers · user documentation · updates the plan task `Profile:` field reference to name `cheap-executor`, `executor`, and `low.planner`..`high.reviewer` · Task 6
 - `govkit/design.md` · kit maintainers · policy and context · updates the profile overview from the six-profile ladder to explicit difficulty pairs and worker profiles · Task 5
-- `AGENTS.md` · sessions working in this repository · user documentation · updates the local delegation note outside the managed static rules block to name difficulty tier slots instead of `strong architect` · Task 5
+- `govkit/trace.md` · kit maintainers · policy and context · updates `model-selection` R1/R2 symbol references (`tiers`/`workers`, `pickTier`/`pickSlot`, removal of `intake`/`intakeProfile`) · Task 5
+- `AGENTS.md` · sessions working in this repository · user documentation · updates the local delegation note (lines 38–40) to name difficulty tier slots instead of `strong architect` and removes `and intake` from line 127 · Task 5
 
 ### 1. Replace profile ladder with difficulty tiers and worker slots in core pure modules
 Realizes: The ratings pick each role's profile
 Write: `govkit/config/model-roles.yaml`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `tests/govkit/models.test.mjs`
-Read: `capabilities/model-selection.md`, `govkit/bin/lib/models.mjs`
+Read: `capabilities/model-selection.md`, `govkit/bin/lib/models.mjs`, `tests/govkit/code-limits.txt`
 Verify: command
 Actions: none
-- 1.1 `govkit/config/model-roles.yaml`: replace `profiles:` with `tiers:` (`low`, `medium`, `high`, each naming `planner` and `reviewer`) and `workers:` (`cheap-executor`, `executor`), and set unrated role defaults to `low.planner`, `low.reviewer`, `low.planner`, and `executor` (leaving `live-check` unchanged).
-- 1.2 `govkit/bin/lib/profiles.mjs`: own `TIERS`, `TIER_ROLES`, `WORKERS`, `SLOTS`, `pickTier`, `pickSlot`, and `tierRank`; map openness and reach to `low`/`medium`/`high` (unrated -> `low`), planner and delivery-reviewer to `<tier>.planner`, plan-reviewer to `<tier>.reviewer`, and worker to `taskProfile` or `executor`; remove `PROFILES` six-rung rank and `canTakeIn`.
-- 1.3 `govkit/bin/lib/models-core.mjs`: validate and normalize `tiers:` + `workers:` (inside `profile_sets.<name>` and at top level) into the eight canonical slots, reject legacy `profiles:` keys with a clear error, merge `kit -> host -> project` per field, rewrite `placeSession` for direct single-slot comparison (matching / strictly higher effort / weaker), update `coversChoice` to use `tierRank`, and remove `intakeLine`.
+- 1.1 `govkit/config/model-roles.yaml`: replace `profiles:` with `workers:` (`cheap-executor`: `claude-bridge/claude-haiku-5-5` `medium`, `executor`: `claude-bridge/claude-sonnet-5-5` `medium`) and `tiers:` (`low`: `claude-opus-5-5` `low` -> `medium`; `medium`: `claude-opus-5-5` `medium` -> `claude-fable-5-2` `low`; `high`: `claude-fable-5-2` `low` -> `medium`), and set unrated role defaults to `low.planner`, `low.reviewer`, `low.planner`, and `executor` (leaving `live-check` unchanged).
+- 1.2 `govkit/bin/lib/profiles.mjs`: own `TIERS`, `TIER_ROLES`, `WORKERS`, `SLOTS`, `pickTier`, `pickSlot`, and `tierRank`; map openness and reach to `low`/`medium`/`high` (unrated -> `low`), planner and delivery-reviewer to `<tier>.planner`, plan-reviewer to `<tier>.reviewer`, and worker to `taskProfile` or `executor`; remove `PROFILES` six-rung rank and `canTakeIn` while staying within `tests/govkit/code-limits.txt`.
+- 1.3 `govkit/bin/lib/models-core.mjs`: validate and normalize `tiers:` + `workers:` (inside `profile_sets.<name>` and at top level) into the eight canonical slots, reject legacy `profiles:` keys with a clear error, merge `kit -> host -> project` per field, rewrite `placeSession` for direct single-slot comparison (matching / strictly higher effort / weaker), update `coversChoice` to use `tierRank`, and remove `intakeLine` while staying within `tests/govkit/code-limits.txt`.
 - 1.4 `tests/govkit/models.test.mjs`: write red-first unit tests for all 9 rating cells, unrated `low` default, `tiers:`/`workers:` validation and legacy rejection, direct single-slot `placeSession`, and `tierRank` `coversChoice`.
-Proof: `node --test tests/govkit/models.test.mjs` exits 0 with all tests passing.
+Proof: `node --test tests/govkit/models.test.mjs tests/govkit/code-boundaries.test.mjs` exits 0 with all tests passing.
 Where: a worker
 
 ### 2. Wire new schema, `govkit models` / `use`, and `intake` removal through config, models, action, and level
 Realizes: The ratings pick each role's profile
 Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/level.mjs`, `govkit.yaml`, `tests/govkit/provider.test.mjs`, `tests/govkit/action-intent.test.mjs`
-Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/config/model-roles.yaml`
+Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/config/model-roles.yaml`, `tests/govkit/code-limits.txt`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/config.mjs`: replace `profiles` and `intake` top-level keys with `tiers` and `workers`, delegating validation to `models-core.mjs`, and reject removed `profiles` and `intake` keys with clear errors.
-- 2.2 `govkit/bin/lib/models.mjs`: update `kitProfiles`, `hostSettings`, `projectSettings`, `changeChoices`, `modelsList`, `modelsUse`, and `modelsSet` for `tiers:`/`workers:` and the eight canonical slots; remove `intakeProfile` and `intakeText`.
-- 2.3 `govkit/bin/lib/action.mjs`: drop `intakeText` at unrated/intent start so intake runs without profile warnings or comparison, and update `plannerLine` and `profileText` to report the difficulty tier and slot.
+- 2.1 `govkit/bin/lib/config.mjs`: replace `profiles` and `intake` top-level keys with `tiers` and `workers`, delegating validation to `models-core.mjs`, and reject removed `profiles` and `intake` keys with clear errors while staying within `tests/govkit/code-limits.txt`.
+- 2.2 `govkit/bin/lib/models.mjs`: update `kitProfiles`, `hostSettings`, `projectSettings`, `changeChoices`, `modelsList` (listing the active set's `low`/`medium`/`high` planner/reviewer pairs and `cheap-executor`/`executor` with provider, model, effort, and source level alongside the role defaults), `modelsUse`, and `modelsSet` for `tiers:`/`workers:` and the eight canonical slots; remove `intakeProfile` and `intakeText` while staying within `tests/govkit/code-limits.txt`.
+- 2.3 `govkit/bin/lib/action.mjs`: drop `intakeText` at unrated/intent start so intake runs without profile warnings or comparison while preserving `readingLimitLine(ctx.repo)` at planning start (`research` R4), and update `plannerLine` and `profileText` to report the difficulty tier and slot.
 - 2.4 `govkit/bin/lib/action-core.mjs`: update weaker-session refusal messaging for tier slots.
-- 2.5 `govkit/bin/lib/level.mjs`: update `plannerStartsLine` and `standingTextSafe` output for tier slots.
+- 2.5 `govkit/bin/lib/level.mjs`: update `plannerStartsLine` and `standingTextSafe` output for tier slots while staying within `tests/govkit/code-limits.txt`.
 - 2.6 `govkit.yaml`: remove `intake: normal-architect`.
-- 2.7 `tests/govkit/provider.test.mjs`: update `profile_sets`/`active_set`/`govkit models use` tests to `tiers:`/`workers:`.
-- 2.8 `tests/govkit/action-intent.test.mjs`: verify intake starts with no profile warning and Phase 1 asks name the tier and `<tier>.planner` slot.
-Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/action-intent.test.mjs` exits 0 with all tests passing.
+- 2.7 `tests/govkit/provider.test.mjs`: update `profile_sets`/`active_set`/`govkit models use` tests to `tiers:`/`workers:` and assert `govkit models` lists all three difficulty pairs and both worker profiles.
+- 2.8 `tests/govkit/action-intent.test.mjs`: verify intake starts with no profile warning while still printing `readingLimitLine`, and Phase 1 asks name the tier and `<tier>.planner` slot.
+Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/code-boundaries.test.mjs` exits 0 with all tests passing.
 Where: a worker
 
 ### 3. Update task `Profile:` validation and hand-over/loop slot resolution
 Realizes: The ratings pick each role's profile
 Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop-cli.test.mjs`
-Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`
+Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `tests/govkit/code-limits.txt`
 Verify: command
 Actions: none
 - 3.1 `govkit/bin/lib/plan.mjs`: validate task `Profile:` lines against `SLOTS` (`cheap-executor`, `executor`, `low.planner`..`high.reviewer`) with a non-empty reason and reject legacy six-profile names.
 - 3.2 `govkit/bin/lib/hand.mjs`: pass resolved tier/worker slots through hand-over launch.
-- 3.3 `govkit/bin/lib/hand-core.mjs`: validate `loop.profile` and task `Profile:` grouping against `SLOTS`.
+- 3.3 `govkit/bin/lib/hand-core.mjs`: validate `loop.profile` and task `Profile:` grouping against `SLOTS` while staying within `tests/govkit/code-limits.txt`.
 - 3.4 `govkit/bin/lib/launch.mjs`: resolve role slots via the new `models.mjs` contract.
 - 3.5 `tests/govkit/plan.test.mjs`: update task `Profile:` validation tests to `SLOTS` and verify legacy six-profile names are rejected.
 - 3.6 `tests/govkit/launch.test.mjs`: update hand-over slot resolution assertions.
 - 3.7 `tests/govkit/loop.test.mjs`: update `escalateProfile` and retry bound tests for worker vs tier slots.
 - 3.8 `tests/govkit/loop-hand.test.mjs`: update `loopIdentity` and hand-over fixture slots.
 - 3.9 `tests/govkit/loop-cli.test.mjs`: update loop CLI fixture slots.
-Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs` exits 0 with all tests passing.
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/code-boundaries.test.mjs` exits 0 with all tests passing.
 Where: a worker
 
-### 4. Update remaining secondary test fixtures to the new difficulty-pair schema and slot names
+### 4. Update remaining affected secondary test fixtures to the new difficulty-pair schema and slot names
 Realizes: The ratings pick each role's profile
-Write: `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/command-reminders.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/hold.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/deliver.test.mjs`
+Write: `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/check-route.test.mjs`
 Read: `govkit/bin/lib/profiles.mjs`, `govkit/config/model-roles.yaml`
 Verify: command
 Actions: none
-- 4.1 (no file): update remaining six-profile names, `profiles:` fixtures, and `intake:` references across the secondary test files on this task's Write list to the new `tiers:`/`workers:` schema and eight canonical slot names.
-Proof: `node --test tests/govkit/hand-rereview.test.mjs tests/govkit/hand-end.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/command-reminders.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/check-route.test.mjs tests/govkit/render.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/deliver.test.mjs` exits 0 with all tests passing.
+- 4.1 `tests/govkit/hand-rereview.test.mjs`: update six-profile fixtures and expectations to the new tier/worker slot names.
+- 4.2 `tests/govkit/hand-packets.test.mjs`: update six-profile fixtures and expectations to the new tier/worker slot names.
+- 4.3 `tests/govkit/action-corrections.test.mjs`: update six-profile and `intake` fixtures to the new schema and slot names.
+- 4.4 `tests/govkit/check-route.test.mjs`: update six-profile fixtures to the new tier/worker slot names.
+Proof: `node --test tests/govkit/hand-rereview.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs` exits 0 with all tests passing.
 Where: a worker
-Profile: cheap-executor: mechanical fixture updates across secondary test files with a command-run proof
+Profile: cheap-executor: mechanical fixture updates across four affected test files with a command-run proof
 
-### 5. Update plan template, `AGENTS.md`, `govkit/design.md`, and text limits
+### 5. Update plan template, `AGENTS.md`, `govkit/design.md`, `govkit/trace.md`, and text limits
 Realizes: The ratings pick each role's profile
-Write: `govkit/records/plan.md`, `govkit/text-limits.txt`, `AGENTS.md`, `govkit/design.md`
+Write: `govkit/records/plan.md`, `govkit/text-limits.txt`, `AGENTS.md`, `govkit/design.md`, `govkit/trace.md`
 Read: `govkit/config/model-roles.yaml`, `govkit/bin/lib/profiles.mjs`, `govkit/docs/placement.md`, `govkit/standards/documentation.md`
 Verify: structural
 Actions: none
-- 5.1 `govkit/records/plan.md`: replace the task `Profile:` instruction line with the shorter slot-and-reason line (`default executor; cheap-executor or low.planner..high.reviewer with why`).
+- 5.1 `govkit/records/plan.md`: replace line 124 with the shorter colon-syntax line naming `optional` slot: reason (`default executor; cheap-executor or low.planner..high.reviewer with why`).
 - 5.2 `govkit/text-limits.txt`: lower the byte limit for `govkit/records/plan.md` via `node govkit/bin/text-limits.mjs --lower` with no limit raise.
-- 5.3 `AGENTS.md`: update the project delegation note outside the managed static rules block to name difficulty tier slots instead of `strong architect`.
+- 5.3 `AGENTS.md`: update lines 38–40 (delegation note outside the managed static rules block) to name difficulty tier slots instead of `strong architect`, and remove `and intake` from line 127.
 - 5.4 `govkit/design.md`: update the profile overview from the six-profile ladder to explicit difficulty pairs and worker profiles.
-Proof: `node govkit/bin/text-limits.mjs` exits 0 with no limit raises.
+- 5.5 `govkit/trace.md`: update lines 60–61 for `model-selection` R1/R2 to trace `tiers`/`workers`, `pickTier`/`pickSlot`, and removal of `intake`/`intakeProfile`.
+Proof: `node --test tests/govkit/text-limits.test.mjs` exits 0 with all limit checks passing and no raises.
 Where: a worker
-Profile: strong-architect: updates kit template wording, AGENTS.md, and design overview
+Profile: strong-architect: updates kit template wording, AGENTS.md, design overview, and trace map
 
 ### 6. Update user and policy documentation under `govkit/docs/`
 Realizes: The ratings pick each role's profile
