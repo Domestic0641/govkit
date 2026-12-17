@@ -114,6 +114,27 @@ Verdict: `findings` (1 open finding touching `tasks`, plus 2 notes).
 - Ratings, scope, and unchanged Meaning sections: unchanged since entry 2.
 
 ## Findings
-- [open] Task 3's `Proof:` (`node --test tests/govkit/plan.test.mjs`) cannot pass within Task 3's `Write:` boundary because `tests/govkit/plan.test.mjs` was moved to Task 4 while still asserting `Profile: cheap-executor` as valid and `Profile: executor` as failing `/cheap-executor/` (lines 1292, 1331–1336, 1506), which will fail once Task 1 removes `cheap-executor` from `SLOTS` and Task 3 updates `atomicTaskProblems` · evidence: `plans/execution-safety/plan.md:167-189`; `tests/govkit/plan.test.mjs:1292,1331-1336,1506` · touches: tasks
+- [corrected] Task 3's `Proof:` (`node --test tests/govkit/plan.test.mjs`) cannot pass within Task 3's `Write:` boundary because `tests/govkit/plan.test.mjs` was moved to Task 4 while still asserting `Profile: cheap-executor` as valid and `Profile: executor` as failing `/cheap-executor/` (lines 1292, 1331–1336, 1506), which will fail once Task 1 removes `cheap-executor` from `SLOTS` and Task 3 updates `atomicTaskProblems` · evidence: `plans/execution-safety/plan.md:167-189`; `tests/govkit/plan.test.mjs:1292,1331-1336,1506` · touches: tasks · why: Moved tests/govkit/plan.test.mjs back into Task 3 Write: (moving record-cmd.mjs to Task 4) so Task 3's Proof passes within its own Write boundary, and incorporated both notes.
 - [note] `## Risks and assumptions` (`plans/execution-safety/plan.md:95`) still references `Tasks 8, 9, and 10` for the profile-rename test updates; after inserting Task 4, those tasks are now `Tasks 4, 9, 10, and 11` (as in `### Tests` line 132).
 - [note] Task 3.4 (`govkit/bin/lib/action.mjs`) should also pass resolved slot metadata into `planShown`/`askShown`/`reviewedShown`/`revisedShown` (lines 1256, 1257, 1263, 1282, 1283, 1563, 1715; note line 1263 currently delegates through `action-core.mjs:68` `shownBlock`) so `review-first` `reviewed.shown` and `Put this to the owner` fingerprints stay consistent with `fillApproval` in `plan-state.mjs`.
+
+---
+
+entry: 4
+kind: owner-answer
+record: plan-ledger
+plan: execution-safety
+action: planning
+route: plan written
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: Review in context and proceed
+base: 799796109
+summary: the owner answered 3 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 1
+- entry 2
+- entry 3

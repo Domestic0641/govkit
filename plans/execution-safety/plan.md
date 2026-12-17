@@ -92,7 +92,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 
 ## Risks and assumptions
 - Assumes: Legacy configs may define `cheap-executor` alone or both `cheap-executor` and `executor` (without `strong-executor`) under `workers:` (checked: `govkit/config/model-roles.yaml` and `tests/govkit/models.test.mjs`).
-- Risk: Renaming `cheap-executor` -> `executor` and `executor` -> `strong-executor` breaks existing tests that assert the old profile names → Tasks 8, 9, and 10 update all affected fast and slow-lane tests and name each slow-lane test file in `Proof:`.
+- Risk: Renaming `cheap-executor` -> `executor` and `executor` -> `strong-executor` breaks existing tests that assert the old profile names → Tasks 4, 9, 10, and 11 update all affected fast and slow-lane tests and name each slow-lane test file in `Proof:`.
 - Risk: Overly strict cancellation confirmation could flag an already-exited Paseo session as unresolved if `inspect` returns `unknown` → `confirmWorkerStopped` treats explicit `gone`/`closed`/`archived`/`failed` as terminal and only reports `unresolved` when the host cannot confirm termination.
 
 ## How each scenario is shown
@@ -126,7 +126,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 ### Tests
 - `executor`/`strong-executor` profile defaults and legacy `cheap-executor` (including two-tier `cheap-executor` + `executor`) config mapping · regression could break existing host/project configs or silently overwrite `executor` with the stronger model · fast in-process unit test in `tests/govkit/models.test.mjs` · Task 1
 - Default-deny launch-time `strong-executor` ceiling refusal (unrecognized/stronger model or strictly higher effort, overrides, retries, fallbacks) and verified non-transferable scoped exceptions (committed approval ledger entry or `--owner`) · regression could allow unapproved spend or post-approval task edits to bypass approval · fast in-process test with fake launcher in `tests/govkit/launch.test.mjs` · Task 2
-- `Profile: strong-executor` reason requirement, non-blocking >4 `Write:` / >5 steps review-trigger warning, and `planShown`/`reviewedShown` worker mix/exception summary · regression could hide expensive worker choices or block plans on warnings · fast in-process test in `tests/govkit/plan.test.mjs` · Task 4
+- `Profile: strong-executor` reason requirement, non-blocking >4 `Write:` / >5 steps review-trigger warning, and `planShown`/`reviewedShown` worker mix/exception summary · regression could hide expensive worker choices or block plans on warnings · fast in-process test in `tests/govkit/plan.test.mjs` · Task 3
 - Loop stop on unchanged no-return assignment vs retry on transient launcher/provider error · regression could loop unchanged failed assignments or stop on transient blips · fast in-process test in `tests/govkit/loop.test.mjs` · Task 5
 - Cancellation fencing, identity-bound terminal confirmation, and unresolved-worker reporting (hand ID + ref) on `loop stop`, `hand stop`, and `hand end` · regression could report a live worker as stopped or allow a second worker to start · focused tests in `tests/govkit/loop.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, and `tests/govkit-slow/hand-end.test.mjs` · Task 7
 - Existing fast and slow-lane tests that reference `cheap-executor` or `escalateProfile` · regression from removing `cheap-executor` from `SLOTS` · focused updates in `tests/govkit/{provider,hold,loop-cli,loop-integration,render}.test.mjs` and `tests/govkit-slow/{open,loop-hand,hand-rereview,hand-packets,deliver,action-corrections}.test.mjs` · Tasks 4, 9, 10, and 11
@@ -166,24 +166,24 @@ Where: a worker
 
 ### 3. Add plan check rules, non-blocking oversized-task warning, and plan-ask worker mix summary
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
-Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`
-Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `capabilities/model-selection.md`
+Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/plan.test.mjs`
+Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/action-core.mjs`, `capabilities/model-selection.md`
 Verify: command
 Actions: none
 - 3.1 `govkit/bin/lib/plan.mjs`: update `atomicTaskProblems` for `executor`/`strong-executor`, refuse `Profile: strong-executor` without a stated reason, add a separate non-blocking `warnings` channel for tasks with >4 `Write:` files or >5 steps, and extend `planShown`/`reviewedShown` to print `executor`/`strong-executor` counts, reasons, and proposed exceptions above `strong-executor` with resolved `(provider, model, effort)`.
 - 3.2 `govkit/bin/lib/plan-state.mjs`: pass resolved slot metadata into `planShown`/`revisedShown` in `fillApproval` so committed `approval` entries record the resolved `(provider, model, effort)` tuples for approved exceptions.
-- 3.3 `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan warnings from `plan.mjs` on submit without treating them as refusals.
-- 3.4 `govkit/bin/lib/action.mjs`: surface non-blocking plan warnings on route check without treating them as refusals.
+- 3.3 `govkit/bin/lib/action.mjs`: pass resolved slot metadata into `planShown`/`askShown`/`reviewedShown`/`revisedShown` and surface non-blocking plan warnings on route check without treating them as refusals.
+- 3.4 `tests/govkit/plan.test.mjs`: update existing `cheap-executor` assertions to `executor`/`strong-executor` and add tests proving `Profile: strong-executor` without reason is refused, >4 `Write:` / >5 steps emits a non-blocking warning, and `planShown`/`reviewedShown`/`fillApproval` prints and records the worker mix and proposed exceptions with resolved `(provider, model, effort)`.
 Proof: `node --test tests/govkit/plan.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 4. Add plan-check/plan-ask tests and update open.test.mjs for profile rename
+### 4. Surface non-blocking plan warnings in record-cmd and update open.test.mjs
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
-Write: `tests/govkit/plan.test.mjs`, `tests/govkit-slow/open.test.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`
+Write: `govkit/bin/lib/record-cmd.mjs`, `tests/govkit-slow/open.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`
 Verify: command
 Actions: none
-- 4.1 `tests/govkit/plan.test.mjs`: add tests proving `Profile: strong-executor` without reason is refused, >4 `Write:` / >5 steps emits a non-blocking warning, and `planShown`/`reviewedShown`/`fillApproval` prints and records the worker mix and proposed exceptions with resolved `(provider, model, effort)`.
+- 4.1 `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan warnings from `plan.mjs` on submit without treating them as refusals.
 - 4.2 `tests/govkit-slow/open.test.mjs`: update `Profile: cheap-executor` on line 572 to `executor` so `plan written --check` passes after `cheap-executor` is removed from `SLOTS`.
 Proof: `node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs` passes with 0 failures.
 Where: a worker
