@@ -5,6 +5,8 @@ import {PLAN_FORMAT, assignmentOf, pathIn, lineDiff, parsePlan, FACTORS} from '.
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine} from './target-core.mjs';
 import {findingsOf as coreFindingsOf, idOf} from './finding-core.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {usableSnapshot, changedPaths, currentDeliveryReview, deliveryCorrections} from './deliver-core.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -71,7 +73,13 @@ function part(text, from, to) {
 }
 // The `### …` blocks of a `## <name>` part: [{title, text}].
 function blocksOf(text, name) {
-  const sec = part(text, new RegExp(`^## ${name}\\s*$`), /^## /), out = [];
+  let sec;
+  if (name === 'Tasks' && isChangeFormat(text)) {
+    try { sec = parseChangeSections(text).plan.tasks || null; } catch { sec = null; }
+  } else {
+    sec = part(text, new RegExp(`^## ${name}\\s*$`), /^## /);
+  }
+  const out = [];
   if (sec === null) return out;
   for (const l of sec.split('\n').slice(1)) {
     const h = /^### (.*)$/.exec(l);
@@ -79,6 +87,7 @@ function blocksOf(text, name) {
   }
   return out.map(b => ({title: b.title, text: b.lines.join('\n').trimEnd()}));
 }
+export const taskBlockOf = (text, n) => blocksOf(text, 'Tasks').find(x => new RegExp(`^${n}\\.`).test(x.title)) ?? null;
 const findingsOf = text => coreFindingsOf(parseLedger, text);
 
 // ---- the inputs of each unit: [{heading, body}]
@@ -118,7 +127,7 @@ export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [
   // Every worker task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
   // is checked against what was committed and what the tree held before the worker started (never against a guess at HEAD alone).
   const blocks = blocksOf(text, 'Tasks'), one = picked.length === 1 ? picked[0] : null,
-    block = one ? blocks.find(x => new RegExp(`^${one.n}\\.`).test(x.title)) : null;
+    block = one ? taskBlockOf(text, one.n) : null;
   const assignment = block
     ? {...assignmentOf(one, {actions: one.actions}), commit, taskSha1: sha1(block.text)} : null;
   const inputs = [], rows = [], parts = [];
@@ -214,7 +223,7 @@ export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned 
   if (!task) throw no(`the plan has no task ${loop.task}.`);
   // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
   if (/^here\b/i.test(String(task.where ?? '').trim())) throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
-  const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
+  const block = taskBlockOf(text, loop.task);
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
   const assignment = {...assignmentOf(task, {actions: task.actions}), commit, taskSha1: sha1(block.text)};
   // The same current selection the ordinary hand reads: only the corrected delivery lines the pinned map links to this task.
@@ -358,7 +367,7 @@ export function pinnedProblemOf({h, text}, {head, planText, snapshot, sha1}) {
   const nowHead = head();
   if (h.head !== nowHead) return no(`the branch moved since the hand: HEAD is ${nowHead.slice(0, 9)}, and the hand pinned ${String(h.head).slice(0, 9)}`);
   const planTextNow = planText(), plan = parsePlan(planTextNow);
-  const task = (plan.tasks ?? []).find(x => x.n === a.task), block = blocksOf(planTextNow, 'Tasks').find(x => new RegExp(`^${a.task}\\.`).test(x.title));
+  const task = (plan.tasks ?? []).find(x => x.n === a.task), block = taskBlockOf(planTextNow, a.task);
   if (!task || !block) return no(`the committed plan no longer holds task ${a.task}, so its pinned terms cannot be checked`);
   const cur = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block.text)};
   const moved = ['task', 'title', 'write', 'read', 'mechanical', 'verify', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
@@ -426,4 +435,70 @@ export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null,
     ...(owner ? [`The owner approved what is wanted: "${owner}".`] : []), ...(look ? [look] : []),
     `You own this change to its end, and the owner talks to you here. Work only in its folder, ${wt}.`,
     `Read this brief, then start with: govkit start planning ${t.name}, and do what its card says.`].join('\n') + '\n';
+}
+
+// Parse structured execution-exception tuples from `## Execution exceptions` or `## Shown to the owner`.
+// Free-form prose never matches: each tuple must bind task number, provider, model, and effort.
+function parseStructuredExceptions(text) {
+  const out = [];
+  for (const line of String(text ?? '').split('\n')) {
+    const trimmed = line.trim();
+    let m = /^- Exception:[ \t]*task[ \t]+(\d+)[ \t]+on[ \t]+\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
+      ?? /^- task[ \t]+(\d+):[ \t]*\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
+      ?? /^- task[ \t]+(\d+):[ \t]*\(?([a-z0-9._-]+),[ \t]*([^\s,)]+),[ \t]*(minimal|low|medium|high|xhigh)\)?(?:[ \t]*(?:—|-|$))/i.exec(trimmed);
+    if (m) out.push({task: Number(m[1]), provider: m[2].trim(), model: m[3].trim(), effort: m[4].trim().toLowerCase()});
+  }
+  return out;
+}
+
+// Pure structured execution-exception predicate: validates a worker launch exceeding strong-executor against
+// a build-authorizing plan approval entry and its committed `plan.exceptions` hash.
+export function validateExceptionLaunch({launch, entry, approvalCommit, apTaskHash, headPlanText} = {}) {
+  const no = why => ({ok: false, why});
+  if (!launch || (launch.unit && launch.unit !== 'tasks')) return no('only task launches can be covered by a plan execution exception');
+  if (!Number.isInteger(launch.task) || launch.task <= 0) return no('launch has no valid task number');
+  if (!launch.taskHash || typeof launch.taskHash !== 'string') return no('launch has no taskHash');
+  const provider = String(launch.provider ?? 'pi').trim() || 'pi';
+  const model = String(launch.model ?? '').trim();
+  const effort = String(launch.effort ?? '').trim().toLowerCase();
+  if (!model || !effort) return no('launch has no resolved model and effort');
+
+  if (!entry || typeof entry !== 'object') return no('no approval entry');
+  const kind = hv(entry, 'kind'), route = hv(entry, 'route'), approved = hv(entry, 'approved'), ownerWords = hv(entry, 'authority').trim();
+  if (kind === 'owner-answer' || route === 'single-hand exception' || /^- hand:[ \t]*/m.test(entry.body ?? '')) {
+    return no('single-hand exception entries cannot be replayed without fresh --owner words');
+  }
+  if (kind !== 'approval') return no(`entry kind "${kind || 'unknown'}" does not authorize execution exceptions`);
+  if (['findings', 'blocked', 'withdrawn'].includes(route)) return no(`route "${route}" does not authorize execution exceptions`);
+  if (!approved || approved === 'what is wanted') return no('planning-only approval does not authorize execution exceptions');
+  if (!ownerWords) return no('approval entry has no owner authority words');
+  if (!approvalCommit || typeof approvalCommit !== 'string' || !approvalCommit.trim()) return no('approval entry has no committed approvalCommit');
+  if (!apTaskHash || launch.taskHash !== apTaskHash) return no('task changed since approval or is absent at approval commit');
+
+  const approvedBody = part(entry.body ?? '', /^## Approved\s*$/, /^## /) ?? '';
+  const approvedExceptionsHash = /^plan\.exceptions:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(approvedBody)?.[1] ?? null;
+  let headExceptionsText = '';
+  if (isChangeFormat(headPlanText)) {
+    let headSections;
+    try { headSections = parseChangeSections(headPlanText); } catch (e) { return no(`plan at HEAD cannot be parsed: ${firstLine(e)}`); }
+    const headExceptionsHash = hashExecutionExceptions(headSections.plan.exceptions);
+    if (!approvedExceptionsHash) return no('approval entry has no plan.exceptions hash');
+    if (approvedExceptionsHash !== headExceptionsHash) return no('Execution exceptions changed since approval');
+    headExceptionsText = headSections.plan.exceptions;
+  } else {
+    headExceptionsText = part(headPlanText, /^## Execution exceptions\s*$/, /^## /) ?? '';
+    if (approvedExceptionsHash && approvedExceptionsHash !== hashExecutionExceptions(headExceptionsText)) {
+      return no('Execution exceptions changed since approval');
+    }
+  }
+
+  const shownBody = part(entry.body ?? '', /^## Shown to the owner\s*$/, /^## /) ?? '';
+  const candidates = [
+    ...parseStructuredExceptions(headExceptionsText),
+    ...parseStructuredExceptions(shownBody),
+    ...parseStructuredExceptions(approvedBody),
+  ];
+  const matched = candidates.find(c => c.task === launch.task && c.provider === provider && c.model === model && c.effort === effort);
+  if (!matched) return no(`no structured execution exception covers task ${launch.task} on ${provider} ${model} (${effort})`);
+  return {ok: true, ownerWords, approvalCommit: approvalCommit.trim(), exceptionsHash: approvedExceptionsHash};
 }

@@ -60,8 +60,8 @@ test('a step or a template section with a When condition outside the list is rep
   try {
     for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(kit, d), join(dir, d), {recursive: true});
     assert.deepEqual(templateConditionProblems(dir), []);
-    const p = join(dir, 'records', 'plan.md');
-    writeFileSync(p, readFileSync(p, 'utf8').replace('> When: beyond\n> Short bullets', '> When: whenever\n> Short bullets'));
+    const p = join(dir, 'records', 'change.md');
+    writeFileSync(p, readFileSync(p, 'utf8').replace('> When: beyond\n> Short plain-sentence bullets', '> When: whenever\n> Short plain-sentence bullets'));
     const out = templateConditionProblems(dir);
     assert.equal(out.length, 1);
     assert.match(out[0], /plan › meaning: the section "## Executive summary" has When: whenever/);

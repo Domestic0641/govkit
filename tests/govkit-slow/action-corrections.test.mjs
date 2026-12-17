@@ -3,7 +3,7 @@
 // This file: corrections, findings, re-checks, follow-ups taken, rounds since the owner.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readdirSync} from 'node:fs';
+import {writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {next, start, open, loopCommand} from '../../govkit/bin/lib/action.mjs';
@@ -16,7 +16,8 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings} from '../../govkit/bin/lib/finding.mjs';
 import {roundsSince} from '../../govkit/bin/lib/ledger-state.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
-import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning} from '../govkit/fixtures.mjs';
+import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning, planPath, CHANGE_PLAN as RAW_CHANGE_PLAN} from '../govkit/fixtures.mjs';
+const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`);
 import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from '../govkit/flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
@@ -72,7 +73,7 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   const second = ctx(repo, {GOVKIT_SESSION: 'owner-p2'});
   start(second, {action: 'planning', name: 'p2'}); firstLook(second, 'p2');
   const wt2 = openChange(second, {name: 'p2', items: 'beta'}).worktree;
-  writeFileSync(join(wt2, 'plans/p2/plan.md'), PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
+  writeFileSync(join(wt2, 'plans/p2/change.md'), CHANGE_PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
   refused('unchanged-refused', () => route(ctx(wt2, second.env), {action: 'planning', name: 'p2', route: 'plan written', unchanged: 'wording'}), 'retry-safe');
 }));
 
@@ -319,6 +320,7 @@ test('Phase 1 omits unrelated project, direct, open and finished plan offers', (
 const RATED = () => PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file')
   .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')
   ;
+const writeLegacyDraft = (dir, text) => { rmSync(join(dir, 'change.md'), {force: true}); writeFileSync(join(dir, 'plan.md'), text); };
 const SIMPLE = () => RATED().replace(/## Executive summary\n\n- A sample\.\n\n/, '');
 const nextAction = (wt, name = 'p1') => nextOf(ctx(wt), load(KIT.replace(/bin\/govkit\.mjs$/, '')), {name, label: `plan ${name}`});
 const last = wt => git(wt, 'log', '-1', '--format=%B');
@@ -365,7 +367,7 @@ test('the simple path: an item and its plan drafted in one action, opened and wr
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'plan written'};
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
-  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}); writeFileSync(join(dir, 'plan.md'), SIMPLE());
+  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}); writeLegacyDraft(dir, SIMPLE());
   route(ctx(repo), {...args, check: true});
   const wt = open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}).worktree;
   assert.ok(!readRecord(repo, 'items/alpha.md'), 'the item is not recorded before plan written');
@@ -387,14 +389,15 @@ test('simple work by the yes to its item: plan written asks no second yes, recor
   assert.match(last(wt), /Govkit-To: execute\n/);
   const a = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.find(e => /^kind: approval$/m.test(e.raw));
   assert.match(a.raw, /^authority: yes, plan it now$/m); assert.match(a.raw, /^approved: what is wanted$/m);
-  assert.match(a.raw, /The owner was not shown this plan; their yes is not an approval of its Meaning or its tasks/);
+  assert.match(a.raw, /## Approved\nitems: alpha\n/);
+  assert.doesNotMatch(a.raw, /The owner was not shown this plan/);
   assert.match(a.raw, /## Shown to the owner\n[\s\S]*Item 1 of 1: It works/, 'the ask as it was shown');
   assert.equal(nextAction(wt).action, 'execute');
 }));
 
 test('simple work by the yes to its item: the check before plan written says the yes covers the plan only while it stays within the item, names the planner\'s comparison and the way out', () => inRepo(repo => {
   const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
-  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeLegacyDraft(draftsIn(wt), SIMPLE());
   const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, line = out.split('\n')[0];
   assert.match(line, /^the owner's yes to what is wanted \("yes, plan it now"\) covers this plan of simple work only while the plan stays within the item\./, out);
   assert.match(line, /compare-with-item/, 'the comparison the planner makes is named');
@@ -407,7 +410,7 @@ test('simple work by the yes to its item: the check before plan written says the
 test('simple work by the yes to its item whose plan leaves the path with openness low: recorded and reviewed with no owner\'s words, under that yes, then asked on the reviewed plan', () => inRepo(repo => {
   const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
   start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-  writeFileSync(join(draftsIn(wt), 'plan.md'), RATED().replace('Reach: low: one file', 'Reach: high: every project'));
+  writeLegacyDraft(draftsIn(wt), RATED().replace('Reach: low: one file', 'Reach: high: every project'));
   const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output;
   assert.match(out, /^opened: change\/p1$/m); assert.match(out, /no ask: the plan has no design choice/); assert.match(out, /^next: plan-review for plan p1$/m);
   assert.equal(approvals(wt).length, 0, 'no approval entry: the yes to the item is not an approval of the plan');
@@ -419,7 +422,7 @@ test('simple work by the yes to its item whose plan leaves the path with opennes
 
 test('simple work: plan written is refused for a session weaker than the planner\'s profile', () => inRepo(repo => {
   const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
-  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeLegacyDraft(draftsIn(wt), SIMPLE());
   const weak = ctx(wt, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'});
   refused('planner-weaker', () => route(weak, {action: 'planning', name: 'p1', route: 'plan written'}), 'retry-safe');
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing recorded');
@@ -442,7 +445,7 @@ const REVIEW_FIRST = () => RATED().replace('Risk: low: nothing is published', 'R
 const planReviewFirst = (repo, plan = REVIEW_FIRST(), look) => {
   const wt = meaning(repo, look ? {words: look} : {});
   start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-  writeFileSync(join(draftsIn(wt), 'plan.md'), plan);
+  writeLegacyDraft(draftsIn(wt), plan);
   return wt;
 };
 const approvals = wt => parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => /^kind: approval$/m.test(e.raw));
@@ -584,21 +587,21 @@ test('a planner on the normal planner is not told it is weaker and records its p
     const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']}), c = ctx(wt, NORMAL);
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
     assert.doesNotMatch(said, /weaker|medium\.planner|high\.planner/); assert.match(said, /: matching\./);
-    draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+    draftPlan(c, {name: 'p1', items: 'alpha'}); writeLegacyDraft(draftsIn(wt), SIMPLE());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
   });
   inRepo(repo => {
     const wt = meaning(repo), c = ctx(wt, NORMAL);   // risk middle, openness low, reach low: beyond simple, and the planner follows openness and reach only
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
     assert.doesNotMatch(said, /weaker/); assert.match(said, /: matching\./);
-    draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), REVIEW_FIRST());
+    draftPlan(c, {name: 'p1', items: 'alpha'}); writeLegacyDraft(draftsIn(wt), REVIEW_FIRST());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: plan-review for plan p1$/m);
   });
   // a session that takes in a request is still measured against the intake profile, and a planner weaker than its ratings call for is told so
   inRepo(repo => {
     seed(repo);
     const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'high'], seeded: true});
-    assert.match(profileOf(start(ctx(wt, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for medium\.planner \(the ratings: openness low, reach high[^\n]*: weaker\.[\s\S]*The route plan written is refused from it until the owner's answer is recorded\./);
+    assert.match(profileOf(start(ctx(wt, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for high\.planner \(the ratings: openness low, reach high[^\n]*: weaker\.[\s\S]*The route plan written is refused from it until the owner's answer is recorded\./);
   });
 });
 
@@ -807,7 +810,7 @@ test('governance approval: repeated simple plan written keeps one governance-led
     const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
     const dir = join(wt, '.govkit/drafts/plan-p1');
     start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-    writeFileSync(join(dir, 'plan.md'), SIMPLE());
+    writeLegacyDraft(dir, SIMPLE());
     fill(join(dir, 'governance-ledger.approval.md'));
     checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan'});
     const gov = parseLedger(readRecord(repo, 'ledger.md')).entries.filter(e => /^record: governance-ledger$/m.test(e.raw) && /^kind: approval$/m.test(e.raw));
@@ -821,7 +824,7 @@ test('governance approval: repeated simple plan written keeps one governance-led
     writeItem(join(dir, 'item.alpha.md'), itemBody().replace('A word finds a note', 'A revised word finds a note').replace('- It works.\n\n## Why this is the least', '- The revised search works.\n\n## Why this is the least'));
     fill(join(dir, 'governance-ledger.approval.md'));
     draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-    writeFileSync(join(dir, 'plan.md'), PLAN('p1').replace('A word finds a note', 'A revised word finds a note'));
+    writeLegacyDraft(dir, PLAN('p1').replace('A word finds a note', 'A revised word finds a note'));
     route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
     const opened = open(ctx(wt), {name: 'p1', items: 'alpha', approved: 'yes, build it'}).worktree;
     checked(ctx(opened), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, build it'});

@@ -10,15 +10,16 @@
 // The owner may change it with one word, up or down, at any stop. An agent may only raise it, and says why. The change is made in the plan's file in the
 // worktree and is committed by the next route; it is not a change of the Meaning, so the owner's approval of it stands. It is recorded in the plan's own
 // Why line (" · set by the owner: <words>" or " · raised: <reason>") and in the commit's trailer `Govkit-Level` which names the new level and the words.
-import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, phaseOneRatingsLine, phaseOneRatingsOf, inPlaceEligible, researchLine, follows} from './plan.mjs';
-import {itemsHoldText, kitTextOf, standardsFor, readItem} from './inputs.mjs';
+import {itemsHoldText, kitTextOf, standardsFor, readItem, resolveDraftIn} from './inputs.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {seedDuePlanSections, parseLedger} from './records.mjs';
 import {findingsOf, readLedger, draftFindings} from './finding.mjs';
-import {planFile, planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
+import {planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {git, readAt} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';
@@ -36,13 +37,20 @@ export {ratingReasons, heldLine} from './level-core.mjs';
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The tier slot the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the tier slot the planner will start on, and nothing put to this session (the planner is started at the yes, on that slot).
 const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel, tier = st.called.split('.')[0]; return `The planner starts on the ${tier} tier's ${st.called} (${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The tier slot the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
+const readWorktree = (root, rel) => { try { return readFileSync(join(root, rel), 'utf8'); } catch { return null; } };
+const draftArtifact = (dir, name) => resolveDraftIn(dir, name);
+const openArtifact = (repo, name) => resolveArtifactAt((_r, p) => readWorktree(repo, p), 'worktree', name);
+const headArtifact = (repo, name) => resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name);
+
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
-  const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, stage), 'plan.md');
+  const {repo} = ctx;
+  const found = stage === 'open' ? openArtifact(repo, t.name) : draftArtifact(draftDir(repo, t, stage), t.name);
+  if (!found) throw refuse('no-plan-draft', 'retry-safe', `the plan of ${t.label} has no draft to set a rating in: govkit draft ${t.name} plan --items <id>.`, NOTHING_WRITTEN);
+  const rel = found.path, file = stage === 'open' ? join(repo, rel) : found.path, text = found.text;
   const form = readForm(words);
-  let text; try { text = readFileSync(file, 'utf8'); } catch { throw refuse('no-plan-draft', 'retry-safe', `the plan of ${t.label} has no draft to set a rating in: govkit draft ${t.name} plan --items <id>.`, NOTHING_WRITTEN); }
   if (stage === 'open') {
-    const head = readAt(repo, 'HEAD', rel);
+    const head = headArtifact(repo, t.name)?.text ?? null;
     if (head === null || withoutLevel(head) !== withoutLevel(text)) throw refuse('plan-changed', 'stop', `the plan of ${t.label} has changes that are not committed; a rating is changed on the committed plan. Take the route that commits them first.`, NOTHING_WRITTEN);
   }
   const k = parsePlan(text).ratings;
@@ -170,7 +178,7 @@ function markInPlace(ctx, t, stage, {words, owner, why, items}) {
   const check = collapse(words.join(' '));
   if (!check || /[\r\n]/.test(words.join(' ')) || /[<>]/.test(check)) throw refuse('bad-form', 'retry-safe', `the mark names the look or command that will show the edit right, in one line of plain words with no "<" or ">"; give ${form}.`, NOTHING_WRITTEN);
   if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
-  let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
+  const draft = draftArtifact(dir, t.name)?.text ?? null;
   const plan = draft === null ? null : parsePlan(draft), look = phaseOneRatingsOf(started);
   const rated = plan?.ratings?.present ? Object.fromEntries(FACTORS.map(f => [f, plan.ratings[f].rating])) : look ? Object.fromEntries(FACTORS.map(f => [f, look[f]?.rating])) : null;
   if (!rated) throw refuse('no-phase-one-ratings', 'retry-safe', `${t.label} has no ratings yet; rate risk, openness and reach with one --why per factor before marking the work in place.`, NOTHING_WRITTEN);
@@ -192,18 +200,19 @@ export function level(ctx, {name, level: want, words, owner, why, items}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
   if (String(given[0] ?? '').toLowerCase() === 'in-place') return markInPlace(ctx, t, stage, {words: given.slice(1), owner, why, items});
   if (stage !== 'open') {   // intent or meaning: the plan draft, else the first look, in the drafts folder of that stage
-    let draft = null; try { draft = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'); } catch { /* absent */ }
+    const draft = draftArtifact(draftDir(repo, t, stage), t.name)?.text ?? null;
     if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, stage); return setRatings(ctx, t, stage, {words: given, owner, why}); }
     if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, stage); return setPhaseOneRatings(ctx, t, stage, {words: given, owner, why}); }
   } else {
-    const text = (() => { try { return readFileSync(join(repo, planFile(t.name)), 'utf8'); } catch { return ''; } })();
+    const text = openArtifact(repo, t.name)?.text ?? '';
     if (parsePlan(text).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'open'); return setRatings(ctx, t, 'open', {words: given, owner, why}); }
   }
   want = given[0];
   if (stage !== 'open') throw refuse('not-open', 'stop', `the level is on the plan of an open change, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet` : `there is no branch for ${t.label}`}; before it is open, the planner writes the Review line in the plan draft.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   if (!LEVELS.includes(want)) throw refuse('bad-level', 'retry-safe', `the level is one of ${LEVELS.join(', ')}, not "${want ?? ''}".`, NOTHING_WRITTEN);
-  const rel = planFile(t.name), file = join(repo, rel), text = readFileSync(file, 'utf8'), head = readAt(repo, 'HEAD', rel);
+  const found = openArtifact(repo, t.name);
+  const rel = found?.path ?? '', file = join(repo, rel), text = found?.text ?? '', head = headArtifact(repo, t.name)?.text ?? null;
   if (head === null || withoutLevel(head) !== withoutLevel(text)) throw refuse('plan-changed', 'stop', `the plan of ${t.label} has changes that are not committed; the level is changed on the committed plan. Take the route that commits them first.`, NOTHING_WRITTEN);
   const now = parsePlan(text).review.level || 'review';
   if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give --owner "<their words>" for the owner\'s change, or --why "<reason>" to raise the level as the agent.', NOTHING_WRITTEN);

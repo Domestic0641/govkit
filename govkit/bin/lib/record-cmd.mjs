@@ -8,12 +8,13 @@ import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, sharedGuidance, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {judgmentVerdict} from './records-core.mjs';
 import {footEntry} from './foot.mjs';
-import {planFile, itemFile, planLedger} from './paths.mjs';
+import {changeFile, itemFile, planLedger} from './paths.mjs';
+import {isChangeFormat, resolveArtifactAt, isPlanDraftFile, artifactPathFor} from './change-artifact.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat, planWarnings} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, resolveDraftIn, resolveWorktreePath, requirementsAt, capabilityNames, capsOfItems, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
 import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf, takeUpLinks} from './plan-state.mjs';
@@ -42,6 +43,10 @@ function draftKinds(ctx, name) {
   } catch { return ''; }
 }
 const checkKind = (kind, ctx, name) => { if (!KINDS.includes(kind)) throw bad('bad-kind', `"${kind}" is not a record kind; the kinds are ${KINDS.join(', ')}${draftKinds(ctx, name)}.`); };
+const openPlanPath = (repo, name) => {
+  const rel = resolveWorktreePath(repo, name);
+  return rel ? join(repo, rel) : null;
+};
 
 // ---- what is wrong, with its fix. A row is one section or one header field: {name, status, field?, key?, section?, label?, unnamed?}.
 // status: `ok`, `missing`, `still the template's text`, or `wrong: <why>`. Every row that is not ok prints its status, the instruction
@@ -79,9 +84,13 @@ function instructionOf(ctx, kind, r) {
     if (r.field) return fieldTexts(kitRoot, record, entry)[r.key] ?? '';
     return (kind === 'recheck' ? shortInstructions(kitRoot)[`## ${r.name}`] : entryDef(kitRoot, record, entry).guidance[`## ${r.name}`] ?? shortInstructions(kitRoot)[`## ${r.name}`]) ?? '';
   }
-  const at = kind === 'item' ? [['items', 'item']] : kind === 'purpose' ? [['capability', 'purpose']] : kind === 'plan' ? [['plan', 'meaning'], ['plan', 'tasks']] : [['follow-ups', 'follow-up']];
+  const at = kind === 'item' ? [['items', 'item']] : kind === 'purpose' ? [['capability', 'purpose']] : kind === 'plan' ? [['plan', 'meaning'], ['plan', 'tasks'], ['plan', 'intent']] : [['follow-ups', 'follow-up']];
   const key = r.label ?? r.key ?? r.name;
   for (const [rec, ent] of at) { const v = templateNotes(kitRoot, rec, ent)[key]; if (v) return v; }
+  if (kind === 'plan' && ['Risk', 'Openness', 'Reach', 'Path'].includes(r.key)) {
+    const v = templateNotes(kitRoot, 'plan', 'intent')['Ratings & models'];
+    if (v) return v;
+  }
   return r.field ? fieldTexts(kitRoot, 'items', 'item')[r.key] ?? '' : '';
 }
 // The lines for the rows: every row, or only those not ok; each one not ok followed by its instruction and the command that answers it.
@@ -166,11 +175,11 @@ function recordNewRun(ctx, o) {
     return {output: r.output + describe(ctx, {name, kind, id: o.id, path: r.path, instr: firstTime(ctx, kind)}), path: r.path};
   }
   if (kind === 'plan') {
-    const p = join(repo, planFile(t.name));
-    if (stage === 'open' && existsSync(p))
+    const p = openPlanPath(repo, t.name);
+    if (stage === 'open' && p)
       return {output: `record: plan for ${name}\nplan file: ${p}\nThe Meaning is approved; write the tasks in this file (its Tasks section carries the instructions), then submit: govkit record submit ${name} plan\n`, path: p};
     if (o.items === undefined) throw bad('bad-items', 'a plan is made with --items <id>[,<id>].');
-    return {output: draftPlan(ctx, {name, items: o.items}).output, path: join(dir, 'plan.md')};
+    return {output: draftPlan(ctx, {name, items: o.items}).output, path: join(dir, 'change.md')};
   }
   const started = w.started;
   if (!started || started.target !== t.label) throw bad('not-started', `no action was started for ${t.label}; run govkit start <action> ${t.name}, then govkit record new ${t.name} ${kind}.`);
@@ -203,7 +212,7 @@ function recordNewRun(ctx, o) {
 // session), the records that wait on a choice with the exact line that makes them, and the one submit command.
 export function startRecords(ctx, t, dir, started, planning) {
   const {kitRoot} = ctx, name = t.name, doc = load(kitRoot), a = planning ? projectPlanning(doc, planning) : doc.actions.find(x => x.id === started.action);
-  const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && f !== 'plan.md' && existsSync(join(dir, f))), out = ['# Drafts', ''];
+  const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && !isPlanDraftFile(f) && existsSync(join(dir, f))), out = ['# Drafts', ''];
   if (!files.length) out.push('The command made no draft for this action.', '');
   for (const f of files) {
     const k = kindOf(dir, f), e = k.kind in LEDGER ? parseLedger(readFileSync(join(dir, f), 'utf8')).entries[0] : null;
@@ -230,7 +239,7 @@ const kindsOfStart = (ctx, name) => {
 // What each file of the draft folder is submitted as: a plan-review draft that holds the short sections of a re-check is a `recheck`.
 const kindOf = (dir, file) => { const k = kindOfFile(file); return k.kind === 'plan-review' && isPlanShort(readFileSync(join(dir, file), 'utf8')) ? {...k, kind: 'recheck'} : k; };
 function newAll(ctx, o) {
-  const {name} = o, {dir, started, files} = kindsOfStart(ctx, name), ledger = files.filter(f => !DRAFT_FILE.test(f) && f !== 'plan.md');
+  const {name} = o, {dir, started, files} = kindsOfStart(ctx, name), ledger = files.filter(f => !DRAFT_FILE.test(f) && !isPlanDraftFile(f));
   const out = [`records of ${started.action} for ${started.target}: ${ledger.map(f => kindOf(dir, f).kind).join(', ') || 'none'}`, ''];
   for (const f of ledger) { const k = kindOf(dir, f), r = recordNew(ctx, {name, kind: k.kind}); out.push(r.output.replace(/\nsubmit: .*\n$/s, '\n')); }
   const own = files.filter(f => !ledger.includes(f)).map(f => submitLine(name, f).replace(/^govkit record submit \S+ /, ''));
@@ -241,7 +250,7 @@ function newAll(ctx, o) {
 function showAll(ctx, {name}) {
   const {t, stage, dir, started, files} = kindsOfStart(ctx, name), out = [`records of ${started.action} for ${started.target}:`];
   for (const f of files) {
-    const k = kindOf(dir, f), path = k.kind === 'plan' && stage === 'open' ? join(ctx.repo, planFile(t.name)) : join(dir, f);
+    const k = kindOf(dir, f), path = k.kind === 'plan' && stage === 'open' ? openPlanPath(ctx.repo, t.name) ?? join(ctx.repo, changeFile(t.name)) : join(dir, f);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, 'utf8'), kind = k.kind;
     const rows = (kind in LEDGER ? analyseLedger(ctx, {t, kind, text, stage, dir}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id: k.id, text, dir})).rows, left = rows.filter(r => r.status !== 'ok');
@@ -316,7 +325,10 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
   if (kind === undefined) return showAll(ctx, {name});
   checkKind(kind, ctx, name);
   if (kind === 'follow-up') { const path = followPath(ctx, name); if (!existsSync(path)) throw bad('no-draft', `there is no follow-up draft for ${name}; make it: govkit record new ${name} follow-up.`); return {output: describe(ctx, {name, kind, path, only: 'show', instr: instructions === true})}; }
-  const {dir} = where(ctx, name), path = join(dir, fileOf(kind, id));
+  const {t, stage, dir} = where(ctx, name);
+  let path = join(dir, fileOf(kind, id));
+  if (kind === 'plan' && stage === 'open') path = openPlanPath(ctx.repo, t.name) ?? path;
+  else if (kind === 'plan' && !existsSync(path)) path = resolveDraftIn(dir, t.name)?.path ?? path;
   if (!existsSync(path)) throw bad('no-draft', `there is no draft of ${kind}${id ? ` ${id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${id ? ` --id ${id}` : ''}${draftKinds(ctx, name)}.`);
   return {output: describe(ctx, {name, kind: kind === 'plan-review' && isPlanShort(readFileSync(path, 'utf8')) ? 'recheck' : kind, id, path, only: 'show', instr: instructions === true})};
 }
@@ -340,7 +352,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
     }
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
-      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Actions that need a yes' && record === 'governance-ledger' && entry === 'approval' ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
+      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     // An explicitly pending or unavailable mechanical result is not proof of a delivery: only a terminal result may be recorded.
@@ -398,10 +410,11 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
   const {repo, env} = ctx;
   if (entry === 'plan-review' || entry === 'delivery-review') text = setHeader(text, 'reviewer', reviewerLine(ctx));
   if (entry === 'completion') {
-    const tasks = parsePlan(planText(repo, t.name) ?? '').tasks, proofOf = key => collapse(tasks.find(x => realizesOf(x.realizes).includes(key.split(' · ')[1]))?.proof ?? '');
+    const plan = parsePlan(planText(repo, t.name) ?? ''), tasks = plan.tasks, proofOf = key => collapse(tasks.find(x => realizesOf(x.realizes).includes(key.split(' · ')[1]))?.proof ?? '');
     const rows = scenarioRowsSafe(ctx, t);
     text = addToSection(text, '## Scenarios', rows.map(r => `- ${r.key}: ${r.by === 'owner' ? `${WHO.owner} · observed:` : r.by === 'proof' ? `${WHO.proof} · accepted on the proof${proofOf(r.key) ? `: ${proofOf(r.key)}` : ''}` : ''}`.trimEnd()));
-    for (const h of ['## Waived', '## Follow-ups raised', '## Not accepted']) text = fillSection(text, h, 'none');
+    const simple = plan.ratings?.present && follows(plan).path === 'simple';
+    for (const h of simple ? ['## Waived', '## Follow-ups raised', '## Not accepted'] : ['## Waived', '## Not accepted']) text = fillSection(text, h, 'none');
     return text;
   }
   if (entry === 'evidence') {
@@ -413,7 +426,8 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
   }
   if (entry === 'plan-review') {
     const plan = parsePlan(planText(repo, t.name) ?? ''), caps = [...new Set(plan.items.flatMap(id => (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name)))];
-    return fillSection(text, '## Checked', `Commit ${shortRef(repo, 'HEAD')}: ${planFile(t.name)}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
+    const rel = resolveWorktreePath(repo, t.name) ?? artifactPathFor(t.name, {isChange: false});
+    return fillSection(text, '## Checked', `Commit ${shortRef(repo, 'HEAD')}: ${rel}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
   }
   return text;
 }
@@ -535,11 +549,12 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), records = effectiveItemRecords(repo, t, stage, dir, plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
   const kitText = kitTextOf(repo), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
   // A plan written on the simple path and raised since is still the short plan: the same relaxation as checkPlanWritten.
-  const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(readAt(repo, written.commit, planFile(t.name)) ?? '') : null;
+  const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(resolveArtifactAt((r, p) => readAt(repo, r, p), written.commit, t.name)?.text ?? '') : null;
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && !!prior?.ratings?.present && follows(prior).path === 'simple';
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
+  const checkedPlan = plan.format === 'change' && !asShort.name ? {...asShort, name: t.name} : asShort;
   const due = dueOf(kitRoot, asShort, kitText), blocks = dueBlocksOf(kitRoot, asShort, kitText);
-  const bad = checkPlan(asShort, {items, baseline, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
+  const bad = checkPlan(checkedPlan, {items, baseline, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
   // The new format's exact lists are checked here as the route checks them, with a Git file predicate: a folder is not a file and
   // "none" is a list with nothing on it. Paths removed or renamed since the merge-base count as having been there. A plan from before the format keeps the receipt it always had.
   const mb = (git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true}) ?? '').trim(), gone = new Set();
@@ -556,7 +571,7 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
     ...sections.map(name => ({name, section: name, status: 'ok'}))];
   if (tasksStage) rows.push(...['Tests', 'Documentation'].filter(n => !dueBlocksOf(kitRoot, plan, kitText) || dueBlocksOf(kitRoot, plan, kitText).includes(n)).map(n => ({name: n, section: n, status: 'ok'})), {name: 'Tasks', section: 'Tasks', status: 'ok'});
-  const problems = [...new Set([...bad.filter(m => tasksStage || !tasksPartProblem(m)), ...refs])].map(m => ({...planGap(m, plan, due), what: m}));
+  const problems = [...new Set([...bad, ...refs].filter(m => tasksStage || !tasksPartProblem(m)))].map(m => ({...planGap(m, plan, due), what: m}));
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
   return {rows: merge(rows, problems), notes: tasksStage ? planWarnings(plan) : []};
 }
@@ -580,7 +595,10 @@ function submitAll(ctx, o) {
 // The draft files the started action made and still has: the ledger drafts, the items and purposes, the plan at the intent stage.
 function draftFiles(started, dir, stage) {
   const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && existsSync(join(dir, f)));
-  if (stage !== 'open' && existsSync(join(dir, 'plan.md')) && !files.includes('plan.md')) files.push('plan.md');
+  if (stage !== 'open') {
+    const draft = resolveDraftIn(dir);
+    if (draft && !files.includes(draft.rel)) files.push(draft.rel);
+  }
   return files;
 }
 
@@ -590,11 +608,13 @@ function recordSubmitRun(ctx, o) {
   if (kind === undefined) return submitAll(ctx, o);
   checkKind(kind, ctx, name);
   if (kind === 'follow-up') return followSubmit(ctx, o);
-  const w = where(ctx, name), {t, stage, dir} = w, started = w.started, file = fileOf(kind, o.id), path = join(dir, file);
+  const w = where(ctx, name), {t, stage, dir} = w, started = w.started;
+  let file = fileOf(kind, o.id), path = join(dir, file);
   if (!started || started.target !== t.label) throw bad('not-started', `no action was started for ${t.label}; run govkit start <action> ${t.name}.`);
   if ((kind === 'item' || kind === 'purpose') && o.id === undefined) throw bad('bad-name', `a ${kind} is submitted with --id <${kind === 'item' ? 'item id' : 'capability'}>.`);
   let planPath = path;
-  if (kind === 'plan' && stage === 'open') planPath = join(repo, planFile(t.name));
+  if (kind === 'plan' && stage === 'open') planPath = openPlanPath(repo, t.name) ?? join(repo, changeFile(t.name));
+  else if (kind === 'plan' && !existsSync(planPath)) { const draft = resolveDraftIn(dir, t.name); if (draft) { file = draft.rel; planPath = draft.path; } }
   if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}${draftKinds(ctx, name)}.`);
   let text = readFileSync(planPath, 'utf8');
   if (o.file !== undefined) {
@@ -610,6 +630,20 @@ function recordSubmitRun(ctx, o) {
 }
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,
 // what is not ok) put in the start record. A plan's steps are renumbered in order, and the receipt says so.
+function intentMetaFrom(repo, t, text) {
+  if (!isChangeFormat(text)) return null;
+  const plan = parsePlan(text);
+  const actions = plan.intent?.actions ?? plan.actions ?? [];
+  const fromPurpose = String(plan.intent?.purpose ?? '').split('\n')
+    .map(l => /^- ([a-z0-9][a-z0-9-]*)(?:\s*,\s*[a-z0-9][a-z0-9-]*)*\s*:/.exec(l.trim()))
+    .flatMap(m => m ? m[0].replace(/^- |:$/g, '').split(',').map(s => s.trim()) : []);
+  const fromDeltas = String(plan.intent?.capabilityDeltas ?? '').split('\n')
+    .map(l => /^- ([a-z0-9][a-z0-9-]*)\s*:/.exec(l.trim())?.[1])
+    .filter(Boolean);
+  const fromItems = plan.items?.length ? capsOfItems(repo, t.name, plan.items) : [];
+  const capabilities = [...new Set([...fromPurpose, ...fromDeltas, ...fromItems])].filter(c => NAME.test(c));
+  return {actions, capabilities};
+}
 export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   // The command writes the reviewer line of a review made in this context; only a worker's `independent · <model>` is left as it was returned.
   if (['plan-review', 'delivery-review'].includes(kind) && !/^reviewer: independent\b/m.test(text)) text = setHeader(text, 'reviewer', reviewerLine(ctx));
@@ -619,13 +653,14 @@ export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;
+  const meta = kind === 'plan' ? intentMetaFrom(ctx.repo, t, text) : null;
   updateStart(dir, cur => {
     const receipts = {...(cur.receipts ?? {})};
-    if (kind === 'item') delete receipts['plan.md'];
-    receipts[file] = {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left};
+    if (kind === 'item') { for (const k of Object.keys(receipts)) if (isPlanDraftFile(k)) delete receipts[k]; }
+    receipts[file] = {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left, ...(meta ? {meta} : {})};
     return {...cur, receipts};
   });
-  return {rows, label, complete, notes: [...notes, ...(a.notes ?? [])], text};
+  return {rows, label, complete, notes: [...notes, ...(a.notes ?? [])], text, ...(meta ? {meta} : {})};
 }
 
 // ---- the route's gate: a record the route commits is validated there and then when it was never submitted or changed since its receipt;

@@ -254,7 +254,7 @@ test('C open with a launcher names the plan workspace on the worktree; status li
   assert.match(o.output, /^workspace: p1 \(w1\)$/m);
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(o.worktree) && c.includes('p1')));
   const wt = o.worktree;
-  writeFileSync(join(wt, 'plans/p1/plan.md'), HPLAN());
+  writeFileSync(join(wt, 'plans/p1/change.md'), HPLAN());
   fillFile(join(drafts(wt), 'plan-ledger.approval.md'));
   checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'yes'});
   start(ctx(wt), {action: 'plan-review', ...P});

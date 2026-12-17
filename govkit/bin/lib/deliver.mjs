@@ -15,7 +15,8 @@ import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './ve
 import {begin as beginRun, finish as finishRun, recover as recoverRun, invalidate as invalidateRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
-import {planFile, planLedger, CHANGE_PREFIX} from './paths.mjs';
+import {planLedger, CHANGE_PREFIX} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {parsePlan, pathsIn, PATH, assignmentOf, pathIn} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures, formatFailureInventory} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
@@ -26,25 +27,25 @@ import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStar
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan, simpleOnBranch, writtenPlan, trailersWhere} from './plan-state.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
-// On the simple path a later `plan written` commit that leaves `plans/<name>/plan.md` unchanged (a ledger-only commit) keeps the earliest such commit;
-// a changed plan.md moves the base to the new commit that wrote its current content.
+// On the simple path a later `plan written` commit that leaves intent + plan.meaning + plan.tasks unchanged (e.g. a ledger-only or # Delivery commit)
+// keeps the earliest such commit; a changed plan moves the base to the new commit that wrote its current content.
+const planAt = (repo, ref, name) => resolveArtifactAt((r, path) => readAt(repo, r, path), ref, name)?.text ?? null;
 export const reviewBase = (repo, t) => {
   const reviewed = reviewedPlan(repo, t), commit = reviewed.commit;
   if (!simpleOnBranch(repo, t)) return commit;
   const written = writtenPlan(repo, t);
   if (!written || written.commit !== commit) return commit;
-  const rel = planFile(t.name), blobAt = c => git(repo, ['rev-parse', `${c}:${rel}`], {soft: true})?.trim() ?? null;
-  const blob = blobAt(commit);
-  if (!blob) return commit;
+  const atCommit = planAt(repo, commit, t.name);
+  if (atCommit === null) return commit;
   const first = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$',
-    c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && blobAt(c.commit) === blob, true);
+    c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && sameReviewBaseArtifact(planAt(repo, c.commit, t.name), atCommit), true);
   return first?.commit ?? commit;
 };
 import {withCheckLock} from './check-lock.mjs';
 import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup, processRef, pidOfRef, refOwner} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf} from './test-times.mjs';
-import {FRESH_OVER_LINES, tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, TIME_LINE, keysOf, proofsByTask, flagsOf, verdictsOfMech, recordedCheck, passOfEntries, termsOf, currentDeliveryReview, deliveryCorrections, parseDeclaration, repairTasksFromPlan, draftEvidenceEntries, repairEvidence, repairNamedTasks, repairEntryGenuine, usableSnapshot, changedPaths, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, flagFor, fillDelivery, sameInputs, projectCoverage, correctedTasks, freshDecision, whoReviews, TERMINAL_STATES, scopeOf, sameScope, stateOfVerdicts, currentResult as currentResultCore, checkWakeDelay, matchesList, IN_PLACE_MAX, pendingSelection, chooseProof} from './deliver-core.mjs';
+import {FRESH_OVER_LINES, tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, TIME_LINE, keysOf, proofsByTask, flagsOf, verdictsOfMech, recordedCheck, passOfEntries, termsOf, currentDeliveryReview, deliveryCorrections, parseDeclaration, repairTasksFromPlan, draftEvidenceEntries, repairEvidence, repairNamedTasks, repairEntryGenuine, usableSnapshot, changedPaths, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, flagFor, fillDelivery, sameInputs, projectCoverage, correctedTasks, freshDecision, whoReviews, TERMINAL_STATES, scopeOf, sameScope, stateOfVerdicts, currentResult as currentResultCore, checkWakeDelay, matchesList, IN_PLACE_MAX, pendingSelection, chooseProof, sameReviewBaseArtifact} from './deliver-core.mjs';
 export {FRESH_OVER_LINES, KNOWN_VERDICTS, recordedCheck, passOfEntries, currentDeliveryReview, deliveryCorrections, dispositionLine, parseDeclaration, draftOutcomes, usableSnapshot, changedPaths, proofCoveredByCheck, chooseProof, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, fillDelivery, projectCoverage, correctedTasks, freshDecision, whoReviews, stateOfVerdicts, checkWakeDelay, matchesList, IN_PLACE_MAX} from './deliver-core.mjs';
 
 const ceilingOf = expected => expected * 4;
@@ -154,7 +155,7 @@ export function repairTasks(repo, name, text = null) {
   const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
   const pinned = activeDisposition(repo, name, ledgerText);
   if (!pinned) return [];
-  return repairTasksFromPlan(pinned, readAt(repo, 'HEAD', planFile(name)) ?? '');
+  return repairTasksFromPlan(pinned, planAt(repo, 'HEAD', name) ?? '');
 }
 // The answered `evidence` entries of a plan's draft ledger, read before they are committed: the loop's own hands file here, and a task the draft says
 // is done is not handed again. A template the planner was given but never filled in has no summary, so it is never read as a result.
@@ -172,7 +173,7 @@ export function pendingTaskList(repo, name, text = null, {extra = [], plan = nul
   let entries = [];
   try { entries = parseLedger(ledgerText).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* the route refuses an unreadable ledger */ }
   const repairs = repairTasks(repo, name, ledgerText), fresh = repairs.length ? repairFreshness(repo, name, {text: ledgerText, extra, plan, tree}) : null;
-  const tasks = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks;
+  const tasks = parsePlan(planAt(repo, 'HEAD', name) ?? '').tasks;
   return pendingSelection({tasks, delivered: done, entries, extra, repairs, fresh});
 }
 // The commit that first added each evidence entry after the correction, read from the ledger's own history: an entry that predates the correction is
@@ -197,11 +198,11 @@ export function repairFreshness(repo, name, {text = null, extra = [], plan = nul
   if (!named.length) return out;
   const es = repairEvidence({text: ledgerText, extra}), added = entriesAddedAfter(repo, name, pinned.commit);
   const head = git(repo, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], {soft: true})?.trim() ?? null;
-  const tasks = parsePlan(plan ?? readAt(repo, tree, planFile(name)) ?? '').tasks, holds = at => at && git(repo, ['merge-base', '--is-ancestor', at[0], at[1]], {soft: true}) !== null;
+  const tasks = parsePlan(plan ?? planAt(repo, tree, name) ?? '').tasks, holds = at => at && git(repo, ['merge-base', '--is-ancestor', at[0], at[1]], {soft: true}) !== null;
   const baseOf = e => { const b = String(hv(e, 'base') ?? '').trim(); return b ? git(repo, ['rev-parse', '--verify', '--quiet', `${b}^{commit}`], {soft: true})?.trim() ?? null : null; };
   // The task's standing terms and the code its entry found: compared with the approved plan and the current candidate, never with arbitrary prose.
   const termsHold = (at, task) => {
-    let then; try { then = parsePlan(readAt(repo, at, planFile(name)) ?? '').tasks.find(t => t.n === task.n); } catch { then = null; }
+    let then; try { then = parsePlan(planAt(repo, at, name) ?? '').tasks.find(t => t.n === task.n); } catch { then = null; }
     return !!then && termsOf(then) === termsOf(task);
   };
   const holdsNow = (at, task) => {
@@ -228,7 +229,7 @@ export function deliveredTasks(repo, name, now = {}) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return new Map(); }
   const latest = new Map(es.map(e => [Number(hv(e, 'task')), e]).filter(([n]) => Number.isInteger(n))), out = new Map();
   if (!latest.size) return out;
-  const tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
+  const tasksAt = ref => parsePlan(planAt(repo, ref, name) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
   const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const [n, e] of latest) {
     if (hv(e, 'outcome') !== 'done') continue;
@@ -422,7 +423,7 @@ function snapshotAt(repo, ref = 'HEAD') {
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
 export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, context = {}, host = null, runId = null, today = null}) {
   const ran = [];
-  const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
+  const plan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
   // The effective check definition and settings come from the trusted default branch, never from the candidate: a change
   // cannot widen or weaken what it is checked against.
@@ -660,7 +661,7 @@ export function reviewReadiness(repo, t, {base = null, held = null, limit = 120,
   if (!rec) return {ready: false, state: 'none', why: `no mechanical check has been made for this code (govkit deliver-check ${name})`};
   if (WAITING.includes(rec.state)) return {ready: false, state: rec.state, runId: rec.id, why: `the delivery check of ${name} is ${rec.state} (run ${rec.id})`};
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
-  const planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null);
+  const planNow = parsePlan(planAt(repo, 'HEAD', name) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null);
   const inputs = checkInputs(repo, {name, base: at, tasks: null, context: {}}), current = currentResult(rec, {inputs, request: scopeOf(project, null, chosen, limit)});
   if (!current) return {ready: false, state: rec.state, runId: rec.id, why: `the last delivery check of ${name} (run ${rec.id}) is not the completed result for this code (govkit deliver-check ${name})`};
   return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(repo, rec, current, {head, inputs})};
@@ -668,7 +669,7 @@ export function reviewReadiness(repo, t, {base = null, held = null, limit = 120,
 
 
 export function needsFresh(repo, {name, es, dc, base}) {
-  const thePlan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), current = checkCurrent(repo, {name, base, dc});
+  const thePlan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), current = checkCurrent(repo, {name, base, dc});
   const wait = WAITING.includes(dc?.state) ? `the delivery check of ${name} is ${dc.state}${dc.runId ? ` (run ${dc.runId})` : ''}` : null;
   let lines = 0, was = null, since = null, moved = 0, over = FRESH_OVER_LINES;
   if (current) {
@@ -682,7 +683,9 @@ export function needsFresh(repo, {name, es, dc, base}) {
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {
-  const own = ownFiles(repo), rows = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, since), codeTree(repo, 'HEAD'), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t')).filter(x => !own || own.has(x[2]));
+  if (since === undefined) { since = name; name = ''; }
+  const excl = name ? [`:(exclude)plans/${name}`] : [':(exclude)plans/*'];
+  const own = ownFiles(repo), rows = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, since), codeTree(repo, 'HEAD'), '--', '.', ...excl]).split('\n').filter(Boolean).map(l => l.split('\t')).filter(x => !own || own.has(x[2]));
   return rows.map(([a, d, f]) => `- ${f}: +${a} -${d}`);
 }
 
@@ -690,7 +693,7 @@ export function filesSince(repo, name, since) {
 // session is told when it ends and woken to collect the result, so no agent supervises it. A host that cannot both notify and
 // wake a session runs the check in the foreground.
 function checkInputs(repo, {name, base, tasks = null, context = {}, snapshot = null}) {
-  const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
+  const plan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const code = snapshot ?? codeId(repo, name, 'HEAD'), checker = context.checker ?? CHECKER, env = context.env ?? {};
   const proj = projectInputs(repo, {name, base, checker, env, snapshot: code});
   const proofs = Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, checker, env, snapshot: code}).id]));
@@ -837,7 +840,7 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   const env = ctx?.env ?? process.env, name = t.name, dir = (() => { try { return draftDir(repo, t, 'open'); } catch { return null; } })();
   // The one pinning of the request and its inputs, shared by every outcome below: what the check would run, what may be adopted,
   // and what a detached child is told to run are the same record.
-  const base = reviewBase(repo, t), planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
+  const base = reviewBase(repo, t), planNow = parsePlan(planAt(repo, 'HEAD', name) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
   const inputs = checkInputs(repo, {name, base, tasks, context: ctx?.verification ?? {}}), scope = scopeOf(project, tasks, chosen, limit);
   const l = paseoFor(env), session = l && l.kind === 'paseo' ? ownSession(l, env)?.id ?? null : null;
   // A running generation whose inputs changed, or that a fresh request supersedes, is invalidated first: its owned tree is stopped

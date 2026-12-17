@@ -21,8 +21,8 @@ import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route, built} from '../govkit/fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn} from '../govkit/flow.mjs';
+import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, CHANGE_PLAN, kitRoot, KIT, NOLAUNCH, route, built} from '../govkit/fixtures.mjs';
+import {openAndPlan, planSimple, passPlanReview, execute, draftsIn} from '../govkit/flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
 // A change delivered up to the delivery review, with `proof` as its Proof line; `level` is the plan's Review line.
@@ -487,6 +487,23 @@ test('ledger-only plan written commit on the simple path keeps the passing proje
   const rerun = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
   assert.notEqual(rerun.inputs.project, before.inputs.project);
   assert.equal(read(trace).trim().split('\n').length, 2, 'the project check ran again');
+}));
+
+test('change.md: editing # Delivery on the simple path keeps reviewBase unchanged; editing # Plan invalidates it', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {format: 'change.md', plan: CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: small\nOpenness: low: clear\nReach: low: one file\n', SIMPLE())}), first = reviewedPlan(wt, T).commit;
+  const itemsTrailer = /^Govkit-Items: .*$/m.exec(git(wt, 'log', '-1', '--format=%B', first))[0];
+  const planWritten = `planning: plan written (plan p1)\n\nGovkit-Action: planning\nGovkit-Route: plan written\nGovkit-Target: plan p1\nGovkit-To: execute\nGovkit-Session: s1\n${itemsTrailer}\n`;
+  const changePath = join(wt, 'plans/p1/change.md');
+  writeFileSync(changePath, read(changePath).trimEnd() + '\n\n# Delivery\n\n## Diff summary\n- `search.txt`\n');
+  git(wt, 'add', 'plans/p1/change.md');
+  git(wt, 'commit', '-q', '-m', planWritten);
+  assert.notEqual(git(wt, 'rev-parse', 'HEAD').trim(), first);
+  assert.equal(reviewBase(wt, T), first, '# Delivery edit does not invalidate reviewBase');
+  writeFileSync(changePath, read(changePath).replace('- sync.', '- sync, later.'));
+  git(wt, 'add', 'plans/p1/change.md');
+  git(wt, 'commit', '-q', '-m', planWritten);
+  const changed = git(wt, 'rev-parse', 'HEAD').trim();
+  assert.equal(reviewBase(wt, T), changed, 'editing # Plan moves reviewBase');
 }));
 
 test('backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check', () => inRepo(repo => {

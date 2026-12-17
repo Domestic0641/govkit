@@ -6,7 +6,8 @@
 import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync, readdirSync, existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {join, dirname} from 'node:path';
-import {HAND, planFile, planLedger} from './paths.mjs';
+import {HAND, planLedger} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand} from './hand.mjs';
@@ -86,14 +87,15 @@ export const loopQueue = (repo, name) => loopTasks(repo, name);
 // checks the boundary and evidence (and the kit text limits when kit text is touched here), observation accepts the returned evidence. Only after
 // it passes is the one settled evidence entry filed, and the planner is woken once, at finish or stop.
 export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, wait = DEFAULT_LIMITS.wait, clock = () => Date.now()} = {}) {
+  const planAtHead = () => resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name)?.text ?? '';
   const planNow = () => {
-    try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return null; }
+    try { return parsePlan(planAtHead()); } catch { return null; }
   };
   // The one queue the ordinary start reads too (`loopTasks`), so `loop start` and this process never see a different set of tasks.
   const tasks = () => (planNow() ? loopTasks(repo, name) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
   const authorized = () => authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence(repo, name), tasks: planNow()?.tasks ?? []});
-  const taskOf = n => { try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; } };
+  const taskOf = n => { try { return parsePlan(planAtHead()).tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; } };
   const verifyOf = rec => { const t = rec.verify ? null : taskOf(rec.n); return rec.verify ?? (t ? assignmentOf(t, {actions: t.actions}).verify : 'command'); };
   const l = ctx?.launcher ?? null, me = l ? ownSession(l, ctx?.env ?? process.env)?.id ?? null : null;
   return {

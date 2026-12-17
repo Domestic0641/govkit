@@ -15,7 +15,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built, toMeaning} from '../govkit/fixtures.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built, toMeaning, planPath, CHANGE_PLAN} from '../govkit/fixtures.mjs';
 import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview, seededIntent} from '../govkit/flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -117,11 +117,11 @@ function buildReviewFirstRevised(repo) {
   draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'});
   writeItem(join(draftsIn(wt), 'item.alpha.md'), itemBody().replace('A word finds a note', 'A revised word finds a note').replace('- It works.\n\n## Why this is the least', '- The revised search works.\n\n## Why this is the least'));
   openPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-  const plan = PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file')
+  const plan = PLAN().replace(/^Review: .*\nWhy: .*\n*/m, '')
     .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: described · used by: readers\n- `new: search.txt`: search file · used by: readers\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered')
     .replaceAll('Where: here', 'Where: a worker')
     .replace('A word finds a note', 'A revised word finds a note');
-  writeFileSync(join(draftsIn(wt), 'plan.md'), plan);
+  writeFileSync(planPath(draftsIn(wt)), CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file\n', plan));
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
   start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
   const review = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md');
@@ -488,8 +488,8 @@ test('done in place: the yes makes the branch and folder with no planner and nam
   const out = closeInPlace(wt).output;
   assert.match(out, /^merged: [0-9a-f]+ into main/);
   assert.equal(git(repo, 'show', 'main:README.md'), 'hello\nEDITED\n');
-  const plan = git(repo, 'show', 'main:plans/p1/plan.md');
-  assert.match(plan, /^Items: alpha\nRisk: low: .*\nOpenness: low: .*\nReach: low: .*\nPath: in place: `grep -q EDITED README\.md`\n/m);
+  const plan = git(repo, 'show', 'main:plans/p1/change.md');
+  assert.match(plan, /Items: alpha[\s\S]*Risk: low: .*\nOpenness: low: .*\nReach: low: .*\nPath: in place: `grep -q EDITED README\.md`\n/m);
   assert.match(plan, /- `README\.md`/);
   const es = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries;
   assert.deepEqual(es.map(e => hv(e, 'kind')), ['approval', 'completion']);
@@ -682,3 +682,54 @@ Notes are kept in a file.
     assert.doesNotMatch(c.body, /observed:/i);
   });
 });
+
+test('progressive change.md completion: restart, accepted --check, changed-# Delivery refusal, unchanged acceptance, and command-filled Follow-ups raised', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = toCompletion(repo, {
+    format: 'change.md',
+    plan: CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Purpose\n- Search notes by word.\n', PLAN('p1', ['alpha']).replace('| proof |', '| owner |')),
+  });
+  // File a follow-up seen in p1 and settle it open so completion records it in Follow-ups raised.
+  const fuOut = addFollowUp(ctx(wt), {for: 'notes', summary: 'Index note titles too', seenIn: 'p1', owner: 'yes, track it', why: 'faster title lookup', seen: 'in delivery review', approach: 'none', notChecked: 'none'}).output;
+  const fuId = /^follow-up: (\S+)/m.exec(fuOut)[1];
+  // Simulate restart: fresh ctx calls start completion and accepted --check.
+  readyCompletion(wt, 'p1', ctx(wt));
+  const checkOut = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+  assert.match(checkOut, /### What the agent proved/);
+  assert.match(checkOut, /### Human acceptance/);
+  assert.match(checkOut, /### Follow-ups raised/);
+  assert.match(checkOut, new RegExp(fuId));
+  // Fill owner-confirmed scenario and edit # Delivery after --check -> refused with changed-since-check naming # Delivery.
+  const draftFile = join(draftsIn(wt), 'plan-ledger.completion.md');
+  writeFileSync(draftFile, read(draftFile).replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, '## Scenarios\n- alpha · Notes can be searched · 1 (A word finds a note): observed: the owner saw milk returned\n'));
+  const changeFile = join(wt, 'plans/p1/change.md');
+  writeFileSync(changeFile, read(changeFile).replace('## Diff summary', '## Diff summary\n- extra note'));
+  git(wt, 'add', 'plans/p1/change.md'); git(wt, 'commit', '-q', '-m', 'edit # Delivery after check');
+  throwsWith(() => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', owner: 'yes, accept [to: extra gloss]'}), /^changed-since-check \(stop\): # Delivery changed since the check/);
+  // Re-check, then accept with verbatim owner words (no [to: ...]).
+  route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true});
+  const mergedOut = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', owner: 'yes, accept [to: extra gloss]'}).output;
+  assert.match(mergedOut, /^merged: /);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.equal(hv(c, 'authority'), 'yes, accept');
+  assert.ok(hv(c, 'checked') && hv(c, 'checked') !== 'not checked');
+  assert.ok(hv(c, 'recorded'));
+  assert.match(c.body, /## Approved\nartifact: plans\/p1\/change\.md\ndelivery: sha256:[0-9a-f]{64}\nitems: alpha\n/);
+  assert.match(c.body, /## Shown to the owner\n### Diff summary/);
+  assert.match(c.body, new RegExp(`## Follow-ups raised\\n- ${fuId} · `));
+}));
+
+test('progressive change.md simple completion: merges without a new stop and records checked, recorded, Approved, Shown to the owner, and Follow-ups raised', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {format: 'change.md', plan: CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: small\nOpenness: low: clear\nReach: low: one file\n', SIMPLE())});
+  execute(wt, 'p1', undefined, 'no', 'w1 · test');
+  passDeliveryReview(wt);
+  start(ctx(wt), {action: 'completion', name: 'p1'});
+  const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}).output;
+  assert.match(out, /^merged: /);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.ok(hv(c, 'checked') && hv(c, 'checked') !== 'not checked');
+  assert.ok(hv(c, 'recorded'));
+  assert.match(c.body, /## Approved\nitems: alpha\nintent: sha256:[0-9a-f]{64}\n/);
+  assert.match(c.body, /## Shown to the owner\nnone: simple work merged on the owner's earlier yes; nobody was asked at completion\./);
+  assert.match(c.body, /## Follow-ups raised\nnone\n/);
+}));

@@ -13,6 +13,7 @@ import {draft} from '../../govkit/bin/lib/items.mjs';
 import {scenarioRows} from '../../govkit/bin/lib/plan-state.mjs';
 import {recordNew, recordSubmit, kindOfFile} from '../../govkit/bin/lib/record-cmd.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
+import {assembleChange} from '../../govkit/bin/lib/change-artifact.mjs';
 
 export const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = join(kitRoot, 'bin', 'govkit.mjs');
 // No test starts a session, and none reads the owner's own host file of model choices: the host folder is a scratch path that is never made.
@@ -364,9 +365,24 @@ Proof: \`test -f search.txt\` shows the file
 Where: here
 `;
 
+// Progressive artifacts use the same plan body as legacy fixtures, without its top-level heading.
+export const CHANGE_INTENT = (intent = 'A sample intent.') => assembleChange({intent});
+export const CHANGE_PLAN = (name = 'p1', items = ['alpha'], intent = 'A sample intent.', plan = PLAN(name, items)) =>
+  assembleChange({intent, plan: plan.replace(/^# Plan:[^\n]*\n+/, '')});
+export const CHANGE_DELIVERY = (name = 'p1', items = ['alpha'], intent = 'A sample intent.', plan = PLAN(name, items), delivery = 'Delivered.') =>
+  assembleChange({intent, plan: plan.replace(/^# Plan:[^\n]*\n+/, ''), delivery});
+// Prefer the existing draft; callers can explicitly name either format for a new draft.
+export function planPath(dir, format) {
+  if (format !== undefined && !['change.md', 'plan.md'].includes(format)) throw new Error(`unknown plan format: ${format}`);
+  if (format) return join(dir, format);
+  const change = join(dir, 'change.md'), legacy = join(dir, 'plan.md');
+  if (existsSync(change) && existsSync(legacy)) throw new Error(`both change and legacy drafts exist in ${dir}`);
+  return existsSync(change) ? change : legacy;
+}
+
 // The plan drafted in the drafts folder and checked, as the card has it. `plan` is the plan draft's text (the template's when none is given: its
 // check cannot pass; then the check is recorded by hand, for the Meaning as it stands). Returns the drafts folder.
-export function draftChecked(c, {name = 'p1', items = 'alpha', plan} = {}) {
+export function draftChecked(c, {name = 'p1', items = 'alpha', plan, format} = {}) {
   const t = targetOf(name), stage = stageOf(c.repo, t);
   if (stage === 'intent') {
     const ratings = phaseOneRatingsOf(readStart(draftDir(c.repo, t, stage)));
@@ -374,18 +390,18 @@ export function draftChecked(c, {name = 'p1', items = 'alpha', plan} = {}) {
     if (missing.length) rateStartingItems(c, name, missing.flatMap(f => [f, 'low']));
   }
   draftPlan(c, {name, items});
-  const dir = join(c.repo, '.govkit', 'drafts', `plan-${name}`), file = join(dir, 'plan.md');
+  const dir = join(c.repo, '.govkit', 'drafts', `plan-${name}`), file = planPath(dir, format);
   if (plan !== undefined) writeFileSync(file, plan);
   try { route({...c, afterWorktree: undefined, afterDrafts: undefined}, {action: 'planning', name, route: 'plan written', check: true}); }
   catch (e) { if (!(e instanceof Refusal)) throw e; }   // a refused check stores nothing
   if (!JSON.parse(read(join(dir, '.start.json'))).check)
-    updateStart(dir, cur => ({...cur, check: {group: 'plan written', at: new Date().toISOString(), drafts: {[`plans/${name}/plan.md (Meaning)`]: sha1(approvedOf(read(file)) ?? '')}}}));
+    updateStart(dir, cur => ({...cur, check: {group: 'plan written', at: new Date().toISOString(), drafts: {[`plans/${name}/${file.split('/').pop()} (Meaning)`]: sha1(approvedOf(read(file)) ?? '')}}}));
   return dir;
 }
 // The owner's yes to the Meaning: the plan drafted and checked, then the change opened on the owner's words. Returns what `open` returns;
 // a test's own seams go in `c`.
-export function openChange(c, {name = 'p1', items = 'alpha', plan, approved = 'yes, as shown'} = {}) {
-  draftChecked(c, {name, items, plan});
+export function openChange(c, {name = 'p1', items = 'alpha', plan, format, approved = 'yes, as shown'} = {}) {
+  draftChecked(c, {name, items, plan, format});
   return open(c, {name, items, approved});
 }
 // Work beyond simple taken to the meaning stage: the item alpha approved with `intent approved and planning`, which makes the change's place

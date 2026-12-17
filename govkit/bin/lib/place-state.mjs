@@ -7,9 +7,10 @@ import {renderCard, templateOf} from './render.mjs';
 import {parseLedger} from './records-core.mjs';
 import {newEntry, entryDef, dueText, sharedGuidance} from './records.mjs';
 import {inCommand, git, readAt, listAt, worktreesOf, commitOf, inspectCallerOrigin, decideIntakeCaller, readsChanged} from './git-store.mjs';
-import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir, planFile, itemFile, purposeFile, requirementsFile} from './paths.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir, changeFile, itemFile, purposeFile, requirementsFile} from './paths.mjs';
+import {resolveModels} from './models.mjs';
 import {parsePlan, follows, phaseOneRatingsOf, approvedOf, realizableNames, meaningDraft, scenariosOf, criteriaOf, baselineProblems, FACTORS, inPlaceEligible} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, defaultPair, worktreeOf, projectItems, readItem, staleOf, shortRef, kitTextOf, capabilityNames, baselineOfItems} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, defaultPair, worktreeOf, projectItems, readItem, staleOf, shortRef, kitTextOf, capabilityNames, baselineOfItems, resolveDraftIn, resolveWorktreePath} from './inputs.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {hv, collapse, setHeader, firstLine} from './target-core.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, shortOf, hasBranch, branchOf, pendingCommit, ensureExcluded, changeFolder} from './target.mjs';
@@ -163,7 +164,7 @@ export const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() 
 export function readyToPlan(ctx, t, wanted) {
   const {repo, kitRoot} = ctx, stage = stageOf(repo, t), branch = CHANGE_PREFIX + t.name;
   // An open change that already has its plan has it in the checkout that runs the call or on its branch: neither place is drafted again.
-  if (stage === 'open' && (existsSync(join(repo, planFile(t.name))) || listAt(repo, branch, `plans/${t.name}`).length)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  if (stage === 'open' && (resolveWorktreePath(repo, t.name) || listAt(repo, branch, `plans/${t.name}`).length)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   // An open change with no plan file is drafted only in its own checkout; from another one the branch it cannot reach is the answer.
   if (stage === 'open' && branchOf(repo) !== branch) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
@@ -193,26 +194,62 @@ export function readyToPlan(ctx, t, wanted) {
   return {ref, branch, wt, dir, started, intent, view, stage};
 }
 
+const replaceSectionBody = (text, heading, body) => !body ? text : text.replace(new RegExp(`(^## ${heading}\\n(?:> [^\\n]*\\n)*)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (_, head) => `${head}${body.trim()}\n`);
+
+function intentDraft(template, {ids, parsed, asked, modelsLine}) {
+  const linesOf = field => ids.flatMap(id => String(parsed[id]?.[field] ?? '').split('\n').map(l => l.trimEnd()).filter(Boolean));
+  const bulletsOf = field => {
+    const ls = linesOf(field);
+    return ls.length ? ls.map(l => l.startsWith('- ') ? l : `- ${l}`).join('\n') : '';
+  };
+  const purpose = ids.map(id => {
+    const it = parsed[id], caps = (it?.capabilities ?? []).map(c => c.name).join(', ');
+    const why = collapse(it?.why || it?.title || id);
+    return `- ${caps ? `${caps}: ` : ''}${why}`;
+  }).join('\n');
+  const deltas = ids.flatMap(id => (parsed[id]?.capabilities ?? []).flatMap(c => c.noChange
+    ? [`- ${c.name}: No requirement changes: ${c.why}`]
+    : c.ops.map(op => `- ${c.name}: ${op.op} ${op.name}${op.n ? ` (R${op.n})` : ''} (${op.scenarios.length} scenario${op.scenarios.length === 1 ? '' : 's'})`))).join('\n');
+  const deps = ids.flatMap(id => parsed[id]?.dependsNone ? [] : String(parsed[id]?.dependsText ?? '').split('\n').map(l => l.trim()).filter(l => l && !/^none$/i.test(l)));
+  const followUps = ids.flatMap(id => String(parsed[id]?.followUps ?? '').split('\n').map(l => l.trim()).filter(l => l && !/^none$/i.test(l)));
+  let out = String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`);
+  if (asked) out = FACTORS.reduce((s, f) => s.replace(new RegExp(`^${f[0].toUpperCase()}${f.slice(1)}: <.*$`, 'm'), () => `${f[0].toUpperCase()}${f.slice(1)}: ${asked[f].rating} (first guess): ${asked[f].reason}`), out);
+  if (modelsLine) out = out.replace(/^Models:.*$/m, () => `Models: ${modelsLine}`);
+  out = replaceSectionBody(out, 'Purpose', purpose);
+  out = replaceSectionBody(out, 'What changes', bulletsOf('whatChanges'));
+  out = replaceSectionBody(out, 'Definition of Done', bulletsOf('see'));
+  out = replaceSectionBody(out, 'Not included', bulletsOf('notIncluded'));
+  if (deps.length) out = replaceSectionBody(out, 'Depends on', deps.map(l => l.startsWith('- ') ? l : `- ${l}`).join('\n'));
+  if (deltas) out = replaceSectionBody(out, 'Capability deltas', deltas);
+  out = replaceSectionBody(out, 'Actions that need a yes', '- none: none known at intent');
+  if (followUps.length) out = replaceSectionBody(out, 'Follow-ups taken up', followUps.map(l => l.startsWith('- ') ? l : `- ${l}`).join('\n'));
+  return out;
+}
+
 export const draftPlan = (...a) => inCommand(() => draftPlanRun(...a));
 function draftPlanRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, t = targetOf(opts.name, NOTHING_WRITTEN), wanted = itemsOf(opts);
-  const {ref, dir, started, intent, view, stage} = readyToPlan(ctx, t, wanted), path = join(dir, 'plan.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
-  draftPlanRefusal({t, path, exists: existsSync(path), stage, rated: rated(started)});
+  const {ref, dir, started, intent, view, stage} = readyToPlan(ctx, t, wanted), path = join(dir, 'change.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
+  draftPlanRefusal({t, path, exists: Boolean(resolveDraftIn(dir, t.name)), stage, rated: rated(started)});
   const records = Object.fromEntries(wanted.map(id => [id, intent.overlay[id] ?? view.all[id]]).filter(([, it]) => it));
   const parsed = Object.fromEntries(wanted.map(id => [id, records[id]?.parsed]).filter(([, p]) => p));
   const baseline = baselineOfItems(repo, records), authored = criteriaOf(parsed, wanted, baseline).filter(c => c.authored), missingBaseline = baselineProblems(parsed, wanted, baseline);
   const bases = wanted.map(id => `${id} at ${records[id]?.base && records[id].base !== 'none' ? shortRef(repo, records[id].base) : 'no recorded base'}`).join(', ');
   const locator = `Complete criteria: the item texts and the requirements at each recorded base (${bases}); ${missingBaseline.length ? `the baseline is missing, so ${missingBaseline[0].replace(/^How each scenario is shown: /, '')}` : 'only added, changed and removed scenarios are listed above, and the inputs list every criterion.'}`;
-  const asked = rated(started) ? phaseOneRatingsOf(started) : null, withRatings = md => asked ? FACTORS.reduce((s, f) => s.replace(new RegExp(`^${f[0].toUpperCase()}${f.slice(1)}: <.*$`, 'm'), () => `${f[0].toUpperCase()}${f.slice(1)}: ${asked[f].rating} (first guess): ${asked[f].reason}`), md) : md;
-  const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating, kitText: kitTextOf(repo)}).holds : null, meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds);
+  const asked = rated(started) ? phaseOneRatingsOf(started) : null;
+  const modelsLine = asked ? Object.entries(resolveModels({kitRoot, repo, env: env ?? {}, ratings: asked})).map(([role, r]) => `${role}=${r.profile ?? r.model}`).join(', ') : '';
+  const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating, kitText: kitTextOf(repo)}).holds : null;
+  const intentBody = intentDraft(templateOf(kitRoot, 'plan', 'intent'), {ids: wanted, parsed, asked, modelsLine});
+  const meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds)
+    .replace(/^\|.*<scenario>.*\|[ \t]*$/m, '| <item id> | <requirement name> | <scenario name> | <what the owner will see> |  |');
   // The tasks part holds the blocks its template makes due, by the conditions the template carries.
   const simpleWork = lookFollows(asked)?.path === 'simple', tasksTemplate = ((x) => simpleWork ? x.replace(/^Where: <.*>$/m, 'Where: a worker') : x)(dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds));
   const shared = sharedGuidance([]).map(l => `> ${l}`).join('\n');
-  const text = `# Plan: ${t.name}\n\n${shared}\n${withRatings(meaningDraft(meaningTemplate, wanted, authored, {locator}))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
+  const text = `${intentBody.trimEnd()}\n\n${shared}\n${meaningDraft(meaningTemplate, wanted, authored, {locator}).trimEnd()}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`).trimEnd()}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);
   writeFileSync(approvalPath, approval);
-  updateStart(dir, cur => { const o = cur ?? started; return {...o, items: wanted, drafts: {...(o.drafts ?? {}), 'plan.md': {path, sha1: sha1(text)}, 'plan-ledger.approval.md': {path: approvalPath, sha1: sha1(approval)}}}; });
+  updateStart(dir, cur => { const o = cur ?? started; return {...o, items: wanted, drafts: {...(o.drafts ?? {}), 'change.md': {path, sha1: sha1(text)}, 'plan-ledger.approval.md': {path: approvalPath, sha1: sha1(approval)}}}; });
   const enteringPhaseTwo = stage === 'intent' && !started.items?.length && !canStartPlanner(ctx.launcher) && wanted.every(id => !(id in intent.overlay));
   const card = enteringPhaseTwo ? `\n${phaseCard(load(kitRoot), kitRoot, {phase: 2, way: lookFollows(asked).way})}` : '';
   return {output: `draft: ${path}\nitems: ${wanted.join(', ')}\n${stageOf(repo, t) === 'meaning' ? `The plan's Meaning is written here, in the change's folder; nothing is committed on ${CHANGE_PREFIX}${t.name} until the owner says yes.` : "The plan's Meaning is written here; no branch or worktree exists until the owner says yes."} Check it: govkit route planning ${t.name} "plan written" --check\n${card}`, path};

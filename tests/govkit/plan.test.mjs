@@ -8,13 +8,21 @@ import {ratingReasons} from '../../govkit/bin/lib/level.mjs';
 import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/records.mjs';
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {composePhaseOneOrdering} from '../../govkit/bin/lib/items.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
 import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planWarnings, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
-const PH_PLAN = placeholdersOf(read('plan.md'));
+const PH_PLAN = placeholdersOf(read('change.md'));
 const PH_ITEMS = placeholdersOf(read('items.md'));
+const changeTplParts = () => {
+  const raw = read('change.md'), block = kind => {
+    const at = raw.indexOf(`## Entry kind: ${kind}`), start = raw.indexOf('```\n', at) + 4, end = raw.indexOf('\n```', start);
+    return raw.slice(start, end);
+  };
+  return {intent: block('intent'), meaning: block('meaning'), tasks: block('tasks'), delivery: block('delivery')};
+};
 
 const REQS = `# notes
 
@@ -556,9 +564,9 @@ const PLAN_CASES = [
   ['a missing Review line', [NEW + '\n', ''], /"Review" is missing or empty/],
   ['a placeholder in the Meaning', ['- syncing.', '- <what this change will not do>'], /"Not included" still holds/],
   ['a placeholder over a line break', ['- syncing.', '- <what this change\n  will not do>'], /"Not included" still holds/],
-  ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
-  ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
-  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is small enough to do in the planning session>\n\n### 2.'], /task 1 still holds the placeholder/],
+  ['a placeholder in Tests', ['Search · a missing file', '<behaviour>'], /Tests still holds/],
+  ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <file>'], /Documentation still holds/],
+  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why>\n\n### 2.'], /task 1 still holds the placeholder/],
   ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
   ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
   ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x | proof |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
@@ -683,13 +691,14 @@ test('the raw item template parses without throwing and reports placeholders', (
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
   const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
-  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: <name>', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections.slice(0, 8), ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Priority', 'Capability: <name>', 'Follow-ups taken up']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
 });
 test('the raw plan template parses without throwing and checkPlan reports its placeholders', () => {
-  const p = parsePlan(read('plan.md').slice(read('plan.md').indexOf('Items: <item id>')));
+  const {intent, meaning, tasks} = changeTplParts();
+  const p = parsePlan(`${intent}\n\n${meaning}\n\n${tasks}`);
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -698,8 +707,10 @@ test('the raw plan template parses without throwing and checkPlan reports its pl
   }
 });
 test('meaningDraft: the Items line and one row for each scenario, the last two cells left as the template has them', () => {
-  const tpl = read('plan.md'), meaning = tpl.slice(tpl.indexOf('Items: <item id>'), tpl.indexOf('```', tpl.indexOf('Items: <item id>')));
-  const out = meaningDraft(meaning, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
+  const {intent, meaning} = changeTplParts();
+  const tpl = `${intent.slice(intent.indexOf('Items: <item id>'))}\n\n${meaning}`
+    .replace(/^\|.*<scenario>.*\|[ \t]*$/m, '| <item id> | <requirement name> | <scenario name> | <what the owner will see> |  |');
+  const out = meaningDraft(tpl, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
   assert.ok(out.startsWith('Items: item-a, item-b\n'));
   assert.ok(out.includes('| item-a | Notes can be searched | A word finds a note | <what the owner will see> |  |\n| item-a | Notes can be searched | No note matches | <what the owner will see> |  |'));
   assert.ok(!out.includes('<scenario name>'));
@@ -788,7 +799,8 @@ test('revisedShown renders only changed protected sections and names the unchang
   assert.ok(!shown.includes('- Notes can be searched with `find`.\n'));
   assert.ok(!shown.includes('- Reading the file by hand'), 'an unchanged section is not reprinted');
   assert.ok(!shown.includes('- syncing.'), 'an unchanged section is not reprinted');
-  assert.ok(shown.includes('Unchanged protected sections:') && shown.includes('What changes where') && shown.includes('Not included'));
+  assert.ok(shown.includes('Unchanged protected sections:') && shown.includes('Simpler alternatives considered') && shown.includes('Not included'));
+  assert.ok(!shown.includes('What changes where'), 'What changes where stays below the line');
   assert.ok(!shown.includes('Parts affected') && !shown.includes('Kit text proof'), 'implementation listings are not part of the delta');
 });
 test('revisedShown includes changed owner decisions, changed restricted actions and kit-size growth', () => {
@@ -826,7 +838,7 @@ test('intentShown numbers the items and names what each depends on; a new capabi
 test('planShown and meaningOf: what the owner is put, and the span the approval covers', () => {
   const p = parsePlan(PLAN), shown = planShown(p);
   assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Review:'));
-  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: by a fresh reviewer, who tests each risk and assumption it states. Why: a sample plan, reviewed in the test's own context"));
+  assert.ok(!shown.includes('### What changes where') && shown.includes("\nHow it is reviewed: by a fresh reviewer, who tests each risk and assumption it states. Why: a sample plan, reviewed in the test's own context"));
   assert.ok(shown.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && shown.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small (checked: read the sample)') && shown.includes('### Not included\n\n- syncing.') && shown.indexOf('### Simpler') < shown.indexOf('### Not included') && shown.indexOf('### Not included') < shown.indexOf('### Risks') && shown.indexOf('### Risks') < shown.indexOf('How it is reviewed'));
   assert.ok(shown.endsWith(`### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built.\n- ${ACTIONS_ONLY}\n\n${CHOICE_BEYOND}`), shown);
   assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
@@ -907,7 +919,7 @@ test('the approved Meaning leaves out the rating and Path lines, with their inde
   assert.ok(withoutLevel(other).includes('Items: item-a, item-b\n\n## Executive summary'));
 });
 test('the raw plan template holds the three rating lines and no Review or Why line', () => {
-  const t = read('plan.md'), m = t.slice(t.indexOf('Items: <item id>'));
+  const {intent, meaning} = changeTplParts(), m = `${intent}\n\n${meaning}`;
   assert.ok(/^Risk: <[^\n]*\nOpenness: <[^\n]*\nReach: <[^\n]*\n/m.test(m) && !/^(Review|Why):/m.test(m.slice(0, m.indexOf('## Executive summary'))));
 });
 test('follows: the path, the plan review and its level, research, the delivery check, the After your yes line and the conditions, for all 27 ratings', () => {
@@ -1089,7 +1101,7 @@ test('checkPlan: the blocks of the tasks part that are due are read from the tem
   const dir = mkdtempSync(join(tmpdir(), 'kit-'));
   try {
     for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(KIT, d), join(dir, d), {recursive: true});
-    const f = join(dir, 'records', 'plan.md'), t = readFileSync(f, 'utf8');
+    const f = join(dir, 'records', 'change.md'), t = readFileSync(f, 'utf8');
     assert.ok(t.includes('### Tests\n> When: beyond\n'));
     writeFileSync(f, t.replace('### Tests\n> When: beyond\n', '### Tests\n').replace('### Documentation\n> When: beyond\n', '### Documentation\n> When: simple\n'));
     assert.deepEqual(dueBlocksOf(dir, bare).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests', 'Documentation'], 'a block with no condition and one due for simple work are both asked of a simple plan');
@@ -1184,7 +1196,7 @@ test('kit text proof: a plan drafted where the project keeps a size list holds t
   const kept = draftedIn(true), none = draftedIn(false);
   assert.match(kept, /^## Kit text proof\n/m);
   assert.match(kept, /\| File \| Change \| Sentence \| Place \| Why \|/);
-  assert.ok(kept.indexOf('## What changes where') < kept.indexOf('## Kit text proof') && kept.indexOf('## Kit text proof') < kept.indexOf('## Simpler alternatives considered'));
+  assert.ok(kept.indexOf('## What changes where') < kept.indexOf('## Kit text proof') && kept.indexOf('## Kit text proof') < kept.indexOf('## Research relied on'));
   assert.doesNotMatch(none, /Kit text proof/);
 });
 test('kit text proof: the sections due for a plan hold it only when the flag is given, and a plan with no flag is not asked for it', () => {
@@ -1392,19 +1404,19 @@ test('atomic boundary correction: a file step is refused when the Write list is 
 });
 
 test('atomic rendered task: the plan template the planner fills yields the declared fields through the real parser', () => {
-  const record = read('plan.md'), at = record.indexOf('### <n>. <task>'), end = record.indexOf('```', at);
+  const record = read('change.md'), at = record.indexOf('### <n>. <task>'), end = record.indexOf('```', at);
   const template = record.slice(at, end).split('\n').filter(l => !/^> /.test(l)).join('\n'), n = '1';
   const filled = template
     .replace(/### <n>\. <task>/, `### ${n}. Add search`)
-    .replace('Realizes: <the names of the requirements it realizes, separated by semicolons>', 'Realizes: Notes can be searched')
+    .replace(/^Realizes: <[^\n]*$/m, 'Realizes: Notes can be searched')
     .replace(/^Write: <[^\n]*$/m, 'Write: `govkit/bin/lib/plan.mjs`')
     .replace(/^Read: <[^\n]*$/m, 'Read: `README.md`')
     .replace(/^Verify: <[^\n]*$/m, 'Verify: observation')
-    .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists')
-    .replace(/- <n>\.2 \(no file\): <what becomes true>/, '- 1.2 (no file): the command is tried by hand')
-    .replace('Proof: <one named test or one short check, and its expected result>', 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
-    .replace('Where: <a worker, or here: why it is small enough to do in the planning session>', 'Where: a worker')
-    .replace('Profile: <optional: a profile, and why this task is on it>', 'Profile: executor: the parser needs care');
+    .replace(/^Actions: <[^\n]*$/m, 'Actions: none')
+    .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand')
+    .replace(/^Proof: <[^\n]*$/m, 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
+    .replace(/^Where: <[^\n]*$/m, 'Where: a worker')
+    .replace(/^Profile: <[^\n]*$/m, 'Profile: executor: the parser needs care');
   const t = parsePlan(`# Plan: p\n\nItems: item-a\n\n## Tasks\n\n${filled}\n`).tasks[0];
   assert.equal(t.title, 'Add search');
   assert.deepEqual((t.write ?? []).map(w => w.path), ['govkit/bin/lib/plan.mjs'], 'the template the planner fills has a Write line the parser finds');
@@ -1689,4 +1701,125 @@ test('checkPlan: Profile: strong-executor without a reason is refused', () => {
   const plan = parsePlan(unifiedPlan({profile: 'strong-executor'}));
   const problems = checkPlan(plan, planCtx()).filter(m => /^task 1:/.test(m));
   assert.ok(problems.some(m => /Profile line gives no reason/.test(m)), `expected no-reason refusal, got: ${problems.join('; ')}`);
+});
+
+test('parsePlan: progressive change.md parses # Intent, # Plan, ## Execution exceptions, # Delivery, and task fields', () => {
+  const changeText = `# Intent
+Items: item-a
+
+## Purpose
+- owner-approvals: consolidate active drafts into one artifact.
+
+## Ratings & models
+Risk: middle: touches approval plumbing
+Openness: low: clear design
+Reach: middle: several modules
+Models: planner=medium.planner, executor=executor
+
+## What changes
+- One progressive change.md replaces separate drafts.
+
+## Definition of Done
+- Running check prints above-the-line ask only.
+
+## Not included
+- Legacy migration script.
+
+## Depends on
+- none
+
+# Plan
+
+## Executive summary
+- Build one progressive change artifact.
+
+## Simpler alternatives considered
+- Keep separate files: causes drift.
+
+## Risks and assumptions
+- Assumes: legacy plans remain readable (checked: unit tests)
+
+## Execution exceptions
+- task 1: medium.planner — final owner-facing ask wording
+
+## Actions that need a yes
+- none: branch-only work
+
+## Not included
+- Legacy migration script.
+
+## Parts affected
+- \`govkit/bin/lib/plan.mjs\`: parser · used by: action.mjs
+- Evidence read: none bears on this work
+
+## Tasks
+
+### Tests
+- Parser · regression · unit test · task 1
+
+### Documentation
+- none, because internal parser only.
+
+### 1. Extend parser
+Realizes: Notes can be searched
+Write: \`govkit/bin/lib/plan.mjs\`
+Read: none
+Verify: command
+Actions: none
+- 1.1 \`govkit/bin/lib/plan.mjs\`: parse change.md sections
+Proof: \`node --test tests/govkit/plan.test.mjs\` passes
+Where: a worker
+Profile: medium.planner: final wording
+
+# Delivery
+
+## Diff summary
+- Extended parser for change.md.
+
+## What the agent proved
+- Real run: \`node --test tests/govkit/plan.test.mjs\` passed.
+
+## Human acceptance
+1. Inspect ask output — only above-the-line content appears.
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merges to main.
+`;
+  const p = parsePlan(changeText);
+  assert.equal(p.format, 'change');
+  assert.deepEqual(p.items, ['item-a']);
+  assert.match(p.intent.purpose, /owner-approvals/);
+  assert.match(p.intent.definitionOfDone, /above-the-line/);
+  assert.equal(p.intent.models, 'planner=medium.planner, executor=executor');
+  assert.equal(p.ratings.risk.rating, 'middle');
+  assert.equal(p.executionExceptions.none, false);
+  assert.deepEqual(p.executionExceptions.bullets, ['task 1: medium.planner — final owner-facing ask wording']);
+  assert.equal(p.tasks.length, 1);
+  assert.equal(p.tasks[0].verify, 'command');
+  assert.equal(p.tasks[0].where, 'a worker');
+  assert.deepEqual(p.tasks[0].profile, {name: 'medium.planner', reason: 'final wording'});
+  assert.equal(p.delivery.present, true);
+  assert.match(p.delivery.proved, /Real run/);
+  assert.match(p.delivery.humanAcceptance, /1\. Inspect ask output/);
+});
+
+test('parseItem parses optional ## Priority and composePhaseOneOrdering orders mechanically by priority, dependency, and ID', () => {
+  const high = parseItem(ITEM_A.replace('## Depends on\nnone', '## Depends on\nnone\n\n## Priority\nhigh'));
+  assert.equal(high.priority, 'high');
+  const items = {
+    'item-c': {dependsOn: [], priority: 'high', title: 'High priority'},
+    'item-b': {dependsOn: ['item-a'], priority: 'urgent', title: 'Blocked urgent'},
+    'item-a': {dependsOn: [], priority: '', title: 'Unset priority dep'},
+    'item-d': {dependsOn: [], priority: '', title: 'Unset priority tie-break'},
+  };
+  const composed = composePhaseOneOrdering(items, {delivered: [], inProgress: {}});
+  assert.deepEqual(composed.order, ['item-c', 'item-a', 'item-b', 'item-d']);
+  assert.equal(composed.next, 'item-c');
+  assert.match(composed.recommendation, /Start with item-c/);
+  assert.match(composed.text, /1\. item-c \(ready, priority: high\)/);
+  const whenInProgress = composePhaseOneOrdering(items, {delivered: [], inProgress: {'item-c': 'p1'}});
+  assert.equal(whenInProgress.next, 'item-a');
 });

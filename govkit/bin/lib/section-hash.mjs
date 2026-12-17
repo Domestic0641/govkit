@@ -1,0 +1,61 @@
+import {createHash} from 'node:crypto';
+
+const canonical = text => String(text ?? '').replace(/\r\n?/g, '\n').replace(/\n*$/, '\n');
+const digest = (name, text) => {
+  const body = canonical(text);
+  return 'sha256:' + createHash('sha256').update(`v1\0${name}\0${Buffer.byteLength(body, 'utf8')}\0${body}`).digest('hex');
+};
+
+// Scan fences before headings so code examples cannot change the section boundaries.
+export function parseChangeSections(text) {
+  const lines = canonical(text).split('\n');
+  lines.pop();
+  const sections = {intent: [], plan: {meaning: [], exceptions: [], tasks: []}, delivery: []};
+  let top = null, part = null, fence = null;
+  const seen = new Set(), subsections = new Set(), preamble = [];
+  for (const line of lines) {
+    if (fence) {
+      const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(line);
+      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
+    } else {
+      const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (open && (open[1][0] !== '`' || !open[2].includes('`'))) fence = {char: open[1][0], length: open[1].length};
+      else {
+        const h = /^ {0,3}(#{1,6})(?:[ \t]+(.*)|[ \t]*)$/.exec(line);
+        if (h) {
+          const title = (h[2] ?? '').replace(/[ \t]+#+[ \t]*$/, '').trim();
+          if (h[1].length === 1) {
+            const name = new Map([['Intent', 'intent'], ['Plan', 'plan'], ['Delivery', 'delivery']]).get(title);
+            if (!name) throw new Error(`unknown top-level heading: ${title}`);
+            if (seen.has(name)) throw new Error(`duplicate section: ${title}`);
+            seen.add(name); top = name; part = name === 'plan' ? 'meaning' : null;
+          } else if (top === 'plan' && h[1].length === 2) {
+            const special = new Map([['Execution exceptions', 'exceptions'], ['Tasks', 'tasks']]).get(title);
+            if (special) {
+              if (subsections.has(special)) throw new Error(`duplicate plan section: ${title}`);
+              subsections.add(special); part = special;
+            } else part = 'meaning';
+          }
+        }
+      }
+    }
+    if (!top) preamble.push(line);
+    else if (top === 'plan') sections.plan[part].push(line);
+    else sections[top].push(line);
+  }
+  if (fence) throw new Error('unclosed fence');
+  if (!seen.has('intent')) throw new Error('missing Intent section');
+  sections.intent.unshift(...preamble);
+  return {intent: sections.intent.join('\n'), plan: Object.fromEntries(Object.entries(sections.plan).map(([k, v]) => [k, v.join('\n')])), delivery: sections.delivery.join('\n')};
+}
+export const hashExecutionExceptions = text => digest('plan.exceptions', text);
+export function hashSections(text) {
+  const s = typeof text === 'string' ? parseChangeSections(text) : text;
+  return {intent: digest('intent', s.intent), plan: {meaning: digest('plan.meaning', s.plan.meaning), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
+}
+export function diffSectionHashes(a, b) {
+  return ['intent', 'plan.meaning', 'plan.exceptions', 'plan.tasks', 'delivery'].filter(key => {
+    const get = obj => key.split('.').reduce((v, k) => v?.[k], obj);
+    return get(a) !== get(b);
+  });
+}

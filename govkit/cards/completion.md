@@ -18,16 +18,9 @@ planner
    - When: beyond
    - Options: accepted / not accepted
    - Stop: always
-   - Ask: write the message in plain words, in three parts. (1) What was
-     delivered: what is different for the owner now, with the work's three
-     ratings and any raise since the approval (the check prints them).
-     (2) The proof: what was run and what it showed. (3) For you to check:
-     a short numbered list from the `owner` rows the check (`accepted
-     --check`) printed (the delivery review's `To check:` lines say what
-     to look at), each one concrete thing to look at or run and what the
-     owner should see, with anything that can be shown printed in the
-     message itself. Then every offered follow-up the check listed, and
-     the ask.
+   - Ask: check first: `govkit route completion <name> "accepted" --check`.
+     Show the text it printed under "Put this to the owner", unchanged,
+     and ask; show the full text only when the owner asks.
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
    the acceptance, or the reasons as findings.

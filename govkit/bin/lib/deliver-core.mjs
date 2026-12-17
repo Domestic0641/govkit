@@ -5,6 +5,8 @@ import {parseDeclaration, dispositionLine} from './action-core.mjs';
 import {findingsOf as coreFindingsOf, touchesOf} from './finding-core.mjs';
 import {hv} from './target-core.mjs';
 import {parsePlan, assignmentOf, follows} from './plan.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+import {hashSections} from './section-hash.mjs';
 import {groupWarnings, warningLine} from './test-times.mjs';
 export {parseDeclaration, dispositionLine};
 
@@ -391,3 +393,15 @@ export function checkWakeDelay({expected = 60, ceiling = null, durations = []} =
 const globRe = p => new RegExp('^' + String(p).split(/(\*\*\/|\*\*|\*|\?)/).map(x => x === '**/' ? '(?:.*/)?' : x === '**' ? '.*' : x === '*' ? '[^/]*' : x === '?' ? '[^/]' : x.replace(/[.+^${}()|[\]\\]/g, '\\$&')).join('') + '$');
 export const matchesList = (file, patterns) => patterns.some(p => globRe(p).test(file));
 export const IN_PLACE_MAX = 2;
+
+// Simple-path review-base equality: for change.md, compare intent, plan.meaning, and plan.tasks hashes so # Delivery edits never invalidate the base.
+export function sameReviewBaseArtifact(a, b) {
+  if (a === null || a === undefined || b === null || b === undefined) return false;
+  if (isChangeFormat(a) && isChangeFormat(b)) {
+    try {
+      const ha = hashSections(a), hb = hashSections(b);
+      return ha.intent === hb.intent && ha.plan.meaning === hb.plan.meaning && ha.plan.tasks === hb.plan.tasks;
+    } catch { return false; }
+  }
+  return a === b;
+}

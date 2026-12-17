@@ -9,13 +9,14 @@ import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
-import {defaultOrHead} from './inputs.mjs';
+import {defaultOrHead, resolveDraftIn} from './inputs.mjs';
 import {hasBranch, stageOf, draftDir, readStart} from './target.mjs';
 // The drafts folder of a plan before its approval: the change's folder at the meaning stage, else the primary checkout's.
 const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meaning' ? 'meaning' : 'intent');
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError, readAt} from './git-store.mjs';
-import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, modelsFile, planFile} from './paths.mjs';
+import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, modelsFile} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {parsePlan, phaseOneRatingsOf, FACTORS, RATINGS} from './plan.mjs';
 import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from './profiles.mjs';
 import {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, isMap, text, FIELDS, parse, choice, slotsOf, lacks, mergeSlots, resolveSlotsFrom, coverOf, phaseOneRatingWords, placeSession, standingLine, coversChoice, readingLimitText, standingAdvice} from './models-core.mjs';
@@ -150,15 +151,16 @@ export function resolveModels({kitRoot, repo = null, env = {}, plan = null, hand
   return out;
 }
 
+const readDraft = (dir, plan) => resolveDraftIn(dir, plan)?.text ?? null;
+
 // ---- the ratings of the work, and where a session stands against the profile they call for
 export function ratingsOf(repo, plan) {
   if (!repo || typeof plan !== 'string' || !NAME.test(plan)) return null;
   const t = {name: plan, kind: 'plan', label: `plan ${plan}`};
-  const committed = readAt(repo, `refs/heads/${CHANGE_PREFIX}${plan}`, planFile(plan));
+  const committed = resolveArtifactAt((r, path) => readAt(repo, r, path), `refs/heads/${CHANGE_PREFIX}${plan}`, plan)?.text ?? null;
   if (committed !== null) { const k = ratingWords(parsePlan(committed).ratings); if (k) return k; }
   try {
-    const dir = draftsBefore(repo, t);
-    let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
+    const dir = draftsBefore(repo, t), draft = readDraft(dir, plan);
     if (draft !== null) { const k = ratingWords(parsePlan(draft).ratings); if (k) return k; }
     const started = readStart(dir);
     if (started?.target === t.label) return phaseOneRatingWords(started);
@@ -245,7 +247,8 @@ function planningStarted(repo, plan) {
 export function modelsSet(ctx, {plan, role, provider, model, thinking, owner}) {
   const {repo} = ctx, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_COMMITTED);
   if (typeof plan !== 'string' || !NAME.test(plan)) throw no('bad-name', `"${plan}" is not a valid plan name (lower-case letters, digits and hyphens).`);
-  if (!hasBranch(repo, plan) && !existsSync(join(draftsBefore(repo, {name: plan}), 'plan.md')) && !planningStarted(repo, plan))
+  const draftDir = draftsBefore(repo, {name: plan});
+  if (!hasBranch(repo, plan) && !resolveDraftIn(draftDir, plan) && !planningStarted(repo, plan))
     throw no('no-such-plan', `there is no plan "${plan}": it is neither an open plan nor a drafted one (govkit draft ${plan} plan --items <id>), and no planning has started for it.`);
   const words = String(owner ?? '').trim();
   if (!words) throw no('no-owner-words', 'a model choice for a change is recorded on the owner\'s words: give --owner "<their words>".');

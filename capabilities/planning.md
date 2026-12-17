@@ -53,7 +53,7 @@ Each wanted item is one outcome that can be delivered, shown and accepted on its
 (plan `levels`)
 
 ### Requirement: The owner is told what can be done next (R3)
-When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first.
+When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first, composed from item dependency data rather than a hand-written essay.
 
 #### Scenario: Items that depend on others
 - WHEN an item is written
@@ -61,9 +61,9 @@ When what is wanted has been worked out, the owner is shown the order the items 
 
 #### Scenario: The recommendation
 - WHEN the items are put to the owner
-- THEN the ask recommends what to work on next, from the dependencies and from what the owner has said matters most, and the owner's choice is recorded
+- THEN the command composes the order and next-item recommendation from the items' dependencies and priority, and the owner's choice is recorded
 
-(plan `direct-20261205`)
+(plan `single-change-artifact`)
 
 ### Requirement: A requirement lives in one capability (R4)
 Each requirement an item adds goes to the one capability that covers its area.
@@ -142,17 +142,21 @@ A capability is proposed as new only when the items' requirements fit no existin
 (plan `owner-facing-approvals`)
 
 ### Requirement: A plan is only a draft until the owner approves it (R8)
-Until the owner's yes that the work's path calls for, nothing of a plan is built or merged, so a no costs nothing to undo.
+Active changes live in one progressive `change.md` (`# Intent`, `# Plan`, `# Delivery`) while queued ideas stay lightweight; until the owner's yes that the work calls for, nothing is built or merged, so a no costs nothing to undo.
 
 #### Scenario: A plan is being drafted
-- WHEN a plan is being drafted and the owner has not yet given the yes its path calls for: for simple work the yes to what is wanted, beyond it the yes to the plan
-- THEN nothing is built and nothing is merged; what exists is the plan's draft and, where the kit has made the change's place, its branch, which holds nothing but what the plan's path has committed for its review
+- WHEN an active change is being drafted in `change.md` and the owner has not yet given the yes the work calls for
+- THEN nothing is built and nothing is merged; what exists is the progressive `change.md` artifact (with `# Intent`, and `# Plan` once unlocked, preserving task `Verify:` and `Where:` fields) and, where the kit has made the change's place, its branch
+
+#### Scenario: Queued ideas stay lightweight
+- WHEN an idea is queued for later work rather than started now
+- THEN it is stored as a lightweight queued item without pre-generated `# Plan` or `# Tasks` sections
 
 #### Scenario: The owner says no
-- WHEN the owner does not approve the plan
-- THEN the drafts are deleted, and the change's branch with them where one was made
+- WHEN the owner does not approve the change
+- THEN the `change.md` draft is deleted, and the change's branch with it where one was made
 
-(plan `simple-work-approved-by-its-item`)
+(plan `single-change-artifact`)
 
 ### Requirement: The meaning is measured by what the owner will observe (R9)
 The meaning says, for each scenario, what the owner will see or be able to do, not which test runs.

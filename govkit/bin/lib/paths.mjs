@@ -22,6 +22,7 @@ export const followUpFile = id => named(id, n => `follow-ups/${n}.md`);
 export const modelsFile = plan => named(plan, n => `models/${n}.yaml`);
 // On the default branch and the change's branch.
 export const requirementsFile = name => named(name, n => `capabilities/${n}.md`);
+export const changeFile = plan => named(plan, n => `plans/${n}/change.md`);
 export const planFile = plan => named(plan, n => `plans/${n}/plan.md`);
 export const planLedger = plan => named(plan, n => `plans/${n}/ledger.md`);
 export const worktreeDir = plan => named(plan, n => `${WORKTREES}/${n}`);

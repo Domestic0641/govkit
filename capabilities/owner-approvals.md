@@ -93,29 +93,37 @@ Moved to `planning`, "The meaning is measured by what the owner will observe".
 (plan `direct-20261205`)
 
 ### Requirement: What is recorded as approved is what was shown (R6)
-An owner's approval is recorded only when the drafts and the approval, with the summary put to the owner, are unchanged since the check run before the owner was asked, and the approval says when that check ran.
+An owner's approval is recorded only when the relevant `change.md` section hashes (`# Intent`, `# Plan`, `# Delivery`) and approval metadata are unchanged since the check run before the owner was asked, and the approval record holds only metadata, owner words, and section hashes without hand-written essay sections.
 
 #### Scenario: The check passes
 - WHEN the check passes
-- THEN it prints the approval's summary as the text to put to the owner
+- THEN it prints the approval's summary as the text to put to the owner and records the hashes of the checked `change.md` sections
 
 #### Scenario: A draft or approval changed after the check
-- WHEN a draft or the approval changed after the last check
-- THEN the owner route refuses, names what changed, and says to check again and show the owner the changed text
+- WHEN a checked `change.md` section or the approval changed after the last check
+- THEN the owner route refuses, names which section changed, and says to check again and show the owner the changed text
+
+#### Scenario: Editing another section does not invalidate an approved section
+- WHEN `# Plan` or `# Delivery` is edited without changing `# Intent`
+- THEN the `# Intent` section hash remains valid and no intent re-approval is triggered
 
 #### Scenario: No check before the owner route
 - WHEN no check was run before the owner route
 - THEN the owner route refuses and says to check first
 
 #### Scenario: Nothing changed since the check
-- WHEN everything is unchanged since the last check
-- THEN the approval is recorded with the owner's words and the time the check ran, and nothing else is written after the answer
+- WHEN the checked section hashes are unchanged since the last check
+- THEN the approval is recorded with the owner's words, section hashes, and the time the check ran, and nothing else is written after the answer
+
+#### Scenario: Above the line vs below the line
+- WHEN the kit composes an owner ask from `change.md`
+- THEN it shows only above-the-line owner content (intent outcome, Definition of Done, `Not included`, requirement deltas, `Ask:` decisions, `Simpler alternatives considered`, key risks, `owner`-confirmed scenarios, always-ask actions, and delivery diff/proof summary) while keeping `Parts affected`, `Tasks`, test/doc tables, research citations, and unrelated follow-ups below the line (committed and hash-tracked, shown only on request)
 
 #### Scenario: A different next step chosen
 - WHEN the owner chooses a next step other than the one the approval recommends
 - THEN the route taken records the owner's choice and the approval is not rewritten
 
-(plan `observed-proofs-and-cheap-corrections`)
+(plan `single-change-artifact`)
 
 ### Requirement: Every ask can be answered with one word (R7)
 Every ask to the owner lays out the options, recommends one, and says what a one-word yes will do, with one decision per yes.
