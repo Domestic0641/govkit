@@ -28372,3 +28372,84 @@ none needed
 
 ## Supersedes
 none
+
+---
+
+entry: 364
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 04abaa44-8f1e-4000-9628-f2f8fd09dbaa
+authority: none needed
+base: 3b583e939
+summary: Map all code, capability, rule, doc, text-limit, and test surfaces affected by changing pickTier to max(openness, reach)
+concerns: max-rating-picks-tier
+status: open
+
+
+## Question
+Which repository surfaces (code, capabilities, rules, cards, docs, text-limits, and tests including `tests/govkit-slow/`) reference `pickTier` or describe/assert the openness/reach-to-difficulty-tier mapping, and will any existing tests or callers break when `pickTier` changes from (low+low or low+middle -> low; high+high -> high; else medium) to `max(openness, reach)` (both low -> low; higher is middle -> medium; either high -> high)?
+
+Decision that depends on this: the exact list of affected files, whether any non-obvious callers or slow tests are affected, and the task breakdown and proof commands for the plan.
+
+## Where to look
+- `govkit/bin/lib/profiles.mjs` and all callers of `pickTier` / `pickSlot` in `govkit/bin/`
+- `capabilities/model-selection.md` and other files in `capabilities/`
+- `govkit/rules/`, `govkit/cards/`, `govkit/docs/`, `govkit/design.md`, `govkit/text-limits.txt`
+- `tests/govkit/` and `tests/govkit-slow/` for any assertions on `pickTier`, `pickSlot`, tier selection from openness/reach ratings, or `low.planner`/`medium.planner`/`high.planner`
+
+## Budget and stop
+Repository search and targeted file reads only (under 5 minutes). Stop once every code, doc/rule/capability, text-limit, and test surface referencing the tier-selection rule is inventoried with exact file paths and line numbers.
+
+## Handed to
+Handed to a research worker (`govkit hand max-rating-picks-tier --unit research`) for a full repository inventory without spending planner context.
+
+---
+
+entry: 365
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 04abaa44-8f1e-4000-9628-f2f8fd09dbaa
+authority: none needed
+base: 3b583e939
+summary: Mapped all code, capability, doc, and test surfaces affected by changing pickTier to max(openness, reach)
+concerns: max-rating-picks-tier
+answers: 1
+outcome: answered
+
+## Answer
+Changing `pickTier` from `(low+low or low+middle -> low; high+high -> high; else medium)` to `max(openness, reach)` (`both low -> low; higher is middle -> medium; either high -> high`) affects one implementation function, one capability requirement, two documentation files, and two test files (one fast, one slow). No `govkit/rules/`, `govkit/cards/`, `govkit/design.md`, or `govkit/text-limits.txt` entries describe the tier-selection formula itself.
+
+Specifically, the following existing tests will break under the new rule:
+- `tests/govkit/models.test.mjs` (lines 45, 47, 46, 50, 51): the 9-combination matrix asserts `low middle -> low`, `middle low -> low`, `low high -> medium`, `high low -> medium`, and `high middle -> medium`. Under `max(openness, reach)`, those become `low middle -> medium`, `middle low -> medium`, `low high -> high`, `high low -> high`, and `high middle -> high`.
+- `tests/govkit-slow/hand-packets.test.mjs` (lines 522, 529): `firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'high', 'reach', 'low'])` asserts `handJson(wt, r.id).profile === 'medium.planner'`; under `max(openness, reach)`, `openness: 'high', reach: 'low'` will select `high.planner`.
+
+Other callers of `pickTier` / `pickSlot` (`govkit/bin/lib/models.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`) delegate tier selection to `pickTier`/`pickSlot` and do not hardcode the old formula.
+
+## Repository surfaces
+- `govkit/bin/lib/profiles.mjs` (lines 25–32): `pickTier(ratings)` and its comment implement the old formula (`lows === 2 || (lows === 1 && mids === 1) ? 'low' : ...`); `pickSlot` (lines 35–50) delegates to `pickTier`. `exists`
+- `capabilities/model-selection.md` (line 69): Scenario `The planner` specifies the old formula (`low` when both are low or when one is middle and the other low, `high` when both are high, and `medium` otherwise). `exists`
+- `govkit/docs/action-command.md` (lines 343–344): describes `low.planner` wherever openness and reach give `low`, `medium.planner` for `medium`, and `high.planner` "when both are high". `exists`
+- `govkit/docs/ratings-policy.md` (lines 659–660): Choice bullet describes the old tier-selection rule. `exists`
+- `tests/govkit/models.test.mjs` (lines 37–54): tests all 9 `(openness, reach)` combinations against `pickTier` and `pickSlot`; 5 of the 9 rows will fail until updated. `exists`
+- `tests/govkit-slow/hand-packets.test.mjs` (lines 522, 529): tests `openness: 'high', reach: 'low'` expecting `medium.planner`; will fail until updated to `high.planner`. `exists`
+- `tests/govkit-slow/action-intent.test.mjs` (lines 638–639, 653–654): tests `openness: 'high', reach: 'high'` expecting `high.planner`; unaffected (still `high`). `exists`
+- `govkit/rules/`, `govkit/cards/`, `govkit/design.md`, `govkit/text-limits.txt`: searched; none encode the `(low+middle -> low / high+high -> high)` tier formula. `exists`
+
+## External sources
+none needed
+
+## What this changes
+- Task breakdown can scope code changes to `govkit/bin/lib/profiles.mjs`, capability/doc updates to `capabilities/model-selection.md`, `govkit/docs/action-command.md`, and `govkit/docs/ratings-policy.md`, and test updates to `tests/govkit/models.test.mjs` and `tests/govkit-slow/hand-packets.test.mjs`.
+- `tests/govkit-slow/hand-packets.test.mjs` must be named in the task's `Proof:` per the temporary slow-lane rule.
+
+## Not checked
+- Did not run `node --test` (research-only budget; no code was modified).
+
+## Supersedes
+none
