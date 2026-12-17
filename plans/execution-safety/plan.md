@@ -179,12 +179,13 @@ Where: a worker
 
 ### 4. Surface non-blocking plan warnings in record-cmd and update open.test.mjs
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
-Write: `govkit/bin/lib/record-cmd.mjs`, `tests/govkit-slow/open.test.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`
+Write: `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan-state.mjs`, `tests/govkit-slow/open.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`
 Verify: command
 Actions: none
 - 4.1 `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan warnings from `plan.mjs` on submit without treating them as refusals.
-- 4.2 `tests/govkit-slow/open.test.mjs`: update `Profile: cheap-executor` on line 572 to `executor` so `plan written --check` passes after `cheap-executor` is removed from `SLOTS`.
+- 4.2 `govkit/bin/lib/action.mjs`: align `plan-ledger.approval.md` `Shown to the owner` generation between `plan written --check` and `open` (with `govkit/bin/lib/plan-state.mjs` `fillApproval`) so `openCheckGate` does not fail with `changed-since-check`.
+- 4.3 `tests/govkit-slow/open.test.mjs`: update `Profile: cheap-executor` on line 572 to `executor` so `plan written --check` and `open` pass after `cheap-executor` is removed from `SLOTS`.
 Proof: `node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs` passes with 0 failures.
 Where: a worker
 
