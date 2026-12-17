@@ -1,0 +1,6 @@
+# The owner's model choices for the change slim-ceremony-and-triage (govkit models set). Each role's entry is replaced whole.
+worker:
+  provider: "antigravity"
+  model: "gemini-4-hydrogen"
+  thinking: "low"
+  owner: "Use hydrogen low"
