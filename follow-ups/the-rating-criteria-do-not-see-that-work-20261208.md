@@ -29,5 +29,5 @@ How often past changes of this kind were rated low and then came back with findi
 - for: proportion
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
