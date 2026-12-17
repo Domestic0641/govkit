@@ -30,5 +30,5 @@ none
 - seen-in: codebase-and-test-refactor
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: execution-cost-guard (the owner said: Yes to Both.i stopped the heartbeat so it won't get cancelled)
