@@ -138,3 +138,29 @@ summary: the owner answered 3 rounds of findings
 - entry 1
 - entry 2
 - entry 3
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: execution-safety
+action: plan-review
+route: passed
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 85b773743
+summary: In-context re-check passed: finding 3.1 and both notes resolved; all 11 tasks, proofs, kit-text limits, and ratings verified.
+reviewer: same context · model unknown
+level: review
+meaning-unchanged: yes
+
+## Checked
+Commit 85b773743: plans/execution-safety/plan.md; items execution-cost-guard; purposes model-selection, sessions; the inputs printed by the start.
+
+## Judgment
+Passed (owner-directed in-context re-check after 3 prior isolated reviews). Finding 3.1 is resolved: `tests/govkit/plan.test.mjs` is back in Task 3's `Write:` and `Proof:`, and `govkit/bin/lib/record-cmd.mjs` is in Task 4 alongside `tests/govkit-slow/open.test.mjs`, so every task's `Proof:` passes within its own `Write:` boundary. Both Round 3 notes are incorporated (`Risks and assumptions` references Tasks 4, 9, 10, and 11; Task 3.3 passes resolved slot metadata into `planShown`/`askShown`/`reviewedShown`/`revisedShown`). All 11 tasks stay within <= 4 `Write:` files and <= 4 steps, kit-text shrinks by 66 bytes total, and ratings (risk middle, openness low, reach middle) remain accurate.
+
+## Findings
+none
