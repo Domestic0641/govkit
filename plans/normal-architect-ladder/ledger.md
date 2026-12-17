@@ -818,3 +818,128 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: normal-architect-ladder
+action: delivery-review
+route: passed
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 18a18d5e7
+summary: Re-check confirmed both delivery-review findings (12.1 and 12.2) are resolved in commit 18a18d5e7 with all 1165 project tests and task proofs passing
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 2.8 s · expected exit 0
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 25 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 34.697279
+      type: 'test'
+      ...
+    1..25
+    # tests 25
+    # suites 0
+    # pass 25
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2745.964474
+- task 2 · `node --test tests/govkit/provider.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 51.8 s · expected exit 0
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 63 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 979.919541
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 51709.319214
+- task 3 · `node --test tests/govkit/plan.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 16.6 s · expected exit 0
+    # Subtest: itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+    ok 333 - itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+      ---
+      duration_ms: 1.112166
+      type: 'test'
+      ...
+    1..333
+    # tests 333
+    # suites 0
+    # pass 333
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 16520.604701
+- task 4 · `node --test tests/govkit/hand-rereview.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 60.8 s · expected exit 0
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 122 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 0.892405
+      type: 'test'
+      ...
+    1..122
+    # tests 122
+    # suites 0
+    # pass 122
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 60704.145404
+- task 5 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.5 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 14 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.466482
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 441.856764
+- task 6 · observation: not run by the command · Proof: review confirms all five documents match the built `tiers:`/`workers:` schema, slot names, and removal of `intake` with no remaining six-profile ladder references.
+
+## Mechanical check
+- Size: 33 files changed, +1052 -874 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: govkit/bin/lib/hand.mjs, govkit/bin/lib/launch.mjs
+- Evidence that differs from the task: task 3 (entry 8): no (`govkit/bin/lib/hand.mjs` and `govkit/bin/lib/launch.mjs` already resolved slots via `resolveModels`/`resolveRole`, so neither required edits).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 284.6 s
+    Time: 284.6 s in the run, against 360 s at growing; 1165 tests
+    Test files over 150 s: none
+- Proof lines: task 1 8070b717ec54; task 2 1c18784cd9c0; task 3 6c8841d3ede1; task 4 6f4e3bb154b7; task 5 c0fd4d679656; task 6 dcd515a2519f
+- Inputs: version 1 · project 88961bb6596ecb5b7221b03d49a11fb4bf3f674321ab6446aa1ab04c08d2c8ee · proof 1 7f26ad606779a5eab41b0302c3c93d09f45c8e422dc5ab8bb72749fa2325c7bc · proof 2 db3cb6219e6b7af7e2a10b091b539e1b7fbe4717a5660f3baaa8930e2bc7485e · proof 3 f94b9beb3803c87e3495e19f6955067baff9ec7e55f913668a8b6ed06cf913b9 · proof 4 6552acc9ebf726afd7e97598eefe565a20bb2254cd1eafd3e72b1f34f87ef023 · proof 5 4c81aecd46112705e40308fb840e02e2d46bcf5f457913afe931394c6db08ef2 · proof 6 79d99dd1573e4935ad4c4b85bf48e12d2efb01f82a016cb01cd0c7de8b2b5924
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 observation
+- Checked on: code 7f55fd7c06e5b670c7ffc6829d67268b19971ccc · default branch 667875bca147a139740995dc13b77d2d3d1a8933 · project check passed
+flags: proof is an observation only, task 6; differs from the task, task 3
+
+## What was corrected
+- Finding 12.1: Restored all 15 deleted tests in `tests/govkit/models.test.mjs` adapted to the new `tiers:`/`workers:` schema and eight canonical slot names (covering five-level `resolveModels` precedence, `hostFile`, malformed host/project/change/hand-over refusals, `modelsSet` commits and refusals, `modelsList <plan>` standing line, `ratingsOf`, `phaseOneRatingWords`, `planning.read_limit`, `in_place` config and default-branch isolation, and model-change guidance).
+- Finding 12.2: Removed inline `FACTORS`, `RATINGS`, and `started?.phaseOneRatings ?? started?.firstLook` duplication from `govkit/bin/lib/models-core.mjs` and imported `FACTORS`, `RATINGS`, and `phaseOneRatingsOf` from `./plan.mjs` (one owner per boundary).
+
+## Checked against
+- Delivery-review entry 12 findings 12.1 and 12.2 against commit `18a18d5e7` (`git diff a2b4f0bcb..18a18d5e7 -- govkit/bin/lib/models-core.mjs tests/govkit/models.test.mjs`) and mechanical delivery check `run 0005-840730a7` (Task 1 proof: 25/25 passing including `code-boundaries.test.mjs`; all 5 command/structural proofs passing; full project check: 1,165 tests passing in 284.6s).
+
+## Findings
+none
