@@ -30,5 +30,5 @@ none
 - seen-in: unified-planner-and-fast-execution
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: unified-planner-and-fast-execution (the owner said: Okay, that's approved.)
