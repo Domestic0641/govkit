@@ -28148,3 +28148,227 @@ none needed
 
 ## Supersedes
 none
+
+---
+
+entry: 360
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 1b9d17d26
+summary: Map current seams for worker profile rename, launch ceiling/exception enforcement, plan-ask summary, task warnings, kit text limits, and loop no-return stop
+concerns: execution-safety, execution-cost-guard, model-selection
+status: open
+
+## Question
+Which repository surfaces on current HEAD (1b9d17d26) must change to implement the model-selection half of `execution-cost-guard`? Specifically:
+1. Every reference to `cheap-executor`, `executor`, `LOOP_PROFILES`, `escalateProfile`, and `govkit/config/model-roles.yaml` / `govkit.yaml` / `AGENTS.md` / `govkit/cards/` / `govkit/rules/` / `govkit/text-limits.txt` needed to rename `cheap-executor` -> `executor` (default) and `executor` -> `strong-executor` (requiring a stated reason on the task, with backward-compatible reading of legacy `cheap-executor` config entries) and ensure workers never inherit the planner's model or effort.
+2. The exact launch-time seams (`resolveRole`, `hand.mjs`, `startWorker`, `loop.mjs`, retries, fallbacks, direct `hand` overrides) to enforce the `strong-executor` ceiling (both model tier/strength and effort level) and scoped owner exceptions without a new parallel ledger, refusing unapproved stronger launches before starting a worker with no silent downgrade.
+3. The exact plan-check and plan-ask seams (`plan.mjs`, `action.mjs`, `action-core.mjs`) to mechanically require a reason on `Profile: strong-executor`, emit a review-trigger warning for tasks with >4 `Write:` files or >5 steps, and print the worker mix summary and scoped exceptions in the plan ask.
+4. The exact loop seams (`loop.mjs`, `loop-core.mjs`, `hand.mjs`) to stop on an unchanged no-return assignment for re-slicing while still distinguishing transient launcher/provider errors.
+5. Exact current byte counts in `govkit/text-limits.txt` for planning, plan-review, and ratings kit text so edits have zero limit growth.
+The answer settles the exact file list, design seams, and task slicing for the plan.
+
+## Where to look
+Repository files on HEAD: `govkit/config/model-roles.yaml`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/text-limits.txt`, `capabilities/model-selection.md`, `AGENTS.md`, `govkit.yaml`, and affected tests in `tests/govkit/` and `tests/govkit-slow/`. No external sources needed.
+
+## Budget and stop
+Repository inspection only (no edits, no live launches, no test runs). Stop once all five seams, affected test files, and exact current code locations are mapped.
+
+## Handed to
+Handed to a research worker (`govkit hand execution-safety --unit research`) so the planner stays within its 3-file reading budget and gets a complete, verified inventory on HEAD.
+
+---
+
+entry: 361
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 1b9d17d26
+summary: Map current seams for loop and hand cancellation fencing, terminal worker confirmation, and unresolved-worker reporting
+concerns: execution-safety, execution-cost-guard, sessions
+status: open
+
+## Question
+Which repository surfaces on current HEAD (1b9d17d26) must change to implement the `sessions` cancellation requirement of `execution-cost-guard`? Specifically:
+1. Exact current behavior of `govkit loop stop` (`loop.mjs`, `loop-host.mjs`, `loop-core.mjs`) and `govkit hand stop` (`hand.mjs`, `hand-core.mjs`) and how they interact with active workers, pending/launching hands (the launching/no-reference race), and future starts.
+2. Exact host observation surfaces in `launch.mjs` and `launch-core.mjs` (`stopSession`, `workerState`, `sessionOpen`, `sessionThere`, `refOwner`, `waitWorker`, pid checks) available to confirm an identity-bound terminal state (distinguishing an interrupt receipt, generic lookup failure, isolated idle sample, or loop exit from confirmed termination).
+3. Exact state/record representation for an unresolved worker (naming hand ID and session/process reference) so recovery state is preserved on missing/late references, unsupported hosts, failures, retries, withdrawal, and cleanup, and how `govkit next` / `govkit status` / `hand` / `loop` read that state.
+4. Existing tests in `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/launch.test.mjs`, and `tests/govkit-slow/` that cover stop/cancellation.
+The answer settles the exact cancellation fence, confirmation contract, unresolved state format, and task slicing for the plan.
+
+## Where to look
+Repository files on HEAD: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/launch-core.mjs`, `capabilities/sessions.md`, and tests in `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/launch.test.mjs`, and `tests/govkit-slow/`. No external sources needed.
+
+## Budget and stop
+Repository inspection only (no edits, no live launches, no test runs). Stop once all cancellation seams, host confirmation capabilities, unresolved-state handling, and affected test files are mapped.
+
+## Handed to
+Handed to a second parallel research worker (`govkit hand execution-safety --unit research`) so both halves of `execution-cost-guard` are researched concurrently.
+
+---
+
+entry: 362
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 1b9d17d26
+summary: Mapped all five seams for worker profile rename, launch ceiling/exception enforcement, plan-ask/task warnings, loop no-return stop, and text-limits on HEAD 1b9d17d26
+concerns: execution-safety, execution-cost-guard, model-selection
+answers: 1
+outcome: answered
+
+## Answer
+All five seams on HEAD (`1b9d17d26`) are mapped from direct file reads and `rg` searches:
+
+1. **Profile rename (`cheap-executor` -> `executor`, `executor` -> `strong-executor`) and no planner inheritance:**
+   - `govkit/bin/lib/profiles.mjs`: `WORKERS = ['cheap-executor', 'executor']` (line 7), `FIXED.worker = 'executor'` (line 22), `pickSlot` (lines 35–43) defaults `worker` to `'executor'`. Renaming to `['executor', 'strong-executor']` with `FIXED.worker = 'executor'` makes `executor` the default and `strong-executor` the explicit stronger worker slot.
+   - `govkit/config/model-roles.yaml`: `workers:` defines `cheap-executor` (haiku, medium) and `executor` (sonnet, medium) (lines 8–14); `roles.worker.default.profile: executor` (lines 54–59).
+   - `govkit/bin/lib/models-core.mjs`: `escalateProfile(profile)` (line 9) maps `'cheap-executor' -> 'executor'`; `slotsOf` (lines 55–61) validates `workers` keys against `WORKERS` (needs backward-compatible alias/mapping for legacy `cheap-executor` config entries).
+   - `govkit/bin/lib/models.mjs`: `pickSlot` usage (line 141) and `standing`/`set` (lines 169, 260).
+   - `govkit/bin/lib/plan.mjs`: `atomicTaskProblems` (lines 898–905) requires `Profile: cheap-executor: <why>` for eligible tasks; `parseProfileLine` / `SLOTS` check (lines 1042–1044).
+   - `govkit/bin/lib/loop.mjs`: `retries` and `escalate` (lines 110–111) check `['cheap-executor', 'executor']` and `cheap-executor`.
+   - `govkit/bin/lib/config.mjs`: comment on line 11.
+   - Docs/cards/rules/specs/tests: `capabilities/model-selection.md` (lines 53, 106), `AGENTS.md`, `govkit.yaml`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, and affected tests in `tests/govkit/` (`models.test.mjs`, `plan.test.mjs`, `launch.test.mjs`, `loop-cli.test.mjs`, `loop-integration.test.mjs`, `hold.test.mjs`) and `tests/govkit-slow/` (`loop-hand.test.mjs`, `hand-rereview.test.mjs`, `hand-packets.test.mjs`, `hand-return.test.mjs`, `deliver.test.mjs`, `action-corrections.test.mjs`, `open.test.mjs`).
+
+2. **Launch-time ceiling/exception enforcement (no silent downgrade):**
+   - `govkit/bin/lib/launch.mjs`: `resolveRole(kitRoot, workflow, ...)` (lines 25–28) calls `resolveModels` and `roleFor`; `startWorker(l, ...)` (lines 148–180) launches via Paseo or CLI.
+   - `govkit/bin/lib/hand.mjs`: calls `resolveRole` at line 388 (for `unit` hand-overs including `tasks`, `research`, `plan-review`, `delivery-review`), line 507, and line 1220, and `startWorker` at lines 445, 520, 1237. Refusals happen before any write/launch (lines 389–391).
+   - `govkit/bin/lib/action.mjs`: calls `resolveRole` at line 565 for planning.
+   - `govkit/bin/lib/models-core.mjs`: `EFFORTS` (from `profiles.mjs` line 10) and `placeSession` (lines 91–99) already compare provider/model/effort. Enforcing the `strong-executor` ceiling (both model tier/strength and effort level) and scoped owner exceptions at `resolveRole` / `hand.mjs` before `startWorker` refuses unapproved stronger launches without silent downgrade.
+
+3. **Plan-check and plan-ask seams:**
+   - `govkit/bin/lib/plan.mjs`: `taskBoundaryProblems` (lines 890–897) checks `Write:` and `steps`; `unifiedTaskProblems` (lines 914–920+) checks `Verify:`/`Proof:`; `SLOTS` / `Profile:` validation is at lines 1042–1044. This is the exact seam to require a reason on `Profile: strong-executor` and emit a review-trigger warning for tasks with >4 `Write:` files or >5 steps.
+   - `govkit/bin/lib/action.mjs` and `govkit/bin/lib/action-core.mjs`: plan-ask formatting and `handedWork` / `ratingWords` live here for printing the worker mix summary and scoped exceptions in the plan ask.
+
+4. **Loop no-return stop vs transient launcher/provider errors:**
+   - `govkit/bin/lib/loop-core.mjs`: `decideAttempt` (lines 148–158) decides `accept`, `retry`, `escalate`, or `stop` (`timeout`, `same-failure`, `escalated-failure`); `validate` (lines 162–185) classifies `returned`, `malformed`, `mismatch`, `duplicate`, `blocked`, `failed`.
+   - `govkit/bin/lib/loop.mjs`: orchestrates `hand`, `validate`, and `decideAttempt`. Adding a stop on an unchanged no-return assignment for re-slicing while preserving transient launcher/provider error retries hooks into `validate` / `decideAttempt` in `loop-core.mjs` and `loop.mjs`.
+
+5. **Exact current byte counts in `govkit/text-limits.txt`:**
+   - `cards/plan-review.md`: `2804` (line 17)
+   - `cards/planning.md`: `12545` (line 18)
+   - `rules/ratings.md`: `2862` (line 36)
+
+## Repository surfaces
+- `govkit/config/model-roles.yaml`: defines `workers` (`cheap-executor`, `executor`) and `roles.worker.default.profile: executor` — `exists`
+- `govkit/bin/lib/profiles.mjs`: defines `WORKERS`, `SLOTS`, `EFFORTS`, `FIXED`, `pickSlot` — `exists`
+- `govkit/bin/lib/models-core.mjs`: defines `escalateProfile`, `slotsOf`, `placeSession` — `exists`
+- `govkit/bin/lib/models.mjs`: resolves models and slots (`resolveModels`, `standing`, `set`) — `exists`
+- `govkit/bin/lib/launch.mjs`: `resolveRole` (line 25) and `startWorker` (line 148) — `exists`
+- `govkit/bin/lib/hand.mjs`: `resolveRole` / `startWorker` call sites and pre-launch refusals (lines 388–391, 445, 507, 520, 1220, 1237) — `exists`
+- `govkit/bin/lib/plan.mjs`: `taskBoundaryProblems`, `atomicTaskProblems`, `unifiedTaskProblems`, `Profile:` validation (lines 890–920, 1042–1044) — `exists`
+- `govkit/bin/lib/action.mjs` and `govkit/bin/lib/action-core.mjs`: plan ask and `resolveRole` call site (line 565) — `exists`
+- `govkit/bin/lib/loop-core.mjs` and `govkit/bin/lib/loop.mjs`: `decideAttempt` (line 148), `validate` (line 162), `retries`/`escalate` (lines 110–111) — `exists`
+- `govkit/text-limits.txt`: exact byte limits for `cards/plan-review.md` (2804), `cards/planning.md` (12545), `rules/ratings.md` (2862) — `exists`
+- `capabilities/model-selection.md`, `govkit/bin/lib/config.mjs`, `tests/govkit/*.test.mjs`, `tests/govkit-slow/*.test.mjs`: remaining profile references — `exists`
+
+## External sources
+none needed
+
+## What this changes
+Settles the exact file list, function/line seams, backward-compatibility points, and zero-growth byte limits for the `execution-safety` plan.
+
+## Not checked
+- Full line-by-line contents of `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, and `govkit/bin/lib/action.mjs` (beyond `rg` hits and `resolveRole` call site); no tests were run per the research budget.
+
+## Supersedes
+none
+
+---
+
+entry: 363
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 1b9d17d26
+summary: Mapped loop/hand cancellation seams, host confirmation capabilities, unresolved-worker state representation, and affected test files
+concerns: execution-safety, execution-cost-guard, sessions
+answers: 2
+outcome: answered
+
+## Answer
+
+### 1. Current `govkit loop stop` and `govkit hand stop` behavior
+- **`govkit loop stop`** (`loopCommand` in `govkit/bin/lib/action.mjs` L162–175, calling `stopLoopHost` in `govkit/bin/lib/loop-host.mjs` L61–66):
+  - Runs under `store.exclusive(...)` on `.govkit/hand/loop-<plan>.json`.
+  - Calls `stopHost({launcher: ctx.launcher, host: current.host, env})`, which only stops the loop host itself (`stopTerminal` for `terminal`, `process.kill(Number(h.pid), 'SIGTERM')` for `detached`). It does **not** inspect, stop, or confirm any active worker session or pending/launching hand associated with the loop.
+  - Unconditionally writes `state: 'blocked', notified: true, blocker: {kind: current.blocker?.kind ?? 'stopped', why: 'stopped by a govkit command', at}` even if `stopHost` returned `{ok: false}`.
+  - Because `loopActive(current)` excludes `blocked`, a subsequent `govkit loop start` (`action.mjs` L119–147) is not fenced if an active or unresolved worker from the stopped loop is still running.
+  - `govkit hand end` (`hand.mjs` L877–891) has the same pattern when stopping active loops for a withdrawn/ended change.
+- **`govkit hand stop`** (`handStop` in `govkit/bin/lib/hand.mjs` L908–929):
+  - Refuses with `no-worker-ref` (`NOTHING_WRITTEN`) if `h0.state === 'launching' || !h0.ref` (preserving the pin and fence).
+  - Under `withHandLock(folder, ...)`, calls `stopSession(l, h.ref)`. If `!r.ok`, refuses with `cannot-stop` / `stop-failed` (`NOTHING_WRITTEN`).
+  - If `stopSession` returns `{ok: true}`, it does **not** confirm terminal state: it reads `workerState(l, h.ref)` once and immediately calls `markFailed(...)` with `extra: {stopped: true}` and `dropWakeups(ctx, file)`.
+
+### 2. Host observation surfaces in `launch.mjs` and `launch-core.mjs`
+- `stopSession(l, ref)` (`launch.mjs` L363–369): runs `paseo stop <ref> --json` and returns `{ok: true}` or `{ok: false, why}` (or `cannot('stop')`). This is only an interrupt receipt, not terminal confirmation.
+- `workerState(l, ref)` (`launch.mjs` L251–263) + `workerStateOf(o, ref)` (`launch-core.mjs` L51–61):
+  - For `pid:...` refs: checks `alive(pid)` via `pidOfRef(ref)` and returns `running` or `idle` (`process <pid> ended`). Note: `workerState` does **not** call `refOwner(ref)` to verify process identity (`pid:<number>@<start>`).
+  - For Paseo refs: runs `paseo inspect <ref> --json`. Maps `Archived === true || status === 'closed' || status === 'archived'` or `not found|unknown|no such|does not exist` to `gone`; `status === 'error'` to `failed`; `status === 'idle'` to `idle`; missing `Status` or other inspect errors to `unknown`; anything else to `running`.
+- `sessionOpen(l, ref)` (`launch.mjs` L331–338) + `sessionOpenOf(o)` (`launch-core.mjs` L63–67): returns `{state: 'open' | 'closed' | 'gone' | 'unknown', detail}` for Paseo refs (returns `unknown` for `pid:` refs).
+- `sessionThere(l, ref)` (`launch.mjs` L342–348): returns `true` if `workerState` is `running` or `idle`.
+- `refOwner(ref)` (`launch.mjs` L242–249): checks `/proc/<pid>/stat` field 22 start time against `pid:<number>@<start>`, returning `'owned' | 'gone' | 'unknown'`.
+- `waitWorker(l, ref, ...)` (`launch.mjs` L480–501): loops `paseo wait <ref> --timeout <s_slice> --json` across slices, returning `{ok: true, state: 'idle' | 'permission' | 'error' | 'timeout' | 'unknown', detail}` or `{ok: false, why}`.
+- **Gap**: No helper currently confirms an identity-bound terminal worker state (e.g., distinguishing an interrupt receipt, a generic lookup failure `unknown`, or a single `idle` sample from confirmed termination/`gone`/`failed`/`owned`-process-exit).
+
+### 3. Unresolved worker state/record representation and readers
+- Currently, `hand.mjs` (`OUT_STATES = ['launching', 'running', 'unknown']`, L59) and `loop-core.mjs` (`LOOP_STATES = ['launching', 'running', 'waiting', 'finished', 'blocked', 'unknown']`, L14) represent interrupted/uncertain launches with `state: 'launching'` or `state: 'unknown'` and `why`.
+- In `hand.mjs`:
+  - `hand.json` keeps `state: 'launching'` before launch, transitions to `state: 'unknown'` on `handWait`/check if `launching` was interrupted (`hand.mjs` L585), and preserves `assignment` so no second hand can be taken over it (L591–593).
+  - `handStop` refuses `launching` / `!h0.ref` (`no-worker-ref`).
+  - `status` / `next` (`hand.mjs` L1185) formats `launching` as `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}...`.
+- In `loop-core.mjs` / `loop.mjs`:
+  - `loop-<plan>.json` records `state: 'launching'` before dispatch (`loop-core.mjs` L300) and `recoverLoop` (`loop-core.mjs` L489–502) blocks on `launch-unknown` if `!st.started && ['launching', 'unknown'].includes(st.state)`.
+  - `LOOP_ACTIVE` (`hand.mjs` L1107) includes `'launching', 'running', 'waiting', 'unknown'`, but **not** `'blocked'` — so a stopped loop recorded as `blocked` with an unconfirmed/unresolved worker does not fence `loop start` or `next` unless an unresolved-worker state/field is preserved and checked by `loop`, `hand`, `status`, and `next`.
+
+### 4. Existing tests covering stop/cancellation
+- `tests/govkit/loop.test.mjs`: stop-during-out-worker / stop-during-proof / stop-before-dispatch tests (L674, L757, L776, L789, L810, L835).
+- `tests/govkit/launch.test.mjs`: `stopSession` test (L463) and `startWorker` folder-stop tests (L247, L255).
+- `tests/govkit-slow/hand-return.test.mjs`: `hand stop` tests (L136, L154, L200, L279, L317, L374).
+- `tests/govkit-slow/hand-packets.test.mjs`: `atomic launch intent guard` (`no-worker-ref` on `launching` hand, L756).
+- `tests/govkit-slow/hand-end.test.mjs`: `end` closing workers and stopping loops (L69).
+- `tests/govkit-slow/loop-hand.test.mjs`: `decideAttempt` / notification tests (L489, L541).
+- `tests/govkit-slow/delivery-run.test.mjs`: `refOwner` / proved-stop / lost-owner tests (L314, L620, L655, L780, L866, L900).
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs` (`loopCommand` `start` and `stop` at L116–175): `exists`
+- `govkit/bin/lib/loop-host.mjs` (`loopHostState`, `stopLoopHost` at L48–66): `exists`
+- `govkit/bin/lib/loop-core.mjs` (`LOOP_STATES`, `recoverLoop`, `decideAttempt` at L14, L280–300, L489–502): `exists`
+- `govkit/bin/lib/loop.mjs` (`recover`, `workerCheck`, `executionHost` at L28, L155–230): `exists`
+- `govkit/bin/lib/hand.mjs` (`OUT_STATES`, `handStop`, `endWorkers`, `LOOP_ACTIVE`, status formatting at L59, L865–929, L1107, L1185): `exists`
+- `govkit/bin/lib/launch.mjs` (`refOwner`, `workerState`, `sessionOpen`, `sessionThere`, `stopSession`, `stopTerminal`, `waitWorker` at L242–263, L331–369, L463–501): `exists`
+- `govkit/bin/lib/launch-core.mjs` (`workerStateOf`, `sessionOpenOf` at L51–67): `exists`
+- `capabilities/sessions.md` (cancellation/stop requirements): `exists`
+- `tests/govkit/loop.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/delivery-run.test.mjs`: `exists`
+
+## External sources
+none needed
+
+## What this changes
+- `govkit loop stop` must fence/stop active or launching workers in addition to the loop host, and must not mark the loop cleanly stopped/unblocked for restart if a worker is unconfirmed or unresolved.
+- `govkit hand stop` must confirm an identity-bound terminal state (using `refOwner` for `pid:` refs and `workerState`/`sessionOpen` for Paseo refs) rather than treating `stopSession` `{ok: true}` as confirmed termination.
+- Both `loop` and `hand` need an explicit unresolved-worker state/record representation (naming hand ID and session/process ref) that `govkit next`, `govkit status`, `loop start`, and `hand` cleanup/retry respect.
+
+## Not checked
+- `govkit/bin/lib/hand-core.mjs` in full beyond `rg` hits (no `stop`/`cancel` logic resides there).
+- No tests were run (repository inspection only per budget).
+
+## Supersedes
+none
