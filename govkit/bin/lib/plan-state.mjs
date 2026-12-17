@@ -13,6 +13,7 @@ import {targetOf, shortOf, hasBranch, stageOf, changeFolder, checkout, draftDir,
 import {specItem, comesNextOf, lookOfPlan, ITEM_YES, DONE_IN_PLACE, reviewedPlanRefusal, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, draftHolds, inPlaceOf, nextDecision, followsOf, ratedPlan, changedParts} from './action-core.mjs';
 import {confirmRows, requirementChanges} from './complete-core.mjs';
 import {followUpsOf} from './follow-up.mjs';
+import {resolveProfiles} from './models.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {purposeField} from './items.mjs';
 import {holdFromText} from './level-core.mjs';
@@ -329,9 +330,9 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
   // A plan on the simple path has no Executive summary: its summary is the title of its item.
   const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
   if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || titleOf || `the Meaning of ${t.name}`);
-  const sizes = kitProofOf(repo, plan)?.sizes;
+  const sizes = kitProofOf(repo, plan)?.sizes, slots = resolveProfiles({kitRoot, repo, env: ctx.env ?? {}});
   const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {}))
-    : revised ? revisedShown(approvedPlan(repo, t) ?? '', text, {sizes}) : planShown(plan, {sizes});   // a simple plan put to the owner was shown the ask on a plan
+    : revised ? revisedShown(approvedPlan(repo, t) ?? '', text, {sizes, slots}) : planShown(plan, {sizes, slots});   // a simple plan put to the owner was shown the ask on a plan
   raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`);
   for (const [h, to] of Object.entries(fills))
     raw = raw.replace(new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}${to}` : all);

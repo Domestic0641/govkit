@@ -569,7 +569,7 @@ Mechanical: eligible
 - 1.1 \`README.md\`: the find command is described${extra}
 Proof: \`test -f README.md\` shows the file
 Where: a worker
-Profile: cheap-executor: one small edit a command proves
+Profile: executor: one small edit a command proves
 `;
 test('simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes', () => inRepo(repo => {
   seededIntent(repo, {name: 'p0'});

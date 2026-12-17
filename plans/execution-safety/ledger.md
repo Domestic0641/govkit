@@ -299,3 +299,124 @@ first approval, on the plan as reviewed
 ## Follow-ups read
 - narrow-dispatch-safeguards-before-the-pr-20261217 · Narrow dispatch safeguards before the progressive artifact (taken up by item execution-cost-guard)
 - verify-worker-cancellation-separately-fr-20261217 · Verify worker cancellation separately from dispatch policy (taken up by item execution-cost-guard)
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 194e93909
+summary: Renamed worker profiles to executor and strong-executor with legacy cheap-executor compatibility.
+task: 1
+outcome: done
+worker: tasks-20261217121328 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/profiles.mjs`: renamed `WORKERS` to `['executor', 'strong-executor']`, keeping `FIXED.worker = 'executor'`.
+- `govkit/bin/lib/models-core.mjs`: updated `escalateProfile` to map `'executor'` to `'strong-executor'`; updated `slotsOf` to map legacy `cheap-executor`-only to `executor`, and legacy two-tier `cheap-executor` + `executor` (without `strong-executor`) to `executor` + `strong-executor`.
+- `govkit/config/model-roles.yaml`: renamed `cheap-executor` to `executor` and `executor` to `strong-executor` under `workers:`, keeping `roles.worker.default.profile: executor`.
+- `tests/govkit/models.test.mjs`: updated worker slot assertions and added tests for `executor` default, `strong-executor` escalation, and legacy `cheap-executor` / two-tier `slotsOf` mappings.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs
+- Expected: passes with 0 failures.
+Observed: 21 tests, 21 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 194e93909
+summary: Enforced default-deny strong-executor launch ceiling and verified scoped exceptions in models-core.mjs, govkit.mjs, hand.mjs, and launch.test.mjs.
+task: 2
+outcome: done
+worker: tasks-20261217122332 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/models-core.mjs`: added `exceedsWorkerCeiling(resolved, slots)` allowing only `(provider, model)` matching `executor` or `strong-executor` at or below its configured effort, default-denying all other models or strictly higher effort.
+- `govkit/bin/govkit.mjs`: forwarded `owner: flags.owner` to `hand(ctx, ...)`.
+- `govkit/bin/lib/hand.mjs`: added `approvalCoversLaunch` and enforced `exceedsWorkerCeiling` after `resolveRole` and before `startWorker` for `tasks` and `research` launches, requiring either `--owner` or a committed `approval` ledger entry matching the exact unchanged task, model, and effort.
+- `tests/govkit/launch.test.mjs`: added unit and integration tests for `exceedsWorkerCeiling` and `hand` ceiling enforcement, `--owner` single-hand exception, approval ledger verification, cross-task non-transfer, and post-approval task edit rejection; updated two existing tests for `executor` (`claude-haiku-5-5`) and `strong-executor`.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 44 tests, 44 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 194e93909
+summary: Added executor/strong-executor plan check rules, non-blocking oversized-task warnings, and worker mix / resolved exception summaries in plan-ask outputs.
+task: 3
+outcome: done
+worker: tasks-20261217122819 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/plan.mjs`: updated `atomicTaskProblems` for `executor`/`strong-executor`, added `planWarnings` for tasks with >4 `Write:` files or >5 steps, and added `workerMixLines` to `planHow`/`planShown`/`reviewedShown`/`askShown`/`revisedShown` to print `executor`/`strong-executor` counts, reasons, and exceptions above `strong-executor` with resolved `(provider, model, effort)`.
+- `govkit/bin/lib/plan-state.mjs`: passed `resolveProfiles` slot metadata into `planShown` and `revisedShown` in `fillApproval`.
+- `govkit/bin/lib/action.mjs`: passed `resolveProfiles` slot metadata into `planShown`, `askShown`, `reviewedShown`, and `revisedShown`, and surfaced `planWarnings(plan)` in `planWrittenVerdict` notes.
+- `tests/govkit/plan.test.mjs`: updated `cheap-executor` assertions to `executor`/`strong-executor` and added tests for `Profile: strong-executor` without reason refusal, `planWarnings`, and `planShown`/`reviewedShown` worker mix and resolved exception tuples.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 208 tests, 208 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

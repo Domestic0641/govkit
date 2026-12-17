@@ -1,6 +1,6 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
-import {SLOTS} from './profiles.mjs';
+import {SLOTS, WORKERS, tierRank} from './profiles.mjs';
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
@@ -902,7 +902,7 @@ function atomicTaskProblems(t, who) {
   else if (!m) out.push(`${who}: Mechanical is neither "eligible" nor "ineligible: <why>"`);
   else if (!m.eligible && !m.reason) out.push(`${who}: Mechanical is ineligible with no reason; write "ineligible: <why it needs judgment or final wording>"`);
   if (m?.eligible) {
-    if (t.profile?.name !== 'cheap-executor') out.push(`${who}: an eligible task is handed to the cheap-executor profile; write "Profile: cheap-executor: <why>"`);
+    if (!WORKERS.includes(t.profile?.name)) out.push(`${who}: an eligible task is handed to a worker profile; write "Profile: executor: <why>" or "Profile: strong-executor: <why>"`);
     if (!String(t.where ?? '').trim() || /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: an eligible task is handed to a worker; write "Where: a worker"`);
     if (!command) out.push(`${who}: Proof of an eligible task gives no command; write \`<one command>\` <what it should show>`);
     else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of an eligible task holds more than one command; write one command and its expected result`);
@@ -923,6 +923,17 @@ function unifiedTaskProblems(t, who) {
     if (!command) out.push(`${who}: Proof of a ${mode} task gives no backticked ${mode === 'structural' ? 'structural/limit command or "none"' : 'command'}`);
     else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of a ${mode} task holds more than one command; write one command and its expected result`);
     else if (!expected) out.push(`${who}: Proof of a ${mode} task gives no expected result; say what the command should show`);
+  }
+  return out;
+}
+// Non-blocking warnings for tasks that may be oversized (>4 Write: files or >5 steps).
+export function planWarnings(plan) {
+  const out = [];
+  for (const t of plan?.tasks ?? []) {
+    const who = `task ${t.n ?? '?'}`;
+    const writes = (t.write ?? []).length, steps = (t.steps ?? []).length;
+    if (writes > 4) out.push(`${who}: Write lists ${writes} files (more than 4); consider splitting into smaller tasks`);
+    if (steps > 5) out.push(`${who}: ${steps} steps (more than 5); consider splitting into smaller tasks`);
   }
   return out;
 }
@@ -1104,11 +1115,28 @@ const ratingsShown = (plan, reviewed = false, delivered = false) => {
   const k = plan.ratings, cap = f => f[0].toUpperCase() + f.slice(1);
   return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', reviewed ? reviewedAfterYes(plan, {delivered}) : follows(plan).afterYes];
 };
-export function planHow(plan, {reviewed = false, delivered = false} = {}) {
+function workerMixLines(plan, slots = null) {
+  const tasks = plan?.tasks ?? [];
+  const execCount = tasks.filter(t => t.profile?.name === 'executor').length;
+  const strongTasks = tasks.filter(t => t.profile?.name === 'strong-executor');
+  const exceptions = tasks.filter(t => t.profile?.name && tierRank(t.profile.name) >= 0);
+  if (!execCount && !strongTasks.length && !exceptions.length) return [];
+  const out = [];
+  if (execCount || strongTasks.length) out.push(`Workers: ${execCount} executor, ${strongTasks.length} strong-executor`);
+  for (const t of strongTasks) out.push(`- task ${t.n}: strong-executor — ${t.profile.reason}`);
+  for (const t of exceptions) {
+    const s = slots?.[t.profile.name];
+    const tuple = s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : '';
+    out.push(`- Exception: task ${t.n} on ${t.profile.name}${tuple} — ${t.profile.reason}`);
+  }
+  return out;
+}
+export function planHow(plan, {reviewed = false, delivered = false, slots = null} = {}) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
   const r = plan.review ?? parseReview(''), how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
+  const mix = workerMixLines(plan, slots);
   return [delivered ? '### How it was built' : '### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'), ...part('Not included', 'Not included'),
-    ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`])].join('\n');
+    ...part('Risks and assumptions', 'Risks and assumptions'), ...(mix.length ? ['', ...mix] : []), '', ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`])].join('\n');
 }
 const yesBlock = (lines, next, way = '') => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : []), ...(way ? ['', way] : [])].join('\n');
 // The actions of the plan that need the owner's yes, numbered, one line each (or one line saying none are needed), and the end of every plan ask: what the yes covers, then the choice.
@@ -1146,7 +1174,7 @@ export function decisionsShown(plan) {
   if (!mine.length) return [];
   return [[DECISIONS_HEAD, '', DECISIONS_SAID, ...mine.flatMap((d, i) => ['', `**${i + 1}. ${one(d.ask)}**`, '', `- Recommended: ${one(d.choice)}`, `- Other options, not recommended: ${one(d.rejected)}`, `- Why: ${one(d.why)}`])].join('\n')];
 }
-export function planShown(plan, {sizes} = {}) { return [...decisionsShown(plan), planHow(plan), ...growthShown(sizes), ...asksEnd(plan, [yesOf(plan)])].join('\n\n'); }
+export function planShown(plan, {sizes, slots = null} = {}) { return [...decisionsShown(plan), planHow(plan, {slots}), ...growthShown(sizes), ...asksEnd(plan, [yesOf(plan)])].join('\n\n'); }
 // What a plan review found and what was done about each finding, for the ask on a plan that was reviewed first. `review`: {findings: [{status, text}], notes: <a count>}, as the ledger's
 // finding lines are read (`findingsOf`): a line's text is the claim, then ` · evidence: …`, ` · touches: …` and, once settled, ` · why: <the reason>`. The owner is shown the claim and
 // the reason; where the evidence lies and what it touches stay in the ledger.
@@ -1160,7 +1188,7 @@ export function reviewShown(review, {delivered = false} = {}) {
     ...(lines.length ? ['', ...lines] : []), ...(notes ? ['', `It also left ${notes === 1 ? 'one note' : `${notes} notes`}${delivered ? '' : ' for the build'}, which ${notes === 1 ? 'changes' : 'change'} nothing you are asked to approve.`] : [])].join('\n');
 }
 // The ask on a plan that was reviewed first: the ask on a plan, with what the review found and what was corrected before the actions, what a yes does and the choice.
-export function reviewedShown(plan, review, {sizes, delivered = false} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true, delivered}), ...growthShown(sizes), reviewShown(review, {delivered}), ...asksEnd(plan, [delivered ? REVIEWED_DELIVERED_YES : REVIEWED_YES], '', true, delivered)].join('\n\n'); }
+export function reviewedShown(plan, review, {sizes, delivered = false, slots = null} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true, delivered, slots}), ...growthShown(sizes), reviewShown(review, {delivered}), ...asksEnd(plan, [delivered ? REVIEWED_DELIVERED_YES : REVIEWED_YES], '', true, delivered)].join('\n\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, why, whatChanges, see, notIncluded, capabilityOps, before}] in the order they are recorded; `newCapabilities`:
@@ -1273,9 +1301,9 @@ export function intentShown(spec = {}) {
   return [...lookBlock(spec), ...p.blocks, ...known, yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length, startingItems(spec).map(it => spec.items.indexOf(it) + 1)))].join('\n\n');
 }
 // One small item asked together with its plan: the item blocks, the decisions that are the owner's, how it will be built, then one "If you say yes" holding both parts' lines.
-export function askShown(spec, plan, {sizes} = {}) {
+export function askShown(spec, plan, {sizes, slots = null} = {}) {
   const p = intentParts(spec);
-  return [...lookBlock(spec), ...p.blocks, ...decisionsShown(plan), planHow(plan), ...growthShown(sizes), ...asksEnd(plan, [...p.yes, yesOf(plan)], p.next)].join('\n\n');
+  return [...lookBlock(spec), ...p.blocks, ...decisionsShown(plan), planHow(plan, {slots}), ...growthShown(sizes), ...asksEnd(plan, [...p.yes, yesOf(plan)], p.next)].join('\n\n');
 }
 // Notes about a plan that do not refuse it: a task of more than eight steps, a task kept here (its delivery then needs a fresh reviewer, or the owner's word), and an assumption not checked under the level check.
 export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),
@@ -1428,6 +1456,8 @@ export function revisedShown(was, now, opts = {}) {
   if (typeof opts?.recheck === 'string' && opts.recheck.trim()) blocks.push(['### Re-check', '', opts.recheck.trim()].join('\n'));
   const growth = growthShown(opts?.sizes);
   if (growth.length) blocks.push(...growth);
+  const mix = workerMixLines(b, opts?.slots);
+  if (mix.length) blocks.push(mix.join('\n'));
   const lines = [...(blocks.length ? blocks : ['No protected section changed.'])];
   if (unchanged.length) lines.push(`Unchanged protected sections: ${unchanged.join(', ')}.`);
   return lines.join('\n\n');

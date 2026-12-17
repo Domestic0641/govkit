@@ -32,7 +32,7 @@ function scratch(fn) {
 }
 const project = (repo, yaml) => { writeFileSync(join(repo, 'govkit.yaml'), yaml); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project models'); };
 const worker = o => { const r = resolveModels({kitRoot, ...o}).worker; return [r.model, r.modelLevel, r.thinking, r.thinkingLevel]; };
-const KIT_WORKER = ['claude-bridge/claude-sonnet-5-5', 'kit', 'medium', 'kit'];
+const KIT_WORKER = ['claude-bridge/claude-haiku-5-5', 'kit', 'medium', 'kit'];
 
 test('all nine combinations of openness and reach pick the tier and role slots; unrated defaults to low', () => {
   const L = ['low', 'middle', 'high'], got = [];
@@ -58,7 +58,7 @@ test('all nine combinations of openness and reach pick the tier and role slots; 
     'unrated defaults to low tier and executor',
   );
   assert.equal(pickTier(null).tier, 'low');
-  assert.equal(pickSlot('worker', {taskProfile: {name: 'cheap-executor', reason: 'mechanical'}}).slot, 'cheap-executor');
+  assert.equal(pickSlot('worker', {taskProfile: {name: 'strong-executor', reason: 'judgment'}}).slot, 'strong-executor');
   assert.equal(pickSlot('worker', {taskProfile: {name: 'medium.planner', reason: 'judgment'}}).slot, 'medium.planner');
   assert.throws(() => pickSlot('worker', {taskProfile: {name: 'strong-planner', reason: 'legacy'}}), /not a slot/);
 });
@@ -66,7 +66,7 @@ test('all nine combinations of openness and reach pick the tier and role slots; 
 test('tiers, workers, slots, and tierRank invariants', () => {
   assert.deepEqual(TIERS, ['low', 'medium', 'high']);
   assert.deepEqual(TIER_ROLES, ['planner', 'reviewer']);
-  assert.deepEqual(WORKERS, ['cheap-executor', 'executor']);
+  assert.deepEqual(WORKERS, ['executor', 'strong-executor']);
   assert.equal(SLOTS.length, 8);
   assert.equal(EFFORTS.includes('medium'), true);
   assert.deepEqual([tierRank('low'), tierRank('low.planner'), tierRank('low.reviewer'), tierRank('medium.planner'), tierRank('high.reviewer'), tierRank('executor')], [0, 0, 0, 1, 2, -1]);
@@ -77,8 +77,8 @@ test('govkit/config/model-roles.yaml defines the eight slots and low-tier defaul
   const doc = parse(readFileSync(join(ROOT, 'govkit', 'config', 'model-roles.yaml'), 'utf8'), 'model-roles.yaml');
   const slots = slotsOf(doc, 'model-roles.yaml', {all: true});
   assert.deepEqual(Object.keys(slots).sort(), [...SLOTS].sort());
-  assert.deepEqual(slots['cheap-executor'], {model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'});
-  assert.deepEqual(slots.executor, {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'});
+  assert.deepEqual(slots.executor, {model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'});
+  assert.deepEqual(slots['strong-executor'], {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'});
   assert.deepEqual(slots['low.planner'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'low'});
   assert.deepEqual(slots['low.reviewer'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'medium'});
   assert.deepEqual(slots['medium.planner'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'medium'});
@@ -99,6 +99,11 @@ test('slotsOf validates tiers/workers, rejects legacy profiles, and merges kit -
   assert.throws(() => slotsOf({tiers: {low: {coder: {model: 'm'}}}}, 'host'), /not a tier role/);
   assert.throws(() => slotsOf({workers: {boss: {model: 'm'}}}, 'host'), /not a worker/);
   assert.throws(() => slotsOf({tiers: {}, workers: {}}, 'kit', {all: true}), /missing/);
+  assert.deepEqual(slotsOf({workers: {'cheap-executor': {model: 'm1'}}}, 'host'), {executor: {model: 'm1'}});
+  assert.deepEqual(
+    slotsOf({workers: {'cheap-executor': {model: 'm1'}, executor: {model: 'm2'}}}, 'host'),
+    {executor: {model: 'm1'}, 'strong-executor': {model: 'm2'}},
+  );
   assert.throws(() => slotsOf({tiers: {}, other: 1}, 'host: profile_sets.alt', {only: true}), /other/);
   assert.throws(() => choice({profile: 'strong-planner', model: 'm'}, 'c', ['model', 'profile']), /the slots are/);
   assert.deepEqual(choice({profile: 'medium.planner', model: 'm'}, 'c', ['model', 'profile']), {model: 'm'});
@@ -131,15 +136,16 @@ test('placeSession performs direct single-slot comparison and handles unreadable
   assert.equal(placeSession({model: 'claude-opus-5-5', thinking: null}, target).state, 'cannot-tell');
 });
 
-test('coversChoice uses tierRank and escalateProfile only escalates cheap-executor', () => {
+test('coversChoice uses tierRank and escalateProfile only escalates executor', () => {
   assert.equal(coversChoice({profile: 'low.planner'}, 'low.planner'), true);
   assert.equal(coversChoice({profile: 'low.planner'}, 'medium.planner'), false);
   assert.equal(coversChoice({profile: 'medium.planner'}, 'low.planner'), true);
   assert.equal(coversChoice({profile: 'high.planner'}, 'medium.planner'), true);
   assert.equal(coversChoice({profile: 'executor'}, 'low.planner'), false);
   assert.equal(coversChoice(null, 'low.planner'), false);
-  assert.equal(escalateProfile('cheap-executor'), 'executor');
-  assert.equal(escalateProfile('executor'), null);
+  assert.equal(escalateProfile('executor'), 'strong-executor');
+  assert.equal(escalateProfile('strong-executor'), null);
+  assert.equal(escalateProfile('cheap-executor'), null);
   assert.equal(escalateProfile('low.planner'), null);
   assert.match(standingLine({state: 'enough', called: 'low.planner', calledWhy: 'unrated', session: {model: 'm', thinking: 'low'}}), /matching/);
   assert.match(standingLine({state: 'cannot-tell', called: 'low.planner', why: 'unreadable', session: null}), /Nothing is stopped/);
@@ -230,7 +236,7 @@ test('models set commits the choice with the owner\'s words; the listing shows i
   assert.match(file, /plan-reviewer:/); assert.match(file, /owner: "yes: \\"use fable\\" # for p1"/);
   const listed = modelsList(c, {plan: 'p1'}).output;
   assert.match(listed, /- plan-reviewer: pi \(kit\) · claude-bridge\/claude-fable-5-2 \(change\) · high \(change\) · .*covers plan-review/);
-  assert.match(listed, /- worker: pi \(kit\) · claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · slot executor: .*covers research, tasks/);
+  assert.match(listed, /- worker: pi \(kit\) · claude-bridge\/claude-haiku-5-5 \(kit\) · medium \(kit\) · slot executor: .*covers research, tasks/);
   assert.match(listed, /- planner: .*covers planning/);
   assert.match(listed, /- live-check: .*no hand-over the kit starts runs on it/);
   assert.match(modelsList(c).output, /- plan-reviewer: pi \(kit\) · claude-bridge\/claude-opus-5-5 \(kit\)/, 'without the plan, the change\'s choice is not shown');

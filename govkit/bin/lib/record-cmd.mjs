@@ -12,7 +12,7 @@ import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
-import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat} from './plan.mjs';
+import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat, planWarnings} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
@@ -449,7 +449,7 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     const ph = placeholderIn(dropInstructionLines(text), templatePlaceholders(ctx.kitRoot, 'capability'));
     if (ph) problems.push({name: 'Purpose', what: `a placeholder is still in the text: ${ph}`, section: 'Purpose'});
     if (!footEntry(text)) problems.push({name: '(the draft)', what: 'it needs a "## Record" foot of "- key: value" lines', unnamed: true});
-    return {rows: merge(rows, problems)};
+    return {rows: merge(rows, problems), notes: tasksStage ? planWarnings(plan) : []};
   }
   const it = readItem(text);
   if (!it) return {rows: [{name: '(the draft)', status: 'wrong: it must be a title, the sections, then a "## Record" foot of "- key: value" lines', unnamed: true}]};
@@ -557,7 +557,7 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   if (tasksStage) rows.push(...['Tests', 'Documentation'].filter(n => !dueBlocksOf(kitRoot, plan, kitText) || dueBlocksOf(kitRoot, plan, kitText).includes(n)).map(n => ({name: n, section: n, status: 'ok'})), {name: 'Tasks', section: 'Tasks', status: 'ok'});
   const problems = [...new Set([...bad.filter(m => tasksStage || !tasksPartProblem(m)), ...refs])].map(m => ({...planGap(m, plan, due), what: m}));
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
-  return {rows: merge(rows, problems)};
+  return {rows: merge(rows, problems), notes: tasksStage ? planWarnings(plan) : []};
 }
 // The entries the route fills from the owner's words: left as `record new` made them, they are not incomplete.
 const APPROVALS = ['approval', 'intent-approval'];

@@ -7,9 +7,13 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
-import {openAndPlan} from './flow.mjs';
+import {openAndPlan, passPlanReview} from './flow.mjs';
 import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
 import {sessionNow} from '../../govkit/bin/lib/session.mjs';
+import {exceedsWorkerCeiling} from '../../govkit/bin/lib/models-core.mjs';
+import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {planFile, planLedger} from '../../govkit/bin/lib/paths.mjs';
+import {execFileSync} from 'node:child_process';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -123,7 +127,7 @@ test('Phase 1 research placement leaves role titles alone except for the validat
 });
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
-  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
+  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
   assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.reviewer', profileWhy: "no ratings yet: the kit's default slot for this role"});
   assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'low', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.planner', profileWhy: "no ratings yet: the kit's default slot for this role"});   // the planner's slot, at low effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
@@ -400,8 +404,8 @@ setTimeout(() => process.exit(0), 400);
 test('profile: resolveRole passes the ratings and a task\'s profile on, and says what picked the profile', () => {
   const r = resolveRole(kitRoot, 'stage-1-plan-review', {ratings: {risk: 'low', openness: 'high', reach: 'high'}});
   assert.deepEqual([r.profile, r.model, r.thinking], ['high.reviewer', 'claude-bridge/claude-fable-5-2', 'medium']);
-  const w = resolveRole(kitRoot, 'worker', {taskProfile: {name: 'cheap-executor', reason: 'mechanical'}});
-  assert.deepEqual([w.profile, w.model, w.profileWhy], ['cheap-executor', 'claude-bridge/claude-haiku-5-5', "the plan's line on the task: mechanical"]);
+  const w = resolveRole(kitRoot, 'worker', {taskProfile: {name: 'strong-executor', reason: 'judgment'}});
+  assert.deepEqual([w.profile, w.model, w.profileWhy], ['strong-executor', 'claude-bridge/claude-sonnet-5-5', "the plan's line on the task: judgment"]);
 });
 
 test('profile: the session\'s provider, model and effort come from Paseo\'s record, else pi\'s environment, else not at all', () => {
@@ -582,3 +586,92 @@ test('waiting repeats bounded wait calls across the full budget and reports time
     } finally { rmSync(spending.dir, {recursive: true, force: true}); }
   } finally { rmSync(a.dir, {recursive: true, force: true}); }
 });
+
+test('exceedsWorkerCeiling default-denies unrecognized models, stronger models, and strictly higher effort', () => {
+  const slots = {
+    executor: {provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'},
+    'strong-executor': {provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'},
+  };
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'low'}, slots), false);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'}, slots), false);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'}, slots), false);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'high'}, slots), true);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'high'}, slots), true);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'}, slots), true);
+  assert.equal(exceedsWorkerCeiling({provider: 'other', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'}, slots), true);
+  assert.equal(exceedsWorkerCeiling({provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'unknown'}, slots), true);
+  assert.equal(exceedsWorkerCeiling(null, slots), true);
+});
+
+test('hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer', () => inRepo(dir => {
+  seed(dir);
+  approveIntent(dir, 'one', 'First item');
+    const wt = openAndPlan(dir);
+    const planPathInit = join(wt, planFile('p1'));
+    writeFileSync(planPathInit, readFileSync(planPathInit, 'utf8').replace(/Where:\s*here/gi, 'Where: hand').replace(/^(#{2,3}\s+(?:Task\s+)?1\b)/m, '### 2. Second\n- Where: hand\n- Proof: `node -e "process.exit(0)"`\n- Expected: exits 0\n- Write: b.txt\n\n$1'));
+    execFileSync('git', ['-C', wt, 'add', '-f', planFile('p1')]);
+    execFileSync('git', ['-C', wt, 'commit', '-m', 'hand tasks']);
+    passPlanReview(wt, 'p1');
+
+    const p = mkdtempSync(join(tmpdir(), 'govkit-ceiling-'));
+    try {
+      const bin = join(p, 'bin'); mkdirSync(bin);
+      writeFileSync(join(bin, 'paseo'), FAKE_PASEO);
+      chmodSync(join(bin, 'paseo'), 0o755);
+      writeFileSync(join(bin, 'answers.json'), JSON.stringify({
+        'project ls': {out: [{id: 'ws1', name: 'p1', path: wt}]},
+        'agent list': {out: []},
+        'run': {out: {id: 'a1'}},
+        'inspect a1': {out: {id: 'a1', status: 'running', workspacePath: wt}},
+      }));
+      const env = {PATH: `${bin}:${process.env.PATH}`};
+      const ctx = {repo: wt, kitRoot, env, launcher: launcherFor(env)};
+      const autoStart = (_c, t) => [{action: 'execute', target: t.label}];
+
+      // Unapproved model exceeding strong-executor is refused before launch.
+      assert.throws(
+        () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
+        /exceeds the worker ceiling/
+      );
+
+      // Single-hand --owner flag allows this one hand-over.
+      const resOwner = hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', owner: 'approved for task 1', autoStart});
+      assert.ok(resOwner.id);
+      rmSync(join(wt, '.govkit', 'hand'), {recursive: true, force: true});
+
+      // Without --owner, still refused.
+      assert.throws(
+        () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
+        /exceeds the worker ceiling/
+      );
+
+      // Record an approval ledger entry for task 1 with claude-opus-5-5 high.
+      const ledgerPath = join(wt, planLedger('p1'));
+      const existing = readFileSync(ledgerPath, 'utf8');
+      writeFileSync(ledgerPath, `${existing}\n\n---\n\nentry: 99\nkind: approval\nrecord: plan-ledger\nplan: p1\napproved: plan\ndate: 2026-12-17\nauthority: test\n\nApproved task 1 with claude-bridge/claude-opus-5-5 high.\n`);
+      execFileSync('git', ['-C', wt, 'add', '-f', planLedger('p1')]);
+      execFileSync('git', ['-C', wt, 'commit', '-m', 'approve task 1 opus']);
+
+      // Approved task 1 with exact model+effort succeeds.
+      const resApproved = hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart});
+      assert.ok(resApproved.id);
+      rmSync(join(wt, '.govkit', 'hand'), {recursive: true, force: true});
+
+      // Does not transfer to task 2.
+      assert.throws(
+        () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '2', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
+        /exceeds the worker ceiling/
+      );
+
+      // Post-approval unapproved task edit is refused.
+      const planPath = join(wt, planFile('p1'));
+      writeFileSync(planPath, readFileSync(planPath, 'utf8').replace(/^(#{2,3}\s+(?:Task\s+)?1\b[^\n]*)/m, '$1 edited'));
+      execFileSync('git', ['-C', wt, 'add', '-f', planFile('p1')]);
+      execFileSync('git', ['-C', wt, 'commit', '-m', 'unapproved edit to task 1']);
+      passPlanReview(wt, 'p1');
+      assert.throws(
+        () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
+        /exceeds the worker ceiling/
+      );
+    } finally { rmSync(p, {recursive: true, force: true}); }
+}));
