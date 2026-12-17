@@ -1356,3 +1356,40 @@ Findings 17.1, 17.2, 17.3 (and note 17.4); commit e575f8e8f (including Task 12 a
 
 ## Findings
 - [corrected] Merging main into change/single-change-artifact at e575f8e8f updated govkit/bin/lib/hand.mjs and govkit/bin/lib/plan.mjs after Task 12's pre-merge evidence (9360fc15d), requiring a fresh Task 12 evidence entry at merged HEAD · evidence: repair-outstanding on delivery-review passed · touches: delivery · why: Re-record Task 12 evidence at merged HEAD after main merge (e575f8e8f)
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: delivered
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: bd3b9a508
+summary: task 12: Re-verified Task 12 proof on merged HEAD (e575f8e8f) with main merge resolved
+task: 12
+outcome: done
+worker: tasks-20261217161812 · gemini-4-hydrogen
+
+## Done
+Re-verified Task 12's pure `change-artifact.mjs` split, `inputs.mjs` fs wrappers, `ask-composer.mjs` tightening, `code-boundaries.test.mjs`, `change-artifact.test.mjs`, and `plan.test.mjs` after cleanly merging `main` (`researcher-profile`) at `e575f8e8f`.
+
+## Proof observed
+- Command: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/change-artifact-boundary.test.mjs tests/govkit/change-artifact.test.mjs tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs`
+- Expected: passes with 0 violations and 0 failures.
+- Observed: passed (verified on merged HEAD `e575f8e8f` in deliver-check run `0003-c0a56126`, 225/225 tests passed, 0 failures, 0 boundary violations).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
