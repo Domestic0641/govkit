@@ -9740,3 +9740,22 @@ Not applicable: compare-the-project-check-s-367-4-s-agai-20261216 and carry-succ
 - the-correction-evidence-guard-red-for-du-20261213: left open
 - avoid-crediting-unrelated-test-count-cha-20261212: left open
 - a-change-that-the-plan-says-must-merge-a-20261208: left open
+
+---
+
+entry: 85
+kind: withdrawn
+record: governance-ledger
+action: planning
+route: withdrawn
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: I'm going to withdraw this change. This change is cancelled.
+base: e7f40bda9
+summary: the plan execution-cost-guard was withdrawn; change/execution-cost-guard holds commits and was kept
+concerns: execution-cost-guard
+
+> Any section may be answered "not applicable: <why>".
+
+## What was withdrawn
+The plan execution-cost-guard, for the items execution-cost-guard. change/execution-cost-guard holds commits, so the command kept it and its worktree.
