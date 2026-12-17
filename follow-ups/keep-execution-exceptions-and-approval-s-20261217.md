@@ -30,5 +30,5 @@ none
 - seen-in: single-change-artifact
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: single-change-artifact (the owner said: Okay, that's approved.)
