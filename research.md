@@ -27855,3 +27855,296 @@ Keep ceremony first; preserve the implementation, not stale proof. The initial s
 - automatic-in-place: Reassess quick edits against gate and warm-planner coverage — `follow-ups/reassess-quick-edits-against-gate-and-wa-20261217.md`.
 - research-completeness: Reassess research completeness against bounded planner research — `follow-ups/reassess-research-completeness-against-b-20261217.md`.
 - verification-integrity: Reassess verification gaps after mechanical gate design — `follow-ups/reassess-verification-gaps-after-mechani-20261217.md`.
+
+---
+
+entry: 356
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 667875bca
+summary: Map all code, config schemas, host/project configs, and tests affected by replacing the six-profile ladder and intake setting with explicit difficulty pairs
+concerns: difficulty-model-pairs
+status: open
+
+## Question
+Which code modules, config files (kit defaults, host `model-roles.yaml`, project `govkit.yaml` / `model-roles.yaml`), and tests currently implement or assert on the six-profile ladder (`cheap-executor`, `executor`, `normal-planner`, `strong-planner`, `normal-architect`, `strong-architect`), `profile_sets`/`active_set`, `intake`, session model comparison, task `Profile:` parsing, and `govkit models` / `govkit models use`? Specifically:
+1. How are `profiles`, `profile_sets`, `active_set`, and `roles` parsed, merged across kit/host/project/change layers, validated, and written (including `govkit models use`)?
+2. What does the current host `~/.config/govkit/model-roles.yaml` (or `$XDG_CONFIG_HOME/govkit/model-roles.yaml`) and repo `govkit.yaml` contain, and what migration or compatibility choices (e.g. old `profiles:` keys vs new `tiers:`/`workers:` or nested `profiles:` keys, old `intake:` in `govkit.yaml`) does the owner need to decide?
+3. How do `profiles.mjs`, `models.mjs`, `hand.mjs`, `start.mjs`, `start-inputs.mjs`, `action.mjs`, `session-model.mjs`, `settings.mjs`, and plan/task validation parse and enforce profile names, ratings-to-profile picking, session stronger/weaker comparison, and task `Profile:` lines?
+4. Which test files cover these behaviours?
+
+Decisions that change on the answer: exact YAML schema for difficulty tiers and worker profiles, backward-compatibility / migration behaviour for existing host and project configs (including `intake:` in `govkit.yaml`), task `Profile:` syntax and validation rules, session-comparison behaviour, and exact list of code and test files affected.
+
+## Where to look
+- `govkit/bin/` and `govkit/bin/lib/` (especially `profiles.mjs`, `models.mjs`, `model-roles.mjs`, `hand.mjs`, `settings.mjs`, `start.mjs`, `start-inputs.mjs`, `action.mjs`, `session-model.mjs`, `plan-validate.mjs` or equivalent)
+- `govkit/model-roles.yaml` (or kit default model-roles file), repo `govkit.yaml`, and host `~/.config/govkit/model-roles.yaml` (read-only)
+- `tests/` (grep for profile names, `profile_sets`, `active_set`, `intake`, `model-roles`, `govkit models`)
+
+## Budget and stop
+Single focused codebase pass (about 5–10 minutes); stop once every code module, config file, and test file touching profiles/intake/model-roles is inventoried with exact file paths, function/key names, and current host config structure.
+
+## Handed to
+Handed to a research worker (`govkit hand normal-architect-ladder --unit research`) so the planner stays within its pre-research file-read limit and gets a complete, verified code and test inventory.
+
+---
+
+entry: 357
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 667875bca
+summary: Map all cards, rules, templates, docs, AGENTS.md, and size limits referencing the six-profile ladder or intake setting
+concerns: difficulty-model-pairs
+status: open
+
+## Question
+Which non-code repository surfaces — `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/docs/`, `govkit/design.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `standards/`, and `AGENTS.md` — reference the six-profile ladder names (hyphenated or spaced), `intake` profile selection, task `Profile:` syntax, or plan/delivery review profile rules, and do any of those files overlap with open plans (`slim-ceremony-and-triage`, `research-completeness`)?
+
+Decisions that change on the answer: exact list of non-code surfaces to update in the plan, whether any `govkit/text-limits.txt` or `govkit/start-limits.txt` entries will need raises (which require owner approval at acceptance), and any overlap coordination with open plans.
+
+## Where to look
+- `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/docs/`, `govkit/design.md`
+- `govkit/text-limits.txt`, `govkit/start-limits.txt`
+- `standards/`, `AGENTS.md`
+- Open plans listed in `start` inputs (`slim-ceremony-and-triage`, `research-completeness`) for file overlap
+
+## Budget and stop
+Single focused grep-and-read pass (about 5 minutes); stop once every non-code reference and limit entry is listed with file paths and line numbers.
+
+## Handed to
+Handed to a research worker (`govkit hand normal-architect-ladder --unit research`) in parallel with the code/config inventory to keep research fast and within the planner's read limit.
+
+---
+
+entry: 358
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 667875bca
+summary: Complete inventory of code, configs, specs/docs, and tests implementing the six-profile ladder, profile_sets/active_set, intake, session comparison, and task Profile lines
+concerns: difficulty-model-pairs
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. How `profiles`, `profile_sets`, `active_set`, and `roles` are parsed, merged, validated, and written
+
+**Layers and precedence (narrowest wins, per `provider`, `model`, and `thinking` separately):**
+1. **Kit (`govkit/config/model-roles.yaml`)**: parsed by `kitProfiles(kitRoot)` and `kitRoles(kitRoot)` in `govkit/bin/lib/models.mjs`.
+   - `profiles:` must contain all six `PROFILES` (`cheap-executor`, `executor`, `normal-planner`, `strong-planner`, `normal-architect`, `strong-architect`) with non-empty `model` and `thinking` (optional `provider`, defaulting to `'pi'`).
+   - `roles:` defines `planner`, `plan-reviewer`, `delivery-reviewer`, `worker`, `live-check`, each with `workflows:` and `default:` (`profile:` or direct `model`/`thinking`). Only the kit's file maps workflows to roles.
+2. **Host (`$XDG_CONFIG_HOME/govkit/model-roles.yaml` if absolute, else `~/.config/govkit/model-roles.yaml`, via `hostFile(env)` in `govkit/bin/lib/models-core.mjs`)**: parsed by `hostSettings(env, roles)` in `govkit/bin/lib/models.mjs`.
+   - Allowed top-level keys: `version`, `roles`, `profiles`, `profile_sets`, `active_set`.
+   - `profiles` and each entry of `profile_sets` are validated by `profilesOf(..., where, false)` in `models-core.mjs` — keys must be in `PROFILES`; values validated by `choice()` (`provider`, `model`, `thinking`). `profile_sets.default` is forbidden.
+   - `active_set` must be a non-empty string present in `profile_sets`. If set, `hostSettings` merges `mergeProfiles(profileSets[activeSet], directProfiles)` (top-level `profiles` wins per field over the active set).
+   - `roles.<role>` only allows `default:` with `provider`/`model`/`thinking` (rejects `role:` or `profile:`).
+3. **Project (`govkit.yaml` at the default branch via `readConfig(repo, defaultOrHead(repo))` in `govkit/bin/lib/config.mjs` and `projectSettings` in `govkit/bin/lib/models.mjs`)**:
+   - Allowed top-level keys include `models`, `profiles`, `profile_sets`, `active_set`, `intake`.
+   - `parseConfig()` validates `profiles` and `profile_sets.<name>` against `PROFILES` (rejects `profile_sets.default`), `active_set` against `profile_sets`, and `intake` against `PROFILES.filter(canTakeIn)` (excludes `EXECUTORS`: `cheap-executor`, `executor`).
+   - `projectSettings()` merges `c.activeSet ? mergeProfiles(c.profileSets[c.activeSet], c.profiles) : c.profiles`.
+   - `resolveProfilesFrom(kit, host, project)` in `models-core.mjs` merges `kit` -> `host` -> `project` per field (`provider`, `model`, `thinking`), tracking `*Level`.
+4. **Change (`models/<plan>.yaml` on the `govkit-records` branch)**: parsed by `changeChoices(repo, plan, roles)` in `models.mjs`.
+   - Validated per role with `choice(v, where, [...FIELDS, 'owner', 'profile'])`. `profile` must be in `PROFILES` if present.
+   - Written by `modelsSet()` (`govkit models set <plan> <role> ... --owner "<words>"`), which replaces the role's entry whole and records `profile: plannerProfile(called).profile` when `role === 'planner'` and ratings exist.
+5. **Hand-over (`--provider`, `--model`, `--thinking` flags on `govkit hand`)**: applied in `resolveModels()` (`models.mjs`) to the role covering `handOver.workflow`.
+
+**Writing host config (`govkit models use <set>`):**
+- `modelsUse(ctx, {set})` in `govkit/bin/lib/models.mjs` reads `hostFile(ctx.env)`, parses it with `hostSettings()`, validates `set === 'default' || set in host.profileSets` (refusing unknown sets without modifying the file), deletes `active_set` on `default` or sets `next.active_set = want`, and rewrites the file with `renderReadableYaml(next)` (preserving `profile_sets`, `profiles`, `roles`, `version`).
+
+### 2. Current host `model-roles.yaml`, repo `govkit.yaml`, and owner migration/compatibility choices
+
+**Current host `/home/ubuntu/.config/govkit/model-roles.yaml`:**
+- `version: 1`
+- `active_set: "antigravity"`
+- `profile_sets:` defines four sets (`anthropic`, `antigravity`, `plus-hybrid`, `openai`), each mapping all six profile keys (`cheap-executor`, `executor`, `normal-planner`, `strong-planner`, `normal-architect`, `strong-architect`) to `{provider, model, thinking}`.
+  - Note: in `antigravity`, `cheap-executor`/`executor` = `gemini-4-hydrogen` (`low`/`medium`), `normal-planner`/`strong-planner` = `gemini-4-neon` (`low`/`medium`), `normal-architect`/`strong-architect` = `gemini-4-carbon` (`low`/`medium`).
+  - Note: in `plus-hybrid`, `normal-planner` = `gemini-4-neon/low`, `strong-planner` = `openai-codex/gpt-6.2-sol/medium`, `normal-architect` = `gemini-4-neon/medium`, `strong-architect` = `openai-codex/gpt-6.3-astra/medium`.
+  - Note: in `openai`, `normal-planner` and `normal-architect` share `gpt-6.2-sol/medium`, and `strong-planner` and `strong-architect` share `gpt-6.3-astra/medium`.
+- `roles: { live-check: { default: { provider: "deepseek", model: "deepseek/deepseek-flash", thinking: "low" } } }`
+
+**Current repo `govkit.yaml`:**
+- Lines 1-11: `publication: balanced`, `check: ...`, and line 11: `intake: normal-architect`. Does not currently define `profiles`, `profile_sets`, `active_set`, or `models`.
+
+**Migration / compatibility choices for the owner to decide:**
+1. **Config schema for host `model-roles.yaml` and project `govkit.yaml`:** whether to replace the flat 6-key `profiles:` / `profile_sets.<set>:` keys with the new difficulty/worker structure (e.g. `tiers:`/`workers:` or nested `profiles:`) outright, or support reading legacy 6-profile keys during a transition (and whether `govkit models use` or a migration helper rewrites the host file, noting `~/.config/govkit/model-roles.yaml` is outside the repo).
+2. **`intake:` in `govkit.yaml`:** repo `govkit.yaml` currently has `intake: normal-architect` (line 11). If `intake` is removed from `TOP` in `config.mjs`, existing projects with `intake:` in `govkit.yaml` will fail `parseConfig()` unless `intake:` is either removed from `govkit.yaml` in the same change (and handled/deprecated or rejected in other projects) or kept/ignored as deprecated.
+3. **In-flight change records (`models/<plan>.yaml`) and `hand.json`:** `models/<plan>.yaml` can store `profile: <name>` on `planner`, `hand.json` records `profile`, and `loop.json` records `profile` per task/attempt. Decide whether legacy six-profile names in existing records or task `Profile:` lines should be rejected or mapped/tolerated.
+
+### 3. How modules parse and enforce profiles, ratings-to-profile picking, session comparison, and task `Profile:` lines
+
+- **`govkit/bin/lib/profiles.mjs`** (pure rules, no I/O):
+  - Exports `PROFILES` (6-element array), `EXECUTORS` (`['cheap-executor', 'executor']`), `EFFORTS`, `profileRank`, `ratingWords`, `plannerProfile`, `pickProfile`, `canTakeIn`.
+  - `plannerProfile(ratings)`: uses `openness` and `reach` only -> `normal-planner` if both `low` or one `middle` + one `low`; `strong-architect` if both `high`; `strong-planner` otherwise. Unrated defaults to `strong-planner`.
+  - `pickProfile(role, {ratings, taskProfile})`:
+    - `worker`: uses `taskProfile` (throws if not in `PROFILES`), else `'executor'`.
+    - `planner`: `plannerProfile(ratings)`.
+    - `plan-reviewer`: `'strong-planner'` if planner is `'normal-planner'`, else `'strong-architect'`.
+    - `delivery-reviewer`: `'strong-planner'` if planner is `'normal-planner'`, else `planner.profile`.
+- **`govkit/bin/lib/models-core.mjs`** (pure resolution & session comparison):
+  - `escalateProfile(profile)`: `'cheap-executor' -> 'executor'`, else `null`.
+  - `placeSession(session, profiles)`: reads `{provider, model, thinking}` (provider defaults to `'pi'`). Finds all `PROFILES` matching `provider` and `model`; if none match, returns `{state: 'read', atLeast: null}` (counts as weaker than all). If `thinking` is not in `EFFORTS`, returns `'cannot-tell'`. Otherwise picks the highest-ranked matching profile where `effortRank(session.thinking) >= effortRank(profiles[n].thinking)`.
+  - `standingLine`, `coversChoice` (`profileRank(c.profile) >= profileRank(called)`), `intakeLine`, `standingAdvice`.
+- **`govkit/bin/lib/models.mjs`**:
+  - `resolveProfiles`, `resolveModels`, `intakeProfile` (defaults to `'strong-planner'`), `standing`, `standingAt`, `choiceCovers`, `intakeText`, `standingText`, `modelsList`, `modelsUse`, `modelsSet`.
+- **`govkit/bin/lib/config.mjs`**:
+  - Validates `models`, `profiles`, `profile_sets`, `active_set`, and `intake` (using `PROFILES` and `canTakeIn`).
+- **`govkit/bin/lib/session.mjs`**:
+  - `sessionNow(l, env)` reads `{provider, model, thinking}` via `paseo inspect <id> --json` or `PI_PROVIDER`/`PI_MODEL`/`PI_REASONING_LEVEL`. (No profile names here; pure session model reader.)
+- **`govkit/bin/lib/start-inputs.mjs`**:
+  - Pure renderer for `start` inputs; does not parse or enforce profile names itself (the `## Profile` section is appended in `action.mjs:306` via `profileText`).
+- **`govkit/bin/lib/action.mjs` & `govkit/bin/lib/action-core.mjs`**:
+  - `profileText(ctx, t, stage)` (`action.mjs:524-540`): at `intent` stage or before ratings, calls `intakeText(ctx)`; once rated, calls `standingText(ctx, t.name, ratings)` and `plannerStanding(ctx, t)`.
+  - `plannerLine(ctx, t, look, inPlace)` (`action.mjs:544-550`): prints `Planner: when you say yes, it starts on the <profile>...` using `resolveRole`.
+  - `plannerStanding` + `weakerRefusal` (`action.mjs:820-821, 886-887, 1103-1104, 1534-1535`; `action-core.mjs:329-332`): refuses `plan written` / meaning routes when `standingNow.st.state === 'weaker' && !standingNow.covered`.
+- **`govkit/bin/lib/level.mjs`**:
+  - Uses `standingText` and `standing` (`standingTextSafe`, `plannerStartsLine`) when Phase 1 ratings complete or ratings change / `in-place` is set.
+- **`govkit/bin/lib/hand.mjs`, `hand-core.mjs`, `launch.mjs`**:
+  - `launch.mjs:resolveRole()` calls `resolveModels()` and `roleFor()`.
+  - `hand-core.mjs`: groups/refuses tasks with different `Profile:` values (`nameOf = n => profileOf(n)?.name ?? 'executor'`), and `loopIdentity()` validates `loop.profile` against `PROFILES`.
+  - `hand.mjs:380`: passes `ratings` and `taskProfile` (or `looped.profile`) to `resolveRole()`.
+- **`govkit/bin/lib/loop.mjs` & `loop-core.mjs`**:
+  - `loop.mjs`: `retries` allows 1 retry on `Verify: command` for `['cheap-executor', 'executor']`; `escalate` calls `escalateProfile` for `'cheap-executor'`. `loop-core.mjs` defaults `escalate = escalateProfile`.
+- **`govkit/bin/lib/plan.mjs`**:
+  - `parseProfileLine(text)` (`580-585`): parses `Profile: <name>: <reason>` into `{name, reason}`.
+  - `atomicTaskProblems()` (`827`): legacy atomic-1 gate requires `t.profile?.name === 'cheap-executor'` for `Mechanical: eligible`.
+  - `checkTasks()` (`958-961`): validates `t.profile.name` is in `PROFILES` and `t.profile.reason` is non-empty.
+- **Note on `start.mjs`, `session-model.mjs`, `settings.mjs`:** These filenames do not exist in `govkit/bin/lib/`; their roles are handled by `action.mjs` + `inputs.mjs` + `start-inputs.mjs`, `session.mjs`, and `config.mjs`.
+
+### 4. Test files covering these behaviours
+
+**Core unit & integration tests (directly assert on profile names, ladders, `profile_sets`, `active_set`, `intake`, `Profile:`, or `models`):**
+- `tests/govkit/models.test.mjs` (46 matches): layer precedence, host/project/change validation, `models set`, `pickProfile` across all 9 openness/reach combinations, `profiles` merging, `intake` validation and default, `placeSession` (including provider matching), `standing` / `models <plan>` output.
+- `tests/govkit/provider.test.mjs` (20 matches): `provider` in `models`/`profiles`, `--provider` CLI, `hand` forwarding, `plannerLine`, `profile_sets` + `active_set` + `govkit models use`.
+- `tests/govkit/plan.test.mjs` (13 matches): `Profile: <name>: <reason>` parsing/validation (`PROFILES` check, missing reason, legacy atomic-1 `cheap-executor` check).
+- `tests/govkit/loop.test.mjs` (23 matches), `tests/govkit/loop-hand.test.mjs` (27 matches), `tests/govkit/loop-cli.test.mjs` (12 matches): `escalateProfile`, `loopIdentity` profile validation, profile-bounded retries (`cheap-executor` -> `executor`, `normal-planner`/`strong-architect` zero retries), `Profile:` fixtures.
+- `tests/govkit/action-intent.test.mjs` (7 matches): `intakeText`, `plannerLine`, `plannerStartsLine`, weaker-session refusal.
+- `tests/govkit/launch.test.mjs` (7 matches): `resolveRole`, `hand` model/profile resolution.
+
+**Secondary / fixture tests (reference profile names in fixtures, hand packets, or messages):**
+- `tests/govkit/hand-rereview.test.mjs` (10), `tests/govkit/hand-end.test.mjs` (10), `tests/govkit/hand-packets.test.mjs` (8), `tests/govkit/action-corrections.test.mjs` (5), `tests/govkit/git-store.test.mjs` (4 — note: mostly session-intake ownership), `tests/govkit/hand-return.test.mjs` (3), `tests/govkit/command-reminders.test.mjs` (3), `tests/govkit/loop-integration.test.mjs` (2), `tests/govkit/check-route.test.mjs` (2), `tests/govkit/render.test.mjs` (1), `tests/govkit/open.test.mjs` (1), `tests/govkit/hold.test.mjs` (1), `tests/govkit/delivery-gates.test.mjs` (1), `tests/govkit/deliver.test.mjs` (1).
+
+## Repository surfaces
+- `govkit/config/model-roles.yaml`: kit's six profiles and five roles, `exists`
+- `govkit.yaml`: project config with `intake: normal-architect` on line 11, `exists`
+- `/home/ubuntu/.config/govkit/model-roles.yaml` (host, outside repo): `version: 1`, `active_set: "antigravity"`, four `profile_sets` using the six profile keys, `roles.live-check`, `exists`
+- `govkit/bin/lib/profiles.mjs`: `PROFILES`, `EXECUTORS`, `plannerProfile`, `pickProfile`, `canTakeIn`, `exists`
+- `govkit/bin/lib/models-core.mjs`: `escalateProfile`, `profilesOf`, `mergeProfiles`, `resolveProfilesFrom`, `placeSession`, `standingLine`, `coversChoice`, `intakeLine`, `standingAdvice`, `exists`
+- `govkit/bin/lib/models.mjs`: `kitProfiles`, `kitRoles`, `hostSettings`, `projectSettings`, `changeChoices`, `resolveProfiles`, `intakeProfile`, `resolveModels`, `standing`, `standingAt`, `intakeText`, `standingText`, `modelsList`, `modelsUse`, `modelsSet`, `exists`
+- `govkit/bin/lib/config.mjs`: `parseConfig` (`models`, `profiles`, `profile_sets`, `active_set`, `intake`), `exists`
+- `govkit/bin/lib/session.mjs`: `sessionNow` (reads provider/model/thinking), `exists`
+- `govkit/bin/lib/start-inputs.mjs`: `renderInputs` (does not handle profiles/intake directly; `action.mjs` appends `## Profile`), `exists`
+- `govkit/bin/lib/action.mjs` & `govkit/bin/lib/action-core.mjs`: `profileText`, `plannerStanding`, `plannerLine`, `weakerRefusal`, `exists`
+- `govkit/bin/lib/level.mjs`: `standingTextSafe`, `plannerStartsLine`, `exists`
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`: `resolveRole`, task profile grouping, `loopIdentity` profile check, `exists`
+- `govkit/bin/lib/loop.mjs` & `govkit/bin/lib/loop-core.mjs`: profile-bounded retries and escalation, `exists`
+- `govkit/bin/lib/plan.mjs`: `parseProfileLine`, `atomicTaskProblems`, `checkTasks`, `exists`
+- `capabilities/model-selection.md` & `capabilities/execution.md`: R1/R2 specs for six profiles, `profile_sets`, `active_set`, `intake`, and retry bounds, `exists`
+- `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/what-every-record-asks.md`, `govkit/records/plan.md`: documentation and templates for six profiles, `intake`, `Profile:`, and `govkit models use`, `exists`
+- `tests/govkit/models.test.mjs`, `provider.test.mjs`, `plan.test.mjs`, `loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs`, `action-intent.test.mjs`, `launch.test.mjs` (plus 14 secondary/fixture test files listed in Answer), `exists`
+
+## External sources
+none needed
+
+## What this changes
+- Confirms every code module, config file, spec/doc, and test file that must be updated or migrated when replacing the six-profile ladder and `intake` setting with explicit difficulty pairs.
+- Highlights the three owner decisions needed for planning: host/project YAML schema (`tiers:`/`workers:` vs nested `profiles:` and whether legacy keys are accepted), `intake:` deprecation/removal in `govkit.yaml`, and compatibility with existing `models/<plan>.yaml` / `hand.json` / `loop.json` records.
+
+## Not checked
+- Did not read the full bodies of all 14 secondary test files beyond `rg` match counts and line previews; their exact fixture lines should be checked when editing tests.
+- Did not inspect `govkit/audit/` historical notes, as they are archival audit logs rather than active code/config/spec.
+
+## Supersedes
+none
+
+---
+
+entry: 359
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 667875bca
+summary: Non-code surfaces referencing the six-profile ladder, intake profile, task Profile:, or review profiles, and overlap with open plans
+concerns: difficulty-model-pairs
+answers: 2
+outcome: answered
+
+## Answer
+All non-code surfaces referencing the six-profile ladder (hyphenated or spaced), `intake` profile selection, task `Profile:` syntax, or plan/delivery review profile rules were identified by searching and reading the requested directories and files.
+
+1. **Six-profile ladder names, `intake` profile selection, task `Profile:`, and review profile rules:**
+   - **High-impact / policy & reference docs:**
+     - `govkit/docs/hand-over.md`: lines 620–633 (`### The six profiles` table with `cheap-executor`, `executor`, `normal-planner`, `strong-planner`, `normal-architect`, `strong-architect`), lines 635–641 (role defaults), lines 664–677 (`intake` setting in `govkit.yaml`, default `strong-planner`, `intake: normal-architect` example), lines 568–571 (cold retry/escalation for `cheap-executor`, `executor`, `normal-planner`, `strong-architect`), lines 729–735, 783–825, 864, 988–1024 (task `Profile:`, ladder ordering, intake advice, plan-review and delivery-review profile rules).
+     - `govkit/docs/ratings-policy.md`: lines 86–109 (spaced six-profile ladder, ratings matrix, role table for plan reviewer, fresh delivery reviewer, task `Profile:`, and `intake`), lines 214–232, 487–490, 556–592, 631–734, 803–883 (policy rationale and choices for ladder, plan/delivery review profile selection, task `Profile: <name>: <reason>`, and `intake`).
+     - `govkit/docs/action-command.md`: line 16 (`govkit hand` worker profile selection and `Profile:` mismatch refusal), line 339 (`intake` in `govkit.yaml`, else strong planner), line 687 (task `Profile: <name>: <reason>`, six profiles, default `executor`).
+     - `govkit/docs/install-and-update.md`: lines 226–234 ("The kit ships six profiles", `profiles` block, `intake` project setting defaulting to strong planner).
+     - `govkit/docs/what-every-record-asks.md`: lines 412, 423 (task `Profile: optional <profile>: <reason> (default executor; normal-planner for judgment, or another profile with why)`).
+     - `govkit/docs/example-agent-run.md`: line 1114 (`cheap executor`), lines 1383, 1533 (`profile: planner`).
+   - **Design, rules, records, cards, and AGENTS.md:**
+     - `govkit/design.md`: line 41 (`cheap executor`), lines 81–88 (all six spaced profile names under `**Profile:**`).
+     - `AGENTS.md`: lines 38–40 (`cheap executor`, `executor`, `strong architect`, and task `Profile:`).
+     - `govkit/rules/ratings.md`: line 47 (`cheap executor` for small mechanical tasks with command-run proof); lines 37–39 (fresh vs in-context delivery reviewer).
+     - `govkit/records/plan.md`: lines 124, 134 (`Profile: optional <profile>: <reason> (default executor; normal-planner for judgment, or another profile with why)`).
+     - `govkit/cards/execute.md`: lines 9–10 (`**Profile:**\nexecutor`), line 18 (`the executor`), lines 50–51 (`task's profile`, `judgment profiles`).
+     - `govkit/cards/planning.md`: lines 10–11 (`**Profile:**\nplanner`), line 17 (`intake` role/phase, not the `intake` profile setting).
+     - `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/worker.md`: generic `**Profile:**` header (`planner` or `worker`), no six-profile ladder names.
+     - `govkit/rules/always.md` (lines 33, 50, 52) and `govkit/rules/research.md` (line 8): mention `intake` as a session/stage only, not the `intake` profile setting.
+     - `govkit/standards/code-design.md` (line 17) and `govkit/standards/testing.md` (line 9): mention `executor` generically, not the six-profile ladder.
+   - **Size limits:**
+     - `govkit/text-limits.txt` (lines 1–44) and `govkit/start-limits.txt` (lines 1–7) govern byte sizes of `govkit/cards/`, `govkit/rules/`, `govkit/records/`, and rendered `govkit start` outputs; any byte-limit raise requires owner approval at acceptance.
+
+2. **Overlap with open plans:**
+   - `slim-ceremony-and-triage` (`../slim-ceremony-and-triage`): overlaps on `govkit/start-limits.txt` (committed diff vs `main` and uncommitted) and on `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/records/plan.md`, `govkit/docs/what-every-record-asks.md`, and `govkit/text-limits.txt` (all uncommitted in that worktree).
+   - `research-completeness` (`../research-completeness`): no committed diff vs `main`, no uncommitted changes, and no `plans/research-completeness/` directory; no overlap.
+
+Confidence is high: every listed file and line number was directly observed via `rg` and file reads.
+
+## Repository surfaces
+- `govkit/docs/hand-over.md`: six-profile table, `intake` setting, task `Profile:`, plan/delivery review profile rules (lines 568–571, 620–641, 664–677, 729–735, 783–825, 864, 988–1024) — `exists`
+- `govkit/docs/ratings-policy.md`: spaced six-profile ladder, ratings matrix, role table, `intake`, task `Profile:`, review profile rationale (lines 86–109, 214–232, 487–490, 556–592, 631–734, 803–883) — `exists`
+- `govkit/docs/action-command.md`: `hand` profile selection, `intake` default, task `Profile:` syntax (lines 16, 339, 687) — `exists`
+- `govkit/docs/install-and-update.md`: six profiles overview and `intake` setting (lines 226–234) — `exists`
+- `govkit/docs/what-every-record-asks.md`: task `Profile:` syntax referencing `executor` and `normal-planner` (lines 412, 423) — `exists` (overlaps with `slim-ceremony-and-triage` uncommitted)
+- `govkit/docs/example-agent-run.md`: `cheap executor` example and card `profile: planner` headers (lines 1114, 1383, 1533) — `exists`
+- `govkit/design.md`: `cheap executor` and six spaced profile names (lines 41, 81–88) — `exists`
+- `AGENTS.md`: `cheap executor`, `executor`, `strong architect`, and task `Profile:` guidance (lines 38–40) — `exists`
+- `govkit/rules/ratings.md`: `cheap executor` rule and fresh/in-context delivery review rule (lines 37–39, 47) — `exists`
+- `govkit/records/plan.md`: task `Profile:` template lines referencing `executor` and `normal-planner` (lines 124, 134) — `exists` (overlaps with `slim-ceremony-and-triage` uncommitted)
+- `govkit/cards/execute.md`: `Profile: executor`, `judgment profiles` (lines 9–10, 18, 50–51) — `exists`
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/worker.md`: generic `**Profile:**` (`planner`/`worker`) — `exists` (`planning.md`, `plan-review.md`, `delivery-review.md` overlap with `slim-ceremony-and-triage` uncommitted)
+- `govkit/text-limits.txt` (lines 1–44) and `govkit/start-limits.txt` (lines 1–7): byte limits for cards/rules/records/start outputs — `exists` (both overlap with `slim-ceremony-and-triage`)
+- `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`: no profile or intake references — `exists`
+- `standards/` (at repo root): `missing`; `govkit/standards/` (`code-design.md` line 17, `testing.md` line 9) uses `executor` generically — `exists`
+- `../slim-ceremony-and-triage`: open plan worktree with committed changes to `govkit/start-limits.txt` and uncommitted changes to `govkit/cards/{planning,plan-review,delivery-review}.md`, `govkit/records/plan.md`, `govkit/docs/what-every-record-asks.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt` — `exists`
+- `../research-completeness`: open plan worktree with no diff vs `main`, no uncommitted changes, and no `plans/research-completeness/` directory — `exists`
+
+## External sources
+none needed
+
+## What this changes
+- Gives the exact non-code file and line inventory for updating the six-profile ladder, `intake` profile selection, task `Profile:` guidance, and plan/delivery review profile docs (`AGENTS.md`, `govkit/design.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, and six files in `govkit/docs/`).
+- Flags `govkit/text-limits.txt` and `govkit/start-limits.txt` as needing owner approval at acceptance if any edited card, rule, or record raises a byte limit.
+- Identifies `slim-ceremony-and-triage` as an active overlap on `govkit/records/plan.md`, `govkit/docs/what-every-record-asks.md`, `govkit/text-limits.txt`, and `govkit/start-limits.txt` (plus `govkit/cards/{planning,plan-review,delivery-review}.md`), requiring merge-order coordination; `research-completeness` has no overlap.
+
+## Not checked
+- Specific line-level diffs inside `../slim-ceremony-and-triage` uncommitted files were not read beyond `git status -s` and `git diff --name-only main...HEAD`, as file-level overlap suffices for planning coordination.
+
+## Supersedes
+none
