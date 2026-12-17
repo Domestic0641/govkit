@@ -22,12 +22,11 @@ export function ratingWords(x) {
 const FIXED = {planner: 'low.planner', 'delivery-reviewer': 'low.planner', 'plan-reviewer': 'low.reviewer', worker: 'executor'};
 const unrated = 'no ratings yet: the kit\'s default slot for this role';
 
-// Difficulty tier from openness and reach only: low when both are low or one is middle and the other low, high when both are high, medium otherwise.
+// Difficulty tier from openness and reach only: max(openness, reach) (`low` when both are `low`, `medium` when the higher is `middle`, `high` when either is `high`).
 export function pickTier(ratings) {
   const r = ratingWords(ratings);
   if (!r) return {tier: 'low', why: unrated};
-  const lows = [r.openness, r.reach].filter(x => x === 'low').length, mids = [r.openness, r.reach].filter(x => x === 'middle').length;
-  const tier = lows === 2 || (lows === 1 && mids === 1) ? 'low' : r.openness === 'high' && r.reach === 'high' ? 'high' : 'medium';
+  const tier = r.openness === 'high' || r.reach === 'high' ? 'high' : r.openness === 'middle' || r.reach === 'middle' ? 'medium' : 'low';
   return {tier, why: `the ratings: openness ${r.openness}, reach ${r.reach} (the tier follows these two only)`};
 }
 // The slot of a role and the reason for it. `ratings`: the work's ratings (or null); `taskProfile`: {name, reason} from a task's `Profile:` line.

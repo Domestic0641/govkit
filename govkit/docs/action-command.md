@@ -339,10 +339,10 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   `## Profile` prints only the planning reading limit (`planning.read_limit`).
   Once the change has its place and ratings, the session that starts planning
   there is its planner, and it is measured directly against the difficulty
-  tier's planner slot (`<tier>.planner`) that openness and reach pick:
-  `low.planner` for simple work and wherever openness and reach give `low`,
-  `medium.planner` for `medium`, and `high.planner` when both are high, which
-  is the slot the kit started it on. A planner matching that slot is told it is
+  tier's planner slot (`<tier>.planner`) picked by `max(openness, reach)`:
+  `low.planner` when both are low (or unrated), `medium.planner` when the
+  higher is middle, and `high.planner` when either is high, which is the slot
+  the kit started it on. A planner matching that slot is told it is
   on the right slot, and it asks the owner nothing about its model. The refusal
   `planner-weaker` uses the same direct single-slot comparison. After the Phase
   1 ratings and after every rating set, `govkit level` ends with the

@@ -87,3 +87,82 @@ How it goes: as simple work. It is planned, built, checked, merged and published
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: max-rating-picks-tier
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 34f1ea1f2
+summary: Updated pickTier to max(openness, reach) and updated unit and hand-packet tests; all 73 tests pass.
+task: 1
+outcome: done
+worker: tasks-20261217124604 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/profiles.mjs`: updated `pickTier(ratings)` and its comment to return `max(openness, reach)` (`low` when both are `low`, `medium` when the higher is `middle`, `high` when either is `high`), keeping unrated work at `low` and ignoring `risk`.
+- `tests/govkit/models.test.mjs`: updated all 9 `(openness, reach)` combinations to assert `max(openness, reach)`, and updated the `medium.planner` slot-resolution test from `reach: 'high'` to `reach: 'middle'`.
+- `tests/govkit-slow/hand-packets.test.mjs`: updated the `openness: 'high', reach: 'low'` hand-packet assertion to expect `high.planner`.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs tests/govkit-slow/hand-packets.test.mjs
+- Expected: passes with 0 failures.
+
+73 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: max-rating-picks-tier
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 34f1ea1f2
+summary: Updated tier-selection docs in action-command.md and ratings-policy.md to max(openness, reach)
+task: 2
+outcome: done
+worker: tasks-20261217124920 · gemini-4-neon
+
+## Done
+- `govkit/docs/action-command.md` (reader: kit maintainers and agents reading action-command design; point: explain how `<tier>.planner` is chosen from ratings): updated the `## The ratings, from Phase 1 to the report` profile bullet so `<tier>.planner` is described as picked by `max(openness, reach)` (`low.planner` when both are low or unrated, `medium.planner` when the higher is middle, `high.planner` when either is high), removing the old "when both are high" wording.
+- `govkit/docs/ratings-policy.md` (reader: the owner and maintainers changing the rating scheme; point: document the difficulty-tier selection policy and rationale): updated the `Who runs on what` tier matrix and the `Difficulty tier follows openness and reach, while risk governs review presence` choice bullet to reflect `max(openness, reach)` with no remaining references to the old `(low+middle -> low / high+high -> high)` formula.
+
+## Proof observed
+- Command: git diff -- govkit/docs/action-command.md govkit/docs/ratings-policy.md
+- Expected: shows the updated `max(openness, reach)` wording with no remaining references to the old `(low+middle -> low / high+high -> high)` formula.
+
+Observed: command exited 0; the diff shows `govkit/docs/action-command.md` updated to `max(openness, reach)` (`low.planner` when both are low or unrated, `medium.planner` when the higher is middle, `high.planner` when either is high) and `govkit/docs/ratings-policy.md` updated in both the tier table and the `Choice:` bullet to `max(openness, reach)`, with no remaining references to the old `(low+middle -> low / high+high -> high)` formula.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
