@@ -10519,3 +10519,54 @@ One item (`researcher-profile`) delivers the complete, independently acceptable 
 
 ## What comes next
 Start planning `researcher-profile` next (no dependencies).
+
+---
+
+entry: 92
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: yes
+base: 49b9f6074
+summary: Revise mechanical-gates-and-advance item to reconcile proportion R2/R3 and add review R4/R8 requirement deltas
+concerns: mechanical-gates-and-advance (proportion, planning, completion, owner-approvals, review, kit-text)
+checked: 2026-12-17T18:23:44.582Z
+recorded: 2026-12-17T18:23:53.794Z
+
+
+## Approved
+- item mechanical-gates-and-advance
+
+## Shown to the owner
+### Item 1 of 1: Replace four named paths with stateless mechanical gates and advance (updated)
+
+**What changes (updated)**
+
+- Before locking the final gate-input schema, planning audits completed `plans/` ledgers and review findings to verify whether the three rating dimensions (`risk`, `openness`, `reach`) and their decision rules are still empirically predictive alongside mechanical observed signals, simplifying the rating dimensions if evidence warrants.
+- Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) declared in a configurable, schema-validated `govkit/config/gates.yaml` object and evaluated from `change.md` section hashes and observed repository state replace the four named paths (`in-place`, `simple`, `ask-first`, `review-first`).
+- Mechanical floors force isolated review whenever a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeds diff thresholds regardless of self-ratings; a one-way ratchet lets an agent escalate rigor post-Intent but never relax a gate without owner words.
+- One transition command (`govkit advance <name>`) validates, commits, evaluates gates from `govkit/config/gates.yaml`, auto-skips `none`/`skip` gates, dispatches reviewers or `loop.mjs`, and records compact `Govkit-Gate:` commit trailers instead of new prose templates; `record submit` is optional on the happy path.
+- A human-readable inspector (`govkit framework [gates|cards|rules|records|profiles]`) renders the declarative `# Gates` schema alongside cards, rules, records, and profiles so owners can inspect and modify gate rules without editing source code.
+- One compact additive-reveal planning card replaces the 4-way projected `planning.md` (Intent View before Gate 0 approval, unlocking Expanded View after Gate 0 while keeping Intent as a locked-by-default reference).
+- Gate 7 auto-merges low-risk, localized, proof-only changes that have no manual owner scenarios, waivers, or kit-text limit raises (printing the diff and proof report), while keeping owner acceptance for all other changes.
+
+**You will see (updated)**
+
+- Planning includes an evidence-based audit of completed `plans/` ledgers and review findings validating the rating dimensions and gate decision rules before locking the gate schema.
+- Running `govkit advance <name>` prints a 1-line gate trace, auto-skips unneeded gates, stops only at due owner gates (0, 2, 4, or 7), and writes `Govkit-Gate:` commit trailers.
+- Touching `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, or `govkit.yaml` always triggers isolated review at Gates 3 and 6 even with low self-ratings.
+- Running `govkit framework [gates|cards|rules|records|profiles]` prints a readable Markdown view of the declarative gate schema (`govkit/config/gates.yaml`), cards, rules, records, and profiles.
+- A low-risk, localized, proof-only change with no manual scenarios or waivers auto-merges at Gate 7 and prints its diff and proof report.
+
+**Requirements (updated)**
+
+Updated requirements in proportion, planning, completion, owner-approvals, review.
+
+Unchanged sections omitted: Why, Not included.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Replace four named paths with stateless mechanical gates and advance (mechanical-gates-and-advance).

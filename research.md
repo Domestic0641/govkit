@@ -29824,3 +29824,26 @@ Git history (`git log --grep="completion: accepted (plan "` and `git diff --nums
 
 ## Answer
 Across all 72 accepted plans (non-`plans/` diffs), delivery-review finding rates rise monotonically with diff size: `<=50` lines 1/8 (13%), `51-150` lines 2/8 (25%), `151-400` lines 8/16 (50%), `401+` lines 36/40 (90%); by changed files: `<=5` files 3/15 (20%), `6-10` files 5/10 (50%), `11+` files 39/47 (83%). High confidence for these counts; supports conservative Gate 6 thresholds of 50 lines / 2 files (in-context) and 150 lines / 5 files (worker/loop). In code: `deliver.mjs:reviewReadiness` already rejects `WAITING` and non-current check runs; `text-size-core.mjs:changesBetween` reads only `LIST_PATH` (`govkit/text-limits.txt`); `record-cmd.mjs:417` unconditionally prefills `## Not accepted` with `none`.
+
+---
+
+entry: 387
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Brief outside-practice check on git interpret-trailers CI gates and repository audit of review R4/R8 and cross-capability/doc path references
+concerns: mechanical-gates-and-advance, proportion, review, owner-approvals, kit-text
+
+## Question
+What is established outside practice for `git interpret-trailers` as CI/gate audit state (due at middle openness), and which exact capability requirements and `govkit/docs/` files conflict with Gate 6 `none`, separate review-round counting, and retiring the four named paths?
+
+## What was read
+Web search on `git interpret-trailers` machine-readable CI gate audit practice (primary git trailer conventions and CI gate patterns); `capabilities/review.md` (R4, R8), `capabilities/owner-approvals.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `capabilities/model-selection.md`; `govkit/docs/` grep (`ratings-policy.md`, `action-command.md`, `completion.md`, `hand-over.md`).
+
+## Answer
+Outside practice confirms RFC-822-style `git interpret-trailers` (`--parse` / `--trailer`) is the standard lightweight pattern for portable, machine-readable commit audit metadata, with three explicit caveats: preserve trailers across merges/squashes, document standardized keys, and never treat unverified trailers alone as authorization without an authoritative record/signature. In `capabilities/review.md`, R4 (`Who reviews the delivery`) currently requires fresh review whenever the planner carried out tasks and R8 (`Every unsupervised retry counts`) explicitly counts execution blocks and both review kinds together — both require exact owner-approved item deltas. Surviving path obligations in `owner-approvals` R1/R10 (hold semantics) and `execution`/`sessions`/`model-selection` remain preserved; four maintained docs (`ratings-policy.md`, `action-command.md`, `completion.md`, `hand-over.md`) require updates. High confidence.

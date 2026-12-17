@@ -14,9 +14,10 @@ Four named paths (`in-place`, `simple`, `ask-first`, `review-first`), a 12.7 KB 
 
 ## What changes
 - Before locking the final gate-input schema, planning audits completed `plans/` ledgers and review findings to verify whether the three rating dimensions (`risk`, `openness`, `reach`) and their decision rules are still empirically predictive alongside mechanical observed signals, simplifying the rating dimensions if evidence warrants.
-- Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) evaluated from `change.md` section hashes and observed repository state replace the four named paths (`in-place`, `simple`, `ask-first`, `review-first`).
-- Mechanical floors force isolated review whenever a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml`, or exceeds diff thresholds regardless of self-ratings; a one-way ratchet lets an agent escalate rigor post-Intent but never relax a gate without owner words.
-- One transition command (`govkit advance <name>`) validates, commits, evaluates gates, auto-skips `none`/`skip` gates, dispatches reviewers or `loop.mjs`, and records compact `Govkit-Gate:` commit trailers instead of new prose templates; `record submit` is optional on the happy path.
+- Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) declared in a configurable, schema-validated `govkit/config/gates.yaml` object and evaluated from `change.md` section hashes and observed repository state replace the four named paths (`in-place`, `simple`, `ask-first`, `review-first`).
+- Mechanical floors force isolated review whenever a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeds diff thresholds regardless of self-ratings; a one-way ratchet lets an agent escalate rigor post-Intent but never relax a gate without owner words.
+- One transition command (`govkit advance <name>`) validates, commits, evaluates gates from `govkit/config/gates.yaml`, auto-skips `none`/`skip` gates, dispatches reviewers or `loop.mjs`, and records compact `Govkit-Gate:` commit trailers instead of new prose templates; `record submit` is optional on the happy path.
+- A human-readable inspector (`govkit framework [gates|cards|rules|records|profiles]`) renders the declarative `# Gates` schema alongside cards, rules, records, and profiles so owners can inspect and modify gate rules without editing source code.
 - One compact additive-reveal planning card replaces the 4-way projected `planning.md` (Intent View before Gate 0 approval, unlocking Expanded View after Gate 0 while keeping Intent as a locked-by-default reference).
 - Gate 7 auto-merges low-risk, localized, proof-only changes that have no manual owner scenarios, waivers, or kit-text limit raises (printing the diff and proof report), while keeping owner acceptance for all other changes.
 
@@ -26,7 +27,8 @@ Retiring the named paths, adding the pure gate functions with mechanical floors,
 ## You will see
 - Planning includes an evidence-based audit of completed `plans/` ledgers and review findings validating the rating dimensions and gate decision rules before locking the gate schema.
 - Running `govkit advance <name>` prints a 1-line gate trace, auto-skips unneeded gates, stops only at due owner gates (0, 2, 4, or 7), and writes `Govkit-Gate:` commit trailers.
-- Touching `capabilities/`, `govkit/cards/`, `govkit/rules/`, or `govkit.yaml` always triggers isolated review at Gates 3 and 6 even with low self-ratings.
+- Touching `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, or `govkit.yaml` always triggers isolated review at Gates 3 and 6 even with low self-ratings.
+- Running `govkit framework [gates|cards|rules|records|profiles]` prints a readable Markdown view of the declarative gate schema (`govkit/config/gates.yaml`), cards, rules, records, and profiles.
 - A low-risk, localized, proof-only change with no manual scenarios or waivers auto-merges at Gate 7 and prints its diff and proof report.
 
 ## Not included
@@ -68,7 +70,7 @@ The ratings for what is starting now are given before Gate 0 approval, made firm
 
 ##### Scenario: Rating dimensions validated by project evidence
 - WHEN the gate-input schema is finalized in planning for this item
-- THEN the rating dimensions and gate decision rules are validated against completed `plans/` ledgers and review findings so only dimensions that add predictive signal beyond mechanical checks are kept
+- THEN the rating dimensions and gate decision rules are audited against completed `plans/` ledgers and diffs, distinguishing measured patterns from policy choices where retrospective review exposure confounds statistical separation, and the owner confirms the retained dimensions and mechanical floors
 
 ##### Scenario: The owner overrides a rating or gate
 - WHEN the owner says to raise or lower a rating or override a gate
@@ -90,7 +92,7 @@ Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Pla
 - THEN Gate 2 stops for owner approval; otherwise Gate 2 skips
 
 ##### Scenario: Gate 3 — Plan Review
-- WHEN risk and openness are low, the change is localized, and no protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml`) is touched
+- WHEN risk and openness are low, the change is localized, and no protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`) is touched
 - THEN Gate 3 returns `none`; otherwise Gate 3 dispatches an isolated plan reviewer (no same-context plan review)
 
 ##### Scenario: Gate 4 — Pre-Build Stop
@@ -107,11 +109,15 @@ Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Pla
 
 ##### Scenario: Gate 7 — Completion
 - WHEN delivery passes Gate 6
-- THEN Gate 7 returns `owner-accept` when risk or reach is high, manual `owner`-confirmed scenarios exist, or waivers or text-limit raises are present; otherwise Gate 7 returns `auto-merge`
+- THEN Gate 7 returns `owner-accept` when risk or reach is middle or high, manual `owner`-confirmed scenarios exist, or waivers or text-limit raises are present; otherwise Gate 7 returns `auto-merge`
 
 ##### Scenario: Mechanical floors cannot be bypassed
-- WHEN a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml`, or exceeds diff thresholds
+- WHEN a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeds diff thresholds
 - THEN Gates 3 and 6 force `isolated` review regardless of low agent self-ratings
+
+##### Scenario: Declarative gate config and human inspection
+- WHEN the owner inspects or updates gate rules, thresholds, protected surfaces, or recordkeeping requirements
+- THEN those rules live in `govkit/config/gates.yaml` (validated fail-closed on load, not hardcoded in JS) and `govkit framework [gates|cards|rules|records|profiles]` prints them readably alongside cards, rules, records, and profiles
 
 #### Requirement: Every path leaves the same trace (R4)
 Every change leaves the same core trace in `change.md`, its records, and compact `Govkit-Gate:` commit trailers, without creating new per-gate prose templates or sections for skipped gates.
@@ -271,6 +277,104 @@ Every plan and delivery that Gate 3 or Gate 6 requires to be reviewed is checked
 - WHEN a correction changes again more than half of the delivered lines
 - THEN the delivery is reviewed as if for the first time
 
+#### Requirement: The delivery passes only after mechanical checks and review against the plan (R4)
+The review judges the delivery task by task using independently checked evidence before giving a verdict.
+
+##### Scenario: The mechanical check
+- WHEN a delivery review begins
+- THEN a command checks each required proof once unless valid evidence is reused, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record without duplicating full research reports or redundant proof prose in the packet
+
+##### Scenario: A proof that fails
+- WHEN a proof fails
+- THEN the check says so against that task, and the review writes a finding
+
+##### Scenario: A proof or a check that runs long
+- WHEN a proof or the project's check runs past its expected time
+- THEN it is left to finish, the record says how long it took against what was expected, and a follow-up is offered; it is stopped only at a ceiling several times longer, which is recorded as a hang and is a finding
+
+##### Scenario: One check at a time
+- WHEN the project's check is to run while another run of it is under way
+- THEN it waits its turn and says so, and the wait counts against no time; a project may share its turn with every project on the machine
+
+##### Scenario: A worker's account of a proof
+- WHEN a worker's evidence says a proof passed
+- THEN it is read as the worker's account, and the independent check is the proof of record
+
+##### Scenario: A correction is checked again
+- WHEN a corrected delivery is checked again
+- THEN only corrected, reworded or invalidated proofs are checked again; repeat the project check only when its inputs have changed or its result is invalid
+
+##### Scenario: The project's check runs once
+- WHEN the project's check has passed on the code as it stands
+- THEN it is not run again at acceptance or at the merge, unless relevant inputs including code or the default branch have changed since
+
+##### Scenario: Who reviews the delivery
+- WHEN a delivery is checked at Gate 6
+- THEN `deliver-check` runs first; Gate 6 requires an `isolated` fresh reviewer when risk is high, `deliver-check` raises flags, a protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`) is touched, or the diff exceeds threshold (`>50` lines or `>2` files for in-context edits; `>150` lines or `>5` files for worker/loop deliveries); `same-context` review runs only when an isolated worker or loop wrote the code within threshold; and `none` is permitted only for small (`<=50` lines and `<=2` files), low-risk, non-protected in-context edits with clean `deliver-check` and affirmative current proof of every scenario and intent fit
+
+##### Scenario: A reviewed delivery is corrected
+- WHEN a delivery that a fresh session has reviewed is corrected
+- THEN the planning session checks what changed and all conclusions it could invalidate, and no second fresh session is started
+
+##### Scenario: What the review judges
+- WHEN the delivery is reviewed
+- THEN the reviewer judges whether each task is delivered as planned, whether anything unplanned changed, whether the planned tests and documents were made, and whether each scenario is shown by evidence, recording an exception-only entry (`Checked`, `Judgment`, `Findings`)
+
+##### Scenario: The owner overrides who reviews
+- WHEN the owner says who is to review a delivery
+- THEN that is done, and the owner's words are recorded with the review
+
+##### Scenario: All failures remain visible
+- WHEN a check reports ten failures across four files, including early failures in either supported test format
+- THEN all ten remain individually retrievable with file and diagnostics despite summary limits, and incomplete, truncated or unrecognised output is identified rather than presented as complete
+
+##### Scenario: A proof states an expected result
+- WHEN evidence includes observations, quoted examples or commands with explicit exit and output expectations
+- THEN only commands are run, observations need independent verification, each result names the right task and tests, and ambiguous or unexpected results cannot pass, including for older proofs
+
+##### Scenario: Review overlaps a check
+- WHEN independent reading can begin while checks run
+- THEN the reviewer may read but no verdict is given before all required current results and doubts are available and the required reviewer is confirmed
+
+##### Scenario: Trustworthy cumulative checks
+- WHEN a correction is assessed
+- THEN compare the full delivery and the correction against their respective baselines, retaining attributable judgments only while their inputs hold; recheck affected conclusions and explain any reopening with new evidence
+- THEN use trusted default project settings, never a branch's weaker substitute, and reuse matching results across stages only for the same relevant code, base, checks, proofs and settings; stale or uncertain results cannot pass
+- THEN distinguish actual deviations from explanatory wording and judge the complete outcome against the approval
+
+#### Requirement: After two rounds of findings the owner is asked (R8)
+A change is not sent back for another try a third time without the owner, and the kit refuses it whether or not the agent remembers the rule.
+
+##### Scenario: A third round
+- WHEN the change has been sent back twice since the owner last answered on it, and it would be sent back again
+- THEN the kit refuses to send the work back until the owner answers
+- THEN the planning session shows the owner what keeps failing and why, and asks how to go on
+
+##### Scenario: Every unsupervised retry counts
+- WHEN plan-review findings, delivery-review findings, or execution blocks/replans send the work back
+- THEN plan-review failure rounds, delivery-review failure rounds, and execution recovery rounds are each counted separately from the owner's last answer at a stop (so a first delivery review is round 1), and any cycle reaching a third unsupervised retry stops for the owner
+
+##### Scenario: The owner answers
+- WHEN the owner answers at a stop on the change, and the answer is recorded with the change
+- THEN the count starts again from that answer
+
+##### Scenario: Owner words recorded for another reason
+- WHEN words of the owner are recorded with the change for another reason than an answer at a stop
+- THEN the count does not start again
+
+##### Scenario: No separate counter
+- WHEN the kit needs the count
+- THEN it reads it from the change's own records, and keeps no count of its own
+
+##### Scenario: Consecutive execution retries
+- WHEN successive execution findings or blocks cause distinct retries without an intervening review
+- THEN each distinct cycle counts once toward the same stop regardless of how many tasks were returned in one execution-findings route, and duplicate reports of one attempt do not count twice
+
+##### Scenario: Progress survives an answer
+- WHEN another correction is proposed after the first
+- THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
+- THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
+
 ## Capability: kit-text
 No requirement changes: replacing `planning.md` with the compact additive-reveal card lowers existing limits under R2, R3, and R5.
 
@@ -292,11 +396,11 @@ No requirement changes: replacing `planning.md` with the compact additive-reveal
 - kind: item
 - record: items
 - action: planning
-- route: intent approved
+- route: plan written
 - date: 2026-12-17
-- session: 9876f297-0e80-4367-a1bf-15856cd4f39d
-- authority: Okay, that's approved.
-- base: 9d44ad349aaa7c1274d3eb73aaf0d3d30851c55a
+- session: 903bbf9a-b599-4173-a11b-7296a1211999
+- authority: yes
+- base: 7d92e95cf8e918840fade9db6595fb4e34e584db
 - summary: Replace four named paths with stateless mechanical gates and advance
 - status: wanted
 - note:
