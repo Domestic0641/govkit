@@ -9986,3 +9986,95 @@ Plan, build through a worker, verify, and merge completion-item-blob on the simp
 - a-route-done-in-place-that-is-killed-dur-20261209: left (killed done-in-place recovery, unrelated)
 - completion-s-record-can-say-follow-ups-r-20261207: left (follow-ups raised line, unrelated)
 - a-host-level-publication-setting-that-pr-20261207: left (host publication setting, unrelated)
+
+---
+
+entry: 88
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 77c4794e-dea5-45b2-89a8-b09db9550c4d
+authority: Approve
+base: 1b9d17d26
+summary: Slim execution-cost-guard to narrow launch-time dispatch safeguards and truthful worker cancellation
+concerns: execution-cost-guard (model-selection, sessions)
+checked: 2026-12-17T05:30:19.635Z
+recorded: 2026-12-17T05:32:18.806Z
+
+## Approved
+- item execution-cost-guard
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Enforces launch-time model/effort authorization and worker-stop truth; defects could allow unapproved spend or misreport live workers.
+- Openness: low: Exact narrow scope is settled by the owner and prior analysis (follow-ups narrow-dispatch-safeguards and verify-worker-cancellation).
+- Reach: middle: Touches launch/model resolution, loop retry/stop, and plan ask exception summary across two capabilities (model-selection and sessions).
+
+### Item 1 of 1: Enforce worker dispatch safeguards and verify cancellation
+
+- Capability: model-selection (existing), sessions (existing)
+- Depends on: nothing
+
+**Why**
+
+A plan can assign expensive models or higher effort to workers without explicit owner disclosure, an execution loop can retry an unchanged no-return assignment repeatedly, and stopping a loop or worker can report stopped without confirming the active worker actually exited.
+
+**What changes**
+
+- Rename the two worker profiles from `cheap-executor` / `executor` to `executor` (the default for all tasks and research, e.g. `hydrogen low`) and `strong-executor` (used sparingly, e.g. `hydrogen medium`, and mechanically requiring a stated reason on the task why `executor` is not enough), keeping backward-compatible reading of legacy `cheap-executor` settings. Worker assignments never inherit the planner's model or effort.
+- Before any task or research worker launches — including plan profiles, hand-over overrides, retries, and fallbacks — the kit enforces the resolved provider, model, and effort against the `strong-executor` ceiling and refuses any stronger launch unless an explicit owner exception covers that specific scope (one approved exception never transfers to another task or hand-over).
+- The plan ask mechanically prints the worker mix summary (counts by `executor` and `strong-executor`, with reasons for `strong-executor` use) and names each proposed exception above `strong-executor` with its resolved model, effort, and reason; plan checking also flags tasks with more than 4 `Write:` files or more than 5 steps as a review trigger (warning, not a hard cap).
+- Planning, plan-review, and ratings kit text are tightened (with zero limit growth) to make `executor` the default and `strong-executor` a justified escalation, direct planners to settle design judgment before slicing for total delivery cost and bounded reads, and direct plan reviews to challenge unjustified `strong-executor`/exception choices and unbounded tasks.
+- When a worker returns no usable result, the loop stops for re-slicing rather than repeating the same unchanged assignment, while still distinguishing transient launcher/provider errors.
+- Stopping a loop or worker prevents new starts, confirms whether active workers actually stopped, and reports any worker it cannot confirm stopped as unresolved rather than stopped.
+
+**You will see**
+
+- A task or research launch resolving above `strong-executor` (including a stronger model or strictly higher effort than `strong-executor`, a retry, or a direct `hand` override) is refused before launch unless covered by a scoped owner exception; approving one exception does not authorize the next.
+- Tasks without a `Profile:` default to `executor`, `Profile: strong-executor` without a reason is refused, tasks with >4 `Write:` files or >5 steps emit a review-trigger warning, and the plan ask mechanically prints the `executor` vs `strong-executor` mix and justifications.
+- An unchanged no-return worker failure stops the loop for re-slicing instead of looping unchanged retries.
+- Stopping a loop or worker whose active worker is still running reports that worker as unresolved rather than stopped.
+
+**Not included**
+
+- Changing planner or reviewer ratings, switching providers, adding spending caps, or creating a new parallel allocation-approval ledger.
+- Enabling-item justification, finding dispositions, task-readiness calibration, or durable approval-record redesign (tracked in `single-change-artifact` and `mechanical-gates-and-advance` follow-ups).
+- Automatic evidence reuse after overlapping edits (`evidence-reuse` remains dropped).
+- Changing host software or claiming control over sessions started outside the kit.
+
+### Follow-ups taken up
+
+- narrow-dispatch-safeguards-before-the-pr-20261217 · for model-selection · Narrow dispatch safeguards before the progressive artifact · taken up by item execution-cost-guard
+- verify-worker-cancellation-separately-fr-20261217 · for sessions · Verify worker cancellation separately from dispatch policy · taken up by item execution-cost-guard
+
+Planner: when you say yes, it starts on the low tier's low.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Enforce worker dispatch safeguards and verify cancellation (execution-cost-guard).
+
+Recommended next step: Open execution-safety for the slimmed execution-cost-guard item, plan narrow tasks (including affected tests/govkit-slow/ proofs), review, build, and merge before starting single-change-artifact.
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner approved re-sequencing after slim-ceremony-and-triage to keep execution-cost-guard narrow (superseding the withdrawn 29-task design), clarified that hydrogen medium is acceptable for rare justified escalation, asked for mechanical enforcement and concise planner decomposition guidance, and asked to rename the worker profiles to `executor` (default) and `strong-executor` (rare, justified). So tasks/research default to `executor` in code, `strong-executor` requires a stated reason, >4 Write files / >5 steps emit a review-trigger warning, plan asks mechanically print worker mix and exceptions, launches above `strong-executor` require a scoped owner exception, unchanged no-return retries stop, and cancellation confirms terminal worker state. Planning/review/approval-ledger redesign stays in single-change-artifact and mechanical-gates-and-advance follow-ups.
+
+## Research relied on
+- #355 (owner-approved sequencing index and follow-up links for execution-cost-guard, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution).
+
+## Capabilities and overlaps
+- model-selection: launch-time enforcement of worker/research resolved model and effort against the executor ceiling, scoped exception display, and stopping unchanged no-return loop retries.
+- sessions: truthful loop stop and hand stop confirmation reporting unresolved workers honestly.
+- Overlaps kept apart: durable progressive approval record stays in single-change-artifact; enabling-item necessity, finding dispositions, and task-readiness calibration stay in mechanical-gates-and-advance; delivery-check 240 s ceiling and zombie-process fixes already landed on main (ede4f8815..fa5a6e4b5).
+
+## Why these items
+One narrow item replaces the bloated withdrawn execution-cost-guard scope with the two immediate execution safeguards needed before single-change-artifact.
+
+## What comes next
+Open execution-safety for the slimmed execution-cost-guard item, plan narrow tasks (including affected tests/govkit-slow/ proofs), review, build, and merge before starting single-change-artifact.
