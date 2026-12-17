@@ -30,5 +30,5 @@ none
 - seen-in: simple-revision-no-extra-stop
 - project: none
 - raised-by: agent
-- status: open
-- note: open: yes
+- status: done
+- note: done: Yes any of the follow ups that were addressed directly

@@ -30,5 +30,5 @@ none
 - seen-in: direct work
 - project: antigravity-approval
 - raised-by: owner
-- status: open
-- note:
+- status: done
+- note: done: Yes any of the follow ups that were addressed directly

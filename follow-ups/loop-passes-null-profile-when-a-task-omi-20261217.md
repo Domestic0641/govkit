@@ -30,5 +30,5 @@ none
 - seen-in: completion-item-blob
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: done
+- note: done: Yes any of the follow ups that were addressed directly

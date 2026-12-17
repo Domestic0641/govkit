@@ -30,5 +30,5 @@ none
 - seen-in: max-rating-picks-tier
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: done
+- note: done: Yes any of the follow ups that were addressed directly

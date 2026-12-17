@@ -30,5 +30,5 @@ none
 - seen-in: normal-architect-ladder
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: done
+- note: done: Yes any of the follow ups that were addressed directly
