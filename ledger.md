@@ -10437,3 +10437,85 @@ No new items were created; this updates only the `Follow-ups taken up` links on 
 
 ## What comes next
 Record the updated follow-up links on `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` and stop (`intent approved`). Next work remains the owner-approved sequence (`#355`): finish `execution-cost-guard` (`execution-safety`), then `single-change-artifact`, then `mechanical-gates-and-advance`, then `unified-planner-and-fast-execution`.
+
+---
+
+entry: 91
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 24511bb5-1fa5-48c7-9432-68184223488d
+authority: Yes
+base: 49d5dbe1b
+summary: Add a separate researcher worker profile and use it by default for research
+concerns: researcher-profile (model-selection)
+checked: 2026-12-17T14:13:13.593Z
+recorded: 2026-12-17T14:14:31.116Z
+
+
+## Approved
+- item researcher-profile
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Extends the worker-ceiling allowlist for research hand-overs, touching a safety guard (at least middle)
+- Openness: low: One clear design settled with the owner: workers.researcher for research only, unit-specific ceiling
+- Reach: middle: Touches a few interconnected parts of model-selection, settings, hand-over, plan checking, and docs
+
+### Item 1 of 1: Add a separate researcher worker profile for research
+
+- Capability: model-selection (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, research hand-overs share the default `executor` worker profile with ordinary tasks. Changing that default to a stronger model affects tasks too, leaving no way to configure research independently.
+
+**What changes**
+
+- A new `researcher` worker profile is available alongside `executor` and `strong-executor`, configurable per host, per project, and inside named profile sets.
+- Research hand-overs run on `researcher` by default (shipping with the same default model and effort as `strong-executor`).
+- Plan tasks stay on `executor` by default or `strong-executor` with a stated reason; they cannot select `researcher`.
+- Research hand-overs are allowed to run on `researcher` (at or below its configured effort) without an owner exception, while overrides outside that still require an owner exception; task hand-overs remain capped at `executor` and `strong-executor`.
+
+**You will see**
+
+- `govkit models` lists `researcher` under worker profiles and shows it as the default profile for research.
+- Handing over a research question with no model override launches the worker on `researcher`, while tasks continue launching on `executor` (or `strong-executor` when justified).
+
+**Not included**
+
+- Changing how plan tasks choose between `executor` and `strong-executor` or allowing tasks to use `researcher`.
+- Adding a separate `roles.researcher` role or changing how `models.worker` overrides apply.
+- Rewriting research completeness or one-command research dispatch (covered by `research-completeness` and `unified-planner-and-fast-execution`).
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Add a separate researcher worker profile for research (researcher-profile).
+
+Recommended next step: Start planning `researcher-profile` next (no dependencies).
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked whether research uses `strong-executor`, then asked to create a separate `researcher` profile for research and chose Option 1 (`workers.researcher` worker profile) over a separate `roles.researcher` role. After research mapped the dispatch, settings, and ceiling surfaces, the owner confirmed: `workers.researcher` is for research only (tasks stay on `executor`/`strong-executor`), research hand-overs are allowed on `researcher` (at or below its configured effort) without an exception while tasks stay capped at `executor`/`strong-executor`, and the intent may rely on the research report even though it stopped at its budget.
+
+## Research relied on
+- `#372` / `#373` (drafted question & report in this action): mapped `models-core.mjs`, `profiles.mjs`, `models.mjs`, `config.mjs`, `hand.mjs`, `plan.mjs`, `capabilities/model-selection.md` R2/R3, and item overlaps; confirmed the ceiling is a tuple allowlist rather than an ordinal comparison.
+
+## Capabilities and overlaps
+- `model-selection`: owns worker profiles, default slot selection, and worker launch ceilings (R2 and R3). No new capability is needed.
+- Overlaps kept apart: `automatic-in-place` (stale; touches R2 for in-place work, not research profiles), `research-completeness` (governs research completeness and dispatch recovery, not model selection), and `unified-planner-and-fast-execution` (waiting; adds one-command research dispatch, which will inherit the `researcher` default).
+
+## Why these items
+One item (`researcher-profile`) delivers the complete, independently acceptable outcome of adding `workers.researcher` and defaulting research hand-overs to it.
+
+## What comes next
+Start planning `researcher-profile` next (no dependencies).

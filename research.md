@@ -29100,3 +29100,79 @@ none needed
 
 ## Supersedes
 none
+
+---
+
+entry: 372
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 24511bb5-1fa5-48c7-9432-68184223488d
+authority: none needed
+base: 49d5dbe1b
+summary: Map repository surfaces, model-selection requirements, and overlaps for adding a separate workers.researcher profile
+concerns: model-selection, researcher-profile
+status: open
+
+
+## Question
+Which repository surfaces, `capabilities/model-selection.md` requirements/scenarios, worker-ceiling rules, and open wanted items/follow-ups are affected by adding a separate `workers.researcher` worker profile and using it by default for `--unit research`? (Settling: exact capability changes, code/doc/test surfaces, ceiling behavior, and overlap boundaries.)
+
+## Where to look
+`capabilities/model-selection.md`, `govkit/config/model-roles.yaml`, `govkit/bin/lib/` (`profiles.mjs`, `models.mjs`, `models-core.mjs`, `config.mjs`, `hand.mjs`, `plan.mjs`, `loop.mjs`), `govkit/cards/`, `govkit/rules/`, `govkit/docs/`, `tests/govkit/` (grep for `WORKERS`, `strong-executor`, `executor`, `ceiling`), and open wanted items/follow-ups touching `model-selection` or `research`.
+
+## Budget and stop
+Repository-only (low/middle openness, no outside sources). Stop once every affected file, requirement/scenario, ceiling check, and overlap is listed with exact paths and line references.
+
+## Handed to
+Handed to a research worker via `govkit hand researcher-profile --unit research` to keep planning within its read limit.
+
+---
+
+entry: 373
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 24511bb5-1fa5-48c7-9432-68184223488d
+authority: none needed
+base: 49d5dbe1b
+summary: Research profile dispatch, settings and ceiling surfaces mapped; overlap inventory incomplete
+concerns: model-selection, researcher-profile
+answers: 1
+outcome: stopped at the budget
+
+## Answer
+Observation, high confidence: research and task hands both map to workflow `worker` (`govkit/bin/lib/models-core.mjs:11`), and `pickSlot` defaults that role to executor (`govkit/bin/lib/profiles.mjs:26-41`). Research hands have no task profile (`govkit/bin/lib/hand.mjs:398-414`). Adding a setting alone will not select it. Role-level owner choices still override the selected slot field by field (`govkit/bin/lib/models.mjs:128-151`); whether those choices continue to affect both kinds of work is a design decision, not established approval for a new role.
+
+Observation: the existing ceiling is not an ordinal model-strength comparison. It default-denies unless provider and model match executor or strong-executor and effort is no higher than that particular slot (`govkit/bin/lib/models-core.mjs:110-124`). A researcher configured to a distinct model would therefore be refused even if nominally weaker; adding researcher indiscriminately to the allowlist would also allow task launches on it and can enlarge the effective ceiling. Decide explicitly whether research uses a unit-specific allowlist, whether any researcher tuple requires an exception, and how overrides are checked. All research and task hand launches, including loop hands, pass the same check before writing or launching (`govkit/bin/lib/hand.mjs:412-421`); owner flag or scoped ledger approval is required for an unrecognized tuple. No claim is made that model strength can be ordered across providers.
+
+Observation: `capabilities/model-selection.md:43-46,99-101,118-135` contains conflicting historical worker-profile descriptions: R2 says cheap-executor/executor and R3 says executor/strong-executor. The affected R2 tiers/worker profiles and task scenarios and R3 ordinary research/worker, unapproved stronger launch, and mix/exception scenarios need owner-approved coherent wording for the new slot, task availability, ceilings and exceptions; R1 choices and R2 named sets, owner's choice and which profile applies (`:5-39,48-55,103-108`) require compatibility review. R3 oversized task and no-return scenarios are adjacent, not necessarily changed. The precise requirement changes and model defaults are for the owner, not this report.
+
+Inference: adding researcher to shared WORKERS/SLOTS changes task validation as well as settings (`plan.mjs:905,1053-1055`); count and exception display (`:1120-1130`) currently only counts two worker names and classifies tier slots by tier rank. Avoid accidentally authorizing researcher tasks or omitting them from approval summaries. The legacy cheap-executor migration has special branches that can drop additional keys when old keys coexist (`models-core.mjs:55-70`); test mixed old/new settings explicitly. Research retries must not silently inherit the mechanical task retry policy (`loop.mjs:110`, `models-core.mjs:7-9`).
+
+## Repository surfaces
+All paths below exist unless marked otherwise; line numbers refer to the checkout, or the `records` branch for records. This is a targeted inventory, not a guarantee that every affected file or overlap has been found.
+
+- `capabilities/model-selection.md:5-39,43-55,99-108,118-143`: requirements and affected scenarios above. `capabilities/research.md:36-64`, `capabilities/sessions.md:193-194,248-276`: research scope, location and concurrency; preserve independently of profile choice. `capabilities/execution.md:1-16,88`: task policy and adjacent retries.
+- `govkit/config/model-roles.yaml:1-15,39-58`: shipped slots and worker workflow/default; defaults need a deliberate model/effort choice. `govkit/bin/lib/profiles.mjs:5-8,26-41`: names, slots, picking. `govkit/bin/lib/models-core.mjs:7-11,37-87,110-124`: unit mapping, validation, legacy migration, merging and ceiling. `govkit/bin/lib/models.mjs:38-49,58-82,95-151,200-206`: workflow roles, precedence, selection and displayed slots. `govkit/bin/lib/config.mjs:11-13,43-60`: project settings parser and stale worker comment. `govkit/bin/lib/hand.mjs:398-421,469-470,514`: hand selection, enforcement, records and display. `govkit/bin/lib/plan.mjs:657-682,905,1053-1055,1120-1130`: task profile validation and approval summaries. `govkit/bin/lib/loop.mjs:110` and `govkit/bin/lib/loop-core.mjs:252`: task retry policy; verify no accidental research extension.
+- `govkit/rules/ratings.md:47`, `govkit/cards/plan-review.md:22`, `govkit/cards/planning.md:27-31`: task selection, review and research handoff. `govkit/docs/hand-over.md:630-662,731-735,743-750,780-805`: profile table, config, precedence and command output; it already describes old cheap-executor defaults and is inconsistent with current code. `govkit/docs/install-and-update.md:235-239` also uses old names. `govkit/needs.md:26,92,113,116` has legacy profile terminology; treat as adjacent documentation, not requirements.
+- `tests/govkit/models.test.mjs:61-112,146-147`: slot invariants, compatibility and escalation; `tests/govkit/provider.test.mjs:27-31,105-160`: settings and sets; `tests/govkit/launch.test.mjs:407-408,590-674`: role resolution, tuple ceiling and scoped approval; `tests/govkit/plan.test.mjs:1113-1121,1348-1351,1632-1676`: allowed task slots, reasons, summaries; `tests/govkit/loop.test.mjs:146-155,523-538` and `tests/govkit-slow/loop-hand.test.mjs:61-70,494-495`: retry and profile assumptions; `tests/govkit-slow/hand-packets.test.mjs:579` and `tests/govkit-slow/hand-return.test.mjs:486`: concurrent research handoffs. Add hand-level research default, tuple exception, distinct provider/model, precedence, mixed legacy settings and task non-regression checks as appropriate. Tests were not run.
+- `items/automatic-in-place.md:298-360` on `records`: open wanted item, stale against current model-selection according to `govkit next`; it restates older profiles and overlaps R2, so reconcile rather than overwrite. `items/unified-planner-and-fast-execution.md:14-17,97-119`: waiting wanted item adds one-command research dispatch; coordinate default profile selection there. `items/mechanical-gates-and-advance.md:84-86`: waiting item decides inline versus handed research, not the profile for handed work. `items/research-completeness.md:17,32-33,40-48,153-174` and `.govkit/drafts/plan-research-completeness-refresh/item.research-completeness.md:28-34`: open item governs completeness and research dispatch/recovery, explicitly excludes changing model selection in the refresh draft. Preserve its boundary. `items/verification-integrity.md:15-25`: research citations, not worker selection.
+- On `records`, open follow-ups include `follow-ups/a-later-item-on-model-selection-and-cont-20261204.md:1,7,28-31` (context and role model criteria); `follow-ups/on-retry-move-up-a-profile-tier-instead-20261214.md:1,29-33` (retry escalation); `follow-ups/test-the-profile-rules-by-replaying-fini-20261207.md:1,29-32` (profile comparison); `follow-ups/setting-a-model-for-one-task-takes-the-p-20261207.md:1,46-49` (owner words); `follow-ups/reassess-research-completeness-against-b-20261217.md:1,29-33` (research boundary); `follow-ups/govkit-models-and-the-session-reading-de-20261207.md:1,29-32` (provider inspection contract); `follow-ups/a-relative-xdg-config-home-is-silently-i-20261206.md:1,29-31` (host config reporting). These are related, not automatically taken up.
+- No `workers.researcher` slot exists in the checked current `govkit/config/model-roles.yaml:8-15` or `govkit/bin/lib/profiles.mjs:7`; missing, not merely unused.
+
+## External sources
+None needed: repository-only budget.
+
+## What this changes
+The planner has evidence that this is a capability and dispatch change, not a configuration-only edit. Ceiling semantics, research/task separation, role override precedence and legacy migration need explicit choices and proof. Existing research-completeness and fast-execution items retain their own scope; do not take related follow-ups up implicitly.
+
+## Not checked
+The search covered main checkout code, specified directories, slow tests, and a targeted snapshot of `records` items/follow-ups. It did not fully classify every open follow-up, inspect every matching test and consumer, inspect concurrent change worktrees for their latest pending plans, or establish every exact affected file. Some records may have changed after the snapshot. Therefore this report stops short of the requested exhaustive inventory and must not alone support final meaning. No tests, live launches, external research, or Windows actions were performed.
+
+## Supersedes
+None.

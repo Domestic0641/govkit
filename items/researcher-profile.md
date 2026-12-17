@@ -1,0 +1,138 @@
+# Add a separate researcher worker profile for research
+
+## Why
+Today, research hand-overs share the default `executor` worker profile with ordinary tasks. Changing that default to a stronger model affects tasks too, leaving no way to configure research independently.
+
+## What changes
+- A new `researcher` worker profile is available alongside `executor` and `strong-executor`, configurable per host, per project, and inside named profile sets.
+- Research hand-overs run on `researcher` by default (shipping with the same default model and effort as `strong-executor`).
+- Plan tasks stay on `executor` by default or `strong-executor` with a stated reason; they cannot select `researcher`.
+- Research hand-overs are allowed to run on `researcher` (at or below its configured effort) without an owner exception, while overrides outside that still require an owner exception; task hand-overs remain capped at `executor` and `strong-executor`.
+
+## You will see
+- `govkit models` lists `researcher` under worker profiles and shows it as the default profile for research.
+- Handing over a research question with no model override launches the worker on `researcher`, while tasks continue launching on `executor` (or `strong-executor` when justified).
+
+## Not included
+- Changing how plan tasks choose between `executor` and `strong-executor` or allowing tasks to use `researcher`.
+- Adding a separate `roles.researcher` role or changing how `models.worker` overrides apply.
+- Rewriting research completeness or one-command research dispatch (covered by `research-completeness` and `unified-planner-and-fast-execution`).
+
+## Depends on
+none
+
+## Capability: model-selection
+
+### Changed requirements
+
+#### Requirement: The ratings pick each role's profile (R2)
+Each role in a piece of work runs on the model and effort named for its difficulty tier or worker tier, picked from the work's ratings, and the owner sets the provider, model and effort each slot names.
+
+##### Scenario: The tiers and worker profiles
+- WHEN the kit is used in a project
+- THEN it offers three difficulty tiers (`low`, `medium`, `high`), each naming a `planner` and a `reviewer`, and three worker profiles (`executor`, `strong-executor`, and `researcher`), each naming a provider (defaulting to `pi`), a model and an effort that the owner can set for the host or for the project
+
+##### Scenario: Named profile sets
+- WHEN the host or project settings define `profile_sets` and name an `active_set`
+- THEN the active set's difficulty tiers and worker profiles apply at that level (with any top-level tier or worker entries at that level layered on top), `govkit models` names the active set, and an `active_set` that names no defined set is refused
+
+##### Scenario: Switching the active profile set
+- WHEN the owner runs `govkit models use <set>` (or `govkit models use default` to clear it)
+- THEN the host's `model-roles.yaml` is updated to that `active_set` (or cleared on `default`) and the new active set is reported; an unknown set name is refused and the file is left unchanged
+
+##### Scenario: Intake
+- WHEN a session takes in a new request
+- THEN it runs on whatever session the owner starts without requiring or comparing an `intake` profile setting, and it rates what is starting now at the end of Phase 1
+
+##### Scenario: The planner
+- WHEN the Phase 1 ratings are given for what is starting now
+- THEN the higher of openness and reach picks the difficulty tier (`low` when both are low, `medium` when the higher is middle, `high` when either is high); the planner runs on that tier's `planner`, and unrated work defaults to the `low` tier; an executor profile never plans
+
+##### Scenario: One planner
+- WHEN a piece of work is planned
+- THEN the session that took in the request writes what is wanted, and one planner, started on the tier's `planner` the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's slot; simple work small enough to do in place has no planner and is done by the session that took it in
+
+##### Scenario: The planner at the item ask
+- WHEN the owner is asked to approve what is wanted for work that will go to a planner, on a host that can start one
+- THEN the ask names the difficulty tier and its `planner` slot, the provider, model and effort it names, and the ratings that picked it, beside the choice whether to begin planning
+
+##### Scenario: A session on a weaker or different model
+- WHEN the session at work does not match the tier's `planner` slot at that slot's effort or higher
+- THEN the kit says so and the agent stops and asks the owner: change the session's model, hand the work to a new session on the slot called for, or carry on; the owner's choice is recorded
+- THEN that choice holds for the slot the ratings called for when it was made; when a rating is raised and a higher tier is called for, the owner is asked again
+
+##### Scenario: Where a session stands
+- WHEN the kit compares the session at work with a called-for slot
+- THEN it reads the session's provider, model and effort (from Paseo when running under Paseo, else from Pi's environment with provider `pi`); a session counts as matching when both its provider and its model match that slot's provider and model at that slot's effort, stronger when on the same provider and model at a strictly higher effort, and weaker otherwise; a session whose model cannot be read is told which slot is called for and is not stopped
+
+##### Scenario: Changing the session's model
+- WHEN the owner chooses to change the session's model
+- THEN the agent changes it itself where the host lets it, the session carries on with what it has learned, and the kit says which slot the session matches afterwards
+
+##### Scenario: A session on a stronger effort
+- WHEN the session at work is on the same provider and model as the called-for slot at a strictly higher effort
+- THEN the kit says which effort the work can go to, the work does not stop for it, and the next ask put to the owner also offers to change the session's model or to hand the work to a new session on that slot
+
+##### Scenario: The plan's reviewer
+- WHEN a plan is reviewed
+- THEN the reviewer is a fresh session on the difficulty tier's `reviewer` (`low.reviewer` for low or unrated work, `medium.reviewer` for medium, and `high.reviewer` for high)
+
+##### Scenario: The check of the delivery
+- WHEN a delivery is checked
+- THEN the check runs on the selected difficulty tier's `planner` (`low.planner` when unrated), whether in the planner's own context or in a fresh session; work done in place is checked by the session that did it, on the model it is on
+
+##### Scenario: A task
+- WHEN a task is handed to a worker
+- THEN it runs on `executor` by default, on `strong-executor` when named on the task with a line of reason, or on any tier slot (`low.planner`, `low.reviewer`, `medium.planner`, `medium.reviewer`, `high.planner`, `high.reviewer`) named on the task with a line of reason and an approved exception; tasks cannot select `researcher`
+
+##### Scenario: A research hand-over
+- WHEN a research question is handed to a worker with no override
+- THEN it runs on `researcher` by default (never inheriting a stronger model or effort from the planner)
+
+##### Scenario: The owner's own choice
+- WHEN the owner has named a provider, model or effort for a role, for the change or for one hand-over
+- THEN that choice is used, and no pick replaces it
+
+##### Scenario: Which profile applies
+- WHEN the owner asks which models a change uses
+- THEN the kit names each role's tier or worker slot, the provider, model and effort it names, and the rating or choice that picked it
+
+#### Requirement: Worker launches enforce the approved ceiling and scoped exceptions (R3)
+Worker profiles are `executor` (task default), `strong-executor` (sparingly used on tasks with a stated reason), and `researcher` (research default); task launches stay at or below `strong-executor` and research launches stay at or below `researcher` (or `executor`/`strong-executor`) unless the owner explicitly approves a scoped exception, and the loop stops rather than repeating an unchanged no-return assignment.
+
+##### Scenario: Ordinary worker and research launches
+- WHEN a task has no `Profile:` or resolves to `executor` (the default) or `strong-executor` (with a mechanically required stated reason why `executor` is not enough; legacy `cheap-executor` config entries map cleanly to `executor`), OR a research hand-over resolves to `researcher` (the default), `executor`, or `strong-executor`
+- THEN it launches without a separate exception, never inherits a stronger model or effort from the planner, and `Profile: strong-executor` without a reason or `Profile: researcher` on a task is refused at plan check
+
+##### Scenario: Oversized task review trigger
+- WHEN a plan has a task with more than 4 `Write:` files or more than 5 steps
+- THEN plan checking emits a visible review-trigger warning (without a hard refusal) so planning and plan review verify bounded reads and total delivery cost
+
+##### Scenario: Unapproved stronger worker or effort
+- WHEN any task launch resolves outside `executor`/`strong-executor` (or at a strictly higher effort than the matching slot), or any research launch resolves outside `researcher`/`executor`/`strong-executor` (or at a strictly higher effort than the matching slot) — via a plan profile, a `hand` override, a retry, or a fallback — without a scoped owner exception covering that task or hand-over
+- THEN the launch is refused before starting a worker, naming the resolved model/effort and the missing approval, and no silent downgrade or alternate launch runs
+
+##### Scenario: Worker mix and scoped exceptions shown
+- WHEN a plan is put to the owner for approval
+- THEN the plan ask summarizes the `executor` and `strong-executor` counts (showing why `strong-executor` is needed where used) and lists each proposed exception above `strong-executor` with its resolved model, effort, and reason, and the owner's approval of an exception covers only the named scope without transferring to other tasks or hand-overs
+
+##### Scenario: Unchanged no-return assignment
+- WHEN a loop worker ends without a usable result on an assignment (distinct from a transient launcher or provider error)
+- THEN the loop stops and reports the assignment for re-slicing rather than retrying the same unchanged assignment
+
+## Follow-ups taken up
+none
+
+## Record
+- entry: 1
+- kind: item
+- record: items
+- action: planning
+- route: intent approved and planning
+- date: 2026-12-17
+- session: 24511bb5-1fa5-48c7-9432-68184223488d
+- authority: Yes
+- base: 49d5dbe1b0688b7f99676be531a3d90083cd975b
+- summary: Add a separate researcher worker profile and use it by default for research
+- status: wanted
+- note:
