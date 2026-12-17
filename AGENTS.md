@@ -35,7 +35,7 @@ them.
   Only the owner changes requirements or definitions. Park unproven
   needs in the plan until work shows the need.
 - Delegate inventories and mechanical work to the cheapest capable
-  profile: `cheap-executor` with command-run proof, otherwise `executor`.
+  profile: `executor` with command-run proof, otherwise `strong-executor`.
   Use a difficulty tier slot (`low.planner`..`high.reviewer`) for
   judgment, recommendations and final wording; name it with a reason on
   the task's `Profile:` for cards, rules, documents or final wording

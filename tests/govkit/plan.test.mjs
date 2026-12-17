@@ -1291,7 +1291,7 @@ test('atomic task format: the lists and the eligibility are read as fields, not 
   assert.deepEqual(t.write.map(w => [w.path, w.isNew]), [['govkit/bin/lib/plan.mjs', false]], 'the Write list is parsed as paths');
   assert.deepEqual(assignmentOf(t).read, ['README.md'], 'the Read list is parsed as paths, in the assignment');
   assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
-  const e = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  const e = taskOne({mechanical: 'eligible', profile: 'executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   assert.deepEqual(e.mechanical, {eligible: true});
   assert.deepEqual(e.proofCommand, 'node --test tests/govkit/plan.test.mjs');
   assert.equal(e.proofExpected, 'prints ok');
@@ -1506,7 +1506,7 @@ test('unified task format: Write: none is a valid read-only boundary and refuses
 test('unified task format: assignmentOf projects verify for unified and maps legacy atomic Mechanical values', () => {
   assert.equal(assignmentOf(unifiedTask({verify: 'structural', proof: 'none'})).verify, 'structural');
   assert.equal(assignmentOf(unifiedTask({verify: 'observation', proof: 'review the wording'})).verify, 'observation');
-  const eligible = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  const eligible = taskOne({mechanical: 'eligible', profile: 'executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   const ineligiblePlain = taskOne({mechanical: 'ineligible: it needs judgment'});
   const ineligibleCommand = taskOne({mechanical: 'ineligible: it needs judgment', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   assert.equal(assignmentOf(eligible).verify, 'command');
@@ -1655,4 +1655,10 @@ test('planShown and reviewedShown: print executor/strong-executor counts, reason
   const rev = reviewedShown(plan, {findings: [], notes: 0}, {slots});
   assert.match(rev, /Workers: 1 executor, 1 strong-executor/);
   assert.match(rev, /- Exception: task 3 on high\.planner \(openai, gpt-5, high\) — architectural judgment needed/);
+});
+
+test('checkPlan: Profile: strong-executor without a reason is refused', () => {
+  const plan = parsePlan(unifiedPlan({profile: 'strong-executor'}));
+  const problems = checkPlan(plan, planCtx()).filter(m => /^task 1:/.test(m));
+  assert.ok(problems.some(m => /Profile line gives no reason/.test(m)), `expected no-reason refusal, got: ${problems.join('; ')}`);
 });

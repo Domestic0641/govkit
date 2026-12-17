@@ -102,9 +102,9 @@ test('action.mjs plannerLine names configured non-default provider alongside mod
 
 test('profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)', () => inRepo(repo => {
   // Project config parsing & validation
-  const cfg = parseConfig('profile_sets:\n  hybrid:\n    tiers:\n      high:\n        planner:\n          provider: antigravity\n          model: gemini-4-neon\n          thinking: medium\n    workers:\n      cheap-executor:\n        provider: pi\n        model: deepseek/deepseek-flash\n        thinking: low\nactive_set: hybrid\n');
+  const cfg = parseConfig('profile_sets:\n  hybrid:\n    tiers:\n      high:\n        planner:\n          provider: antigravity\n          model: gemini-4-neon\n          thinking: medium\n    workers:\n      executor:\n        provider: pi\n        model: deepseek/deepseek-flash\n        thinking: low\nactive_set: hybrid\n');
   assert.equal(cfg.activeSet, 'hybrid');
-  assert.equal(cfg.profileSets.hybrid['cheap-executor'].provider, 'pi');
+  assert.equal(cfg.profileSets.hybrid.executor.provider, 'pi');
   assert.equal(cfg.profileSets.hybrid['high.planner'].provider, 'antigravity');
   assert.throws(() => parseConfig('active_set: missing\n'), /active_set is "missing", which is not in profile_sets/);
   assert.throws(() => parseConfig('profile_sets:\n  default:\n    workers:\n      executor:\n        model: m\n'), /profile_sets\.default is reserved/);
@@ -126,17 +126,17 @@ test('profile_sets and active_set work in config.mjs, host settings, modelsList,
       '          model: gemini-4-neon',
       '          thinking: medium',
       '    workers:',
-      '      cheap-executor:',
+      '      executor:',
       '        provider: pi',
       '        model: deepseek/deepseek-flash',
       '        thinking: low',
-      '      executor:',
+      '      strong-executor:',
       '        provider: antigravity',
       '        model: gemini-4-hydrogen',
       '        thinking: medium',
       '  antigravity:',
       '    workers:',
-      '      cheap-executor:',
+      '      executor:',
       '        provider: antigravity',
       '        model: gemini-4-hydrogen',
       '        thinking: low',
@@ -150,14 +150,14 @@ test('profile_sets and active_set work in config.mjs, host settings, modelsList,
 
     // Active set applies, and top-level tiers/workers layer on top
     const P = resolveProfiles({kitRoot: kitDir, repo, env});
-    assert.deepEqual([P['cheap-executor'].provider, P['cheap-executor'].model], ['pi', 'deepseek/deepseek-flash']);
-    assert.deepEqual([P.executor.provider, P.executor.model], ['antigravity', 'gemini-4-hydrogen']);
+    assert.deepEqual([P.executor.provider, P.executor.model], ['pi', 'deepseek/deepseek-flash']);
+    assert.deepEqual([P['strong-executor'].provider, P['strong-executor'].model], ['antigravity', 'gemini-4-hydrogen']);
     assert.deepEqual([P['high.planner'].provider, P['high.planner'].model, P['high.planner'].thinking], ['antigravity', 'gemini-4-neon', 'high']);
 
     // modelsList prints the active profile set and all three difficulty pairs plus both worker profiles
     const listed = modelsList({...ctx(repo, env), env}).output;
     assert.match(listed, /Active profile set: hybrid \(host\)\./);
-    for (const slot of ['low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'cheap-executor', 'executor']) {
+    for (const slot of ['low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'executor', 'strong-executor']) {
       assert.match(listed, new RegExp(`^- ${slot.replace('.', '\\.')}: `, 'm'));
     }
 
@@ -165,7 +165,7 @@ test('profile_sets and active_set work in config.mjs, host settings, modelsList,
     const sw = spawnSync(process.execPath, [CLI, 'models', 'use', 'antigravity'], {cwd: repo, encoding: 'utf8', env});
     assert.equal(sw.status, 0, sw.stderr);
     assert.match(sw.stdout, /active profile set: antigravity/);
-    assert.equal(resolveProfiles({kitRoot: kitDir, repo, env})['cheap-executor'].provider, 'antigravity');
+    assert.equal(resolveProfiles({kitRoot: kitDir, repo, env}).executor.provider, 'antigravity');
 
     // Unknown set name is refused without modifying the file
     const before = readFileSync(hostPath, 'utf8');

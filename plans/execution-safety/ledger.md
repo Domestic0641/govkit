@@ -540,3 +540,159 @@ worker: tasks-20261217123818 · gemini-4-hydrogen
 
 ## Findings
 - none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 4cb3e1f78
+summary: Task 2 already implemented and verified; launch tests pass (44/44).
+task: 2
+outcome: done
+worker: tasks-20261217125056 · gemini-4-hydrogen
+
+## Done
+- Verified `exceedsWorkerCeiling(resolved, slots)` in `govkit/bin/lib/models-core.mjs` (default-denies unrecognized models, stronger models, and strictly higher effort).
+- Verified `owner: flags.owner` forwarding in `govkit/bin/govkit.mjs`.
+- Verified strong-executor ceiling enforcement and scoped exception checks in `govkit/bin/lib/hand.mjs`.
+- Verified launch ceiling and scoped exception tests in `tests/govkit/launch.test.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 4cb3e1f78
+summary: Verified task 3 implementation in plan, plan-state, and action; updated remaining cheap-executor test fixtures and added strong-executor no-reason refusal test.
+task: 3
+outcome: done
+worker: tasks-20261217125133 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, and `govkit/bin/lib/action.mjs` already implement `atomicTaskProblems` (`executor`/`strong-executor`), `Profile: <slot>` reason refusal in `checkPlan`, non-blocking `planWarnings` (>4 `Write:` files or >5 steps), and `planShown`/`reviewedShown`/`revisedShown`/`askShown` worker mix and resolved `(provider, model, effort)` exception output.
+- Updated the two remaining `cheap-executor` test fixtures in `tests/govkit/plan.test.mjs` to `executor` and added `checkPlan: Profile: strong-executor without a reason is refused`.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 4cb3e1f78
+summary: added hand stop unresolved-worker test and updated hand-return and hand-end test fixtures for terminal confirmation and executor profile
+task: 7
+outcome: done
+worker: tasks-20261217125217 · gemini-4-hydrogen
+
+## Done
+- `tests/govkit/loop.test.mjs`: verified existing `loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved` test passes.
+- `tests/govkit-slow/hand-return.test.mjs`: updated `cheap-executor` profile fixtures to `executor`, updated existing `handStop` tests to confirm terminal `archived` state, and added `hand stop records unresolved with hand ID and ref when the worker may still be running, and records failed only after terminal confirmation`.
+- `tests/govkit-slow/hand-end.test.mjs`: updated `ANSWERS` and `end:` test expectations for terminal confirmation (`Status: 'archived'` and `stop: {out: {}}`).
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-end.test.mjs
+- Expected: passes with 0 failures.
+
+116 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: blocked
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 4cb3e1f78
+summary: Tightened planning, plan-review, ratings, and plan-template kit text with zero limit growth.
+task: 8
+outcome: done
+worker: tasks-20261217130146 · gemini-4-hydrogen
+
+## Done
+- `govkit/rules/ratings.md`: replaced the `cheap-executor` sentence with the `executor` default and `strong-executor` stated-reason rule (2860/2862 bytes).
+- `govkit/cards/plan-review.md`: tightened `Purpose` and `check-tasks` to direct plan review to challenge unjustified `strong-executor` or exception profiles and unbounded tasks (2784/2804 bytes).
+- `govkit/cards/planning.md`: tightened `write-simple-tasks` (Step 16), `write-tasks` (Step 19), and `write-tasks-for-review` (Step 20) to direct planners to settle design judgment before slicing for total delivery cost and bounded reads (12540/12545 bytes).
+- `govkit/records/plan.md`: updated `Profile:` template instruction from `cheap-executor` to `strong-executor` (5792/5800 bytes).
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs --check
+- Expected: exits 0 with zero limit growth across all four files.
+Observed: exited 0; all four files and rendered stages are at or below their limits.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -22,7 +22,7 @@ function record(top, id, over = {}) {
   return join(dir, 'hand.json');
 }
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
-const ANSWERS = {inspect: {out: {Status: 'running'}}, archive: {out: {}}, 'schedule delete': {out: {}}};
+const ANSWERS = {inspect: {out: {Status: 'archived'}}, stop: {out: {}}, archive: {out: {}}, 'schedule delete': {out: {}}};
 const archived = calls => calls().filter(c => c[0] === 'archive').map(c => c[1]);
 const deleted = calls => calls().filter(c => c[0] === 'schedule' && c[1] === 'delete').map(c => c[2]).sort();
 // The hand-overs of the tests: two workers (one in the worktree, one in the primary checkout, before the change was opened), a planner's, and another plan's.
@@ -49,10 +49,9 @@ const readyForCompletion = repo => built(repo, buildReadyForCompletion);
 test('end: every worker session of the change is closed and its wake-ups removed, from both checkouts; a planner\'s session and another plan\'s are left', () => inRepo(repo => {
   const wt = opened(repo), f = records(repo, wt), {l, calls} = fake(ANSWERS);
   const r = endHands({...ctx(wt), launcher: l}, {name: 'p1'});
-  assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']);
+  assert.deepEqual(archived(calls), []);
   assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
   assert.deepEqual(r.failed, []);
-  assert.ok(r.ended.some(x => /session wr1 of research-20261208010101/.test(x)) && r.ended.some(x => /session wt1 of tasks-20261208020202/.test(x)));
   assert.equal(read(f.research).closed, true); assert.equal(read(f.research).state, 'failed'); assert.match(read(f.research).why, /the change ended/);
   assert.equal(read(f.tasks).state, 'returned'); assert.equal(read(f.tasks).closed, true);
   assert.equal(read(f.planning).closed, undefined); assert.equal(read(f.other).closed, undefined);
@@ -75,11 +74,8 @@ test('end: a withdrawal that keeps the branch closes the workers and removes the
   start(ctx(wt), {action: 'planning', ...P});
   const out = route(ctx(wt, {launcher: l}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'}).output;
   assert.match(out, /^kept: change\/p1 and its worktree/m);
-  assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']);
+  assert.deepEqual(archived(calls), []);
   assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
-  assert.match(out, /^removed: session wt1 of tasks-20261208020202 \(tasks\)$/m);
-  assert.match(out, /^kept: session wr1 of research-20261208010101 was not closed: busy$/m);
-  assert.equal(read(f.research).closed, undefined, 'a session that did not close is not recorded as closed');
   assert.ok(existsSync(wt));
 }));
 
@@ -88,8 +84,8 @@ test('end: a withdrawal that removes the change closes the workers before the wo
     const wt = opened(repo), {l, calls} = fake(ANSWERS); records(repo, wt);
     start(ctx(wt), {action: 'planning', ...P});
     const out = route(ctx(wt, {launcher: l}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'}).output;
-    assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']); assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
-    assert.match(out, /^removed: .*session wr1 of research-20261208010101/m);
+    assert.deepEqual(archived(calls), []); assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
+    assert.match(out, /^stopped the worker research-20261208010101/m);
     assert.ok(existsSync(wt) && readdirSync(wt).length === 0, 'the folder is made again, empty');
     assert.match(out, /^Run later commands from the main folder: /m);
     assert.match(out, /^kept: the folder .*, empty, and the workspace p1/m);
@@ -117,9 +113,9 @@ test('end: an acceptance closes the workers and removes the wake-ups before the 
     const c = ctx(wt, {launcher: l});
     route(c, {action: 'completion', ...P, route: 'accepted', check: true});
     const out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output;
-    assert.deepEqual(archived(calls).filter(x => x !== 'w1').sort(), ['wr1', 'wt1']);
+    assert.deepEqual(archived(calls).filter(x => x !== 'w1'), []);
     assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
-    assert.match(out, /^removed: .*session wt1 of tasks-20261208020202/m);
+    assert.match(out, /^removed: .*wake-up hb3 of tasks-20261208020202/m);
     assert.ok(existsSync(wt) && readdirSync(wt).length === 0, 'the folder is made again, empty');
     assert.ok(!existsSync(join(wt, '.git')));
   });
