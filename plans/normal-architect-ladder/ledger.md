@@ -611,3 +611,171 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: normal-architect-ladder
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: a2b4f0bcb
+summary: Two delivery findings: Task 1 deleted 15 existing tests from tests/govkit/models.test.mjs without restoring them in Tasks 2-3, and models-core.mjs still duplicates phaseOneRatingsOf/FACTORS/RATINGS from plan.mjs.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    # Subtest: coversChoice uses tierRank and escalateProfile only escalates cheap-executor
+    ok 10 - coversChoice uses tierRank and escalateProfile only escalates cheap-executor
+      ---
+      duration_ms: 0.648443
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 274.543086
+- task 2 · `node --test tests/govkit/provider.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 49.4 s · expected exit 0
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 63 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 678.08833
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 49302.879722
+- task 3 · `node --test tests/govkit/plan.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 21.3 s · expected exit 0
+    # Subtest: itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+    ok 333 - itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+      ---
+      duration_ms: 1.075286
+      type: 'test'
+      ...
+    1..333
+    # tests 333
+    # suites 0
+    # pass 333
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 21240.398687
+- task 4 · `node --test tests/govkit/hand-rereview.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 77.2 s · expected exit 0
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 122 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 3.105738
+      type: 'test'
+      ...
+    1..122
+    # tests 122
+    # suites 0
+    # pass 122
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 77106.604951
+- task 5 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.5 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 14 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.552763
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 485.137944
+- task 6 · observation: not run by the command · Proof: review confirms all five documents match the built `tiers:`/`workers:` schema, slot names, and removal of `intake` with no remaining six-profile ladder references.
+
+## Mechanical check
+- Size: 33 files changed, +1001 -1075 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: govkit/bin/lib/hand.mjs, govkit/bin/lib/launch.mjs
+- Evidence that differs from the task: task 1 (entry 5): - In `govkit/bin/lib/models-core.mjs`, `phaseOneRatingWords` inlined `FACTORS`, `RATINGS`, and `started?.phaseOneRatings ?? started?.firstLook` instead of importing `./plan.mjs` because `plan.mjs` still imports removed `PROFILES` until Task 3. - In `tests/govkit/models.test.mjs`, legacy tests importing `models.mjs`, `config.mjs`, and `launch.mjs` were replaced with pure unit tests on `profiles.mjs` and `models-core.mjs` because those callers are updated in Tasks 2–3., task 3 (entry 8): no (`govkit/bin/lib/hand.mjs` and `govkit/bin/lib/launch.mjs` already resolved slots via `resolveModels`/`resolveRole`, so neither required edits).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 318.4 s
+    Time: 318.4 s in the run, against 360 s at growing; 1150 tests
+    Test files over 150 s: none
+- Proof lines: task 1 8070b717ec54; task 2 1c18784cd9c0; task 3 6c8841d3ede1; task 4 6f4e3bb154b7; task 5 c0fd4d679656; task 6 dcd515a2519f
+- Inputs: version 1 · project 926cd10ca85cfda893a6c9779dab25e4520adb479ec8e22d97a08c404cb15325 · proof 1 e121217e9bfa19fcd0c40eb2473c92598de8aa2ee353025a88530b65ddb4d34c · proof 2 54f4e409337542a912f48214be298c431049114566626431275d1cb5855a40f0 · proof 3 48dab814cfee7e9cfc18674009558d6f66e100b5a62dd6fa33a30d33ef882f31 · proof 4 77e12074b540fe0b1aaccf3878ff9334b5ef9a809a9ee7268b88d562b200ddc5 · proof 5 8e077b5ea0e66026dbd949ff3f526abc7685105baa516446217120f00b5e7ef0 · proof 6 33c3e6e6d171d25e1c65fe9682fafa81415b31e612624193d78e47f98a0c990c
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 observation
+- Checked on: code 749f5ad553de38ba2f7275714d5a24b62daa32c3 · default branch 667875bca147a139740995dc13b77d2d3d1a8933 · project check passed
+flags: proof is an observation only, task 6; differs from the task, task 1; differs from the task, task 3
+
+## What was read and what the check flagged?
+Read the mechanical check, item `difficulty-model-pairs`, capability requirements for `model-selection` and `kit-text`, research `#358` and `#359`, the plan, evidence entries 5 and 7–11, and the full git diff (`ed36b4279..a2b4f0bcb`) across all 33 changed files plus `models.mjs` and `plan.mjs` in the worktree. No tests were run.
+
+The mechanical check passed the full project check (1150 tests in 318.4 s against 360 s) and Tasks 1–5 proofs, with zero files changed outside task write scopes, and flagged:
+- `proof is an observation only, task 6`
+- `differs from the task, task 1` (inlining `FACTORS`/`RATINGS`/`phaseOneRatingsOf` in `models-core.mjs` and replacing all integration tests in `tests/govkit/models.test.mjs` with pure unit tests)
+- `differs from the task, task 3` (`hand.mjs` and `launch.mjs` unchanged because they already delegate through `resolveRole`/`resolveModels`)
+
+## Is each task delivered as planned?
+- **Task 1:** **Not cleanly delivered (two open findings).** `govkit/config/model-roles.yaml` and `govkit/bin/lib/profiles.mjs` match steps 1.1–1.2, and `govkit/bin/lib/models-core.mjs` implements `slotsOf`, `mergeSlots`, `resolveSlotsFrom`, direct single-slot `placeSession`, and `tierRank`-based `coversChoice`. However, two temporary Task 1 workarounds were never cleaned up after Tasks 2–3:
+  1. `tests/govkit/models.test.mjs` deleted 15 existing tests (covering five-level precedence in `resolveModels`, `hostFile`, malformed host/project/change/hand-over refusals, `modelsSet` commits and refusals, `modelsList` standing line, `ratingsOf`, `phaseOneRatingWords`, `planning.read_limit`, `in_place` config and default-branch isolation, and `cheaperPlannerPrompt` Paseo guidance) and neither Task 2 nor Task 3 restored them.
+  2. `govkit/bin/lib/models-core.mjs` still inlines `FACTORS`, `RATINGS`, and `started?.phaseOneRatings ?? started?.firstLook` instead of importing `{FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs'` now that Task 3 updated `plan.mjs` to `SLOTS`.
+- **Task 2:** Delivered as planned. `config.mjs` replaces `profiles`/`intake` with `tiers`/`workers` via `slotsOf` and refuses legacy `profiles` and `intake`; `models.mjs` wires `SLOTS`, `slotsOf`, `mergeSlots`, `resolveSlotsFrom`, `pickSlot`, `modelsList` (listing all eight slots alongside role defaults), `modelsUse`, and `modelsSet`, and removes `intakeProfile`/`intakeText`; `action.mjs` drops `intakeText` while preserving `readingLimitLine(ctx.repo)` and updates `plannerLine`/`profileText`; `action-core.mjs` and `level.mjs` update slot wording; `govkit.yaml` removes `intake: normal-architect`; `provider.test.mjs` and `action-intent.test.mjs` pass (63/63).
+- **Task 3:** Delivered as planned. `plan.mjs` and `hand-core.mjs` validate task `Profile:` and `loopIdentity` against `SLOTS` and reject legacy six-profile names. `hand.mjs` and `launch.mjs` genuinely needed no edits because both already resolve slots via `resolveRole` -> `resolveModels`. All 333 tests in the proof passed.
+- **Task 4:** Delivered as planned. Updated fixtures and expectations in `hand-rereview.test.mjs`, `hand-packets.test.mjs`, `action-corrections.test.mjs`, and `check-route.test.mjs` to the new slot names and `: matching.` wording; proof passed (122/122).
+- **Task 5:** Delivered as planned. `govkit/records/plan.md` line 124 matches the `Kit text proof` verbatim (16 bytes shorter), `govkit/text-limits.txt` lowered `file records/plan.md` from `5934` to `5918` with no raises, `AGENTS.md` updated lines 37–42 and line 128 outside the managed static block, `govkit/design.md` and `govkit/trace.md` accurately reflect `tiers`/`workers`, `pickTier`/`pickSlot`, and `intake` removal; proof passed (14/14).
+- **Task 6:** Delivered as planned (observation proof verified). All five edited docs under `govkit/docs/` (`hand-over.md`, `ratings-policy.md`, `action-command.md`, `install-and-update.md`, `what-every-record-asks.md`) accurately describe the built `tiers:`/`workers:` schema, `profile_sets`/`active_set`, `govkit models use`, removal of `intake`, direct single-slot standing, task `Profile:` slots, and loop retry bounds, with zero remaining six-profile ladder or legacy `profiles:` references in `govkit/docs/`.
+
+## Did anything unplanned change?
+No file outside task write scopes was changed (`Changed outside all task write scopes: none`). Inside Task 1's write scope, the unplanned deletion of 15 existing tests in `tests/govkit/models.test.mjs` (including unrelated `in_place` and `planning.read_limit` config tests as well as R1 `resolveModels`/`modelsSet` tests) is raised as an open finding.
+
+## Was every action taken covered by an approval?
+None taken. Compared all six evidence entries' "Actions that needed a yes" (`none` on entries 5, 7, 8, 9, 10, 11) against all six tasks' `Actions: none` and the plan's "Actions that need a yes" (`none`; `/home/ubuntu/.config/govkit/model-roles.yaml` was left untouched as planned). No uncovered action was taken.
+
+## Were the planned tests and documents made?
+- **Tests:** All new unit/CLI/fixture tests named in the plan's Tests section were written and passed in the mechanical check, **except** that Task 1 deleted 15 existing tests from `tests/govkit/models.test.mjs` covering `model-selection` R1 (`resolveModels` layer precedence, `modelsSet`, malformed host/project/change refusals, `hostFile`), R2 (`modelsList <plan>` standing line), `planning.read_limit`, `in_place`, and `cheaperPlannerPrompt`, leaving those accepted behaviours uncovered (verified via `rg` across `tests/govkit/`). This breaches the Testing standard ("Keep a test only while it protects a named accepted behaviour against a credible regression risk") and is an open finding.
+- **Code design:** `profiles.mjs`, `models-core.mjs`, `models.mjs`, `config.mjs`, `action.mjs`, `action-core.mjs`, `level.mjs`, `plan.mjs`, and `hand-core.mjs` stay within `tests/govkit/code-limits.txt` and keep pure/I/O separation, except `models-core.mjs` still duplicates `FACTORS`, `RATINGS`, and `phaseOneRatingsOf` from `plan.mjs` (Code Design Standard rule 1; open finding).
+- **Kit text (`kit-text` R1–R4):** `govkit/records/plan.md` matches the plan's `Kit text proof` row verbatim, is shorter (no limit raise; lowered from 5934 to 5918 in `govkit/text-limits.txt`), and carries no text a command already does.
+- **Documents:** All eight planned documents (`govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md`, `govkit/docs/what-every-record-asks.md`, `govkit/design.md`, `govkit/trace.md`, `AGENTS.md`) make their planned point to their named reader and are true of what was built.
+
+## Is each scenario shown by evidence?
+- **The tiers and worker profiles (`owner`):** Shown by `models.test.mjs` and `provider.test.mjs` (`modelsList` lists all 8 slots with provider/model/effort and levels). To check: run `node govkit/bin/govkit.mjs models` in a clean environment (e.g., `XDG_CONFIG_HOME=/tmp/empty-govkit`) and confirm it prints `Tiers and worker profiles:` listing `low.planner`, `low.reviewer`, `medium.planner`, `medium.reviewer`, `high.planner`, `high.reviewer`, `cheap-executor`, and `executor` with provider, model, effort, and source level.
+- **Named profile sets (`proof`):** Shown by `provider.test.mjs` (`parseConfig`, `resolveProfiles`, `modelsList` with `profile_sets`, `active_set`, top-level `tiers`/`workers` layering, and unknown `active_set` refusal).
+- **Switching the active profile set (`owner`):** Shown by `provider.test.mjs` (`govkit models use <set>`, `default`, unknown set refusal without editing file). To check: with a test `XDG_CONFIG_HOME` host `model-roles.yaml` defining `profile_sets` in the `tiers:`/`workers:` schema, run `node govkit/bin/govkit.mjs models use <set>`, `node govkit/bin/govkit.mjs models use default`, and `node govkit/bin/govkit.mjs models use unknown` and confirm the first two update/clear `active_set` while the third refuses without modifying the file.
+- **Intake (`owner`):** Shown by `action-intent.test.mjs` (unrated `start planning` prints `readingLimitLine` under `## Profile` with no `intake` warning or comparison) and `provider.test.mjs` (`intake:` key refused). To check: start intake for a new topic with `node govkit/bin/govkit.mjs start planning <name>` and confirm `## Profile` shows only the planning reading limit with no `intake` profile warning or comparison.
+- **The planner (`proof`):** Shown by `models.test.mjs` (`pickTier` and `pickSlot('planner', ...)` across all 9 openness/reach combinations, risk invariance, and unrated `low.planner` default).
+- **One planner (`proof`):** Shown by `action-intent.test.mjs` (`start planning` does not compare intake; `level` prints `The planner starts on the high tier's high.planner`).
+- **The planner at the item ask (`owner`):** Shown by `provider.test.mjs` (`plannerLine`) and `action-intent.test.mjs`. To check: inspect a Phase 1 approval ask (or `govkit level` output for rated work on a host with a launcher) and confirm it names the difficulty tier, its `<tier>.planner` slot, provider, model, effort, and the ratings that picked it.
+- **A session on a weaker or different model (`proof`):** Shown by `models.test.mjs` (`placeSession`, `coversChoice` using `tierRank`) and `check-route.test.mjs` (`planner-weaker` refusal and `modelsSet` coverage).
+- **Where a session stands (`proof`):** Shown by `models.test.mjs` (`placeSession` matching/stronger/weaker/cannot-tell and `standingLine` wording) and `action-corrections.test.mjs` (`: matching.` / `: weaker.`).
+- **Changing the session's model (`proof`):** **Partially uncovered due to Finding 1:** `models.mjs:standingAt` computes `matched` slots and `standingLine` prints them, and `models.test.mjs` unit-tests `standingLine`, but the end-to-end `modelsList(ctx, {plan})` standing-line test was deleted from `models.test.mjs`.
+- **A session on a stronger effort (`proof`):** Shown by `models.test.mjs` (`placeSession` returning `stronger` on same provider+model at strictly higher effort) and `models-core.mjs:standingAdvice` / `action-core.mjs:cheaperPlannerPrompt` (note: `cheaperPlannerPrompt` test was deleted in Finding 1).
+- **The plan's reviewer (`owner`):** Shown by `models.test.mjs` (`pickSlot('plan-reviewer', ...)` across all 9 cells and unrated `low.reviewer`) and `launch.test.mjs` (`resolveRole` for `stage-1-plan-review`). To check: run `node govkit/bin/govkit.mjs models <plan>` on a rated plan and confirm `plan-reviewer` shows `slot <tier>.reviewer` (`low.reviewer` when unrated).
+- **The check of the delivery (`proof`):** Shown by `models.test.mjs` (`pickSlot('delivery-reviewer', ...)` -> `<tier>.planner`, unrated `low.planner`) and `launch.test.mjs` (`resolveRole` for `stage-1-change-review`).
+- **A task (`proof`):** Shown by `models.test.mjs` (`pickSlot('worker', ...)`), `plan.test.mjs` (`Profile:` validation against `SLOTS` and legacy refusal), `loop.test.mjs`, `loop-hand.test.mjs`, and `loop-cli.test.mjs`.
+- **The owner's own choice (`proof`):** **Partially uncovered due to Finding 1:** `resolveModels` in `models.mjs` preserves host/project/change/hand-over overrides, and `provider.test.mjs` exercises `--provider`, but the five-level precedence and `modelsSet` override tests were deleted from `tests/govkit/models.test.mjs`.
+- **Which profile applies (`owner`):** Shown by `provider.test.mjs` (`modelsList` output). To check: run `node govkit/bin/govkit.mjs models <plan>` on a change and confirm it names each role's tier or worker slot, provider, model, effort, and the rating or choice that picked it, followed by the eight slots and the session standing line.
+
+## What could be improved
+- Update `govkit/needs.md` line 92 (`L34`, currently "A task's `Profile:` line names one of the six profiles and gives a reason") to reference the eight tier/worker slots in a follow-up (outside this plan's write scope).
+
+## Findings
+- [open] Task 1 deleted 15 existing tests from `tests/govkit/models.test.mjs` (covering five-level `resolveModels` precedence, `hostFile`, malformed host/project/change/hand-over refusals, `modelsSet` commits and refusals, `modelsList <plan>` standing line, `ratingsOf`, `phaseOneRatingWords`, `planning.read_limit`, `in_place` config and default-branch isolation, and `cheaperPlannerPrompt`) and neither Task 2 nor Task 3 restored them, leaving accepted `model-selection` R1/R2, `research` R4, and `in_place` behaviours without test coverage · evidence: `git diff ed36b4279..a2b4f0bcb -- tests/govkit/models.test.mjs` and `rg` across `tests/govkit/` · touches: delivery
+- [open] `govkit/bin/lib/models-core.mjs` (lines 126–130) duplicates `FACTORS`, `RATINGS`, and `phaseOneRatingsOf` (`started?.phaseOneRatings ?? started?.firstLook`) inline instead of importing them from `./plan.mjs` now that Task 3 updated `plan.mjs` to `SLOTS`, breaching Code Design Standard rule 1 (one owner per boundary) · evidence: `git diff ed36b4279..a2b4f0bcb -- govkit/bin/lib/models-core.mjs` and Task 1 evidence entry 5 · touches: delivery
