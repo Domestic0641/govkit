@@ -124,8 +124,8 @@ function checkAction(doc, action, t, stage, tail) {
   if (action !== 'planning' && stage === 'intent')
     throw refuse('not-open', 'stop', `${action} runs on an open change, and there is no branch ${CHANGE_PREFIX}${t.name}; plan it first: govkit start planning ${t.name}, draft its plan (govkit draft ${t.name} plan --items <id>), and open the change on the owner's yes (govkit open ${t.name} --items <id> --approved "<their words>").`, tail);
 }
-// The third review round with findings since the owner's last words stops the corrections that need no new approval.
-export const STOP_AT = 3;
+// After two rounds with findings or blocks since the owner's last words, the next unsupervised retry is refused.
+export const STOP_AT = 2;
 // What a task's terms are compared by in a mixed correction: its assignment as a hand pins it and the rest of its block.
 const taskTermsOf = t => JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile});
 // Whether a correction changed an approved task's terms: compared with the standing plan, never with arbitrary text against an old review.

@@ -195,22 +195,21 @@ test('pure: correction count only a recorded answer at the stop resets the attem
 });
 
 test('pure: correction count reaches the stop from the recorded entries, and the history survives an answer', () => {
-  assert.equal(STOP_AT, 3);
+  assert.equal(STOP_AT, 2);
   const rounds = ledgerOf([
     entry(1, '## Findings\n\n- [open] bad one', {kind: 'plan-review', route: 'findings'}),
     entry(2, '## Findings\n\n- [open] bad one · recurred', {kind: 'delivery-review', route: 'findings'}),
-    entry(3, '## Findings\n\n- [open] bad one · recurred', {kind: 'delivery-review', route: 'findings'}),
   ]);
-  assert.deepEqual(finding.roundsSince(rounds), {count: 3, entries: [1, 2, 3]}, 'a third round is read from the same entries');
+  assert.deepEqual(finding.roundsSince(rounds), {count: 2, entries: [1, 2]}, 'two rounds are read from the same entries');
   // The owner's answer starts the count again and keeps the earlier entries in the ledger for the history.
   const answered = parseLedger(rounds).entries.length;
   const after = ledgerOf([
     ...rounds.split(SEP).slice(1).map(piece => piece.trim()).filter(Boolean),
-    entry(answered + 1, '## Rounds answered\n\n- entry 1\n- entry 2\n- entry 3\n\n## Report\n\nChange the approach.', {kind: 'owner-answer', route: 'delivery corrected'}),
+    entry(answered + 1, '## Rounds answered\n\n- entry 1\n- entry 2\n\n## Report\n\nChange the approach.', {kind: 'owner-answer', route: 'delivery corrected'}),
     entry(answered + 2, '## Findings\n\n- [open] still bad', {kind: 'delivery-review', route: 'findings'}),
   ]);
-  assert.equal(parseLedger(after).entries.length, 5, 'the earlier rounds are kept');
-  assert.deepEqual(finding.roundsSince(after), {count: 1, entries: [5]}, 'no separate counter: the count is read from the recorded attempts and answers');
+  assert.equal(parseLedger(after).entries.length, 4, 'the earlier rounds are kept');
+  assert.deepEqual(finding.roundsSince(after), {count: 1, entries: [4]}, 'no separate counter: the count is read from the recorded attempts and answers');
 });
 
 // ---- preflight (pure decision)
@@ -495,8 +494,8 @@ test('delivery disposition: genuine current-round evidence completes the repair,
   const next = finding.findingsOf(read(join(wt, 'plans/p1/ledger.md'))).filter(f => f.status === 'open').map(finding.idOf);
   assert.equal(next.length, 1);
   finding.settle(ctx(wt), {name: 'p1', ref: next[0], status: 'corrected', touches: 'delivery', why: 'the wording is plainer'});
-  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: ids.map(id => `${id}=review`)}), /no-disposition|bad-disposition/);
-  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected'}), /no-disposition/);
+  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', owner: 'carry on', disposition: ids.map(id => `${id}=review`)}), /no-disposition|bad-disposition/);
+  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', owner: 'carry on'}), /no-disposition/);
 }));
 
 // ---- correction evidence guard: the one round-scoped decision, at execute delivered and at the passing verdict.

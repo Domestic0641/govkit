@@ -15,6 +15,7 @@ import {followUpsOf, linkedFollowUps} from './follow-up-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {keepsSizeList} from './text-size.mjs';
 import {renderInputs} from './start-inputs.mjs';
+import {STOP_AT} from './action-core.mjs';
 import {collapse, hv, fence, levelText, namesKitText, whatItIs, readItem, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs} from './inputs-core.mjs';
 export {levelText, namesKitText, whatItIs, readItem, itemsTrailer, parseItemsTrailer, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs, fence} from './inputs-core.mjs';
 
@@ -283,7 +284,7 @@ function roundsText(repo, t) {
   let rs;
   try { rs = roundsSince(readLedger(repo, t.name)); }
   catch (e) { return `Rounds since the owner's last answer: cannot be counted (${e.message}).`; }
-  return `Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= 3 ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`;
+  return `Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= STOP_AT ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`;
 }
 // The item texts, authored scenario delta and complete criteria (with original scenario text) a plan's items block shows.
 function planCriteriaData(repo, name, ids) {

@@ -479,11 +479,13 @@ function startRun(ctx, opts) {
       '- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.',
       `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, ''];
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
+  const preYesFindings = action === 'planning' && stage === 'open' && planUnapproved(repo, t) && reviewedSinceWritten(repo, t) && n.last?.action === 'plan-review' && n.last?.route === 'findings';
   // The newest delivery review round leaves corrected or accepted delivery lines: the start names the destination that answers them, not a fixed one.
   const deliveryRound = (() => { try { const round = currentDeliveryReview(readLedger(repo, t.name)); return round && deliveryCorrections(round).length ? round : null; } catch { return null; } })();
   let hint = '';
-  let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
-  if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "corrected" --owner "<their words>"\n`;
+  let rounds = null; if ((free || preYesFindings) && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
+  if (owned && (free || preYesFindings) && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "corrected" --owner "<their words>"\n`;
+  else if (owned && preYesFindings) hint = `\nThe plan was reviewed before the owner's yes. Settle the findings, correct the plan, and take govkit route ${action} ${t.name} "corrected" (no second fresh review unless more than half of the Meaning is replaced; then put the reviewed plan to the owner with govkit route ${action} ${t.name} "${PLAN_APPROVED}" --check).\n`;
   else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected or accepted delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<approved task> reopens that task and goes to execute (an accepted line takes =review only).` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
@@ -938,8 +940,19 @@ function routeRun(ctx, opts) {
   const approvedBase = onWritten && !drafted ? approvedMeaning(repo, t) : null;
   const simpleOnlyItem = onWritten && !drafted && onlyItemYes(repo, t);
   const free = approvedBase && !(simpleOnlyItem && (followsOf(planNow())?.path !== 'simple' || protectedChanges(approvedPlan(repo, t), planNow()).length)) ? approvedBase : null;
+  const preYesMeaningDiff = () => {
+    const last = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.target === t.label);
+    if (!last) return null;
+    const was = approvedOf(readAt(repo, last.commit, planFile(t.name)) ?? ''), now = approvedOf(planNow());
+    return {last, was, now, diff: was !== null && now !== null ? lineDiff(was, now) : null};
+  };
   if (free && !preYes && reviewedSinceWritten(repo, t))
     throw refuse('use-corrected', 'retry-safe', `the Meaning is unchanged since its approval and the plan was reviewed, so a correction of the tasks needs no owner and no new review: take the route corrected (govkit route planning ${t.name} corrected).`);
+  if (onWritten && preYes && reviewedSinceWritten(repo, t)) {
+    const m = preYesMeaningDiff();
+    if (!m?.diff || m.diff.changed * 2 <= m.diff.length)
+      throw refuse('use-corrected', 'retry-safe', `the plan was reviewed before the owner's yes and at most half of the Meaning changed since that review (${m?.last ? shortOf(repo, m.last.commit) : 'last review'}), so no second fresh review is needed: take the route corrected (govkit route planning ${t.name} corrected), then put the reviewed plan to the owner.`);
+  }
   // A corrected or accepted delivery line says what the delivery still needs: `review` returns to the review, a task reopens that approved
   // task, and an accepted line takes `review` only. The option is read only here and on a mixed `corrected`; every other route rejects it
   // before anything is written.
@@ -972,8 +985,7 @@ function routeRun(ctx, opts) {
     // the last review; then it goes by plan written. No delivery mapping belongs here: the delivery review has not happened.
     if (declared !== null) throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected or accepted delivery line of a delivery review, and this correction comes before the owner's yes, so there is none. Nothing was written.`, NOTHING_WRITTEN);
     if (!reviewedSinceWritten(repo, t)) throw refuse('meaning-changed', 'retry-safe', `no plan review was routed since the plan was written: the plan is reviewed before it is corrected.`);
-    const last = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.target === t.label);
-    const was = approvedOf(readAt(repo, last.commit, planFile(t.name)) ?? ''), now = approvedOf(planNow()), d = was !== null && now !== null ? lineDiff(was, now) : null;
+    const {last, was, now, diff: d} = preYesMeaningDiff() ?? {};
     if (d && d.changed * 2 > d.length) throw refuse('meaning-replaced', 'retry-safe', `more than half of the Meaning was replaced since the last plan review (${shortOf(repo, last.commit)}), so the plan is new and a fresh reviewer reads it: take plan written (govkit route planning ${t.name} "plan written").`);
     const bare = unexplained(readLedger(repo, t.name))[0];
     if (bare) throw refuse('no-reason', 'retry-safe', `finding ${idOf(bare)} is settled without its reason; add ` + '`· why: <one line>`' + ` to its line (as govkit finding settle ${t.name} writes it).`);
@@ -1029,7 +1041,7 @@ function routeRun(ctx, opts) {
     if (!onWritten) throw refuse('unchanged-refused', 'retry-safe', '--unchanged belongs to the route plan written.');
     if (opts.owner !== undefined) {
       let n = 0; try { n = roundsSince(readLedger(repo, t.name)).count; } catch { /* not counted here */ }
-      throw refuse('unchanged-refused', 'retry-safe', `give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.${n >= STOP_AT ? ' After three rounds a change of wording goes as a revised Meaning, put to the owner: take plan written with --owner and no --unchanged.' : ''}`);
+      throw refuse('unchanged-refused', 'retry-safe', `give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.${n >= STOP_AT ? ' After two rounds a change of wording goes as a revised Meaning, put to the owner: take plan written with --owner and no --unchanged.' : ''}`);
     }
     if (typeof reason !== 'string' || reason.trim() === '' || /[\r\n<>]/.test(reason))
       throw refuse('bad-reason', 'retry-safe', '--unchanged needs a reason in one line, with no "<" or ">": say what in the Meaning changed and why it is not a change of meaning.');

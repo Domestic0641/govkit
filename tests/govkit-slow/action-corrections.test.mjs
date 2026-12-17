@@ -65,8 +65,8 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   writeFileSync(p, read(p).replace('the search file is made', 'the search file is made, with a line'));
   const kinds = () => [...ledger().matchAll(/^kind: (\S+)$/gm)].map(m => m[1]);
   const before = kinds();
-  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'}).output, /\nnext: execute for plan p1\n/);
-  assert.deepEqual(kinds(), before, 'no new approval or plan review');
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected', owner: 'carry on'}).output, /\nnext: execute for plan p1\n/);
+  assert.deepEqual(kinds(), [...before, 'owner-answer'], 'no new approval or plan review');
   assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /execute/);
   // a plan whose ledger holds no approval needs the owner
   const second = ctx(repo, {GOVKIT_SESSION: 'owner-p2'});
@@ -463,6 +463,39 @@ test('reviewed first: plan written with no owner commits the plan and its ledger
   const n = nextAction(wt);
   assert.equal(n.action, 'planning'); assert.match(n.why, /reviewed before the owner was asked, and they have not approved it yet[^\n]*govkit route planning p1 "plan approved"/);
   for (const a of ['execute', 'delivery-review', 'completion']) assert.throws(() => start(ctx(wt), {action: a, name: 'p1'}), /(not-next|plan-not-approved) \((stop|owner-action)\)/, a);
+}));
+
+test('reviewed first: after plan-review findings, start hints corrected, plan written is refused unless over half the Meaning is replaced, and two rounds stop for the owner', () => inRepo(repo => {
+  const wt = planReviewFirst(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  const reviewFindings = () => {
+    start(c, {action: 'plan-review', name: 'p1', fresh: true});
+    const f = join(draftsIn(wt), 'plan-ledger.plan-review.md');
+    fill(f, {open: true});
+    writeFileSync(ledger, appendEntry(read(ledger), read(f).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+    git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'Govkit-Action: plan-review\nGovkit-Route: findings\nGovkit-Target: plan p1\nGovkit-To: planning');
+  };
+  route(c, {action: 'planning', name: 'p1', route: 'plan written'});
+  reviewFindings();
+  const st1 = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
+  assert.match(st1, /govkit route planning p1 "corrected"/);
+  assert.match(st1, /govkit route planning p1 "plan approved" --check/);
+  settle(c, {name: 'p1', ref: '1.1', status: 'corrected', touches: 'meaning', why: 'small meaning fix'});
+  const original = read(p);
+  writeFileSync(p, original.replace('A sample.', 'A sample, plainer.'));
+  refused('use-corrected', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'retry-safe');
+  refused('use-corrected', () => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), 'retry-safe');
+  // Replacing over half the Meaning allows `plan written` to start a fresh review
+  const extraLines = Array.from({length: 30}, (_, i) => `- Replacement line ${i + 1} rewriting the plan meaning.`).join('\n');
+  writeFileSync(p, original.replace('## Executive summary\n', `## Executive summary\n${extraLines}\n`));
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /next: plan-review for plan p1/);
+  // A second findings round reaches STOP_AT (2): start hints --owner and corrected refuses without --owner
+  reviewFindings();
+  const st2 = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
+  assert.match(st2, /The owner's answer is needed first: 2 rounds of findings or blocks \(entries 1, 2\)/);
+  assert.match(st2, /govkit route planning p1 "corrected" --owner/);
+  settle(c, {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'fixed after second review'});
+  refused('owner-action', () => route(c, {action: 'planning', name: 'p1', route: 'corrected'}), 'owner-action');
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected', owner: 'go ahead'}).output, /next: planning for plan p1/);
 }));
 
 // Shared approved revision: the review changes Meaning before the owner's first approval.
