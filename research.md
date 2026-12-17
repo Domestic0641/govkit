@@ -29176,3 +29176,346 @@ The search covered main checkout code, specified directories, slow tests, and a 
 
 ## Supersedes
 None.
+
+---
+
+entry: 374
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 49d5dbe1b
+summary: Map active-change artifact lifecycle, section hashing, approval records, owner-ask composition, and backward-compatibility seams for single-change-artifact
+concerns: single-change-artifact, planning, owner-approvals, records, completion
+status: open
+
+## Question
+Which code surfaces in `govkit/bin/` govern active-change drafts/plans, item loading, approval fingerprinting/checking, owner-ask composition (intent, plan, completion), Phase 1 dependency-based ordering recommendations, execution exceptions/approval scope, and backward compatibility with existing `plans/*/plan.md` and queued items? Specifically, answer:
+1. Where and how are `item.<id>.md`, `plan.md`, `governance-ledger.approval.md`, and `plan-ledger.md` drafted, parsed, validated, submitted, committed, opened, and completed (exact files, functions, and data flow)?
+2. How are approval fingerprints/hashes currently computed, stored, and verified on `--check` and owner routes (`intent approved`, `plan written`, `approved`, `accepted`), and what breaks or needs to change to hash `# Intent`, `# Plan`, and `# Delivery` independently (plus execution-exception scope from follow-up `keep-execution-exceptions-and-approval-s-20261217`)?
+3. How are owner asks currently composed at intent, plan, and completion stops (including `Shown to the owner`, `Follow-ups raised`, `[to: ...]` annotations, and `owner`-confirmed scenarios — covering taken follow-ups `completion-s-record-can-say-follow-ups-r-20261207`, `the-ask-to-accept-a-change-is-written-by-20261209`, and `a-one-word-yes-is-recorded-with-a-long-a-20261207`)?
+4. How does Phase 1 currently produce ordering recommendations (`planning` R3), and what item dependency/priority fields exist on queued items to compose it mechanically?
+5. How do existing commands (`next`, `start`, `status`, `items`, `item show`, `open`, `hand`, `loop`, `deliver-check`, `complete`, `measure`, `finding`, `route`, `record`) read `plans/<name>/plan.md` vs. a new `plans/<name>/change.md`, and what compatibility seam is needed for already-completed `plans/*/plan.md` and open plans (`completion-item-blob`, `research-completeness`)?
+6. Briefly check established practice (middle risk/openness) for deterministic markdown top-level section splitting/hashing (e.g., ignoring `#` lines inside fenced code blocks, normalizing line endings) so section hashes are stable and collision-free.
+
+Decision this changes: Exact `change.md` file location/layout, section-hash format and storage, approval-check invalidation rules, above-the-line ask composer design, and dual-read/compatibility strategy for legacy `plan.md`.
+
+## Where to look
+- `govkit/bin/` and `govkit/bin/lib/` (especially draft, record, plan, items, route, open, complete, deliver-check, start, next, hand, loop, status, measure, finding, follow-up, and approval/fingerprint modules).
+- Recent research reports `#317` and `#369` (if relevant) via `bin/govkit research show` for any already-mapped seams.
+- Brief external/established-practice reference on deterministic markdown heading-section hashing (code-fence awareness, canonicalization).
+
+## Budget and stop
+Up to 10 minutes of focused repo inspection plus a brief check on markdown section-hashing practice. Stop once every file/function seam for all six sub-questions is mapped with exact file paths and line numbers and no further reading would change the `change.md` design.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand single-change-artifact --unit research`) because mapping all CLI library modules exceeds the planner's 3-file pre-research read limit.
+
+---
+
+entry: 375
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 49d5dbe1b
+summary: Map kit-text templates, cards, rules, text-limits, capability files, and test pins affected by single-change-artifact
+concerns: single-change-artifact, kit-text, planning, owner-approvals, records, completion
+status: open
+
+## Question
+Which kit-text files, capability files, and test suites are affected by collapsing active items and plans into `change.md`, stripping essay sections from `governance-ledger.approval.md`, and enforcing above-the-line vs. below-the-line owner asks? Specifically, answer:
+1. What are the exact current sections, fields, and byte sizes of `govkit/records/` templates (`plan.md`, `items.md`, `governance-ledger.md`, `plan-ledger.md`, and any others)?
+2. Which lines in `govkit/cards/` (`planning.md`, `plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md`, `worker.md`), `govkit/rules/`, `govkit/preamble/`, `govkit/docs/`, and `AGENTS.md` reference `plan.md`, `item.<id>.md`, `governance-ledger.approval.md`, approval essay sections, `Shown to the owner`, `Verify:`, `Where:`, or completion asks?
+3. How does `govkit/text-limits.txt` and `govkit/bin/text-limits.mjs` measure record templates and rendered stage cards? Which limit lines will drop, stay neutral, or require a rename/addition/removal (which needs owner approval per placement guide)?
+4. Compare current `capabilities/planning.md` (R3, R8), `capabilities/owner-approvals.md` (R6), `capabilities/records.md`, `capabilities/kit-text.md`, and `capabilities/completion.md` against the `single-change-artifact` item's requirement deltas: are there any conflicts, cross-capability references to `plan.md` or essay sections, or stale wording?
+5. Which test files in `tests/govkit/` and `tests/govkit-slow/` pin `plan.md`, `item` drafts, `governance-ledger.approval.md`, approval hashes/fingerprints, owner-ask formatting, completion asks, or `text-limits.txt`?
+
+Decision this changes: Exact scope of kit-text edits, whether any `text-limits.txt` additions/removals/raises must be surfaced to the owner in the Meaning ask, and the affected test/verification surface (including slow-lane tests).
+
+## Where to look
+- `govkit/records/`, `govkit/cards/`, `govkit/rules/`, `govkit/preamble/`, `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`.
+- `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/records.md`, `capabilities/kit-text.md`, `capabilities/completion.md` (and grep across all `capabilities/*.md`).
+- `tests/govkit/` and `tests/govkit-slow/`.
+
+## Budget and stop
+Up to 8 minutes of focused repo inspection. Stop once all kit-text references, `text-limits.txt` mechanics/impacts, capability diffs, and pinning test files are inventoried with exact paths and line numbers.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand single-change-artifact --unit research`) in parallel with Question 1 because it covers a disjoint set of files and exceeds the planner's 3-file pre-research read limit.
+
+---
+
+entry: 376
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 49d5dbe1b
+summary: Close remaining seams from Question 1: execution-exception predicate and complete planFile/plan.md caller and open-branch audit
+concerns: single-change-artifact, owner-approvals, records, planning, model-selection
+status: open
+
+## Question
+Close the two gaps left when Question 1 hit its budget:
+1. Execution-exception predicate (`keep-execution-exceptions-and-approval-s-20261217`): Inspect `govkit/bin/lib/hand.mjs` (especially around lines 304–313, 413–419, and any helper functions it calls), `govkit/bin/lib/models.mjs`, `govkit/bin/lib/loop.mjs`, and `govkit/bin/lib/plan.mjs` to determine:
+   - Exactly how worker model/effort ceilings, task `Profile:` lines, retry bounds, and single-hand or plan-level owner exceptions are currently parsed, checked, shown in owner asks, and recorded in approvals.
+   - How independent section hashing in `change.md` should bind execution exceptions so that changing an exception invalidates only the exception/plan approval without invalidating unrelated `# Intent` approval, while preserving exact-task/model/authority binding through handoff (planning-only is not build authority; a finding is not authorization).
+2. Complete `planFile` / `plan.md` caller audit & open-branch overlap:
+   - Grep every occurrence of `planFile`, `plan.md`, `planText`, `planDraft`, and `plans/` across `govkit/bin/` (including `measure.mjs`, `start-inputs.mjs`, `models.mjs`, `install.mjs`, `update.mjs`, `text-size.mjs`, `move.mjs`, `release.mjs`, and any others not yet audited in Report 1) and list each caller's read/write role.
+   - Inspect the live commits/diffs on `change/completion-item-blob` and `change/research-completeness` (read-only via `git log` / `git diff main...<branch> --stat`) to verify whether either open branch overlaps files or semantics with `single-change-artifact`.
+
+Decision this changes: Exact execution-exception representation and hash/approval binding in `change.md`, complete list of `govkit/bin/` modules affected for the Meaning's `Parts affected` and ratings, and any boundary/overlap notes for the two open plans.
+
+## Where to look
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/plan.mjs`.
+- All files under `govkit/bin/` matching `planFile`, `plan.md`, `planText`, `planDraft`, or `plans/`.
+- Read-only `git log` / `git diff --stat` on `change/completion-item-blob` and `change/research-completeness`.
+
+## Budget and stop
+Up to 6 minutes of focused repo inspection. Stop once the execution-exception predicate, every `govkit/bin/` caller of `planFile`/`plan.md`, and both open-branch overlap checks are reported with exact file paths and line numbers.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand single-change-artifact --unit research --questions 3`) to close the two budget-stopped gaps from Question 1.
+
+---
+
+entry: 377
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 9a6265457
+summary: Mapped record layouts, size accounting, specification conflicts and test pins for the progressive change artifact
+concerns: single-change-artifact, kit-text, planning, owner-approvals, records, completion
+answers: 2
+outcome: answered
+
+## Answer
+
+Observations, high confidence except where qualified:
+
+1. UTF-8 byte counts at this checkout: `govkit/records/README.md` 953; `capability.md` 805; `follow-ups.md` 868; `governance-ledger.md` 1570; `header.md` 630; `items.md` 1818; `plan-ledger.md` 4459; `plan.md` 5792; `research.md` 2153; `testing-guide.md` 2027. The section/field index below lists every heading and explicit header/field line, with line numbers; full prompts and conditional `When:` lines remain in the templates. In particular `plan.md:124-133` preserves Realizes, Write, Read, Verify, Actions, Proof, Where, Profile; plan meaning begins at 3 and tasks at 93. Governance approval has command-written concerns, checked, recorded, Approved and Shown to the owner, optional actions, What it serves, and the five beyond-simple essays (`governance-ledger.md:3-49`). `Follow-ups read` is NOT in that template: it is in plan-ledger approval (`plan-ledger.md:22`); the approved item groups it with governance essays, so clarify scope rather than silently deleting the separate record. `plan-ledger.md:3-24` also stores Shown to the owner, What changed, and Follow-ups read; its review/evidence/completion sections are not governance approval essays.
+
+2. The reference index below inventories literal relevant spellings with line numbers; conceptual references: `govkit/cards/planning.md:42-64,75-80,104-114,137-156,162-185` governs separate item, approval and plan stages; `plan-review.md:18-55`, `execute.md:13-26`, `delivery-review.md:16-44`, `completion.md:16-38`, `worker.md:16-17,31-33` assume plan/item/ledger boundaries or completion ask. `govkit/rules/ratings.md:30-43`, `always.md:19-45`, `findings.md:10-13`, `follow-ups.md:10` cover plan, stop and owner decisions; `govkit/preamble/blocked-route.md:3` and `findings-route.md:3` govern stops but do not name artifact filenames. `AGENTS.md:78-104,123-133` mirrors static approval rules and locally requires size approvals; regenerate its managed block only if sources change. `govkit/docs/action-command.md:97-98,178-201,643-650,685-686` and `what-every-record-asks.md:156,241-321` describe current contracts; `example-agent-run.md` is a historical worked example and should be evaluated as such, not blindly rewritten. `govkit/docs/install-and-update.md:53` is historical `PLAN.md`, not this active artifact. `hand-over.md:498,555-580` and `ratings-policy.md:758` preserve task fields.
+
+3. `govkit/bin/lib/text-size-core.mjs:6-7` measures UTF-8 bytes, recursively including Markdown in cards, rules, records, standards, preamble. `govkit/bin/lib/text-size.mjs:17-49,118-145` measures each file and maximum rendered stage variant (planning phase/path flags, plan-review levels, worker with/without standards, static rules), and fixture-derived start output; `govkit/bin/text-limits.mjs:11-22` reports/lowers. `govkit/text-limits.txt:1-13,22-31` contains file/card entries; separate `govkit/start-limits.txt:1-7` contains start entries. `govkit/docs/placement.md:64-83` requires exact sizes; shrinking lowers, deleted file removes a line via --lower, but removals as well as additions and raises require owner yes at acceptance. `--lower` never adds/raises, but DOES remove stale lines. Inference: governance-ledger template likely drops; `file records/plan.md` and possibly `file records/items.md` drop if retained and shrunk, or need removal approval if actually deleted/renamed. A new `records/change.md` requires an added line/owner yes; whether item template survives for queued ideas is not settled. Plan-ledger and unrelated record lines stay neutral only if untouched. Rendered card and start limits may rise or fall due to included rules/templates even when their own source is unchanged; measure after implementation, do not assume decreases or approve unknown numbers. Surface anticipated addition/removal and possible raises to owner in meaning; exact named sizes must be approved at acceptance, as required by placement and `capabilities/kit-text.md:22-39`.
+
+4. The approved queued item is `items/single-change-artifact.md` on the `records` branch (exists; inspected via git show). Its planning requirement deltas replace `capabilities/planning.md:51-63` ordering recommendation and `:143-158` draft lifecycle; approval delta replaces `capabilities/owner-approvals.md:98-122` check immutability. Records requirements (`capabilities/records.md:5-66`) govern persistence, completeness and form, not paths, so no direct conflict identified. Important cross-capability conflicts/decisions: `owner-approvals.md:5-55` requires recorded composed summary and scenarios include ratings, full risks/assumptions, review findings and choice; the item says governance approval holds only metadata/owner words/hashes and only designated above-line content. Reconciling where an exact shown summary lives without violating either requirement is necessary; not established by the item. `owner-approvals.md:70-75` requires plan Not included in the ask, not expressly enumerated in the item's Plan above-line list. `kit-text.md:43-61` requires the approval ask to show growth, file sizes and removed text, not expressly on the item's list; treat as a substantive conflict if 'only' excludes this required content, not as permission to remove the requirement. `completion.md:26-39` requires how the owner looks and proof-confirmed scenarios as well as owner-confirmed ones; item delivery diff/proof summary may cover these, but must preserve them. `owner-approvals.md:125-135` and `govkit/rules/always.md:41-45` require completion one-yes follow-up offers, while item excludes unrelated follow-ups from asks; determine whether offers already made remain separate as `rules/follow-ups.md:10` demands. `completion.md:55-73` assumes items and an immutable completed plan conceptually, not a literal `plan.md` path. Repository-wide capabilities grep found no literal `plan.md`/governance approval filename or essay headings; `capabilities/execution.md:73-91` and `sessions.md:293-300` explicitly depend on Where, so preserve it; `capabilities/owner-approvals.md:10` keeps item fields for composed ordering. Item uses both 'You will see' and 'Definition of Done' for the observable intent: reconcile wording. Only owner can change requirements.
+
+5. Test index below is a literal match inventory, not proof every match must change. It includes shared fixtures as well as `.test.mjs` suites. High-signal pins: `tests/govkit/reviewed-approval-form.test.mjs` (ask shape), `plan.test.mjs`, `records.test.mjs`, `record.test.mjs`, `check-route.test.mjs`, `text-limits.test.mjs`, `render.test.mjs`, `start-inputs.test.mjs`; slow `action-intent.test.mjs`, `action-corrections.test.mjs`, `open.test.mjs`, `complete-merge.test.mjs:157-190,575-590`, `delivery-gates.test.mjs`, `hand-packets.test.mjs`, `hand-return.test.mjs` and loop hand suites. Every affected slow file must be named in a task Proof under AGENTS.md:45-50. Literal search cannot guarantee discovery of indirect fixture users or differently named hashes; cross-check imports and behavior when planning tasks. No tests were run.
+
+## Repository surfaces
+
+All indexed paths exist at inspection time; `items/single-change-artifact.md` exists on `records`, not the active checkout. Proposed `govkit/records/change.md` and active `change.md` template are missing, not evidence of a decision to create that precise template path. `govkit/start-limits.txt` exists and is separate from text-limits. The appendix is a mechanically generated line-number inventory: matching fields/headings for all record templates, relevant literal kit-text/docs references, and test file match locations. A filename with line numbers shows locations, not an assertion every matching line is changed.
+
+## External sources
+None needed: question asks for the repository's current state and approved item, not external alternatives.
+
+## What this changes
+Plan for independent section hashes and content separation without deleting auditability or task fields. Explicitly resolve the current approval-summary, kit-text-size ask, acceptance-scenario and follow-up obligations against the new exclusive above-line contract before asking the owner to approve meaning. Include potential template limit addition/removal and measured card/start effects; don't promise all limits shrink. Budget individual slow-file proofs, not the whole slow lane.
+
+## Not checked
+No behavior was executed, no tests run, no exhaustive semantic reading of every matching test or all historical documents; references index is a literal search plus selected conceptual review, so dynamic path construction/import-dependent tests can add surface. No claim that a given filename must change. Implementation modules and backwards compatibility were assigned to parallel research. Full item read from the records branch; no history beyond current snapshot reviewed.
+
+## Supersedes
+None.
+
+### Record headings and explicit fields (exact line index)
+- `govkit/records/README.md`: 1
+- `govkit/records/capability.md`: 1, 3, 6, 8, 17, 21, 24, 26, 29
+- `govkit/records/follow-ups.md`: 1, 3, 6, 8, 12, 15, 18, 21, 24
+- `govkit/records/governance-ledger.md`: 1, 3, 7, 8, 9, 11, 14, 17, 21, 25, 30, 35, 41, 46, 51, 55, 57
+- `govkit/records/header.md`: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+- `govkit/records/items.md`: 1, 3, 6, 8, 13, 17, 20, 23, 26, 33, 43, 52, 57, 60
+- `govkit/records/plan-ledger.md`: 1, 3, 7, 8, 9, 10, 11, 13, 16, 19, 22, 26, 30, 31, 32, 34, 37, 42, 50, 53, 56, 60, 64, 65, 66, 68, 72, 77, 81, 86, 89, 93, 97, 99, 102, 105, 108, 114, 119, 124, 128, 132, 133, 135, 140, 144, 147, 151
+- `govkit/records/plan.md`: 1, 3, 8, 9, 10, 11, 13, 19, 27, 33, 41, 51, 57, 62, 67, 73, 82, 86, 93, 96, 100, 109, 117, 124, 125, 126, 127, 128, 131, 132, 133
+- `govkit/records/research.md`: 1, 3, 7, 8, 10, 15, 19, 23, 27, 31, 32, 33, 35, 39, 45, 49, 52, 55, 59, 63, 65, 68, 71
+- `govkit/records/testing-guide.md`: 3, 5, 9, 19, 29
+
+### Literal kit-text and documentation reference index
+- `AGENTS.md`: 17, 57, 67, 92, 94, 106
+- `govkit/cards/delivery-review.md`: 28, 32
+- `govkit/cards/execute.md`: 20
+- `govkit/cards/planning.md`: 56, 79, 87, 145, 151, 152, 184
+- `govkit/docs/action-command.md`: 15, 16, 17, 85, 97, 98, 178, 181, 184, 189, 191, 201, 202, 274, 333, 346, 382, 394, 409, 417, 437, 500, 548, 552, 553, 557, 559, 561, 566, 643, 650, 661, 685, 686
+- `govkit/docs/completion.md`: 9, 124, 133, 187
+- `govkit/docs/example-agent-run.md`: 3, 34, 117, 234, 261, 321, 354, 417, 451, 459, 463, 468, 492, 498, 499, 500, 501, 502, 503, 532, 533, 534, 535, 536, 537, 538, 555, 575, 644, 645, 669, 693, 706, 723, 733, 741, 760, 827, 843, 847, 855, 915, 932, 942, 965, 967, 1006, 1012, 1044, 1110, 1160, 1217, 1238, 1467, 1596, 1630, 1670, 1675
+- `govkit/docs/front-half-proposal.md`: 35, 141, 142, 186, 256
+- `govkit/docs/hand-over.md`: 498, 555, 568, 570, 580, 875, 936, 944
+- `govkit/docs/install-and-update.md`: 53
+- `govkit/docs/placement.md`: 92
+- `govkit/docs/ratings-policy.md`: 56, 65, 67, 69, 120, 218, 336, 346, 396, 460, 494, 528, 531, 758, 802, 813, 818, 903
+- `govkit/docs/what-every-record-asks.md`: 156, 220, 241, 249, 283, 293, 313, 321, 350
+- `govkit/preamble/blocked-route.md`: 3
+- `govkit/rules/always.md`: 8, 33, 35, 47
+- `govkit/rules/capabilities.md`: 11, 18
+- `govkit/rules/findings.md`: 10, 12, 17
+- `govkit/rules/follow-ups.md`: 10
+- `govkit/rules/ratings.md`: 35, 39
+
+### Literal test and fixture pin index
+- `tests/govkit/batch3b.test.mjs`: 58
+- `tests/govkit/check-route.test.mjs`: 22, 55, 56, 57, 60, 67, 70, 78, 113, 114, 127, 132, 134, 160, 161, 177, 180, 186, 191, 193, 197, 211, 226, 228, 241, 242, 259, 269, 270, 315, 316, 320
+- `tests/govkit/complete-times.test.mjs`: 30
+- `tests/govkit/delivery-results.test.mjs`: 32
+- `tests/govkit/fixtures.mjs`: 50, 60, 288, 301, 364, 377, 382, 398, 400
+- `tests/govkit/flow.mjs`: 89
+- `tests/govkit/framework.test.mjs`: 63
+- `tests/govkit/hand-shared.mjs`: 78, 90
+- `tests/govkit/hold.test.mjs`: 42
+- `tests/govkit/launch.test.mjs`: 611
+- `tests/govkit/loop-cli.test.mjs`: 37, 124, 167
+- `tests/govkit/loop-integration.test.mjs`: 31, 132, 147
+- `tests/govkit/loop-prerequisites.test.mjs`: 67, 81
+- `tests/govkit/loop.test.mjs`: 34, 37, 487, 489, 498, 500, 501, 502, 516, 527, 545, 547, 548, 549, 550, 879, 880, 960
+- `tests/govkit/plan.test.mjs`: 15, 214, 222, 538, 560, 591, 676, 677, 691, 700, 734, 759, 853, 894, 896, 909, 1034, 1037, 1065, 1091, 1109, 1123, 1149, 1166, 1281, 1340, 1367, 1374, 1378, 1450, 1460, 1463, 1479, 1480, 1485, 1486, 1487, 1488, 1490, 1491, 1492, 1493, 1494, 1495, 1496, 1507, 1508, 1584, 1601, 1603, 1624, 1626, 1634, 1636, 1644, 1646
+- `tests/govkit/provider.test.mjs`: 59, 60, 96, 97
+- `tests/govkit/record.test.mjs`: 58, 70, 71, 73, 111, 114, 124, 226, 248, 298, 300, 309, 312, 315, 333, 353, 356, 392, 420, 457, 463, 464, 470, 481, 483, 493, 506, 523, 529, 553, 555, 601, 602, 604, 605, 607, 610, 612, 613
+- `tests/govkit/records.test.mjs`: 116
+- `tests/govkit/render.test.mjs`: 46, 284, 288
+- `tests/govkit/reviewed-approval-form.test.mjs`: 12, 50
+- `tests/govkit/start-inputs.test.mjs`: 59
+- `tests/govkit/text-limits.test.mjs`: 1
+- `tests/govkit/usage.test.mjs`: 116, 117
+- `tests/govkit-slow/action-corrections.test.mjs`: 31, 75, 91, 168, 182, 183, 194, 195, 221, 223, 320, 366, 367, 368, 391, 397, 410, 422, 445, 458, 469, 503, 520, 546, 587, 594, 640, 716, 810, 811, 821, 822, 824, 957, 958, 959
+- `tests/govkit-slow/action-intent.test.mjs`: 56, 144, 145, 148, 173, 179, 185, 197, 207, 238, 247, 248, 250, 251, 253, 254, 256, 273, 279, 286, 288, 290, 405, 406, 408, 416, 424, 465, 466, 475, 514, 532, 553, 587, 618, 646, 647, 668, 670, 702, 706, 718, 720, 725, 757, 775, 776, 779, 820, 909, 927, 936, 950, 963, 984, 986, 988, 989, 1007, 1014, 1021, 1073, 1074, 1075, 1076
+- `tests/govkit-slow/complete-clones-and-checks.test.mjs`: 174, 175, 263
+- `tests/govkit-slow/complete-merge.test.mjs`: 118, 122, 124, 258, 320, 329, 469, 472, 491, 575, 576, 640, 642
+- `tests/govkit-slow/deliver-times.test.mjs`: 136
+- `tests/govkit-slow/deliver.test.mjs`: 311, 330, 437, 449, 464, 470, 475, 477, 478, 480, 528, 531, 586, 590, 591, 597, 599, 601
+- `tests/govkit-slow/delivery-gates.test.mjs`: 284, 295, 354, 541
+- `tests/govkit-slow/delivery-run.test.mjs`: 43, 115
+- `tests/govkit-slow/hand-end.test.mjs`: 318, 320
+- `tests/govkit-slow/hand-packets.test.mjs`: 258, 409, 439, 626, 646, 661, 877, 890, 891, 903, 904
+- `tests/govkit-slow/hand-rereview.test.mjs`: 39, 197, 329, 352, 353, 355, 372, 385, 386, 396
+- `tests/govkit-slow/hand-return.test.mjs`: 442, 454, 635, 754
+- `tests/govkit-slow/install.test.mjs`: 103, 171
+- `tests/govkit-slow/loop-hand.test.mjs`: 87, 102, 224, 317, 362, 391
+- `tests/govkit-slow/open.test.mjs`: 47, 83, 90, 106, 107, 109, 112, 148, 151, 160, 176, 178, 180, 201, 203, 204, 234, 247, 255, 261, 271, 282, 283, 291, 292, 294, 316, 319, 325, 354, 376, 385, 435, 436, 437, 456, 459, 470, 476, 495, 507, 515, 525, 531, 535, 536, 542, 571, 574, 576, 585, 588, 608, 639, 649, 650, 672, 673, 700, 702, 703
+
+---
+
+entry: 378
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 9a6265457
+summary: Mapped artifact lifecycle, approval checks, owner asks, ordering and legacy readers; remaining command-by-command and execution-exception details need follow-up.
+concerns: single-change-artifact, planning, owner-approvals, records, completion
+answers: 1
+outcome: stopped at the budget
+
+## Answer
+Observations below are from this checkout; line numbers locate the actual seams, not a promise that every caller was inspected. Confidence high for quoted code, medium for the proposed design; this is a partial map, not an exhaustive audit.
+
+1. Lifecycle. `govkit/bin/lib/items.mjs:22-83,154-177` drafts item/purpose from templates and current records, checks intent, and supplies commit text; `govkit/bin/lib/inputs-core.mjs:31` loads the item and its record foot; `govkit/bin/lib/plan.mjs:378-443` parses and checks item content. `govkit/bin/lib/record-core.mjs:10-27` maps item and ledger kinds to individual draft filenames; `record-cmd.mjs:156-206,380-480,566-624` creates, pre-fills, analyses and submits drafts, including receipts, and invalidates the plan receipt when an item changes. `place-state.mjs:163-215` checks selected items/dependencies/staleness, drafts `plan.md` and `plan-ledger.approval.md`, records their initial SHA-1 in start state. Planning start creates due ledger drafts (`action.mjs:310-422`); route checks and assembles them, then commits item/purpose and governance records on records branch and plan ledger on change branch (`action.mjs:1106-1203,1324-1355,1419-1444`). `openRun` moves the plan draft to `plans/<name>/plan.md` after check, keeps the approval in start state, creates/uses branch/worktree, but does not itself commit the plan (`action.mjs:1710-1769`). `complete.mjs:62-87,167-220` reads reviewed plan, ledger and items and merges requirement changes and completion record. The historical ledger path is `plans/<name>/ledger.md`, not `plan-ledger.md` (`paths.mjs:25,35`); `plan-ledger.*.md` names drafts. Items also remain durable records on the records branch; replacing draft files cannot silently remove that queue or its independent item histories.
+
+2. Fingerprints. `target.mjs:17` hashes SHA-1; `plan.mjs:22-51,543` derives Meaning by dropping review/why/ratings and listings, rather than hashing the whole file. `action.mjs:64-66,1296-1315` hashes item/purpose drafts, ledger drafts excluding route lines (plan approval includes composed shown text), selected starting items/ratings, Meaning and separately rating lines. Stores `{group, at, drafts}` in `.start.json`; `action-core.mjs:316-327` checks union of keys on owner route. Checked routes are intent approved variants, plan written and accepted (`action-core.mjs:49,80`); `openRun` independently compares fingerprints, stores `yesFor` and words (`action.mjs:1725-1758`). `plan approved` has a separate reviewed-plan check with ask hash, reviewed HEAD, item hashes, Meaning and ratings (`action.mjs:1542-1586`); it must not be overlooked because its route name is not in the general checked list. Approval records show a 12-character Meaning fingerprint and actual shown text (`plan-state.mjs:309-336`); durable historical approval is recovered through commits and trailers (`plan-state.mjs:99-125,372-394`), not only a stored hash. Accepted skips completion draft in generic collected fingerprints (`action.mjs:1299-1301`), so do not assume it protects the exact acceptance ask. SHA-256 fingerprints in `verification-inputs.mjs:16-24` are verification-run keys, not approval hashes.
+
+Inference: define versioned, unambiguous section identities and preimages, keep full digests with the actual command-produced ask and owner words in durable approval records, and compare the exact applicable sections plus derived ask inputs, ratings, selected items, action/exception scope, reviewed commit and relevant item versions. Independent hashes do not imply unrelated semantics: a changed Intent can invalidate a Plan approval dependent on that intent, even if Plan bytes do not change. Delivery writes must not invalidate Intent/Plan solely because the file blob changes. Specify action-by-action invalidation and fail closed on missing/duplicate sections or ambiguous simultaneous old/new files. Existing legacy records still need their historical SHA-1 and commit comparisons. `hand.mjs:304-313,413-419` separately checks whether a recorded approval covers an exact task/model and permits an owner-flag single-hand exception above the worker ceiling; execution exception scope needs a durable exact-task/model/authority binding, not blanket approval from a section hash. Further inspection of that helper is necessary before specifying all its conditions.
+
+3. Owner asks. `plan-state.mjs:47-56` assembles intent from dependency-sorted drafted items and explicitly taken follow-ups; `plan.mjs:1194-1255,1308-1324` composes intent blocks, new/existing capabilities, item content, follow-ups taken up, planner, ratings, actions and yes/next; simple/in-place show starting item requirements and actions. `action.mjs:1196-1203` overwrites governance approval's Shown to the owner with command composition; `plan-state.mjs:309-336` does likewise for plan approval (simple item yes vs reviewed/revised plan distinguished), using `planShown`, `reviewedShown`, `revisedShown` (`plan.mjs:1170-1192`). `action.mjs:1280-1295,1360-1374` writes `owner-text.md` and prints it. Completion differs: `complete.mjs:107-165` prints scenarios, evidence, review, requirements, raised follow-ups, merge/check/publish/cleanup; it is not an equivalent persisted composed acceptance ask. `record-cmd.mjs:398-405` defaults non-simple `Follow-ups raised` to none even when follow-ups exist, whereas `complete.mjs:92-100` fills simple completion from actual records; `complete.mjs:176-184` blocks offered follow-ups for non-simple. Thus the record can disagree with the list. `complete-core.mjs:108-130,179-193` distinguishes owner/proof rows and demands owner observations or explicit acceptance without looking; the acceptance composer must show owner rows and preserve the distinction between observation and acceptance. A search of `govkit/bin`, cards, records and rules found no literal `[to:` composer; audit `govkit/audit/open-follow-ups-20261208-part-3.md:10,20` identifies the annotation as agent-written and records the remaining one-word-yes problem. Do not synthesize annotation as owner words; store exact owner response separately from exact command-generated ask. That audit is historical, while the code observations above are current.
+
+4. Ordering. `planning.md:55-63` asks the agent to recommend next and ask owner priority when unknown. `plan.mjs:118-123,378-395,477-502` parses `Depends on` IDs; `checkItems` rejects unknown/unwanted dependencies and cycles; `itemStates` classifies delivered/in-progress/waiting/ready; `orderOf` is sorted-ID deterministic DFS topological order. Its `delivered` argument is unused and it does not express owner priority. `inputs.mjs:194-200` computes project states/order; `plan-state.mjs:47-50` uses the order for drafted ask. `comesNextOf` reads hand-authored governance approval `What comes next` (`action-core.mjs:70`), so sorting does not itself compose a recommendation. `govkit/records/items.md:23` provides dependencies; `parseItem` has no priority field. A mechanical composer can say dependency-ready candidates and deterministic tie ordering, but cannot invent owner preference: represent it explicitly or ask when needed. Check in-progress and external/delivered dependencies in the complete project view, not only the drafted subset.
+
+5. Compatibility. `paths.mjs:25` fixes `planFile` to legacy `plan.md`; `inputs.mjs:123-157,194-200,336-376` reads completed plans for delivered IDs, worktree/branch open plans and start inputs. Many callers bypass `planText` and do `readAt(ref, planFile(...))`, so changing only the worktree reader or path constant breaks historical commits. Specific seams: `action.mjs:69,194,310-315,534,820,1296-1315,1718-1769` next/start/route/open; `hand.mjs:119-127,153-188,304-313,413` hand; `hand.mjs:1197-1216` status; `loop.mjs:63-96` loop; `deliver.mjs:29-36,157-204,425,663-693,840` deliver-check and review base; `complete.mjs:62-87,107-184,192-220` completion; `level.mjs:41-48,173-206` level; `record-cmd.mjs:156-173,315,398-415,587-624` record; `items.mjs:165-177` items/item show; `finding.mjs:18-38` ledger/draft findings. `measure.mjs:74` is a separate command and needs a full dependency inspection; it was not proven to read plan text directly. `start-inputs.mjs` and `models.mjs:161,247` are further callers. `deliver.mjs:29-36` identifies the simple review base by plan blob, and `plan-state.mjs:187-201` compares standing plan; a progressive Delivery edit changes the whole blob and would falsely move/fail the protected plan unless comparisons become section-aware. Ref-aware accessor must decide format at EACH historical ref, preserve old parser and prior approval/review semantics, and distinguish new artifacts from legacy format; draft and write paths need explicit handling rather than fallbacks that overwrite. Preserve item blobs/trailers at review (`action.mjs:1324-1325`; `complete.mjs:199-214`) to avoid regressing completion-item-blob. Both `change/completion-item-blob` and `change/research-completeness` branches exist; their live state/changes were not inspected, so coordinate and test both rather than assuming their implementation.
+
+6. Markdown. Existing `parsePlan` uses line regexes (`plan.mjs:789-813`) and `withoutSections` similarly (`plan.mjs:36-49`), not a fence-aware Markdown parser. CommonMark recognizes backtick and tilde fences of at least three, matching closer character and minimum length; code content is literal, headings can be ATX or Setext and nested in containers. Inference: either use a pinned CommonMark parser/source spans or specify a deliberately restricted artifact grammar with fences, unclosed fences, HTML/container and duplicate/missing heading behavior explicitly rejected; a plain `^# ` split is not adequate. Version normalization and encode UTF-8, define CRLF/CR/LF equivalence and final newline precisely, keep all other meaningful bytes including code whitespace, length-prefix/domain-separate section name and content, and use SHA-256. Cryptographic hashes are collision-resistant, not mathematically collision-free. Normalization itself deliberately equates some different byte strings, so call the guarantee unambiguous framing plus collision resistance, not no collisions.
+
+## Repository surfaces
+- `govkit/bin/lib/{paths,items,inputs,inputs-core,place-state,plan,plan-state,action,action-core,record-core,record-cmd,complete,complete-core,hand,loop,deliver,level,measure,finding,target,verification-inputs}.mjs`: exists; roles and line references above. `govkit/bin/lib/start-inputs.mjs`, `models.mjs`: exists, secondary reader seams.
+- `govkit/cards/planning.md:55-80`, `govkit/records/items.md:23`: exists, ordering and dependency record.
+- `govkit/audit/open-follow-ups-20261208-part-3.md:10,20`: exists; historical follow-up analysis, not proof of current entire behavior.
+- Research reports 317 and 369: exist via `bin/govkit research show`; report 317 maps requirement/template impact, report 369 identifies execution-exception follow-up for this item. They are prior evidence, not current approval.
+- `plans/completion-item-blob/plan.md` and ledger exist in checkout; branches `change/completion-item-blob`, `change/research-completeness` exist. Branch-specific work not inspected.
+- No existing `change.md` implementation identified in the inspected path mappings; not an exhaustive repository-wide absence claim.
+
+## External sources
+- CommonMark specification 0.31.2, https://spec.commonmark.org/0.31.2/ (published 2024), sections 4.3 fenced code blocks and 4.2 ATX headings, plus appendix parsing strategy: fenced literal blocks, heading grammar, block structure; parsing rather than naïve regex is the established full-Markdown option. Alternative is an explicitly restricted grammar. Search also found RFC 8785 https://www.rfc-editor.org/rfc/rfc8785.html (2020), a JSON canonicalization example: exact canonical byte rules matter; it is not a Markdown canonicalization standard.
+
+## What this changes
+Choose a ref-aware dual-format reader and versioned section scheme, retain durable item and approval evidence, design asks and scope from one command-owned source, and replace blob-level plan freshness guards with section-aware equivalents for the new format. Preserve actual owner priority rather than infer it. Do not treat these recommendations as owner decisions or claim complete coverage.
+
+## Not checked
+Stopped at the research budget before a complete command-by-command call graph, full execution exception predicate, every test/config/capability, actual live branch contents and compatibility tests. No tests run. The external check was brief, not a survey of parser libraries. Consequently this report alone does not establish every requested seam; additional targeted research is needed before approving detailed meaning.
+
+## Supersedes
+none
+
+---
+
+entry: 379
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 9a6265457
+summary: Traced the worker ceiling and approval predicate, inventoried plan path callers, and checked both branch tips.
+concerns: single-change-artifact, owner-approvals, records, planning, model-selection
+answers: 3
+outcome: stopped at the budget
+
+## Answer
+Observation (high confidence): `govkit/bin/lib/models-core.mjs:112-125` defaults to denial unless provider and model match either configured executor or strong-executor and the recognized effort is no higher than that matching slot's configured effort. This is tuple matching, not a model-strength ordering. `models.mjs:116-151` resolves slots and each provider/model/effort independently through configuration and hand choices; task profile supplies the worker slot. `plan.mjs:611,657-682,905,1053-1055` parses `Profile: <slot>: <reason>`, checks the slot and reason, and restricts loop-eligible tasks to executor or strong-executor. `plan.mjs:1119-1140` shows worker counts, strong tasks and tier-profile exceptions with task, reason and, when slots supplied, provider/model/effort in the owner-facing plan how. A profile is not itself owner authorization.
+
+`hand.mjs:304-326,410-419` checks the ceiling for research and tasks. A nonempty `--owner` string bypasses it for that hand; otherwise the latest non-item approval must exist at a locatable commit, and only task hands can use it. The serialized approval entry must contain the model and effort as substrings, and the provider too unless it is `pi`; each task section must exist and be byte-identical at approval and HEAD, and its number must match the approval's task header or a task regex anywhere in the serialized entry. This is loose text matching, not a structured exact tuple binding; an approval entry is selected by kind and not a finding. `hand.mjs:464-470` records assignment and resolved tuple in hand.json; the non-loop owner flag is not included in that shown base record, so do not assume its words are durably recorded there. `loop.mjs:77,109-111,205-206` gives command-verified executor/strong-executor one retry; only executor escalates to strong-executor; other verification/profile combinations get no retry. `hand.mjs:132-149,406-408` separately enforces retry snapshot boundaries. The loop still goes through hand ceiling checks.
+
+Inference (high confidence as design constraint, not existing implementation): independently hash canonical `# Intent` and plan/exception sections; bind each explicit exception to the exact task terms, resolved provider/model/effort, owner words and approval scope/commit, and compare all structured fields on handoff. A changed exception invalidates its own and, where applicable, plan approval, not intent. Require a current build-authorizing plan approval as well as an exception: a planning-only yes or finding cannot grant build authority. Preserve single-hand authorization separately and record its exact owner words and tuple. Avoid relying on substring matches, profile name alone, a hash of the whole combined file, or a finding. Review how retries and changed task terms invalidate the binding.
+
+Branches (high confidence): `git log main..change/completion-item-blob` and `git diff main...change/completion-item-blob --stat` are empty; tip `9343eb068` is an ancestor of main `49d5dbe1b`, and its worktree status is clean. Its latest commits include execution and planning for completion-item-blob, hence completion/item-blob semantics are already in main and can overlap this change even though there is no outstanding diff. `change/research-completeness` tip `f79edbb25` is also an ancestor of main, both requested log/diff are empty, and its worktree status is clean; its latest commit concerns mechanical-execution-loop, not research-completeness. No live branch delta establishes an overlap or absence of semantic overlap with that named plan; inspect its plan/history separately before asserting one.
+
+## Repository surfaces
+Search: `rg -n 'planFile|plan\.md|planText|planDraft|plans/' govkit/bin/`. All below exist; line numbers identify the caller groups, not only imports.
+- `govkit/bin/lib/paths.mjs:25-26`: canonical plan and ledger paths.
+- `govkit/bin/lib/action.mjs:132,194,240-248,291-315,327-445,473-475,534-617,702-732,842-888,955-1063,1307-1324,1576-1586,1659-1665,1730-1769`: admission, draft/open transition and writes, reads for task/review/rating/freshness, approval fingerprints, cleanup and commits.
+- `govkit/bin/lib/action-core.mjs:98,219,231,257,365`: plan movement and rating guards, draft holds, existence checks.
+- `govkit/bin/lib/record-cmd.mjs:169-185,206-244,369-416,538,583-624`: plan drafting, submission and routing, task/proof reads, comparison with historical plan, draft/receipt handling.
+- `govkit/bin/lib/record-core.mjs:18-23`: maps plan record to draft filename and kind.
+- `govkit/bin/lib/hand.mjs:120-127,161-192,270,312-313,413-437,537,667-675`: committed plan and approval reads, packet/review diffs, ratings and pinned task validation.
+- `govkit/bin/lib/hand-core.mjs:356-361`: parses current plan and task blocks for hand pin validation.
+- `govkit/bin/lib/inputs.mjs:38,130,139,156-157,267,374-385`: accepted plans, worktree reads, open plans and start inputs; excludes own plan folder from diffs.
+- `govkit/bin/lib/plan-state.mjs:35-36,99-107,187-201,276,291-293,327-328,372-394`: historical approval/review, freshness, drafts, protected meaning and fingerprint reads.
+- `govkit/bin/lib/place-state.mjs:166-179,199-215`: existence checks, creates draft plan and approval and records draft hashes.
+- `govkit/bin/lib/level.mjs:41,173,195-206`: plan draft/open reads and level changes.
+- `govkit/bin/lib/complete.mjs:64-108,180-185,505-517`: completion reads and in-place plan/ledger writes and staging.
+- `govkit/bin/lib/deliver.mjs:29-36,157-231,316-330,425,510,663-693,840,938`: plan blob and task reads, delivery freshness, diff exclusions and test-time history.
+- `govkit/bin/lib/deliver-core.mjs:166-170`: parses supplied plan text for repair tasks.
+- `govkit/bin/lib/loop.mjs:90-96`: reads committed plan and task.
+- `govkit/bin/lib/models.mjs:157-161,247`: reads committed or draft plan ratings and checks planning existence.
+- `govkit/bin/lib/install.mjs:176`: tests committed/worktree plan or draft presence before install handling.
+- `govkit/bin/lib/git-store.mjs:93`: documents code tree excluding own plan folder.
+- `govkit/bin/lib/test-times.mjs:4,42`: separate `plans/<name>/test-times.json` path, not the plan document.
+- `govkit/bin/lib/text-size.mjs:108`: synthetic fixture path/text for measurement.
+- `govkit/bin/measure.mjs`, `govkit/bin/lib/start-inputs.mjs`, `govkit/bin/lib/update.mjs`, `govkit/bin/lib/move.mjs`, `govkit/bin/lib/release.mjs`: no literal matches for the five search terms; absence does not rule out indirect calls or files at other paths.
+
+## External sources
+None needed: this is a repository-specific implementation and branch audit.
+
+## What this changes
+Include the caller groups above in parts-affected analysis, distinguishing unrelated timing JSON from plan document migration. Treat execution exceptions as explicit approval-scoped data and structured handoff predicates, not implicit profile approval. Existing main already contains completion-item-blob branch commits; avoid describing its empty diff as proof of no semantic interaction.
+
+## Not checked
+Stopped at budget: did not trace every approval-entry construction path or fully verify whether `--owner` words are recorded elsewhere, inspect tests and open plan contents, or prove every indirect caller beyond literal search. Did not run tests or modify code. Branch checks cover committed tips and worktree status, not semantic comparison of all prior commits. The requested complete approval-recording and branch semantic audit therefore remains incomplete; this report alone does not support an intent or meaning unless the owner has seen it stopped at budget.
+
+## Supersedes
+None; supplements the earlier budget-stopped report.
