@@ -4,7 +4,7 @@ govkit/bin/lib/action-core.mjs 430
 govkit/bin/lib/action.mjs 1774
 govkit/bin/lib/check-lock.mjs 71
 govkit/bin/lib/complete-core.mjs 201
-govkit/bin/lib/complete.mjs 554
+govkit/bin/lib/complete.mjs 557
 govkit/bin/lib/config.mjs 163
 govkit/bin/lib/deliver-core.mjs 393
 govkit/bin/lib/deliver.mjs 956
