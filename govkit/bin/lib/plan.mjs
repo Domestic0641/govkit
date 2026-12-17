@@ -1,6 +1,6 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
-import {PROFILES} from './profiles.mjs';
+import {SLOTS} from './profiles.mjs';
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
@@ -576,7 +576,7 @@ export function assignmentOf(task, {actions = []} = {}) {
     actions: [...(actions ?? [])],
   };
 }
-// A task's `Profile: <name>: <reason>` line as {name, reason}, or null; names are checked against PROFILES (profiles.mjs).
+// A task's `Profile: <name>: <reason>` line as {name, reason}, or null; names are checked against SLOTS (profiles.mjs).
 function parseProfileLine(text) {
   const t = String(text ?? '').trim();
   if (!t) return null;
@@ -956,7 +956,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     const known = [...reqNames, ...REALIZABLE], miss = realizesOf(t.realizes).filter(n => !known.includes(n));
     if (miss.length) out.push(`${who}: Realizes names ${miss.map(n => `"${quote(n)}"`).join(', ')}, which ${miss.length === 1 ? 'is' : 'are'} not a requirement of the items; copy exactly, separated by semicolons: ${known.join('; ')}`);
     if (t.profile) {
-      if (!PROFILES.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a profile; write "Profile: <name>: <reason>" with one of ${PROFILES.join(', ')}`);
+      if (!SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${SLOTS.join(', ')}`);
       else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
     }
     if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);

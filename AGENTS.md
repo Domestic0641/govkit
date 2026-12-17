@@ -35,10 +35,11 @@ them.
   Only the owner changes requirements or definitions. Park unproven
   needs in the plan until work shows the need.
 - Delegate inventories and mechanical work to the cheapest capable
-  profile: cheap executor with command-run proof, otherwise executor.
-  Use strong architect for judgment, recommendations and final wording;
-  name it on the task's `Profile:` for cards, rules, documents or final
-  wording (see `govkit rule ratings`).
+  profile: `cheap-executor` with command-run proof, otherwise `executor`.
+  Use a difficulty tier slot (`low.planner`..`high.reviewer`) for
+  judgment, recommendations and final wording; name it with a reason on
+  the task's `Profile:` for cards, rules, documents or final wording
+  (see `govkit rule ratings`).
 - Run only affected tests, once, at most ten minutes per command.
   Never rerun a failure to see if it passes.
 
@@ -124,7 +125,7 @@ At a finish notice or timed wake, run `govkit next <name>` before anything else,
   bytes. Run `node govkit/bin/text-limits.mjs --lower` after cuts.
   Raises, additions and removals need the owner's words at acceptance
   (placement guide, “The size limits”).
-- See `govkit.yaml` for publishing, checks, local rules and intake,
+- See `govkit.yaml` for publishing, checks and local rules,
   `tests/TESTING.md` for testing, `govkit/docs/install-and-update.md`
   for releases. The migration skill in `.agents/skills/move-from-old-kit/`
   stays out of releases; remove it and its tests after project five.

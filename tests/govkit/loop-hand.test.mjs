@@ -58,16 +58,16 @@ test('a loop hand is identified by its run, task, attempt and any policy profile
   assert.deepEqual(loopIdentity({run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'}),
     {run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'});
   assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 2, profile: 'executor'}).attempt, 2);
-  for (const profile of ['cheap-executor', 'executor', 'normal-planner', 'strong-planner', 'normal-architect', 'strong-architect'])
+  for (const profile of ['cheap-executor', 'executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer'])
     assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 1, profile}).profile, profile);
-  for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'unknown-profile'}, {run: 'r1', task: 3, attempt: 1},
+  for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'unknown-profile'}, {run: 'r1', task: 3, attempt: 1, profile: 'normal-planner'}, {run: 'r1', task: 3, attempt: 1},
     {run: 'r1', task: 0, attempt: 1, profile: 'executor'}, {run: '', task: 3, attempt: 1, profile: 'executor'}, {task: 3, attempt: 1, profile: 'executor'}])
     assert.throws(() => loopIdentity(bad), e => e instanceof Refusal && e.message.startsWith('bad-loop-hand ('), JSON.stringify(bad));
 });
 
 test('escalation is one step from the cheap executor to the executor and no further', () => {
   assert.equal(escalateProfile('cheap-executor'), 'executor');
-  for (const profile of ['executor', 'normal-planner', 'strong-planner', 'normal-architect', 'strong-architect', 'unknown', undefined])
+  for (const profile of ['executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'unknown', undefined])
     assert.equal(escalateProfile(profile), null, `${profile} does not escalate`);
 });
 

@@ -124,8 +124,8 @@ test('Phase 1 research placement leaves role titles alone except for the validat
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
   assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-architect', profileWhy: "no ratings yet: the kit's fixed profile for this role"});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-planner', profileWhy: "no ratings yet: the kit's fixed profile for this role"});   // the planner's model, at medium effort
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.reviewer', profileWhy: "no ratings yet: the kit's default slot for this role"});
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'low', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.planner', profileWhy: "no ratings yet: the kit's default slot for this role"});   // the planner's slot, at low effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
 });
 
@@ -399,7 +399,7 @@ setTimeout(() => process.exit(0), 400);
 
 test('profile: resolveRole passes the ratings and a task\'s profile on, and says what picked the profile', () => {
   const r = resolveRole(kitRoot, 'stage-1-plan-review', {ratings: {risk: 'low', openness: 'high', reach: 'high'}});
-  assert.deepEqual([r.profile, r.model, r.thinking], ['strong-architect', 'claude-bridge/claude-fable-5-2', 'medium']);
+  assert.deepEqual([r.profile, r.model, r.thinking], ['high.reviewer', 'claude-bridge/claude-fable-5-2', 'medium']);
   const w = resolveRole(kitRoot, 'worker', {taskProfile: {name: 'cheap-executor', reason: 'mechanical'}});
   assert.deepEqual([w.profile, w.model, w.profileWhy], ['cheap-executor', 'claude-bridge/claude-haiku-5-5', "the plan's line on the task: mechanical"]);
 });

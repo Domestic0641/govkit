@@ -11,7 +11,7 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
+import {standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
 import {readLedger, roundsSince} from './ledger-state.mjs';
@@ -303,7 +303,7 @@ function startRun(ctx, opts) {
   let inputs = inputsBlock(ctx, t, action, n, request, {stage: effectiveStage, capabilities, full: !!opts.full, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
   // The start of planning says which profile this session is measured against and where it stands: the profile the project takes requests in on for a session that
   // takes in a request, the planner's profile the ratings give for the change's planner (profileText); it stops nothing.
-  if (action === 'planning') { let line; try { line = profileText(ctx, t, planningView.phase === 2 && stage === 'intent' ? 'meaning' : stage); } catch (e) { line = `The profile this project takes requests in on could not be worked out: ${firstLine(e)}.`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }
+  if (action === 'planning') { let line; try { line = profileText(ctx, t, planningView.phase === 2 && stage === 'intent' ? 'meaning' : stage); } catch (e) { line = `The planner's slot could not be worked out: ${firstLine(e)}.\n${readingLimitLine(ctx.repo)}`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }
   if (action === 'plan-review' && unchangedReasons(repo, t).length) inputs = inputs.replace(/\n+$/, '\n\n') + `Written with --unchanged since the last plan review: ${unchangedReasons(repo, t).join('; ')}\n`;
   const told = isReviewEntry(action) ? levelText(doc, parsePlan(planText(repo, t.name) ?? ''), action, false) : '';
   if (told) inputs = inputs.replace(/\n+$/, '\n\n') + `${told}\n`;
@@ -517,35 +517,33 @@ function plannerStanding(ctx, t) {
     return {st, covered: choiceCovers(ctx.repo, t.name, st.called, kitRoles(ctx.kitRoot))};
   } catch { return null; }
 }
-// The profile line a start of planning prints. Only a session that takes in a request (no place is made for the change yet) is measured against the profile the
-// project takes requests in on. Once the change has its place, the session that starts planning there is its planner (the one the kit started, or the session
-// that carries on as the planner or does the work in place), and it is measured against the planner's profile the work's ratings give: the profile the kit
-// started it on, and the measure by which `plan written` refuses a weaker session (plannerStanding). It stops nothing.
+// The profile line a start of planning prints. At intent/unrated start, only the reading limit is printed (no intake profile warning or comparison).
+// Once the change has its place and ratings, the session that starts planning there is its planner, measured against the tier's planner slot the work's ratings give. It stops nothing.
 function profileText(ctx, t, stage) {
-  if (stage === 'intent') return intakeText(ctx);
+  if (stage === 'intent') return readingLimitLine(ctx.repo);
   let planning = null, ratings = null, first;
   try { ratings = ratingsOf(ctx.repo, t.name); planning = ratings ? plannerStanding(ctx, t) : null; first = planning ? standingText(ctx, t.name, ratings) : null; } catch { planning = null; }
-  if (!planning || !first) return intakeText(ctx);
+  if (!planning || !first) return readingLimitLine(ctx.repo);
   const {st, covered} = planning, started = readStart(draftDir(ctx.repo, t, stage));
-  // The profile the kit started this change's planner on, from the record of that hand-over.
+  // The slot the kit started this change's planner on, from the record of that hand-over.
   let kit = null; try { const h = started?.planner?.hand; if (h) kit = JSON.parse(readFileSync(join(changeFolder(ctx.repo, t.name), HAND, h, 'hand.json'), 'utf8')).profile ?? null; } catch { /* no record: not said */ }
   // Work done in place after its yes: no ask follows, so nothing about the model is put to the owner.
   if (started?.target === t.label && inPlaceOf(started) && started.itemYes?.words)
     return `${standingLine(st)}\nThis session does the work of ${t.name} in place, with no planner, and the owner's yes is recorded: nothing more is asked for this work, its model included.\n${readingLimitLine(ctx.repo)}`;
-  const who = `This session is the planner of ${t.name}`;
-  const tail = st.state === 'enough' ? ' It is on the right profile: ask the owner nothing about its model.'
+  const who = `This session is the planner of ${t.name}`, tier = st.called.split('.')[0];
+  const tail = st.state === 'enough' ? ' It is on the right slot: ask the owner nothing about its model.'
     : covered ? ' Ask the owner nothing more about its model.'
     : st.state === 'weaker' ? ' The route plan written is refused from it until the owner\'s answer is recorded.' : '';
-  return `${first}\n${who}, so it is measured against the planner's profile the work's ratings give${kit && kit === st.called ? ', which is the profile the kit started it on' : ''}, not against the profile this project takes requests in on.${tail}\n${readingLimitLine(ctx.repo)}`;
+  return `${first}\n${who}, so it is measured against the ${tier} tier's planner slot (${st.called}) the work's ratings give${kit && kit === st.called ? ', which is the slot the kit started it on' : ''}.${tail}\n${readingLimitLine(ctx.repo)}`;
 }
 // Whether the planner can be started at the yes that makes the place: the branch and folder are free (the refusals makePlace makes), the host can start a session, and the planner's profile resolves (the first steps of startPlanner). Checked before the route writes, so that when it cannot, this session is compared with the planner's profile as before.
-// The line of the item ask that names the planner: its profile, model and effort and the ratings that picked it, from the first look. Simple work has it too, since it goes to a planner.
+// The line of the item ask that names the planner: its tier, planner slot, model and effort and the ratings that picked it, from the first look. Simple work has it too, since it goes to a planner.
 // Empty for work done in place (`inPlace`: its mark), which has no planner, and where the host cannot start a planner.
 function plannerLine(ctx, t, look, inPlace = false) {
   if (!look || !canStartPlanner(ctx.launcher) || (inPlace && FACTORS.every(f => look[f]?.rating === 'low'))) return '';
   try {
     const r = resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look), choice: null});
-    return r.profile ? `Planner: when you say yes, it starts on the ${r.profile} (${r.provider} · ${r.model}${r.thinking ? ` · ${r.thinking}` : ''}), picked by ${r.profileWhy}.` : '';
+    return r.profile ? `Planner: when you say yes, it starts on the ${r.profile.split('.')[0]} tier's ${r.profile} (${r.provider} · ${r.model}${r.thinking ? ` · ${r.thinking}` : ''}), picked by ${r.profileWhy}.` : '';
   } catch { return ''; }
 }
 export function checkRatingsHeld(repo, t, tail) {

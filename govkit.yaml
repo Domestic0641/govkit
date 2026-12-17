@@ -7,5 +7,3 @@ check:
   exclusive: host
   file_limit: 150
   level: growing
-# The profile that takes in new requests.
-intake: normal-architect

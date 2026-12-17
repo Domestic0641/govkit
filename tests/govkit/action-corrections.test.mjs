@@ -558,14 +558,14 @@ test('a planner on the normal planner is not told it is weaker and records its p
   inRepo(repo => {
     const wt = meaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']}), c = ctx(wt, NORMAL);
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
-    assert.doesNotMatch(said, /weaker|strong-planner/); assert.match(said, /: enough\./);
+    assert.doesNotMatch(said, /weaker|medium\.planner|high\.planner/); assert.match(said, /: matching\./);
     draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
   });
   inRepo(repo => {
     const wt = meaning(repo), c = ctx(wt, NORMAL);   // risk middle, openness low, reach low: beyond simple, and the planner follows openness and reach only
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
-    assert.doesNotMatch(said, /weaker/); assert.match(said, /: enough\./);
+    assert.doesNotMatch(said, /weaker/); assert.match(said, /: matching\./);
     draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), REVIEW_FIRST());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: plan-review for plan p1$/m);
   });
@@ -573,7 +573,7 @@ test('a planner on the normal planner is not told it is weaker and records its p
   inRepo(repo => {
     seed(repo);
     const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'high'], seeded: true});
-    assert.match(profileOf(start(ctx(wt, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for the strong-planner \(the ratings: openness low, reach high[^\n]*: weaker\.[\s\S]*The route plan written is refused from it until the owner's answer is recorded\./);
+    assert.match(profileOf(start(ctx(wt, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for medium\.planner \(the ratings: openness low, reach high[^\n]*: weaker\.[\s\S]*The route plan written is refused from it until the owner's answer is recorded\./);
   });
 });
 

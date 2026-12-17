@@ -398,3 +398,216 @@ none
 
 ## Findings
 - [corrected] Tasks 2–6 have no evidence entries yet because `execute: delivered` was taken after Task 1 alone; return to `execute` to run Tasks 2–6 · evidence: `plans/normal-architect-ladder/ledger.md` (only task 1 evidence recorded on `2c4e8a0b9`) · touches: delivery · why: Returning to execute to run remaining tasks 2-6 before routing delivered
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ef74d04a9
+summary: Wired tiers/workers schema, eight-slot resolution, and intake removal across config, models, action, level, govkit.yaml, and tests; verified passing after Task 3 updated plan.mjs.
+task: 2
+outcome: done
+worker: tasks-20261217032818 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/config.mjs`: replaced `profiles` and `intake` top-level keys with `tiers` and `workers` delegated to `slotsOf` in `models-core.mjs`, updated `profile_sets` to `{only: true}`, and rejected legacy `profiles` and `intake` keys with clear errors.
+- `govkit/bin/lib/models.mjs`: updated `kitProfiles`, `kitRoles`, `hostSettings`, `projectSettings`, `resolveProfiles`, `resolveModels`, `standing`, `standingAt`, `modelsList` (listing all eight slots alongside role defaults), `modelsUse`, and `modelsSet` for `tiers:`/`workers:` and `SLOTS`; removed `intakeProfile` and `intakeText`.
+- `govkit/bin/lib/action.mjs`: removed `intakeText` at intent/unrated planning start while keeping `readingLimitLine(ctx.repo)`, and updated `profileText` and `plannerLine` to report the difficulty tier and `<tier>.planner` slot.
+- `govkit/bin/lib/action-core.mjs`: updated `cheaperPlannerPrompt` and `weakerRefusal` messaging to name tier slots.
+- `govkit/bin/lib/level.mjs`: updated `standingTextSafe` and `plannerStartsLine` for tier slots.
+- `govkit.yaml`: removed `intake: normal-architect`.
+- `tests/govkit/provider.test.mjs`: updated `parseConfig`, `plannerLine`, `profile_sets`/`active_set`/`govkit models use` tests to `tiers:`/`workers:`, asserted `modelsList` lists all eight slots, and isolated `XDG_CONFIG_HOME` in the CLI `--provider` test so it does not read the host's `~/.config/govkit/model-roles.yaml`.
+- `tests/govkit/action-intent.test.mjs`: updated Phase 1 start/level test to verify no profile warning at intake start while keeping `readingLimitLine`, and `The planner starts on the high tier's high.planner`.
+
+## Proof observed
+- Command: node --test tests/govkit/provider.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Observed: exited 0 after Task 3 updated `plan.mjs` and `provider.test.mjs` isolated `XDG_CONFIG_HOME`: `action-intent.test.mjs` 53/53, `code-boundaries.test.mjs` 4/4, and `provider.test.mjs` 6/6 (63/63 passing).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ef74d04a9
+summary: Updated task Profile validation, loopIdentity slot checks, and hand-over/loop test fixtures to SLOTS
+task: 3
+outcome: done
+worker: tasks-20261217033127 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/plan.mjs`: switched `PROFILES` import and task `Profile:` validation to `SLOTS` (`low.planner`..`high.reviewer`, `cheap-executor`, `executor`) with a non-empty reason, rejecting legacy six-profile names.
+- `govkit/bin/lib/hand-core.mjs`: switched `PROFILES` import and `loopIdentity` validation to `SLOTS` while keeping the file at 429 lines within `tests/govkit/code-limits.txt`.
+- `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/launch.mjs`: verified both already pass `ratings` and `taskProfile` through `resolveRole` -> `resolveModels` using the `models.mjs` contract; no edits needed.
+- `tests/govkit/plan.test.mjs`: updated task `Profile:` validation tests to `SLOTS` and verified legacy six-profile names (`normal-planner`, `strong-planner`, `normal-architect`, `strong-architect`) are rejected.
+- `tests/govkit/launch.test.mjs`: updated `resolveRole` assertions to `low.reviewer`, `low.planner`, and `high.reviewer` kit defaults.
+- `tests/govkit/loop.test.mjs`: updated cold retry bound tests from legacy profile names to `low.planner` and `high.reviewer`.
+- `tests/govkit/loop-hand.test.mjs`: updated `loopIdentity` and `escalateProfile` tests to cover all `SLOTS` and reject legacy `normal-planner`.
+- `tests/govkit/loop-cli.test.mjs`: updated `NONCHEAP` fixture and assertions from `strong-architect` to `high.reviewer`.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: exits 0 with all tests passing.
+- Observed: exited 0 with 333/333 tests passing across all 6 test files (including `code-boundaries.test.mjs`).
+
+## Differs from the task
+no (`govkit/bin/lib/hand.mjs` and `govkit/bin/lib/launch.mjs` already resolved slots via `resolveModels`/`resolveRole`, so neither required edits).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ef74d04a9
+summary: Updated secondary test fixtures in hand-rereview.test.mjs, hand-packets.test.mjs, action-corrections.test.mjs, and check-route.test.mjs to the difficulty-pair tier/worker slot names and wording.
+task: 4
+outcome: done
+worker: tasks-20261217033415 · gemini-4-hydrogen
+
+## Done
+- `tests/govkit/hand-rereview.test.mjs`: updated `strong-architect` fixture to `high.reviewer`.
+- `tests/govkit/hand-packets.test.mjs`: updated `normal-planner`, `strong-planner`, `strong-architect`, and `claude-fable-5-2` fixtures/expectations to `low.planner`, `medium.planner`, `high.reviewer`, and `claude-opus-5-5`.
+- `tests/govkit/action-corrections.test.mjs`: updated `strong-planner` and `: enough.` expectations to `medium.planner`/`high.planner` and `: matching.`.
+- `tests/govkit/check-route.test.mjs`: updated `strong-architect` and `claude-fable-5-2 · medium` expectations to `high.planner` and `claude-fable-5-2 · low`.
+
+## Proof observed
+- Command: node --test tests/govkit/hand-rereview.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Exited 0 with 122 of 122 tests passing.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ef74d04a9
+summary: task 5: Update plan template, AGENTS.md, govkit/design.md, govkit/trace.md, and text limits
+task: 5
+outcome: done
+worker: tasks-20261217033959 · gemini-4-carbon
+
+## Done
+- `govkit/records/plan.md`: replaced line 124 with `> Profile: optional slot: reason (default executor; cheap-executor or low.planner..high.reviewer with why).` (16 bytes and 2 words shorter than the previous six-profile prompt line, matching `Kit text proof`).
+- `govkit/text-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower`, lowering `file records/plan.md` from `5934` to `5918` bytes with no limit raises, additions, or removals.
+- `AGENTS.md` (reader: sessions working in this repository; user documentation; point: delegate mechanical work to `cheap-executor` or `executor`, name an explicit difficulty tier slot `low.planner`..`high.reviewer` with a reason on `Profile:` for judgment, recommendations, cards, rules, documents, or final wording, and drop `and intake` from the `govkit.yaml` summary line): updated lines 37–42 outside the managed static rules block and line 128 (`See govkit.yaml for publishing, checks and local rules`).
+- `govkit/design.md` (reader: kit maintainers; policy and context; point: explain the eight fixed slots across the `low`, `medium`, and `high` planner/reviewer difficulty pairs and the `cheap-executor`/`executor` worker profiles, how openness and reach pick the tier with `low` for unrated work, and how roles map to slots): updated the `**Profile:**` overview in `Definitions` (lines 81–92).
+- `govkit/trace.md` (reader: kit maintainers; policy and context; point: trace `model-selection` R1 and R2 to `tiers`/`workers`, `pickTier`/`pickSlot`, `slotsOf`/`mergeSlots`/`resolveSlotsFrom`, `modelsUse`, `tierRank`/`coversChoice`, and `profileText`/`readingLimitLine` without `intake`/`intakeProfile`): updated lines 60–61 under `## model-selection`.
+
+## Proof observed
+- Command: node --test tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with all limit checks passing and no raises.
+
+Ran `node --test tests/govkit/text-limits.test.mjs`: exited 0 with 14/14 tests passing (`file records/plan.md` lowered from 5934 to 5918 bytes, no raises); passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ef74d04a9
+summary: Updated user and policy documentation under govkit/docs/ for difficulty tiers, worker profiles, and removal of intake
+task: 6
+outcome: done
+worker: tasks-20261217034548 · gemini-4-carbon
+
+## Done
+- `govkit/docs/hand-over.md` (reader: project owners and operators): updated user documentation for the `tiers:`/`workers:` schema in `model-roles.yaml` and `govkit.yaml`, `profile_sets`/`active_set`, `govkit models` and `govkit models use`, removal of `intake`, direct single-slot session standing against `<tier>.planner`, task `Profile: <slot>: <reason>` slots (`cheap-executor`, `executor`, `low.planner`..`high.reviewer`), and loop cold-retry bounds (zero automatic retries on tier slots).
+- `govkit/docs/ratings-policy.md` (reader: project owners and kit maintainers): updated policy and context documentation for the three difficulty tiers (`low`, `medium`, `high` planner/reviewer pairs) and two worker profiles (`cheap-executor`, `executor`), why explicit planner/reviewer pairs replace a linear rung ladder, why openness and reach pick the tier while risk governs review presence and acceptance rather than model strength, why fresh plan review uses `<tier>.reviewer` and delivery review uses `<tier>.planner`, direct single-slot session comparison, and removal of the `intake` setting.
+- `govkit/docs/action-command.md` (reader: operators and maintainers): updated user documentation for `govkit hand`, `govkit models` (`set` and `use`), `govkit start planning` (`## Profile` printing only `planning.read_limit` at unrated/intent start with no `intake` comparison, and measuring planners directly against `<tier>.planner`), `planner-weaker`, and plan `Profile: <slot>: <reason>` checks against the eight canonical slots.
+- `govkit/docs/install-and-update.md` (reader: project owners installing or updating govkit): updated user documentation in "Choosing models" to the `tiers:`/`workers:` and `profile_sets`/`active_set` schema, removed the `intake` setting, and noted that legacy `profiles` and `intake` keys are refused.
+- `govkit/docs/what-every-record-asks.md` (reader: planners and reviewers): updated user documentation for the plan task `Profile:` field reference to optional `<slot>: <reason>` (default `executor`; `cheap-executor` or `low.planner`..`high.reviewer` with why).
+
+## Proof observed
+- Command: tiers:
+- Expected: review confirms all five documents match the built /`workers:` schema, slot names, and removal of `intake` with no remaining six-profile ladder references.
+- Observed: checked all five edited documents (`govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md`, `govkit/docs/what-every-record-asks.md`) against `govkit/config/model-roles.yaml`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/action.mjs`, and `govkit/bin/lib/loop.mjs`, and verified with grep across `govkit/docs/` that zero six-profile ladder or legacy `profiles:` references remain; passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

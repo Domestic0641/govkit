@@ -234,11 +234,11 @@ none ("Handing planning on", below).
   research and for a first plan review; every other packet names it with
   `govkit rule research`.
 - **The worker** runs in the plan's workspace (before the change's place
-  is made, the calling session's), titled by its role (see Workspaces), on the model
-  and effort of the profile the ratings pick for its role, or on the model
-  the owner named for that role (see "Models" below). The output names the
-  model, the profile and what picked it. A model the host does not offer is
-  refused.
+  is made, the calling session's), titled by its role (see Workspaces), on the
+  provider, model and effort of the slot the ratings (or the task's `Profile:`
+  line) pick for its role, or on the choice the owner named for that role (see
+  "Models" below). The output names the model, the slot and what picked it. A
+  model the host does not offer on the chosen provider is refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan
   review runs on the plan-reviewer role. A fresh delivery review runs on the
   delivery-reviewer role. Planning handed on runs on the `planner` role. No
@@ -561,16 +561,17 @@ A worker dispatched by the loop carries the loop's own identity (`owner:
   with `route: pending`, so internal loop attempts never clutter the drafts or
   inflate the round counter since the owner's last answer.
 - **Minimal packet and profile-bounded cold retries.** Every worker task runs
-  alone on its own profile with its pinned terms (`Write`/`Read` lists, `Verify`
+  alone on its own slot with its pinned terms (`Write`/`Read` lists, `Verify`
   mode, approved proof and approved actions), and on a cold retry only bounded
   failure output and the current diff; the full plan, ledger and earlier
   conversation are omitted. Automatic cold retries and escalation are bounded by
-  profile and mode: `cheap-executor` on `Verify: command` gets at most one cold
+  slot and mode: `cheap-executor` on `Verify: command` gets at most one cold
   retry on `cheap-executor` and then at most one escalation to `executor`;
   `executor` on `Verify: command` gets at most one cold retry on `executor` and
-  no escalation; `normal-planner` and `strong-architect`, `structural` and
-  `observation` failures, timeouts, and repeated identical failures take zero
-  automatic retries and stop straight to the planner.
+  no escalation; every difficulty tier slot (`low.planner` through
+  `high.reviewer`), `structural` and `observation` failures, timeouts, and
+  repeated identical failures take zero automatic retries and stop straight to
+  the planner.
 
 ### Single queued planner wake
 
@@ -617,75 +618,132 @@ exclusive pid-bearing lock and replaced atomically.
 
 For agents handing work, and for the owner choosing models.
 
-### The six profiles
+### Difficulty tiers and worker profiles
 
-A profile is a model and an effort (`thinking`). The kit names six, weakest
-to strongest. The names and their order are fixed; a settings file may
-change a profile's model or its effort, and may not add or remove one.
+A slot (profile) is a provider (default `pi`), a model and an effort
+(`thinking`). The kit defines eight fixed slots: three difficulty tiers (`low`,
+`medium`, `high`), each naming an explicit `planner` and `reviewer` pair,
+alongside two worker profiles (`cheap-executor` and `executor`). A settings file
+may change a slot's provider, model or effort, and may not add or remove a tier
+or slot.
 
-| Profile | The kit's default | Used for |
+| Slot | The kit's default | Used for |
 |---|---|---|
-| `cheap-executor` | Haiku 5.5, medium | a task the plan marks as small mechanical work whose proof a command runs |
-| `executor` | Sonnet 5.5, medium | tasks and research |
-| `normal-planner` | Opus 5.5, low | planning work rated low for openness and reach, or middle for one of them and low for the other; a task the plan marks as needing judgment |
-| `strong-planner` | Opus 5.5, medium | planning all other work, unless both ratings are high; reviewing a normal planner's plan; a fresh review of a delivery planned on the normal or the strong planner |
-| `normal-architect` | Fable 5.2, low | taking in requests, where a project names it for that |
-| `strong-architect` | Fable 5.2, medium | planning work rated high for openness and for reach, and a fresh review of its delivery; reviewing every plan that is not a normal planner's |
+| `cheap-executor` | Haiku 5.5, medium | a task the plan marks as small mechanical work whose proof a command runs (`Profile: cheap-executor: <reason>`) |
+| `executor` | Sonnet 5.5, medium | tasks (by default) and research |
+| `low.planner` | Opus 5.5, low | planning and fresh delivery review for `low`-tier work (openness and reach both low, or one middle and one low) and unrated work |
+| `low.reviewer` | Opus 5.5, medium | fresh plan review for `low`-tier and unrated work |
+| `medium.planner` | Opus 5.5, medium | planning and fresh delivery review for `medium`-tier work (all other rated combinations where openness and reach are not both high) |
+| `medium.reviewer` | Fable 5.2, low | fresh plan review for `medium`-tier work |
+| `high.planner` | Fable 5.2, low | planning and fresh delivery review for `high`-tier work (openness and reach both high) |
+| `high.reviewer` | Fable 5.2, medium | fresh plan review for `high`-tier work |
 
-The ratings pick the profile for each role. The rule is in
-`rules/ratings.md`, "Who runs on what", and its reasons are in
-`docs/ratings-policy.md`. Work with no ratings (a plan from before them,
-research before the Phase 1 ratings) runs on the profile the kit's file names
-as the role's `default`: the strong planner for the planner and the
-delivery reviewer, the strong architect for the plan reviewer, the executor
-for the worker.
+Openness and reach pick the difficulty tier (`low`, `medium`, or `high`); risk
+governs whether reviews and acceptance happen, never model strength. The rule is
+in `rules/ratings.md`, "Who runs on what", and its reasons are in
+`docs/ratings-policy.md`. Work with no ratings (a plan from before them, or
+research before Phase 1 ratings) defaults to the `low` tier, as each role's
+`default` in `config/model-roles.yaml` names: `low.planner` for `planner` and
+`delivery-reviewer`, `low.reviewer` for `plan-reviewer`, and `executor` for
+`worker`. A task without a `Profile:` line runs on `executor`; a task may carry
+`Profile: <slot>: <reason>` naming `cheap-executor`, `executor`, or any tier
+slot (`low.planner` through `high.reviewer`) with a non-empty reason (for
+example, judgment or final wording).
 
-The live check is a role outside the profiles. It has a model and an effort
-of its own in the kit's file, no profile is picked for it, and no hand-over
-runs on it.
+Intake runs on whatever session the owner starts, with no `intake` profile
+setting, warning or comparison.
 
-### Setting a profile
+The live check is a role outside the slots. It has a model and an effort of its
+own in the kit's file, no slot is picked for it, and no hand-over runs on it.
 
-A profile is set in the same three files as a role, in a `profiles` block,
-in block form. Name only what you change: a profile that names only
-`thinking` keeps its model from the next file out.
+### Setting tiers, workers and profile sets
 
-For the host, in `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that
-variable is an absolute path, else `$HOME/.config/govkit/model-roles.yaml`:
+Tiers and worker profiles are set in block form under `tiers` (`low`, `medium`,
+`high`, each with `planner` and/or `reviewer`) and `workers` (`cheap-executor`,
+`executor`). Name only what you change: an entry that names only `thinking`
+keeps its `provider` and `model` from the next layer out.
+
+Both the host file and `govkit.yaml` also accept `profile_sets` (named sets,
+each holding `tiers` and/or `workers`, where a set may mix providers across
+slots; `default` is reserved) and `active_set` naming one defined set. Any
+top-level `tiers` or `workers` in the same file layer on top of that file's
+`active_set`.
+
+For the host, in `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that variable
+is an absolute path, else `$HOME/.config/govkit/model-roles.yaml`:
 
 ```yaml
 version: 1
-profiles:
-  strong-planner:
-    model: claude-bridge/claude-opus-5-5
-    thinking: high
+active_set: antigravity
+profile_sets:
+  antigravity:
+    workers:
+      cheap-executor:
+        provider: antigravity
+        model: gemini-4-hydrogen
+        thinking: low
+      executor:
+        provider: antigravity
+        model: gemini-4-hydrogen
+        thinking: medium
+    tiers:
+      low:
+        planner:
+          provider: antigravity
+          model: gemini-4-neon
+          thinking: low
+        reviewer:
+          provider: antigravity
+          model: gemini-4-neon
+          thinking: medium
+      medium:
+        planner:
+          provider: antigravity
+          model: gemini-4-neon
+          thinking: medium
+        reviewer:
+          provider: antigravity
+          model: gemini-4-carbon
+          thinking: low
+      high:
+        planner:
+          provider: antigravity
+          model: gemini-4-carbon
+          thinking: low
+        reviewer:
+          provider: antigravity
+          model: gemini-4-carbon
+          thinking: medium
 ```
 
-For a project, in its `govkit.yaml`, read at the default branch. `intake`
-names the profile that takes in new requests: a planner or an architect
-profile, the strong planner when the line is absent.
+For a project, in its `govkit.yaml`, read at the default branch:
 
 ```yaml
-intake: normal-architect
-profiles:
+workers:
   executor:
     thinking: high
+tiers:
+  medium:
+    planner:
+      thinking: high
 ```
 
-The project's `profiles` win over the host's, and the host's over the
-kit's, for the model and for the effort separately. A name that is not one
-of the six, an empty profile or an executor profile for `intake` is
-refused, naming the file and the key.
+The project's `active_set` and top-level `tiers`/`workers` win over the host's,
+and the host's over the kit's, for `provider`, `model` and `thinking`
+separately. Unknown tier, tier role or worker names, empty slot entries, inline
+`{…}` values, `active_set` naming an undefined set (or `profile_sets.default`),
+and the removed legacy keys `profiles` and `intake` are refused, naming the file
+and the key.
 
 ### Naming a model for a role
 
-The owner may also name a model, an effort or both for a role, at four
-levels. A role named at any of them wins over the profile the ratings
-pick.
+The owner may also name a provider, a model, an effort or any combination for a
+role, at four levels above the kit. A role named at any of them wins over the
+slot the ratings pick.
 
 | Level | Where it is written | Written by |
 |---|---|---|
-| kit | `config/model-roles.yaml`: the six profiles' defaults, each role's profile for work with no ratings, and the only list of which work a role covers | the kit; never edited in a project |
+| kit | `config/model-roles.yaml`: the eight tier and worker slot defaults, each role's default slot for work with no ratings (`low.planner`, `low.reviewer`, `executor`), `live-check`, and the only list of which work a role covers | the kit; never edited in a project |
 | host | `roles` in the host's file (above); no variable, no host choice; no file, no choice | the owner, by hand |
 | project | `models` in the project's `govkit.yaml`, read at the default branch; an update leaves it alone | the owner, by hand |
 | change | `models/<plan>.yaml` on the records branch | `govkit models set` |
@@ -702,11 +760,11 @@ models:
     thinking: medium
 ```
 
-Each profile or role entry accepts `provider`, `model` and `thinking` (at least
+Each slot or role entry accepts `provider`, `model` and `thinking` (at least
 one); when `provider` is omitted at every level, `pi` is used.
 
 In the host file a role names only `default`, as `provider`, `model` and/or
-`thinking`; any other tier, a `role:` or `profile:` reference or an unknown role
+`thinking`; any other key, a `role:` or `profile:` reference or an unknown role
 is refused:
 
 ```yaml
@@ -726,48 +784,51 @@ names one:
 2. the owner's choice for the change;
 3. the role in the project's `models`;
 4. the role in the host's `roles`;
-5. the profile the ratings pick, or the task's `Profile:` line; that
-   profile's provider (default `pi`), model and effort come from the project's
-   `profiles`, then the host's, then the kit's.
+5. the slot the ratings pick, or the task's `Profile:` line; that slot's
+   provider (default `pi`), model and effort come from the project's
+   `active_set` and top-level `tiers`/`workers`, then the host's, then the
+   kit's.
 
-So a role that names only a model takes its effort from the picked profile.
+So a role that names only a model takes its effort from the picked slot.
 A host or a project whose file names a role gets no pick for that role
-until the line is removed. The reviews follow the profile the ratings call
+until the line is removed. The reviews follow the slot the ratings call
 for, whatever model the owner named for the planner.
 
 ### The commands
 
-- `govkit models [<plan>]` lists each role with its provider, model and effort,
-  the level each came from, its profile and what picked it (the ratings, the
-  plan's line on a task, or the owner's choice at a named level), and the
-  work it covers. With a plan, that change's choices and ratings are used,
-  and the last line says which provider (when not `pi`), model and effort the
-  session at work is on, which profile that counts as, and whether it is weaker
-  than, enough for or stronger than the profile the work calls for.
+- `govkit models [<plan>]` lists any active profile set (project and/or host),
+  each role with its provider, model and effort, the level each came from, its
+  slot and what picked it (the ratings, the plan's line on a task, or the
+  owner's choice at a named level) and the work it covers, followed by the eight
+  tier and worker slots (`low.planner` through `high.reviewer`,
+  `cheap-executor`, `executor`) with provider, model, effort and source level.
+  With `<plan>`, that change's choices and ratings are used, and the last line
+  reports the provider (when not `pi`), model and effort of the session at work,
+  which slot(s) it matches, the `<tier>.planner` slot the work calls for, and
+  whether the session is `weaker`, `matching` or `stronger` (or `cannot be
+  read`, stopping nothing).
 - `govkit models set <plan> <role> [--provider <name>] [--model <id>]
   [--thinking <effort>] --owner "<their words>"` writes the change's choice for
   a role in one commit on the records branch, with the owner's words in the
   commit message and beside the choice in the file; the role's entry is replaced
-  whole. It works once planning has started for the plan. A choice of planner
-  also keeps the profile the work called for when it was made. It refuses,
-  committing nothing, without the words, without `--provider`, `--model` or
-  `--thinking`, or for a role the kit lacks.
+  whole. It works once planning has started for the plan. A choice of `planner`
+  also records the `<tier>.planner` slot the work called for when it was made.
+  It refuses, committing nothing, without the words, without `--provider`,
+  `--model` or `--thinking`, or for a role the kit lacks.
 - `govkit models use <set>` sets `active_set` in the host's `model-roles.yaml`
-  to a named set defined under `profile_sets:` (each set maps any of the six
-  profiles to a `provider`, `model` and/or `thinking`, and may mix providers).
-  `govkit models use default` clears `active_set` so top-level `profiles:` or
-  the kit's defaults apply. An unknown set name is refused without changing the
-  file. Both the host file and `govkit.yaml` support `profile_sets:` and
-  `active_set:` (top-level `profiles:` at the same level layer on top of the
-  active set).
+  to a named set defined under `profile_sets:` (each set defines `tiers:` and/or
+  `workers:` and may mix providers) and reports it. `govkit models use default`
+  clears `active_set` so top-level `tiers:`/`workers:` or the kit's defaults
+  apply. An unknown set name (`no-such-set`) or missing host file
+  (`no-host-file`) is refused without changing the file.
 - `govkit hand <name> --unit <unit> [--provider <name>] [--model <id>]
   [--thinking <effort>]` applies to that one hand-over, for the role of its
-  unit. The hand record keeps the levels, the profile and what picked it beside
+  unit. The hand record keeps the levels, the slot and what picked it beside
   the provider and model.
 - **Refusals**, each before anything is written: a file or setting that cannot
   be read is refused, naming the place and the fault (`bad-model-choice`); a
   model the host does not offer on the chosen provider is refused with the
-  provider, the model's name, the profile that named it when one did, and the
+  provider, the model's name, the slot that named it when one did, and the
   level that chose it (`no-such-model`). Nothing else runs in place of it. On
   the plain command line the host cannot say which models it offers, so there
   only Paseo gives the second refusal.
@@ -780,49 +841,58 @@ from Paseo's record of the session (`Provider`, defaulting to `pi`, `Model` and
 `PI_REASONING_LEVEL`, with provider `pi`). It is read on every call, so a change
 of model made inside a session shows on the next command.
 
-- A session counts as at least a profile when both its provider and its model
-  match that profile's provider and model at that profile's effort or a higher
-  one. The efforts are ordered minimal, low, medium, high, xhigh, max. No model
-  is ranked against another: only the order of the six profiles is used.
-- A session whose provider and model no profile names counts as weaker than all
-  of them.
-- A session whose model or effort cannot be read is told the profile called
-  for, and is not stopped.
+The session is compared directly against the single `<tier>.planner` slot the
+work calls for; no model or slot is ranked linearly against another across
+models or providers:
 
-`govkit start planning` says where the session stands against the project's
-intake profile, and stops nothing. What follows holds for the session that
-writes the plan: a change's planner, and a main session when it does the
+- A session counts as `matching` when both its provider and its model match that
+  slot's provider and model at that slot's effort, and `stronger` when on the
+  same provider and model at a strictly higher effort (`minimal`, `low`,
+  `medium`, `high`, `xhigh`, `max`).
+- Any lower effort on that model, or any different provider or model, counts as
+  `weaker`.
+- A session whose model or effort cannot be read is told the slot called for,
+  and is not stopped.
+
+At unrated or intent `govkit start planning`, no `intake` setting exists or is
+compared: the `## Profile` section prints only the planning reading limit
+(`planning.read_limit`), and stops nothing. What follows holds for the session
+that writes the plan: a change's planner, and a main session when it does the
 work in place or no planner can be started. After the Phase 1 ratings, and after
-every rating set with `govkit level`, the output names the profile the work
-calls for and where the session stands. From then on, while the session is
-weaker and no choice of planner the owner made for the change covers that
-profile, the routes that put something to the owner in planning, or record
-a plan, are refused (`planner-weaker`): `intent approved`, `intent approved
-and planning`, `plan written` and `plan approved`. The refusal names the
-three choices: change the session's model, hand the planning on, or carry
-on. `plan written` is refused also where it asks nothing: the plan of
-simple work, and a plan with no design choice, are recorded with no ask
-before them, so this refusal is all that keeps either from being written
-on too weak a model. The owner's answer is recorded with
+every rating set with `govkit level`, the output names the `<tier>.planner` slot
+the work calls for and where the session stands. From then on, while the session
+is `weaker` and no choice of planner the owner made for the change covers that
+tier, the routes that put something to the owner in planning, or record a plan,
+are refused (`planner-weaker`): `intent approved`, `intent approved and
+planning`, `plan written` and `plan approved`. The refusal names the three
+choices: change the session's model, hand the planning on, or carry on. `plan
+written` is refused also where it asks nothing: the plan of simple work, and a
+plan with no design choice, are recorded with no ask before them, so this
+refusal is all that keeps either from being written on a weaker or different
+model. The owner's answer is recorded with
 `govkit models set <plan> planner … --owner "<their words>"`; it covers the
-profile called for when it was given and every weaker one. While the
-session is stronger, nothing is refused: the text the check prints for the
-owner ends with a block that offers the cheaper planner, until a choice of
+difficulty tier called for when it was given and any lower tier (`low < medium <
+high`), so raising ratings to a higher tier asks the owner again. While the
+session is `stronger` (same provider and model at a strictly higher effort),
+nothing is refused: the text the check prints for the owner ends with a block
+that offers the slot's lower effort or handing planning on, until a choice of
 planner is recorded.
 
 A main session whose change goes to a planner, simple work included, is not
-compared with the planner's profile. Its Phase 1 ratings name the profile the
-planner will start on, the ask about what is wanted has a line that names
-that profile, its model and effort and the ratings that picked it, and
-neither intent route refuses it as weaker or offers a cheaper planner
-(`docs/ratings-policy.md`, "A main session is not compared with the
-planner's profile"). A main session that marks work as done in place is
-compared: it makes the edit itself, so the command that sets the mark says
-where the session stands, and the ask carries no planner line.
+compared with the planner's slot. Its Phase 1 ratings name the difficulty tier
+and `<tier>.planner` slot the planner will start on, the ask about what is
+wanted has a line that names that tier, its `planner` slot, its provider, model
+and effort and the ratings that picked it, and neither intent route refuses it
+as weaker or offers a cheaper planner (`docs/ratings-policy.md`, "A main session
+is not compared with the planner's slot"). A main session that marks work as
+done in place is compared: it makes the edit itself, so the command that sets
+the mark says where the session stands against `low.planner`, and the ask
+carries no planner line.
 
-The kit does not change a session's model. The agent does it with the
-host's own tool where it has one (Paseo's tool for agents), or the owner
-does; `govkit models <plan>` then says which profile the session is on.
+The kit does not change a session's model. The agent does it with the host's own
+tool where it has one (Paseo's tool for agents), or the owner does; `govkit
+models <plan>` then reports which slot(s) the session matches and where it
+stands.
 
 ### The planner of a change
 
@@ -860,8 +930,8 @@ approved and planning` does it, in this order:
   to start with. A planner works from the approved records
   (`rules/always.md`, 2), and a brief written by the main session at every
   yes could drift from them.
-- **The planner of simple work** runs on the profile its ratings pick, the
-  normal planner. Its first message adds what its yes covers: the
+- **The planner of simple work** runs on the slot its ratings pick,
+  `low.planner`. Its first message adds what its yes covers: the
   owner's yes to the item covers the plan, so it writes the plan and its
   tasks and takes `plan written` with no owner's words and no ask. Before
   that it lists the parts, sets the ratings firm and compares the plan with
