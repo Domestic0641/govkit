@@ -30,5 +30,5 @@ none
 - seen-in: mechanical-gates-and-advance
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
