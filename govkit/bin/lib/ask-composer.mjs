@@ -20,17 +20,8 @@ const FACTORS = ['risk', 'openness', 'reach'];
 const WAYS = ['in-place', 'simple', 'ask-first', 'review-first'];
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
 
-const planPartOf = (plan, label) => {
-  const m = plan?.meaning ?? {};
-  const k = Object.keys(m).find(x => x.toLowerCase() === label.toLowerCase());
-  return k ? m[k] : '';
-};
-
-const LEVEL_HOW = {
-  check: 'checked here, by the planner, that it is complete and consistent',
-  review: 'by a fresh reviewer, who tests each risk and assumption it states',
-  challenge: 'by a fresh reviewer, who also looks for a simpler or better way and for what would make it fail',
-};
+const planPartOf = (plan, label) => { const m = plan?.meaning ?? {}, k = Object.keys(m).find(x => x.toLowerCase() === label.toLowerCase()); return k ? m[k] : ''; };
+const LEVEL_HOW = { check: 'checked here, by the planner, that it is complete and consistent', review: 'by a fresh reviewer, who tests each risk and assumption it states', challenge: 'by a fresh reviewer, who also looks for a simpler or better way and for what would make it fail' };
 export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
 export const SIMPLE_YES = 'It is built by a worker you can see, checked, merged and published as the project\'s policy says; no further ask is made.';
 
@@ -64,45 +55,28 @@ const ratingsShown = (plan, reviewed = false, delivered = false) => {
 };
 
 function workerMixLines(plan, slots = null) {
-  const tasks = plan?.tasks ?? [];
-  const execCount = tasks.filter(t => t.profile?.name === 'executor').length;
-  const strongTasks = tasks.filter(t => t.profile?.name === 'strong-executor');
-  const exceptions = tasks.filter(t => t.profile?.name && tierRank(t.profile.name) >= 0);
+  const tasks = plan?.tasks ?? [], execCount = tasks.filter(t => t.profile?.name === 'executor').length;
+  const strongTasks = tasks.filter(t => t.profile?.name === 'strong-executor'), exceptions = tasks.filter(t => t.profile?.name && tierRank(t.profile.name) >= 0);
   if (!execCount && !strongTasks.length && !exceptions.length) return [];
-  const out = [];
-  if (execCount || strongTasks.length) out.push(`Workers: ${execCount} executor, ${strongTasks.length} strong-executor`);
+  const out = execCount || strongTasks.length ? [`Workers: ${execCount} executor, ${strongTasks.length} strong-executor`] : [];
   for (const t of strongTasks) out.push(`- task ${t.n}: strong-executor — ${t.profile.reason}`);
   for (const t of exceptions) {
-    const s = slots?.[t.profile.name];
-    const tuple = s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : '';
+    const s = slots?.[t.profile.name], tuple = s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : '';
     out.push(`- Exception: task ${t.n} on ${t.profile.name}${tuple} — ${t.profile.reason}`);
   }
   return out;
 }
-
-function executionExceptionsBlock(plan) {
-  const ex = plan?.executionExceptions;
-  if (!ex || ex.none || !ex.text?.trim()) return [];
-  return ['', '### Execution exceptions', '', ex.text.trim()];
-}
+const executionExceptionsBlock = plan => { const ex = plan?.executionExceptions; return !ex || ex.none || !ex.text?.trim() ? [] : ['', '### Execution exceptions', '', ex.text.trim()]; };
 
 // Above-the-line plan body: omits Parts affected, What changes where, Tasks, Kit text proof, and Research relied on.
 export function planHow(plan, {reviewed = false, delivered = false, slots = null} = {}) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
-  const r = plan.review ?? {level: '', why: ''};
-  const how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
+  const r = plan.review ?? {level: '', why: ''}, how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
   const mix = workerMixLines(plan, slots);
-  return [
-    delivered ? '### How it was built' : '### How it will be built', '',
-    planPartOf(plan, 'Executive summary'),
-    ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
-    ...part('Not included', 'Not included'),
-    ...part('Risks and assumptions', 'Risks and assumptions'),
-    ...executionExceptionsBlock(plan),
-    ...(mix.length ? ['', ...mix] : []),
-    '',
-    ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`]),
-  ].join('\n');
+  return [delivered ? '### How it was built' : '### How it will be built', '', planPartOf(plan, 'Executive summary'),
+    ...part('Simpler alternatives considered', 'Simpler alternatives considered'), ...part('Not included', 'Not included'), ...part('Risks and assumptions', 'Risks and assumptions'),
+    ...executionExceptionsBlock(plan), ...(mix.length ? ['', ...mix] : []), '',
+    ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`])].join('\n');
 }
 
 const yesBlock = (lines, next, way = '') => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : []), ...(way ? ['', way] : [])].join('\n');
@@ -118,21 +92,12 @@ export const REVIEWED_YES = 'It is built next, then checked, and you are asked t
 const REVIEWED_DELIVERED_YES = 'The work is already built and no further build is planned; it is checked and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.';
 const choiceBlock = (plan, reviewed = false, delivered = false) => {
   const simple = plan?.ratings?.present && followsBasic(plan).path === 'simple';
-  if (reviewed && delivered) return ['### Your choice', '',
-    '1. Approve and begin (recommended): no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).',
-    '2. Approve and hold: your yes is recorded and nothing moves forward until you say to go ahead.',
-    '3. Revise: nothing is recorded; tell me what to change.',
-    '4. Withdraw: the change is dropped without merging.', '', 'Say yes to approve and begin.'].join('\n');
-  if (reviewed) return ['### Your choice', '',
-    '1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.',
-    '2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.',
-    '3. Revise: nothing is recorded; tell me what to change.',
-    '4. Withdraw: the change is dropped, and its plan and its review with it.', '', 'Say yes to approve and begin.'].join('\n');
-  return ['### Your choice', '',
-    `1. Approve and begin (recommended): ${simple ? 'a worker builds it now, it is checked, merged and published as the project\'s policy says, and you get a report.' : 'the plan\'s tasks are written next, then reviewed, then built, and you are asked to accept it.'}`,
-    `2. Approve and hold: your yes is recorded and ${simple ? 'nothing is built' : 'the tasks are written and reviewed, and then nothing is built'} until you say to go ahead.`,
-    '3. Revise: nothing is recorded; tell me what to change.',
-    '4. Withdraw: the change is dropped and nothing is recorded.', '', 'Say yes to approve and begin.'].join('\n');
+  const [one, two, four] = reviewed && delivered
+    ? ['no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).', 'your yes is recorded and nothing moves forward until you say to go ahead.', 'the change is dropped without merging.']
+    : reviewed
+      ? ['it is built now, then checked, and you are asked to accept it.', 'your yes is recorded and nothing is built until you say to go ahead.', 'the change is dropped, and its plan and its review with it.']
+      : [simple ? 'a worker builds it now, it is checked, merged and published as the project\'s policy says, and you get a report.' : 'the plan\'s tasks are written next, then reviewed, then built, and you are asked to accept it.', `your yes is recorded and ${simple ? 'nothing is built' : 'the tasks are written and reviewed, and then nothing is built'} until you say to go ahead.`, 'the change is dropped and nothing is recorded.'];
+  return ['### Your choice', '', `1. Approve and begin (recommended): ${one}`, `2. Approve and hold: ${two}`, '3. Revise: nothing is recorded; tell me what to change.', `4. Withdraw: ${four}`, '', 'Say yes to approve and begin.'].join('\n');
 };
 const asksEnd = (plan, lines, next, reviewed = false, delivered = false) => [actionsBlock(plan), yesBlock([...lines, ACTIONS_ONLY], next), choiceBlock(plan, reviewed, delivered)];
 
@@ -277,17 +242,7 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
       return text(body) ? part(`${OPS[d.op] ?? d.op} requirement, in ${c.name}`, body) : [];
     }).flat()) : [];
     const headerLines = [`### Item ${i + 1} of ${items.length}: ${text(it.title)}`, '', `- Capability: ${(it.capabilities ?? []).map(mark).join(', ')}`, `- Depends on: ${deps.length ? deps.join(', ') : 'nothing'}`];
-    blocks.push([
-      ...headerLines,
-      ...part('Purpose', it.purpose),
-      ...part('Why', it.why),
-      ...part('What changes', it.whatChanges),
-      ...part('Definition of Done', it.definitionOfDone),
-      ...part('You will see', it.see),
-      ...part('Not included', it.notIncluded),
-      ...part('Ratings & models', it.ratingsAndModels),
-      ...deltas,
-    ].join('\n'));
+    blocks.push([...headerLines, ...part('Purpose', it.purpose), ...part('Why', it.why), ...part('What changes', it.whatChanges), ...part('Definition of Done', it.definitionOfDone), ...part('You will see', it.see), ...part('Not included', it.notIncluded), ...part('Ratings & models', it.ratingsAndModels), ...deltas].join('\n'));
   });
   blocks.push(...followUpsShown(followUps));
   if (text(planner)) blocks.push(text(planner));
@@ -406,31 +361,21 @@ export function composeRevisedShown(a, b, changedSet, opts = {}) {
 
 // ---- Completion ask (above the line: Diff summary, What the agent proved, Human acceptance, kit-text growth, Follow-ups raised, What acceptance does)
 export function completionShown(spec = {}) {
-  const delivery = spec.delivery ?? spec.plan?.delivery ?? {};
-  const blocks = [];
-  const diffSummary = String(spec.diffSummary ?? delivery.diffSummary ?? '').trim();
+  const delivery = spec.delivery ?? spec.plan?.delivery ?? {}, blocks = [];
+  const diffSummary = String(spec.diffSummary ?? delivery.diffSummary ?? '').trim(), proved = String(spec.proved ?? delivery.proved ?? '').trim();
   if (diffSummary) blocks.push(['### Diff summary', '', diffSummary].join('\n'));
-  const proved = String(spec.proved ?? delivery.proved ?? '').trim();
   if (proved) blocks.push(['### What the agent proved', '', proved].join('\n'));
   const rawAcceptance = spec.humanAcceptance ?? delivery.humanAcceptance ?? '';
   if (Array.isArray(rawAcceptance)) {
     const ownerOnly = rawAcceptance.filter(r => !r?.confirmedBy || String(r.confirmedBy).toLowerCase() === 'owner');
-    if (ownerOnly.length) {
-      blocks.push(['### Human acceptance', '', ...ownerOnly.map((r, i) => typeof r === 'string' ? `${i + 1}. ${r}` : `${i + 1}. ${r.check ?? r.scenario ?? r.text}${r.expected ? ` — ${r.expected}` : ''}`)].join('\n'));
-    }
-  } else if (String(rawAcceptance).trim()) {
-    blocks.push(['### Human acceptance', '', String(rawAcceptance).trim()].join('\n'));
-  }
+    if (ownerOnly.length) blocks.push(['### Human acceptance', '', ...ownerOnly.map((r, i) => typeof r === 'string' ? `${i + 1}. ${r}` : `${i + 1}. ${r.check ?? r.scenario ?? r.text}${r.expected ? ` — ${r.expected}` : ''}`)].join('\n'));
+  } else if (String(rawAcceptance).trim()) blocks.push(['### Human acceptance', '', String(rawAcceptance).trim()].join('\n'));
   blocks.push(...growthShown(spec.sizes));
   const followUps = spec.followUpsRaised ?? delivery.followUpsRaised ?? [];
   if (Array.isArray(followUps)) {
     const raised = followUps.filter(f => !f?.unrelated);
-    if (raised.length) {
-      blocks.push(['### Follow-ups raised', '', ...raised.map(f => typeof f === 'string' ? `- ${f}` : `- ${f.id}${f.summary ? ` · ${collapse(f.summary)}` : ''}`)].join('\n'));
-    }
-  } else if (String(followUps).trim() && !/^none$/i.test(String(followUps).trim())) {
-    blocks.push(['### Follow-ups raised', '', String(followUps).trim()].join('\n'));
-  }
+    if (raised.length) blocks.push(['### Follow-ups raised', '', ...raised.map(f => typeof f === 'string' ? `- ${f}` : `- ${f.id}${f.summary ? ` · ${collapse(f.summary)}` : ''}`)].join('\n'));
+  } else if (String(followUps).trim() && !/^none$/i.test(String(followUps).trim())) blocks.push(['### Follow-ups raised', '', String(followUps).trim()].join('\n'));
   const acceptanceDoes = String(spec.whatAcceptanceDoes ?? delivery.whatAcceptanceDoes ?? '').trim();
   if (acceptanceDoes) blocks.push(['### What acceptance does', '', acceptanceDoes].join('\n'));
   return blocks.join('\n\n');

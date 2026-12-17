@@ -8,8 +8,8 @@ import {fileURLToPath} from 'node:url';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const LIB = join(ROOT, 'govkit', 'bin', 'lib');
 const TESTS = join(ROOT, 'tests');
-const PURE_MODULES = ['foot.mjs', 'paths.mjs', 'plan.mjs', 'profiles.mjs', 'proof-results.mjs', 'refusal.mjs', 'start-inputs.mjs', 'suggest.mjs', 'test-times.mjs', 'yaml.mjs'];
-const ALLOWED_NODE = new Set(['node:path']);
+const PURE_MODULES = ['ask-composer.mjs', 'change-artifact.mjs', 'foot.mjs', 'paths.mjs', 'plan.mjs', 'profiles.mjs', 'proof-results.mjs', 'refusal.mjs', 'section-hash.mjs', 'start-inputs.mjs', 'suggest.mjs', 'test-times.mjs', 'yaml.mjs'];
+const ALLOWED_NODE = new Set(['node:crypto', 'node:path']);
 
 function specifiersOf(source) {
   const out = [];

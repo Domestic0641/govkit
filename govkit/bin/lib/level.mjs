@@ -13,13 +13,13 @@
 import {readFileSync, writeFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, phaseOneRatingsLine, phaseOneRatingsOf, inPlaceEligible, researchLine, follows} from './plan.mjs';
-import {itemsHoldText, kitTextOf, standardsFor, readItem} from './inputs.mjs';
+import {itemsHoldText, kitTextOf, standardsFor, readItem, resolveDraftIn} from './inputs.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {seedDuePlanSections, parseLedger} from './records.mjs';
 import {findingsOf, readLedger, draftFindings} from './finding.mjs';
 import {planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
-import {resolveArtifactAt, resolveDraftIn} from './change-artifact.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {git, readAt} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';

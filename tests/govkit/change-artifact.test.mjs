@@ -31,6 +31,10 @@ Owner outcome
 private parts
 ## Decisions
 Owner decision
+## Execution exceptions
+Owner exception
+## What changes where
+private table
 ## Kit text proof
 private proof
 ## Research relied on
@@ -47,8 +51,8 @@ private task
 private delivery
 `;
   const result = aboveTheLineOf(text);
-  for (const s of ['Intent content', 'Owner outcome', 'Owner decision']) assert.ok(result.includes(s), s);
-  for (const s of ['private parts', 'private proof', 'private research', 'private test', 'private doc', 'private follow-up', 'private task', 'private delivery']) assert.ok(!result.includes(s), s);
+  for (const s of ['Intent content', 'Owner outcome', 'Owner decision', 'Owner exception']) assert.ok(result.includes(s), s);
+  for (const s of ['private parts', 'private table', 'private proof', 'private research', 'private test', 'private doc', 'private follow-up', 'private task', 'private delivery']) assert.ok(!result.includes(s), s);
   assert.equal(isChangeFormat(text), true);
   assert.equal(isChangeFormat('# Plan\nlegacy'), false);
 });

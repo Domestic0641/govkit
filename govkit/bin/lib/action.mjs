@@ -17,7 +17,7 @@ import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from 
 import {readLedger, roundsSince} from './ledger-state.mjs';
 import {set as setFollowUp, openFor, followUpsOf, followUpIds} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
+import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, resolveDraftIn, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
 import {capabilitiesFromRequest} from './start-inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
@@ -39,7 +39,7 @@ import {heldLine} from './level.mjs';
 import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, simpleOnBranch, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
 import {confirmRows} from './complete-core.mjs';
 import {hashSections} from './section-hash.mjs';
-import {isChangeFormat, assembleChange, resolveDraftIn, draftFileFor, artifactPathFor, isPlanDraftFile, meaningKeyFor, ratingsKeyFor, legacyWholeKeyFor} from './change-artifact.mjs';
+import {isChangeFormat, assembleChange, draftFileFor, artifactPathFor, isPlanDraftFile, meaningKeyFor, ratingsKeyFor, legacyWholeKeyFor} from './change-artifact.mjs';
 import {SLOT, phaseCard, makePlace, removePlace, readyToPlan, folderTaken, checkApplicable, checkIntakeCaller, currentPlannerHands, bindContinuation, releaseContinuation, ensurePlaceToken, placeToken, plannerProof} from './place-state.mjs';
 export {draftPlan, checkIntakeCaller} from './place-state.mjs';
 import {purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';

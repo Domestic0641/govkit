@@ -13,8 +13,15 @@ import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
-const PH_PLAN = placeholdersOf(read('plan.md'));
+const PH_PLAN = placeholdersOf(read('change.md'));
 const PH_ITEMS = placeholdersOf(read('items.md'));
+const changeTplParts = () => {
+  const raw = read('change.md'), block = kind => {
+    const at = raw.indexOf(`## Entry kind: ${kind}`), start = raw.indexOf('```\n', at) + 4, end = raw.indexOf('\n```', start);
+    return raw.slice(start, end);
+  };
+  return {intent: block('intent'), meaning: block('meaning'), tasks: block('tasks'), delivery: block('delivery')};
+};
 
 const REQS = `# notes
 
@@ -556,9 +563,9 @@ const PLAN_CASES = [
   ['a missing Review line', [NEW + '\n', ''], /"Review" is missing or empty/],
   ['a placeholder in the Meaning', ['- syncing.', '- <what this change will not do>'], /"Not included" still holds/],
   ['a placeholder over a line break', ['- syncing.', '- <what this change\n  will not do>'], /"Not included" still holds/],
-  ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
-  ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
-  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is small enough to do in the planning session>\n\n### 2.'], /task 1 still holds the placeholder/],
+  ['a placeholder in Tests', ['Search · a missing file', '<behaviour>'], /Tests still holds/],
+  ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <file>'], /Documentation still holds/],
+  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why>\n\n### 2.'], /task 1 still holds the placeholder/],
   ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
   ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
   ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x | proof |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
@@ -689,7 +696,8 @@ test('the raw item template parses without throwing and reports placeholders', (
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
 });
 test('the raw plan template parses without throwing and checkPlan reports its placeholders', () => {
-  const p = parsePlan(read('plan.md').slice(read('plan.md').indexOf('Items: <item id>')));
+  const {intent, meaning, tasks} = changeTplParts();
+  const p = parsePlan(`${intent}\n\n${meaning}\n\n${tasks}`);
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -698,8 +706,10 @@ test('the raw plan template parses without throwing and checkPlan reports its pl
   }
 });
 test('meaningDraft: the Items line and one row for each scenario, the last two cells left as the template has them', () => {
-  const tpl = read('plan.md'), meaning = tpl.slice(tpl.indexOf('Items: <item id>'), tpl.indexOf('```', tpl.indexOf('Items: <item id>')));
-  const out = meaningDraft(meaning, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
+  const {intent, meaning} = changeTplParts();
+  const tpl = `${intent.slice(intent.indexOf('Items: <item id>'))}\n\n${meaning}`
+    .replace(/^\|.*<scenario>.*\|[ \t]*$/m, '| <item id> | <requirement name> | <scenario name> | <what the owner will see> |  |');
+  const out = meaningDraft(tpl, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
   assert.ok(out.startsWith('Items: item-a, item-b\n'));
   assert.ok(out.includes('| item-a | Notes can be searched | A word finds a note | <what the owner will see> |  |\n| item-a | Notes can be searched | No note matches | <what the owner will see> |  |'));
   assert.ok(!out.includes('<scenario name>'));
@@ -908,7 +918,7 @@ test('the approved Meaning leaves out the rating and Path lines, with their inde
   assert.ok(withoutLevel(other).includes('Items: item-a, item-b\n\n## Executive summary'));
 });
 test('the raw plan template holds the three rating lines and no Review or Why line', () => {
-  const t = read('plan.md'), m = t.slice(t.indexOf('Items: <item id>'));
+  const {intent, meaning} = changeTplParts(), m = `${intent}\n\n${meaning}`;
   assert.ok(/^Risk: <[^\n]*\nOpenness: <[^\n]*\nReach: <[^\n]*\n/m.test(m) && !/^(Review|Why):/m.test(m.slice(0, m.indexOf('## Executive summary'))));
 });
 test('follows: the path, the plan review and its level, research, the delivery check, the After your yes line and the conditions, for all 27 ratings', () => {
@@ -1381,19 +1391,19 @@ test('atomic boundary correction: a file step is refused when the Write list is 
 });
 
 test('atomic rendered task: the plan template the planner fills yields the declared fields through the real parser', () => {
-  const record = read('plan.md'), at = record.indexOf('### <n>. <task>'), end = record.indexOf('```', at);
+  const record = read('change.md'), at = record.indexOf('### <n>. <task>'), end = record.indexOf('```', at);
   const template = record.slice(at, end).split('\n').filter(l => !/^> /.test(l)).join('\n'), n = '1';
   const filled = template
     .replace(/### <n>\. <task>/, `### ${n}. Add search`)
-    .replace('Realizes: <the names of the requirements it realizes, separated by semicolons>', 'Realizes: Notes can be searched')
+    .replace(/^Realizes: <[^\n]*$/m, 'Realizes: Notes can be searched')
     .replace(/^Write: <[^\n]*$/m, 'Write: `govkit/bin/lib/plan.mjs`')
     .replace(/^Read: <[^\n]*$/m, 'Read: `README.md`')
     .replace(/^Verify: <[^\n]*$/m, 'Verify: observation')
-    .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists')
-    .replace(/- <n>\.2 \(no file\): <what becomes true>/, '- 1.2 (no file): the command is tried by hand')
-    .replace('Proof: <one named test or one short check, and its expected result>', 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
-    .replace('Where: <a worker, or here: why it is small enough to do in the planning session>', 'Where: a worker')
-    .replace('Profile: <optional: a profile, and why this task is on it>', 'Profile: executor: the parser needs care');
+    .replace(/^Actions: <[^\n]*$/m, 'Actions: none')
+    .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand')
+    .replace(/^Proof: <[^\n]*$/m, 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
+    .replace(/^Where: <[^\n]*$/m, 'Where: a worker')
+    .replace(/^Profile: <[^\n]*$/m, 'Profile: executor: the parser needs care');
   const t = parsePlan(`# Plan: p\n\nItems: item-a\n\n## Tasks\n\n${filled}\n`).tasks[0];
   assert.equal(t.title, 'Add search');
   assert.deepEqual((t.write ?? []).map(w => w.path), ['govkit/bin/lib/plan.mjs'], 'the template the planner fills has a Write line the parser finds');

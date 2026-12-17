@@ -9,12 +9,12 @@ import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, wi
 import {judgmentVerdict} from './records-core.mjs';
 import {footEntry} from './foot.mjs';
 import {changeFile, itemFile, planLedger} from './paths.mjs';
-import {isChangeFormat, resolveArtifactAt, resolveDraftIn, resolveWorktreePath, isPlanDraftFile, artifactPathFor} from './change-artifact.mjs';
+import {isChangeFormat, resolveArtifactAt, isPlanDraftFile, artifactPathFor} from './change-artifact.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat, planWarnings} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, capsOfItems, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, resolveDraftIn, resolveWorktreePath, requirementsAt, capabilityNames, capsOfItems, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
 import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf, takeUpLinks} from './plan-state.mjs';

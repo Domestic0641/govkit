@@ -9,14 +9,14 @@ import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
-import {defaultOrHead} from './inputs.mjs';
+import {defaultOrHead, resolveDraftIn} from './inputs.mjs';
 import {hasBranch, stageOf, draftDir, readStart} from './target.mjs';
 // The drafts folder of a plan before its approval: the change's folder at the meaning stage, else the primary checkout's.
 const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meaning' ? 'meaning' : 'intent');
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError, readAt} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, modelsFile} from './paths.mjs';
-import {resolveArtifactAt, resolveDraftIn} from './change-artifact.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {parsePlan, phaseOneRatingsOf, FACTORS, RATINGS} from './plan.mjs';
 import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from './profiles.mjs';
 import {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, isMap, text, FIELDS, parse, choice, slotsOf, lacks, mergeSlots, resolveSlotsFrom, coverOf, phaseOneRatingWords, placeSession, standingLine, coversChoice, readingLimitText, standingAdvice} from './models-core.mjs';

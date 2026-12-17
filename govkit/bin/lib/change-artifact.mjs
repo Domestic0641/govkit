@@ -1,10 +1,8 @@
-import {existsSync, readFileSync} from 'node:fs';
-import {join} from 'node:path';
 import {changeFile, planFile} from './paths.mjs';
 import {parseChangeSections} from './section-hash.mjs';
 
-const CHANGE_DRAFT = 'change.md';
-const LEGACY_DRAFT = 'plan.md';
+export const CHANGE_DRAFT = 'change.md';
+export const LEGACY_DRAFT = 'plan.md';
 
 export const isPlanDraftFile = file => file === CHANGE_DRAFT || file === LEGACY_DRAFT;
 export const draftFileFor = text => (isChangeFormat(text) ? CHANGE_DRAFT : LEGACY_DRAFT);
@@ -12,17 +10,6 @@ export const artifactPathFor = (name, {isChange = true} = {}) => (isChange ? cha
 export const meaningKeyFor = (name, {isChange = true} = {}) => `${artifactPathFor(name, {isChange})} (Meaning)`;
 export const ratingsKeyFor = name => `${planFile(name)} (ratings)`;
 export const legacyWholeKeyFor = name => `${planFile(name)} (whole)`;
-
-export function resolveDraftIn(dir, name = '') {
-  const c = join(dir, CHANGE_DRAFT), p = join(dir, LEGACY_DRAFT), hasC = existsSync(c), hasP = existsSync(p);
-  if (hasC && hasP) throw new Error(`both change and legacy artifacts exist in ${dir}${name ? ` for ${name}` : ''}`);
-  if (hasC) return {path: c, rel: CHANGE_DRAFT, text: readFileSync(c, 'utf8')};
-  if (hasP) return {path: p, rel: LEGACY_DRAFT, text: readFileSync(p, 'utf8')};
-  return null;
-}
-
-export const resolveWorktreePath = (repo, name) =>
-  resolveArtifactAt((_r, p) => (existsSync(join(repo, p)) ? '' : null), 'worktree', name)?.path ?? null;
 
 export function resolveArtifactAt(readAtFn, ref, name) {
   const change = changeFile(name), legacy = planFile(name);
@@ -44,7 +31,7 @@ export const isChangeFormat = text => /^ {0,3}# Intent(?:[ \t]+#*[ \t]*)?$/m.tes
 
 // Only named owner-facing plan sections belong in the projection. Unknown sections
 // stay out, so later implementation details cannot silently enter the approval.
-const OWNER_SECTIONS = new Set(['Executive summary', 'Actions that need a yes', 'What changes where', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included']);
+const OWNER_SECTIONS = new Set(['Executive summary', 'Actions that need a yes', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Execution exceptions']);
 export function aboveTheLineOf(text) {
   const sections = parseChangeSections(text);
   const lines = sections.plan.meaning.split('\n'), out = [];
@@ -63,6 +50,6 @@ export function aboveTheLineOf(text) {
     }
     if (include) out.push(line);
   }
-  const plan = out.join('\n').trim();
+  const plan = [out.join('\n').trim(), sections.plan.exceptions.trim()].filter(Boolean).join('\n\n');
   return [sections.intent.trimEnd(), ...(plan ? ['# Plan\n\n' + plan] : [])].join('\n\n') + '\n';
 }

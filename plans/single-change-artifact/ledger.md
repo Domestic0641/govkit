@@ -1076,3 +1076,46 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 5
 - entry 17
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: delivered
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 57d45d873
+summary: Split change-artifact.mjs into pure helpers, moved fs wrappers to inputs.mjs, tightened ask-composer.mjs under 400 lines, and updated boundary and plan tests.
+task: 12
+outcome: done
+worker: tasks-20261217161812 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/change-artifact.mjs`: removed `node:fs` and `node:path` imports, moved `resolveDraftIn` and `resolveWorktreePath` out, updated `OWNER_SECTIONS` in `aboveTheLineOf` to drop `What changes where` and include `Execution exceptions`, and included `sections.plan.exceptions` in the projected `# Plan` output.
+- `govkit/bin/lib/inputs.mjs`: added and exported `resolveDraftIn` and `resolveWorktreePath` using `CHANGE_DRAFT` and `LEGACY_DRAFT` from `change-artifact.mjs`, keeping `change-artifact-boundary.test.mjs` at 0 violations.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`: updated imports of `resolveDraftIn` and `resolveWorktreePath` to come from `./inputs.mjs`.
+- `govkit/bin/lib/ask-composer.mjs`: tightened helper formatting to stay under the 400-line diagnostic cap (382 lines) with no behaviour change.
+- `tests/govkit/code-boundaries.test.mjs`: added `'ask-composer.mjs'`, `'change-artifact.mjs'`, and `'section-hash.mjs'` to `PURE_MODULES` and `'node:crypto'` to `ALLOWED_NODE`.
+- `tests/govkit/change-artifact.test.mjs`: updated projection test to assert `Execution exceptions` is included and `What changes where` is excluded.
+- `tests/govkit/plan.test.mjs`: replaced all 5 `read('plan.md')` calls with `read('change.md')` / progressive template fixtures and aligned the placeholder/scenario-row assertions with `govkit/records/change.md`.
+
+## Proof observed
+- Command: node --test tests/govkit/code-boundaries.test.mjs tests/govkit/change-artifact-boundary.test.mjs tests/govkit/change-artifact.test.mjs tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs
+- Expected: passes with 0 violations and 0 failures.
+- Observed: exited with code 0; 225 tests passed, 0 failed, 0 skipped, 0 boundary violations, and `ask-composer.mjs` is no longer flagged by `code-limits`.
+
+## Differs from the task
+- Moved `resolveWorktreePath` (the existing filesystem wrapper in `change-artifact.mjs`) to `inputs.mjs` alongside `resolveDraftIn` rather than introducing a new `findArtifactIn` name; also included `sections.plan.exceptions` in `aboveTheLineOf` in `change-artifact.mjs` because `parseChangeSections` places `## Execution exceptions` in `plan.exceptions` rather than `plan.meaning`.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none

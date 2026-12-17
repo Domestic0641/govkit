@@ -10,7 +10,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './ledger-state.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, changeFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {resolveArtifactAt} from './change-artifact.mjs';
+import {resolveArtifactAt, CHANGE_DRAFT, LEGACY_DRAFT} from './change-artifact.mjs';
 import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn, criteriaOf, baselineProblems} from './plan.mjs';
 import {followUpsOf, linkedFollowUps} from './follow-up-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
@@ -143,6 +143,15 @@ export function itemBlobs(repo, ids, tip = branchTip(repo, RECORDS_BRANCH).tip) 
   return ids.map(id => [id, (tip && NAME.test(id) ? git(repo, ['rev-parse', '--verify', '--quiet', `${tip}:${itemFile(id)}`], {soft: true})?.trim() : null) || 'none']);
 }
 const readWorktreeAt = (repo, _, path) => { try { return readFileSync(join(repo, path), 'utf8'); } catch { return null; } };
+export function resolveDraftIn(dir, name = '') {
+  const c = join(dir, CHANGE_DRAFT), p = join(dir, LEGACY_DRAFT), hasC = existsSync(c), hasP = existsSync(p);
+  if (hasC && hasP) throw new Error(`both change and legacy artifacts exist in ${dir}${name ? ` for ${name}` : ''}`);
+  if (hasC) return {path: c, rel: CHANGE_DRAFT, text: readFileSync(c, 'utf8')};
+  if (hasP) return {path: p, rel: LEGACY_DRAFT, text: readFileSync(p, 'utf8')};
+  return null;
+}
+export const resolveWorktreePath = (repo, name) =>
+  resolveArtifactAt((_r, p) => (existsSync(join(repo, p)) ? '' : null), 'worktree', name)?.path ?? null;
 export function planArtifact(repo, plan) {
   const found = resolveArtifactAt((r, path) => readWorktreeAt(repo, r, path), 'worktree', plan);
   return found ? {path: join(repo, found.path), rel: found.path, text: found.text} : null;

@@ -1,9 +1,9 @@
 // Read-only plan state and approval/review helpers shared by action, completion, delivery, hand and record commands.
 import {footEntry} from './foot.mjs';
 import {commitOf, git, branchTip, readAt, listAt} from './git-store.mjs';
-import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer, baselineOfItems} from './inputs.mjs';
+import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, resolveDraftIn, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer, baselineOfItems} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, changeFile, planLedger, itemFile} from './paths.mjs';
-import {resolveArtifactAt, isChangeFormat, resolveDraftIn, artifactPathFor} from './change-artifact.mjs';
+import {resolveArtifactAt, isChangeFormat, artifactPathFor} from './change-artifact.mjs';
 import {hashSections} from './section-hash.mjs';
 import {parseLedger, answerOf} from './records-core.mjs';
 import {newEntry, withoutInstructions} from './records.mjs';
