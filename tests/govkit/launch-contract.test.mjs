@@ -13,7 +13,7 @@ const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
 const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'kit-contract-')); made.push(d); return d; };
 
-const FAKE = `#!/usr/bin/env node
+const FAKE = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));

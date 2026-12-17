@@ -61,7 +61,7 @@ test('usageOfTarget: two refs sharing a commit count it once; other targets are 
 });
 
 // ---- the trailers, with a fake paseo
-const FAKE = `#!/usr/bin/env node
+const FAKE = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));

@@ -17,7 +17,7 @@ export const cleanup = () => { for (const k of kids) k.kill(); for (const d of m
 
 // ---- the fake paseo: records its argv in calls.jsonl; answers from answers.json by the longest matching prefix ({out, err, code});
 // an answer to `run` with `result` writes that text as result.md beside the packet the prompt names, as a worker would.
-export const FAKE = `#!/usr/bin/env node
+export const FAKE = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));

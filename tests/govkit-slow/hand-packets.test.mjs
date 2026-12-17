@@ -710,7 +710,7 @@ test('atomic task dispatch: an uncertain start keeps the same pinned contract', 
 // ---- atomic prelaunch pin: the saved assignment and its baseline are on disk before the launcher can act (plan atomic-task-slicing)
 // The launcher is a fake `paseo` that answers in-process calls: its `run` answer reads the hand folder in the same call that starts the worker,
 // so what it sees is what was there when the launcher was invoked, not what a later write put beside it.
-const PIN_FAKE = `#!/usr/bin/env node
+const PIN_FAKE = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));

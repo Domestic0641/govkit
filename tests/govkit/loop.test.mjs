@@ -563,7 +563,7 @@ test('a loop running outside the planner session wakes the planner session saved
   const dir = mkdtempSync(join(tmpdir(), 'kit-loop-wake-'));
   try {
     const calls = join(dir, 'calls.jsonl'), cli = join(dir, 'paseo');
-    writeFileSync(cli, `#!/usr/bin/env node\nrequire('fs').appendFileSync(${JSON.stringify(calls)}, JSON.stringify(process.argv.slice(2)) + '\\n');\n`);
+    writeFileSync(cli, `#!${process.execPath}\nrequire('fs').appendFileSync(${JSON.stringify(calls)}, JSON.stringify(process.argv.slice(2)) + '\\n');\n`);
     chmodSync(cli, 0o755);
     const launcher = {kind: 'paseo', cli}, store = memoryStore();
     // The planner's own `govkit loop start`: it knows the session it runs in, and the record is saved with it before any loop host is launched.
@@ -585,7 +585,7 @@ test('a loop running outside the planner session wakes the planner session saved
 });
 
 // A fake `paseo` whose `wait` answers come in order, one per call, the last repeating; `inspect` reports an idle worker. Nothing else is needed.
-const WAIT_PASEO = `#!/usr/bin/env node
+const WAIT_PASEO = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2), calls = path.join(dir, 'calls.jsonl');
 fs.appendFileSync(calls, JSON.stringify(argv) + '\\n');
 if (argv[0] === 'inspect') { process.stdout.write(JSON.stringify({Status: 'idle'})); process.exit(0); }

@@ -146,7 +146,7 @@ const withProposal = (p, text = GOOD) => { put(p, '.govkit/move/proposal.md', te
 const variant = (from, to) => { assert.ok(GOOD.includes(from), `the good proposal has "${from}"`); return GOOD.replace(from, to); };
 
 // A fake Paseo: logs each call to FAKE_PASEO_LOG and reports the folders in FAKE_PASEO_RUNNING (JSON) as running agents.
-const FAKE = `#!/usr/bin/env node
+const FAKE = `#!${process.execPath}
 const fs = require('fs'), a = process.argv.slice(2), at = k => a[a.indexOf(k) + 1];
 if (process.env.FAKE_PASEO_LOG) fs.appendFileSync(process.env.FAKE_PASEO_LOG, JSON.stringify(a) + '\\n');
 const out = a[0] === 'ls' ? JSON.parse(process.env.FAKE_PASEO_RUNNING || '[]').map(cwd => ({status: 'running', cwd}))

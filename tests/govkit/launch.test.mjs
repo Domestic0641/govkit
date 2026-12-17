@@ -15,7 +15,7 @@ const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govki
 
 // A fake paseo: appends its argv to calls.jsonl beside it and answers from answers.json, keyed by the longest matching
 // prefix of its arguments ("project ls", "inspect a1", …): {out, err, code}.
-const FAKE_PASEO = `#!/usr/bin/env node
+const FAKE_PASEO = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 fs.appendFileSync(path.join(dir, 'envs.jsonl'), JSON.stringify(process.env.PASEO_AGENT_ID ?? null) + '\\n');
@@ -31,7 +31,7 @@ for (let n = argv.length; n > 0; n--) {
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
 // A fake paseo whose `wait` answers come in order, one per call, the last one repeating: enough to show a wait that is repeated across slices.
-const SEQUENCED_PASEO = `#!/usr/bin/env node
+const SEQUENCED_PASEO = `#!${process.execPath}
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2), calls = path.join(dir, 'calls.jsonl');
 const before = fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8').trim().split('\\n').filter(Boolean).map(l => JSON.parse(l)) : [];
 fs.appendFileSync(calls, JSON.stringify(argv) + '\\n');
@@ -285,7 +285,7 @@ test('a start does not hand the caller\'s own workspace, session or pi settings 
   const dir = mkdtempSync(join(tmpdir(), 'fake-pi-env-'));
   t.after(() => rmSync(dir, {recursive: true, force: true}));
   const cli = join(dir, 'pi');
-  writeFileSync(cli, `#!/usr/bin/env node
+  writeFileSync(cli, `#!${process.execPath}
 require('fs').writeFileSync(require('path').join(__dirname, 'env.json'), JSON.stringify(process.env));
 `);
   chmodSync(cli, 0o755);
@@ -376,7 +376,7 @@ test('the command-line form starts pi detached and reads its log', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'fake-pi-'));
   const cli = join(dir, 'pi');
   // Records its argv, writes some output, then stays alive briefly so "running" can be seen.
-  writeFileSync(cli, `#!/usr/bin/env node
+  writeFileSync(cli, `#!${process.execPath}
 require('fs').writeFileSync(require('path').join(__dirname, 'argv.json'), JSON.stringify(process.argv.slice(2)));
 console.log('line one'); console.log('line two');
 setTimeout(() => process.exit(0), 400);
