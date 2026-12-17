@@ -1119,3 +1119,240 @@ worker: tasks-20261217161812 · gemini-4-hydrogen
 
 ## Findings
 - none
+
+---
+
+entry: 20
+kind: delivery-review
+record: plan-ledger
+plan: single-change-artifact
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 9360fc15d
+summary: Findings: merge of main (e575f8e8f) moved code past Task 12 pre-merge evidence; refresh Task 12 evidence at merged HEAD
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/section-hash.test.mjs` · exit 0 · 0.2 s
+    # Subtest: duplicate special plan sections fail closed
+    ok 8 - duplicate special plan sections fail closed
+      ---
+      duration_ms: 0.244082
+      type: 'test'
+      ...
+    1..8
+    # tests 8
+    # suites 0
+    # pass 8
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 105.648158
+- task 2 · `node --test tests/govkit/change-artifact.test.mjs tests/govkit/records.test.mjs` · exit 0 · 0.7 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 23 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 28.604442
+      type: 'test'
+      ...
+    1..23
+    # tests 23
+    # suites 0
+    # pass 23
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 676.53963
+- task 3 · `node --test tests/govkit/records.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 12.9 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 37 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 33.072427
+      type: 'test'
+      ...
+    1..37
+    # tests 37
+    # suites 0
+    # pass 37
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12810.26676
+- task 4 · `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/records.test.mjs` · exit 0 · 0.8 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 52 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 75.638708
+      type: 'test'
+      ...
+    1..52
+    # tests 52
+    # suites 0
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 702.891379
+- task 5 · `node --test tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs` · exit 0 · 8 s
+    # Subtest: above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+    ok 217 - above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+      ---
+      duration_ms: 4.837467
+      type: 'test'
+      ...
+    1..217
+    # tests 217
+    # suites 0
+    # pass 217
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7960.612745
+- task 6 · `node --test tests/govkit/record.test.mjs tests/govkit/start-inputs.test.mjs` · exit 0 · 9 s
+    # Subtest: ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+    ok 49 - ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+      ---
+      duration_ms: 305.912452
+      type: 'test'
+      ...
+    1..49
+    # tests 49
+    # suites 0
+    # pass 49
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8908.968353
+- task 7 · `node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 57.1 s
+    # Subtest: owner-approvals R6: alternate next step preserves the checked ask while recording the actual choice
+    ok 144 - owner-approvals R6: alternate next step preserves the checked ask while recording the actual choice
+      ---
+      duration_ms: 512.098257
+      type: 'test'
+      ...
+    1..144
+    # tests 144
+    # suites 0
+    # pass 144
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57041.424174
+- task 8 · `node --test tests/govkit/execution-exceptions.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 56.7 s
+    # Subtest: loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+    ok 225 - loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+      ---
+      duration_ms: 254.345199
+      type: 'test'
+      ...
+    1..225
+    # tests 225
+    # suites 0
+    # pass 225
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 56633.497362
+- task 9 · `node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 72.7 s
+    # Subtest: coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+    ok 86 - coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+      ---
+      duration_ms: 4475.207957
+      type: 'test'
+      ...
+    1..86
+    # tests 86
+    # suites 0
+    # pass 86
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 72622.88688
+- task 10 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 0.8 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 47 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.465523
+      type: 'test'
+      ...
+    1..47
+    # tests 47
+    # suites 0
+    # pass 47
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 605.444985
+- task 11 · `node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 13.6 s
+    # Subtest: completion prefill defaults Follow-ups raised to none only for simple plans
+    ok 62 - completion prefill defaults Follow-ups raised to none only for simple plans
+      ---
+      duration_ms: 243.9069
+      type: 'test'
+      ...
+    1..62
+    # tests 62
+    # suites 0
+    # pass 62
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13503.529395
+- task 12 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/change-artifact-boundary.test.mjs tests/govkit/change-artifact.test.mjs tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs` · exit 0 · 8.9 s
+    # Subtest: above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+    ok 225 - above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+      ---
+      duration_ms: 4.695786
+      type: 'test'
+      ...
+    1..225
+    # tests 225
+    # suites 0
+    # pass 225
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8849.222184
+
+## Mechanical check
+- Size: 58 files changed, +2852 -978 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 12 (entry 19): - Moved `resolveWorktreePath` (the existing filesystem wrapper in `change-artifact.mjs`) to `inputs.mjs` alongside `resolveDraftIn` rather than introducing a new `findArtifactIn` name; also included `sections.plan.exceptions` in `aboveTheLineOf` in `change-artifact.mjs` because `parseChangeSections` places `## Execution exceptions` in `plan.exceptions` rather than `plan.meaning`.
+- Open or note findings in the evidence: 6.1 [note] The handoff did not enumerate every above-the-line heading; the projection uses the owner-facing headings from the existing plan template and excludes unknown headings.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 60.6 s
+    Time: 60.6 s in the run, against 90 s at growing; 696 tests
+    Test files over 30 s: none
+- Proof lines: task 1 dd2ec6c92c88; task 2 229e09adb48e; task 3 00f4ec55ae92; task 4 523771de4583; task 5 412788b777c6; task 6 534042f05dae; task 7 9ed66957f7b5; task 8 3099f2b0bff3; task 9 91373c57b8c3; task 10 71a7a919c155; task 11 cda9dbe0fb2a; task 12 eb81d37c0d1c
+- Inputs: version 1 · project 1a2951dbbf2efd919f90fe9002c33090ff941d7720d18daecc78d91888ce8673 · proof 1 4cc46553c75ca3f9f6c21d339ec7a1db8f8c894daed394498da7df9348fecc3c · proof 2 319d585566d618d877fad70f41b5e76e069ff47a0b6ad21afc43ca028549a563 · proof 3 81a08dc2de2dca9ffdb3f112d21225d938a767b28f66c19cea1374fc5307f872 · proof 4 96ae7880d27771ab28b993c1d54d07e4bf59141d329c5aaae8a9942005b79a22 · proof 5 488dbda2390b6d3fefa09fcf03306b5b88b193d974e9de78035063ad68620b7b · proof 6 70552da57935bcde10b33f0ea0735070c13d7616159bcb2f6d4733cc87e9edc6 · proof 7 7b10f60adebc6319c8054c2160690f7705aee4ba2751c7ef625a64c8666c7b60 · proof 8 80443399c6235c86c18a98956c6f9e77599075db5ff85b5ce89d755c971fa994 · proof 9 ef89c8413a37fa167974be20f3a94c43cc5b800a74f12d5394b47cf9b90a0cf7 · proof 10 312832e6019c44e41a545f65380547be484713021873e86edc4c53753864f8df · proof 11 e19629d16dc2fc343dfa1aa1ba17598ab1b9c37007209e5c70be126b4a0f2fa8 · proof 12 2165d7d130d99603813b3c24919dca5024bf710e4a96efbbed7d459449495eba
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed; task 12 passed
+- Checked on: code 35b485ef28c13ad93e72701f2d1c96580fc4c8fd · default branch 04e6b3452760b7dcabcff2c03eac95555e2039fc · project check passed
+flags: differs from the task, task 12
+
+## What was corrected
+- Finding 17.1 (`tests/govkit/plan.test.mjs`): replaced remaining `read('plan.md')` calls with `change.md` fixtures; Task 5 proof (217/217) and project check (696/696) now pass.
+- Finding 17.2 (`change-artifact.mjs` pure/I/O boundary & `tests/govkit/code-boundaries.test.mjs`): removed `node:fs`/`node:path` imports from `change-artifact.mjs`, moved `resolveDraftIn` and `resolveWorktreePath` into `inputs.mjs` (updating callers), registered `ask-composer.mjs`, `change-artifact.mjs`, and `section-hash.mjs` in `PURE_MODULES` with `node:crypto` in `ALLOWED_NODE`, and trimmed `ask-composer.mjs` under 400 lines.
+- Finding 17.3 (`change-artifact.mjs` `OWNER_SECTIONS`): dropped below-the-line `What changes where` and included `Execution exceptions` (`sections.plan.exceptions`) in `aboveTheLineOf`, matching `ask-composer.mjs` and the plan's above-the-line contract.
+
+## Checked against
+Findings 17.1, 17.2, 17.3 (and note 17.4); commit e575f8e8f (including Task 12 at 9360fc15d and clean merge of main); deliver-check run 0003-c0a56126 (project check passed; all 12 task proofs passed; 0 unplanned changes; 0 boundary violations). Task 12's minor naming note (`resolveWorktreePath` vs `findArtifactIn`) is accurate and cleaner.
+
+## Findings
+- [open] Merging main into change/single-change-artifact at e575f8e8f updated govkit/bin/lib/hand.mjs and govkit/bin/lib/plan.mjs after Task 12's pre-merge evidence (9360fc15d), requiring a fresh Task 12 evidence entry at merged HEAD · evidence: repair-outstanding on delivery-review passed · touches: delivery
