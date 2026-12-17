@@ -30,5 +30,5 @@ none
 - seen-in: code-design-and-test-separation-standard
 - project: none
 - raised-by: agent
-- status: open
-- note: open: accept
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
