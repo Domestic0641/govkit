@@ -411,12 +411,12 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
   const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
-  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
+  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, unit, taskProfile: looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
-  if ((unit === 'tasks' || unit === 'research') && exceedsWorkerCeiling(role, resolveProfiles({kitRoot, repo, env}))) {
+  if ((unit === 'tasks' || unit === 'research') && exceedsWorkerCeiling(role, resolveProfiles({kitRoot, repo, env}), {unit})) {
     const hasOwnerFlag = typeof owner === 'string' && owner.trim() !== '';
     if (!hasOwnerFlag && !approvalCoversLaunch(repo, t, unit, got.numbers, role)) {
-      throw refuse('ceiling-exceeded', 'stop', `${modelAt(role.model, role.thinking, role.provider)} exceeds the worker ceiling (strong-executor): pass --owner "<their words>" for a single-hand exception or record an approval entry in ${planLedger(t.name)} for this exact task and model.`, NOTHING_WRITTEN);
+      throw refuse('ceiling-exceeded', 'stop', `${modelAt(role.model, role.thinking, role.provider)} exceeds the worker ceiling (${unit === 'research' ? 'researcher' : 'strong-executor'}): pass --owner "<their words>" for a single-hand exception or record an approval entry in ${planLedger(t.name)} for this exact task and model.`, NOTHING_WRITTEN);
     }
   }
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);

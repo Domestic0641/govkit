@@ -621,16 +621,17 @@ For agents handing work, and for the owner choosing models.
 ### Difficulty tiers and worker profiles
 
 A slot (profile) is a provider (default `pi`), a model and an effort
-(`thinking`). The kit defines eight fixed slots: three difficulty tiers (`low`,
+(`thinking`). The kit defines nine fixed slots: three difficulty tiers (`low`,
 `medium`, `high`), each naming an explicit `planner` and `reviewer` pair,
-alongside two worker profiles (`cheap-executor` and `executor`). A settings file
-may change a slot's provider, model or effort, and may not add or remove a tier
-or slot.
+alongside three worker profiles (`executor`, `strong-executor` and
+`researcher`). A settings file may change a slot's provider, model or effort,
+and may not add or remove a tier or slot.
 
 | Slot | The kit's default | Used for |
 |---|---|---|
-| `cheap-executor` | Haiku 5.5, medium | a task the plan marks as small mechanical work whose proof a command runs (`Profile: cheap-executor: <reason>`) |
-| `executor` | Sonnet 5.5, medium | tasks (by default) and research |
+| `executor` | Haiku 5.5, medium | tasks by default (mechanical work whose proof a command runs) |
+| `strong-executor` | Sonnet 5.5, medium | tasks that need stronger execution (`Profile: strong-executor: <reason>`) or escalation from `executor` |
+| `researcher` | Sonnet 5.5, medium | research (`--unit research` by default) |
 | `low.planner` | Opus 5.5, low | planning and fresh delivery review for `low`-tier work (openness and reach both low, or one middle and one low) and unrated work |
 | `low.reviewer` | Opus 5.5, medium | fresh plan review for `low`-tier and unrated work |
 | `medium.planner` | Opus 5.5, medium | planning and fresh delivery review for `medium`-tier work (all other rated combinations where openness and reach are not both high) |
@@ -645,10 +646,11 @@ in `rules/ratings.md`, "Who runs on what", and its reasons are in
 research before Phase 1 ratings) defaults to the `low` tier, as each role's
 `default` in `config/model-roles.yaml` names: `low.planner` for `planner` and
 `delivery-reviewer`, `low.reviewer` for `plan-reviewer`, and `executor` for
-`worker`. A task without a `Profile:` line runs on `executor`; a task may carry
-`Profile: <slot>: <reason>` naming `cheap-executor`, `executor`, or any tier
-slot (`low.planner` through `high.reviewer`) with a non-empty reason (for
-example, judgment or final wording).
+`worker`. Research (`--unit research`) defaults to `researcher`. A task without
+a `Profile:` line runs on `executor`; a task may carry `Profile: <slot>:
+<reason>` naming `executor`, `strong-executor`, or any tier slot
+(`low.planner` through `high.reviewer`) with a non-empty reason (for example,
+judgment or final wording).
 
 Intake runs on whatever session the owner starts, with no `intake` profile
 setting, warning or comparison.
@@ -659,9 +661,9 @@ own in the kit's file, no slot is picked for it, and no hand-over runs on it.
 ### Setting tiers, workers and profile sets
 
 Tiers and worker profiles are set in block form under `tiers` (`low`, `medium`,
-`high`, each with `planner` and/or `reviewer`) and `workers` (`cheap-executor`,
-`executor`). Name only what you change: an entry that names only `thinking`
-keeps its `provider` and `model` from the next layer out.
+`high`, each with `planner` and/or `reviewer`) and `workers` (`executor`,
+`strong-executor`, `researcher`). Name only what you change: an entry that
+names only `thinking` keeps its `provider` and `model` from the next layer out.
 
 Both the host file and `govkit.yaml` also accept `profile_sets` (named sets,
 each holding `tiers` and/or `workers`, where a set may mix providers across
@@ -678,11 +680,15 @@ active_set: antigravity
 profile_sets:
   antigravity:
     workers:
-      cheap-executor:
+      executor:
         provider: antigravity
         model: gemini-4-hydrogen
         thinking: low
-      executor:
+      strong-executor:
+        provider: antigravity
+        model: gemini-4-hydrogen
+        thinking: medium
+      researcher:
         provider: antigravity
         model: gemini-4-hydrogen
         thinking: medium
@@ -743,7 +749,7 @@ slot the ratings pick.
 
 | Level | Where it is written | Written by |
 |---|---|---|
-| kit | `config/model-roles.yaml`: the eight tier and worker slot defaults, each role's default slot for work with no ratings (`low.planner`, `low.reviewer`, `executor`), `live-check`, and the only list of which work a role covers | the kit; never edited in a project |
+| kit | `config/model-roles.yaml`: the nine tier and worker slot defaults, each role's default slot for work with no ratings (`low.planner`, `low.reviewer`, `executor`), `live-check`, and the only list of which work a role covers | the kit; never edited in a project |
 | host | `roles` in the host's file (above); no variable, no host choice; no file, no choice | the owner, by hand |
 | project | `models` in the project's `govkit.yaml`, read at the default branch; an update leaves it alone | the owner, by hand |
 | change | `models/<plan>.yaml` on the records branch | `govkit models set` |
@@ -799,9 +805,10 @@ for, whatever model the owner named for the planner.
 - `govkit models [<plan>]` lists any active profile set (project and/or host),
   each role with its provider, model and effort, the level each came from, its
   slot and what picked it (the ratings, the plan's line on a task, or the
-  owner's choice at a named level) and the work it covers, followed by the eight
-  tier and worker slots (`low.planner` through `high.reviewer`,
-  `cheap-executor`, `executor`) with provider, model, effort and source level.
+  owner's choice at a named level) and the work it covers, the research default
+  profile (`researcher`), and the nine tier and worker slots (`low.planner`
+  through `high.reviewer`, `executor`, `strong-executor`, `researcher`) with
+  provider, model, effort and source level.
   With `<plan>`, that change's choices and ratings are used, and the last line
   reports the provider (when not `pi`), model and effort of the session at work,
   which slot(s) it matches, the `<tier>.planner` slot the work calls for, and

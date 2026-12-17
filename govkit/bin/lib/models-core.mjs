@@ -1,7 +1,7 @@
 // Pure rating/slot resolution, standing/reading-limit text, and choice coverage logic from models.mjs. No I/O imports.
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
-import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, ratingWords} from './profiles.mjs';
+import {TIERS, TIER_ROLES, WORKERS, TASK_WORKERS, SLOTS, EFFORTS, tierRank, ratingWords} from './profiles.mjs';
 import {FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 
 // The profile one automatic step above a failed eligible attempt in the loop: the executor is escalated once to strong-executor,
@@ -34,7 +34,7 @@ export function choice(v, where, allowed = FIELDS) {
   return Object.fromEntries(FIELDS.filter(k => k in v).map(k => [k, v[k]]));
 }
 
-// Validates and normalizes `tiers:` + `workers:` (inside `profile_sets.<name>` or at top level) into the eight canonical slots; rejects legacy `profiles:`.
+// Validates and normalizes `tiers:` + `workers:` (inside `profile_sets.<name>` or at top level) into the nine canonical slots; rejects legacy `profiles:`.
 export function slotsOf(block, where, {all = false, only = false} = {}) {
   if (block === undefined) { if (all) throw new Error(`${where} cannot be read: it has no tiers or workers`); return {}; }
   if (!isMap(block)) throw new Error(`${where} is not a mapping`);
@@ -67,9 +67,11 @@ export function slotsOf(block, where, {all = false, only = false} = {}) {
     } else {
       for (const [name, v] of Object.entries(block.workers)) out[name] = choice(v, `${where}: workers.${name}`);
     }
+    if (hasCheap && (hasExec && !hasStrong || !hasExec) && 'researcher' in block.workers)
+      out.researcher = choice(block.workers.researcher, `${where}: workers.researcher`);
   }
   if (all) for (const n of SLOTS) {
-    if (!(n in out)) throw new Error(`${where} cannot be read: slot ${n} is missing (the eight are ${SLOTS.join(', ')})`);
+    if (!(n in out)) throw new Error(`${where} cannot be read: slot ${n} is missing (the nine are ${SLOTS.join(', ')})`);
     if (!text(out[n].model) || !text(out[n].thinking)) throw new Error(`${where} cannot be read: slot ${n} has no model and thinking`);
   }
   return out;
@@ -108,13 +110,13 @@ export function placeSession(session, target) {
 }
 
 // Default-deny worker ceiling: allows only a resolved (provider, model) matching the configured
-// `executor` or `strong-executor` slot at or below its configured effort; denies anything else.
-export function exceedsWorkerCeiling(resolved, slots) {
+// task worker slots or the researcher slot for research at or below its configured effort.
+export function exceedsWorkerCeiling(resolved, slots, {unit = 'tasks'} = {}) {
   if (!resolved || !text(resolved.model)) return true;
   const rp = resolved.provider ?? 'pi';
   const re = effortRank(resolved.thinking);
   if (re < 0) return true;
-  for (const name of ['executor', 'strong-executor']) {
+  for (const name of unit === 'research' ? ['researcher'] : TASK_WORKERS) {
     const slot = slots?.[name];
     if (!slot || !text(slot.model)) continue;
     if ((slot.provider ?? 'pi') !== rp || slot.model !== resolved.model) continue;

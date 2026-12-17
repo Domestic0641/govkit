@@ -50,7 +50,7 @@ Each role in a piece of work runs on the model and effort named for its difficul
 
 #### Scenario: The tiers and worker profiles
 - WHEN the kit is used in a project
-- THEN it offers three difficulty tiers (`low`, `medium`, `high`), each naming a `planner` and a `reviewer`, and two worker profiles (`cheap-executor` and `executor`), each naming a provider (defaulting to `pi`), a model and an effort that the owner can set for the host or for the project
+- THEN it offers three difficulty tiers (`low`, `medium`, `high`), each naming a `planner` and a `reviewer`, and three worker profiles (`executor`, `strong-executor`, and `researcher`), each naming a provider (defaulting to `pi`), a model and an effort that the owner can set for the host or for the project
 
 #### Scenario: Named profile sets
 - WHEN the host or project settings define `profile_sets` and name an `active_set`
@@ -103,7 +103,11 @@ Each role in a piece of work runs on the model and effort named for its difficul
 
 #### Scenario: A task
 - WHEN a task is handed to a worker
-- THEN it runs on `executor` by default, on `cheap-executor` when the plan marks the task as mechanical with command-run proof, or on any worker profile or tier slot (`low.planner`, `low.reviewer`, `medium.planner`, `medium.reviewer`, `high.planner`, `high.reviewer`) named on the task with a line of reason
+- THEN it runs on `executor` by default, on `strong-executor` when named on the task with a line of reason, or on any tier slot (`low.planner`, `low.reviewer`, `medium.planner`, `medium.reviewer`, `high.planner`, `high.reviewer`) named on the task with a line of reason and an approved exception; tasks cannot select `researcher`
+
+#### Scenario: A research hand-over
+- WHEN a research question is handed to a worker with no override
+- THEN it runs on `researcher` by default (never inheriting a stronger model or effort from the planner)
 
 #### Scenario: The owner's own choice
 - WHEN the owner has named a provider, model or effort for a role, for the change or for one hand-over
@@ -113,21 +117,21 @@ Each role in a piece of work runs on the model and effort named for its difficul
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's tier or worker slot, the provider, model and effort it names, and the rating or choice that picked it
 
-(plan `max-rating-picks-tier`)
+(plan `researcher-profile`)
 
 ### Requirement: Worker launches enforce the approved ceiling and scoped exceptions (R3)
-Worker profiles are `executor` (default) and `strong-executor` (sparingly used with a stated reason); task and research launches stay at or below `strong-executor` unless the owner explicitly approves a scoped exception, and the loop stops rather than repeating an unchanged no-return assignment.
+Worker profiles are `executor` (task default), `strong-executor` (sparingly used on tasks with a stated reason), and `researcher` (research default); task launches stay at or below `strong-executor` and research launches stay at or below `researcher` unless the owner explicitly approves a scoped exception, and the loop stops rather than repeating an unchanged no-return assignment.
 
 #### Scenario: Ordinary worker and research launches
-- WHEN a task or research hand-over has no `Profile:` or resolves to `executor` (the default) or `strong-executor` (with a mechanically required stated reason why `executor` is not enough; legacy `cheap-executor` config entries map cleanly to `executor`)
-- THEN it launches on `executor` by default (or `strong-executor` when justified) without a separate exception, never inherits a stronger model or effort from the planner, and `Profile: strong-executor` without a reason is refused at plan check
+- WHEN a task has no `Profile:` or resolves to `executor` (the default) or `strong-executor` (with a mechanically required stated reason why `executor` is not enough; legacy `cheap-executor` config entries map cleanly to `executor`), OR a research hand-over resolves to `researcher` (the default)
+- THEN it launches without a separate exception, never inherits a stronger model or effort from the planner, and `Profile: strong-executor` without a reason or `Profile: researcher` on a task is refused at plan check
 
 #### Scenario: Oversized task review trigger
 - WHEN a plan has a task with more than 4 `Write:` files or more than 5 steps
 - THEN plan checking emits a visible review-trigger warning (without a hard refusal) so planning and plan review verify bounded reads and total delivery cost
 
 #### Scenario: Unapproved stronger worker or effort
-- WHEN any task or research launch — via a plan profile, a `hand` override, a retry, or a fallback — resolves to a stronger model or strictly higher effort than `strong-executor` (such as a planner or reviewer tier slot) without a scoped owner exception covering that task or hand-over
+- WHEN any task launch resolves outside `executor`/`strong-executor` (or at a strictly higher effort than the matching slot), or any research launch resolves outside `researcher` (or at a strictly higher effort than `researcher`) — via a plan profile, a `hand` override, a retry, or a fallback — without a scoped owner exception covering that task or hand-over
 - THEN the launch is refused before starting a worker, naming the resolved model/effort and the missing approval, and no silent downgrade or alternate launch runs
 
 #### Scenario: Worker mix and scoped exceptions shown
@@ -138,4 +142,4 @@ Worker profiles are `executor` (default) and `strong-executor` (sparingly used w
 - WHEN a loop worker ends without a usable result on an assignment (distinct from a transient launcher or provider error)
 - THEN the loop stops and reports the assignment for re-slicing rather than retrying the same unchanged assignment
 
-(plan `execution-safety`)
+(plan `researcher-profile`)
