@@ -262,4 +262,4 @@ none
 none
 
 ## Findings
-- [open] The research placement test still requires the old executor model, preventing the pinned proof from passing; its file is outside the permitted Write list and the planner must amend the task or assign the correction · evidence: tests/govkit-slow/hand-packets.test.mjs:63 and the pinned proof (155 passed, 1 failed) · touches: tasks
+- [corrected] The research placement test still requires the old executor model, preventing the pinned proof from passing; its file is outside the permitted Write list and the planner must amend the task or assign the correction · evidence: tests/govkit-slow/hand-packets.test.mjs:63 and the pinned proof (155 passed, 1 failed) · touches: tasks · why: Added tests/govkit-slow/hand-packets.test.mjs to Task 3 Write list and step 3.4 to update the research placement assertion to researcher

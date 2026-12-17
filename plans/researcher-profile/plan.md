@@ -22,7 +22,7 @@ Reach: middle: Touches a few interconnected parts of model-selection, settings, 
 - `govkit/bin/lib/plan.mjs`: validate task `Profile:` lines against `TASK_SLOTS` (and `atomicTaskProblems` against `TASK_WORKERS`) so `Profile: researcher` is refused at plan check · used by: `govkit route`, `govkit record submit`
 - `govkit/docs/hand-over.md`: update the Models section (profile table, config, `govkit models` output) for `researcher` · used by: owners configuring models
 - `govkit/docs/install-and-update.md`: update worker profile names in the configuration example · used by: owners installing or updating govkit
-- `tests/govkit/models.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/plan.test.mjs`: add targeted unit, `modelsList`, hand-over, and plan-check tests for the new slot, unit-specific ceiling, and task refusal · used by: `node --test`
+- `tests/govkit/models.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: add targeted unit, `modelsList`, hand-over, and plan-check tests for the new slot, unit-specific ceiling, and task refusal, and update the stale research placement assertion · used by: `node --test`
 - Evidence read: research report `#373` (note: stopped at its budget and did not inspect every consumer; used as the initial map), item `researcher-profile`, and direct inspection of `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, and `govkit/bin/lib/plan.mjs`.
 
 ## Actions that need a yes
@@ -123,13 +123,14 @@ Where: a worker
 
 ### 3. Wire researcher dispatch and ceiling enforcement in launch and hand
 Realizes: The ratings pick each role's profile; Worker launches enforce the approved ceiling and scoped exceptions
-Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/launch.test.mjs`
+Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`
 Read: `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`
 Verify: command
 Actions: none
 - 3.1 `govkit/bin/lib/launch.mjs`: accept `unit` in `resolveRole` and pass it to `resolveModels`.
 - 3.2 `govkit/bin/lib/hand.mjs`: pass `unit` to `resolveRole` and `{unit}` to `exceedsWorkerCeiling` so research hand-overs default to `researcher` and enforce the research ceiling (`researcher` only) while task hand-overs remain on `executor`/`strong-executor` and enforce the task ceiling; name the research ceiling (`researcher`) in the refusal message when `unit === 'research'`.
 - 3.3 `tests/govkit/launch.test.mjs`: add tests verifying research hand-overs default to `researcher`, launch without an exception on a distinct configured `researcher` model/effort, refuse overrides outside the research ceiling without a scoped exception, and task hand-overs still refuse `researcher`'s distinct model without an exception.
+- 3.4 `tests/govkit-slow/hand-packets.test.mjs`: update the research placement assertion to expect the `researcher` profile instead of `executor`.
 Proof: `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs` passes with all tests green.
 Where: a worker
 
