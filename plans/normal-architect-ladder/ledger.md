@@ -353,3 +353,48 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: delivery-review
+record: plan-ledger
+plan: normal-architect-ladder
+action: delivery-review
+route: blocked
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 2c4e8a0b9
+summary: Blocked: Tasks 2–6 have not been executed yet (execute: delivered was taken after Task 1 alone)
+reviewer: same context · model unknown
+
+## Proofs run
+the check is running (run 0001-a78096b4): no result may be recorded until it ends; the next check is at 2026-12-17T03:28:00.000Z
+
+## Mechanical check
+the check is running (run 0001-a78096b4): no result may be recorded until it ends; the next check is at 2026-12-17T03:28:00.000Z
+
+## What was read and what the check flagged?
+Read commit `2c4e8a0b9` (`plans/normal-architect-ladder/ledger.md` and changed files list from `start delivery-review`). Only Task 1 has been delivered; Tasks 2–6 have no evidence entries yet.
+
+## Is each task delivered as planned?
+not applicable: blocked before review because Tasks 2–6 have not been executed yet.
+
+## Did anything unplanned change?
+not applicable: blocked before review because Tasks 2–6 have not been executed yet.
+
+## Was every action taken covered by an approval?
+not applicable: blocked before review because Tasks 2–6 have not been executed yet.
+
+## Were the planned tests and documents made?
+not applicable: blocked before review because Tasks 2–6 have not been executed yet.
+
+## Is each scenario shown by evidence?
+not applicable: blocked before review because Tasks 2–6 have not been executed yet.
+
+## What could be improved
+none
+
+## Findings
+- [open] Tasks 2–6 have no evidence entries yet because `execute: delivered` was taken after Task 1 alone; return to `execute` to run Tasks 2–6 · evidence: `plans/normal-architect-ladder/ledger.md` (only task 1 evidence recorded on `2c4e8a0b9`) · touches: delivery
