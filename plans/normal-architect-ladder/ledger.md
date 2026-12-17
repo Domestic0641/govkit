@@ -311,3 +311,45 @@ meaning-unchanged: yes
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: normal-architect-ladder
+action: execute
+route: delivered
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: ed36b4279
+summary: Replaced the six-profile ladder with difficulty tiers and worker slots in model-roles.yaml, profiles.mjs, and models-core.mjs with passing unit and boundary tests.
+task: 1
+outcome: done
+worker: tasks-20261217032410 · gemini-4-hydrogen
+
+## Done
+- `govkit/config/model-roles.yaml`: replaced `profiles:` with `workers:` (`cheap-executor`, `executor`) and `tiers:` (`low`, `medium`, `high` each with `planner` and `reviewer`), and updated unrated role defaults to `low.planner`, `low.reviewer`, `low.planner`, and `executor` (leaving `live-check` unchanged).
+- `govkit/bin/lib/profiles.mjs`: defined `TIERS`, `TIER_ROLES`, `WORKERS`, `SLOTS`, `pickTier`, `pickSlot`, and `tierRank` (mapping openness and reach to `low`/`medium`/`high`, unrated to `low`, `planner`/`delivery-reviewer` to `<tier>.planner`, `plan-reviewer` to `<tier>.reviewer`, `worker` to `taskProfile` or `executor`), and removed `PROFILES` and `canTakeIn` within the 57-line limit.
+- `govkit/bin/lib/models-core.mjs`: added `slotsOf`, `mergeSlots`, and `resolveSlotsFrom` to validate and normalize `tiers:`/`workers:` (rejecting legacy `profiles:`), rewrote `placeSession` for direct single-slot comparison, updated `coversChoice` to use `tierRank`, and removed `intakeLine` within the 124-line limit.
+- `tests/govkit/models.test.mjs`: wrote red-first unit tests (observed failing before implementation, then passing after) covering all 9 rating cells, unrated `low` default, `tiers:`/`workers:` validation and legacy `profiles:` rejection, layer merging, direct single-slot `placeSession`, and `tierRank`-based `coversChoice`.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Observed: exited 0 with 10/10 tests passing (4 in `code-boundaries.test.mjs` and 6 in `models.test.mjs`).
+
+## Differs from the task
+- In `govkit/bin/lib/models-core.mjs`, `phaseOneRatingWords` inlined `FACTORS`, `RATINGS`, and `started?.phaseOneRatings ?? started?.firstLook` instead of importing `./plan.mjs` because `plan.mjs` still imports removed `PROFILES` until Task 3.
+- In `tests/govkit/models.test.mjs`, legacy tests importing `models.mjs`, `config.mjs`, and `launch.mjs` were replaced with pure unit tests on `profiles.mjs` and `models-core.mjs` because those callers are updated in Tasks 2–3.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
