@@ -479,7 +479,7 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     if (!NAME.test(fid)) { wrong(`"${fid}" is not a follow-up id`); continue; }
     const f = followUps.get(fid);
     if (!f) { wrong(`there is no follow-up "${fid}"`); continue; }
-    if (!answered && !(MOVES[f.status] ?? []).includes('taken')) wrong(`follow-up ${fid} is ${f.status || 'in no status'}; it can be taken up only from open or offered`);
+    if (!answered && f.status !== 'open' && f.status !== 'offered') wrong(`follow-up ${fid} is ${f.status || 'in no status'}; it can be taken up only from open or offered`);
   }
   return {rows: merge(rows, problems), notes: itemNotes(it.parsed, id)};
 }

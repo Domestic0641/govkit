@@ -350,9 +350,8 @@ test('merge refuses a self-merge, a target that is not open or offered, a source
   refused('missing', () => merge(ctx(repo), {ids: [dup], owner: 'yes'}), /--into <kept-id> is required/);
   refused('no-such-follow-up', () => merge(ctx(repo), {ids: [dup, 'nope'], into: kept, owner: 'yes'}), /there is no follow-up "nope"/);
   refused('bad-target', () => merge(ctx(repo), {ids: [kept], into: kept, owner: 'yes'}), /cannot be merged into itself/);
-  set(ctx(repo), {id: kept, status: 'open', owner: 'yes'});
-  set(ctx(repo), {id: kept, status: 'taken', item: 'alpha'});
-  refused('bad-target', () => merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'}), new RegExp(`follow-up ${kept} is taken; the one kept is open or offered`));
+  set(ctx(repo), {id: kept, status: 'dropped', owner: 'no, drop it'});
+  refused('bad-target', () => merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'}), new RegExp(`follow-up ${kept} is dropped`));
   assert.equal(git(repo, 'rev-parse', 'records').trim().length > 0, true);
   merge(ctx(repo), {ids: [last], into: third, owner: 'yes, keep the third'});
   refused('bad-move', () => merge(ctx(repo), {ids: [last], into: third, owner: 'again'}), /is merged; it can move to nothing, not to merged/);

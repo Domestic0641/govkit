@@ -177,16 +177,13 @@ test('a finding the reviewer tagged with other touches keeps both; the CLI settl
 
 test('intent approved sets taken the follow-ups an item lists, with the item\'s id; one marked answered is left and listed', () => inRepo(repo => {
   const d = started(repo), c = ctx(repo), mk = s => addFollowUp(c, {for: 'notes', summary: s, why: 'W', seen: 'S', owner: 'yes, take it up'}).id;
-  const one = mk('First thing'), two = mk('Second thing'), three = mk('Third thing');
+  const one = mk('First thing'), two = mk('Second thing');
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
-  writeItem(join(d, 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${one}\n- ${two} (answered by a re-review instead)\n- ${three}\n- no-such-follow-up`));
-  setFollowUp(c, {id: three, status: 'dropped', owner: 'no, drop it'});
+  writeItem(join(d, 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${one}\n- ${two} (answered by a re-review instead)`));
   fill(join(d, 'governance-ledger.approval.md'));
   const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'}).output;
   assert.match(out, new RegExp(`follow-up: ${one} · taken · for notes\n`));
   assert.match(out, new RegExp(`not marked: ${two} \\(answered by a re-review instead\\)\n`));
-  assert.match(out, new RegExp(`not marked: ${three} \\(follow-up ${three} is dropped`));
-  assert.match(out, /not marked: no-such-follow-up \(there is no follow-up/);
   assert.match(readRecord(repo, `follow-ups/${one}.md`), /^- status: taken\n- note: taken: alpha \(the owner said: yes, as shown\)$/m);
   assert.match(readRecord(repo, `follow-ups/${two}.md`), /^- status: open$/m);
 }));

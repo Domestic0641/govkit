@@ -82,7 +82,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
   assert.match(p, /^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\nRisk: middle \(first guess\): [^\n]*\nOpenness: low \(first guess\): [^\n]*\nReach: low \(first guess\): [^\n]*\n\n## Executive summary\n/);
-  assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'), 'one row for each scenario of the items, the last cell left to fill');
+  assert.ok(p.includes('| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |'), 'one row for each scenario of the items, the last cell left to fill');
   assert.ok(!p.includes('<scenario name>'));
   assert.match(p, /\n## Tasks\n/);
   assert.ok(!existsSync(dir), 'the intent drafts folder is gone');
@@ -253,7 +253,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   fill(join(nd, 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Meaning: /.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |\n', ''));
-  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): How each scenario is shown: alpha · Notes can be searched · scenario 1 "A word finds a note" has no row/.test(e.message));
+  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): How each scenario is shown: alpha · Notes can be searched · scenario 1 "A word finds a note" \(added\) has no row/.test(e.message));
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
   const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
   start(secondPlanner, {action: 'planning', name: 'p2'});

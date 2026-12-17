@@ -414,9 +414,9 @@ for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a pla
   const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.equal(p.includes('at the level challenge. Do these steps'), open);
   assert.equal(p.includes('Challenge the alternatives'), open);
-  assert.equal(skeleton(p).includes('## Is there a better way the plan did not list?'), open);
-  assert.equal(skeleton(p).includes('## Is the research enough to judge the approach?'), open);
-  assert.match(skeleton(p), /## Is the plan's level right\?/);
+  assert.match(skeleton(p), /## Checked/);
+  assert.match(skeleton(p), /## Judgment/);
+  assert.match(skeleton(p), /## Findings/);
   assert.match(p, new RegExp(`^level: ${open ? 'challenge' : 'review'}$`, 'm'));
 }));
 

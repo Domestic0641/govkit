@@ -445,7 +445,7 @@ test('Phase 1 records only actual take-ups', () => inRepo(repo => {
   assert.ok(!existsSync(join(repo, worktreeDir('p1'))));
 }));
 
-test('start planning labels an owner-raised open follow-up [owner] and keeps the newest first', () => inRepo(repo => {
+test('start planning labels an owner-raised open follow-up [owner] and ranks owner-raised first', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
   const ownerId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format', why: 'W', seen: 'S', owner: 'yes, keep it'}).id;
   const agentId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Zoom the note display', why: 'W', seen: 'S'}).id;
@@ -453,7 +453,7 @@ test('start planning labels an owner-raised open follow-up [owner] and keeps the
   const o = start(ctx(repo), {action: 'planning', name: 'p1', capability: 'notes'}).output;
   assert.match(o, new RegExp(`- ${ownerId} \\[owner\\] · for notes · Keep the note format`));
   assert.match(o, new RegExp(`- ${agentId} · for notes · Zoom the note display`));
-  assert.ok(o.indexOf(`- ${agentId} ·`) < o.indexOf(`- ${ownerId} [owner]`), 'the newest first, whatever raised it');
+  assert.ok(o.indexOf(`- ${ownerId} [owner]`) < o.indexOf(`- ${agentId} ·`), 'owner-raised first');
   assert.match(o, /Other open follow-ups: 0 — list them: govkit follow-up list --status open/);
   assert.match(o, /Other research entries: 0 — list them: govkit research list; show one: govkit research show <n>/);
 }));

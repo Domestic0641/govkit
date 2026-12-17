@@ -682,7 +682,7 @@ test('the raw item template parses without throwing and reports placeholders', (
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
   const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
-  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: <name>', 'Follow-ups taken up']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
