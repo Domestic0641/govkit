@@ -30,5 +30,5 @@ none
 - seen-in: researcher-profile
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: Yes
