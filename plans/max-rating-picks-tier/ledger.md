@@ -166,3 +166,87 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 4
+kind: delivery-review
+record: plan-ledger
+plan: max-rating-picks-tier
+action: delivery-review
+route: passed
+date: 2026-12-17
+session: 04abaa44-8f1e-4000-9628-f2f8fd09dbaa
+authority: none needed
+base: 4a965a3bf
+summary: Delivery passed: pickTier, unit/hand-packet tests, and docs match max(openness, reach) within item scope; task 2 proof flag is a benign observation-diff artifact.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 59.5 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 73 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 25.996542
+      type: 'test'
+      ...
+    1..73
+    # tests 73
+    # suites 0
+    # pass 73
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 59397.35529
+- task 2 · `git diff -- govkit/docs/action-command.md govkit/docs/ratings-policy.md` · exit 1 · 0 s
+    Exit: 1
+    Unrecognised output: the output is in neither supported reporter format (TAP or spec), so no failure inventory was made
+    Tail:
+      +- Whether high risk should ever raise a review slot above its difficulty tier,
+      +  and a measurement of these tier pairings by replaying finished plans and
+      +  deliveries across two slots: kept as follow-ups.
+      +- Automatic cross-provider strength ranking (session checks compare directly
+      +  against the called-for slot's provider, model and effort).
+      +- A separate writer for what is wanted, slots for work a person reads or uses,
+      +  and custom tiers or slots added by a project.
+      +- Wanted items folded into the plan as its first section.
+      +- This project's own list of files safe to edit in place. The kit's
+      +  documents are in `govkit/docs/`, which the default list does not cover.
+      +- A yes for particular risky actions (deleting, publishing, writing into
+      +  another project), and work whose result a person reads or uses.
+
+## Mechanical check
+- Size: 5 files changed, +24 -25 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 67.5 s
+    Time: 67.5 s in the run, against 90 s at growing; 663 tests
+    Test files over 30 s: none
+- Proof lines: task 1 7b3d0cc2098d; task 2 7783c5685b91
+- Inputs: version 1 · project 8ef539e95a83b09d3873b63a9f24dd43dd46688387c31e8577ea989edb29dea8 · proof 1 949eea1cd034da333a513841a81c70202e94c43883b03ca0612fcbdc04194b95 · proof 2 552e3012d0916f65ad49e81b9611883524c3deaa8b8d7a4bbbed8e689aa3c1d8
+- Verdicts: project passed; task 1 passed; task 2 failed
+- Checked on: code a1be3812747219f88c72cd23f9b4e44b282276e6 · default branch 975a5d8b96c1b6211f2a29f422428960dcc87b97 · project check passed
+flags: proof failed, task 2
+
+## Checked
+- Commit `4a965a3bf` (diff range `34f1ea1f2..4a965a3bf`, including execution commit `02696e2ea` and merge of `main` `975a5d8b9`).
+- Sources: item `max-rating-picks-tier`, `capabilities/model-selection.md` requirements (R2 scenarios 1–16), plan `max-rating-picks-tier`, evidence entries 2 and 3, mechanical check output, and `git diff 34f1ea1f2..4a965a3bf` across `govkit/bin/lib/profiles.mjs`, `govkit/docs/action-command.md`, `govkit/docs/ratings-policy.md`, `tests/govkit/models.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, and `tests/govkit/code-boundaries.test.mjs`.
+
+## Judgment
+Verdict: **passed**.
+
+- **Item and plan scope (simple work):** All changes stay strictly within what item `max-rating-picks-tier` specifies and clear of everything under "Not included" (no host/project config changes, `risk` remains excluded from tier selection, worker profiles and task `Profile:` overrides are untouched). `tests/govkit/code-boundaries.test.mjs` in the range diff stat came from merging `main` (`975a5d8b9`), not from unplanned branch edits.
+- **Approvals:** Plan, tasks, and evidence all record `none` for actions needing a yes; no always-ask actions were taken.
+- **Code design standard:** `pickTier` remains a single-owner pure function in `govkit/bin/lib/profiles.mjs` with no duplicated boundaries, I/O, or test-only hooks.
+- **Proofs and documents:**
+  - Task 1: `pickTier(ratings)` implements `max(openness, reach)` with unrated defaulting to `low` and `risk` ignored; all 9 `(openness, reach)` combinations in `tests/govkit/models.test.mjs` and the `openness: 'high', reach: 'low'` hand-packet assertion in `tests/govkit-slow/hand-packets.test.mjs` are updated and pass (73/73 in mechanical check).
+  - Task 2: `govkit/docs/action-command.md` and `govkit/docs/ratings-policy.md` (both the tier matrix and `Choice:` bullet) accurately describe `max(openness, reach)` with no leftover old-formula wording. The mechanical check flagged `proof failed, task 2` because it executed the backticked `git diff` command from an observation-only task's `Proof:` line; direct inspection of `git diff 34f1ea1f2..4a965a3bf` confirms the docs are complete and accurate.
+- **Criteria:**
+  - Changed scenario 5 (`The planner`): met by `govkit/bin/lib/profiles.mjs` and verified by the 73-test run of `tests/govkit/models.test.mjs` and `tests/govkit-slow/hand-packets.test.mjs`.
+  - Unchanged scenarios 1–4 and 6–16: unaffected by the tier-mapping change and verified by the 663-test project check passing in 67.5 s alongside the 73-test task 1 proof.
+
+## Findings
+- [note] Mechanical check flagged `proof failed, task 2` because task 2 (`Verify: observation`) put a backticked `git diff` command in `Proof:`, which `deliver-check` executed and could not parse as TAP/spec; direct diff inspection confirms both doc files meet task 2.
