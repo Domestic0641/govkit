@@ -449,7 +449,7 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     const ph = placeholderIn(dropInstructionLines(text), templatePlaceholders(ctx.kitRoot, 'capability'));
     if (ph) problems.push({name: 'Purpose', what: `a placeholder is still in the text: ${ph}`, section: 'Purpose'});
     if (!footEntry(text)) problems.push({name: '(the draft)', what: 'it needs a "## Record" foot of "- key: value" lines', unnamed: true});
-    return {rows: merge(rows, problems), notes: tasksStage ? planWarnings(plan) : []};
+    return {rows: merge(rows, problems)};
   }
   const it = readItem(text);
   if (!it) return {rows: [{name: '(the draft)', status: 'wrong: it must be a title, the sections, then a "## Record" foot of "- key: value" lines', unnamed: true}]};

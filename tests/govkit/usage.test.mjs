@@ -75,7 +75,7 @@ process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); pro
 `;
 const used = (model, i, o, c) => ({out: {Status: 'idle', Model: model, LastUsage: {InputTokens: i, OutputTokens: o, CachedTokens: c}}});
 const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
-  'provider models pi': {out: ['claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5']}, run: {out: {id: 'a1'}},
+  'provider models pi': {out: ['claude-bridge/claude-haiku-5-5', 'claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5']}, run: {out: {id: 'a1'}},
   'inspect me': used('claude-bridge/claude-opus-5-5', 100, 10, 1000), 'inspect a1': used('claude-bridge/claude-sonnet-5-5', 50, 5, 500)};
 function fake(primary) {
   const dir = tmp('kit-fake-paseo-'), cli = join(dir, 'paseo');

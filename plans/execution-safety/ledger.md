@@ -1111,3 +1111,42 @@ Verdict: **findings** (cannot pass while the project check fails on 4 tests).
 - [corrected] `govkit/bin/lib/record-cmd.mjs:452` in `analyseItem` returns `notes: tasksStage ? planWarnings(plan) : []` where `tasksStage` and `plan` are undefined, causing `ReferenceError: tasksStage is not defined` in `tests/govkit/check-route.test.mjs:50` (remove `notes` from `analyseItem`; `analysePlan` at line 560 already returns it) · evidence: mechanical check failure at `tests/govkit/check-route.test.mjs:50` and `git diff 56e413e9a..4c9e55e44 -- govkit/bin/lib/record-cmd.mjs` · touches: delivery · why: Added Task 12.1 to remove stray notes line from analyseItem in record-cmd.mjs.
 - [corrected] Seven modified JS files exceed their ratcheted line limits in `tests/govkit/code-limits.txt` (`action.mjs` +9, `hand.mjs` +43, `launch.mjs` +27, `loop.mjs` +2, `models-core.mjs` +23, `plan-state.mjs` +1, `plan.mjs` +30), failing `tests/govkit/code-boundaries.test.mjs:129` (either trim/extract or update `tests/govkit/code-limits.txt` per code-design standard) · evidence: mechanical check failure at `tests/govkit/code-boundaries.test.mjs:129` and line counts vs `tests/govkit/code-limits.txt` · touches: tasks · why: Added Task 12.2 to update ratcheted line limits in tests/govkit/code-limits.txt for the 7 modified JS files.
 - [corrected] `tests/govkit/usage.test.mjs:139,158` fails with `no-such-model` for `claude-bridge/claude-haiku-5-5` because its fake launcher fixture was not updated for the `executor` profile rename · evidence: mechanical check failures at `tests/govkit/usage.test.mjs:139` and `:158` · touches: tasks · why: Added Task 12.3 to update the fake launcher fixture in tests/govkit/usage.test.mjs for the executor profile rename.
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: execution-safety
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 233d15038
+summary: Fixed analyseItem stray notes in record-cmd.mjs, updated ratcheted line limits in code-limits.txt, and added claude-haiku-5-5 to fake provider models in usage.test.mjs.
+task: 12
+outcome: done
+worker: tasks-20261217133805 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/record-cmd.mjs`: removed stray `notes: tasksStage ? planWarnings(plan) : []` from `analyseItem` return object (line 452).
+- `tests/govkit/code-limits.txt`: updated ratcheted line limits for `action.mjs` (1788), `hand.mjs` (1379), `launch.mjs` (581), `loop.mjs` (249), `models-core.mjs` (147), `plan-state.mjs` (409), and `plan.mjs` (1475).
+- `tests/govkit/usage.test.mjs`: added `claude-bridge/claude-haiku-5-5` to `BASE['provider models pi'].out` in the fake paseo fixture (line 78).
+
+## Proof observed
+- Command: node --test tests/govkit/check-route.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit/usage.test.mjs
+- Expected: passes with 0 failures.
+Observed: 27 tests passed, 0 failed (duration 10895.5ms, exit code 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
