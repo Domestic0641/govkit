@@ -979,3 +979,306 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 20
+kind: delivery-review
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: 77c4794e-dea5-45b2-89a8-b09db9550c4d
+authority: none needed
+base: ebd45f249
+summary: All 11 task proofs pass and no unplanned files changed, but the project check fails with 11 failures (1 production bug rejecting offered follow-up take-ups, 9 stale/broken tests across 7 files, and 11 JS modules over ratcheted line limits).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` · exit 0 · 1.4 s · expected exit 0
+    # Subtest: Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+    ok 1 - Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+      ---
+      duration_ms: 1084.283928
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1348.518892
+- task 2 · `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` · exit 0 · 1.3 s · expected exit 0
+    # Subtest: Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+    ok 1 - Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+      ---
+      duration_ms: 1020.253729
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1287.154307
+- task 3 · `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s · expected exit 0
+    # Subtest: limit: the kit's text matches its list of limits
+    ok 1 - limit: the kit's text matches its list of limits
+      ---
+      duration_ms: 65.051885
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 159.373895
+- task 4 · `node --test --test-name-pattern="Phase 1 records only actual take-ups" tests/govkit/action-intent.test.mjs` · exit 0 · 1.5 s · expected exit 0
+    # Subtest: Phase 1 records only actual take-ups
+    ok 1 - Phase 1 records only actual take-ups
+      ---
+      duration_ms: 1297.772606
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1495.426237
+- task 5 · `node --test --test-name-pattern="taken target or incomplete worker follow-up" tests/govkit/follow-up.test.mjs` · exit 0 · 1 s
+    # Subtest: taken target or incomplete worker follow-up: worker filing refuses missing or blank why and seen, reports each and files valid siblings
+    ok 2 - taken target or incomplete worker follow-up: worker filing refuses missing or blank why and seen, reports each and files valid siblings
+      ---
+      duration_ms: 250.349805
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 975.613398
+- task 6 · `node --test --test-name-pattern="slim item preserves the decision" tests/govkit/check-route.test.mjs` · exit 0 · 0.8 s · expected exit 0
+    # Subtest: slim item preserves the decision: a new item needs no retired headings, scope and outcomes survive, and only the scenario delta is asked and recorded
+    ok 1 - slim item preserves the decision: a new item needs no retired headings, scope and outcomes survive, and only the scenario delta is asked and recorded
+      ---
+      duration_ms: 520.872085
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 731.569547
+- task 7 · `node --test --test-name-pattern="authored scenario coverage" tests/govkit/record.test.mjs` · exit 0 · 1.4 s · expected exit 0
+    # Subtest: authored scenario coverage: delta rows pass, full legacy rows stay valid, lost changed or removed rows and a missing baseline fail
+    ok 1 - authored scenario coverage: delta rows pass, full legacy rows stay valid, lost changed or removed rows and a missing baseline fail
+      ---
+      duration_ms: 1181.316553
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1371.29318
+- task 8 · `node --test --test-name-pattern="completion keeps unchanged and removed scenarios" tests/govkit/complete-merge.test.mjs` · exit 0 · 7.4 s · expected exit 0
+    # Subtest: completion keeps unchanged and removed scenarios
+    ok 1 - completion keeps unchanged and removed scenarios
+      ---
+      duration_ms: 7164.959754
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7375.733457
+- task 9 · `node --test --test-name-pattern="exception-only review records" tests/govkit/records.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    # Subtest: exception-only review records: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not
+    ok 1 - exception-only review records: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not
+      ---
+      duration_ms: 170.96516
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 279.186367
+- task 10 · `node --test --test-name-pattern="review keeps evidence and offers once" tests/govkit/hand-packets.test.mjs` · exit 0 · 4.2 s · expected exit 0
+    # Subtest: review keeps evidence and offers once
+    ok 1 - review keeps evidence and offers once
+      ---
+      duration_ms: 3954.489768
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4145.868163
+- task 11 · `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s · expected exit 0
+    # Subtest: limit: the kit's text matches its list of limits
+    ok 1 - limit: the kit's text matches its list of limits
+      ---
+      duration_ms: 64.828004
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 160.593661
+
+## Mechanical check
+- Size: 36 files changed, +1105 -704 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 6 (entry 11): No; added explicit absence assertions in `action-intent.test.mjs` where no existing assertion required the retired headings.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 327.1 s
+    Exit: 1
+    Complete failure inventory (spec): 11 failing tests
+    - intent approved sets taken the follow-ups an item lists, with the item's id; one marked answered is left and listed · tests/govkit/action-corrections.test.mjs:178
+      Refusal: record-incomplete (retry-safe): a record is incomplete.
+      item.alpha.md: incomplete: 1 section
+      Follow-ups taken up: wrong: follow-up third-thing-20261217 is dropped; it can be taken up only from open or offered; there is no follow-up "no-such-follow-up"
+    - intent approved: the owner's yes covers an offered follow-up the item takes up; it is marked taken with their words · tests/govkit/action-corrections.test.mjs:194
+      Refusal: record-incomplete (retry-safe): a record is incomplete.
+      item.alpha.md: incomplete: 1 section
+      Follow-ups taken up: wrong: follow-up offered-thing-20261217 is offered; it can be taken up only from open or offered
+    - start planning labels an owner-raised open follow-up [owner] and keeps the newest first · tests/govkit/action-intent.test.mjs:448
+      AssertionError [ERR_ASSERTION]: the newest first, whatever raised it
+      at file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/action-intent.test.mjs:456:10
+      at inRepo (file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/fixtures.mjs:64:109)
+    - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files · tests/govkit/code-boundaries.test.mjs:129
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      + [
+    - packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research · tests/govkit/delivery-gates.test.mjs:107
+      AssertionError [ERR_ASSERTION]: the bounded packet still carries the cited research
+      + actual - expected
+      + [
+    - merge refuses a self-merge, a target that is not open or offered, a source that cannot move, and no owner · tests/govkit/follow-up.test.mjs:346
+      AssertionError [ERR_ASSERTION]: Missing expected exception: expected bad-target
+      at refused (file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/follow-up.test.mjs:24:42)
+      at file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/follow-up.test.mjs:355:3
+    - E a plan with openness middle is reviewed at the level challenge: the packet and the entry ask about the research and a better way · tests/govkit/hand-packets.test.mjs:411
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+      false !== true
+      at file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/hand-packets.test.mjs:417:10
+    - E a plan with openness low is reviewed at the level review: the packet and the entry do not · tests/govkit/hand-packets.test.mjs:411
+      AssertionError [ERR_ASSERTION]: The input did not match the regular expression /## Is the plan's level right\?/. Input:
+      'entry: ?\n' +
+      'kind: plan-review\n' +
+    - open one wanted item: the branch, the worktree, the plan with its Items line, the drafts moved, the items recorded · tests/govkit/open.test.mjs:72
+      AssertionError [ERR_ASSERTION]: one row for each scenario of the items, the last cell left to fill
+      at file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/open.test.mjs:85:10
+      at inRepo (file:///tmp/govkit-snapshot-IDgvWt/tests/govkit/fixtures.mjs:64:109)
+    - plan written: the plan keeps the items it was opened for; its check; an item another plan holds is not ready · tests/govkit/open.test.mjs:244
+      AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+      Caught error:
+      Refusal: plan-invalid (retry-safe): How each scenario is shown: alpha · Notes can be searched · scenario 1 "A word finds a note" (added) has no row. Nothing was committed.
+    - the raw item template parses without throwing and reports placeholders · tests/govkit/plan.test.mjs:681
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      + [
+- Proof lines: task 1 f2b658a8e727; task 2 701df55ee953; task 3 05cdb3703108; task 4 a76567919304; task 5 609ca7ce232c; task 6 91403bf57ad0; task 7 94f706ac4c53; task 8 324592137e29; task 9 f07366ee3cf6; task 10 4dab6a507190; task 11 b6bc012cc168
+- Inputs: version 1 · project c89322a1576ff3a66711435bb82fa1287751cc1f47c76b2c2cb19f8b0a568998 · proof 1 1bbe77454b140618329d5e3d87772ce495b5835bd2f35f3485683f88db3d9466 · proof 2 b185a5b1fe9f70302cccf763bf57d54ac7b19cda52044b86f7c796ee0d74f0f2 · proof 3 f13de7b5adc473b4069700b0580c705c24b39eb3d7627157bb801489367baefd · proof 4 672b2319f6c47a1214ae887100b290d45db6596c7293f4d395c1c71c47ec42db · proof 5 9d2b24a00b10f0ea159d0c7f87d97642b805e48e6a4b20afb5bf096e112c4036 · proof 6 15f6917b551ac018a87aa12ae607268b585777200cdc8c38b3262686d3649f34 · proof 7 c2537b58710d77259042c1f4243bbef845fdbee483b6dd91aff9ccf90cea7d86 · proof 8 7950b61881fa40f02ea8c14bee1af960167292927fd6e30a0f6c7fc2a034497b · proof 9 1e1e0f7cdaa95b64bce46aace1fe29d9c73a8ab627112656f6d2c863fb72c448 · proof 10 c4601cc138ee26516895ea7732e0bb67b9865de20531175f5550cc9b2b95553d · proof 11 ab02bffd62e2cd7a14a7cd75559236accca9c2354ab2af7c20e4e3b785f69d6d
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed
+- Checked on: code 0c7d0c46b80d55dfc7c3871cb4171a86d560efbb · default branch 667875bca147a139740995dc13b77d2d3d1a8933 · project check failed
+flags: differs from the task, task 6; project check failed
+
+## What was read and what the check flagged?
+Read the full delivery-review packet (parts 1–9: capability purposes, item `slim-ceremony-and-triage`, current requirements for `planning`, `owner-approvals`, `review`, and `kit-text`, research #317 and #318, the plan, evidence entries 6–19, the mechanical check, changed files, and diff stat), the git diff across `f20c55280..ebd45f249` for all changed code, kit-text, doc, and test files, and the failing tests plus `tests/govkit/code-limits.txt`. Ran no tests.
+
+The mechanical check flagged:
+- `differs from the task, task 6`: entry 11 noted adding explicit absence assertions in `tests/govkit/action-intent.test.mjs` (benign, inside Task 6's `Write:` scope).
+- `project check failed` (exit 1, 327.1 s): 11 failing tests across 8 files — 1 production bug in `record-cmd.mjs`, 5 broken/stale tests inside existing task write scopes, 3 stale tests in 2 files outside task write scopes (`delivery-gates.test.mjs`, `open.test.mjs`), and 1 structural failure (`code-boundaries.test.mjs:129`) where 11 JS modules exceed their ratcheted line limits in `tests/govkit/code-limits.txt`.
+
+## Is each task delivered as planned?
+All 11 individual task proofs passed in the mechanical check, but the full project check exposes defects in the delivery and task scopes:
+- Task 1 (entry 6, refreshed entry 18): proof passed. Scoped discovery, pre-scoped modes, omitted-open count, and `start-limits.txt` lowering are in place. However, `tests/govkit/action-corrections.test.mjs:178` (in scope) fails after Task 4 tightened take-up validation, and `follow-up-core.mjs`, `inputs.mjs`, `start-inputs.mjs`, and `action.mjs` exceed `tests/govkit/code-limits.txt`.
+- Task 2 (entry 7): proof passed. `shortlist` in `follow-up-core.mjs` implements the 8-match cap and owner/path/terms/capability/date/ID order; `follow-up-core.mjs` exceeds its line limit (160 > 92).
+- Task 3 (entry 8): proof passed. All 9 kit-text and documentation files match the approved `Kit text proof` rows; 15 lines in `govkit/text-limits.txt` and 3 lines in `govkit/start-limits.txt` were lowered with 0 raises, additions, or removals.
+- Task 4 (entry 9): proof passed, **but contains a production bug**: `analyseItem` in `govkit/bin/lib/record-cmd.mjs` checks `!(MOVES[f.status] ?? []).includes('taken')`. Because `MOVES.offered` in `follow-up-core.mjs` is `['open', 'dropped', 'done', 'merged']` (omitting `'taken'`), `record-cmd.mjs` refuses an `offered` follow-up with the contradictory error `follow-up <id> is offered; it can be taken up only from open or offered` (failing `tests/govkit/action-corrections.test.mjs:194`). Also `tests/govkit/action-intent.test.mjs:448` still asserts newest-first over owner-first.
+- Task 5 (entry 10): proof passed. `follow-up.mjs` refuses blank/missing `why`/`seen` on worker improvements and allows `taken` as a merge target. However, the existing test `tests/govkit/follow-up.test.mjs:346` (line 355, in Task 5's write scope) was not updated and still asserts that merging into a `taken` target is refused (`bad-target`).
+- Task 6 (entry 11): proof passed. Slim item validation, ask composition, and pure `scenarioDiff`/`requirementDelta` work as planned. However, `tests/govkit/plan.test.mjs:681` (line 685, in Task 6's write scope) fails because Task 6 changed the expected section name to `'Capability: notes'` instead of `'Capability: <name>'` (which `govkit/records/items.md` contains).
+- Task 7 (entry 12): proof passed. Baseline-backed `criteriaOf`, delta-only plan seeding/validation, and full criteria locators work as planned. However, `tests/govkit/open.test.mjs:72` (line 85) and `:244` (line 256) (outside all task write scopes) fail because they assert the old scenario table layout without the criteria locator and the old refusal wording without ` (added)`.
+- Task 8 (entry 13): proof passed. `complete-core.mjs` and `complete.mjs` enumerate full criteria (including unchanged, changed with original `was` text, and removed WHEN/THEN text) for both owner-facing and simple no-table completion paths. Both modules exceed `tests/govkit/code-limits.txt`.
+- Task 9 (entry 14): proof passed. `records-core.mjs` and `record-cmd.mjs` validate exception-only review forms, reject missing/placeholder verdicts before `### Improvements`, and retain nonterminal mechanical check rejection. Both modules exceed `tests/govkit/code-limits.txt`.
+- Task 10 (entry 15): proof passed. `hand.mjs` gives fresh plan reviews full cited research once, gives delivery/re-reviews stable `records:research.md` locators and `Complete review criteria`, and `follow-up-core.mjs` parses `### Improvements` inside `## Judgment` once. However, `tests/govkit/hand-packets.test.mjs:411` (2 tests, in Task 10's write scope) still assert retired essay headings, and `tests/govkit/delivery-gates.test.mjs:107` (outside task write scopes) still asserts full cited research text inside a repeat delivery packet.
+- Task 11 (entry 19): proof passed (`text-limits.test.mjs`) and cumulative limit diff against `main` (`667875bca`) has 0 raises, additions, or removals. Live rehearsal in `/tmp/govkit-live-proj` ran 5 `pi` sessions with owner-approved `deepseek/deepseek-flash:low` (2 uncounted setup-fault runs + 3 of 3 counted runs passing: intake with actual take-up only, fresh plan review in short form, and delivery review catching both deliberate exceptions as `[open]` findings), all within the 5-session and 8-minute caps.
+
+## Did anything unplanned change?
+No. All 36 changed source/test/doc files fall inside the tasks' `Write:` lists (plus `plans/slim-ceremony-and-triage/plan.md` and `ledger.md`). Conversely, three files that needed updates to keep the suite green (`tests/govkit/code-limits.txt`, `tests/govkit/delivery-gates.test.mjs`, and `tests/govkit/open.test.mjs`) were omitted from all task `Write:` lists.
+
+## Was every action taken covered by an approval?
+Compared all evidence entries (entries 6–19, `Actions that needed a yes`: `none`) against all tasks' `Actions: none` lines, the plan's `Actions that need a yes` (`none`), and the owner's recorded approval for Task 11's live rehearsal runner (`"Run the live test with deepseek flash low on pi"`, entry 16 / Task 11.1). No uncovered restricted action was taken.
+
+## Were the planned tests and documents made?
+- Planned tests: All 9 planned regressions (`start-inputs.test.mjs` Tasks 1–2, `action-intent.test.mjs` Task 4, `follow-up.test.mjs` Task 5, `check-route.test.mjs` Task 6, `record.test.mjs` Task 7, `complete-merge.test.mjs` Task 8, `records.test.mjs` Task 9, `hand-packets.test.mjs` Task 10) were written, verified red before the fix, and passed in the mechanical check. New tests follow the testing standard (no cross-test imports, no prose snapshots, deterministic fixtures).
+- Planned documents and kit text: All 9 planned card, rule, record template, and documentation edits (`govkit/cards/planning.md`, `plan-review.md`, `delivery-review.md`; `govkit/rules/follow-ups.md`; `govkit/records/governance-ledger.md`, `items.md`, `plan.md`, `plan-ledger.md`; `govkit/docs/what-every-record-asks.md`) match the plan's `Kit text proof` rows and Documentation section, link to authoritative templates instead of duplicating them, and lowered exact byte limits with zero growth (serving kit-text R1–R3).
+- Code-design standard: Pure-core zero-I/O closure, no cross-test imports, and library acyclicity all passed in `code-boundaries.test.mjs`. However, rule 5 (ratcheted file-size limits) failed in `code-boundaries.test.mjs:129` across 11 JS modules (`action.mjs` 1780/1774, `complete-core.mjs` 224/201, `complete.mjs` 555/554, `follow-up-core.mjs` 160/92, `follow-up.mjs` 236/234, `hand.mjs` 1336/1330, `inputs.mjs` 398/350, `plan.mjs` 1445/1340, `record-cmd.mjs` 647/634, `records-core.mjs` 322/303, `start-inputs.mjs` 211/209).
+
+## Is each scenario shown by evidence?
+All added and changed scenarios are covered by passing task proofs and the live rehearsal except for the failing project-check cases noted in Findings (specifically, taking up an `offered` follow-up at `intent approved` is currently broken by the `record-cmd.mjs` bug, and the full suite is red).
+- `planning` R5 (`Every opportunity to improve is offered as a follow-up`): `A worker's follow-up omits why or what was seen` and `A follow-up is merged into another` (taken target) proven by Task 5 (`follow-up.test.mjs`); `An ad-hoc request is planned` and `Pre-scoped work is planned` proven by Tasks 1–2 (`start-inputs.test.mjs`) and Task 11 live intake; `A follow-up is taken up` proven for `open` by Task 4 (`action-intent.test.mjs`) but broken for `offered` by Finding 1; `The agent is asked` proven by Task 10 (`hand-packets.test.mjs`); unchanged scenarios (`Something is noticed`, `The owner decides`) retained by existing `follow-up.test.mjs` coverage.
+- `owner-approvals` R1 (`An approval is a plain summary`) and R3 (`The minimum is shown before the approval`): `Simple work to approve`, `A meaning to approve`, and unchanged scenarios proven by Tasks 4, 6, 7, 8 (`action-intent.test.mjs`, `check-route.test.mjs`, `record.test.mjs`, `complete-merge.test.mjs`).
+  - `owner`-confirmed (`An approval is a plain summary · An intent to approve`): To check: run `bin/govkit route planning <name> "intent approved" --check` on a drafted item that takes up a follow-up and confirm the printed ask omits `Contributes to`, `Why this is the least`, and `Follow-ups read`, names only the item's taken-up follow-ups, and still shows scope, `Not included`, ratings, and what a yes does.
+  - `owner`-confirmed (`The minimum is shown before the approval · An intent or meaning put to the owner`): To check: inspect the composed intent ask and plan meaning ask (via `--check`) and confirm intent shows `Not included` and meaning shows both `Simpler alternatives considered` and `Not included`, without a `Why this is the least` essay on items.
+- `review` R2 (`A plan beyond the simple path is reviewed by a fresh reviewer`) and R4 (`The delivery passes only after mechanical checks and review against the plan`): exception-only `Checked`/`Judgment`/`Findings` templates, preserved mechanical checks, research locators, and unchanged/derived criteria coverage proven by Tasks 3, 7, 8, 9, 10 (`text-limits.test.mjs`, `record.test.mjs`, `complete-merge.test.mjs`, `records.test.mjs`, `hand-packets.test.mjs`) and Task 11 live plan/delivery reviews.
+  - `owner`-confirmed (`The delivery passes only after mechanical checks and review against the plan · What the review judges`): To check: inspect a new delivery-review entry (for example from the Task 11 live rehearsal or the next change after merge) and confirm it uses only `Checked`, `Judgment`, and `Findings` alongside the command-written `Proofs run` and `Mechanical check`, stating the verdict concisely and detailing exceptions only.
+- `kit-text` R5 (`An action is shown only what its stage needs`): `Other open follow-ups` proven by Tasks 1–2 (`start-inputs.test.mjs`); `Research of other work` and `An input the stage does not read` retained by existing `start-inputs.test.mjs` tests.
+
+## What could be improved
+none
+
+## Findings
+- [open] `analyseItem` in `govkit/bin/lib/record-cmd.mjs` rejects `offered` follow-ups listed in `Follow-ups taken up` because it checks `(MOVES[f.status] ?? []).includes('taken')` while `MOVES.offered` omits `'taken'`, contradicting both its own error message and `action.mjs`'s owner-approved take-up transition. · evidence: project check failure `tests/govkit/action-corrections.test.mjs:194` (`Follow-ups taken up: wrong: follow-up offered-thing-20261217 is offered; it can be taken up only from open or offered`) and `govkit/bin/lib/follow-up-core.mjs` line 9 (`MOVES.offered`) · touches: delivery
+- [open] Six existing tests inside current task write scopes were not updated (or were mistyped) for the new contracts and fail in the project check: `tests/govkit/action-intent.test.mjs:448` (still asserts newest-first over owner-first), `tests/govkit/action-corrections.test.mjs:178` (still expects invalid/dropped take-up IDs to pass submission), `tests/govkit/follow-up.test.mjs:346` line 355 (still asserts merging into a `taken` target is refused), `tests/govkit/hand-packets.test.mjs:411` (2 tests for openness `middle`/`low` still assert retired `plan-review` essay headings), and `tests/govkit/plan.test.mjs:681` line 685 (asserts `'Capability: notes'` instead of `'Capability: <name>'` from `govkit/records/items.md`). · evidence: project check failure inventory in `## Mechanical check` and inspected test files · touches: delivery
+- [open] Three existing tests in two files outside all task `Write:` lists fail against the new contracts: `tests/govkit/delivery-gates.test.mjs:107` (asserts full cited research text in a repeat delivery packet instead of Task 10's stable `records:research.md` locator) and `tests/govkit/open.test.mjs:72` line 85 / `:244` line 256 (assert pre-Task-7 scenario table layout without the criteria locator and refusal wording without ` (added)`). · evidence: project check failure inventory in `## Mechanical check` and plan `## Tasks` write lists · touches: tasks
+- [open] Eleven modified JS modules exceed their ratcheted line limits in `tests/govkit/code-limits.txt` (`action.mjs` 1780 > 1774, `complete-core.mjs` 224 > 201, `complete.mjs` 555 > 554, `follow-up-core.mjs` 160 > 92, `follow-up.mjs` 236 > 234, `hand.mjs` 1336 > 1330, `inputs.mjs` 398 > 350, `plan.mjs` 1445 > 1340, `record-cmd.mjs` 647 > 634, `records-core.mjs` 322 > 303, `start-inputs.mjs` 211 > 209), and `tests/govkit/code-limits.txt` is not in any task's `Write:` list; settle by trimming modules back under their limits or updating `code-limits.txt` in an amended task. · evidence: project check failure `tests/govkit/code-boundaries.test.mjs:129` and line count check against `tests/govkit/code-limits.txt` · touches: tasks
