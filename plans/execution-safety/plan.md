@@ -28,7 +28,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 - `govkit/bin/lib/loop.mjs`: update profile list to `['executor', 'strong-executor']` and wire no-return vs transient error classification · used by: `action.mjs`
 - `govkit/bin/lib/loop-host.mjs`: coordinate host stop with active worker confirmation so `loop stop` does not report cleanly stopped while a worker is unresolved · used by: `action.mjs`, `hand.mjs`
 - `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `AGENTS.md`: tighten guidance for `executor` default, `strong-executor` justification, design-before-slicing (all three paths), bounded tasks, and plan template with zero byte-limit growth · used by: `render.mjs`, `text-limits.mjs`
-- `tests/govkit/models.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/open.test.mjs`: add and update focused unit and slow-lane tests for the new contracts and profile rename · used by: `node --test`
+- `tests/govkit/models.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/code-limits.txt`, `tests/govkit/usage.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/open.test.mjs`: add and update focused unit and slow-lane tests for the new contracts and profile rename · used by: `node --test`
 - Evidence read: item `execution-cost-guard` (`1b9d17d26`), follow-ups `narrow-dispatch-safeguards-before-the-pr-20261217` and `verify-worker-cancellation-separately-fr-20261217`, prior research `#322`, `#327`, `#355`, and fresh HEAD (`1b9d17d26`) research reports `#362` and `#363`.
 
 ## Actions that need a yes
@@ -276,4 +276,16 @@ Actions: none
 - 11.3 `tests/govkit-slow/deliver.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
 - 11.4 `tests/govkit-slow/action-corrections.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
 Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/action-corrections.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 12. Fix delivery-review findings in record-cmd, code-limits, and usage.test.mjs
+Realizes: Worker launches enforce the approved ceiling and scoped exceptions; Cancellation accounts for active workers
+Write: `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/code-limits.txt`, `tests/govkit/usage.test.mjs`
+Read: `tests/govkit/check-route.test.mjs`, `tests/govkit/code-boundaries.test.mjs`
+Verify: command
+Actions: none
+- 12.1 `govkit/bin/lib/record-cmd.mjs`: remove stray `notes: tasksStage ? planWarnings(plan) : []` from `analyseItem` (line 452; `analysePlan` at line 560 already returns it).
+- 12.2 `tests/govkit/code-limits.txt`: update the ratcheted line limits for the 7 modified JS files (`action.mjs`, `hand.mjs`, `launch.mjs`, `loop.mjs`, `models-core.mjs`, `plan-state.mjs`, `plan.mjs`) to their exact new line counts.
+- 12.3 `tests/govkit/usage.test.mjs`: update the fake launcher fixture for the `executor` profile rename (`claude-bridge/claude-haiku-5-5`) so lines 139 and 158 pass.
+Proof: `node --test tests/govkit/check-route.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit/usage.test.mjs` passes with 0 failures.
 Where: a worker
