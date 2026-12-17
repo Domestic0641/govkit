@@ -4,9 +4,9 @@ import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, ratingWords} from './profiles.mjs';
 import {FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 
-// The profile one automatic step above a failed eligible attempt in the loop: the cheap executor is escalated once to the standard executor,
-// and nothing escalates past `executor`, so null for every other slot (plan mechanical-execution-loop, "Escalation"; docs/hand-over.md).
-export function escalateProfile(profile) { return profile === 'cheap-executor' ? 'executor' : null; }
+// The profile one automatic step above a failed eligible attempt in the loop: the executor is escalated once to strong-executor,
+// and nothing escalates past `strong-executor`, so null for every other slot (plan mechanical-execution-loop, "Escalation"; docs/hand-over.md).
+export function escalateProfile(profile) { return profile === 'executor' ? 'strong-executor' : null; }
 export const LEVELS = ['kit', 'host', 'project', 'change', 'hand-over'];
 export const UNIT_WORKFLOW = {planning: 'planner', research: 'worker', tasks: 'worker', 'plan-review': 'stage-1-plan-review', 'delivery-review': 'stage-1-change-review'};
 
@@ -54,9 +54,18 @@ export function slotsOf(block, where, {all = false, only = false} = {}) {
   }
   if (block.workers !== undefined) {
     if (!isMap(block.workers)) throw new Error(`${where}: workers is not a mapping`);
-    for (const [name, v] of Object.entries(block.workers)) {
-      if (!WORKERS.includes(name)) throw new Error(`${where}: workers.${name} is not a worker; the workers are ${WORKERS.join(', ')}`);
-      out[name] = choice(v, `${where}: workers.${name}`);
+    for (const name of Object.keys(block.workers)) {
+      if (!WORKERS.includes(name) && name !== 'cheap-executor') throw new Error(`${where}: workers.${name} is not a worker; the workers are ${WORKERS.join(', ')}`);
+    }
+    const hasCheap = 'cheap-executor' in block.workers, hasExec = 'executor' in block.workers, hasStrong = 'strong-executor' in block.workers;
+    if (hasCheap && hasExec && !hasStrong) {
+      out.executor = choice(block.workers['cheap-executor'], `${where}: workers.cheap-executor`);
+      out['strong-executor'] = choice(block.workers.executor, `${where}: workers.executor`);
+    } else if (hasCheap && !hasExec) {
+      out.executor = choice(block.workers['cheap-executor'], `${where}: workers.cheap-executor`);
+      if (hasStrong) out['strong-executor'] = choice(block.workers['strong-executor'], `${where}: workers.strong-executor`);
+    } else {
+      for (const [name, v] of Object.entries(block.workers)) out[name] = choice(v, `${where}: workers.${name}`);
     }
   }
   if (all) for (const n of SLOTS) {
@@ -96,6 +105,23 @@ export function placeSession(session, target) {
   if (mine < 0) return {state: 'cannot-tell', why: 'the session\'s effort cannot be read'};
   if (want < 0 || mine < want) return {state: 'weaker'};
   return {state: mine === want ? 'enough' : 'stronger'};
+}
+
+// Default-deny worker ceiling: allows only a resolved (provider, model) matching the configured
+// `executor` or `strong-executor` slot at or below its configured effort; denies anything else.
+export function exceedsWorkerCeiling(resolved, slots) {
+  if (!resolved || !text(resolved.model)) return true;
+  const rp = resolved.provider ?? 'pi';
+  const re = effortRank(resolved.thinking);
+  if (re < 0) return true;
+  for (const name of ['executor', 'strong-executor']) {
+    const slot = slots?.[name];
+    if (!slot || !text(slot.model)) continue;
+    if ((slot.provider ?? 'pi') !== rp || slot.model !== resolved.model) continue;
+    const se = effortRank(slot.thinking);
+    if (se >= 0 && re <= se) return false;
+  }
+  return true;
 }
 
 export function standingLine(st) {

@@ -583,7 +583,7 @@ test('coordination: proof reuse — a proof that is the project check itself run
 
 test('unified-1 terms bind the assignment projection and Verify mode while legacy terms stay unchanged', () => {
   const task = {n: 1, title: 'Do', realizes: 'r', stepsText: '- 1.1 f: x', proof: 'none', readText: 'r', readPaths: [], write: [{path: 'f'}], mechanical: null,
-    verify: 'structural', verifyText: 'structural', actions: [], where: 'a worker', profile: {name: 'cheap-executor', reason: 'w'}, fresh: true};
+    verify: 'structural', verifyText: 'structural', actions: [], where: 'a worker', profile: {name: 'executor', reason: 'w'}, fresh: true};
   const base = JSON.parse(termsOf(task));
   assert.equal(base.verify, 'structural'); assert.equal(base.mechanical, null);
   assert.equal(base.proof.command, null);

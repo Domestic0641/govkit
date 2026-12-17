@@ -126,11 +126,10 @@ planner
      as written, write the tasks and check the plan as the next step says,
      then take `plan written` with `--owner "<their words>"`, which records
      them as the plan's approval.
-16. act `write-simple-tasks` · Write the tasks in the plan draft, as the
-   template asks. Then check the plan: `govkit route planning <plan name>
-   "plan written" --check`, and take `plan written` with no owner's words
-   only when `compare-with-item` found the plan and its tasks inside the
-   item.
+16. act `write-simple-tasks` · Settle design judgment, then slice tasks for
+   total delivery cost and bounded reads. Run `govkit route planning <plan
+   name> "plan written" --check`, then take `plan written` without owner
+   words only if `compare-with-item` kept plan and tasks in the item.
    - Phase: 2
    - When: simple
    - Mutates: the plan's Tasks part
@@ -160,17 +159,17 @@ planner
      stop it was given; the plan is still written and reviewed, and nothing
      is built until the owner says go ahead (`govkit hold <plan name> go
      --owner "<their words>"`). On no, take `withdrawn` with their words.
-19. act `write-tasks` · In the worktree, write the plan's Tests and
-   Documentation sections, then the tasks, as the template asks. Then take
-   `plan written`: a fresh reviewer reviews the plan.
+19. act `write-tasks` · In the worktree, settle design judgment, write Tests
+   and Documentation, then slice tasks for total delivery cost and bounded
+   reads. Take `plan written`: a fresh reviewer reviews it.
    - Phase: 2
    - When: ask-first
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
-20. act `write-tasks-for-review` · In the plan draft, write the plan's Tests
-   and Documentation sections, then the tasks, as the template asks. Check
-   the whole plan (`govkit route planning <plan name> "plan written"
-   --check`), then take `plan written` with no owner's words.
+20. act `write-tasks-for-review` · In the plan draft, settle design
+   judgment, write Tests and Documentation, then slice tasks for total
+   delivery cost and bounded reads. Check (`govkit route planning <plan
+   name> "plan written" --check`), then take `plan written`.
    - Phase: 2
    - When: review-first
    - Mutates: the plan's Tasks part

@@ -3,8 +3,9 @@
 // and a stub of the local service in the OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
+import {writeFileSync, readFileSync, existsSync, rmSync, renameSync, mkdirSync, mkdtempSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {handWait, handStop, handAgain, handReconcile, status, wakeTimesOf, firstCheckOf, timerName, kindOfWork, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
 import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResult, resultProblem, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
@@ -119,6 +120,7 @@ test('hand takes --minutes as an option and refuses one that is not a number abo
 
 // ---- stopping a worker and moving the next check (task 3)
 const IDLE = {Status: 'idle', CreatedAt: '2026-12-08T10:00:00.000Z', UpdatedAt: '2026-12-08T10:12:30.000Z', LastUsage: {CostUsd: 0.25}};
+const ARCHIVED = {Status: 'archived'};
 const RUNNING = {Status: 'running', LastUsage: {CostUsd: 0.1}};
 const HOST = {stop: {out: {}}, archive: {out: {}}};
 const ME = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
@@ -136,7 +138,8 @@ const minutesAgo = n => new Date(Date.now() - n * 60_000).toISOString();
 test('stopping a worker interrupts it, records the hand-over as failed with the reason and its last words, removes its wake-ups and leaves its session open', async () => {
   const svc = await service();
   inRepo(repo => {
-    const {x, calls, id} = handedOut(repo, svc);
+    const {x, calls, id, set} = handedOut(repo, svc);
+    set({...HOST, inspect: {out: ARCHIVED}});
     const r = handStop(x, {id, why: 'it is stuck on a question'});
     assert.equal(r.state, 'failed');
     assert.equal(named(calls, 'stop', 'n1').length, 1, 'the session was interrupted');
@@ -162,10 +165,27 @@ test('stopping a worker that cannot be stopped changes nothing, and another sess
   });
 });
 
+test('hand stop records unresolved with hand ID and ref when the worker may still be running, and records failed only after terminal confirmation', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, id, set} = handedOut(repo, svc);
+    set({...HOST, inspect: {out: RUNNING}});
+    const unresolved = handStop(x, {id, why: 'still running'});
+    assert.equal(unresolved.state, 'unresolved');
+    assert.match(unresolved.output, new RegExp(`${id}: unresolved.*n1`));
+    assert.equal(handJson(repo, id).state, 'running');
+
+    set({...HOST, inspect: {out: ARCHIVED}});
+    const stopped = handStop(x, {id, why: 'confirmed'});
+    assert.equal(stopped.state, 'failed');
+    assert.equal(handJson(repo, id).state, 'failed');
+  });
+});
+
 test('moving the next check moves the one timer in place, to the new time and every ten minutes after it, and no second timer is made', async () => {
   const svc = await service();
   inRepo(repo => {
-    const {x, calls, id} = handedOut(repo, svc);
+    const {x, calls, id, set} = handedOut(repo, svc);
     rec(repo, id, {wakeups: {...handJson(repo, id).wakeups, expires: new Date(Date.now() + 3 * 3_600_000).toISOString()}});
     const before = Date.now(), r = handAgain(x, {id, minutes: 25}), after = Date.now();
     assert.equal(named(calls, 'schedule', 'delete').length, 0, 'nothing is removed'); assert.equal(heartbeats(calls).length, 1, 'and no second timer is made');
@@ -180,6 +200,7 @@ test('moving the next check moves the one timer in place, to the new time and ev
     handAgain(x, {id, minutes: 25});
     assert.equal(named(calls, 'schedule', 'delete').length, 1); assert.equal(heartbeats(calls).length, 2); assert.equal(heartbeats(calls)[1][heartbeats(calls)[1].indexOf('--name') + 1], 'check · research 1 · p1');
     refused('bad-minutes', () => handAgain(x, {id, minutes: 0}), /--minutes/);
+    set({...HOST, inspect: {out: ARCHIVED}});
     handStop(x, {id});
     refused('not-out', () => handAgain(x, {id, minutes: 5}), /not out/);
   });
@@ -188,7 +209,7 @@ test('moving the next check moves the one timer in place, to the new time and ev
 test('a check that finds the worker running moves the timer to every ten minutes from the timer\'s own firing, even with times ahead, and it is the same timer', async () => {
   const svc = await service();
   inRepo(repo => {
-    const {x, calls, id} = handedOut(repo, svc);
+    const {x, calls, id, set} = handedOut(repo, svc);
     rec(repo, id, {started: minutesAgo(12), firstCheck: minutesAgo(1), wakeups: {...handJson(repo, id).wakeups, times: [new Date(Date.now() + 5 * 60_000).toISOString()], expires: new Date(Date.now() + 3 * 3_600_000).toISOString()}});
     const r = handCheck(x, {name: 'p1', timed: true});
     assert.match(r.output, /; next check at \d\d:\d\d /);
@@ -292,7 +313,7 @@ test('the check records a worker that stopped without a result as failed with it
 test('the check shows a running worker in one line with its minutes against the expected time and writes nothing; it sets a wake-up only when none lies ahead', async () => {
   const svc = await service();
   inRepo(repo => {
-    const {x, calls, id} = handedOut(repo, svc);
+    const {x, calls, id, set} = handedOut(repo, svc);
     rec(repo, id, {started: minutesAgo(12)});
     const before = readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'), made = heartbeats(calls).length;
     const r = handCheck(x, {name: 'p1'});
@@ -389,10 +410,10 @@ test('the check is run by the kit command: before the verb, after the first line
 test('handing the same work again closes the sessions of its earlier failed hand-overs, and planning is not handed on while a worker is out', async () => {
   const svc = await service();
   inRepo(repo => {
-    const {x, calls, id} = handedOut(repo, svc);
+    const {x, calls, id, set} = handedOut(repo, svc);
     const brief = join(repo, '.govkit', 'brief.md'); writeFileSync(brief, 'a brief\n');
     refused('worker-out', () => hand(x, {name: 'p1', unit: 'planning', brief}), /planning is not handed on while it is/);
-    handStop(x, {id, why: 'test'});
+    handStop(ctx(repo, {launcher: fakeResearch(repo, {...HOST, inspect: {out: ARCHIVED}}).l, env: x.env}), {id, why: 'test'});
     const archives = named(calls, 'archive').length;
     const again = hand(x, {name: 'p1', unit: 'research'});
     assert.equal(named(calls, 'archive').length, archives + 1); assert.match(again.output, new RegExp(`closed the session of the failed hand-over ${id} \\(n1\\)`));
@@ -431,7 +452,7 @@ Mechanical: eligible
 - 1.1 \`new: search.txt\`: the search file is made
 Proof: \`test -f search.txt\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `);
 
 test('a routine check and the status leave a loop-owned hand to the loop in every state, and ask the host nothing', () => {
@@ -439,7 +460,7 @@ test('a routine check and the status leave a loop-owned hand to the loop in ever
     const wt = reviewed(repo, LOOP_TASK_PLAN);
     start(ctx(wt), {action: 'execute', ...P});
     const {l, calls} = fake(), x = ctx(wt, {launcher: l});
-    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
     rec(wt, r.id, {state});
     const before = calls().length;
     assert.equal(handCheck(x, {name: 'p1'}).output, '', `${state}: the check leaves it alone`);
@@ -612,7 +633,7 @@ Mechanical: eligible
 - 1.1 \`new: search.txt\`: the search file is made
 Proof: \`test -f search.txt\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const RPLAN = () => `# Plan: p1
 
@@ -977,4 +998,45 @@ test('pure timer math: wake-up times from times, legacy first plus ten-minute st
   assert.equal(kindOfWork({unit: 'tasks', numbers: [2]}), 'tasks');
   assert.equal(timerName({unit: 'research', numbers: [2], plan: 'p1'}), 'check · research 2 · p1');
   assert.equal(timerName({unit: 'delivery-review', plan: 'p1'}), 'check · delivery-review · p1');
+});
+
+test('hand stop records stopped only after terminal confirmation and reports unresolved when worker may still be running', () => {
+  inRepo(repo => {
+    const id = 'research-20261217000002';
+    const handDir = join(repo, '.govkit', 'hand', id);
+    mkdirSync(handDir, {recursive: true});
+    writeFileSync(join(handDir, 'hand.json'), JSON.stringify({
+      id, plan: 'demo', target: 'demo', action: 'research', unit: 'research',
+      state: 'running', ref: 'sess-still-open', session: 'me',
+    }));
+
+    const cliDir = mkdtempSync(join(tmpdir(), 'hand-stop-cli-'));
+    const openCli = join(cliDir, 'open-cli.mjs');
+    const closedCli = join(cliDir, 'closed-cli.mjs');
+    writeFileSync(openCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "running"}));\n');
+    writeFileSync(closedCli, '#!/usr/bin/env node\nconsole.log(JSON.stringify({Status: "closed", Archived: true}));\n');
+    chmodSync(openCli, 0o755);
+    chmodSync(closedCli, 0o755);
+    try {
+      const stillOpen = {kind: 'paseo', cli: openCli, operations: {wakeup: true, close: true}};
+      const unresolved = handStop({repo, launcher: stillOpen, env: {PASEO_AGENT_ID: 'me'}}, {id, why: 'no longer needed'});
+      assert.equal(unresolved.state, 'unresolved');
+      assert.equal(unresolved.unresolved, true);
+      assert.match(unresolved.output, new RegExp(`${id}: unresolved.*sess-still-open`));
+      const hUnresolved = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hUnresolved.state, 'running');
+      assert.equal(hUnresolved.unresolved, true);
+      assert.equal(hUnresolved.stopRequested, true);
+
+      const confirmed = {kind: 'paseo', cli: closedCli, operations: {wakeup: true, close: true}};
+      const stopped = handStop({repo, launcher: confirmed, env: {PASEO_AGENT_ID: 'me'}}, {id, why: 'no longer needed'});
+      assert.equal(stopped.state, 'failed');
+      assert.match(stopped.output, new RegExp(`${id}: stopped and recorded as failed: no longer needed`));
+      const hStopped = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+      assert.equal(hStopped.state, 'failed');
+      assert.equal(hStopped.stopped, true);
+    } finally {
+      rmSync(cliDir, {recursive: true, force: true});
+    }
+  });
 });

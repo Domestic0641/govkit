@@ -44,4 +44,4 @@ A small, bounded, low-risk edit can be done and checked in one pass, on named li
 
 ## Who runs on what
 
-A profile is a model and an effort. See `govkit models`. Use a cheap executor only for a small mechanical task with a command-run proof.
+A profile is a model and an effort. See `govkit models`. Default tasks to `executor`; use `strong-executor` only with a stated reason.

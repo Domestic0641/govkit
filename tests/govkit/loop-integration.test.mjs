@@ -29,7 +29,7 @@ Mechanical: eligible
 - ${n}.1 \`new: ${folder}/${file}\`: ${mark}
 Proof: \`test -f ${folder}/${file}\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
@@ -141,7 +141,7 @@ const YIELD_PLAN = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 - none, because no user-facing text changes.
 
-${FOLDER_TASK(1, 'Add notes', 'notes', 'a.txt', 'INTEGRATION-YIELD-ONE').replace('Mechanical: eligible', 'Mechanical: ineligible: it needs judgment').replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: executor: the wording is judged')}
+${FOLDER_TASK(1, 'Add notes', 'notes', 'a.txt', 'INTEGRATION-YIELD-ONE').replace('Mechanical: eligible', 'Mechanical: ineligible: it needs judgment').replace('Profile: executor: a mechanical edit a command proves', 'Profile: strong-executor: the wording is judged')}
 ${YIELD_TASK_TWO}`);
 
 test('the real execution loop runs one non-cheap worker task, then yields at Where: here with one planner wake', () => inRepo(repo => {
@@ -151,7 +151,7 @@ test('the real execution loop runs one non-cheap worker task, then yields at Whe
   const {l} = fake({wait: {out: {status: 'idle', message: 'the worker is idle'}}, archive: {out: {}}});
   const x = ctx(wt, {launcher: l}), base = executionPolicy({repo: wt, name: 'p1', ctx: x});
   let wakes = 0; const policy = {...base, notify: () => { wakes++; return {ok: true}; }};
-  assert.deepEqual(policy.tasks().map(t => [t.n, t.profile]), [[1, 'executor']], 'the loop queues only the worker before the yield');
+  assert.deepEqual(policy.tasks().map(t => [t.n, t.profile]), [[1, 'strong-executor']], 'the loop queues only the worker before the yield');
   const loop = engine({plan: 'p1', policy, host: executionHost({repo: wt, ctx: x}), store: fileStore(wt, 'p1'), repo: wt});
   assert.equal(progress(loop).action, 'dispatched');
   const first = loop.state.tasks[0].attempts.at(-1).hand;

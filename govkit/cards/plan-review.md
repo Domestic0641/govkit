@@ -1,10 +1,9 @@
 ## plan-review · Review the plan
 
 **Purpose:**
-Check the whole plan before anything is built: the capabilities the change
-touches and their requirements, the purposes, the wanted items, the research,
-the meaning and the tasks, read together. The review is the same whether the
-owner has approved the plan or is asked after it.
+Check the whole plan before anything is built: capabilities and requirements,
+purposes, items, research, meaning and tasks, read together. The review is
+the same before or after owner approval.
 
 **Context:**
 same
@@ -20,7 +19,7 @@ by independent-review
    - Ref: rules `findings`, `workers`
    - Produces: `plan-ledger` › plan-review
    - Blocked if: an input is missing, or the Meaning of an approved plan has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason
-2. review `check-tasks` · Check the tasks against the meaning, and that Parts affected lists every part the work touches.
+2. review `check-tasks` · Check tasks against meaning, that Parts affected lists every touched part, and challenge unjustified `strong-executor` or exception profiles and unbounded tasks.
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review

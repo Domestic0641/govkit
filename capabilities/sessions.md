@@ -301,3 +301,16 @@ The unified task execution loop runs as a visible background task for all worker
 - THEN the loop wakes the planning session once with the recorded state
 
 (plan `unified-execution-loop`)
+
+### Requirement: Cancellation accounts for active workers (R14)
+Stopping a loop or worker prevents new starts and confirms whether active workers actually stopped, reporting any unconfirmed worker as unresolved.
+
+#### Scenario: Cancel during execution
+- WHEN `govkit loop stop` or `govkit hand stop` runs while a worker is active
+- THEN no new worker starts, the kit signals the active worker to stop, and records stopped only after observing the worker in a terminal state
+
+#### Scenario: A worker may still be running
+- WHEN cancellation cannot confirm that an active worker reached a terminal state
+- THEN the kit reports that worker as unresolved (naming its hand ID and session/process reference) rather than recording it as stopped
+
+(plan `execution-safety`)

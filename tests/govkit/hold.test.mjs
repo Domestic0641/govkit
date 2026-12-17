@@ -40,7 +40,7 @@ Mechanical: eligible
 - 1.1 \`README.md\`: the find command is described
 Proof: \`test -f README.md\` shows the file
 Where: a worker
-Profile: cheap-executor: one small edit a command proves
+Profile: executor: one small edit a command proves
 `;
 const nextOf = (wt, o = {}) => next(ctx(wt), {name: 'p1'}).output;
 

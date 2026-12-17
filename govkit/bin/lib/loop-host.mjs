@@ -2,7 +2,7 @@
 import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {loopPath} from './loop-core.mjs';
-import {terminalState, stopTerminal} from './launch.mjs';
+import {terminalState, stopTerminal, stopSession, confirmWorkerStopped} from './launch.mjs';
 
 const iso = ms => new Date(ms).toISOString();
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -58,9 +58,35 @@ export function loopHostState({launcher = null, host = null, state = null, env =
   }
   return {state: 'unknown', detail: h.why ?? 'the loop was not started'};
 }
-export function stopLoopHost({launcher = null, host = null, env = process.env} = {}) {
+export function stopLoopHost({launcher = null, host = null, workers = [], env = process.env} = {}) {
   const h = host ?? {};
-  if (h.kind === 'terminal') { if (!launcher) return {ok: false, why: 'the host cannot stop terminals'}; return stopTerminal(launcher, h.id, env); }
-  if (h.kind === 'detached' && h.pid) { try { process.kill(Number(h.pid), 'SIGTERM'); return {ok: true, did: true}; } catch (e) { return {ok: false, why: firstLine(e)}; } }
-  return {ok: false, why: 'no loop host is recorded'};
+  let hostResult;
+  if (h.kind === 'terminal') hostResult = launcher ? stopTerminal(launcher, h.id, env) : {ok: false, why: 'the host cannot stop terminals'};
+  else if (h.kind === 'detached' && h.pid) { try { process.kill(Number(h.pid), 'SIGTERM'); hostResult = {ok: true, did: true}; } catch (e) { hostResult = {ok: false, why: firstLine(e)}; } }
+  else hostResult = {ok: false, why: 'no loop host is recorded'};
+
+  const unresolved = [];
+  for (const w of workers ?? []) {
+    if (!w) continue;
+    if (!w.ref) {
+      unresolved.push({id: w.id ?? 'unknown', ref: null, state: w.state ?? 'launching', detail: 'no worker reference recorded'});
+      continue;
+    }
+    if (launcher && !String(w.ref).startsWith('pid:')) {
+      try { stopSession(launcher, w.ref); } catch { /* confirmation below decides */ }
+    }
+    const confirmed = confirmWorkerStopped(launcher, w.ref);
+    if (!confirmed.stopped) {
+      unresolved.push({id: w.id ?? 'unknown', ref: w.ref, state: confirmed.state, detail: confirmed.detail});
+    }
+  }
+  if (unresolved.length) {
+    return {
+      ok: false,
+      hostStopped: hostResult.ok === true,
+      unresolved,
+      why: `unresolved worker(s): ${unresolved.map(u => `${u.id} (${u.ref ?? 'no ref'})`).join(', ')}`,
+    };
+  }
+  return hostResult;
 }

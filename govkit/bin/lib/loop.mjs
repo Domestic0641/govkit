@@ -107,8 +107,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     tasks,
     authorized,
     profileFor: rec => rec?.profile ?? null,
-    retries: (rec, profile) => (verifyOf(rec) === 'command' && ['cheap-executor', 'executor'].includes(profile ?? rec.profile) ? 1 : 0),
-    escalate: (rec, profile) => (verifyOf(rec) === 'command' && (profile ?? rec.profile) === 'cheap-executor' ? escalateProfile(profile ?? rec.profile) : null),
+    retries: (rec, profile) => (verifyOf(rec) === 'command' && ['executor', 'strong-executor'].includes(profile ?? rec.profile) ? 1 : 0),
+    escalate: (rec, profile) => (verifyOf(rec) === 'command' && (profile ?? rec.profile) === 'executor' ? escalateProfile(profile ?? rec.profile) : null),
     limits: {wait, proof: limit},
     proof: (loop, rec) => {
       const task = taskOf(rec.n);
@@ -152,6 +152,9 @@ const pidRef = ref => String(ref ?? '').startsWith('pid:');
 // host has no `wait` or the ref is a process (`pid:`, the plain `cli` launcher) the session or process state is read until it is no longer running or
 // the budget is spent. `permission` is a wait, not a failure, so a prompt costs the run no attempt. {state: 'idle' | 'timeout' | 'waiting' | 'failed' |
 // 'unknown', why, paused}. `sleep` and `clock` are given, so no test needs a real clock.
+const TRANSIENT_ERROR_RE = /\b(429|502|503|504|rate[- ]?limit|quota|capacity|overloaded|temporar(?:y|ily)|unavailable|transient|timed?[- ]?out|econnreset|etimedout|econnrefused|network)\b/i;
+const isTransientError = detail => TRANSIENT_ERROR_RE.test(String(detail ?? ''));
+
 export function workerCheck({launcher = null, ref = null, wait = DEFAULT_LIMITS.wait, env = process.env, slice = WORKER_SLICE_MS, sleep = null, clock = () => Date.now()} = {}) {
   if (!ref) return {state: 'unknown', why: 'no session to read for this hand'};
   if (!launcher) return {state: 'unknown', why: 'the host cannot read a session for this hand'};
@@ -160,7 +163,7 @@ export function workerCheck({launcher = null, ref = null, wait = DEFAULT_LIMITS.
     if (!w.ok) return {state: 'unknown', why: w.why};
     if (w.state === 'timeout') return {state: 'timeout'};
     if (w.state === 'permission') return {state: 'waiting', paused: true, why: w.detail || 'the worker is waiting for a permission answer'};
-    if (w.state === 'error') return {state: 'failed', why: w.detail || 'the worker session reports an error'};
+    if (w.state === 'error') return {state: 'failed', why: w.detail || 'the worker session reports an error', transient: isTransientError(w.detail)};
     return {state: 'idle', why: w.detail ?? null};
   }
   const budget = Math.max(0, Number(wait) || 0) * 1000, started = clock();
@@ -169,7 +172,7 @@ export function workerCheck({launcher = null, ref = null, wait = DEFAULT_LIMITS.
     const s = workerState(launcher, ref);
     if (s.state !== 'running') {
       if (s.state === 'unknown') return {state: 'unknown', why: s.detail || 'the worker session cannot be read'};
-      if (s.state === 'failed') return {state: 'failed', why: s.detail || 'the worker session reports an error'};
+      if (s.state === 'failed') return {state: 'failed', why: s.detail || 'the worker session reports an error', transient: isTransientError(s.detail)};
       return {state: 'idle', why: s.detail ?? null};
     }
     if (left <= 0) return {state: 'timeout'};
@@ -189,7 +192,7 @@ function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
     if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
     return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
   }
-  if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id};
+  if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id, transient: isTransientError(hostWhy)};
   return {state: 'unknown', why: `the hand is ${taken.state}${hostWhy ? ` (${hostWhy})` : ''}, so the attempt cannot be settled`, hand: id};
 }
 

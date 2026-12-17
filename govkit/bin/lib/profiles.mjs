@@ -4,7 +4,7 @@
 
 export const TIERS = ['low', 'medium', 'high'];
 export const TIER_ROLES = ['planner', 'reviewer'];
-export const WORKERS = ['cheap-executor', 'executor'];
+export const WORKERS = ['executor', 'strong-executor'];
 export const SLOTS = [...TIERS.flatMap(t => TIER_ROLES.map(r => `${t}.${r}`)), ...WORKERS];
 // The efforts, weakest to strongest, as the launcher (Paseo) lists them. One list in the kit.
 export const EFFORTS = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];

@@ -35,7 +35,7 @@ Mechanical: eligible
 - ${n}.1 \`new: ${file}\`: ${mark}
 Proof: \`test -f ${file}\` shows the file is there
 Where: a worker
-Profile: cheap-executor: a mechanical edit a command proves
+Profile: executor: a mechanical edit a command proves
 `;
 const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
@@ -50,7 +50,7 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 ${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
 const NONCHEAP = PLAN_TEXT.replace('Mechanical: eligible', 'Mechanical: ineligible: the wording needs judgment')
-  .replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: high.reviewer: the wording needs judgment');
+  .replace('Profile: executor: a mechanical edit a command proves', 'Profile: high.reviewer: the wording needs judgment');
 // Opened for the plan, the plan reviewed, and execute started: a cached snapshot per plan text, copied per case.
 function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }
 const readyWith = (repo, text) => built(repo, buildReady, text);
@@ -59,9 +59,9 @@ const record = repo => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', 'lo
 const store = (repo, state) => { const f = join(repo, '.govkit', 'hand', 'loop-p1.json'); mkdirSync(join(repo, '.govkit', 'hand'), {recursive: true}); writeFileSync(f, JSON.stringify(state, null, 2) + '\n'); };
 const saved = (over = {}) => ({version: 1, plan: 'p1', run: 'loop-20261213000000', mode: 'execution', state: 'running', started: true,
   createdAt: '2026-12-13T00:00:00.000Z', updatedAt: '2026-12-13T00:00:00.000Z',
-  tasks: [{n: 1, write: ['search.txt'], read: [], profile: 'cheap-executor', state: 'passed', attempts: [{attempt: 1, profile: 'cheap-executor', state: 'passed', settled: true, verdict: 'passed'}], hand: 'h1', retry: null},
-    {n: 2, write: ['notes.txt'], read: [], profile: 'cheap-executor', state: 'waiting', attempts: [{attempt: 1, profile: 'cheap-executor', state: 'waiting', settled: false, verdict: null}], hand: 'h2', retry: null}],
-  current: {task: 2, attempt: 1, profile: 'cheap-executor'}, authorized: ['search.txt'], baseline: null, seen: [], notified: false, notify: null, blocker: null,
+  tasks: [{n: 1, write: ['search.txt'], read: [], profile: 'executor', state: 'passed', attempts: [{attempt: 1, profile: 'executor', state: 'passed', settled: true, verdict: 'passed'}], hand: 'h1', retry: null},
+    {n: 2, write: ['notes.txt'], read: [], profile: 'executor', state: 'waiting', attempts: [{attempt: 1, profile: 'executor', state: 'waiting', settled: false, verdict: null}], hand: 'h2', retry: null}],
+  current: {task: 2, attempt: 1, profile: 'executor'}, authorized: ['search.txt'], baseline: null, seen: [], notified: false, notify: null, blocker: null,
   host: {kind: 'terminal', id: 't1', pid: null, at: '2026-12-13T00:00:00.000Z', why: null}, ...over});
 const refused = (code, fn) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`), `expected ${code}`);
 
@@ -97,8 +97,8 @@ function engineOf({tasks = [1, 2], files = {1: 'search.txt', 2: 'notes.txt'}, re
   const calls = {launch: [], notify: [], filed: []};
   const policy = {
     mode: 'execution',
-    tasks: () => tasks.map(n => ({n, write: [files[n]], read: [], profile: 'cheap-executor'})),
-    profileFor: rec => (rec?.profile === 'executor' ? 'executor' : 'cheap-executor'),
+    tasks: () => tasks.map(n => ({n, write: [files[n]], read: [], profile: 'executor'})),
+    profileFor: rec => (rec?.profile === 'strong-executor' ? 'strong-executor' : 'executor'),
     retries: 1, escalate: escalateProfile,
     proof: (loop, rec) => ({ok: true, verdict: 'passed', boundedOutput: '', command: `test -f ${files[rec.n]}`}),
     file: (loop, rec, got) => { calls.filed.push({task: rec.n, hand: got?.hand}); return {ok: true}; },
@@ -299,7 +299,7 @@ test('`status` renders a ## Loop section from the record, with the state, the cu
   assert.ok(line, 'the loop line names the plan and its state');
   assert.match(line, /run loop-20261213000000/);
   assert.match(line, /1 of 2 tasks passed/);
-  assert.match(line, /task 2 · attempt 1 on the cheap-executor profile/);
+  assert.match(line, /task 2 · attempt 1 on the executor profile/);
   assert.match(line, /host running/);
   // A blocked record shows its blocker and how to settle it.
   store(wt, saved({state: 'blocked', current: null, blocker: {kind: 'escalated-failure', task: 2, why: 'the failure stands on the executor profile'}}));
@@ -322,7 +322,7 @@ test('`next` prints the loop before the next command, and names the loop command
 // ---- the loop and the rest of the change
 test('`execute` names the loop for pending worker tasks, including non-cheap and Mechanical: ineligible ones', () => inRepo(repo => {
   const wt = reviewed(repo, NONCHEAP);
-  assert.deepEqual(loopTasks(wt, 'p1').map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'cheap-executor']]);
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'executor']]);
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.match(out, /by the mechanical loop/);
   assert.match(out, /- Start it: govkit loop start p1/);
@@ -333,7 +333,7 @@ test('`execute` names the loop for pending worker tasks, including non-cheap and
 test('`loop start` admits non-cheap profiles and Mechanical: ineligible tasks in its unified queue', () => inRepo(repo => {
   const wt = reviewed(repo, NONCHEAP);
   start(ctx(wt), {action: 'execute', ...P});
-  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'cheap-executor']]);
+  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => [t.n, t.profile]), [[1, 'high.reviewer'], [2, 'executor']]);
   const {policy, host} = engineOf();
   const r = loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't1'})});
   assert.match(r.output, /started in a terminal \(t1\)/);
@@ -342,7 +342,7 @@ test('`loop start` admits non-cheap profiles and Mechanical: ineligible tasks in
 
 test('`outFor` reports a loop between its workers, and leaves a worker still out to the hand record', () => inRepo(repo => {
   const wt = ready(repo), x = ctx(wt);
-  store(wt, saved({state: 'running', current: {task: 2, attempt: 1, profile: 'cheap-executor'}}));
+  store(wt, saved({state: 'running', current: {task: 2, attempt: 1, profile: 'executor'}}));
   const out = outFor(x, {target: 'plan p1', action: 'execute'});
   assert.equal(out.length, 1); assert.match(out[0].id, /the loop loop-20261213000000/);
   assert.match(out[0].unit, /mechanical loop, task 2 in hand/);
@@ -383,7 +383,7 @@ test('two loop attempts leave one settled evidence entry each, their route pendi
   const before = existsSync(evidence) ? readFileSync(evidence, 'utf8') : '';
   const rounds = before ? roundsSince(before).count : 0;
   for (const n of [1, 2]) {
-    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-20261213000000', task: n, attempt: 1, profile: 'cheap-executor'}});
+    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-20261213000000', task: n, attempt: 1, profile: 'executor'}});
     // A worker that names a route in its entry must not make the loop's internal attempt a findings round.
     writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, `LOOP-MARK-${n}`, 'findings'));
     const got = handWait(x, {id: r.id});

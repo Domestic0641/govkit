@@ -8,7 +8,7 @@ import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/reco
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planWarnings, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -1107,9 +1107,10 @@ test('a path with a slash needs no extension; a bare word does', () => {
 
 test('checkPlan: a task\'s Profile line names a known slot and gives its reason; a task without one is untouched', () => {
   const withLine = line => PLAN.replace('Where: here\n\n### 2.', `Where: here\n${line}\n\n### 2.`);
-  const good = parsePlan(withLine('Profile: cheap-executor: a mechanical rename whose proof a command runs'));
-  assert.deepEqual(good.tasks[0].profile, {name: 'cheap-executor', reason: 'a mechanical rename whose proof a command runs'});
+  const good = parsePlan(withLine('Profile: executor: a mechanical rename whose proof a command runs'));
+  assert.deepEqual(good.tasks[0].profile, {name: 'executor', reason: 'a mechanical rename whose proof a command runs'});
   assert.deepEqual(checkPlan(good, planCtx()), []);
+  assert.deepEqual(checkPlan(parsePlan(withLine('Profile: strong-executor: multi-file refactor')), planCtx()), []);
   assert.deepEqual(checkPlan(parsePlan(withLine('Profile: high.reviewer: needs careful review')), planCtx()), []);
   assert.equal(parsePlan(PLAN).tasks[0].profile, null);
   assert.match(checkPlan(parsePlan(withLine('Profile: mighty: needs it')), planCtx()).join('\n'), /task 1: the Profile line names "mighty", which is not a slot/);
@@ -1117,6 +1118,7 @@ test('checkPlan: a task\'s Profile line names a known slot and gives its reason;
     assert.match(checkPlan(parsePlan(withLine(`Profile: ${legacy}: legacy`)), planCtx()).join('\n'), new RegExp(`task 1: the Profile line names "${legacy}", which is not a slot`));
   }
   assert.match(checkPlan(parsePlan(withLine('Profile: executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
+  assert.match(checkPlan(parsePlan(withLine('Profile: strong-executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
 });
 const TWO_ACTIONS = '## Actions that need a yes\n\n- Push the branch `change/p1` to the remote, to share it · where: origin · why: the owner reads it there\n- Delete the scratch folder `tmp/` · where: the worktree · why: the build leaves it behind\n\n';
 test('actions: a plan with ratings and no section is refused for the ask and passes otherwise; a plan with a Review line is not refused', () => {
@@ -1289,7 +1291,7 @@ test('atomic task format: the lists and the eligibility are read as fields, not 
   assert.deepEqual(t.write.map(w => [w.path, w.isNew]), [['govkit/bin/lib/plan.mjs', false]], 'the Write list is parsed as paths');
   assert.deepEqual(assignmentOf(t).read, ['README.md'], 'the Read list is parsed as paths, in the assignment');
   assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
-  const e = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  const e = taskOne({mechanical: 'eligible', profile: 'executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   assert.deepEqual(e.mechanical, {eligible: true});
   assert.deepEqual(e.proofCommand, 'node --test tests/govkit/plan.test.mjs');
   assert.equal(e.proofExpected, 'prints ok');
@@ -1328,12 +1330,13 @@ test('atomic task format: a step edits only a file on the Write list, and every 
   ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
 });
 
-test('atomic task format: an eligible task names cheap-executor and a worker; the proof is one command and its expected result', () => {
-  const good = {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'};
+test('atomic task format: an eligible task names executor or strong-executor and a worker; the proof is one command and its expected result', () => {
+  const good = {mechanical: 'eligible', profile: 'executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'};
   assert.deepEqual(mentions(formatProblems(good), /Profile|Where|Proof|Mechanical/), [], formatProblems(good).join('|'));
+  assert.deepEqual(mentions(formatProblems({...good, profile: 'strong-executor: complex edit'}), /Profile|Where|Proof|Mechanical/), []);
   for (const [name, o, re] of [
-    ['no Profile line', {...good, profile: ''}, /cheap-executor|Profile/],
-    ['another profile', {...good, profile: 'executor: it is careful'}, /cheap-executor/],
+    ['no Profile line', {...good, profile: ''}, /executor|Profile/],
+    ['non-worker profile', {...good, profile: 'high.planner: it is careful'}, /executor/],
     ['done here', {...good, where: 'here'}, /worker|Where/],
     ['two commands', {...good, proof: '`make all` then `make test` prints ok'}, /one command|Proof/],
     ['no expected result', {...good, proof: '`node --test tests/govkit/plan.test.mjs`'}, /expected|Proof/],
@@ -1503,7 +1506,7 @@ test('unified task format: Write: none is a valid read-only boundary and refuses
 test('unified task format: assignmentOf projects verify for unified and maps legacy atomic Mechanical values', () => {
   assert.equal(assignmentOf(unifiedTask({verify: 'structural', proof: 'none'})).verify, 'structural');
   assert.equal(assignmentOf(unifiedTask({verify: 'observation', proof: 'review the wording'})).verify, 'observation');
-  const eligible = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  const eligible = taskOne({mechanical: 'eligible', profile: 'executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   const ineligiblePlain = taskOne({mechanical: 'ineligible: it needs judgment'});
   const ineligibleCommand = taskOne({mechanical: 'ineligible: it needs judgment', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   assert.equal(assignmentOf(eligible).verify, 'command');
@@ -1586,4 +1589,76 @@ test('itemCoverageProblems: item ids, requirement coverage and Write within Part
   assert.equal(req.length, 1); assert.match(req[0], /no task's Realizes line names the requirement "Notes can be searched" \(item a\)/);
   const write = itemCoverageProblems({startedItems: ['a'], plan: plan({write: '\`tests/govkit/other.test.mjs\`'}), items});
   assert.equal(write.length, 1); assert.match(write[0], /^task 1: Write lists tests\/govkit\/other\.test\.mjs, which lies outside every part listed in Parts affected/);
+});
+
+test('planWarnings: emits non-blocking warnings for >4 Write: files or >5 steps', () => {
+  const big = parsePlan([
+    '# Plan', '', 'Items: a', '', '## Meaning', '', '### Executive summary', '', 'Summary.', '', '## Tasks', '',
+    '### 1. Big task',
+    'Realizes: First',
+    'Write: `a.mjs`, `b.mjs`, `c.mjs`, `d.mjs`, `e.mjs`',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo ok` prints ok',
+    'Where: a worker',
+    '- 1.1 `a.mjs`: one',
+    '- 1.2 `b.mjs`: two',
+    '- 1.3 `c.mjs`: three',
+    '- 1.4 `d.mjs`: four',
+    '- 1.5 `e.mjs`: five',
+    '- 1.6 `a.mjs`: six',
+  ].join('\n'));
+  const warnings = planWarnings(big);
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /task 1: Write lists 5 files \(more than 4\)/);
+  assert.match(warnings[1], /task 1: 6 steps \(more than 5\)/);
+});
+
+test('planShown and reviewedShown: print executor/strong-executor counts, reasons, and exceptions with resolved (provider, model, effort)', () => {
+  const plan = parsePlan([
+    '# Plan', '', 'Items: a', '', '## Meaning', '', '### Executive summary', '', 'Summary.', '', '## Tasks', '',
+    '### 1. Task one',
+    'Realizes: First',
+    'Write: `a.mjs`',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo ok` prints ok',
+    'Where: a worker',
+    'Profile: executor: simple edit',
+    '- 1.1 `a.mjs`: one',
+    '',
+    '### 2. Task two',
+    'Realizes: First',
+    'Write: `b.mjs`',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo ok` prints ok',
+    'Where: a worker',
+    'Profile: strong-executor: complex state machine',
+    '- 2.1 `b.mjs`: two',
+    '',
+    '### 3. Task three',
+    'Realizes: First',
+    'Write: `c.mjs`',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo ok` prints ok',
+    'Where: a worker',
+    'Profile: high.planner: architectural judgment needed',
+    '- 3.1 `c.mjs`: three',
+  ].join('\n'));
+  const slots = {'high.planner': {provider: 'openai', model: 'gpt-5', thinking: 'high'}};
+  const shown = planShown(plan, {slots});
+  assert.match(shown, /Workers: 1 executor, 1 strong-executor/);
+  assert.match(shown, /- task 2: strong-executor — complex state machine/);
+  assert.match(shown, /- Exception: task 3 on high\.planner \(openai, gpt-5, high\) — architectural judgment needed/);
+  const rev = reviewedShown(plan, {findings: [], notes: 0}, {slots});
+  assert.match(rev, /Workers: 1 executor, 1 strong-executor/);
+  assert.match(rev, /- Exception: task 3 on high\.planner \(openai, gpt-5, high\) — architectural judgment needed/);
+});
+
+test('checkPlan: Profile: strong-executor without a reason is refused', () => {
+  const plan = parsePlan(unifiedPlan({profile: 'strong-executor'}));
+  const problems = checkPlan(plan, planCtx()).filter(m => /^task 1:/.test(m));
+  assert.ok(problems.some(m => /Profile line gives no reason/.test(m)), `expected no-reason refusal, got: ${problems.join('; ')}`);
 });

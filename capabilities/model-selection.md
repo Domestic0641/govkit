@@ -114,3 +114,28 @@ Each role in a piece of work runs on the model and effort named for its difficul
 - THEN the kit names each role's tier or worker slot, the provider, model and effort it names, and the rating or choice that picked it
 
 (plan `max-rating-picks-tier`)
+
+### Requirement: Worker launches enforce the approved ceiling and scoped exceptions (R3)
+Worker profiles are `executor` (default) and `strong-executor` (sparingly used with a stated reason); task and research launches stay at or below `strong-executor` unless the owner explicitly approves a scoped exception, and the loop stops rather than repeating an unchanged no-return assignment.
+
+#### Scenario: Ordinary worker and research launches
+- WHEN a task or research hand-over has no `Profile:` or resolves to `executor` (the default) or `strong-executor` (with a mechanically required stated reason why `executor` is not enough; legacy `cheap-executor` config entries map cleanly to `executor`)
+- THEN it launches on `executor` by default (or `strong-executor` when justified) without a separate exception, never inherits a stronger model or effort from the planner, and `Profile: strong-executor` without a reason is refused at plan check
+
+#### Scenario: Oversized task review trigger
+- WHEN a plan has a task with more than 4 `Write:` files or more than 5 steps
+- THEN plan checking emits a visible review-trigger warning (without a hard refusal) so planning and plan review verify bounded reads and total delivery cost
+
+#### Scenario: Unapproved stronger worker or effort
+- WHEN any task or research launch — via a plan profile, a `hand` override, a retry, or a fallback — resolves to a stronger model or strictly higher effort than `strong-executor` (such as a planner or reviewer tier slot) without a scoped owner exception covering that task or hand-over
+- THEN the launch is refused before starting a worker, naming the resolved model/effort and the missing approval, and no silent downgrade or alternate launch runs
+
+#### Scenario: Worker mix and scoped exceptions shown
+- WHEN a plan is put to the owner for approval
+- THEN the plan ask summarizes the `executor` and `strong-executor` counts (showing why `strong-executor` is needed where used) and lists each proposed exception above `strong-executor` with its resolved model, effort, and reason, and the owner's approval of an exception covers only the named scope without transferring to other tasks or hand-overs
+
+#### Scenario: Unchanged no-return assignment
+- WHEN a loop worker ends without a usable result on an assignment (distinct from a transient launcher or provider error)
+- THEN the loop stops and reports the assignment for re-slicing rather than retrying the same unchanged assignment
+
+(plan `execution-safety`)

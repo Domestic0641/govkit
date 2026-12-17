@@ -12,8 +12,9 @@ import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, plan
 import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
-import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
+import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
+import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere, confirmWorkerStopped} from './launch.mjs';
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
@@ -300,7 +301,32 @@ export function expectedMinutes(repo, unit, given) {
 // the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
 const noSuchModelWhy = role => `the host does not offer the model ${role.model} on provider ${role.provider} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level${role.providerLevel && role.providerLevel !== role.modelLevel ? ` (provider at the ${role.providerLevel} level)` : ''}`;
-function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes, loop, autoStart = null}) {
+function approvalCoversLaunch(repo, t, unit, numbers, role) {
+  if (unit !== 'tasks' || !numbers?.length) return false;
+  let ledger = [];
+  try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { return false; }
+  const ap = [...ledger].reverse().find(e => hv(e, 'kind') === 'approval' && hv(e, 'approved') !== ITEM_YES);
+  if (!ap) return false;
+  const apCommit = entryCommit(repo, t.name, ap.number);
+  if (!apCommit) return false;
+  const headPlanText = readAt(repo, 'HEAD', planFile(t.name)) ?? '';
+  const apPlanText = readAt(repo, apCommit, planFile(t.name)) ?? '';
+  const apText = JSON.stringify(ap);
+  const provider = role.provider ?? 'pi';
+  if (!apText.includes(role.model) || !apText.includes(role.thinking)) return false;
+  if (provider !== 'pi' && !apText.includes(provider)) return false;
+  for (const n of numbers) {
+    const secRe = new RegExp(`^#{2,3}\\s+(?:Task\\s+)?${n}\\b[\\s\\S]*?(?=^#{2,3}\\s+(?:Task\\s+)?\\d+\\b|$)`, 'm');
+    const headTask = headPlanText.match(secRe)?.[0];
+    const apTask = apPlanText.match(secRe)?.[0];
+    if (!headTask || !apTask || headTask !== apTask) return false;
+    const taskRe = new RegExp(`\\btasks?\\s+(?:[^.\\n]*\\b)?${n}\\b`, 'i');
+    if (hv(ap, 'task') !== String(n) && !taskRe.test(apText)) return false;
+  }
+  return true;
+}
+
+function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, owner, brief, wait = false, minutes, loop, autoStart = null}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   if (unit === 'planning') refuseUncertainPlanner(ctx, name);
@@ -387,6 +413,12 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
   try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+  if ((unit === 'tasks' || unit === 'research') && exceedsWorkerCeiling(role, resolveProfiles({kitRoot, repo, env}))) {
+    const hasOwnerFlag = typeof owner === 'string' && owner.trim() !== '';
+    if (!hasOwnerFlag && !approvalCoversLaunch(repo, t, unit, got.numbers, role)) {
+      throw refuse('ceiling-exceeded', 'stop', `${modelAt(role.model, role.thinking, role.provider)} exceeds the worker ceiling (strong-executor): pass --owner "<their words>" for a single-hand exception or record an approval entry in ${planLedger(t.name)} for this exact task and model.`, NOTHING_WRITTEN);
+    }
+  }
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, awaitingResult: true});
@@ -866,8 +898,14 @@ export function endHands(ctx, {name}) {
         }
         if (h.ref && !h.closed) {
           const c = closeWorker({style: 'end', id: h.id, unit: h.unit, ref: h.ref, launcher: l});
-          if (c.line) (c.ok ? ended : failed).push(c.line);
-          if (c.closed) rec = {...rec, closed: true};
+          const confirmed = confirmWorkerStopped(l, h.ref);
+          if (confirmed.stopped) {
+            if (c.line) (c.ok ? ended : failed).push(c.line);
+            if (c.closed) rec = {...rec, closed: true};
+          } else {
+            failed.push(`${h.id} (${h.ref}) is unresolved: stop/close is not confirmed (${confirmed.state}${confirmed.detail ? `: ${confirmed.detail}` : ''})`);
+            rec = {...rec, closed: false, unresolved: true};
+          }
         }
         if (isOut(rec) && rec.closed) rec = {...rec, state: 'failed', why: 'the change ended', ended: new Date().toISOString()};
         if (JSON.stringify(rec) !== JSON.stringify(h)) { try { writeJson(file, rec); } catch { /* the folder is already gone */ } }
@@ -920,6 +958,11 @@ export function handStop(ctx, {id, why}) {
     if (h.ref) {
       const r = stopSession(l, h.ref);
       if (!r.ok) throw refuse(r.cannot ? 'cannot-stop' : 'stop-failed', 'stop', `the worker ${id} was not stopped: ${r.why}. Nothing was changed.`, NOTHING_WRITTEN);
+      const confirmed = confirmWorkerStopped(l, h.ref);
+      if (!confirmed.stopped) {
+        writeJson(file, {...h, unresolved: true, stopRequested: true, stopWhy: reason, stopState: confirmed.state, stopDetail: confirmed.detail, stopAt: new Date().toISOString()});
+        return {output: `${id}: unresolved: stop was sent to ${h.ref}, but terminal stop is not confirmed (${confirmed.state}${confirmed.detail ? `: ${confirmed.detail}` : ''}); the fence against new starts is preserved.\n`, state: 'unresolved', unresolved: true};
+      }
     }
     const s = h.ref ? workerState(l, h.ref) : {state: 'unknown', cost: null, detail: ''};
     const words = markFailed(ctx, {repo, folder, file, h, why: `stopped: ${reason}`, s, extra: {stopped: true}});

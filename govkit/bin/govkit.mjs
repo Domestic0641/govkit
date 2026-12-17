@@ -162,7 +162,7 @@ try {
   else if (reconciling) r = handReconcile(ctx, {id: pos[1], ref: flags.ref, notStarted: flags['not-started'] === true, why: flags.why === undefined ? undefined : [].concat(flags.why).join('; ')});
   else if (verb === 'hand' && waiting) r = handWait(ctx, {id: pos[1], ...(flags.timeout !== undefined ? {timeout: Number(flags.timeout)} : {})});
   else if (verb === 'hand') {
-    r = hand(ctx, {name: pos[0], unit: flags.unit, brief: flags.brief, items: flags.items, questions: flags.questions, tasks: flags.tasks, provider: flags.provider, model: flags.model, thinking: flags.thinking, wait: flags.wait === true, ...(flags.minutes !== undefined ? {minutes: Number(flags.minutes)} : {})});
+    r = hand(ctx, {name: pos[0], unit: flags.unit, brief: flags.brief, items: flags.items, questions: flags.questions, tasks: flags.tasks, provider: flags.provider, model: flags.model, thinking: flags.thinking, owner: flags.owner, wait: flags.wait === true, ...(flags.minutes !== undefined ? {minutes: Number(flags.minutes)} : {})});
     if (flags.wait === true && r.id) { const w = handWait(ctx, {id: r.id, ...(flags.timeout !== undefined ? {timeout: Number(flags.timeout)} : {})}); r = {output: r.output + w.output}; }
   }
   else if (verb === 'loop') r = loopCommand(ctx, {sub: pos[0], name: pos[1]});
