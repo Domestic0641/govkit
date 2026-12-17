@@ -279,3 +279,35 @@ Unchanged protected sections: Items, Executive summary, What changes where, Simp
 - govkit-models-and-the-session-reading-de-20261207 · `govkit models` and the session reading depend on the real `paseo inspect` JSON keys (`Model`, `Thinking`); a contract test against Paseo's output would catch a rename (open when the Meaning was checked)
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: normal-architect-ladder
+action: plan-review
+route: passed
+date: 2026-12-17
+session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+authority: none needed
+base: 366bbb20e
+summary: In-context re-check confirmed all 7 plan-review findings (2.1–2.7) and note 2.8 are resolved in commit 366bbb20e
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## What was corrected
+- Finding 2.1: Raised Risk from middle to high via `govkit level`, replaced the host-sharing assumption with the verified six-project list (`adr-delivery`, `adr-production`, `arbor-docs-library`, `dagster-etl`, `paseo-remote-exec`, `test-offload`), removed `/home/ubuntu/.config/govkit/model-roles.yaml` from this change's actions, and sequenced host migration after release + `govkit update --all`.
+- Finding 2.2: Added explicit owner decision with exact `{provider, model, thinking}` mappings for `govkit/config/model-roles.yaml` (copied into Task 1.1) and the host `profile_sets` with distinct `high.reviewer` slots; owner approved and directed removing the non-`antigravity` host sets when migrating post-release.
+- Finding 2.3: Updated `Research relied on` and `Evidence read` to cite report entries `#358` and `#359` plus the sibling-project and `code-limits.txt` evidence.
+- Finding 2.4: Specified adding the tier/worker slot listing to `modelsList` (Task 2.2 & Tests) and preserving `readingLimitLine(ctx.repo)` in `action.mjs` when dropping `intakeText` (Task 2.3 & Tests).
+- Finding 2.5: Added `tests/govkit/code-boundaries.test.mjs` to Tasks 1–3 Proofs and `tests/govkit/code-limits.txt` to their Read lists.
+- Finding 2.6: Narrowed Task 4, `Parts affected`, and `Tests` from 13/14 files to the 4 actually affected secondary test files (`hand-rereview.test.mjs`, `hand-packets.test.mjs`, `action-corrections.test.mjs`, `check-route.test.mjs`).
+- Finding 2.7 & Note 2.8: Changed Task 5 Proof to `node --test tests/govkit/text-limits.test.mjs`, added `AGENTS.md:127` and `govkit/trace.md` to Task 5, and preserved colon syntax in `govkit/records/plan.md:124`.
+
+## Checked against
+- Plan-review entry 2 findings 2.1–2.7 and note 2.8 against commit `366bbb20e` (`plans/normal-architect-ladder/plan.md` and `plans/normal-architect-ladder/ledger.md`). Every finding is settled and reflected in the plan's Meaning, Tasks, Tests, Documentation, and Proofs with owner approval recorded.
+
+## Findings
+none
