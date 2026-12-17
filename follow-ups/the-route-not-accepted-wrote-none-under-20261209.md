@@ -29,5 +29,5 @@ none
 - for: completion
 - seen-in: kit-text-changes-show-proof
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
