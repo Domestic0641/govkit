@@ -861,3 +861,38 @@ none
 
 ## Findings
 - [corrected] Live rehearsal blocked: `claude` CLI returned HTTP 403 `oauth_not_allowed_for_organization` (no Anthropic API key set), and `agy`, `codex`, and `paseo` lack a `$2 total` dollar-cap mechanism so cannot run without an unbounded substitute; owner can supply an Anthropic API key or approve an alternative cap/runner · evidence: `/tmp/govkit-rehearsal/logs/session-1-intake.jsonl` · touches: tasks (the reviewer said delivery) · why: Owner approved running Task 11 live rehearsal on pi with deepseek/deepseek-flash:low under the 5-session and 8-minute caps (Owner: "Run the live test with deepseek flash low on pi").
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: 77c4794e-dea5-45b2-89a8-b09db9550c4d
+authority: none needed
+base: 667875bca
+summary: Task 1 proof refresh stopped on strong-architect; downgrade to cheap-executor with verify-only guard
+task: 1
+outcome: blocked
+worker: tasks-20261217030116 · gemini-4-carbon
+
+## Done
+- No code changed; worktree clean. Task 1 implementation was already committed in entry 6 and updated by Tasks 2–7.
+
+## Proof observed
+- not verified: worker tasks-20261217030116 failed without writing a result file before refreshing the proof; downgrading Task 1 to cheap-executor to re-verify the existing proof cleanly.
+
+## Differs from the task
+- Stopped before refreshing proof so Task 1 can be downgraded from strong-architect to cheap-executor with an explicit verify-only guard.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Downgrade Task 1 profile from strong-architect to cheap-executor and add verify-only guard so proof refresh does not re-implement or revert Tasks 2–7 · evidence: tasks-20261217030116 hand.json (strong-architect -> gemini-4-carbon medium, failed without result) · touches: tasks
