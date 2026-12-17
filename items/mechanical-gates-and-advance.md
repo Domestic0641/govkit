@@ -277,17 +277,26 @@ No requirement changes: replacing `planning.md` with the compact additive-reveal
 ## Follow-ups taken up
 - stale-texts-after-levels-the-where-here-20261207
 - add-a-check-mode-to-govkit-bin-text-limi-20261215
+- add-a-failing-check-flag-to-govkit-bin-t-20261217
+- fix-changesbetween-in-govkit-bin-lib-tex-20261214
+- start-independent-delivery-review-only-w-20261214
+- count-review-failure-rounds-separately-f-20261217
+- require-necessity-before-escalating-a-fi-20261217
+- calibrate-task-readiness-on-accepted-del-20261217
+- the-route-not-accepted-wrote-none-under-20261209
+- the-rating-criteria-do-not-see-that-work-20261208
+- the-ratings-rule-gives-no-anchor-for-mid-20261207
 
 ## Record
 - entry: 1
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
-- date: 2026-12-16
-- session: 01a27d1d-585f-7556-a9bf-11a12626c86b
-- authority: Yes
-- base: 667875bca147a139740995dc13b77d2d3d1a8933
+- route: intent approved
+- date: 2026-12-17
+- session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+- authority: Okay, that's approved.
+- base: 9d44ad349aaa7c1274d3eb73aaf0d3d30851c55a
 - summary: Replace four named paths with stateless mechanical gates and advance
 - status: wanted
 - note:

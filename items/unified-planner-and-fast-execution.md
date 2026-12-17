@@ -129,17 +129,20 @@ No requirement changes: updating cards and static rules for single-session owner
 - for-simple-work-of-a-few-lines-with-a-co-20261207
 - the-limit-on-what-a-planning-session-rea-20261208
 - ensure-planners-use-govkit-hand-unit-res-20261215
+- optimize-whole-delivery-cost-with-warm-c-20261217
+- grep-downstream-test-fixtures-before-wri-20261213
+- open-ended-exploration-needs-its-own-way-20261208
 
 ## Record
 - entry: 1
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
-- date: 2026-12-16
-- session: 01a27d1d-585f-7556-a9bf-11a12626c86b
-- authority: Yes
-- base: 667875bca147a139740995dc13b77d2d3d1a8933
+- route: intent approved
+- date: 2026-12-17
+- session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+- authority: Okay, that's approved.
+- base: 9d44ad349aaa7c1274d3eb73aaf0d3d30851c55a
 - summary: Keep initial session as planner with fast in-context execution and research
 - status: wanted
 - note:

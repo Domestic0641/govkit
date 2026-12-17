@@ -28453,3 +28453,650 @@ none needed
 
 ## Supersedes
 none
+
+---
+
+entry: 366
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: 2f63ff295
+summary: Review all open follow-ups and map relevant ones to the active item sequence
+concerns: planning, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, execution-cost-guard
+status: open
+
+
+## Question
+Which of the currently open follow-ups (all 148) support the objectives of the active item sequence (`execution-cost-guard` / `execution-safety`, `single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`, and any other active/in-progress items in the current sequence such as `completion-item-blob`), and how should each relevant follow-up be mapped? Specifically:
+1. Which open follow-ups directly support or fit into an item in the active sequence (name the target item, why it supports that item's objectives, and whether it should be folded into the item's requirements/plan, done as a prerequisite, or handled alongside)?
+2. Which open follow-ups are new or changed since research report `#318` (2026-12-16), and do any `#318` mappings need updating after `slim-ceremony-and-triage` and `max-rating-picks-tier` landed?
+3. Which open follow-ups will be superseded, resolved, or reshaped by items in the active sequence?
+4. For the remaining open follow-ups, confirm they sit outside the active sequence (group briefly by theme/other sequence so nothing is missed).
+
+Decision that changes on the answer: whether to update any active-sequence wanted items (or fold follow-ups into upcoming plans) before building `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` (and while finishing `execution-cost-guard`).
+
+## Where to look
+- All open follow-ups (`bin/govkit follow-up list --status open` and the underlying follow-up records in the repository).
+- Wanted item definitions for the active sequence (`single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`, `execution-cost-guard`, `completion-item-blob`) and the open plan `execution-safety`.
+- Prior research entries `#318` (2026-12-16 follow-up triage for the 4 simplification items) and `#355` (2026-12-17 owner-approved planning order) via `bin/govkit research show 318` and `bin/govkit research show 355`.
+- Repository evidence only; no outside sources needed.
+
+## Budget and stop
+Repository-only inventory and mapping (target ~10–15 minutes). Stop once all open follow-ups have been accounted for against the active item sequence, deltas from `#318` are identified, and concrete fold-in / supersede / defer recommendations are documented.
+
+## Handed to
+Handed to a govkit research worker (`bin/govkit hand follow-up-mapping --unit research`) because reviewing all 148 open follow-ups and cross-checking them against the active item specs and `#318` is a broad repository inventory that exceeds the planner's 3-file read limit.
+
+---
+
+entry: 367
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: 2f63ff295
+summary: Body-level audit of all open follow-ups in the 11 capabilities touched by the active item sequence
+concerns: planning, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, execution-cost-guard
+status: open
+
+## Question
+Read the **full body** (not just `for:`, `seen-in:`, or summary) of every open follow-up in the 11 capabilities touched by the active item sequence (`planning`, `execution`, `sessions`, `records`, `owner-approvals`, `proportion`, `completion`, `review`, `research`, `kit-text`, `model-selection`) — including all pre-2026-12-16 follow-ups that report #1 skipped. Compare each against the full wanted-item specs of `execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` (and locate the `execution-safety` plan across branches/worktrees if it is not on `records`).
+
+For every follow-up that interacts with any of those 4 active items (beyond what is already listed in `Follow-ups taken up` on those items):
+1. Give its ID, capability, `seen-in`, and a concise factual summary of what its body actually asks for.
+2. Identify the exact mechanism/requirement in the active item(s) it touches.
+3. Classify the factual relationship so the planner can judge whether to take it up: (a) directly supports/strengthens the item's objective, (b) is superseded/obsoleted/reshaped by the item, or (c) touches the same area but is a separate concern / scope expansion.
+4. For the clearly orthogonal follow-ups in these 11 capabilities, list them briefly grouped by theme/queued item to confirm every body was read.
+
+Decision that changes on the answer: which open follow-ups in the touched capabilities the planner should recommend folding into (or marking superseded by) `execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, or `unified-planner-and-fast-execution`.
+
+## Where to look
+- All open follow-ups in the 11 touched capabilities via `bin/govkit follow-up list --status open` and `bin/govkit follow-up show <id>` (or reading `records:follow-ups/*.md` directly via git).
+- Full wanted-item records: `bin/govkit item show execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`.
+- Open plan `execution-safety` (check `git branch -a`, `git worktree list`, or `plans/`).
+- Repository evidence only; no outside sources needed.
+
+## Budget and stop
+Repository-only body-level audit. Stop only once every open follow-up in the 11 touched capabilities has had its full body read and accounted for (zero skipped bodies).
+
+## Handed to
+Handed to a govkit research worker (`bin/govkit hand follow-up-mapping --unit research --questions 2`) on the regular executor (`gemini-4-hydrogen · medium`) to perform complete body-level fact-finding for planner judgment.
+
+---
+
+entry: 368
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: 2f63ff295
+summary: Body-level audit of all open new-capability and remaining follow-ups against the active item sequence
+concerns: planning, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, execution-cost-guard
+status: open
+
+## Question
+Read the **full body** (not just `for:`, `seen-in:`, or summary) of every open follow-up under `new capability`, `authority`, `distribution`, and `project-processes` (~60 follow-ups total). Compare each against the full wanted-item specs of `execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution`.
+
+For every follow-up whose body overlaps, supports, conflicts with, or would be superseded/reshaped by any of those 4 active items:
+1. Give its ID, capability, `seen-in`, and a concise factual summary of what its body actually asks for.
+2. Identify the exact mechanism/requirement in the active item(s) it interacts with.
+3. Classify the factual relationship so the planner can judge: (a) directly supports/strengthens the item's objective, (b) is superseded/obsoleted/reshaped by the item, or (c) touches the same area but is a separate concern / scope expansion.
+4. For the clearly unrelated follow-ups in these groups, list them briefly grouped by theme/other sequence to confirm every body was read.
+
+Decision that changes on the answer: whether any `new capability` or cross-cutting open follow-ups should be absorbed into, coordinated with, or retired by the active item sequence.
+
+## Where to look
+- All open follow-ups under `new capability`, `authority`, `distribution`, and `project-processes` via `bin/govkit follow-up list --status open` and `bin/govkit follow-up show <id>` (or reading `records:follow-ups/*.md` directly via git).
+- Full wanted-item records: `bin/govkit item show execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`.
+- Repository evidence only; no outside sources needed.
+
+## Budget and stop
+Repository-only body-level audit. Stop only once every open follow-up in `new capability`, `authority`, `distribution`, and `project-processes` has had its full body read and accounted for (zero skipped bodies).
+
+## Handed to
+Handed to a govkit research worker (`bin/govkit hand follow-up-mapping --unit research --questions 3`) on the regular executor (`gemini-4-hydrogen · medium`) to perform complete body-level fact-finding for planner judgment.
+
+---
+
+entry: 369
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: 2f63ff295
+summary: All 148 open follow-ups accounted for against the active item sequence; 15 directly map (6 prior from #318, 6 new owner items, 3 duplicates/related), 17 are new/changed since #318, and 133 sit outside.
+concerns: planning, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. Open follow-ups directly supporting the active item sequence
+Observation from `bin/govkit follow-up list --status open` (148 open) and `records:items/*.md`:
+- **`execution-cost-guard`**:
+  - `re-run-stale-task-proof-commands-directl-20261217` (`[owner]`, `execution`, seen in `execution-safety`): directly supports avoiding wasted worker launches on stale proof; handle alongside or fold into `execution-cost-guard` / `mechanical-gates-and-advance` (note `narrow-dispatch-safeguards-before-the-pr-20261217` and `verify-worker-cancellation-separately-fr-20261217` from `#355` are already resolved/not in the open list).
+  - `make-loop-write-list-misses-recoverable-20261217` (`[owner]`, `execution`, seen in `execution-safety`): prevents unnecessary 2-block owner stops on loop Write-list misses; fold into `execution-cost-guard` or `mechanical-gates-and-advance`.
+- **`single-change-artifact`**:
+  - `a-wanted-item-is-the-first-section-of-it-20261207` (`records`, from `#318`): already taken up in the item's design (one progressive item/plan artifact).
+  - `keep-execution-exceptions-and-approval-s-20261217` (`[owner]`, `owner-approvals`, seen in `single-change-artifact`): fold into `single-change-artifact` requirements/plan so execution exceptions and approval scope live in the progressive record.
+- **`mechanical-gates-and-advance`**:
+  - `stale-texts-after-levels-the-where-here-20261207` (`planning`, from `#318`): already mapped to `mechanical-gates-and-advance`.
+  - `add-a-check-mode-to-govkit-bin-text-limi-20261215` (`kit-text`, from `#318`): already mapped to `mechanical-gates-and-advance`, with two duplicates to merge into it: `govkit-bin-text-limits-mjs-exits-0-even-20261210` and the new `add-a-failing-check-flag-to-govkit-bin-t-20261217` (seen in `normal-architect-ladder`).
+  - `require-necessity-before-escalating-a-fi-20261217` (`[owner]`, `planning`, seen in `mechanical-gates-and-advance`): fold into `mechanical-gates-and-advance` plan/requirements.
+  - `count-review-failure-rounds-separately-f-20261217` (`[owner]`, `planning`, seen in `mechanical-gates-and-advance`): fold into `mechanical-gates-and-advance` plan/requirements.
+  - `calibrate-task-readiness-on-accepted-del-20261217` (`[owner]`, `execution`, seen in `mechanical-gates-and-advance`): fold into `mechanical-gates-and-advance` plan/requirements.
+- **`unified-planner-and-fast-execution`**:
+  - `for-simple-work-of-a-few-lines-with-a-co-20261207`, `the-limit-on-what-a-planning-session-rea-20261208`, `ensure-planners-use-govkit-hand-unit-res-20261215` (plus duplicate `main-session-did-not-use-govkit-planning-20261214`): all from `#318`, remain mapped to `unified-planner-and-fast-execution`.
+  - `optimize-whole-delivery-cost-with-warm-c-20261217` (`[owner]`, `execution`, seen in `unified-planner-and-fast-execution`): fold into `unified-planner-and-fast-execution` plan/requirements.
+- **`completion-item-blob`**:
+  - `Follow-ups taken up: none`; its `Not included` explicitly excludes other completion follow-ups.
+
+### 2. New or changed since `#318` (2026-12-16) and post-landing updates
+- `#318` had 154 open follow-ups; `bin/govkit follow-up list --status open` now has 148.
+- `slim-ceremony-and-triage` landed and resolved its 6 taken-up follow-ups from `#318`.
+- `max-rating-picks-tier` landed and reduced `model-selection` open follow-ups from 13 (in `#318`) to 8.
+- 17 open follow-ups are dated `2026-12-16` or `2026-12-17`:
+  - 6 directly map to the active sequence (`keep-execution-exceptions-and-approval-s-20261217`, `require-necessity-before-escalating-a-fi-20261217`, `count-review-failure-rounds-separately-f-20261217`, `calibrate-task-readiness-on-accepted-del-20261217`, `optimize-whole-delivery-cost-with-warm-c-20261217`, `add-a-failing-check-flag-to-govkit-bin-t-20261217`).
+  - 2 from `execution-safety` (`re-run-stale-task-proof-commands-directl-20261217`, `make-loop-write-list-misses-recoverable-20261217`) support `execution-cost-guard` / `mechanical-gates-and-advance`.
+  - 3 are explicitly deferred to queued items (`reassess-verification-gaps-after-mechani-20261217` -> `verification-integrity`, `reassess-research-completeness-against-b-20261217` -> `research-completeness`, `reassess-quick-edits-against-gate-and-wa-20261217` -> `automatic-in-place`).
+  - 6 are outside the active sequence (`validate-research-answers-against-open-q-20261217`, `update-stale-profile-names-in-capabiliti-20261217`, `update-govkit-needs-md-line-92-l34-curre-20261217`, `remove-temporary-slow-lane-proof-workaro-20261217`, `compare-the-project-check-s-367-4-s-agai-20261216`, `carry-successful-retry-edits-into-the-ne-20261216`).
+
+### 3. Superseded, resolved, or reshaped by the active sequence
+- `add-a-failing-check-flag-to-govkit-bin-t-20261217` and `govkit-bin-text-limits-mjs-exits-0-even-20261210` are duplicates of `add-a-check-mode-to-govkit-bin-text-limi-20261215` (resolved by `mechanical-gates-and-advance`).
+- `main-session-did-not-use-govkit-planning-20261214` is a duplicate of `ensure-planners-use-govkit-hand-unit-res-20261215` (resolved by `unified-planner-and-fast-execution`).
+- `a-route-done-in-place-that-is-killed-dur-20261209` (`completion`) will be superseded/reshaped once `mechanical-gates-and-advance` replaces the named paths.
+
+### 4. Remaining open follow-ups outside the active sequence
+The remaining 133 open follow-ups sit outside the active sequence across: `new capability` (41 total, incl. 37 outside), `distribution` (16), `planning` (15 total, 12 outside), `execution` (12 total, 7 outside), `sessions` (11), `review` (9 total, 8 outside), `records` (9 total, 8 outside), `model-selection` (8), `completion` (6), `kit-text` (6 total, 3 outside), `owner-approvals` (4 total, 3 outside), `proportion` (4 total, 3 outside), `research` (4 total, 2 outside), `authority` (2), `project-processes` (1).
+
+## Repository surfaces
+- `records:follow-ups/*.md` (148 open follow-ups via `bin/govkit follow-up list --status open`): `exists`.
+- `records:items/execution-cost-guard.md`, `records:items/single-change-artifact.md`, `records:items/mechanical-gates-and-advance.md`, `records:items/unified-planner-and-fast-execution.md`, `records:items/completion-item-blob.md`: `exists`.
+- `records:plans/execution-safety/plan.md`: `missing` on `records` branch.
+- `records:research/318.md`, `records:research/355.md` (via `bin/govkit research show 318` and `355`): `exists`.
+
+## External sources
+none needed
+
+## What this changes
+Confirms `#318` mappings remain valid after `slim-ceremony-and-triage` and `max-rating-picks-tier`, adds the 6 new owner/duplicate follow-ups to `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution`, and flags `re-run-stale-task-proof-commands-directl-20261217` and `make-loop-write-list-misses-recoverable-20261217` for `execution-cost-guard` / `mechanical-gates-and-advance`.
+
+## Not checked
+Individual bodies of the 131 pre-2026-12-16 follow-ups outside the `#318` taken-up list were not re-read beyond their `for:`, `seen-in:`, and summary lines.
+
+## Supersedes
+none
+
+---
+
+entry: 370
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: e302f8f94
+summary: Body-level audit of all 60 open follow-ups under new capability, authority, distribution, and project-processes against the four active items
+concerns: planning, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution, execution-cost-guard
+answers: 3
+outcome: answered
+
+## Answer
+All 60 open follow-ups across `new capability` (41), `distribution` (16), `authority` (2), and `project-processes` (1) had their full bodies read via `bin/govkit follow-up show` and were compared against the full wanted-item records for `execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution`.
+
+Observation: 20 follow-ups interact with the 4 active items; 40 are unrelated.
+
+### 1. Directly supports / strengthens the item's objective (3)
+1. **`add-a-failing-check-flag-to-govkit-bin-t-20261217`** (`new capability`, `seen-in: normal-architect-ladder`)
+   - Body: `govkit/bin/lib/loop.mjs:120` runs `node govkit/bin/text-limits.mjs --check`, but `text-limits.mjs` ignores `--check` and exits 0 even when `compare()` finds over/under/missing entries.
+   - Interaction: `mechanical-gates-and-advance` (already lists `add-a-check-mode-to-govkit-bin-text-limi-20261215` under `Follow-ups taken up`; also enforces `kit-text` limit-raise gating at Gate 7) and `execution-cost-guard` (requires zero limit growth).
+   - Classification: (a) directly supports/strengthens (and duplicates an already-taken-up follow-up).
+2. **`fix-changesbetween-in-govkit-bin-lib-tex-20261214`** (`new capability`, `seen-in: code-design-and-test-separation-standard`)
+   - Body: `changesBetween()` in `govkit/bin/lib/text-size.mjs:219` (called by `complete.mjs:284,397`) should diff both `govkit/text-limits.txt` and `govkit/start-limits.txt`, because `start-limits.txt` raises are currently neither reported nor gated at completion.
+   - Interaction: `mechanical-gates-and-advance` Gate 7 (`Completion` R1 `Gate 7 auto-merge` requires no kit-text limit raises for `auto-merge`) and `execution-cost-guard` (zero limit growth).
+   - Classification: (a) directly supports/strengthens (prevents `start-limits.txt` raises from slipping past Gate 7 `auto-merge`).
+3. **`a-loop-record-is-only-as-safe-as-every-p-20261214`** (`new capability`, `seen-in: execution-loop-fixes`)
+   - Body: `loop.mjs` (`save`, `collect`, `accept`, `dispatch`) rewrites the loop record from memory after waits/proofs/launches, silently undoing a concurrent `loop stop` between saves; asks for a single save that re-reads an ended record under the lock.
+   - Interaction: `execution-cost-guard` (`sessions` Requirement `Cancellation accounts for active workers`, `Cancel during execution`).
+   - Classification: (a) directly supports/strengthens (ensures `loop stop` state cannot be overwritten mid-step).
+
+### 2. Superseded / obsoleted / reshaped by the item (7)
+4. **`one-call-that-answers-several-sections-o-20261205`** (`new capability`, `seen-in: direct work`)
+   - Body: `record submit --section` takes one section per call, forcing agents to write ad-hoc helpers; proposes one call that answers several sections.
+   - Interaction: `single-change-artifact` (collapses active drafts into `change.md` and drops `governance-ledger.approval.md` essay sections) and `mechanical-gates-and-advance` (replaces multi-step `record submit` + `route` with `govkit advance <name>`, making `record submit` optional on the happy path).
+   - Classification: (b) superseded/obsoleted.
+5. **`for-simple-work-main-session-executor-me-20261208`** (`new capability`, `seen-in: direct work`)
+   - Body: On the `simple` path, let the main session start the executor directly as a subagent without opening a new workspace for the change.
+   - Interaction: `mechanical-gates-and-advance` (retires the `simple` named path) and `unified-planner-and-fast-execution` (`sessions` R8/R9 keep the initial session as active planner/executor on the change's worktree; `execution` R1 runs 1–3 file low-risk edits in-context without a worker and sends larger tasks to kit workers in the change workspace).
+   - Classification: (b) superseded/reshaped.
+6. **`update-govkit-needs-md-line-92-l34-curre-20261217`** (`new capability`, `seen-in: normal-architect-ladder`)
+   - Body: Update `govkit/needs.md` line 92 (`L34`) from six profiles to reference the eight tier/worker slots.
+   - Interaction: `execution-cost-guard` (`model-selection` renames worker profiles to `executor` and `strong-executor`, makes `executor` the default, requires a reason for `strong-executor`, and refuses planner/reviewer tier slots without a scoped exception).
+   - Classification: (b) reshaped (updating `L34` for eight slots without `execution-cost-guard` ceiling/exception rules would immediately go stale).
+7. **`validate-research-answers-against-open-q-20261217`** (`new capability`, `seen-in: normal-architect-ladder`)
+   - Body: Validate `answers:` against open question entry IDs on `record submit` and check in `checkPlanRefs` that `Research relied on` cites `report`/`note` entries rather than open `question` entries.
+   - Interaction: `single-change-artifact` (drops `Research relied on` from `governance-ledger.approval.md` and moves research citations below the line in `change.md`), `mechanical-gates-and-advance` (`record submit` optional on happy path), and `unified-planner-and-fast-execution` (`research` R2 adds one-command `govkit research <name> "<q>"` dispatch; `Not included` leaves citation/completeness rules to `research-completeness`).
+   - Classification: (b) reshaped (the `Research relied on` approval-record check is obsoleted by `single-change-artifact`, while `answers:` validation on report submission remains relevant to `research-completeness`).
+8. **`improve-govkit-bin-lib-hand-mjs-research-20261214`** (`new capability`, `seen-in: kit-logic-testable-in-memory`)
+   - Body: Improve `hand.mjs` research-citation resolution so citing a `kind: question` entry warns at plan check or auto-pulls its answering `kind: report` into review packets.
+   - Interaction: `single-change-artifact` (drops `Research relied on` from `governance-ledger.approval.md`) and `unified-planner-and-fast-execution` (`Not included` leaves review-packet citation rules to `research-completeness`).
+   - Classification: (b) reshaped.
+9. **`a-planner-s-research-result-cannot-be-fi-20261208`** (`new capability`, `seen-in: direct work`)
+   - Body: `draftsOf` in `hand.mjs` looks in `primaryTop(repo)` when stage is not open while `start planning` wrote `.start.json` in the change worktree, preventing filing research before plan approval.
+   - Interaction: `unified-planner-and-fast-execution` (`research` R2 one-command `govkit research` dispatch/filing and `sessions` R8 keeping the initial session on the change worktree from Gate 0) and `single-change-artifact` (`change.md` replacing split draft files).
+   - Classification: (b) reshaped.
+10. **`a-long-wait-for-the-owner-s-acceptance-e-20261204`** (`new capability`, `seen-in: direct work`)
+    - Body: Long waits for owner acceptance expire prompt caches and re-bill the planning context; proposes fresh short completion sessions or hand-over notes.
+    - Interaction: `mechanical-gates-and-advance` (`completion` R1 `Gate 7 auto-merge` eliminates owner acceptance waits for low-risk, localized, proof-only changes) and `unified-planner-and-fast-execution` (fewer stops / single session).
+    - Classification: (b) partially reshaped/mitigated (eliminated for `auto-merge` changes; remains a separate concern for Gate 7 `owner-accept` waits).
+
+### 3. Touches the same area, separate concern / scope expansion (10)
+11. **`update-stale-profile-names-in-capabiliti-20261217`** (`new capability`, `seen-in: normal-architect-ladder`) — Touches `capabilities/execution.md:88` R7 (`normal-planner`, `strong-architect` wording); `execution-cost-guard` renames worker profiles but explicitly excludes planner/reviewer ratings.
+12. **`a-model-with-a-provider-style-prefix-tha-20261209`** (`new capability`, `seen-in: general-hand-over`) — Touches pre-launch model validation in `launch.mjs`, which `execution-cost-guard` guards for ceiling/exceptions, but Paseo exiting 0 on unknown `provider/model` is a separate launcher bug.
+13. **`a-project-updated-to-a-release-that-know-20261207`** (`distribution`, `seen-in: profiles`) — Touches `config.mjs` `govkit.yaml` key compatibility (`parseConfig` rejects unknown keys); `execution-cost-guard` handles legacy `cheap-executor` backward compatibility, whereas forward-compatibility for unknown keys is separate.
+14. **`the-project-settings-reader-has-no-test-20261206`** (`distribution`, `seen-in: model-selection`) — `execution-cost-guard` modifies `config.mjs` `parseConfig` for `executor`/`strong-executor`, but adding a full unit test suite for `parseConfig` is a separate concern.
+15. **`add-a-structural-test-in-tests-govkit-or-20261215`** (`new capability`, `seen-in: hosted-project-refactor-process`) — `mechanical-gates-and-advance` (`govkit advance`) and `unified-planner-and-fast-execution` (`govkit research`) add CLI commands/flags to `govkit.mjs`, but a general option-metadata structural test is separate.
+16. **`a-line-of-a-card-s-step-that-starts-with-20261208`** (`authority`, `seen-in: session-orchestration`) — `mechanical-gates-and-advance` rewrites cards (`planning.md`), but fixing `framework.mjs:157-162` silently dropping `- ` step lines is a separate parser bug.
+17. **`after-an-accepted-change-the-kit-could-n-20261209`** (`new capability`, `seen-in: direct work`) — `mechanical-gates-and-advance` Gate 7 `auto-merge` triggers worktree/branch cleanup automatically, but fixing cleanup failure on `.govkit/hand` and git-ignored caches is a separate concern.
+18. **`a-project-setting-that-serves-the-projec-20261209`** (`new capability`, `seen-in: kit-text-changes-show-proof`) — `mechanical-gates-and-advance` introduces path-based mechanical floors, but a project-level `paths` key in `govkit.yaml` `actions` is a separate feature.
+19. **`a-capability-for-strategy-deciding-what-20261207`** (`new capability`, `seen-in: direct work`) — `single-change-artifact` (`planning` R3) composes ordering from dependencies/priority, while `mechanical-gates-and-advance` and `unified-planner-and-fast-execution` explicitly exclude strategy-triage commands (`triage-digest`, batch `follow-up apply`).
+20. **`an-update-skips-a-project-whose-main-che-20261206`** (`distribution`, `seen-in: projects-stay-current`) — `unified-planner-and-fast-execution` keeps the initial session active (including primary-checkout pre-change research), but update-sweep skipping projects with active agents in main checkout is a separate `distribution` concern.
+
+### 4. Clearly unrelated follow-ups (40, grouped by theme/sequence)
+- **`move-from-old-kit` & `distribution` migration/docs (12):** `when-the-fifth-project-has-moved-from-th-20261206`, `the-move-s-survey-could-list-every-place-20261206`, `the-move-from-the-old-kit-carries-a-proj-20261206`, `finish-gives-no-account-of-what-it-alrea-20261206`, `the-skill-md-error-table-row-for-check-r-20261208`, `windows-change-approval-does-not-recogni-20261207`, `project-check-runs-without-installed-dep-20261207`, `follow-ups-filed-by-the-move-are-labelle-20261207`, `a-move-session-pushed-twice-without-an-a-20261207` (`authority`), `a-change-to-the-move-helper-landed-while-20261207`, `no-released-text-describes-the-keys-of-c-20261209`, `a-project-s-govkit-yaml-accepts-rules-fo-20261209`.
+- **Internal code/module refactoring & notes (`govkit-pure-cores`, `atomic-task-slicing`, `delivery-convergence`, `projects-stay-current`, `remove-legacy-folder`, `levels`, `code-design`) (11):** `task-2-should-make-records-core-mjs-the-20261215`, `current-govkit-bin-lib-has-42-mjs-module-20261215`, `the-pinned-snapshot-writes-every-path-of-20261212`, `the-new-task-fields-and-the-pinned-assig-20261212`, `the-legacy-and-new-format-reuse-terms-ar-20261212`, `the-built-test-helper-silently-accepts-a-20261212`, `the-audit-inventories-still-cite-the-old-20261212` (`distribution`), `git-store-mjs-and-install-mjs-now-import-20261206` (`distribution`), `git-store-mjs-treats-merge-tree-as-a-cal-20261208`, `the-review-entry-s-sections-for-a-delive-20261207`, `update-agents-md-120-121-which-lists-onl-20261214`.
+- **Execution loop, launcher, check coordination & plan-check edge cases (`execution-loop-fixes`, `delivery-check-coordination`, `one-readable-timer`, `evidence-reuse`, `one-place-and-owner`) (12):** `workercheck-waits-a-whole-wait-budget-pe-20261214`, `the-pre-send-classification-reads-fetch-20261214`, `the-check-s-background-launcher-writes-o-20261214`, `the-background-capable-path-treats-a-ter-20261214`, `on-a-real-windows-host-the-windows-branc-20261214`, `action-mjs-still-imports-pendingtasklist-20261214`, `a-governed-plan-cannot-carry-a-folder-wr-20261214`, `a-test-for-the-empty-folder-rule-itself-20261208`, `a-plan-step-cannot-name-a-top-level-dotf-20261208`, `a-live-check-of-heartbeat-update-with-a-20261208`, `compare-the-project-check-s-367-4-s-agai-20261216`, `small-robustness-defects-found-by-readin-20261204`.
+- **Future capabilities, live-check tooling, portability & project-local processes (5):** `the-scratch-trial-becomes-a-tool-one-com-20261207`, `a-refactoring-path-measure-existing-test-20261207`, `a-capability-for-self-improvement-the-pr-20261207`, `hand-over-and-cost-recording-work-only-u-20261204`, `project-local-kinds-of-follow-up-for-exa-20261209` (`project-processes`).
+
+## Repository surfaces
+- `records:items/execution-cost-guard.md`, `records:items/single-change-artifact.md`, `records:items/mechanical-gates-and-advance.md`, `records:items/unified-planner-and-fast-execution.md` (via `bin/govkit item show`): `exists`, active wanted-item specs compared against follow-ups.
+- `records:follow-ups/*.md` (via `bin/govkit follow-up list --status open` and `bin/govkit follow-up show <id>`): `exists`, all 60 open follow-ups in `new capability`, `authority`, `distribution`, and `project-processes` read in full.
+
+## External sources
+none needed
+
+## What this changes
+- `mechanical-gates-and-advance` already takes up `add-a-check-mode-to-govkit-bin-text-limi-20261215`, making `add-a-failing-check-flag-to-govkit-bin-t-20261217` a duplicate/supporting record; `fix-changesbetween-in-govkit-bin-lib-tex-20261214` directly hardens Gate 7 `auto-merge` against unflagged `start-limits.txt` raises.
+- `execution-cost-guard` is directly strengthened by `a-loop-record-is-only-as-safe-as-every-p-20261214` (preventing `loop stop` from being overwritten) and reshapes `update-govkit-needs-md-line-92-l34-curre-20261217`.
+- `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` together supersede or reshape 6 follow-ups (`one-call-that-answers-several-sections-o-20261205`, `for-simple-work-main-session-executor-me-20261208`, `validate-research-answers-against-open-q-20261217`, `improve-govkit-bin-lib-hand-mjs-research-20261214`, `a-planner-s-research-result-cannot-be-fi-20261208`, and partially `a-long-wait-for-the-owner-s-acceptance-e-20261204`).
+
+## Not checked
+- Open follow-ups outside `new capability`, `authority`, `distribution`, and `project-processes` (covered by other research units).
+- Underlying implementation files named inside the follow-ups (this audit compared follow-up bodies against the four wanted-item specs).
+
+## Supersedes
+none
+
+---
+
+entry: 371
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: none needed
+base: e302f8f94
+summary: Body-level audit of all 88 open follow-ups across the 11 capabilities touched by the active item sequence
+concerns: planning, execution, sessions, records, owner-approvals, proportion, completion, review, research, kit-text, model-selection, execution-cost-guard, single-change-artifact, mechanical-gates-and-advance, unified-planner-and-fast-execution
+answers: 2
+outcome: answered
+
+## Answer
+
+All **88 open follow-ups** across the 11 touched capabilities (`planning`: 15, `execution`: 12, `sessions`: 11, `records`: 9, `owner-approvals`: 4, `proportion`: 4, `completion`: 6, `review`: 9, `research`: 4, `kit-text`: 6, `model-selection`: 8) had their full bodies read from `records:follow-ups/*.md` and compared against the four active wanted items (`execution-cost-guard`, `single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`) and the in-flight `execution-safety` plan in `.govkit/worktrees/execution-safety/plans/execution-safety/plan.md`. Zero bodies were skipped.
+
+None of the 88 open follow-ups are already listed in `Follow-ups taken up` on any of the four items (all currently listed `Follow-ups taken up` entries are already closed).
+
+### Location of `execution-safety`
+- Found on branch `change/execution-safety` at worktree `/home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/execution-safety` (commit `4c9e55e44`), implementing item `execution-cost-guard` (`plans/execution-safety/plan.md`, `plans/execution-safety/ledger.md`). It is not on `records` because `plans/` lives on change branches until completion.
+
+
+### A. Open follow-ups that interact with the 4 active items (39 follow-ups)
+
+#### Directly supports / strengthens the item's objective (a)
+
+1. **`count-review-failure-rounds-separately-f-20261217`** (`planning`, `seen-in: mechanical-gates-and-advance`, `[owner]`)
+   - **Body asks for:** Separate review/correction retry rounds from execution replanning/recovery entries (`roundsSince` in `govkit/bin/lib/action-core.mjs`), or reset the counter when entering delivery review, so execution replans don't trigger the 3-round owner stop on the first delivery review.
+   - **Touches:** `mechanical-gates-and-advance` (`planning` R15 `Findings stop work`, `proportion` R3 Gate 5 Execution vs Gate 6 Delivery Review, `review` R1 correction rounds).
+   - **Classification:** **(a) Directly supports/strengthens** `mechanical-gates-and-advance` (Gate 5 execution replanning vs Gate 6 review-round accounting).
+
+2. **`grep-downstream-test-fixtures-before-wri-20261213`** (`planning`, `seen-in: loop-filing-and-timeout`, `[owner]`)
+   - **Body asks for:** Grep downstream test fixtures before writing a correction pass that tightens a shared contract so roundtrips converge.
+   - **Touches:** `unified-planner-and-fast-execution` (`research` R4 inline read-only `rg` budget) and `execution-cost-guard` (design-before-slicing / bounded delivery).
+   - **Classification:** **(a) Directly supports/strengthens** `unified-planner-and-fast-execution` R4 (makes inline `rg` checks routine without the 3-file cap).
+
+3. **`require-necessity-before-escalating-a-fi-20261217`** (`planning`, `seen-in: mechanical-gates-and-advance`, `[owner]`)
+   - **Body asks for:** At existing planning/review decisions, distinguish observed failure, unavoidable safety constraint, and prediction; try local correction, re-slicing, in-scope replanning, existing mechanism, or deferral before proposing separate work; keep `evidence-reuse` dropped; reconsider continuing/narrowing/withdrawing on material cost growth or major review findings using existing stops (no new stage).
+   - **Touches:** `mechanical-gates-and-advance` (`planning` R15, `review` R1, `proportion` R3 existing stops) and `execution-cost-guard` (`Not included`: `evidence-reuse` remains dropped).
+   - **Classification:** **(a) Directly supports/strengthens** `mechanical-gates-and-advance` (explicitly designed to operate within existing stops/gates without adding a new stage).
+
+4. **`the-planner-is-shown-for-each-file-a-tas-20261207`** (`planning`, `seen-in: levels`)
+   - **Body asks for:** Show the planner which test files pin each file a task changes so task proofs don't miss broken tests.
+   - **Touches:** `unified-planner-and-fast-execution` (`research` R4 inline `rg` budget).
+   - **Classification:** **(a) Directly supports** `unified-planner-and-fast-execution` R4 (enables inline lookup), while automated per-file test-pinning display in plan output is **(c) a separate planning-tooling enhancement**.
+
+5. **`calibrate-task-readiness-on-accepted-del-20261217`** (`execution`, `seen-in: mechanical-gates-and-advance`, `[owner]`)
+   - **Body asks for:** Use the planned historical audit of `plans/` ledgers and existing gates to calibrate task-readiness signals (>5 steps, >4 edited files, ~60k estimated input tokens as provisional review signals, not fixed caps), check real packets/exceptions before dispatch, keep implementation distinct from current proof, and reassess `automatic-in-place` and `verification-integrity` against actual gate coverage.
+   - **Touches:** `mechanical-gates-and-advance` (`proportion` R2 scenario `Rating dimensions validated by project evidence` / `What changes` bullet 1) and `execution-cost-guard` (`Not included` defers task-readiness calibration while implementing the >4 `Write:` / >5 steps review-trigger warning).
+   - **Classification:** **(a) Directly supports/strengthens** `mechanical-gates-and-advance` (shares the same planned `plans/` ledger audit) and provides post-audit calibration for `execution-cost-guard`.
+
+6. **`optimize-whole-delivery-cost-with-warm-c-20261217`** (`execution`, `seen-in: unified-planner-and-fast-execution`, `[owner]`)
+   - **Body asks for:** After mechanical gates, keep bounded low-risk work in-context when allowed, share discovery once, settle architecture before delegation, give workers exact functions/ranges/decisions/discriminating proof, prefer cheap for small mechanical command proofs and regular for settled stateful work, stop nonconverging work, and measure total delivery cost per accepted result.
+   - **Touches:** `unified-planner-and-fast-execution` (`execution` R1 in-context Gate 5, `sessions` R8/R9 warm planner) and `execution-cost-guard` (design-before-slicing, worker mix, stopping unchanged no-return retries).
+   - **Classification:** **(a) Directly supports/strengthens** `unified-planner-and-fast-execution` and `execution-cost-guard`.
+
+7. **`keep-execution-exceptions-and-approval-s-20261217`** (`owner-approvals`, `seen-in: single-change-artifact`, `[owner]`)
+   - **Body asks for:** Use the one progressive record (`change.md`) and section hashes for execution exceptions and approval scope; separate owner outcome/enabling rationale from implementation; show compact worker mix and exceptional model/effort/scope/reason/retry bounds above the line; invalidate changed exceptions without invalidating unrelated approvals; avoid new parallel allocation tables or approval essays.
+   - **Touches:** `single-change-artifact` (`owner-approvals` R6 `Above the line vs below the line`, section-hashed `change.md` + slim `governance-ledger.approval.md`) and `execution-cost-guard` (`Not included`: no new parallel allocation-approval ledger).
+   - **Classification:** **(a) Directly supports/strengthens** `single-change-artifact` (and aligns `execution-cost-guard`'s exception/mix ask with `change.md`).
+
+8. **`reassess-quick-edits-against-gate-and-wa-20261217`** (`proportion`, `seen-in: automatic-in-place`, `[owner]`)
+   - **Body asks for:** Outside the critical path, compare `mechanical-gates-and-advance` and `unified-planner-and-fast-execution` once designed and retain only unmet quick-edit and scoped-waiver needs (no new prerequisite or drop).
+   - **Touches:** `mechanical-gates-and-advance` (`Not included` keeps `automatic-in-place` on the queue) and `unified-planner-and-fast-execution` (`execution` R1).
+   - **Classification:** **(a) Directly supports** sequencing/reconciliation of `automatic-in-place` after `mechanical-gates-and-advance` and `unified-planner-and-fast-execution`.
+
+9. **`the-rating-criteria-do-not-see-that-work-20261208`** (`proportion`, `seen-in: simple-work-approved-by-its-item`)
+   - **Body asks for:** Add a floor in ratings so work changing agent instructions (cards, rules, workflow) isn't under-rated on risk/openness.
+   - **Touches:** `mechanical-gates-and-advance` (`proportion` R3 scenario `Mechanical floors cannot be bypassed`: touching `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml` forces `isolated` review at Gates 3 and 6 regardless of low self-ratings; `proportion` R2 ledger audit).
+   - **Classification:** **(a) Directly supports / partially addressed by** `mechanical-gates-and-advance` (mechanical floors solve the review-bypass side; whether a risk-rating floor is still needed is settled by `proportion` R2's audit).
+
+10. **`the-ratings-rule-gives-no-anchor-for-mid-20261207`** (`proportion`, `seen-in: levels`)
+    - **Body asks for:** Anchor "middle" and "high" on each risk question in `govkit/rules/ratings.md` beyond the two floors.
+    - **Touches:** `mechanical-gates-and-advance` (`proportion` R2 scenario `Rating dimensions validated by project evidence`).
+    - **Classification:** **(a) Directly supports / reshaped by** `mechanical-gates-and-advance` (the Gate 0 ledger audit validates which rating dimensions and anchors remain needed).
+
+11. **`completion-s-record-can-say-follow-ups-r-20261207`** (`completion`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** Have completion commands populate `Follow-ups raised:` directly from follow-ups filed with the change's name so none are lost.
+    - **Touches:** `single-change-artifact` (`# Delivery` record composition) and `mechanical-gates-and-advance` (Gate 7 completion).
+    - **Classification:** **(a) Directly supports/strengthens** `single-change-artifact` / `mechanical-gates-and-advance` Gate 7 completion accuracy.
+
+12. **`the-ask-to-accept-a-change-is-written-by-20261209`** (`completion`, `seen-in: kit-text-principles`)
+    - **Body asks for:** Record the completion acceptance ask text rather than leaving it agent-written and unrecorded.
+    - **Touches:** `single-change-artifact` (`owner-approvals` R6 `Above the line vs below the line` composes `# Delivery` owner asks from `change.md` and records hashes/metadata) and `mechanical-gates-and-advance` (Gate 7 `owner-accept` vs `auto-merge`).
+    - **Classification:** **(a) Directly supports / addressed by** `single-change-artifact` and `mechanical-gates-and-advance`.
+
+13. **`reassess-verification-gaps-after-mechani-20261217`** (`review`, `seen-in: verification-integrity`, `[owner]`)
+    - **Body asks for:** After `mechanical-gates-and-advance` is designed, compare its actual Gate 6 / `deliver-check` coverage before planning `verification-integrity` residual blind spots; do not import automatic evidence reuse.
+    - **Touches:** `mechanical-gates-and-advance` (`review` R1, `proportion` R3 Gate 6).
+    - **Classification:** **(a) Directly supports** sequencing/reconciliation of `verification-integrity` after `mechanical-gates-and-advance`.
+
+14. **`start-independent-delivery-review-only-w-20261214`** (`review`, `seen-in: execution-loop-fixes`)
+    - **Body asks for:** Start independent delivery review only after the mechanical check reaches a terminal state and its proof is attached (not while still running).
+    - **Touches:** `mechanical-gates-and-advance` (`review` R1 scenario `Gate 6 delivery review` and `proportion` R3 Gate 6: `deliver-check` always runs first before Gate 6 dispatches `isolated` review).
+    - **Classification:** **(a) Directly supports/strengthens** `mechanical-gates-and-advance` Gate 6.
+
+15. **`open-ended-exploration-needs-its-own-way-20261208`** (`research`, `seen-in: session-orchestration`, `[owner]`)
+    - **Body asks for:** For open-ended work, frame the first research question by need (asking what host/code already offers) and require rejected options to name a trial or say `untried`.
+    - **Touches:** `mechanical-gates-and-advance` (Gate 1 Research / Gate 2 Design Stop) and `unified-planner-and-fast-execution` (`govkit research` command/template).
+    - **Classification:** **(a) Directly supports** `unified-planner-and-fast-execution` (`govkit research` framing) and `mechanical-gates-and-advance` Gate 1, while a distinct exploratory step is **(c) a separate research-process enhancement**.
+
+16. **`reassess-research-completeness-against-b-20261217`** (`research`, `seen-in: research-completeness`, `[owner]`)
+    - **Body asks for:** Outside the critical path, compare `unified-planner-and-fast-execution`'s bounded planner research and `govkit research` dispatch before planning `research-completeness` residuals; avoid parallel budgets/dispatch paths.
+    - **Touches:** `unified-planner-and-fast-execution` (`Not included` keeps `research-completeness` separate).
+    - **Classification:** **(a) Directly supports** sequencing/reconciliation of `research-completeness` after `unified-planner-and-fast-execution`.
+
+17. **`setting-a-model-for-one-task-takes-the-p-20261207`** (`model-selection`, `seen-in: levels`, `[owner]`)
+    - **Body asks for:** Stop passing planner reasons into `--owner` when setting a model for one task or passing `--model` on a hand-over; `--owner` must hold only owner words.
+    - **Touches:** `execution-cost-guard` (`model-selection` requirement: `Profile: strong-executor: <reason>` carries the planner's reason without `--owner`, while any launch above `strong-executor`—including `--model` hand-over overrides—is refused unless covered by a verified scoped owner exception).
+    - **Classification:** **(a) Directly supports / largely resolved by** `execution-cost-guard` (`execution-safety` plan already enforces this at `hand.mjs` / `plan.mjs`).
+
+
+#### Superseded / obsoleted / reshaped by the active item (b)
+
+18. **`a-planning-hand-over-can-open-with-a-ver-20261207`** (`planning`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** Keep planning hand-over first messages as short kit pointers to records, never 53 KB chat summaries.
+    - **Touches:** `unified-planner-and-fast-execution` (`sessions` R9: keeps initial session as planner by default instead of spawning a second planner at Intent approval).
+    - **Classification:** **(b) Reshaped / largely obviated** by `unified-planner-and-fast-execution` (routine planner hand-over at Intent approval is removed; relevant only to explicit `govkit hand --unit planning`).
+
+19. **`a-test-for-the-two-10-2-items-that-have-20261208`** (`planning`, `seen-in: simple-work-approved-by-its-item`)
+    - **Body asks for:** Test `.start.json` keeping `inPlace` after a second `start planning` and `next` naming `done in place`.
+    - **Touches:** `mechanical-gates-and-advance` (retires `in-place` / `done in place` and path-projected `start.json` routing).
+    - **Classification:** **(b) Superseded/obsoleted** by `mechanical-gates-and-advance`.
+
+20. **`git-apply-of-a-patch-kept-under-govkit-i-20261213`** (`planning`, `seen-in: loop-filing-and-timeout`)
+    - **Body asks for:** Avoid saving `.govkit/` patches for `git apply` by committing test-only corrections through a worker's own diff.
+    - **Touches:** `unified-planner-and-fast-execution` (`execution` R1: Gate 5 runs small 1–3 file low-risk edits in-context `Where: here`).
+    - **Classification:** **(b) Reshaped/obsoleted** for small test-only edits by `unified-planner-and-fast-execution` (planner can edit in-context without stashing patches for a worker).
+
+21. **`the-messages-of-the-mark-show-the-look-i-20261208`** (`planning`, `seen-in: simple-work-approved-by-its-item`)
+    - **Body asks for:** Fix double-quoted command display in `level.mjs` for the `in-place` closing confirmation.
+    - **Touches:** `mechanical-gates-and-advance` (retires `in-place` and `level.mjs` path routing in favor of Gate 7 auto-merge).
+    - **Classification:** **(b) Superseded/obsoleted** by `mechanical-gates-and-advance`.
+
+22. **`a-later-item-on-model-selection-and-cont-20261204`** (`execution`, `seen-in: owner-facing-approvals`, `[owner]`)
+    - **Body asks for:** Research criteria for what stays in planning context vs goes to a fresh worker, and which model each role uses.
+    - **Touches:** `execution-cost-guard` (`executor`/`strong-executor` defaults and ceiling) and `unified-planner-and-fast-execution` (`execution` R1: 1–3 file low-risk edits in-context `Where: here`, larger/batch/protected to workers/`loop.mjs`).
+    - **Classification:** **(b) Largely superseded/reshaped** by `execution-cost-guard` + `unified-planner-and-fast-execution` (any remaining fine-tuning merges into post-landing calibration).
+
+23. **`a-trial-harness-script-that-makes-the-pr-20261209`** (`execution`, `seen-in: simple-work-approved-by-its-item`)
+    - **Body asks for:** Preserve the `/tmp/four-ways` trial harness script for the four named paths.
+    - **Touches:** `mechanical-gates-and-advance` (retires the four named paths).
+    - **Classification:** **(b) Reshaped/obsoleted** in its four-ways form by `mechanical-gates-and-advance` (would need to target `govkit advance` gates if revived).
+
+24. **`a-planner-on-a-stronger-profile-than-the-20261208`** (`sessions`, `seen-in: move-helper-fixes`, `[owner]`)
+    - **Body asks for:** Switch a planner on a stronger profile to the cheaper planner right after the first look, before researching/writing the plan.
+    - **Touches:** `unified-planner-and-fast-execution` (`sessions` R9 keeps initial session warm as planner without spawning a second planner) and `mechanical-gates-and-advance` (Gate 0 Intent View precedes plan/design).
+    - **Classification:** **(b) Reshaped/obsoleted** by `unified-planner-and-fast-execution` + `mechanical-gates-and-advance` (though explicit mid-session model downgrade via `govkit hand --unit planning` remains available for high-reach work).
+
+25. **`correct-the-separate-branch-created-noti-20261211`** (`sessions`, `seen-in: review-first-plan-commits`)
+    - **Body asks for:** Fix branch-created notices in `action.mjs` and `hand.mjs` that still say no commit precedes plan approval on `review-first` work.
+    - **Touches:** `mechanical-gates-and-advance` (retires `review-first`) and `single-change-artifact` (commits progressive `change.md` at Gate 0 / planning).
+    - **Classification:** **(b) Superseded/reshaped** by `single-change-artifact` + `mechanical-gates-and-advance`.
+
+26. **`when-govkit-open-and-the-route-that-star-20261208`** (`sessions`, `seen-in: session-orchestration`)
+    - **Body asks for:** Stop `govkit open` and plan-reviewer launch from creating two Paseo workspaces for one change's worktree.
+    - **Touches:** `unified-planner-and-fast-execution` (`sessions` R8: initial session continues on the worktree without spawning a second planner, though Gate 3/6 isolated reviewers still launch in the change's workspace).
+    - **Classification:** **(b) Partially reshaped** by `unified-planner-and-fast-execution` (fewer planner workspace launches), while duplicate workspace creation between `govkit open` and Gate 3/6 `hand` remains a separate workspace-lookup bug if unfixed.
+
+27. **`regenerate-govkit-docs-what-every-record-20261209`** (`records`, `seen-in: small-tests-by-default`)
+    - **Body asks for:** Regenerate `govkit/docs/what-every-record-asks.md` from `govkit/records/` templates and add a generator command.
+    - **Touches:** `single-change-artifact` (replaces `item.<id>.md` + `plan.md` + approval essays with `change.md` and slim approval metadata) and `mechanical-gates-and-advance` (replaces per-path templates with `Govkit-Gate:` trailers).
+    - **Classification:** **(b) Reshaped** by `single-change-artifact` + `mechanical-gates-and-advance` (regenerating before those land would immediately go stale; generator should target the post-`change.md` templates).
+
+28. **`small-faults-in-what-the-commands-print-20261207`** (`records`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** Fix 12x repeated `'It is committed with the next route.'` notice, aborted completion command causing double yes, merge conflict with no help, and bundled decisions.
+    - **Touches:** `mechanical-gates-and-advance` (`govkit advance` replaces multi-step `record submit` + `route` transitions and completion ceremony).
+    - **Classification:** **(b) Partially reshaped** by `mechanical-gates-and-advance` (transition/route notices change under `govkit advance`; completion merge-conflict help remains separate).
+
+29. **`a-one-word-yes-is-recorded-with-a-long-a-20261207`** (`owner-approvals`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** Record owner words separately from the command-composed ask text, and separate what the owner accepted from what anyone observed at completion.
+    - **Touches:** `single-change-artifact` (`owner-approvals` R6 drops `[to: ...]`/essays, records owner words + section hashes + `Above the line vs below the line` `owner`-confirmed scenarios) and `mechanical-gates-and-advance` (`completion` R2 separates proof-shown from owner-observed scenarios).
+    - **Classification:** **(b) Reshaped / largely resolved** by `single-change-artifact` + `mechanical-gates-and-advance`.
+
+30. **`count-how-often-a-plan-review-sends-an-a-20261207`** (`owner-approvals`, `seen-in: levels`)
+    - **Body asks for:** Count how often a plan review sends an approved plan back to the owner for a second yes.
+    - **Touches:** `mechanical-gates-and-advance` (`owner-approvals` R8: Gate 2 Design Stop and Gate 4 Pre-Build Stop after Gate 3 Plan Review are mutually exclusive on the happy path, eliminating the `ask-first` second-yes pattern).
+    - **Classification:** **(b) Superseded/reshaped** by `mechanical-gates-and-advance`.
+
+31. **`what-the-agent-says-to-the-owner-at-the-20261207`** (`owner-approvals`, `seen-in: levels`)
+    - **Body asks for:** Prevent agent paraphrase of the simple ask from diverging from `Shown to the owner`.
+    - **Touches:** `single-change-artifact` (drops essay `Shown to the owner` and composes above-the-line asks from hashed `change.md`) and `mechanical-gates-and-advance` (retires `simple` path).
+    - **Classification:** **(b) Reshaped** by `single-change-artifact` + `mechanical-gates-and-advance` (though preventing agent paraphrase of command output remains a host/agent-behavior boundary).
+
+32. **`this-project-s-settings-list-the-kit-s-d-20261208`** (`proportion`, `seen-in: simple-work-approved-by-its-item`)
+    - **Body asks for:** List `govkit/docs/` in `govkit.yaml` as safe to edit in place.
+    - **Touches:** `mechanical-gates-and-advance` (retires `in-place` path and safe-list in favor of Gate 0–7 and Gate 7 auto-merge).
+    - **Classification:** **(b) Superseded/obsoleted** by `mechanical-gates-and-advance`.
+
+33. **`a-route-done-in-place-that-is-killed-dur-20261209`** (`completion`, `seen-in: kit-text-proof-rule`)
+    - **Body asks for:** Recover cleanly when `done in place` is killed during its check and leaves a commit that `next` misreads as a raised rating.
+    - **Touches:** `mechanical-gates-and-advance` (retires `done in place` and `next` path-routing).
+    - **Classification:** **(b) Superseded/obsoleted** by `mechanical-gates-and-advance`.
+
+34. **`the-route-not-accepted-wrote-none-under-20261209`** (`completion`, `seen-in: kit-text-changes-show-proof`)
+    - **Body asks for:** Stop `not accepted` route from overwriting draft rejection reasons with `none`.
+    - **Touches:** `mechanical-gates-and-advance` (`completion` R2 replaces `not accepted` route with Gate 7 findings + `govkit advance`).
+    - **Classification:** **(b) Reshaped** by `mechanical-gates-and-advance` (Gate 7 must preserve owner rejection reasons as findings).
+
+35. **`when-main-moves-while-the-project-s-chec-20261209`** (`completion`, `seen-in: kit-text-proof-rule`)
+    - **Body asks for:** Avoid discarding a passing check and re-running the whole suite when `main` moves on non-overlapping files during `done in place`.
+    - **Touches:** `mechanical-gates-and-advance` (retires `done in place`, moves to Gate 7 `auto-merge`).
+    - **Classification:** **(b) Reshaped** by `mechanical-gates-and-advance` (if Gate 7 `auto-merge` still checks `default-moved`, non-overlapping rebase/reuse remains relevant at Gate 7).
+
+36. **`govkit-measure-reports-how-many-reposito-20261208`** (`research`, `seen-in: one-place-and-owner`)
+    - **Body asks for:** Have `govkit measure` report how many repo files a planner read before its first research hand-over (to measure `read_limit: 3`).
+    - **Touches:** `unified-planner-and-fast-execution` (`research` R4 replaces `read_limit: 3` with a read-only bash/file query budget).
+    - **Classification:** **(b) Superseded/reshaped** by `unified-planner-and-fast-execution` (measuring against a retired 3-file cap is obsolete; any future metric would measure inline query budget compliance).
+
+37. **`the-kit-text-requirements-reach-the-plan-20261209`** (`kit-text`, `seen-in: kit-text-changes-show-proof`)
+    - **Body asks for:** Deliver `kit-text` requirements to the planner before `Kit text proof` rows are drafted, not only after `Parts affected` names `kit-text`.
+    - **Touches:** `single-change-artifact` + `mechanical-gates-and-advance` (`planning` R15 Intent View precedes `# Plan`, and `Parts affected` moves to `# Plan`).
+    - **Classification:** **(b) Reshaped** by `single-change-artifact` + `mechanical-gates-and-advance`.
+
+38. **`on-retry-move-up-a-profile-tier-instead-20261214`** (`model-selection`, `seen-in: delivery-check-coordination`)
+    - **Body asks for:** Move up a profile tier on retry instead of bumping reasoning within a tier (which bumped `executor` low to medium/High).
+    - **Touches:** `execution-cost-guard` (`model-selection`: renames worker profiles to `executor` and `strong-executor`, refuses any retry resolving above `strong-executor` without a scoped owner exception, and stops the loop for re-slicing on unchanged no-return failures).
+    - **Classification:** **(b) Reshaped / largely resolved** by `execution-cost-guard` (`executor -> strong-executor` escalation stays within ceiling, and anything above `strong-executor` is refused).
+
+39. **`the-offer-of-a-cheaper-planner-is-put-as-20261208`** (`model-selection`, `seen-in: card-lines-kept`, `[owner]`)
+    - **Body asks for:** Bundle the cheaper-planner offer into "Your choice" (and omit it for `in-place` work) so one yes covers both and the agent switches itself.
+    - **Touches:** `unified-planner-and-fast-execution` (`sessions` R8/R9 keeps initial session warm as planner without spawning a second planner) and `mechanical-gates-and-advance` (retires `in-place`).
+    - **Classification:** **(b) Superseded/obsoleted** by `unified-planner-and-fast-execution` + `mechanical-gates-and-advance`.
+
+
+#### Touches the same area, but separate concern / scope expansion (c)
+
+40. **`a-plan-has-no-command-to-add-or-revise-o-20261207`** (`planning`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** A command to print or replace a single task block in a plan so planners don't script whole-file rewrites.
+    - **Touches:** `single-change-artifact` (`# Plan` in `change.md` replaces `plan.md`).
+    - **Classification:** **(c) Separate concern / scope expansion** (reshaped from `plan.md` to `change.md` `# Plan`, not needed in `single-change-artifact` itself).
+
+41. **`show-the-wanted-items-as-one-dependency-20261205`** (`planning`, `seen-in: direct work`)
+    - **Body asks for:** A `govkit items` view drawing wanted items as one dependency graph (ready, in progress, delivered).
+    - **Touches:** `single-change-artifact` (`planning` R3 composes Phase 1 ordering/recommendation from item dependency data).
+    - **Classification:** **(c) Separate concern / scope expansion** (graph visualization for `govkit items`).
+
+42. **`work-whose-result-a-person-reads-or-uses-20261206`** (`planning`, `seen-in: direct work`, `[owner]`)
+    - **Body asks for:** Add a human-facing-output check alongside ratings requiring a pre-build sample, real output as proof, and human-facing review.
+    - **Touches:** `mechanical-gates-and-advance` (`proportion` R2/R3, Gate 7 `owner`-confirmed scenarios).
+    - **Classification:** **(c) Separate concern / scope expansion** (owner explicitly deferred as its own future item).
+
+43. **`carry-successful-retry-edits-into-the-ne-20261216`** (`execution`, `seen-in: evidence-reuse`)
+    - **Body asks for:** Keep the original attempt baseline when assigning ownership across `loop.mjs` retries so an empty-delta passing retry doesn't leave the prior attempt's edits unauthorized.
+    - **Touches:** `execution-cost-guard` (`execution-safety` modifies `loop-core.mjs` / `loop.mjs` retry handling).
+    - **Classification:** **(c) Separate concern / scope expansion** (a distinct `loop.mjs` baseline-tracking bugfix).
+
+44. **`make-loop-write-list-misses-recoverable-20261217`** (`execution`, `seen-in: execution-safety`, `[owner]`)
+    - **Body asks for:** Allow recovery from minor `Write:`-list omissions (e.g. `govkit/start-limits.txt` from `text-limits.mjs --lower`) without tripping the 2-block owner-stop guard.
+    - **Touches:** `execution-cost-guard` (`execution-safety` loop execution) and `mechanical-gates-and-advance` (Gate 5).
+    - **Classification:** **(c) Separate concern / scope expansion** (filed during `execution-safety` specifically for follow-up handling).
+
+45. **`re-run-stale-task-proof-commands-directl-20261217`** (`execution`, `seen-in: execution-safety`, `[owner]`)
+    - **Body asks for:** When a later task overlaps an earlier task's `Write:` list, re-run the earlier task's `Proof` command directly in code first and spawn a worker only if it fails.
+    - **Touches:** `execution-cost-guard` (`execution-safety` loop) and `mechanical-gates-and-advance` (Gate 5).
+    - **Classification:** **(c) Separate concern / scope expansion** (a separate `loop.mjs` cost optimization, distinct from `evidence-reuse`).
+
+46. **`do-not-mark-unchanged-earlier-tasks-evid-20261215`** (`review`, `seen-in: fast-test-suite-under-2m`, `[owner]`)
+    - **Body asks for:** Stop marking unchanged earlier tasks `evidence-stale` when a plan revision appends new tasks.
+    - **Touches:** `mechanical-gates-and-advance` (Gate 6 `deliver-check`) and `single-change-artifact` (`change.md` `# Plan` section hashing).
+    - **Classification:** **(c) Separate concern / scope expansion** (a `deliver-check` / `plan-state.mjs` staleness bugfix).
+
+47. **`remove-temporary-slow-lane-proof-workaro-20261217`** (`review`, `seen-in: split-oversized-test-files`, `[owner]`)
+    - **Body asks for:** Remove the temporary slow-lane `Proof:` workaround from `AGENTS.md` and `tests/TESTING.md` when `split-oversized-test-files` reorganizes tests after `unified-planner-and-fast-execution`.
+    - **Touches:** `unified-planner-and-fast-execution` (explicitly sequenced *after* it lands).
+    - **Classification:** **(c) Separate concern / scope expansion** (post-`unified-planner-and-fast-execution` test reorganization).
+
+48. **`a-plan-written-after-another-change-merg-20261208`** (`research`, `seen-in: card-lines-kept`)
+    - **Body asks for:** Re-run a research report's mechanical scan when `main` moves before planning writes the plan.
+    - **Touches:** `mechanical-gates-and-advance` (Gate 1) and `unified-planner-and-fast-execution` (`research` R4 inline checks).
+    - **Classification:** **(c) Separate concern / scope expansion** (automatic research-scan refresh on base move).
+
+
+### B. Clearly orthogonal open follow-ups in the 11 capabilities (40 follow-ups, grouped by theme)
+
+*(Note: 39 in Section A + 49? Wait—let's check the exact count in Section A: 17 in (a) + 22 in (b) + 9 in (c) = 48 interacting, leaving 40 clearly orthogonal. 48 + 40 = 88.)*
+
+1. **Test infrastructure, slow-lane & test hygiene (11):**
+   - `a-project-s-slow-lane-runs-apart-from-th-20261206` (`execution`, `move-from-old-kit`, `[owner]`) — run slow lane on home laptop via `remote-test`.
+   - `choose-the-tests-a-change-runs-from-the-20261209` (`execution`, `small-tests-by-default`, `[owner]`) — path-based test selection for Large projects.
+   - `no-test-makes-a-workspace-s-archive-fail-20261208` (`execution`, `one-place-and-owner`) — restore busy-workspace archive failure test in `hand-packets.test.mjs`.
+   - `the-fake-paseo-s-base-answers-have-no-ag-20261208` (`execution`, `one-place-and-owner`) — add `agent detach` to fake Paseo `BASE` answers.
+   - `tests-govkit-move-from-old-kit-test-mjs-20261209` (`sessions`, `antigravity-paseo-support`, `[owner]`) — clear `GOVKIT_LAUNCHER` in `move-from-old-kit.test.mjs`.
+   - `the-planning-only-test-every-field-line-20261208` (`records`, `card-lines-kept`) — remove redundant first half of `render.test.mjs:154`.
+   - `design-a-fast-slow-test-lane-split-and-p-20261215` (`review`, `fast-test-suite-under-2m`, `[owner]`) — design fast/slow lane split under Growing.
+   - `language-agnostic-mechanical-enforcement-20261214` (`review`, `code-design-and-test-separation-standard`, `[owner]`) — ratcheted line limits and declarative project check hooks.
+   - `the-correction-evidence-guard-red-for-du-20261213` (`review`, `loop-filing-and-timeout`) — fixture note for `delivery-gates.test.mjs` `--tasks 2`.
+   - `govkit-models-and-the-session-reading-de-20261207` (`model-selection`, `profiles`) — contract test for `paseo inspect` JSON keys (`Model`, `Thinking`).
+   - `test-the-profile-rules-by-replaying-fini-20261207` (`model-selection`, `profiles`, `[owner]`) — paired profile replay study across finished plans/deliveries.
+
+2. **Kit self-docs, templates, card parser & `text-size` (10):**
+   - `this-repository-s-agent-rules-list-the-k-20261209` (`planning`, `kit-text-principles`) — update `AGENTS.md` capability list.
+   - `govkit-design-md-what-the-kit-does-not-g-20261208` (`sessions`, `session-orchestration`) — reconcile `govkit/design.md:178` with `sessions` capability.
+   - `govkit-trace-md-and-govkit-needs-md-are-20261207` (`records`, `levels`) — check `govkit/trace.md` and `govkit/needs.md` against live requirements.
+   - `the-follow-up-template-s-seen-in-line-na-20261208` (`records`, `move-from-old-kit`, `[owner]`) — clarify `seen-in` wording in `govkit/records/follow-ups.md`.
+   - `the-reader-drops-with-nothing-said-a-lin-20261208` (`records`, `card-lines-kept`) — reject unknown lines before first step or in Records/Routes in `framework.mjs`.
+   - `count-a-removal-s-words-the-same-way-as-20261209` (`kit-text`, `kit-text-changes-show-proof`) — align `text-size.mjs` removal word count with file word count.
+   - `give-task-workers-the-kit-text-requireme-20261212` (`kit-text`, `rules-trimmed`) — include `kit-text` requirements in task-worker packets for `kit-text` items.
+   - `govkit-design-md-how-guidance-is-deliver-20261209-2` (`kit-text`, `kit-text-changes-show-proof`) — update `govkit/design.md` "How guidance is delivered" to list all 4 `kit-text` requirements.
+   - `the-ask-on-a-kit-text-plan-counts-growth-20261209` (`kit-text`, `kit-text-changes-show-proof`) — separate template-file shrinkage from per-plan prompt growth in kit-text asks.
+   - `the-plan-check-could-list-every-size-lim-20261209` (`kit-text`, `small-tests-by-default`) — list all raised `text-limits.txt` / `start-limits.txt` lines in plan check.
+   - `the-capability-table-in-govkit-design-md-20261207` (`model-selection`, `profiles`) — add `model-selection` to `govkit/design.md` capability table and fix `AGENTS.md` count.
+   *(Note: 11 items in group 2; let's check total: 11 + 11 = 22.)*
+
+3. **Session orchestration, Paseo & intake mechanics (8):**
+   - `an-escalation-ladder-and-an-inbox-where-20261207` (`execution`, `direct work`, `[owner]`) — escalation ladder and owner inbox for blocked sessions.
+   - `a-later-kit-command-closes-the-workspace-20261208` (`sessions`, `one-place-and-owner`) — close workspace of a `done` planner whose turn ended.
+   - `a-planner-whose-change-was-withdrawn-is-20261208` (`sessions`, `one-place-and-owner`) — rename withdrawn planner session (e.g. `withdrawn`).
+   - `ask-paseo-s-makers-for-a-finish-notice-o-20261208` (`sessions`, `session-orchestration`) — external request to Paseo for `paseo run` finish-notice option.
+   - `automatically-start-independent-intake-f-20261212` (`sessions`, `session-recovery`, `[owner]`) — start independent intake from any session/workspace without owner switching.
+   - `status-shows-whole-minutes-only-a-hand-o-20261208` (`sessions`, `session-orchestration`) — mark `tookOver` hand-overs and finer timing in `govkit status`.
+   - `the-kit-omits-the-background-mark-so-a-w-20261208` (`sessions`, `one-readable-timer`) — set background mark explicitly on worker launch.
+   - `a-follow-up-filed-from-a-project-the-lis-20261206` (`planning`, `projects-stay-current`) — show source project in `follow-up list` and fix `follow-up add --kit` message.
+
+4. **Cost/usage measurement & attribution (4):**
+   - `a-session-s-use-is-recorded-under-one-mo-20261207` (`records`, `profiles`) — attribute session usage across model changes / planning hand-overs.
+   - `the-cost-measure-gives-a-change-s-own-sh-20261207` (`records`, `levels`, `[owner]`) — fix `govkit measure` session-share attribution and missing replay/worker costs.
+   - `two-plan-written-commits-for-change-tags-20261208` (`records`, `session-orchestration`) — avoid double-counting `Govkit-Worker-Result` trailers across two `plan written` commits.
+   - `avoid-crediting-unrelated-test-count-cha-20261212` (`review`, `temporary-test-budgets`) — avoid crediting unrelated test-count changes at completion.
+
+5. **Settings, fresh install, publication & merge-order checks (6):**
+   - `a-change-that-adds-a-setting-cannot-use-20261208` (`planning`, `simple-work-approved-by-its-item`) — allow a change adding a `govkit.yaml` setting to use it in the same change.
+   - `a-way-for-a-scratch-project-to-be-given-20261207` (`planning`, `levels`) — give a scratch project a capability purpose without an extra plan ask.
+   - `a-host-level-publication-setting-that-pr-20261207` (`completion`, `direct work`, `[owner]`) — host-level `publication` setting inherited by projects.
+   - `a-change-that-the-plan-says-must-merge-a-20261208` (`review`, `one-place-and-owner`) — bring dependent changes up to `main` before delivery check.
+   - `a-relative-xdg-config-home-is-silently-i-20261206` (`model-selection`, `model-selection`) — report host config file read in `govkit models` and handle relative `XDG_CONFIG_HOME`.
+   - `the-live-check-has-no-fixed-default-mode-20261206` (`model-selection`, `direct work`, `[owner]`) — derive `live-check` model from what is being tested.
+
+*(Total check: 48 interacting + 40 orthogonal [11 + 11 + 8 + 4 + 6 = 40] = 88 open follow-ups accounted for.)*
+
+## Repository surfaces
+- `records:follow-ups/*.md` (88 open follow-ups in the 11 touched capabilities, `exists`)
+- `records:items/execution-cost-guard.md`, `records:items/single-change-artifact.md`, `records:items/mechanical-gates-and-advance.md`, `records:items/unified-planner-and-fast-execution.md` (`exists`, via `bin/govkit item show`)
+- `.govkit/worktrees/execution-safety/plans/execution-safety/plan.md` on branch `change/execution-safety` (`exists`, active plan for `execution-cost-guard`)
+
+## External sources
+none needed
+
+## What this changes
+- **Fold into / resolve with `execution-cost-guard` (`execution-safety`):** `setting-a-model-for-one-task-takes-the-p-20261207` and `on-retry-move-up-a-profile-tier-instead-20261214` are already largely resolved/reshaped by `execution-cost-guard` (`execution-safety`); `make-loop-write-list-misses-recoverable-20261217`, `re-run-stale-task-proof-commands-directl-20261217`, and `carry-successful-retry-edits-into-the-ne-20261216` are distinct `loop.mjs` enhancements/fixes to keep separate.
+- **Fold into / mark superseded by `single-change-artifact`:** `keep-execution-exceptions-and-approval-s-20261217` directly supports `change.md` + slim `governance-ledger.approval.md`; `a-one-word-yes-is-recorded-with-a-long-a-20261207`, `what-the-agent-says-to-the-owner-at-the-20261207`, `the-ask-to-accept-a-change-is-written-by-20261209`, and `completion-s-record-can-say-follow-ups-r-20261207` are directly addressed or reshaped by `change.md` section-hashed asks and `# Delivery`.
+- **Fold into / mark superseded by `mechanical-gates-and-advance`:**
+  - Directly supporting / in-scope candidates: `count-review-failure-rounds-separately-f-20261217`, `require-necessity-before-escalating-a-fi-20261217`, `calibrate-task-readiness-on-accepted-del-20261217` (audit overlap), `the-rating-criteria-do-not-see-that-work-20261208`, `the-ratings-rule-gives-no-anchor-for-mid-20261207`, `start-independent-delivery-review-only-w-20261214`.
+  - Superseded/obsoleted by retiring the four named paths (`in-place` / `simple` / `ask-first` / `review-first`): `a-test-for-the-two-10-2-items-that-have-20261208`, `the-messages-of-the-mark-show-the-look-i-20261208`, `this-project-s-settings-list-the-kit-s-d-20261208`, `a-route-done-in-place-that-is-killed-dur-20261209`, `count-how-often-a-plan-review-sends-an-a-20261207`, `correct-the-separate-branch-created-noti-20261211`, `a-trial-harness-script-that-makes-the-pr-20261209`.
+  - Reshaped (keep underlying Gate 7/template requirement): `the-route-not-accepted-wrote-none-under-20261209`, `when-main-moves-while-the-project-s-chec-20261209`, `regenerate-govkit-docs-what-every-record-20261209`, `the-kit-text-requirements-reach-the-plan-20261209`, `small-faults-in-what-the-commands-print-20261207`.
+- **Fold into / mark superseded by `unified-planner-and-fast-execution`:** `optimize-whole-delivery-cost-with-warm-c-20261217` and `grep-downstream-test-fixtures-before-wri-20261213` directly support it; `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `a-planner-on-a-stronger-profile-than-the-20261208`, `a-planning-hand-over-can-open-with-a-ver-20261207`, `govkit-measure-reports-how-many-reposito-20261208`, `git-apply-of-a-patch-kept-under-govkit-i-20261213`, and `a-later-item-on-model-selection-and-cont-20261204` are superseded or reshaped by warm single-session ownership, Gate 5 in-context execution, and the read-only query budget.
+- **Sequenced reconciliations (not prerequisites):** `reassess-quick-edits-against-gate-and-wa-20261217`, `reassess-verification-gaps-after-mechani-20261217`, `reassess-research-completeness-against-b-20261217`, and `remove-temporary-slow-lane-proof-workaro-20261217`.
+
+## Not checked
+- The 60 open follow-ups with `for:` outside the 11 touched capabilities (`new capability`: 41, `distribution`: 16, `authority`: 2, `project-processes`: 1) were not audited per the 11-capability scope of Question 2.
+- Code implementation details beyond `plans/execution-safety/plan.md` and the four wanted-item specs were not inspected.
+
+## Supersedes
+none

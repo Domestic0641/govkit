@@ -10179,3 +10179,261 @@ One item (`max-rating-picks-tier`): changing the tier-picking rule in `model-sel
 
 ## What comes next
 Start `max-rating-picks-tier` next. No dependencies.
+
+---
+
+entry: 90
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-17
+session: 9876f297-0e80-4367-a1bf-15856cd4f39d
+authority: Okay, that's approved.
+base: 2f63ff295
+summary: Link relevant open follow-ups to single-change-artifact, mechanical-gates-and-advance, and unified-planner-and-fast-execution
+concerns: single-change-artifact (planning, owner-approvals, records, kit-text); mechanical-gates-and-advance (proportion, planning, completion, owner-approvals, review, kit-text); unified-planner-and-fast-execution (sessions, execution, research, kit-text)
+checked: 2026-12-17T13:41:54.500Z
+recorded: 2026-12-17T13:45:10.554Z
+
+
+## Approved
+- item single-change-artifact
+- item mechanical-gates-and-advance
+- item unified-planner-and-fast-execution
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Only links open follow-ups to existing queued wanted items without changing any requirements or code.
+- Openness: low: The mapping was settled from body-level audits of all 148 open follow-ups and confirmed by the owner.
+- Reach: low: Updates only Follow-ups taken up metadata on three queued items on the records branch.
+
+### Item 1 of 3: Collapse active item and plan into one progressive change artifact
+
+- Capability: planning (existing), owner-approvals (existing), records (existing), kit-text (existing)
+- Depends on: slim-ceremony-and-triage
+
+**Why**
+
+Active changes split intent, approval essays, and plans across separate drafts and branches, causing duplicate authoring and cross-file synchronization errors (`plan-invalid`, stale item/plan mismatches). Stateless mechanical gates need independent section hashes on a single progressive artifact.
+
+**What changes**
+
+- Active changes use one progressive `change.md` with `# Intent`, `# Plan`, and `# Delivery` sections instead of separate `item.<id>.md` and `plan.md` drafts; queued/unstarted ideas stay lightweight until pulled.
+- Each top-level section of `change.md` is hashed independently so editing `# Plan` or `# Delivery` leaves the `# Intent` hash intact, while editing `# Intent` invalidates intent approval for a targeted re-check.
+- `governance-ledger.approval.md` drops its hand-written essay sections (`How it was worked out`, `Research relied on`, `Capabilities and overlaps`, `Why these items`, `What comes next`, `Follow-ups read`), keeping only metadata, owner words, and section hashes; task `Verify:` and `Where:` fields are preserved.
+- `change.md` defines an explicit above-the-line vs. below-the-line boundary: the owner is shown and approves only above-the-line content (`# Intent`: outcome, `You will see`, `Not included`, requirement deltas, ratings/projected gates, always-ask actions; `# Plan` when stopping: `Ask:` decisions, short summary, `Simpler alternatives considered`, key risks, `owner`-confirmed scenarios, always-ask actions; `# Delivery`: diff summary, proof results, `owner`-confirmed scenarios), while `Parts affected`, `Tasks`, `### Tests`/`### Documentation` tables, research citations, and unrelated follow-ups stay below the line (committed and hash-tracked for reviewers/workers, shown to the owner only on request).
+- Ordering recommendations in Phase 1 are composed from item dependency data rather than a hand-written essay.
+
+**You will see**
+
+- Pulling an active change creates one `change.md` with `# Intent`, `# Plan`, and `# Delivery` sections instead of separate item and plan draft files.
+- Editing `# Plan` does not invalidate the recorded `# Intent` hash, while editing `# Intent` triggers a targeted intent re-check naming `# Intent`.
+- `governance-ledger.approval.md` records only metadata, owner words, and section hashes with no hand-written essay sections, and owner asks show only above-the-line content (keeping `Parts affected`, `Tasks`, test/doc tables, and unrelated follow-ups below the line unless requested).
+
+**Not included**
+
+- Replacing the four named paths with stateless mechanical gates or adding `govkit advance` (covered by `mechanical-gates-and-advance`).
+- Changing planner session spawning or read limits (covered by `unified-planner-and-fast-execution`).
+- Changing the testing standard's in-task red verification rule (no separate test-first commit rule exists).
+- Modifying queued item `wanted-items-compatible` (kept untouched on the queue).
+
+**Changed requirement, in planning**
+
+#### Requirement: The owner is told what can be done next (R3)
+
+When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first, composed from item dependency data rather than a hand-written essay.
+
+##### Scenario: The recommendation
+- WHEN the items are put to the owner
+- THEN the command composes the order and next-item recommendation from the items' dependencies and priority, and the owner's choice is recorded
+
+##### Scenario: The recommendation (deleted)
+- WHEN the items are put to the owner
+- THEN the ask recommends what to work on next, from the dependencies and from what the owner has said matters most, and the owner's choice is recorded
+
+**Changed requirement, in planning**
+
+#### Requirement: A plan is only a draft until the owner approves it (R8)
+
+Active changes live in one progressive `change.md` (`# Intent`, `# Plan`, `# Delivery`) while queued ideas stay lightweight; until the owner's yes that the work calls for, nothing is built or merged, so a no costs nothing to undo.
+
+##### Scenario: Queued ideas stay lightweight
+- WHEN an idea is queued for later work rather than started now
+- THEN it is stored as a lightweight queued item without pre-generated `# Plan` or `# Tasks` sections
+
+##### Scenario: A plan is being drafted
+- WHEN an active change is being drafted in `change.md` and the owner has not yet given the yes the work calls for
+- THEN nothing is built and nothing is merged; what exists is the progressive `change.md` artifact (with `# Intent`, and `# Plan` once unlocked, preserving task `Verify:` and `Where:` fields) and, where the kit has made the change's place, its branch
+
+##### Scenario: A plan is being drafted (deleted)
+- WHEN a plan is being drafted and the owner has not yet given the yes its path calls for: for simple work the yes to what is wanted, beyond it the yes to the plan
+- THEN nothing is built and nothing is merged; what exists is the plan's draft and, where the kit has made the change's place, its branch, which holds nothing but what the plan's path has committed for its review
+
+##### Scenario: The owner says no
+- WHEN the owner does not approve the change
+- THEN the `change.md` draft is deleted, and the change's branch with it where one was made
+
+##### Scenario: The owner says no (deleted)
+- WHEN the owner does not approve the plan
+- THEN the drafts are deleted, and the change's branch with them where one was made
+
+**Changed requirement, in owner-approvals**
+
+#### Requirement: What is recorded as approved is what was shown (R6)
+
+An owner's approval is recorded only when the relevant `change.md` section hashes (`# Intent`, `# Plan`, `# Delivery`) and approval metadata are unchanged since the check run before the owner was asked, and the approval record holds only metadata, owner words, and section hashes without hand-written essay sections.
+
+##### Scenario: Editing another section does not invalidate an approved section
+- WHEN `# Plan` or `# Delivery` is edited without changing `# Intent`
+- THEN the `# Intent` section hash remains valid and no intent re-approval is triggered
+
+##### Scenario: Above the line vs below the line
+- WHEN the kit composes an owner ask from `change.md`
+- THEN it shows only above-the-line owner content (intent outcome, Definition of Done, `Not included`, requirement deltas, `Ask:` decisions, `Simpler alternatives considered`, key risks, `owner`-confirmed scenarios, always-ask actions, and delivery diff/proof summary) while keeping `Parts affected`, `Tasks`, test/doc tables, research citations, and unrelated follow-ups below the line (committed and hash-tracked, shown only on request)
+
+##### Scenario: The check passes
+- WHEN the check passes
+- THEN it prints the approval's summary as the text to put to the owner and records the hashes of the checked `change.md` sections
+
+##### Scenario: The check passes (deleted)
+- WHEN the check passes
+- THEN it prints the approval's summary as the text to put to the owner
+
+##### Scenario: A draft or approval changed after the check
+- WHEN a checked `change.md` section or the approval changed after the last check
+- THEN the owner route refuses, names which section changed, and says to check again and show the owner the changed text
+
+##### Scenario: A draft or approval changed after the check (deleted)
+- WHEN a draft or the approval changed after the last check
+- THEN the owner route refuses, names what changed, and says to check again and show the owner the changed text
+
+##### Scenario: Nothing changed since the check
+- WHEN the checked section hashes are unchanged since the last check
+- THEN the approval is recorded with the owner's words, section hashes, and the time the check ran, and nothing else is written after the answer
+
+##### Scenario: Nothing changed since the check (deleted)
+- WHEN everything is unchanged since the last check
+- THEN the approval is recorded with the owner's words and the time the check ran, and nothing else is written after the answer
+
+### Item 2 of 3: Replace four named paths with stateless mechanical gates and advance
+
+- Capability: proportion (existing), planning (existing), completion (existing), owner-approvals (existing), review (existing), kit-text (existing)
+- Depends on: item 1
+
+**Why**
+
+Four named paths (`in-place`, `simple`, `ask-first`, `review-first`), a 12.7 KB 4-way projected `planning.md`, and manual `record submit` + `route` transitions create path-jump bugs and heavy prompt ceremony. Pure mechanical gate functions with mechanical floors and one `govkit advance` command remove the branching while preserving verification rigor.
+
+**What changes**
+
+- Before locking the final gate-input schema, planning audits completed `plans/` ledgers and review findings to verify whether the three rating dimensions (`risk`, `openness`, `reach`) and their decision rules are still empirically predictive alongside mechanical observed signals, simplifying the rating dimensions if evidence warrants.
+- Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) evaluated from `change.md` section hashes and observed repository state replace the four named paths (`in-place`, `simple`, `ask-first`, `review-first`).
+- Mechanical floors force isolated review whenever a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit.yaml`, or exceeds diff thresholds regardless of self-ratings; a one-way ratchet lets an agent escalate rigor post-Intent but never relax a gate without owner words.
+- One transition command (`govkit advance <name>`) validates, commits, evaluates gates, auto-skips `none`/`skip` gates, dispatches reviewers or `loop.mjs`, and records compact `Govkit-Gate:` commit trailers instead of new prose templates; `record submit` is optional on the happy path.
+- One compact additive-reveal planning card replaces the 4-way projected `planning.md` (Intent View before Gate 0 approval, unlocking Expanded View after Gate 0 while keeping Intent as a locked-by-default reference).
+- Gate 7 auto-merges low-risk, localized, proof-only changes that have no manual owner scenarios, waivers, or kit-text limit raises (printing the diff and proof report), while keeping owner acceptance for all other changes.
+
+**You will see**
+
+- Planning includes an evidence-based audit of completed `plans/` ledgers and review findings validating the rating dimensions and gate decision rules before locking the gate schema.
+- Running `govkit advance <name>` prints a 1-line gate trace, auto-skips unneeded gates, stops only at due owner gates (0, 2, 4, or 7), and writes `Govkit-Gate:` commit trailers.
+- Touching `capabilities/`, `govkit/cards/`, `govkit/rules/`, or `govkit.yaml` always triggers isolated review at Gates 3 and 6 even with low self-ratings.
+- A low-risk, localized, proof-only change with no manual scenarios or waivers auto-merges at Gate 7 and prints its diff and proof report.
+
+**Not included**
+
+- Keeping the initial session as active planner/executor instead of spawning a second planner, or replacing `read_limit` with a read-only budget (covered by `unified-planner-and-fast-execution`).
+- Modifying or withdrawing queued item `automatic-in-place` (kept untouched on the queue).
+- Periodic strategy-triage commands (`triage-digest`, batch `follow-up apply`).
+
+### Item 3 of 3: Keep initial session as planner with fast in-context execution and research
+
+- Capability: sessions (existing), execution (existing), research (existing), kit-text (existing)
+- Depends on: item 2
+
+**Why**
+
+Spawning a second planner session at Intent approval creates cold-cache wake-ups and redundant context rebuilding on routine changes. Meanwhile, `read_limit: 3` is prose-only and asking a research worker requires drafting a multi-section `research.question` ledger entry first.
+
+**What changes**
+
+- After Gate 0 approval, the initial session stays the active planner/executor on the change's worktree/branch by default instead of spawning a second planner session; explicit hand-over (`govkit hand --unit planning`) remains available for high-reach work or session transfer.
+- Gate 5 runs small, bounded, low-risk code edits (1–3 files, fast proof) in-context (building on `Where: here`), while Gate 6 automatically escalates to isolated delivery review if the actual diff exceeds the in-context threshold.
+- The `read_limit: 3` rule is replaced by a read-only bash/file query budget (`rg`, `git log`, `wc -l`, bounded file reads) for planners, reserving research workers for broad cross-module audits or external sources.
+- One command (`govkit research <name> "<question>" --where "<paths>"`) records the question and dispatches a research worker directly without hand-drafting `research.question.md`.
+
+**You will see**
+
+- Approving Gate 0 moves the current session onto the change's worktree without spawning a second planner session.
+- A bounded 1–3 file low-risk edit runs in-context via Gate 5 and automatically escalates to isolated review at Gate 6 if the diff grows past the threshold.
+- Running `govkit research <name> "<question>" --where "<paths>"` dispatches a research worker in one command, and planners can run read-only repo queries without hitting an arbitrary 3-file rule.
+
+**Not included**
+
+- Replacing the four named paths with stateless mechanical gates (covered by `mechanical-gates-and-advance`).
+- External non-plan worker hand-over (`general-hand-over`) or scratch-run cleanup (`scratch-runs-leave-nothing`).
+- Research completeness and review-packet citation rules (remains with `research-completeness`).
+- Periodic strategy-triage commands (`triage-digest`, batch `follow-up apply`).
+
+### Follow-ups taken up
+
+- a-wanted-item-is-the-first-section-of-it-20261207 · for planning · A wanted item is the first section of its plan for all work, not a separate record: a wanted thing not yet planned is a plan with only that section written · taken up by item single-change-artifact
+- keep-execution-exceptions-and-approval-s-20261217 · for owner-approvals · Keep execution exceptions and approval scope in the progressive record · taken up by item single-change-artifact
+- completion-s-record-can-say-follow-ups-r-20261207 · for completion · Completion's record can say 'Follow-ups raised: none' when the change raised one, and a follow-up named to the owner can be missing from the list · taken up by item single-change-artifact
+- the-ask-to-accept-a-change-is-written-by-20261209 · for completion · The ask to accept a change is written by the agent and its text is recorded nowhere, unlike the asks about what is wanted and on the plan · taken up by item single-change-artifact
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · for owner-approvals · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown · taken up by item single-change-artifact
+- stale-texts-after-levels-the-where-here-20261207 · for planning · Stale texts after levels: the Where here line of the plan template, the capability count in AGENTS.md, the reviewer-model line in the ratings rule, and at any level in review R2 · taken up by item mechanical-gates-and-advance
+- add-a-check-mode-to-govkit-bin-text-limi-20261215 · for kit-text · Add a --check mode to govkit/bin/text-limits.mjs that exits non-zero when any entry is over, under, or missing from its limit · taken up by item mechanical-gates-and-advance
+- add-a-failing-check-flag-to-govkit-bin-t-20261217 · for new capability · **Add a failing --check flag to govkit/bin/text-limits.mjs (kit-text / execution):** govkit/bin/lib/loop.mjs:120 invokes node govkit/bin/text-limits.mjs --check for structural verification of kit-text tasks, but govkit/bin/text-limits.mjs ignores --check and exits 0 even when compare() finds over/under/missing entries. Implementing --check (exiting 1 with describe(r) when !isClean(r)) would fix a silent pass gap in the execution loop. · taken up by item mechanical-gates-and-advance
+- fix-changesbetween-in-govkit-bin-lib-tex-20261214 · for new capability · Fix changesBetween() in govkit/bin/lib/text-size.mjs:219 (and its callers in govkit/bin/lib/complete.mjs:284,397) to diff both govkit/text-limits.txt and govkit/start-limits.txt — currently raises in start-limits.txt are not reported or gated at completion under kit-text R2 (target: kit-text). · taken up by item mechanical-gates-and-advance
+- start-independent-delivery-review-only-w-20261214 · for review · Start independent delivery review only with the terminal proof attached · taken up by item mechanical-gates-and-advance
+- count-review-failure-rounds-separately-f-20261217 · for planning · Count review-failure rounds separately from execution replanning rounds · taken up by item mechanical-gates-and-advance
+- require-necessity-before-escalating-a-fi-20261217 · for planning · Require necessity before escalating a finding into separate work · taken up by item mechanical-gates-and-advance
+- calibrate-task-readiness-on-accepted-del-20261217 · for execution · Calibrate task readiness on accepted delivery cost · taken up by item mechanical-gates-and-advance
+- the-route-not-accepted-wrote-none-under-20261209 · for completion · The route 'not accepted' wrote 'none' under Not accepted, dropping the [open] reason written in the completion draft, so the owner's reason is no finding · taken up by item mechanical-gates-and-advance
+- the-rating-criteria-do-not-see-that-work-20261208 · for proportion · The rating criteria do not see that work on the instructions agents act on (cards, rules, the kit's own workflow) is harder and riskier than its size suggests, so its first look comes out too low and it starts on too weak a model · taken up by item mechanical-gates-and-advance
+- the-ratings-rule-gives-no-anchor-for-mid-20261207 · for proportion · The ratings rule gives no anchor for "middle" and "high" on each risk question beyond the two floors · taken up by item mechanical-gates-and-advance
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · for review · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner · taken up by item unified-planner-and-fast-execution
+- the-limit-on-what-a-planning-session-rea-20261208 · for research · The limit on what a planning session reads itself holds at any point of the work, not only before the first research hand-over · taken up by item unified-planner-and-fast-execution
+- ensure-planners-use-govkit-hand-unit-res-20261215 · for research · Ensure planners use govkit hand --unit research instead of host-native invoke_subagent for governed research passes · taken up by item unified-planner-and-fast-execution
+- optimize-whole-delivery-cost-with-warm-c-20261217 · for execution · Optimize whole delivery cost with warm context and bounded assignments · taken up by item unified-planner-and-fast-execution
+- grep-downstream-test-fixtures-before-wri-20261213 · for planning · Grep downstream test fixtures before writing a correction pass that tightens a shared contract · taken up by item unified-planner-and-fast-execution
+- open-ended-exploration-needs-its-own-way-20261208 · for research · Open-ended exploration needs its own way of working: the first research question states the need and asks what the host or the code already offers for it, and an option is not rejected as 'cannot be done' until it has been tried or is marked untried · taken up by item unified-planner-and-fast-execution
+
+Planner: when you say yes, it starts on the low tier's low.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the tier follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Collapse active item and plan into one progressive change artifact (single-change-artifact); item 2, Replace four named paths with stateless mechanical gates and advance (mechanical-gates-and-advance); item 3, Keep initial session as planner with fast in-context execution and research (unified-planner-and-fast-execution).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Record the updated follow-up links on `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` and stop (`intent approved`). Next work remains the owner-approved sequence (`#355`): finish `execution-cost-guard` (`execution-safety`), then `single-change-artifact`, then `mechanical-gates-and-advance`, then `unified-planner-and-fast-execution`.
+
+How item 1 goes, the one to begin on: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to "dispatch a researcher to review the open follow ups and map them to the active item Sequence we are working on . Want to make sure we take up any relevent follow ups that can support the obejbtives of the current item sequence", and then confirmed: "Yeah, I want the follow-ups to be linked to those items for planning purposes so that the planner can assess how to incorporate them."
+
+Only `## Follow-ups taken up` on the three queued items in the active sequence (`single-change-artifact`, `mechanical-gates-and-advance`, `unified-planner-and-fast-execution`) is updated; no item requirements or boundaries changed. `execution-cost-guard` is already in progress (`execution-safety`) and left untouched here (with `a-loop-record-is-only-as-safe-as-every-p-20261214` noted for its planner).
+
+## Research relied on
+- `#318`: prior 2026-12-16 follow-up triage for the 4 simplification items.
+- `#355`: owner-approved planning order (`execution-cost-guard` -> `single-change-artifact` -> `mechanical-gates-and-advance` -> `unified-planner-and-fast-execution`).
+- This session's three research reports (questions 1, 2, and 3): complete body-level audit of all 148 open follow-ups (88 across the 11 touched capabilities + 60 across `new capability`, `distribution`, `authority`, and `project-processes`) against the four active items.
+
+## Capabilities and overlaps
+No capability requirements changed. Overlaps with queued items (`automatic-in-place`, `verification-integrity`, `research-completeness`, `split-oversized-test-files`) remain untouched; their respective reassessment follow-ups stay deferred to those items. Adjacent loop/tooling follow-ups (`make-loop-write-list-misses-recoverable-20261217`, `re-run-stale-task-proof-commands-directl-20261217`, `carry-successful-retry-edits-into-the-ne-20261216`, `do-not-mark-unchanged-earlier-tasks-evid-20261215`) stay separate.
+
+## Why these items
+No new items were created; this updates only the `Follow-ups taken up` links on the three already-approved queued items in the active sequence so each item's planner sees and assesses the relevant follow-ups when planning starts.
+
+## What comes next
+Record the updated follow-up links on `single-change-artifact`, `mechanical-gates-and-advance`, and `unified-planner-and-fast-execution` and stop (`intent approved`). Next work remains the owner-approved sequence (`#355`): finish `execution-cost-guard` (`execution-safety`), then `single-change-artifact`, then `mechanical-gates-and-advance`, then `unified-planner-and-fast-execution`.
