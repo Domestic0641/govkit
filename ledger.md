@@ -10078,3 +10078,104 @@ One narrow item replaces the bloated withdrawn execution-cost-guard scope with t
 
 ## What comes next
 Open execution-safety for the slimmed execution-cost-guard item, plan narrow tasks (including affected tests/govkit-slow/ proofs), review, build, and merge before starting single-change-artifact.
+
+---
+
+entry: 89
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: d7bae854-651c-4591-92a5-45a8676af95e
+authority: Yes
+base: 3b583e939
+summary: Pick the difficulty tier from the higher of openness and reach
+concerns: max-rating-picks-tier (model-selection)
+checked: 2026-12-17T12:34:11.171Z
+recorded: 2026-12-17T12:42:44.393Z
+
+## Approved
+- item max-rating-picks-tier
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Fully reversible by git revert, caught immediately by unit tests, and does not weaken any check or guard
+- Openness: low: One obvious answer: max(openness, reach) picks the tier
+- Reach: middle: Touches pickTier in profiles.mjs, which model selection, planning, routing, docs, and tests depend on
+
+### Item 1 of 1: Pick the difficulty tier from the higher of openness and reach
+
+- Capability: model-selection (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, low openness with middle reach gets the low tier and middle openness with high reach gets the medium tier. Evidence from 62 rated plans shows both of those combinations carry much higher review and retry churn than their current tiers assume, so the higher of openness and reach should pick the tier directly.
+
+**What changes**
+
+- A change gets the `low` difficulty tier only when both openness and reach are `low`.
+- A change gets the `medium` difficulty tier when the higher of openness and reach is `middle` (low/middle, middle/low, or middle/middle).
+- A change gets the `high` difficulty tier when either openness or reach is `high` (including middle/high, high/middle, low/high, high/low, and high/high).
+- Unrated work still defaults to the `low` tier, risk still governs ceremony rather than model strength, and owner model overrides still take precedence.
+
+**You will see**
+
+- Rating a change as `openness: low, reach: middle` picks the `medium` tier (`medium.planner` / `medium.reviewer`) instead of `low`.
+- Rating a change as `openness: middle, reach: high` (or any combination with `high`) picks the `high` tier (`high.planner` / `high.reviewer`) instead of `medium`.
+- Rating a change as `openness: low, reach: low` still picks the `low` tier.
+
+**Not included**
+
+- Changing host or project model-role mappings (`model-roles.yaml` or `govkit.yaml`).
+- Including `risk` in difficulty tier selection or changing how risk governs reviews and acceptance.
+- Changing worker profile selection (`cheap-executor` / `executor`) or task `Profile:` overrides.
+
+**Changed requirement, in model-selection**
+
+#### Requirement: The ratings pick each role's profile (R2)
+
+Each role in a piece of work runs on the model and effort named for its difficulty tier or worker tier, picked from the work's ratings, and the owner sets the provider, model and effort each slot names.
+
+##### Scenario: The planner
+- WHEN the Phase 1 ratings are given for what is starting now
+- THEN the higher of openness and reach picks the difficulty tier (`low` when both are low, `medium` when the higher is middle, `high` when either is high); the planner runs on that tier's `planner`, and unrated work defaults to the `low` tier; an executor profile never plans
+
+##### Scenario: The planner (deleted)
+- WHEN the Phase 1 ratings are given for what is starting now
+- THEN openness and reach pick the difficulty tier: `low` when both are low or when one is middle and the other low, `high` when both are high, and `medium` otherwise; the planner runs on that tier's `planner`, and unrated work defaults to the `low` tier; an executor profile never plans
+
+Planner: when you say yes, it starts on the low tier's low.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the tier follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Pick the difficulty tier from the higher of openness and reach (max-rating-picks-tier).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Start `max-rating-picks-tier` next. No dependencies.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to evaluate switching the difficulty tier mapping based on evidence from all rated plans, concluded that the maximum of openness and reach should determine the tier (`low` when both are low, `medium` when the higher is middle, `high` when either is high), and directed beginning the change (`"And begin the change"`). Host `model-roles.yaml` updates were handled separately outside this change.
+
+## Research relied on
+none needed: Directly surveyed all 62 rated plans in `plans/` and read `capabilities/model-selection.md` to confirm the exact R2 wording and empirical review/retry patterns across openness × reach cells.
+
+## Capabilities and overlaps
+- `model-selection` (R2, `Scenario: The planner`): owns how openness and reach pick the difficulty tier (`low` / `medium` / `high`).
+- Overlaps: `automatic-in-place` (stale) and `execution-cost-guard` (open plan `execution-safety`) touch `model-selection`, but neither alters the openness/reach tier-picking rule; kept apart cleanly.
+
+## Why these items
+One item (`max-rating-picks-tier`): changing the tier-picking rule in `model-selection` R2, its implementation, docs, and tests is a single cohesive outcome the owner accepts alone.
+
+## What comes next
+Start `max-rating-picks-tier` next. No dependencies.
