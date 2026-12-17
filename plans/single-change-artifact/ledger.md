@@ -142,3 +142,38 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: single-change-artifact
+action: plan-review
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 0bec01ee5
+summary: Revise before execution: template cutover breaks consumers, approval scope and delivery lifecycle need proof, and the size estimate is unsupported.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 0bec01ee5, including the actual approval in plans/single-change-artifact/ledger.md, the six packet parts, item, purposes, current requirements, plan, research list and lifecycle and ceiling reports (378, 379), ratings rule, template registry and loaders, approval and completion routes, launch and framework tests, current user guides and packet standards. Static plan review; no implementation tests run.
+
+## Judgment
+Revise. Middle risk fits reversible branch work with consequential approval guards; middle openness fits a specified outcome with several format and compatibility choices; high reach fits shared readers across all stages. Ask first and challenge review are right. Independent framed hashes, a single ref-aware reader instead of rewriting history, and retaining the exact command-generated ask as approved metadata are sound. The owner saw the research limits and chose the mandatory lines and template replacement. The exceptions below prevent reliable execution as sliced.
+
+## Findings
+- [open] Correct the owner-facing kit-text estimate and supply sentence-level placement evidence before relying on it · evidence: the single invented description row for records/change.md is costed as 19 words in the approved ledger, and the deleted plan.md still has 157 words planned. Neither represents the proposed template. Account for real retained, removed and new prompts, including registry edits, and justify each addition under kit-text R1/R3; distinguish projected growth from exact acceptance limits · touches: meaning
+- [open] Make the template rename work through the record registry and renderer and include their callers and tests in Parts and Write · evidence: records/README.md:11 registers plan.md; render.mjs:15-16 derives the filename from the record ID, records.mjs:46-61 requests plan meaning/tasks, and framework.test.mjs:63 opens the deleted file. None is writable. A plan-path grep will not catch dynamic template loads. Keep the logical ID with a tested mapping or migrate every consumer · touches: tasks
+- [open] Reslice the cutover as green expand-and-contract steps with short focused proofs · evidence: draft mapping changes in task 2, template removal in 3 precedes limits in 4 and producers in 6–7; fixtures arrive in 10 after their consumers. Tasks 7–9 each run three whole slow files plus other work rather than a small check. Add compatible readers and fixtures first, switch writers with consumers, remove old templates with exact file/stage limits and tests, and name affected slow files with focused cases per planning R11/R16 · touches: tasks
+- [open] Separate checked snapshots from continuing owner authority, and test the actual stop order · evidence: tasks 7–8 hash the whole Plan and require an exact approved task hash, but ask-first can add tasks after the yes and planning R9 permits implementation-only changes. Specify what remains approved when tasks are added or corrected, when an exception must be reauthorized, and how approval commits are located. Prove unchanged meaning proceeds without another ask while changed exception scope cannot launch and Intent stands · touches: tasks
+- [open] Preserve the full checked input set on owner routes, not just section digests · evidence: task 7 replaces fingerprints but does not require refusal on changed approval metadata, queued sibling or purpose drafts, or a changed composed recommendation. action.mjs:1586 already binds ask, ratings, reviewed commit and item texts. Add negative route proofs for those changes and a positive alternate-next-step case preserving the checked ask and recording the actual choice under owner-approvals R6 · touches: tasks
+- [open] Assign the Delivery writer and its persistence and acceptance sequence · evidence: task 6 unlocks Plan, task 9 consumes Delivery, but no step populates and commits the diff, proof and observation inputs before asking. action.mjs:1107,1191,1382 currently allows an unfilled completion at check and builds the entry before calling accepted. Cover that integration in Write and prove a real progressive run through restart, check, changed Delivery refusal, unchanged acceptance and simple completion without a new stop · touches: tasks
+- [open] Commit single-hand exception evidence and cover the existing launch contract · evidence: task 8 calls hand.json durable but git check-ignore confirms .govkit/hand/.../hand.json is ignored. Records R1 requires committed authority before reliance. Bind exact words, hand and tuple without granting a later launch; launch.test.mjs:606–666 currently accepts a prose-only approval and is absent from Write and Proof. Test structured success and refusal of prose, replay and wrong scope at the launch boundary · touches: tasks
+- [open] Remove remaining duplicate approval authoring · evidence: task 3.3 retains manual Actions and What it serves prompts in governance-ledger.md:17–24 even though task 4 removes the instruction to answer the draft. Derive actions and capability from Intent as command metadata or remove the duplicate fields; prove simple and beyond-simple asks include required actions without a second manual record · touches: tasks
+- [open] Use the required wording profiles and give mixed modules a bounded design · evidence: task 3 assigns original template wording to strong-executor and task 4 assigns card edits to executor despite AGENTS.md requiring a reasoned tier slot for cards and documents. Task 5 also adds final ask wording and multiple policies to plan.mjs; tasks 7–9 grow mixed route and hand modules. Assign judgment to tier slots, isolate pure decisions with explicit owners or justify growth under code-design rule 4, and reserve mechanical work for executor · touches: tasks
+- [open] Correct research locators and maintained user instructions · evidence: the plan cites draft numbers 375–377 as reports; the committed list has questions 374–376 and reports 378 (lifecycle), 377 (templates), 379 (ceiling). The packet consequently includes unrelated researcher-profile material. Documentation omits broken links in what-every-record-asks.md:156,241 and obsolete active instructions in action-command.md:98,184–191,643–650. Correct references, name readers and add the affected guides to Parts and Write · touches: tasks
