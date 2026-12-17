@@ -223,26 +223,32 @@ same. The kit's planning puts such follow-ups to the owner at its intent stop.
 
 ## Choosing models
 
-The kit ships six profiles, each a model and an effort, and the work's
-ratings pick the one each role runs on. A project and a host change that in
-three ways, all in block form:
+The kit ships three difficulty tiers (`low`, `medium`, `high`), each naming an
+explicit `planner` and `reviewer` slot, alongside two worker profiles
+(`cheap-executor` and `executor`). Each slot names a provider (default `pi`), a
+model and an effort (`thinking`), and openness and reach pick the difficulty
+tier (`low` when unrated). Intake runs on whatever session the owner starts,
+with no `intake` setting. A project and a host change the defaults in block
+form:
 
-- `profiles` changes the model or the effort of one of the six
-  (`<profile>: model/thinking`). Use it to say what, for example, the
-  executor is on this host or in this project.
-- `intake` (a project only) names the profile that takes in new requests;
-  without it, it is the strong planner.
-- `models` (a project) or `roles` (the host) names a model for a role
-  (`<role>: model/thinking`). A role named there is no longer picked by the
-  ratings: it wins over every profile.
+- `tiers` (`low`, `medium`, `high`, each with `planner` and/or `reviewer`) and
+  `workers` (`cheap-executor`, `executor`) change a slot's `provider`, `model`
+  or `thinking`.
+- `profile_sets` and `active_set` define named sets of `tiers` and `workers`
+  and select one (switched on the host with `bin/govkit models use <set>`, or
+  cleared with `default`), with any top-level `tiers` or `workers` in the same
+  file layered on top.
+- `models` (in `govkit.yaml`) or `roles` (in the host file, under
+  `<role>.default`) names a `provider`, `model` or `thinking` directly for a
+  role, winning over every tier or worker slot.
 
 A project writes them in its own `govkit.yaml`, and the host in its own
 file, `$XDG_CONFIG_HOME/govkit/model-roles.yaml` or
-`$HOME/.config/govkit/model-roles.yaml`. Never edit the kit's
-`config/model-roles.yaml` for this: it is a kit file, so an update refuses
-while it is edited. An update leaves `govkit.yaml` and the host file alone.
-The profiles, the order of what wins, the options and the refusals are in
-`govkit/docs/hand-over.md`, "Models".
+`$HOME/.config/govkit/model-roles.yaml`. Legacy `profiles` and `intake` keys
+are refused. Never edit the kit's `config/model-roles.yaml` for this: it is a
+kit file, so an update refuses while it is edited. An update leaves
+`govkit.yaml` and the host file alone. The schema, the order of what wins, the
+options and the refusals are in `govkit/docs/hand-over.md`, "Models".
 
 ## When a command refuses
 

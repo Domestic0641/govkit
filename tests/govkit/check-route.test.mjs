@@ -277,8 +277,8 @@ test('profile: while the session is weaker than the planner\'s profile the ratin
   for (const a of [{check: true}, {owner: 'yes'}]) {
     const e = (() => { try { route(c, {...args, ...a}); } catch (x) { return x; } })();
     assert.ok(e?.message.startsWith('planner-weaker (retry-safe)'), String(e?.message));
-    assert.match(e.message, /weaker than the work calls for: Session: claude-bridge\/claude-sonnet-5-5 · medium.*strong-architect/);
-    assert.match(e.message, /\(1\) change this session's model to claude-bridge\/claude-fable-5-2 · medium.*\(2\) hand the planning to a new session on it \(govkit hand p1 --unit planning --brief <file>\).*\(3\) carry on as it is.*govkit models set p1 planner .*--owner/);
+    assert.match(e.message, /weaker than the tier slot high\.planner the work calls for: Session: claude-bridge\/claude-sonnet-5-5 · medium.*high\.planner/);
+    assert.match(e.message, /\(1\) change this session's model to claude-bridge\/claude-fable-5-2 · low.*\(2\) hand the planning to a new session on high\.planner \(govkit hand p1 --unit planning --brief <file>\).*\(3\) carry on as it is.*govkit models set p1 planner .*--owner/);
   }
   modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', owner: 'carry on as it is'});
   assert.match(route(c, {...args, check: true}).output, /^check passed/, 'a recorded choice of planner covers the profile that was called for');

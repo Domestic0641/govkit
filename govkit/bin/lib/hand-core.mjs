@@ -1,6 +1,6 @@
 // Pure hand-over decisions and text composition from hand.mjs. No I/O imports.
 import {parseLedger} from './records-core.mjs';
-import {PROFILES} from './profiles.mjs';
+import {SLOTS} from './profiles.mjs';
 import {PLAN_FORMAT, assignmentOf, pathIn, lineDiff, parsePlan, FACTORS} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine} from './target-core.mjs';
@@ -170,7 +170,7 @@ export function loopIdentity(loop) {
   if (typeof run !== 'string' || !run.trim()) throw no('has no run name');
   if (!pos(task)) throw no(`names task "${task}", and a task is a positive whole number`);
   if (!pos(attempt)) throw no(`names attempt "${attempt}", and an attempt is a positive whole number`);
-  if (!PROFILES.includes(profile)) throw no(`runs on "${profile}", which is not a profile; name one of ${PROFILES.join(', ')}`);
+  if (!SLOTS.includes(profile)) throw no(`runs on "${profile}", which is not a slot; name one of ${SLOTS.join(', ')}`);
   const text = v => (typeof v === 'string' && v.trim() ? v : null);
   return {run, task, attempt, profile, failure: text(loop.failure), diff: text(loop.diff)};
 }

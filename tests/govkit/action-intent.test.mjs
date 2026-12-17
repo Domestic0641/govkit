@@ -630,11 +630,13 @@ test('Phase 1 ratings are recorded with distinct reasons, not requested upfront'
   assert.equal(ratings.risk.reason, 'small risk'); assert.equal(ratings.openness.reason, 'clear approach'); assert.equal(ratings.reach.reason, 'one file');
 }));
 
-test('Phase 1 names the intake and the intended planner profile without stopping intake', () => inRepo(repo => {
+test('Phase 1 starts intake with no profile warning while printing readingLimitLine, and names the tier and planner slot', () => inRepo(repo => {
   seeded(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
-  assert.match(start(c, {action: 'planning', name: 'p1'}).output, /## Profile/);
+  const startedOut = start(c, {action: 'planning', name: 'p1'}).output;
+  assert.match(startedOut, /## Profile\n\nA planning session reads at most \d+ files? itself before research/);
+  assert.doesNotMatch(startedOut, /weaker|stronger|matching|cannot be read|takes requests in on/);
   const out = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: ['safe', 'open choice', 'wide']}).output;
-  assert.match(out, /The planner starts on the strong-architect/);
+  assert.match(out, /The planner starts on the high tier's high\.planner/);
 }));
 
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.

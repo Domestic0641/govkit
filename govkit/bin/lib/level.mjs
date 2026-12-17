@@ -32,10 +32,10 @@ import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRat
 import {holdOf} from './plan-state.mjs';
 export {ratingReasons, heldLine} from './level-core.mjs';
 
-// The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
-const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
-// At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
-const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel; return `The planner starts on the ${st.called} (${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The profile the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
+// The tier slot the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
+const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The tier slot the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
+// At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the tier slot the planner will start on, and nothing put to this session (the planner is started at the yes, on that slot).
+const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel, tier = st.called.split('.')[0]; return `The planner starts on the ${tier} tier's ${st.called} (${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The tier slot the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
   const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, stage), 'plan.md');

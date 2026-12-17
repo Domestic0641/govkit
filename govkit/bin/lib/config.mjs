@@ -7,22 +7,22 @@
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; the project's choice of provider, model and/or effort per role)
-//   profiles: {<profile>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; changes a kit profile's provider, model and/or effort; names only the six profiles)
-//   profile_sets: {<set>: {<profile>: {provider, model, thinking}}}      (block form; named sets of profile overrides)
-//   active_set: <set>      (which set in profile_sets is active; top-level profiles layer on top)
-//   intake: <profile>      (the profile that takes in new requests; a planner or architect profile; default strong-planner)
+//   tiers: {<low|medium|high>: {<planner|reviewer>: {provider: <name>, model: <id>, thinking: <effort>}}}      (block form; changes a tier role's provider, model and/or effort)
+//   workers: {<cheap-executor|executor>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; changes a worker slot's provider, model and/or effort)
+//   profile_sets: {<set>: {tiers: ..., workers: ...}}      (block form; named sets of tier and worker overrides)
+//   active_set: <set>      (which set in profile_sets is active; top-level tiers/workers layer on top)
 //   planning: {read_limit: <whole number, at least 0, default 3>}      (how many files a planning session reads itself before research)
 //   in_place: [<a pattern of files safe to edit in place, one line each>]      (default IN_PLACE_DEFAULT: the read-me, this file and the text documents in docs/)
 import {readAt, defaultResolution} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
-import {PROFILES, canTakeIn} from './profiles.mjs';
+import {slotsOf} from './models-core.mjs';
 import {START_LIMIT, LEVELS} from './test-times.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
 // The files a session may edit in place when the project lists none: its read-me, its settings file and the text documents in its documents folder (no code, no site settings).
 export const IN_PLACE_DEFAULT = ['README.md', CONFIG_FILE, 'docs/**/*.md', 'docs/**/*.txt'];
-const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'profile_sets', 'active_set', 'intake', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models', 'tiers', 'workers', 'profile_sets', 'active_set', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -32,7 +32,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, profileSets: {}, activeSet: null, intake: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -40,6 +40,8 @@ export function parseConfig(text, where = CONFIG_FILE) {
     throw bad(at === null ? e.message : `line ${at} has an inline {…} value; write it in block form, one key to a line`);
   }
   if (!isMap(doc)) throw bad('it is not a mapping');
+  if ('profiles' in doc) throw bad('legacy "profiles" key is no longer supported; use "tiers" and "workers"');
+  if ('intake' in doc) throw bad('legacy "intake" key is no longer supported (intake runs on the current session)');
   for (const k of Object.keys(doc)) if (!TOP.includes(k)) throw bad(`"${k}" is not a setting; the settings are ${TOP.join(', ')}`);
   if ('models' in doc) {
     const at = inlineMapAt(text);
@@ -53,23 +55,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
       out.models[role] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
     }
   }
-  const parseProfiles = (block, prefix) => {
-    if (!isMap(block)) throw bad(`${prefix} is not a mapping`);
-    const res = {};
-    for (const [name, m] of Object.entries(block)) {
-      if (!PROFILES.includes(name)) throw bad(`${prefix}.${name} is not a profile; the profiles are ${PROFILES.join(', ')} (a project changes a profile, it does not add one)`);
-      if (!isMap(m)) throw bad(`${prefix}.${name} is not a mapping`);
-      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`${prefix}.${name}.${k} is not a setting; a profile has ${MODEL_KEYS.join(', ')}`);
-      for (const k of MODEL_KEYS) if (k in m && !(typeof m[k] === 'string' && m[k].trim() !== '')) throw bad(`${prefix}.${name}.${k} is not a non-empty string`);
-      if (!MODEL_KEYS.some(k => k in m)) throw bad(`${prefix}.${name} names none of ${MODEL_KEYS.join(', ')}`);
-      res[name] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
-    }
-    return res;
-  };
-  if ('profiles' in doc) {
+  if ('tiers' in doc || 'workers' in doc) {
     const at = inlineMapAt(text);
-    if (at !== null) throw bad(`line ${at} has an inline {…} value; write profiles in block form, one key to a line`);
-    out.profiles = parseProfiles(doc.profiles, 'profiles');
+    if (at !== null) throw bad(`line ${at} has an inline {…} value; write tiers and workers in block form, one key to a line`);
+    try { out.slots = slotsOf(doc, where); } catch (e) { throw bad(e.message.startsWith(`${where}: `) ? e.message.slice(where.length + 2) : e.message); }
   }
   if ('profile_sets' in doc) {
     const at = inlineMapAt(text);
@@ -77,18 +66,13 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (!isMap(doc.profile_sets)) throw bad('profile_sets is not a mapping');
     for (const [setName, setBlock] of Object.entries(doc.profile_sets)) {
       if (setName === 'default') throw bad('profile_sets.default is reserved (use "govkit models use default" to clear active_set)');
-      out.profileSets[setName] = parseProfiles(setBlock, `profile_sets.${setName}`);
+      try { out.profileSets[setName] = slotsOf(setBlock, `profile_sets.${setName}`, {only: true}); } catch (e) { throw bad(e.message); }
     }
   }
   if ('active_set' in doc) {
     if (typeof doc.active_set !== 'string' || doc.active_set.trim() === '') throw bad('active_set is not a non-empty string');
     if (!(doc.active_set in out.profileSets)) throw bad(`active_set is "${doc.active_set}", which is not in profile_sets (${Object.keys(out.profileSets).join(', ') || 'none defined'})`);
     out.activeSet = doc.active_set;
-  }
-  if ('intake' in doc) {
-    if (typeof doc.intake !== 'string' || !PROFILES.includes(doc.intake)) throw bad(`intake is "${doc.intake}"; it is one of ${PROFILES.filter(canTakeIn).join(', ')}`);
-    if (!canTakeIn(doc.intake)) throw bad(`intake is "${doc.intake}", an executor profile; a request is taken in on ${PROFILES.filter(canTakeIn).join(', ')}`);
-    out.intake = doc.intake;
   }
   if ('planning' in doc) {
     const p = doc.planning;

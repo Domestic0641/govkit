@@ -201,8 +201,11 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   const merged = hasAcceptedCompletion(repo, t, defRef);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
-    const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
-    const dropped = reviewed ? itemsDropped(repo, reviewed, plan.items, got.blobs) : [];
+    const reviewed = reviewedPlan(repo, t);
+    const approvedItems = reviewed ? trailersWhere(repo, `refs/heads/${branch}`, '^Govkit-Route: plan approved$', c => c.target === t.label && c.items) : null;
+    const itemsAt = approvedItems && git(repo, ['merge-base', '--is-ancestor', reviewed.commit, approvedItems.commit], {soft: true}) !== null ? approvedItems : reviewed;
+    const moved = itemsAt ? itemsMoved(repo, itemsAt, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
+    const dropped = itemsAt ? itemsDropped(repo, itemsAt, plan.items, got.blobs) : [];
     if (dropped.length) throw droppedRefusal(dropped, 'Take the route blocked: planning settles it with the owner.', 'Nothing was changed.');
     if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, 'Nothing was changed.');
     if (!plan.items.length) throw refuse('plan-invalid', 'stop', `the plan at ${short(repo, tip)} names no item.`, 'Nothing was changed.');

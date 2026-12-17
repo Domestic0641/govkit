@@ -82,39 +82,50 @@ takes the way they now give: its plan is reviewed and put to the owner
 before more is built. A plan of simple work that goes outside its item is
 put to the owner before anything is built.
 
-**Who runs on what.** A profile is a model and an effort. The kit names
-six, weakest to strongest, and ships a default for each: cheap executor
-(Haiku 5.5, medium), executor (Sonnet 5.5, medium), normal planner (Opus
-5.5, low), strong planner (Opus 5.5, medium), normal architect (Fable 5.2,
-low), strong architect (Fable 5.2, medium). The ratings pick the profile
-for each role; a model the owner names for a role wins over the pick.
+**Who runs on what.** A slot (profile) is a provider (default `pi`), a model
+and an effort (`thinking`). The kit defines three difficulty tiers (`low`,
+`medium`, `high`), each naming an explicit `planner` and `reviewer` pair,
+alongside two worker profiles (`cheap-executor` and `executor`), and ships a
+default for each: `cheap-executor` (Haiku 5.5, medium), `executor` (Sonnet
+5.5, medium), `low.planner` (Opus 5.5, low), `low.reviewer` (Opus 5.5,
+medium), `medium.planner` (Opus 5.5, medium), `medium.reviewer` (Fable 5.2,
+low), `high.planner` (Fable 5.2, low), and `high.reviewer` (Fable 5.2,
+medium). The ratings pick the slot for each role; a choice the owner names for
+a role wins over the pick.
 
-The planner follows openness and reach only:
+Openness and reach alone pick the difficulty tier; risk governs whether
+reviews and owner acceptance happen, never model strength:
 
 | Openness | Reach low | Reach middle | Reach high |
 |---|---|---|---|
-| low | normal planner | normal planner | strong planner |
-| middle | normal planner | strong planner | strong planner |
-| high | strong planner | strong planner | strong architect |
+| low | `low` | `low` | `medium` |
+| middle | `low` | `medium` | `medium` |
+| high | `medium` | `medium` | `high` |
 
 | Role | Runs on |
 |---|---|
-| The plan's reviewer | the strong planner for a normal planner's plan; the strong architect for every other plan |
-| A fresh reviewer of the delivery | the planner's profile; the strong planner when the planner is the normal planner |
-| A task | the executor; the profile its `Profile:` line names, with a reason: the cheap executor for small mechanical work whose proof a command runs, the normal planner for work that needs judgment, or any other |
-| Research | the executor |
-| Work with no ratings | the strong planner; the strong architect for the plan review; the executor |
-| Taking in a request | the profile the project names as `intake`, else the strong planner; it is said to the session and stops nothing |
+| The planner | `<tier>.planner` (`low.planner`, `medium.planner`, or `high.planner`) |
+| The plan's reviewer | a fresh session on `<tier>.reviewer` (`low.reviewer`, `medium.reviewer`, or `high.reviewer`) |
+| The delivery review | `<tier>.planner`, whether in the planner's own context or in a fresh session (work done in place is checked by the session that did it, on the model it is on) |
+| A task | `executor` by default, or the slot its `Profile: <slot>: <reason>` line names: `cheap-executor` for small mechanical work whose proof a command runs, or any tier slot (`low.planner` through `high.reviewer`) named with a reason |
+| Research | `executor` |
+| Work with no ratings | the `low` tier (`low.planner` for the planner and delivery reviewer, `low.reviewer` for the plan reviewer), and `executor` for the worker |
+| Taking in a request | whatever session the owner starts, with no `intake` setting, warning or comparison |
 
-The session that writes the plan is compared with the planner's profile: a
-change's planner from its start, and a main session after the Phase 1 ratings
-when it does the work in place or no planner can be started. On a weaker profile it
-stops and asks the owner: change the session's model (recommended), hand the
-planning on, or carry on. On a stronger one it carries on and offers the
-cheaper planner at its next ask. A main session whose change goes to a
-planner, simple work included, is not compared: the kit starts the planner
-on that profile at the owner's yes to what is wanted.
-How to set a profile, and the order of what wins, is in
+The session that writes the plan is compared directly against `<tier>.planner`:
+a change's planner from its start, and a main session after the Phase 1 ratings
+when it does the work in place or no planner can be started. A session matches
+on the same provider, model and effort, counts as stronger on the same provider
+and model at a strictly higher effort, and counts as weaker on any lower effort
+or any different provider or model. When weaker, it stops and asks the owner:
+change the session's model (recommended), hand the planning on, or carry on
+(recorded for that tier and lower tiers; raising ratings to a higher tier asks
+again). When stronger, it carries on and offers the slot's lower effort at its
+next ask. A main session whose change goes to a planner, simple work included,
+is not compared: the kit starts the planner on `<tier>.planner` at the owner's
+yes to what is wanted, and the Phase 1 ask names the tier, `<tier>.planner`,
+its provider, model and effort, and the ratings that picked it. How to set
+tiers, workers and profile sets, and the order of what wins, is in
 `docs/hand-over.md`, "Models".
 
 **What stops simple work for the owner.** Besides a question only the owner
@@ -532,13 +543,14 @@ at the moments where each can go wrong; the log is
 
 ## Who runs on what: the decisions, with their evidence
 
-These came with the wanted item `profiles-follow-the-ratings` (the plan
-`profiles`). The evidence is in three research entries: entry 18 (two
-replays on our own record), entry 23 (outside measurements of effort and
-of model size, with each source's strength) and entry 24 (where the model
-is decided in the kit). Two checks were made for this plan on this host, a
-comparison of two executors and a check of the effort setting; both are
-below.
+These came with the wanted items `profiles-follow-the-ratings` (the plan
+`profiles`) and `difficulty-model-pairs`. The evidence is
+in five research entries: entry 18 (two replays on our own record), entry 23
+(outside measurements of effort and of model size, with each source's
+strength), entry 24 (where the model is decided in the kit), and entries 358
+and 359 (how multi-provider profile sets, tier pairings and intake settings
+behaved across the kit and its projects). Two checks were made on this host, a
+comparison of two executors and a check of the effort setting; both are below.
 
 How strong the evidence is, in the words used below: **the vendor's own**
 is Anthropic's published figures from its own benchmarks, which it calls
@@ -550,11 +562,12 @@ for our own work.
 
 ### Read this first: low and medium effort were not told apart on this host
 
-Two pairs of profiles differ only in effort: the normal and the strong
-planner (Opus 5.5 at low and at medium), and the normal and the strong
-architect (Fable 5.2 at low and at medium). The rules that no plan is
-reviewed at low effort, and that a fresh delivery review is never under
-the strong planner, rest on that difference being real.
+In the kit's defaults, two planner/reviewer pairs differ only in effort on the
+same model: `low.planner` and `low.reviewer` (Opus 5.5 at low and at medium;
+`medium.planner` is also Opus 5.5 at medium), and `high.planner` and
+`high.reviewer` (Fable 5.2 at low and at medium). The rule that every tier's
+plan reviewer steps up in capability over its planner rests, in the `low` and
+`high` defaults, on that effort difference being real.
 
 Before anything was built, the effort the kit sets was checked for a sign
 that it reaches the model. Nothing reports the effort a model got, so the
@@ -585,137 +598,169 @@ as much again on average. Run on 2026-12-07 through Paseo (pi, the
   low from medium, or on this host the two efforts do not differ in
   practice. The check cannot tell which.
 - **What the owner decided.** To build as planned and record this as an
-  open doubt. Until a later check separates them, read "normal" against
-  "strong" within one model as a difference the kit asks for and has not
-  seen arrive. The profiles of different models (Haiku, Sonnet, Opus,
-  Fable 5.2) do not depend on it.
+  open doubt. Until a later check separates them, read low against medium
+  effort within one model as a difference the kit asks for and has not seen
+  arrive. Pairs that cross models (`medium.planner` on Opus 5.5 to
+  `medium.reviewer` on Fable 5.2, and `cheap-executor` on Haiku to `executor`
+  on Sonnet) and host sets that step up to `high` effort do not depend on it.
 - **To settle it:** a paired replay of a plan review at low and at medium,
   as entry 18 did, judged by known faults found; or the same token count
   on a problem hard enough that high and low differ widely.
 
-### Six named profiles, set in the settings
+### Explicit difficulty pairs and two worker profiles, set in the settings
 
-- **Choice:** six names in a fixed order, each a model and an effort, in a
-  `profiles` block of the three settings files that exist (the kit's, the
-  host's, the project's), the narrowest winning for the model and for the
-  effort separately. A file may change a profile, not add or remove one.
-- **Why:** it is the shape and the precedence the role settings already
-  have. A name between the rule and the model lets the owner change the
-  model for a kind of work in one line, and lets the rule stay fixed.
-- **Evidence:** entry 23 found the six defaults supported or left
-  undecided by what is published, and none contradicted. No profile is at
-  high effort or above: the vendor's own figures show small and uneven
-  gains above medium (Opus 5.5 from medium to high: 2.5 points more solved
-  for 38% more cost per task).
-- **Rejected:** a new settings file; profiles a project can add (the pick
-  would have no place for them); picks written as a table in the settings
-  (a rule the owner fixed would become a setting someone can break).
+- **Choice:** three difficulty tiers (`low`, `medium`, `high`), each naming an
+  explicit `planner` and `reviewer` slot (`<tier>.planner`, `<tier>.reviewer`),
+  plus two worker profiles (`cheap-executor`, `executor`), configured in
+  `tiers:` and `workers:` blocks (and optional `profile_sets:` / `active_set:`)
+  across the kit, host and project files, the narrowest winning for `provider`,
+  `model` and `thinking` separately. Work with no ratings defaults to the `low`
+  tier. A file may change a slot's provider, model or effort, and may not add
+  or remove a tier or slot.
+- **Why:** an earlier linear ladder of planner and architect rungs left one
+  middle rung unused by ratings, jumped medium-difficulty plan reviews straight
+  to the costliest slot, made the highest tier review itself on the same model
+  and effort, and forced a linear rank across mixed models and providers in
+  `profile_sets`. Explicit `planner`/`reviewer` pairs per difficulty tier let
+  every tier (including `high`) pair its planner with a distinct stronger
+  reviewer, keep `medium` plan reviews proportionate (`medium.reviewer` instead
+  of `high.reviewer`), and need no cross-provider ranking. Defaulting unrated
+  work (such as Phase 1 research or legacy plans without ratings) to `low`
+  avoids paying higher-tier defaults before work is rated.
+- **Evidence:** entry 23 found the model/effort tiers supported or left
+  undecided by published benchmarks, with small and uneven gains above medium
+  effort in the kit defaults (Opus 5.5 from medium to high: 2.5 points more
+  solved for 38% more cost per task); entries 358 and 359 showed how mixed-model
+  host `profile_sets` fit explicit pairs cleanly.
+- **Rejected:** a linear ladder across planner and architect rungs (forces
+  cross-model ranking and either skips a rung or makes the top tier review
+  itself on the same model and effort); flat dot-keys (`low.planner`, …) in
+  settings files (repeats tier names and mixes workers with planning pairs);
+  tiers or slots a project can add (the rating rule would have no place for
+  them); a legacy fallback shim for removed config keys (hides stale settings
+  instead of refusing unreadable choices).
 
 ### One rule picks, and a model the owner names wins
 
-- **Choice:** one function gives each role's profile from the ratings and,
-  for a task, its line in the plan. The place that already decides a
-  role's model calls it when the owner has named nothing for that role. A
-  role named for the host, the project, the change or one hand-over wins,
-  as before.
-- **Why:** every hand-over already went through one resolver (entry 24),
-  so no agent chooses a model and no second path exists. The requirement
-  that the owner chooses each role's model keeps every choice it gave.
+- **Choice:** `pickTier` and `pickSlot` give each role's slot from the ratings
+  and, for a task, its `Profile:` line in the plan. The resolver calls it when
+  the owner has named nothing for that role. A role named for the host, the
+  project, the change or one hand-over wins, as before.
+- **Why:** every hand-over goes through one resolver (entry 24), so no agent
+  chooses a model and no second path exists. The requirement that the owner
+  chooses each role's model keeps every override level it gave.
 - **Rejected:** the agent reading a table and passing the model on each
-  hand-over: the pick would rest on every agent reading it right, and a
-  cheaper model is where that goes wrong. Dropping the role choices in
-  favour of profiles only: it would silently undo settings the owner made.
+  hand-over (the pick would rest on every agent reading it right, and a cheaper
+  model is where that goes wrong); dropping role overrides in favour of tier
+  slots only (would silently undo role choices the owner made).
 
-### The planner follows openness and reach, and not risk
+### Difficulty tier follows openness and reach, while risk governs review presence
 
-- **Choice:** the normal planner when both are low or one is middle and
-  the other low; the strong architect when both are high; the strong
-  planner otherwise.
-- **Why:** low effort holds on well-specified work and fails on open work,
-  and the pick keeps open and far-reaching work off the low-effort
-  planner.
+- **Choice:** openness and reach alone pick the difficulty tier: `low` when
+  both are low or one is middle and the other low; `high` when both are high;
+  `medium` otherwise (`low` when unrated). Risk governs whether plan review,
+  fresh delivery review and owner acceptance happen, and never changes the
+  difficulty tier or model strength.
+- **Why:** openness (how open-ended the problem is) and reach (how many coupled
+  parts the change touches) measure the reasoning and coordination difficulty of
+  planning and reviewing the design. Risk measures the reversibility and blast
+  radius of a mistake: the kit answers high risk with independent process gates
+  (plan review off the simple path, a fresh delivery review session, and owner
+  acceptance), rather than escalating a well-specified, one-part high-risk edit
+  to the costliest model tier. Low effort holds on well-specified, bounded work
+  (`low` tier) and drops on open, far-reaching work (`medium` and `high`
+  tiers).
 - **Evidence:** the vendor's own: Opus 5.5 at low solved 87.4% of
-  well-specified, test-checked coding tasks against 92.8% at medium, and
-  on three of four sets of open work scored 13 to 34 points under medium
-  (3 under on the fourth). Our own record: eight
-  of twelve rated pieces of work were planned on the strongest model, and
-  by the ratings three needed it; in one replay the strongest model at low
-  effort did not plan better than a mid model at medium. The evidence is
-  indirect. Outside schemes that pick a model key on whether the result
-  can be checked, on the size of the context and on the cost of a miss;
-  none keys on these two ratings.
-- **Rejected:** risk picking the planner, or moving the reviewer up a step
-  when risk is high. The cost of a miss is the criterion every process
-  source uses and the pick does not see it; the evidence for the step is
-  our own record only, so it is kept as a follow-up.
+  well-specified, test-checked coding tasks against 92.8% at medium, and on
+  three of four sets of open work scored 13 to 34 points under medium (3 under
+  on the fourth). Our own record: eight of twelve rated pieces of work had been
+  planned on the costliest model when only three needed the highest tier; in
+  one replay the strongest model at low effort did not plan better than a mid
+  model at medium. The evidence is indirect.
+- **Rejected:** risk raising the difficulty tier or moving the reviewer up a
+  tier when risk is high (conflates governance gates with reasoning difficulty
+  and overpays on bounded high-risk changes; kept separate unless paired
+  replays show high-risk misses caused by tier capability rather than missing
+  review).
 
-### No review at low effort
+### Plan review pairs with the tier's reviewer; delivery review uses the tier's planner
 
-- **Choice:** a plan is reviewed by the strong planner when its planner is
-  the normal planner, and by the strong architect otherwise. A fresh
-  session that reviews a delivery runs on the planner's profile, and on
-  the strong planner when the planner is the normal planner. The normal
-  architect takes in requests, and plans when the session that took one in
-  carries on; it reviews nothing.
-- **Why:** a review at low effort misses too much to be the last check.
-- **Evidence:** one study, preregistered for Opus 5.5 (arXiv 2611.33639;
-  90 agent-written patches, 55 of them wrong): a reviewer at low effort
-  accepted 67% of the wrong patches against 45% at high, and nearly all of
-  the gain came from low to medium (11 more of the 55 caught; medium to
-  high added 1). Opus at low was beaten by Haiku at high. Our own record:
-  in one replay of a plan review the same model found eight of eight known
-  faults at medium and five at low, and a mid model at medium found three.
-  The study is on code patches, not plans, and each replay is one run.
-  This is also the decision that most depends on the effort arriving
-  (above).
-- **Rejected:** the delivery check on the planner's own profile in every
-  case, as first planned: for a normal planner that is a review at low
-  effort, the one cell the evidence contradicted. A reviewer always one
-  profile above the planner: it would put the plan review of
-  strong-planner work on the normal architect, at low effort.
+- **Choice:** a fresh plan review runs on `<tier>.reviewer` (`low.reviewer`,
+  `medium.reviewer`, or `high.reviewer`), and a delivery review — whether in the
+  planner's own context or in a fresh session — runs on `<tier>.planner`
+  (`low.planner` when unrated). In the kit defaults and host profile sets,
+  every tier's `reviewer` steps up over its `planner` (higher effort on the
+  same model, or the next model up): `low.reviewer` (Opus 5.5, medium) steps up
+  from `low.planner` (Opus 5.5, low), `medium.reviewer` (Fable 5.2, low) steps
+  up from `medium.planner` (Opus 5.5, medium), and `high.reviewer` (Fable 5.2,
+  medium) steps up from `high.planner` (Fable 5.2, low).
+- **Why:** plan review is the design gate before code is written, where a
+  stronger fresh reader catches architectural and scope faults cheaply without
+  either leaving `low` plan review at low effort or jumping `medium` plan
+  review straight to `high.reviewer`. Delivery review checks built work against
+  an already approved or reviewed plan and the mechanical delivery check
+  (`govkit deliver-check`, which runs every task's proof and the project's
+  check in an isolated snapshot), so running fresh delivery review on
+  `<tier>.planner` gives a fresh context at the tier's own planning capability
+  without paying `<tier>.reviewer` rates twice.
+- **Evidence:** one study, preregistered for Opus 5.5 (arXiv 2611.33639; 90
+  agent-written patches, 55 of them wrong): a reviewer at low effort accepted
+  67% of the wrong patches against 45% at high, and nearly all of the gain came
+  from low to medium (11 more of the 55 caught; medium to high added 1). Opus
+  at low was beaten by Haiku at high. Our own record: in one replay of a plan
+  review the same model found eight of eight known faults at medium and five at
+  low, and a mid model at medium found three. The study is on code patches, not
+  plans, and each replay is one run.
+- **Rejected:** `high` plan review on the same model and effort as
+  `high.planner` (no capability step up at the top tier); `medium` plan review
+  jumping straight to `high.reviewer` (overpays on medium work); escalating
+  every fresh delivery review to `<tier>.reviewer` when mechanical proof
+  execution already verifies the tasks.
 
-### The reviews follow the profile the ratings call for
+### The reviews follow the tier the ratings call for
 
-- **Choice:** the reviewer's profile is counted from the planner's profile
-  by the ratings, read from the plan, not from the model the planning
-  session happened to be on.
-- **Why:** it can be read from the repository at any time and is the same
-  on every host. A planner on a weaker model by the owner's choice still
-  gets the review its work calls for, and a stronger session does not
-  raise the cost of every review after it.
+- **Choice:** `<tier>.reviewer` and `<tier>.planner` are picked from the plan's
+  openness and reach ratings in the repository, not from whichever model the
+  planning session happened to run on.
+- **Why:** it can be read from the repository at any time and is the same on
+  every host. A planner running on a weaker model by the owner's choice still
+  gets the review its ratings call for, and a stronger session does not raise
+  the cost of every review after it.
 - **Evidence:** one study (arXiv 2610.01471) found a top-tier reviewer of
-  another model family not significantly better than a fresh session of
-  the author's own model, and a lightweight reviewer no better than the
-  author's own check in the same session; the reviewer's capability
-  mattered. It supports a fresh reviewer at
-  least as strong as the planner, and does not show that a different model
-  is needed.
-- **Rejected:** recording the planning session's own model and counting
-  from it: a second record to keep.
+  another model family not significantly better than a fresh session of the
+  author's own model, and a lightweight reviewer no better than the author's
+  own check in the same session; the reviewer's capability mattered. It
+  supports a fresh reviewer at least as capable as the planner, and does not
+  show that a different model family is required.
+- **Rejected:** recording the planning session's own model and deriving review
+  slots from it: a second record to keep.
 
-### A task runs on the executor, and the plan may name another profile
+### A task runs on the executor, and the plan may name another slot
 
-- **Choice:** one optional line on a task, `Profile: <name>: <reason>`.
-  The cheap executor for small mechanical work whose proof a command runs;
-  the normal planner for work that needs judgment; any other profile with
-  its reason. Tasks of different profiles are handed separately.
-- **Why:** one line and one check serve all three cases, and the planner
-  judges only one thing: is the work mechanical, with a proof a command
-  runs.
-- **Evidence:** the vendor's own: Haiku 5.5 suits work "with checkable
-  outputs" and falls short on complex agentic coding; at low and medium
-  effort it sometimes reports a change as done with no check run. A blog's
-  benchmark: every failed run of 30, on every model size, claimed it was
-  done. So the proof must be run by a command, never taken from the
-  worker's word. Our own comparison, below.
-- **Rejected:** two marks (`mechanical`, `judgment`) and a third form for
-  other profiles: three forms for one fact. Retrying a failed task on a
-  stronger profile: the vendor's figures support it where failures can be
-  detected, and it is left out of this change.
+- **Choice:** one optional line on a task, `Profile: <slot>: <reason>`.
+  Tasks default to `executor`; `cheap-executor` is used for small mechanical
+  work whose proof a command runs; any tier slot (`low.planner` through
+  `high.reviewer`) may be named with a reason when a task needs judgment,
+  recommendations or final wording. Tasks naming different slots are handed
+  separately.
+- **Why:** one line and one check against the eight canonical slots serve all
+  cases, while keeping mechanical execution on `cheap-executor` gated on a
+  command-run proof.
+- **Evidence:** the vendor's own: Haiku 5.5 suits work "with checkable outputs"
+  and falls short on complex agentic coding; at low and medium effort it
+  sometimes reports a change as done with no check run. A blog's benchmark:
+  every failed run of 30, on every model size, claimed it was done. So the
+  proof must be run by a command, never taken from the worker's word. Our own
+  comparison, below.
+- **Rejected:** separate `mechanical` and `judgment` flags alongside a third
+  slot field: three forms for one fact. (Bounded cold retries in the execution
+  loop — one retry and one escalation from `cheap-executor` to `executor` on
+  `Verify: command`, and zero retries on tier slots — are documented in
+  `docs/hand-over.md`, "The execution loop".)
 
 **The comparison (2026-12-07).** Four small follow-ups, each a fix with a
-named proof, were each carried out once on the cheap executor (Haiku 5.5,
-medium) and once on the executor (Sonnet 5.5, medium), from the same
+named proof, were each carried out once on `cheap-executor` (Haiku 5.5,
+medium) and once on `executor` (Sonnet 5.5, medium), from the same
 commit and the same task text, in throwaway copies. Each proof was run by
 a command after the session ended. Nothing was merged.
 
@@ -730,8 +775,8 @@ a command after the session ended. Nothing was merged.
 | refusal says how an item is drafted | Haiku | 0 | correct, and adds a caveat it found in the code, which was not verified | 11 | 42 s | $0.011 |
 | same | Sonnet | 0 | correct | 7 | 30 s | $0.098 |
 
-- **What it decided.** The line on mechanical work stays as planned: the
-  cheap executor for small mechanical work whose proof a command runs. The
+- **What it decided.** The line on mechanical work stays as planned:
+  `cheap-executor` for small mechanical work whose proof a command runs. The
   rule was written before the runs: the line would change only if a Haiku
   proof failed or a reading found a fault that the Sonnet run did not
   have. All four Haiku proofs passed and no such fault was found.
@@ -742,165 +787,159 @@ a command after the session ended. Nothing was merged.
   a named proof. It says nothing about tasks that are not, and it can show
   only a large difference.
 
-### The session that plans is placed by effort, never by ranking models
+### The session that plans is placed directly against its slot, never by ranking models
 
-- **Choice:** the kit reads the session's model and effort from the
-  launcher, else from the session's environment. The session counts as at
-  least a profile when it runs that profile's model at that effort or a
-  higher one. A model no profile names counts as weaker. When nothing can
-  be read, the kit says so, names the profile called for, and stops
-  nothing.
-- **Why:** only efforts are ordered, which every provider already does, so
-  a session at a higher effort than its profile is never stopped as
-  weaker. An unknown model planning unasked is the case the stop exists
-  for; a host that reports nothing should not stop on every piece of work.
-- **Rejected:** an exact match of model and effort; a ranking of model
-  families (a table to maintain for a rare case); the agent declaring its
-  own profile (the weaker session is the one that would get it wrong).
+- **Choice:** the kit reads the session's provider, model and effort from the
+  launcher, else from the session's environment, and compares them directly
+  against the single `<tier>.planner` slot the work calls for. The session
+  counts as `matching` on the same provider, model and effort, `stronger` on
+  the same provider and model at a strictly higher effort, and `weaker` on any
+  lower effort or any different provider or model. When the session's model or
+  effort cannot be read, the kit names the slot called for and stops nothing.
+- **Why:** effort order within one provider and model (`minimal` through `max`)
+  is well-defined without maintaining an artificial rank across providers or
+  model families. A session on a different model or provider than
+  `<tier>.planner` stops and asks the owner instead of guessing cross-model
+  strength; a host that reports no session model is not blocked on every
+  command.
+- **Rejected:** linear ranking across all eight slots or across model families
+  (breaks when `profile_sets` mix providers or models across tiers); requiring
+  an exact effort match (would stop a higher-effort session on the right model
+  as weaker); letting the agent declare its own slot.
 
-### A weaker session stops, a stronger one offers, and changing the model comes first
+### A weaker session stops, a higher-effort one offers, and changing the model comes first
 
-- **Choice:** from the first look on, a session weaker than the planner's
-  profile can put nothing to the owner until the owner has chosen: change
-  the session's model, hand the planning on, or carry on. The answer is
-  recorded with their words as their choice of planner for the change, and
-  covers the profile called for when it was given and every weaker one. A
-  stronger session is refused nothing; its next ask carries the offer of
-  the cheaper planner. In both, changing the session's own model is named
-  first and recommended, and the agent makes the change itself where the
-  host has a tool for it.
-- **Why:** the session that would skip a stop it is only told about is the
-  weaker one, so the stop sits in the one check every ask already runs. A
-  change of model keeps what the session has learned; a hand-on starts
-  from a brief. An answer given for simpler work is not an answer for
-  harder work.
-- **Evidence:** our own record, once: the session that planned this change
-  was changed from Opus to Fable 5.2 between two turns on the owner's yes;
-  Paseo's record and the session's environment both showed the new model
-  on the next turn. Whether a real agent stops, asks and hands on is for
-  the plan's live trial to show; its log is `audit/profiles-live-trial.md`.
-- **Rejected:** a stop before the first look (in a project that takes
-  requests in on an architect it would stop most sessions before they know
-  what the work is); refusing every command while weaker (it would stop
-  reading and research, which harm nothing); a stop of its own for a
-  stronger session (one more interruption to save money on work that is
-  already safe); the kit's command changing the model (Paseo's command
-  line changes only the effort, so the kit would promise what it cannot do
-  on every host).
-- **A gap to know:** the refusal is in the check before an ask in
-  planning. A rating raised during the build is followed by no such ask
-  before acceptance, so there the stop rests on what `govkit level` prints
-  and on the planning card.
+- **Choice:** once ratings exist, a planning session counted as `weaker` than
+  `<tier>.planner` can put nothing to the owner (or record an unasked plan)
+  until the owner has chosen: change the session's model, hand the planning on,
+  or carry on. The answer is recorded with their words as their choice of
+  `planner` for the change, keeping the `<tier>.planner` slot called for when
+  it was made so it covers that difficulty tier and any lower tier (`low <
+  medium < high`); raising a rating to a higher tier asks the owner again. A
+  `stronger` session (same provider and model at strictly higher effort) is
+  refused nothing; its next ask offers the slot's lower effort or handing
+  planning on. In both, changing the session's own model is named first and
+  recommended, and the agent makes the change itself where the host has a tool
+  for it.
+- **Why:** the session most likely to skip a prose-only stop is the weaker one,
+  so the stop sits in the route checks. Changing the model keeps what the
+  session has learned; handing on starts from a brief. An answer given for
+  `low` or `medium` work does not cover `high` work.
+- **Evidence:** our own record, once: a planning session was switched from Opus
+  to Fable 5.2 between two turns on the owner's yes; Paseo's record and the
+  session's environment both showed the new model on the next turn. The live
+  trial log is `audit/profiles-live-trial.md`.
+- **Rejected:** stopping before Phase 1 ratings exist, before the session knows
+  what tier the work calls for; refusing every command while weaker (would stop
+  reading and research, which harm nothing); an extra stop for a higher-effort
+  session (an interruption just to lower effort on the right model); the kit's
+  command changing the model itself (Paseo's CLI changes only effort, not model
+  across every host).
+- **A gap to know:** the refusal is in the check before an ask or `plan
+  written` in planning. A rating raised during the build is followed by no such
+  planning route before acceptance unless it leaves the simple path, so there
+  the stop rests on what `govkit level` prints and on the planning card.
 
-### A main session is not compared with the planner's profile
+### A main session is not compared with the planner's slot
 
-Added with the wanted item `work-has-one-place-and-owner` (the plan
-`one-place-and-owner`); it narrows the decision above.
+Added with `work-has-one-place-and-owner` (the plan `one-place-and-owner`) and
+simplified with `difficulty-model-pairs` (which removed the `intake` setting).
 
-- **Choice:** for work that goes to a planner, which since the four ways
-  is all work but work done in place, on a host that can start a session,
-  the main session that takes the request is not compared with the
-  planner's profile: not at the first look, and not at either yes to what
-  is wanted, "approve and plan now" or "approve and stop". The first look
-  names the profile the planner will start on, and the ask about what is
-  wanted says it to the owner with its model, its effort and the ratings
-  that picked it. The comparison stays for the session that writes the
-  plan: the planner, from its start, and a main session when it does the
-  work in place, when the host cannot start a session, or when the place or
-  the planner's profile cannot be had, so that it will carry on as the
-  planner itself.
-- **Why:** the kit starts the planner on the profile the ratings call for,
-  so the stop put a question to the owner whose answer was already given.
-  What the main session writes is the item, which the owner reads and
-  approves, and it is told the project's intake profile for that. After
-  "approve and stop"
-  the plan is written by a planner started later, on its profile too.
-- **Evidence:** none measured. It rests on the rule above, that the
-  session that writes the plan is the one that must be strong enough.
-- **Rejected:** keeping the check at the yes (the owner chose against it
-  when asked);
-  leaving the planner's model out of the ask until simple work has its own
-  planner (the same ask would be reworked twice).
-- **What the four ways added:** on two ways no ask comes before the plan
-  is written (simple work, and a plan with no design choice). The planner
-  is still held there: `plan written` is refused for a session weaker than
-  the planner's profile, which is all that keeps such a plan from being
-  written on too weak a model.
-- **A gap to know:** the main session still gives the first look, which
-  picks the planner's profile. A weak main session that rates low starts a
-  normal planner. It is the gap named under "The profile that takes in
-  requests", and the plan review judges the ratings.
+- **Choice:** intake runs on whatever session the owner starts, with no
+  `intake` profile setting in `govkit.yaml` and no profile warning or
+  comparison at `start planning`. For work that goes to a planner — all work
+  except work done in place, on a host that can start a session — the intake
+  session is not compared with `<tier>.planner` at Phase 1 ratings or at either
+  yes to what is wanted ("approve and plan now" or "approve and stop"). Phase 1
+  ratings name the tier and `<tier>.planner` slot the planner will start on,
+  and the ask about what is wanted names that tier, slot, provider, model,
+  effort and the ratings that picked it. The comparison holds only for the
+  session that writes the plan (or makes an in-place edit): the started
+  planner, or the intake session when it marks work `in-place` or when no
+  planner can be started.
+- **Why:** the kit starts a dedicated planner on `<tier>.planner` at the
+  owner's yes to what is wanted, and the owner reads and approves the item
+  whole at that ask. An advisory `intake` setting added configuration surface,
+  stopped nothing, and printed warnings on sessions that never wrote a plan;
+  removing it lets the owner start intake on any session without noise.
+- **Evidence:** none measured directly for Phase 1 rating quality across
+  models; beyond the simple path, the fresh plan reviewer independently rates
+  risk, openness and reach and flags any under-rating.
+- **Rejected:** keeping an advisory `intake` setting in `govkit.yaml` (unused
+  by routing and noisy when switching active profile sets or starting from
+  different sessions); comparing the intake session against `<tier>.planner` at
+  the Phase 1 yes when a dedicated planner is about to start on that slot.
+- **What the four ways added:** on two ways no ask comes before the plan is
+  written (simple work, and a plan with no design choice). The started planner
+  is still held there: `plan written` is refused (`planner-weaker`) if its
+  session does not match `<tier>.planner` at that effort or higher.
+- **A gap to know:** the intake session gives the Phase 1 ratings that pick the
+  simple path and `<tier>.planner`. If an intake session under-rates work onto
+  the simple path, no plan reviewer sees it; the started `low.planner` firms
+  the ratings from `Parts affected` before recording the plan and raises them
+  off the simple path when the parts or openness call for it.
 
 ### Planning can be handed on, one way
 
-- **Choice:** one command starts one visible session on the planner's
-  profile with a brief as its first message. It is not waited for and
-  returns nothing; the new session owns the change to its end. The
-  always-on rule that one session owns a piece of work names it. Since the
-  kit starts a change's planner at the yes to what is wanted, this is the
-  way on for a change that is already being planned.
-- **Why:** a session told that the work can go to a cheaper planner needs
-  a way to send it, and every session is started through the kit and can
-  be seen. A planner reports to the owner, not to the session that started
-  it.
-- **Rejected:** a packet and a result, as for a worker; letting the first
-  session always carry on (this repository takes requests in on an
-  architect, so nearly all its work would still be planned on the
-  strongest models).
-
-### The profile that takes in requests
-
-- **Choice:** a project names it (`intake`); without the line it is the
-  strong planner. It is advice: the session is told where it stands
-  against it, and nothing is stopped before the first look.
-- **Evidence:** none direct. No source measures the rating of work at low
-  effort; our own misses were silent failures rated low. The session that
-  is compared also rates the work itself, so a weak session that rates low
-  is never found weak. The plan review of this change noted it, and the
-  item asks no more.
+- **Choice:** one command (`govkit hand <plan> --unit planning --brief <file>`)
+  starts one visible session on `<tier>.planner` with a brief as its first
+  message. It is not waited for and returns nothing; the new session owns the
+  change to its end. Since the kit starts a change's planner at the yes to what
+  is wanted, this is the way on for a change that is already being planned.
+- **Why:** a session offered a lower-effort slot or asked to move off a weaker
+  model needs a single governed command to hand ownership on, so every planner
+  session is started through the kit and visible in the workspace.
+- **Rejected:** a worker packet and return entry (a planner reports to the
+  owner, not to the session that handed it on); keeping every change on the
+  intake session that first took the request.
 
 ### The weakest place
 
-Simple work is planned at low effort (the normal planner), has no plan
-review, and is checked by its own planner, in its own context, at that
-same low effort, which is where a review misses most. Since the four ways
-the owner does not see its tasks either.
+Simple work is rated `low` tier (`low.planner`, Opus 5.5 at low effort in the
+kit defaults), has no plan review, and is checked by its own planner, in its
+own context, on `low.planner` unless high risk, a planner-executed task, a
+mechanical-check flag or size sends the delivery review to a fresh session
+(which also runs on `low.planner`, in a fresh context). Since the four ways the
+owner does not see its tasks before the build either.
 
-- **What stands against it:** each task's proof and the project's check
-  are run by a command, not judged. A flag from the mechanical check, high
-  risk or size sends the check of the delivery to a fresh session, which
-  is at least on the strong planner. The check of the delivery reads the
-  result against the item the owner approved before it reads it against
-  the planner's own tasks, and the report names the tasks done.
-- **Why it is accepted:** simple work is rated low for risk and for
-  openness, and a second session for each piece is the cost the simple
-  path exists to remove.
-- **What would change it:** a simple change that passed its own check and
-  was later found wrong in a way a medium-effort reading would have seen.
+- **What stands against it:** each task's proof and the project's check are run
+  by `govkit deliver-check` in code, not taken on trust. High risk, a task done
+  in the planning session, a mechanical-check flag or size over
+  `review.fresh_delivery_over_lines` requires a fresh delivery-review session.
+  The delivery review checks the result against the approved item before
+  checking it against the planner's tasks, and the report names the tasks done.
+- **Why it is accepted:** simple work is rated low for risk and for openness,
+  and an extra review session on every small reversible change is the cost the
+  simple path exists to remove.
+- **What would change it:** a simple change that passed its mechanical check
+  and `low.planner` delivery review and was later found wrong in a way a
+  higher-effort reviewer would have caught.
 
-A second place to watch: a normal planner's plan is reviewed on a weaker
-model than before this change (the strong planner, where every plan was
-reviewed on the strong architect's model). The reviewer is still fresh,
-stronger than the planner and not at low effort, and the owner can name a
-reviewer for a host, a project or a change.
+A second place to watch: `low` and `medium` plan reviews run on `low.reviewer`
+and `medium.reviewer` rather than `high.reviewer`. Each is still a fresh
+session stronger than its tier's planner (`low.reviewer` at medium effort vs
+`low.planner` at low; `medium.reviewer` on Fable 5.2 vs `medium.planner` on
+Opus 5.5 in the kit defaults), and the owner can override any role for a host,
+a project or a change.
 
 ### How these rules can be checked later
 
-Routine records will not settle them: the profile follows the rating, so
-comparing profiles across ratings compares easy work with hard work, and
-at our volume only large differences show (to tell a first-pass rate of
-85% from one of 90% takes about 690 tasks on each side; entry 23). The
-cheap design is a paired replay, the same plan or delivery on two
-profiles, as entry 18 did for $1.41 to $3.40 a run.
+Routine records will not settle them: the tier follows the ratings, so
+comparing slots across tiers compares easy work with hard work, and at our
+volume only large differences show (to tell a first-pass rate of 85% from one
+of 90% takes about 690 tasks on each side; entry 23). The cheap design is a
+paired replay, the same plan or delivery on two slots, as entry 18 did for
+$1.41 to $3.40 a run.
 
 ## Not decided here
 
-- Whether risk moves a reviewer up a profile, and a measurement of these
-  rules by replaying finished plans and deliveries on two profiles: kept
-  as follow-ups.
-- A separate writer for what is wanted, profiles for work a person reads
-  or uses, profiles a project adds, and retrying a failed task on a
-  stronger profile or a higher effort.
+- Whether high risk should ever raise a review slot above its difficulty tier,
+  and a measurement of these tier pairings by replaying finished plans and
+  deliveries across two slots: kept as follow-ups.
+- Automatic cross-provider strength ranking (session checks compare directly
+  against the called-for slot's provider, model and effort).
+- A separate writer for what is wanted, slots for work a person reads or uses,
+  and custom tiers or slots added by a project.
 - Wanted items folded into the plan as its first section.
 - This project's own list of files safe to edit in place. The kit's
   documents are in `govkit/docs/`, which the default list does not cover.

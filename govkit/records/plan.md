@@ -120,7 +120,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`.
 > Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result.
 > Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason.
-> Profile: optional `<profile>: <reason>` (default `executor`; `normal-planner` for judgment, or another profile with why).
+> Profile: optional slot: reason (default executor; cheap-executor or low.planner..high.reviewer with why).
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
 Read: <read-only files in backticks, or none>

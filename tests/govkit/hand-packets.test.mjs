@@ -263,7 +263,7 @@ test('C open with a launcher names the plan workspace on the worktree; status li
   const out = status(ctx(repo, {launcher: l2})).output;
   assert.match(out, /^## Capabilities\n\n- notes: 1 requirement\n\n## Wanted items\n\n- alpha: outcome of alpha — in progress: plan p1 · touches notes · depends on nothing\n- beta: outcome of beta — ready · touches notes · depends on nothing\n\n/);
   assert.match(out, /## Open plans\n\n- p1 \(items alpha\): next plan-review\n {2}- cost so far: /);
-  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · out for 0 minutes · session a1 · claude-bridge/claude-fable-5-2`));
+  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · out for 0 minutes · session a1 · claude-bridge/claude-opus-5-5`));
 }));
 
 test('status with nothing says none under each heading', () => inRepo(repo => {
@@ -461,7 +461,7 @@ test('planner: at the yes, work beyond simple gets one independent planner in th
   assert.doesNotMatch(run.at(-1), /nothing is committed/, 'the review-first planner follows the planning card for commit timing');
   assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed planning');
   const [id] = handsIn(wt), h = handJson(wt, id);
-  assert.deepEqual([h.unit, h.state, h.ref, h.handedBy, h.workspace, h.profile], ['planning', 'handed-on', 'a1', 'me', 'w1', 'normal-planner']);
+  assert.deepEqual([h.unit, h.state, h.ref, h.handedBy, h.workspace, h.profile], ['planning', 'handed-on', 'a1', 'me', 'w1', 'low.planner']);
   assert.deepEqual(JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8')).planner, {hand: id, ref: 'a1', handedBy: 'me'});
   assert.match(out, /^planner: planning · p1 \(session a1\), started for p1$/m);
   assert.match(out, /^workspace: p1 \(w1\)$/m);
@@ -526,7 +526,7 @@ test('planner: hand --unit planning --items starts the planner of an item alread
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
   const run = calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--title') + 1], 'planning · p1'); assert.equal(run[run.indexOf('--cwd') + 1], wt);
-  assert.equal(handJson(wt, r.id).profile, 'strong-planner', 'openness high: the strong planner');
+  assert.equal(handJson(wt, r.id).profile, 'medium.planner', 'openness high: the medium planner');
   assert.equal(handJson(wt, r.id).state, 'handed-on');
   assert.match(r.output, /^made: change\/p1/m); assert.match(r.output, /^planner: planning · p1/m);
   refused('planner-exists', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'alpha'}), /talk to it/);
@@ -902,7 +902,7 @@ Actions: none
 Proof: the notes are accurate
 Verify: observation
 Where: a worker
-Profile: strong-architect: the final wording needs judgment
+Profile: high.reviewer: the final wording needs judgment
 `;
 const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
@@ -928,7 +928,7 @@ test('uniform task pin: a unified observation task on a non-cheap profile is pin
   assert.equal(h.assignment.proof.expected, 'the notes are accurate');
   assert.equal(h.assignment.commit, headOf(wt));
   assert.ok(h.assignment.snapshot && typeof h.assignment.snapshot === 'object', 'the pre-launch snapshot is pinned before launch');
-  assert.equal(h.profile, 'strong-architect');
+  assert.equal(h.profile, 'high.reviewer');
   writeTaskResult(wt, r.id);
   writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nread-only edit\n');
   const w = handWait(ctx(wt, {launcher: l}), {id: r.id});
@@ -957,7 +957,7 @@ test('pure unified tasks packet: Verify and Profile are read from the plan and t
   assert.equal(two.assignment.verify, 'observation');
   assert.equal(two.assignment.proof.command, null);
   assert.equal(two.assignment.proof.expected, 'the notes are accurate');
-  assert.equal(two.taskProfile.name, 'strong-architect');
+  assert.equal(two.taskProfile.name, 'high.reviewer');
   assert.deepEqual(two.assignment.write, []);
 });
 
