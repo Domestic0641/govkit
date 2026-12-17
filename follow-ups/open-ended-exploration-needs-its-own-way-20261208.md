@@ -29,5 +29,5 @@ Whether a stronger research worker would have volunteered the answer; what an ex
 - for: research
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: unified-planner-and-fast-execution (the owner said: Okay, that's approved.)
