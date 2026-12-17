@@ -15,7 +15,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built} from './fixtures.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody, built, toMeaning} from './fixtures.mjs';
 import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview, seededIntent} from './flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -110,6 +110,48 @@ test('an item no longer wanted (dropped on the records branch) is refused; nothi
   throwsWith(() => start(ctx(wt), {action: 'completion', name: 'p1', fresh: true}), /^item-not-wanted \(stop\): the item alpha was dropped/);
   assert.deepEqual(state(repo, wt), s);
 }));
+
+function buildReviewFirstRevised(repo) {
+  const wt = toMeaning(repo);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(draftsIn(wt), 'item.alpha.md'), itemBody().replace('A word finds a note', 'A revised word finds a note').replace('- It works.\n\n## Why this is the least', '- The revised search works.\n\n## Why this is the least'));
+  openPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  const plan = PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file')
+    .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: described · used by: readers\n- `new: search.txt`: search file · used by: readers\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered')
+    .replaceAll('Where: here', 'Where: a worker')
+    .replace('A word finds a note', 'A revised word finds a note');
+  writeFileSync(join(draftsIn(wt), 'plan.md'), plan);
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
+  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
+  const review = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  fill(review);
+  writeFileSync(ledger, appendEntry(read(ledger), read(review).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
+  passPlanReview(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan approved', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan approved', owner: 'yes, build it'});
+  execute(wt);
+  passDeliveryReview(wt);
+  readyCompletion(wt);
+  return wt;
+}
+const reviewFirstRevised = repo => built(repo, buildReviewFirstRevised);
+
+test('review-first plan with an item revised before review and committed at plan approved completes, and still refuses with plan-moved if edited after plan approved', () => {
+  inRepo(repo => {
+    const wt = reviewFirstRevised(repo);
+    assert.match(accept(wt).output, /^merged: /);
+  });
+  inRepo(repo => {
+    const wt = reviewFirstRevised(repo);
+    commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('The revised search works.', 'Edited after plan approved.')}], message: 'edit after plan approved\n'});
+    const s = state(repo, wt);
+    refused('plan-moved', () => accept(wt), 'stop');
+    assert.deepEqual(state(repo, wt), s);
+  });
+});
 
 test('a plan row confirmed by the owner needs an `observed:` field: a row without it is incomplete, not judged by its words; with it, the entry is taken', () => inRepo(repo => {
   const wt = reviewed(repo, {plan: planFor('p1', ['alpha'], [['alpha', 'Notes can be searched']]).replace('| proof |', '| owner |')}), draftFile = join(draftsIn(wt), 'plan-ledger.completion.md');

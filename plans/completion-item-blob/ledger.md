@@ -96,3 +96,41 @@ first approval
 - a-route-done-in-place-that-is-killed-dur-20261209 · A route done in place that is killed during its check leaves its commit on the change's branch; govkit next then says a rating was raised and sends the work to a plan review, and the route refuses not-in-place (open when the Meaning was checked)
 - completion-s-record-can-say-follow-ups-r-20261207 · Completion's record can say 'Follow-ups raised: none' when the change raised one, and a follow-up named to the owner can be missing from the list (open when the Meaning was checked)
 - a-host-level-publication-setting-that-pr-20261207 · A host-level publication setting that projects inherit, so each project need not set its own (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: completion-item-blob
+action: execute
+route: delivered
+date: 2026-12-17
+session: bba08d01-7922-4a37-9c7a-f9541b2e92bd
+authority: none needed
+base: b2ec67c7e
+summary: Aligned completion's item-version lookup with plan-state and added the review-first item-revision regression test.
+task: 1
+outcome: done
+worker: tasks-20261217042444 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/complete.mjs`: in `acceptedRun`, resolved `itemsAt` from the latest `Govkit-Route: plan approved` commit after `reviewed` that records `items` (falling back to `reviewed`) and passed `itemsAt` to `itemsMoved` and `itemsDropped`.
+- `tests/govkit/complete-merge.test.mjs`: added a regression test for a review-first plan whose item is revised before review and committed at `plan approved`, verifying it failed with `plan-moved` before the fix, passes after the fix, and still refuses with `plan-moved` when the item is edited after `plan approved`.
+
+## Proof observed
+- Command: `node --test tests/govkit/complete-merge.test.mjs`
+- Expected: exits 0 with the new review-first item-revision regression test passing.
+- Observed: exited 0 with 29/29 tests passing, including `review-first plan with an item revised before review and committed at plan approved completes, and still refuses with plan-moved if edited after plan approved` (6455.90ms) — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
