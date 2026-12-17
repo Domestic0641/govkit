@@ -404,3 +404,29 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 4
 - entry 5
+
+---
+
+entry: 7
+kind: owner-answer
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: single-hand exception
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: Yes
+base: 96aafd14e
+summary: single-hand execution exception for tasks-20261217195813 (task 11: antigravity · gemini-4-neon · medium)
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- none: single-hand execution exception
+- hand: tasks-20261217195813
+- unit: tasks
+- task: 11
+- provider: antigravity
+- model: gemini-4-neon
+- effort: medium
+- owner: Yes
