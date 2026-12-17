@@ -231,7 +231,7 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   const again = start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1'}).output;
   assert.match(again, /- Stage: meaning, drafted and not approved \(no change is open yet; only the drafts folder exists\)/);
-  assert.match(again, /`develop-meaning`/);
+  assert.match(again, /`develop-plan`/);
   assert.match(again, /## The plan as it stands\n\nPath: .*plan-p1\/change\.md/);
   assert.ok(again.includes('record: intent-approval for p1') && again.includes('record: approval for p1'), 'the drafts of the action are printed');
   assert.ok(existsSync(join(dir, 'change.md')), 'a restart keeps the plan draft');
@@ -618,7 +618,7 @@ test('the place at the yes: intent approved and planning makes the branch, the f
 test('at meaning: start planning keeps the first look and prints the meaning steps; next and status say meaning, not approved', () => inRepo(repo => {
   const wt = meaning(repo), out = start(ctx(wt), {action: 'planning', name: 'p1'}).output;
   assert.match(out, /- Stage: meaning, not approved \(change\/p1;/);
-  assert.match(out, /`develop-meaning`/);
+  assert.match(out, /`develop-plan`/);
   assert.ok(!/^12\. /m.test(out) && !out.includes('`approve-intent` ·'), 'no ask for the item');
   assert.ok(JSON.parse(read(join(draftsIn(wt), '.start.json'))).phaseOneRatings, 'the ratings are kept');
   const n = next(ctx(wt), {name: 'p1'}).output;

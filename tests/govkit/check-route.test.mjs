@@ -182,9 +182,9 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   writeFileSync(plan, MEANING_ONLY());
   fill(join(d, 'governance-ledger.approval.md'));   // the plan's approval entry needs no writing: the command fills it from the plan
   const early = route(ctx(wt), {...args, check: true}).output;   // exit 0: it prints the text to put to the owner
-  assert.ok(/^check passed for the Meaning: meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./s.test(early) && early.includes('`write-tasks`'));
+  assert.ok(/^check passed for the Meaning: meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./s.test(early) && early.includes('`develop-plan`'));
   // the early check prints the summary the owner is asked about, as the full check does
-  assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
+  assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`develop-plan`'));
   refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
   assert.deepEqual(Object.keys(startOf(d).check.drafts).sort(), ['approval metadata', 'item:alpha', 'plan-ledger.approval.md']);
   assert.deepEqual(Object.keys(startOf(d).check.sections).sort(), ['intent', 'plan.exceptions', 'plan.meaning', 'ratings']);

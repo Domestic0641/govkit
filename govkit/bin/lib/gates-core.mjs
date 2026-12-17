@@ -69,6 +69,8 @@ export function parseGatesConfig(doc) {
   const diffIsolation = {
     inContextMaxLines: reqInt(di.in_context_max_lines, 0, 'thresholds.diff_isolation.in_context_max_lines'),
     inContextMaxFiles: reqInt(di.in_context_max_files, 0, 'thresholds.diff_isolation.in_context_max_files'),
+    workerMaxLines: reqInt(di.worker_max_lines, 0, 'thresholds.diff_isolation.worker_max_lines'),
+    workerMaxFiles: reqInt(di.worker_max_files, 0, 'thresholds.diff_isolation.worker_max_files'),
     isolateOnMixedAuthorship: reqBool(di.isolate_on_mixed_authorship, 'thresholds.diff_isolation.isolate_on_mixed_authorship'),
     isolateOnMiddleRiskInContext: reqBool(di.isolate_on_middle_risk_in_context, 'thresholds.diff_isolation.isolate_on_middle_risk_in_context'),
     isolateOnProtected: reqBool(di.isolate_on_protected, 'thresholds.diff_isolation.isolate_on_protected'),
@@ -206,9 +208,10 @@ export function evaluateGates(snapshot, config) {
   if (taskCount < 1) g2Reasons.push('missing-tasks');
   const g2 = {gate: 2, name: config.gates[2].name, status: g2Reasons.length ? 'fail' : 'pass', reasons: g2Reasons};
 
-  const canSkipReview = Boolean(s.simple) && !surface.protected;
+  const lowAndLocalized = ratchet.risk === 'low' && ratchet.openness === 'low' && ratchet.reach !== 'high' && ratchet.localized;
+  const canSkipReview = lowAndLocalized && !surface.protected;
   const g3Reasons = [];
-  if (!canSkipReview && !rec.planReview) g3Reasons.push(surface.protected && s.simple ? 'protected-surface-cannot-skip-plan-review' : 'missing-record:planReview');
+  if (!canSkipReview && !rec.planReview) g3Reasons.push(surface.protected && (lowAndLocalized || s.simple) ? 'protected-surface-cannot-skip-plan-review' : 'missing-record:planReview');
   const g3 = {gate: 3, name: config.gates[3].name, status: g3Reasons.length ? 'fail' : 'pass', mode: canSkipReview ? 'skipped' : 'required', reasons: g3Reasons};
 
   const g4Reasons = [];
@@ -248,7 +251,12 @@ export function evaluateGates(snapshot, config) {
   if (s.projectCheck && s.projectCheck.status !== 'passed' && scenarios.length > 0) {
     g6Reasons.push(`project-check:${s.projectCheck.status}`);
   }
-  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reasons: g6Reasons};
+  const exceedsWorkerBounds = diffLines > diCfg.workerMaxLines || fileCount > diCfg.workerMaxFiles;
+  const isolateCommon = ratchet.risk === 'high' || surface.protected || g6Reasons.length > 0 || Boolean(s.mixedAuthorship) || Boolean(s.mechanicalFlagged);
+  const reviewerMode = (ratchet.executionMode === 'in-context' && !s.hasWorker)
+    ? ((isolateCommon || ratchet.isolated) ? 'isolated' : 'none')
+    : ((isolateCommon || exceedsWorkerBounds) ? 'isolated' : 'same-context');
+  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reviewerMode, exceedsWorkerBounds, reasons: g6Reasons};
 
   const prior = [g0, g1, g2, g3, g4, g5, g6];
   const allPriorPass = prior.every(g => g.status === 'pass');

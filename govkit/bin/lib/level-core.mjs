@@ -45,7 +45,7 @@ export function ratingReasons(changes, why, owner) {
     [supplied.length ? oneLine(supplied[i], '--why') : '', said].filter(Boolean).join(' · ')]));
 }
 
-// Line-index predicate covering the rating block: inside `## Ratings & models` for change.md, or above the first `## ` for legacy plan.md.
+// Line-index predicate covering the rating block: inside `## Ratings & models` for change.md, or above the first `## ` for legacy format.
 export function ratingsRange(lines, text) {
   if (isChangeFormat(text)) {
     const start = lines.findIndex(l => /^##[ \t]+Ratings & models[ \t]*$/i.test(l));

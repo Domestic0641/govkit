@@ -14,7 +14,9 @@ import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANC
 import {standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords, resolveProfiles} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, planWarnings, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
-import {readLedger, roundsSince} from './ledger-state.mjs';
+import {readLedger} from './ledger-state.mjs';
+import {roundsSince as coreRoundsSince} from './finding-core.mjs';
+const roundsSince = (text, cycle = 'latest') => coreRoundsSince(parseLedger, text, cycle);
 import {set as setFollowUp, openFor, followUpsOf, followUpIds} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, resolveDraftIn, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
@@ -936,6 +938,13 @@ function routeRun(ctx, opts) {
     for (const n of repairTasks(repo, t.name)) done.delete(n);
     return done;
   };
+  if (stage === 'open') {
+    checkRatingsHeld(repo, t, NOTHING_COMMITTED);
+    if (action === 'plan-review' && name === 'passed') {
+      const open = findingsOf(readLedger(repo, t.name)).find(f => f.status === 'open');
+      if (open) throw refuse('open-findings', 'stop', `${openLine(open, t.name)}.`, NOTHING_COMMITTED);
+    }
+  }
   {
     const fol = followsOf(planNow(), action === 'delivery-review' && itemsHoldText(repo, parsePlan(planNow())), kitTextOf(repo), gatesConfig);
     const projected = action === 'planning' ? projectPlanning(doc, planningViewOf(repo, t, stage, readStart(dir))) : a;
@@ -963,13 +972,6 @@ function routeRun(ctx, opts) {
     const substantive = ready.blockers.filter(b => b.code !== 'evidence');
     if (!ready.ok && (started?.deliverCheck || substantive.length)) throw refuse('not-ready', 'retry-safe', `the delivery cannot pass yet: ${ready.blockers.map(b => `${b.code}: ${b.detail}`).join('; ')}.`);
     passEvidenceGate(repo, t);
-  }
-  if (stage === 'open') {
-    checkRatingsHeld(repo, t, NOTHING_COMMITTED);
-    if (!['findings', 'blocked', 'withdrawn', 'corrected', 'delivery corrected', 'not accepted'].includes(name) && !(isReview(a) && name !== 'passed')) {
-      const open = findingsOf(readLedger(repo, t.name)).find(f => f.status === 'open');
-      if (open) throw refuse('open-findings', 'stop', `${openLine(open, t.name)}.`, NOTHING_COMMITTED);
-    }
   }
   const earlier = pendingCommit(repo, started);
   if (earlier) {
@@ -1109,7 +1111,7 @@ function routeRun(ctx, opts) {
   const deferredItems = !askFirstNow && (reviewFirst || preYes && (onWritten || corrects));
   const ownerless = !!free || wording !== null || corrects || (!askFirstNow && preYes && onWritten);
   const folHere = followsOf(planNow(), false, false, gatesConfig), simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple';
-  const stopped = ownerRoutes(a, folHere).includes(name) && !ownerless, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
+  const stopped = ownerRoutes(a, folHere).includes(name) && !ownerless && !simpleEnd, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
   // The owner's yes given at `open` stands for the first `plan written`, while the Meaning is as it was when they said it (the rest is held by the check's fingerprints).
   // Simple work opened on the owner's yes to what is wanted (`yesItem`): that yes covers its plan while the plan is on the simple path; no check of it is asked for.
@@ -1134,7 +1136,7 @@ function routeRun(ctx, opts) {
     for (const n of repairTasks(repo, t.name)) done.delete(n);
     return all.length > 0 && all.every(x => done.has(x.n));
   };
-  for (const d of draftsOf(doc, action, stage === 'open' || meaning).filter(x => !draftNotDue(a, x, folHere))) {
+  for (const d of draftsOf(doc, action, stage === 'open' || meaning).filter(x => !draftNotDue(a, x, folHere) && !(simpleEnd && x.entry === 'completion'))) {
     const need = needOf(d, name), path = join(dir, d.file);
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
     const untouched = text === null || sha1(text) === started.drafts?.[d.file]?.sha1;
@@ -1387,7 +1389,7 @@ function routeRun(ctx, opts) {
   }
   if (wrote?.pending.length) {
     storeCheck();
-    const said = `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged (${askFile(entries)}); ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there (the owner's yes given at open is used while the Meaning is unchanged).` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'write-tasks')}`;
+    const said = `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged (${askFile(entries)}); ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there (the owner's yes given at open is used while the Meaning is unchanged).` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'develop-plan')}`;
     if (opts.check) return {output: `check passed for the Meaning: ${said}\n`, check: true};   // the owner's ask comes from this command, which succeeds
     throw refuse('plan-invalid', 'retry-safe', said);
   }

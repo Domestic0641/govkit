@@ -44,6 +44,8 @@ thresholds:
   diff_isolation:
     in_context_max_lines: 50
     in_context_max_files: 2
+    worker_max_lines: 150
+    worker_max_files: 5
     isolate_on_mixed_authorship: true
     isolate_on_middle_risk_in_context: true
     isolate_on_protected: true
@@ -250,6 +252,30 @@ test('protectedSurfaceTouched and Gate 3/4 protected floors (including gates.yam
   }), cfg);
   assert.equal(unapproved.byGate[3].status, 'fail');
   assert.equal(unapproved.byGate[4].status, 'fail');
+
+  // Non-localized or ratcheted risk > low cannot skip Gate 3 even if caller passes simple: true
+  const nonLocalized = evaluateGates(baseSnapshot({
+    files: ['a.js', 'b.js', 'c.js', 'd.js', 'e.js', 'f.js'],
+    simple: true,
+    records: {...baseSnapshot().records, planReview: false},
+  }), cfg);
+  assert.equal(nonLocalized.byGate[3].mode, 'required');
+  assert.equal(nonLocalized.byGate[3].status, 'fail');
+
+  const ratchetedMid = evaluateGates(baseSnapshot({
+    simple: true,
+    history: [{risk: 'middle'}],
+    records: {...baseSnapshot().records, planReview: false},
+  }), cfg);
+  assert.equal(ratchetedMid.byGate[3].mode, 'required');
+  assert.equal(ratchetedMid.byGate[3].status, 'fail');
+
+  // Gate 6 reviewerMode uses worker_max_lines / worker_max_files from config
+  const wOk = evaluateGates(baseSnapshot({files: ['a.js', 'b.js'], taskCount: 2, diffLines: 150, hasWorker: true}), cfg);
+  assert.equal(wOk.byGate[6].reviewerMode, 'same-context');
+  const wOver = evaluateGates(baseSnapshot({files: ['a.js', 'b.js'], taskCount: 2, diffLines: 151, hasWorker: true}), cfg);
+  assert.equal(wOver.byGate[6].reviewerMode, 'isolated');
+  assert.equal(wOver.byGate[6].exceedsWorkerBounds, true);
 });
 
 test('Gate 6 attributable scenario-to-proof, vetoes, scope exclusion, and zero-scenario fallback', () => {

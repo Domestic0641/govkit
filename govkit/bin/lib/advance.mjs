@@ -28,7 +28,7 @@ import {hashSections} from './section-hash.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
 const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const REQ_FILE = /^capabilities\/[^/]+\/requirements\.md$/;
+const REQ_FILE = /^capabilities\/[^/]+\.md$/;
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
 const advanceStatePath = (repo, name) => join(repo, HAND, `advance-${name}.json`);
 

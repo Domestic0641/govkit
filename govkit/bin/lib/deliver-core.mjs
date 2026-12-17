@@ -346,6 +346,8 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
   const gates = evaluateGates({
     files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, ratings, verify, mixedAuthorship: mixed,
+    hasWorker,
+    mechanicalFlagged: Boolean(dc?.flags?.length),
     capabilityDeltas: Array.isArray(capabilityDeltas) ? capabilityDeltas : [],
     sections: ['intent', 'plan.meaning', 'plan.tasks', 'delivery'],
     records: {changeArtifact: true, planReview: true, planApproval: true, ownerApprovalForProtected: true},
@@ -363,14 +365,19 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   if (g6.status === 'fail') asks.push(`Gate 6 failed (${g6.reasons.join('; ')})`);
   if (dc?.flags?.length) asks.push(`the mechanical check flagged: ${dc.flags.join('; ')}`);
   if (mixed) asks.push('mixed authorship across in-context and worker execution');
-  const maxFiles = gatesConfig.thresholds?.localized?.maxFiles ?? 5;
+  if (g6.reviewerMode === 'none') {
+    return {fresh: false, none: true, mode: 'none', why: 'clean small in-context change passes Gate 6: no delivery review is needed', gates};
+  }
+  if (g6.reviewerMode === 'same-context') {
+    return {fresh: false, mode: 'same-context', gates};
+  }
   if (g5.mode === 'in-context' && !hasWorker) {
     if (g5.isolated && !gates.protectedSurface.protected && !mixed) asks.push(`in-context diff exceeds isolation bounds (${lines} lines, ${count} files)`);
-    return asks.length ? {fresh: true, mode: 'isolated', why: asks.join('; and '), gates}
-      : {fresh: false, none: true, mode: 'none', why: 'clean small in-context change passes Gate 6: no delivery review is needed', gates};
+  } else if (g6.exceedsWorkerBounds) {
+    const {workerMaxLines, workerMaxFiles} = gatesConfig.thresholds.diffIsolation;
+    asks.push(`the change exceeds same-context review bounds (${lines} lines, ${count} files, limit ${workerMaxLines}L/${workerMaxFiles}F)`);
   }
-  if (lines > 150 || count > maxFiles) asks.push(`the change exceeds same-context review bounds (${lines} lines, ${count} files, limit 150L/${maxFiles}F)`);
-  return asks.length ? {fresh: true, mode: 'isolated', why: asks.join('; and '), gates} : {fresh: false, mode: 'same-context', gates};
+  return {fresh: true, mode: 'isolated', why: asks.join('; and '), gates};
 }
 // The one line the start of a delivery review gives: who reviews, and what to do.
 export function whoReviews(repo, name, need) {

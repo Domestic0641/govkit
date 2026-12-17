@@ -36,7 +36,7 @@ test('the planning card holds its steps, the record lines, the rule lines, defau
   for (const s of planning.steps) assert.ok(card.includes('`' + s.label + '`'), s.label);
   assert.ok(card.includes('- `items` › item — `shape-items`') && card.includes('Each draft is printed with its fields and sections under Drafts below'));
   assert.ok(!card.includes('## Template') && !card.includes('### Tests') && !card.includes('Two rounds, then the owner'));
-  assert.ok(card.includes('- `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`'));
+  assert.ok(card.includes('- `findings` · A finding is one ledger line, settled once by whoever may settle it. · `govkit rule findings`'));
   assert.ok(card.includes('- **blocked** → planning') && card.includes('See: `blocked-route`'));
   assert.ok(card.includes('- **findings** → planning') && card.includes('See: `findings-route`'));
   assert.ok(!card.includes('Only the owner decides'));

@@ -481,7 +481,7 @@ test('done in place: the yes makes the branch and folder with no planner and nam
   const {wt, out: yes} = inPlaceYes(repo, {check: '`grep -q EDITED README.md`'});
   assert.match(yes, /made: change\/p1 \(nothing committed on it until the route done in place records the edit/);
   assert.match(yes, /done in place/);
-  assert.match(yes, /govkit route planning <name> "done in place"/);
+  assert.match(yes, /\*\*done in place\*\* → integrated/);
   assert.ok(!/^planner: |^Then: govkit draft p1 plan/m.test(yes), yes);
   assert.equal(ownCommits(repo), 0);
   writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');

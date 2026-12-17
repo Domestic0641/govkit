@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseChangeSections, hashSections, hashExecutionExceptions, diffSectionHashes, hashLegacyIntent} from '../../govkit/bin/lib/section-hash.mjs';
 import {checkedSectionsFor, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
-import {fillApproval, verifyApprovalHashes, approvedMeaning, simpleOnBranch} from '../../govkit/bin/lib/plan-state.mjs';
+import {fillApproval, verifyApprovalHashes, approvedMeaning} from '../../govkit/bin/lib/plan-state.mjs';
 import {rewriteRatings, dropPathLine} from '../../govkit/bin/lib/level-core.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 
@@ -207,7 +207,6 @@ plan.exceptions: ${hBase.plan.exceptions}
   assert.equal(verifyApprovalHashes(splitEntry, base).ok, true);
   assert.equal(verifyApprovalHashes(splitEntry, base).legacy, false);
   assert.deepEqual(verifyApprovalHashes(splitEntry, ratedChange({models: 'planner=high.planner'})).changed, ['ratings']);
-  assert.equal(typeof simpleOnBranch, 'function');
 });
 
 test('level-core rewrites ratings and drops Path inside change.md ## Ratings & models', () => {

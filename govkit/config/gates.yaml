@@ -29,6 +29,8 @@ thresholds:
   diff_isolation:
     in_context_max_lines: 50
     in_context_max_files: 2
+    worker_max_lines: 150
+    worker_max_files: 5
     isolate_on_mixed_authorship: true
     isolate_on_middle_risk_in_context: true
     isolate_on_protected: true

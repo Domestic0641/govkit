@@ -1436,3 +1436,328 @@ Verdict: **findings** (delivery does not pass).
 - [corrected] `govkit/bin/lib/ledger-state.mjs:9` silently drops the `cycle` argument (`roundsSince = text => coreRoundsSince(parseLedger, text)`), defeating the per-cycle round-counting calls in `action.mjs:1020, 1028, 1095` despite Evidence entry 16 claiming `ledger-state.mjs` was updated · evidence: `govkit/bin/lib/ledger-state.mjs:9`, `govkit/bin/lib/action.mjs:1020, 1028, 1095`, `git diff --name-only 96aafd14e..bb2d6ddca -- govkit/bin/lib/ledger-state.mjs` (empty), Evidence entry 16 · touches: delivery · why: Call coreRoundsSince with cycle directly from action.mjs so per-cycle round counting works without touching ledger-state.mjs
 - [corrected] `govkit/bin/lib/advance.mjs:31` uses `^capabilities\/[^/]+\/requirements\.md$` instead of `^capabilities\/[^/]+\.md$` (compare `complete.mjs:158`), so `editsRequirements` in `advance.mjs:163` never detects direct `capabilities/<name>.md` edits for `capabilityDeltas` · evidence: `govkit/bin/lib/advance.mjs:31, 163`, `govkit/bin/lib/complete.mjs:158` · touches: delivery · why: Fix REQ_FILE regex in advance.mjs line 31 to match capabilities/name.md
 - [corrected] `govkit/docs/action-command.md` fails Documentation Standard §5 and Task 15's proof: line 83 shows an invalid `Govkit-Gate: 5 status=pass ...` example (missing `gate=` required by `gates-core.mjs:297, 331`), and lines 17, 24, 236, 257, 281, 374, and 393 still prescribe the retired four named paths (`simple`, `in-place`, `done in place`, "The four ways") as active behaviour · evidence: `govkit/docs/action-command.md:17, 24, 83, 236, 257, 281, 374, 393`, `govkit/bin/lib/gates-core.mjs:297, 331` · touches: delivery · why: Fix Govkit-Gate trailer syntax and remove retired four-path prescriptions in govkit/docs/action-command.md
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Repair Gate 3 skip and Gate 6 declarative worker diff bounds in gates.yaml and gates-core.mjs (finding 26.4)
+task: 1
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Added `worker_max_lines: 150` and `worker_max_files: 5` to `thresholds.diff_isolation` in `govkit/config/gates.yaml`.
+- Updated `govkit/bin/lib/gates-core.mjs` to parse `worker_max_lines` / `worker_max_files`, enforce Gate 3 skip only on ratcheted `risk=low`, `openness=low`, `reach!=high`, `localized`, and `!surface.protected` (never caller-supplied `s.simple`), and compute Gate 6 `reviewerMode` (`none` / `same-context` / `isolated`) and `exceedsWorkerBounds` directly in `evaluateGates`.
+- Extended `tests/govkit/gates-core.test.mjs` with coverage for non-localized and ratcheted Gate 3 non-skip and Gate 6 `reviewerMode`.
+
+## Proof observed
+- `node --test tests/govkit/gates-core.test.mjs` passed (within full fast suite `node --test tests/govkit/*.test.mjs`).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs (findings 26.1–26.7).
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Repair level-core.mjs comment boundary and remove retired simpleOnBranch import in section-hash.test.mjs (finding 26.3)
+task: 2
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Updated `govkit/bin/lib/level-core.mjs:48` comment to remove the hardcoded `plan.md` reference outside the allowed boundary.
+- Removed the retired `simpleOnBranch` import and assertion from `tests/govkit/section-hash.test.mjs`.
+
+## Proof observed
+- `node --test tests/govkit/section-hash.test.mjs tests/govkit/change-artifact-boundary.test.mjs` passed (within full fast suite).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Align record.test.mjs pins with protected capability-delta floor and additive-reveal Intent View (finding 26.3)
+task: 5
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Updated `tests/govkit/record.test.mjs:312` to use `itemBody({noChange: true})` for the unprotected low-rated simple-plan section check.
+- Updated `tests/govkit/record.test.mjs:327-330` to inspect `--full` Intent View (`approve-intent` without `approve-plan`).
+- Updated `tests/govkit/record.test.mjs:746-752` to answer the `beyond` sections drafted for an item declaring capability deltas (`notes`).
+
+## Proof observed
+- `node --test tests/govkit/record.test.mjs` passed (38/38 passing).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Fix per-cycle roundsSince call and open-findings guard ordering in action.mjs (findings 26.2, 26.5)
+task: 6
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Imported `roundsSince as coreRoundsSince` from `./finding-core.mjs` in `govkit/bin/lib/action.mjs` and forwarded `cycle` directly without modifying `ledger-state.mjs`.
+- Moved `checkRatingsHeld` ahead of `routeDue` and scoped the early `open-findings` guard in `govkit/bin/lib/action.mjs` to `plan-review: passed` so `use-corrected`, `needs-owner`, delivery re-checks, and completion's simple-work open-finding refusal fire in their expected order.
+
+## Proof observed
+- `node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs` passed (77/77 passing).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Consume declarative Gate 6 reviewerMode and worker bounds from gates-core.mjs in deliver-core.mjs (finding 26.4)
+task: 7
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Updated `govkit/bin/lib/deliver-core.mjs` (`freshDecision`) to pass `hasWorker` and `mechanicalFlagged` to `evaluateGates` and consume `g6.reviewerMode` and `gatesConfig.thresholds.diffIsolation.workerMaxLines` / `workerMaxFiles` instead of hardcoding `150`.
+
+## Proof observed
+- `node --test tests/govkit-slow/deliver.test.mjs` passed (within 77/77 passing run).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Align complete-merge.test.mjs and open.test.mjs step-name pins with additive-reveal planning.md (finding 26.3)
+task: 9
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Updated `tests/govkit-slow/complete-merge.test.mjs:484` to match `**done in place** → integrated`.
+- Updated `tests/govkit-slow/open.test.mjs:234, 621` to match `` `develop-plan` ``.
+
+## Proof observed
+- `node --test tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs` passed (69/69 passing).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Fix REQ_FILE regex in advance.mjs and develop-plan pin in check-route.test.mjs (findings 26.3, 26.6)
+task: 10
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Fixed `REQ_FILE` in `govkit/bin/lib/advance.mjs:31` to `/^capabilities\/[^/]+\.md$/` so direct requirement-file edits are detected.
+- Updated `tests/govkit/check-route.test.mjs:185, 187` to expect `` `develop-plan` `` matching `govkit/cards/planning.md`.
+
+## Proof observed
+- `node --test tests/govkit/advance.test.mjs tests/govkit/check-route.test.mjs` passed (within full fast suite).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Exempt Gate 7 auto-merge simpleEnd in action.mjs, align develop-plan step lookup and render.test.mjs pin (findings 26.1, 26.3)
+task: 11
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Exempted `simpleEnd` from `stopped` (`action.mjs:1116`) and from requiring a manual `plan-ledger.completion.md` draft (`action.mjs:1141`) so Gate 7 `auto-merge` works without `--owner`.
+- Updated `stepText(doc, kitRoot, 'develop-plan')` in `govkit/bin/lib/action.mjs:1392`.
+- Updated `tests/govkit/render.test.mjs:39` to match the updated `findings` rule summary.
+
+## Proof observed
+- `node --test tests/govkit/render.test.mjs tests/govkit/complete-times.test.mjs` and `node govkit/bin/text-limits.mjs --check` passed (within full fast suite and limits check).
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: execute
+route: delivered
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: a03a45bae
+summary: Fix Govkit-Gate trailer syntax and remove retired four-path prescriptions in govkit/docs/action-command.md (finding 26.7)
+task: 15
+outcome: done
+worker: this session (owner exception approved 2026-12-17)
+
+## Done
+- Updated `govkit/docs/action-command.md` (readers: govkit maintainers and users; point: keep command reference aligned with Gates 0–7 and actual CLI syntax): fixed line 83 to `Govkit-Gate: gate=5 status=pass mode=loop digest=sha256:...` and replaced retired four-path prescriptions at lines 17, 24, 236, 257, 281, 374, and 393 with Gates 0–7 descriptions and compatibility-adapter notes.
+
+## Proof observed
+- `node govkit/bin/govkit.mjs framework gates` passed (exit 0) and `govkit/docs/action-command.md` verified against `gates-core.mjs:297, 331`.
+
+## Differs from the task
+- Executed in planning session under explicit owner exception for delivery-review repairs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
