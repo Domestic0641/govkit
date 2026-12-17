@@ -125,7 +125,7 @@ export function resolveProfiles({kitRoot, repo = null, env = {}, roles = kitRole
 // role gets the picked profile's model and effort, and its levels say where the profile's setting came from. The pick (profiles.mjs) takes `ratings` (the work's, or
 // null for work with none) and, for a task, `taskProfile` ({name, reason}). The live check has no profile.
 // `handOver` is one hand-over's own choice: {workflow, model?, thinking?}, applied to the role that covers the workflow.
-export function resolveModels({kitRoot, repo = null, env = {}, plan = null, handOver = null, ratings = null, taskProfile = null}) {
+export function resolveModels({kitRoot, repo = null, env = {}, plan = null, handOver = null, ratings = null, taskProfile = null, unit = null}) {
   const roles = kitRoles(kitRoot), layers = [], profiles = resolveProfiles({kitRoot, repo, env, roles});
   layers.push(['host', hostSettings(env, roles).roles]);
   layers.push(['project', projectSettings(repo, roles).models]);
@@ -138,7 +138,7 @@ export function resolveModels({kitRoot, repo = null, env = {}, plan = null, hand
   }
   const out = {};
   for (const [role, kit] of Object.entries(roles)) {
-    const pick = kit.defaultProfile === null ? null : pickSlot(role, {ratings, taskProfile: role === 'worker' ? taskProfile : null}), base = pick ? profiles[pick.slot] : null;
+    const pick = kit.defaultProfile === null ? null : pickSlot(role, {ratings, taskProfile: role === 'worker' ? taskProfile : null, unit}), base = pick ? profiles[pick.slot] : null;
     const r = {role, workflows: kit.workflows, provider: base?.provider ?? kit.provider, model: base?.model ?? kit.model, thinking: base?.thinking ?? kit.thinking, providerLevel: base?.providerLevel ?? 'kit', modelLevel: base?.modelLevel ?? 'kit', thinkingLevel: base?.thinkingLevel ?? 'kit',
       profile: pick?.slot ?? null, profileWhy: pick?.why ?? null, named: []};
     for (const [level, choices] of layers) for (const k of FIELDS) if (choices[role]?.[k] !== undefined) {
@@ -203,6 +203,7 @@ export function modelsList(ctx, {plan} = {}) {
     const why = r.profile === null ? 'the role has no slot; its model is the kit\'s' : by ? `decided by ${by}${r.named.length < FIELDS.length ? `; the rest by ${r.profileWhy}` : `; the slot it would pick is ${r.profile}`}` : r.profileWhy;
     lines.push(`- ${r.role}: ${r.provider} (${r.providerLevel}) · ${r.model} (${r.modelLevel}) · ${r.thinking} (${r.thinkingLevel}) · ${r.profile ? `slot ${r.profile}: ` : ''}${why} · ${covers.length ? `covers ${covers.join(', ')}` : 'no hand-over the kit starts runs on it'}`);
   }
+  lines.push(`Research default profile: ${pickSlot('worker', {unit: 'research'}).slot}.`);
   lines.push('Tiers and worker profiles:');
   for (const s of Object.values(slots)) lines.push(`- ${s.name}: ${s.provider} (${s.providerLevel}) · ${s.model} (${s.modelLevel}) · ${s.thinking} (${s.thinkingLevel})`);
   lines.push(`Levels, narrowest first: hand-over (one hand-over's option), change, project, host, kit.`);

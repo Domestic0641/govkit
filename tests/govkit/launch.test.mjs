@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan, passPlanReview} from './flow.mjs';
+import {begin, question} from './hand-shared.mjs';
 import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
 import {sessionNow} from '../../govkit/bin/lib/session.mjs';
 import {exceedsWorkerCeiling} from '../../govkit/bin/lib/models-core.mjs';
@@ -127,11 +128,34 @@ test('Phase 1 research placement leaves role titles alone except for the validat
 });
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
-  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
+  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task runs on the executor'});
   assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.reviewer', profileWhy: "no ratings yet: the kit's default slot for this role"});
   assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'low', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'low.planner', profileWhy: "no ratings yet: the kit's default slot for this role"});   // the planner's slot, at low effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
 });
+
+test('research hand uses its configured profile and enforces its own ceiling', t => inRepo(repo => {
+  const dir = begin(repo), fake = fakePaseo({
+    'workspace ls': {out: [{workspaceId: 'primary', name: 'govkit · primary', cwd: repo}]},
+    run: {out: {id: 'a1', cwd: repo}},
+  });
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  const config = join(fake.dir, 'govkit'); mkdirSync(config);
+  writeFileSync(join(config, 'model-roles.yaml'), 'workers:\n  researcher:\n    model: research/distinct\n    thinking: high\n');
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));
+  const env = {XDG_CONFIG_HOME: fake.dir};
+  const ctx = {repo, kitRoot, env, launcher: fake.l};
+  const options = {name: 'p1', unit: 'research'};
+  assert.throws(() => hand(ctx, {...options, model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'}), /worker ceiling \(researcher\)/);
+  assert.throws(() => hand(ctx, {...options, thinking: 'xhigh'}), /worker ceiling \(researcher\)/);
+  assert.ok(!fake.calls().some(c => c[0] === 'run'));
+  const result = hand(ctx, options);
+  const record = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', result.id, 'hand.json'), 'utf8'));
+  assert.deepEqual([record.profile, record.model, record.thinking], ['researcher', 'research/distinct', 'high']);
+  const run = fake.calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--model') + 1], 'research/distinct');
+  assert.equal(run[run.indexOf('--thinking') + 1], 'high');
+}));
 
 test('launcherFor picks the form from the environment', () => {
   const {l} = fakePaseo({});
@@ -624,9 +648,13 @@ test('hand refuses launches exceeding strong-executor unless verified against ap
         'run': {out: {id: 'a1'}},
         'inspect a1': {out: {id: 'a1', status: 'running', workspacePath: wt}},
       }));
-      const env = {PATH: `${bin}:${process.env.PATH}`};
+      mkdirSync(join(p, 'govkit'));
+      writeFileSync(join(p, 'govkit', 'model-roles.yaml'), 'workers:\n  researcher:\n    model: research/distinct\n    thinking: high\n');
+      const env = {PATH: `${bin}:${process.env.PATH}`, XDG_CONFIG_HOME: p};
       const ctx = {repo: wt, kitRoot, env, launcher: launcherFor(env)};
       const autoStart = (_c, t) => [{action: 'execute', target: t.label}];
+
+      assert.throws(() => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'research/distinct', thinking: 'high', autoStart}), /worker ceiling \(strong-executor\)/);
 
       // Unapproved model exceeding strong-executor is refused before launch.
       assert.throws(

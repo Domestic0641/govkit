@@ -149,3 +149,117 @@ Say yes to approve and begin.
 first approval, on the plan as reviewed
 ## Follow-ups read
 none open
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: b7111b16c
+summary: Added researcher worker settings, slot selection, migration handling and unit-specific ceilings with focused tests.
+task: 1
+outcome: done
+worker: tasks-20261217142512 · openai-codex/gpt-6.1-terra
+
+## Done
+Added researcher defaults in govkit/config/model-roles.yaml; task slot exports and research selection in govkit/bin/lib/profiles.mjs; migration preservation and unit-specific ceilings in govkit/bin/lib/models-core.mjs; and coverage in tests/govkit/models.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs tests/govkit/provider.test.mjs
+- Expected: passes with all tests green.
+
+Observed: 28 tests passed, 0 failed.
+
+## Differs from the task
+The tests were not verified red before the fix: the repository instruction limits affected tests to one run and forbids rerunning a failure. The pinned proof ran once after implementation.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: b7111b16c
+summary: Threaded research unit through model resolution and displayed its default profile.
+task: 2
+outcome: done
+worker: tasks-20261217142627 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated govkit/bin/lib/models.mjs to pass unit to pickSlot and show the research default in modelsList. Updated tests/govkit/models.test.mjs to cover research resolution, profile settings, task override and listing.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs
+- Expected: passes with all tests green.
+
+Observed: 24 tests passed, 0 failed.
+
+## Differs from the task
+Tests were not verified red before the implementation; the named proof was run once after the changes.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: b7111b16c
+summary: Research dispatch and ceiling wiring present; pinned proof fails on an out-of-scope stale test.
+task: 3
+outcome: partly done
+worker: tasks-20261217142915
+
+## Done
+Existing changes in govkit/bin/lib/launch.mjs and govkit/bin/lib/hand.mjs pass the unit to model resolution and ceiling enforcement and name the research ceiling. tests/govkit/launch.test.mjs covers distinct researcher dispatch, research override refusals, and task ceiling refusal.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs
+- Expected: passes with all tests green.
+
+Observed: 155 passed, 1 failed. The research placement test in tests/govkit-slow/hand-packets.test.mjs:63 still expects the old executor model; the new research dispatch uses the researcher model. The launch tests passed.
+
+## Differs from the task
+The pinned proof is not green. Correcting the stale assertion requires a file outside this task's Write list; rerun the pinned proof after correction.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The research placement test still requires the old executor model, preventing the pinned proof from passing; its file is outside the permitted Write list and the planner must amend the task or assign the correction · evidence: tests/govkit-slow/hand-packets.test.mjs:63 and the pinned proof (155 passed, 1 failed) · touches: tasks
