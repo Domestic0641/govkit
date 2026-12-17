@@ -7,7 +7,8 @@ import {renderCard, templateOf} from './render.mjs';
 import {parseLedger} from './records-core.mjs';
 import {newEntry, entryDef, dueText, sharedGuidance} from './records.mjs';
 import {inCommand, git, readAt, listAt, worktreesOf, commitOf, inspectCallerOrigin, decideIntakeCaller, readsChanged} from './git-store.mjs';
-import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir, changeFile, planFile, itemFile, purposeFile, requirementsFile} from './paths.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir, changeFile, itemFile, purposeFile, requirementsFile} from './paths.mjs';
+import {resolveDraftIn, resolveWorktreePath} from './change-artifact.mjs';
 import {resolveModels} from './models.mjs';
 import {parsePlan, follows, phaseOneRatingsOf, approvedOf, realizableNames, meaningDraft, scenariosOf, criteriaOf, baselineProblems, FACTORS, inPlaceEligible} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, defaultPair, worktreeOf, projectItems, readItem, staleOf, shortRef, kitTextOf, capabilityNames, baselineOfItems} from './inputs.mjs';
@@ -164,7 +165,7 @@ export const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() 
 export function readyToPlan(ctx, t, wanted) {
   const {repo, kitRoot} = ctx, stage = stageOf(repo, t), branch = CHANGE_PREFIX + t.name;
   // An open change that already has its plan has it in the checkout that runs the call or on its branch: neither place is drafted again.
-  if (stage === 'open' && (existsSync(join(repo, changeFile(t.name))) || existsSync(join(repo, planFile(t.name))) || listAt(repo, branch, `plans/${t.name}`).length)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  if (stage === 'open' && (resolveWorktreePath(repo, t.name) || listAt(repo, branch, `plans/${t.name}`).length)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   // An open change with no plan file is drafted only in its own checkout; from another one the branch it cannot reach is the answer.
   if (stage === 'open' && branchOf(repo) !== branch) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
@@ -230,7 +231,7 @@ export const draftPlan = (...a) => inCommand(() => draftPlanRun(...a));
 function draftPlanRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, t = targetOf(opts.name, NOTHING_WRITTEN), wanted = itemsOf(opts);
   const {ref, dir, started, intent, view, stage} = readyToPlan(ctx, t, wanted), path = join(dir, 'change.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
-  draftPlanRefusal({t, path, exists: existsSync(path) || existsSync(join(dir, 'plan.md')), stage, rated: rated(started)});
+  draftPlanRefusal({t, path, exists: Boolean(resolveDraftIn(dir, t.name)), stage, rated: rated(started)});
   const records = Object.fromEntries(wanted.map(id => [id, intent.overlay[id] ?? view.all[id]]).filter(([, it]) => it));
   const parsed = Object.fromEntries(wanted.map(id => [id, records[id]?.parsed]).filter(([, p]) => p));
   const baseline = baselineOfItems(repo, records), authored = criteriaOf(parsed, wanted, baseline).filter(c => c.authored), missingBaseline = baselineProblems(parsed, wanted, baseline);

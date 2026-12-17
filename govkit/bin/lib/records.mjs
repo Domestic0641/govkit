@@ -72,19 +72,6 @@ export function templateConditionProblems(kitRoot) {
   for (const r of doc.information) for (const e of r.entries ?? []) {
     let def; try { def = entryDef(kitRoot, r.id, e.name); } catch { def = null; }
     entries.push({record: r.id, kind: e.name, def});
-    if (r.id === 'plan' && existsSync(join(kitRoot, 'records', 'change.md')) && existsSync(join(kitRoot, 'records', 'plan.md'))) {
-      const legacy = readFileSync(join(kitRoot, 'records', 'plan.md'), 'utf8').replace(/\r\n/g, '\n').split('\n');
-      const kind = legacy.findIndex(l => l.trim() === `## Entry kind: ${e.name}`);
-      if (kind >= 0) {
-        let i = kind + 1;
-        while (i < legacy.length && !/^\s*(`{3,}|~{3,})/.test(legacy[i]) && !/^## /.test(legacy[i])) i++;
-        const open = legacy[i]?.match(/^\s*(`{3,}|~{3,})/);
-        if (open) {
-          let j = i + 1; while (j < legacy.length && !(legacy[j].trim().startsWith(open[1]) && /^\s*[`~]+\s*$/.test(legacy[j]))) j++;
-          entries.push({record: r.id, kind: e.name, def: coreEntryDef(r.id, e.name, r, legacy.slice(i + 1, j).join('\n').trimEnd())});
-        }
-      }
-    }
   }
   return coreTemplateConditionProblems(entries);
 }

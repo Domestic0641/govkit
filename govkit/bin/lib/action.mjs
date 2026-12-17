@@ -10,7 +10,7 @@ import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, sharedGuidance, validat
 import {startScope} from './follow-up-core.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, revParse, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
-import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, changeFile, planFile, worktreeDir, requirementsFile} from './paths.mjs';
+import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, changeFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords, resolveProfiles} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, planWarnings, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
@@ -39,7 +39,7 @@ import {heldLine} from './level.mjs';
 import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, simpleOnBranch, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
 import {confirmRows} from './complete-core.mjs';
 import {hashSections} from './section-hash.mjs';
-import {isChangeFormat, assembleChange} from './change-artifact.mjs';
+import {isChangeFormat, assembleChange, resolveDraftIn, draftFileFor, artifactPathFor, isPlanDraftFile, meaningKeyFor, ratingsKeyFor, legacyWholeKeyFor} from './change-artifact.mjs';
 import {SLOT, phaseCard, makePlace, removePlace, readyToPlan, folderTaken, checkApplicable, checkIntakeCaller, currentPlannerHands, bindContinuation, releaseContinuation, ensurePlaceToken, placeToken, plannerProof} from './place-state.mjs';
 export {draftPlan, checkIntakeCaller} from './place-state.mjs';
 import {purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
@@ -60,12 +60,13 @@ export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const handCheck = (ctx, opts = {}) => handCheckRaw(ctx, {timedReviewRecovery, ...opts});
 
 
-import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics, planWrittenVerdict, planYesLine, rated, ratedPlan, ratingsKey, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
-export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, planWrittenBasics, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
+import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics as planWrittenBasicsCore, planWrittenVerdict, planYesLine, rated, ratedPlan, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
+export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
+export const planWrittenBasics = ({rel, ...rest}) => planWrittenBasicsCore({rel: rel ?? artifactPathFor(rest.t.name, {isChange: false}), ...rest});
 
 const OPEN = /^- \[open\]/;
-const draftPlanFile = dir => existsSync(join(dir, 'change.md')) ? 'change.md' : 'plan.md';
-const draftPlanPath = dir => join(dir, draftPlanFile(dir));
+const draftPlanFile = dir => resolveDraftIn(dir)?.rel ?? 'change.md';
+const draftPlanPath = dir => resolveDraftIn(dir)?.path ?? join(dir, 'change.md');
 const cleanOwnerWords = words => collapse(words).replace(/\s*\[to:[^\]]*\]/gi, '').trim();
 // The owner's routes whose drafts are fingerprinted by `--check` and compared by the real route (docs/action-command.md).
 // What a check fingerprints of a draft: its text; an approval without its route lines, a plan's with what the owner is shown of the plan (`shown()`).
@@ -135,7 +136,7 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
       // The edits the worktree already holds from a task the draft evidence says is done are the plan's own work, so they are seeded as authorized and
       // the first looped task is not stopped by them. A dirty path no completed task names stays unauthorized and still blocks the run (dirty-workspace).
-      const completed = (() => { try { return parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks; } catch { return []; } })();
+      const completed = (() => { try { return parsePlan(artifactAt(repo, 'HEAD', t.name)?.text ?? '').tasks; } catch { return []; } })();
       const seeded = (() => { try { return authorizedPaths({dirty: h.dirty?.() ?? [], entries: draftEvidence(repo, t.name), tasks: completed}); } catch { return []; } })();
       // The engine is seeded with the queue this admission computed, not with a full-plan prefix: the pending work, its eligible prefix and each
       // task's pinned plan and terms. The record is saved by the engine and adopted by `run` as it stands.
@@ -196,8 +197,9 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
 const whereOf = (ctx, a, t, stage, drafts) => Object.fromEntries(a.records.map(r => {
   const file = `${r.id}.${r.entry}.md`, made = drafts[file], k = kindOfFile(file);
   if (made) return [`${r.id} › ${r.entry}`, `${file}, printed under Drafts below (record kind \`${k?.kind ?? r.entry}\`)`];
+  const planDraft = Object.keys(drafts).find(isPlanDraftFile);
   return [`${r.id} › ${r.entry}`, r.entry === 'purpose' ? `govkit record new ${t.name} purpose --id <capability>` : r.entry === 'item' ? `govkit record new ${t.name} item --id <id>`
-    : r.id === 'plan' ? (drafts['change.md'] ? `change.md (${submitLine(t.name, 'change.md')})` : drafts['plan.md'] ? `plan.md (${submitLine(t.name, 'plan.md')})` : stage === 'open' ? shownPath(ctx, join(ctx.repo, artifactAt(ctx.repo, 'HEAD', t.name)?.path ?? changeFile(t.name))) : `govkit record new ${t.name} plan --items <id>`) : null];
+    : r.id === 'plan' ? (planDraft ? `${planDraft} (${submitLine(t.name, planDraft)})` : stage === 'open' ? shownPath(ctx, join(ctx.repo, artifactAt(ctx.repo, 'HEAD', t.name)?.path ?? changeFile(t.name))) : `govkit record new ${t.name} plan --items <id>`) : null];
 }).filter(([, w]) => w));
 
 
@@ -883,7 +885,7 @@ function routeRun(ctx, opts) {
     try { rest = routeRun(ctx, opts); }
     catch (e) {
       // Nothing was committed on the branch: the plan goes back to the drafts, and the place is as it was before.
-      const now = draftDir(repo, t, 'open'), draftName = isChangeFormat(planDraft) ? 'change.md' : 'plan.md';
+      const now = draftDir(repo, t, 'open'), draftName = draftFileFor(planDraft);
       try { rmSync(join(opened.worktree, 'plans', t.name), {recursive: true, force: true}); writeFileSync(join(now, draftName), planDraft); updateStart(now, () => st); } catch { /* the refusal below says what failed */ }
       throw e;
     }
@@ -1325,8 +1327,8 @@ function routeRun(ctx, opts) {
       drafts['approval metadata'] = sha1(JSON.stringify({items: intent.items.map(x => x.id), purposes: intent.purposes.map(p => p.capability)}));
     }
     if (name === 'plan written') {
-      if (!isChange) drafts[`${planFile(t.name)} (Meaning)`] = sha1(approvedOf(textNow) ?? '');
-      if (ratingLinesOf(textNow)) drafts[ratingsKey(t)] = sha1(ratingLinesOf(textNow));
+      if (!isChange) drafts[meaningKeyFor(t.name, {isChange: false})] = sha1(approvedOf(textNow) ?? '');
+      if (ratingLinesOf(textNow)) drafts[ratingsKeyFor(t.name)] = sha1(ratingLinesOf(textNow));
       const pl = parsePlan(textNow);
       drafts['approval metadata'] = sha1(JSON.stringify({items: pl.items, hasApproval: hasApproval(repo, t)}));
       for (const id of pl.items) {
@@ -1335,7 +1337,7 @@ function routeRun(ctx, opts) {
       }
     }
     if (name === 'accepted') {
-      if (ratingLinesOf(textNow)) drafts[ratingsKey(t)] = sha1(ratingLinesOf(textNow));
+      if (ratingLinesOf(textNow)) drafts[ratingsKeyFor(t.name)] = sha1(ratingLinesOf(textNow));
       const pl = parsePlan(textNow);
       drafts['the commit reviewed'] = reviewedPlan(repo, t)?.commit ?? commitOf(repo, 'HEAD') ?? '';
       drafts['approval metadata'] = sha1(JSON.stringify({items: pl.items, route: name}));
@@ -1650,8 +1652,8 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
   const isChange = isChangeFormat(text);
   const sections = isChange ? checkedSectionsFor(hashSections(text), ['intent', 'plan.meaning', 'plan.exceptions']) : null;
   const prints = {
-    ...(!isChange ? {[`${planFile(t.name)} (Meaning)`]: sha1(approvedOf(text) ?? '')} : {}),
-    [ratingsKey(t)]: sha1(ratingLinesOf(text) ?? ''),
+    ...(!isChange ? {[meaningKeyFor(t.name, {isChange: false})]: sha1(approvedOf(text) ?? '')} : {}),
+    [ratingsKeyFor(t.name)]: sha1(ratingLinesOf(text) ?? ''),
     [askKey]: sha1(shown),
     'the commit reviewed': head,
     'approval metadata': sha1(JSON.stringify({items: plan.items, head})),
@@ -1810,9 +1812,9 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
   const changed = itemYes || reviewFirst ? [] : [
     ...(was?.sections && openSections ? Object.keys(was.sections).filter(k => openSections[k] !== was.sections[k]) : []),
     ...Object.entries(was?.drafts ?? {}).filter(([k, sum]) => {
-      if (k === `${planFile(t.name)} (Meaning)` || k === `${changeFile(t.name)} (Meaning)`) return sha1(approvedOf(plan) ?? '') !== sum;
-      if (k === `${planFile(t.name)} (whole)`) return false;   // a check made before the fingerprint of the whole simple plan was dropped
-      if (k === ratingsKey(t)) return sha1(ratingLinesOf(plan)) !== sum;
+      if (k === meaningKeyFor(t.name, {isChange: false}) || k === meaningKeyFor(t.name, {isChange: true})) return sha1(approvedOf(plan) ?? '') !== sum;
+      if (k === legacyWholeKeyFor(t.name)) return false;   // a check made before the fingerprint of the whole simple plan was dropped
+      if (k === ratingsKeyFor(t.name)) return sha1(ratingLinesOf(plan)) !== sum;
       if (k === 'approval metadata') return sha1(JSON.stringify({items: parsedPlan.items, hasApproval: false})) !== sum;
       if (k.startsWith('item:')) {
         const id = k.slice(5), r = NAME.test(id) ? readRecord(repo, itemFile(id)) : null;
@@ -1833,7 +1835,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
       git(where.wt, ['merge', '-q', '--ff-only', defaultOrHead(repo)]);
       readsChanged();
     }
-    const destRel = isChange ? changeFile(t.name) : planFile(t.name);
+    const destRel = artifactPathFor(t.name, {isChange});
     const planPath = join(where.wt, destRel);
     mkdirSync(join(planPath, '..'), {recursive: true});
     writeFileSync(planPath, plan);
@@ -1841,7 +1843,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
     const drafts = Object.fromEntries(Object.entries(where.record.drafts ?? {}).filter(([f]) => f !== draftFile));
     const yesFor = itemYes
       ? (isChange ? hashSections(withoutLevel(plan)).plan.meaning : sha1(approvedOf(plan) ?? ''))
-      : (was?.sections?.['plan.meaning'] ?? was?.drafts?.[`${planFile(t.name)} (Meaning)`] ?? was?.drafts?.[`${changeFile(t.name)} (Meaning)`]);
+      : (was?.sections?.['plan.meaning'] ?? was?.drafts?.[meaningKeyFor(t.name, {isChange: false})] ?? was?.drafts?.[meaningKeyFor(t.name, {isChange: true})]);
     const record = reviewFirst ? {...where.record, reviewFirst: true, stage: 'open', head: commitOf(where.wt, 'HEAD'), items: wanted, drafts}
       : {...where.record, ...(was ? {check: was} : {}), approved: words, yesFor, stage: 'open', head: commitOf(where.wt, 'HEAD'), items: wanted, drafts};
     if (reviewFirst) { delete record.approved; delete record.yesFor; delete record.check; }
@@ -1854,7 +1856,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
     throw refuse('open-failed', 'stop', `${firstLine(e)}; ${made ? 'the branch and the worktree were removed' : 'the place is as it was'}.`);
   }
   if (made && !canStartPlanner(ctx.launcher)) bindContinuation(ctx, t, where.wt);
-  const destRel = draftFile === 'change.md' || isChange ? changeFile(t.name) : planFile(t.name);
+  const destRel = artifactPathFor(t.name, {isChange: draftFile === 'change.md' || isChange});
   const planPath = join(where.wt, destRel), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path), ws = made ? made.ws : null, named = renameLine(ctx, t);
   return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${where.wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
     ...(made && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
@@ -1866,7 +1868,7 @@ function markedNoPlan(repo, t) {
   try {
     if (stageOf(repo, t) !== 'intent') return false;
     const dir = draftDir(repo, t, 'intent'), st = readStart(dir);
-    return st?.action === 'planning' && st.target === t.label && inPlaceOf(st) && !existsSync(join(dir, 'change.md')) && !existsSync(join(dir, 'plan.md'));
+    return st?.action === 'planning' && st.target === t.label && inPlaceOf(st) && !resolveDraftIn(dir, t.name);
   } catch { return false; }
 }
 // `open` for work marked as done in place: the owner's yes to what is wanted (the one a holding route recorded, else the words given here) makes the change's

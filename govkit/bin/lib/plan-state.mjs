@@ -2,8 +2,8 @@
 import {footEntry} from './foot.mjs';
 import {commitOf, git, branchTip, readAt, listAt} from './git-store.mjs';
 import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer, baselineOfItems} from './inputs.mjs';
-import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, changeFile, planFile, planLedger, itemFile} from './paths.mjs';
-import {resolveArtifactAt, isChangeFormat} from './change-artifact.mjs';
+import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, changeFile, planLedger, itemFile} from './paths.mjs';
+import {resolveArtifactAt, isChangeFormat, resolveDraftIn, artifactPathFor} from './change-artifact.mjs';
 import {hashSections} from './section-hash.mjs';
 import {parseLedger, answerOf} from './records-core.mjs';
 import {newEntry, withoutInstructions} from './records.mjs';
@@ -113,7 +113,7 @@ export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
   return null;
 }
 export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govkit-Target: ', t => t.target === target);
-// The plan as it stood when its review passed: plans/<p>/plan.md at the newest commit on the change's branch that carries
+// The plan as it stood when its review passed: the plan artifact at the newest commit on the change's branch that carries
 // Govkit-Action: plan-review, Govkit-Route: passed and this target; when none passed, the oldest `corrected` commit (tasks corrected after a
 // review's findings, the Meaning unchanged, no second review). Execute, delivery review and completion all rest on it, so each refuses, at start
 // and at every route, when the plan at HEAD or in the worktree is not the plan as it stands now (see `standingPlan`); git compares them, not bytes.
@@ -201,8 +201,8 @@ const notApprovedWhy = (repo, t) => onlyItemYes(repo, t)
 // The decision core of `checkReviewedPlan` over plain facts: every refusal in the same order and wording, with no repository read.
 // `forAsk`: checked for the ask on the reviewed plan (the route plan approved), which is what records the approval, so its absence is not refused.
 export function checkReviewedPlan(repo, t, tail, {forAsk = false} = {}) {
-  const rel = planFile(t.name), reviewed = reviewedPlan(repo, t);
-  const wasSimple = !reviewed && (w => !!w && followsOf(readAt(repo, w.commit, rel))?.path === 'simple')(writtenPlan(repo, t));
+  const reviewed = reviewedPlan(repo, t);
+  const wasSimple = !reviewed && (w => !!w && followsOf(planAtRef(repo, w.commit, t.name))?.path === 'simple')(writtenPlan(repo, t));
   if (!reviewed) reviewedPlanRefusal({t, tail, forAsk, reviewed: null, wasSimple});
   const again = recheckDue(repo, t);
   const unapproved = !forAsk && planUnapproved(repo, t), itemYes = unapproved ? onlyItemYes(repo, t) : false;
@@ -226,7 +226,8 @@ export function checkReviewedPlan(repo, t, tail, {forAsk = false} = {}) {
   const planChanged = !samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText);
   const inPlanning = readStart(draftDir(repo, t))?.action === 'planning';
   reviewedPlanRefusal({t, tail, forAsk, reviewed, wasSimple, again, unapproved, itemYes, written, writtenAfterReview, dropped, moved, planChanged, inPlanning,
-    writtenShort: written ? shortOf(repo, written.commit) : '', reviewedShort: shortOf(repo, reviewed.commit), standsShort: shortOf(repo, stands.commit)});
+    writtenShort: written ? shortOf(repo, written.commit) : '', reviewedShort: shortOf(repo, reviewed.commit), standsShort: shortOf(repo, stands.commit),
+    rel: artifactAt(repo, 'HEAD', t.name)?.path ?? artifactPathFor(t.name, {isChange: false})});
 }
 
 // ---- actions and stages
@@ -313,7 +314,7 @@ export function acceptedCompletionOf(repo, nameOrTarget, ref = null) {
 }
 export const hasAcceptedCompletion = (repo, nameOrTarget, ref = null) => !!acceptedCompletionOf(repo, nameOrTarget, ref);
 
-const planDraftOf = (repo, t) => { const st = stageOf(repo, t), d = draftDir(repo, t, st === 'open' ? 'intent' : st); for (const f of ['change.md', 'plan.md']) { try { return readFileSync(join(d, f), 'utf8'); } catch { /* next */ } } return null; };
+const planDraftOf = (repo, t) => { const st = stageOf(repo, t), d = draftDir(repo, t, st === 'open' ? 'intent' : st); return resolveDraftIn(d, t.name)?.text ?? null; };
 export function holdsOfDraft(repo, t, file, making = false) {
   const open = stageOf(repo, t) === 'open', started = readStart(draftDir(repo, t)), now = open ? holdsFor(repo, t.name) : holdsToDraft(planDraftOf(repo, t), phaseOneRatingsOf(started), kitTextOf(repo));
   return draftHolds({open, started, file, making, now});
@@ -350,7 +351,7 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
   }
   const plan = parsePlan(text);
   const taken = takeUpList(repo, plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) ?? '' : ''})));
-  const rel = isChangeFormat(text) ? changeFile(t.name) : planFile(t.name);
+  const rel = artifactPathFor(t.name, {isChange: isChangeFormat(text)});
   const hashes = isChangeFormat(text) ? hashSections(text) : null;
   const approvedBody = hashes
     ? (byItem

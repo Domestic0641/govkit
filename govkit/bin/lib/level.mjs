@@ -19,7 +19,7 @@ import {renderCard} from './render.mjs';
 import {seedDuePlanSections, parseLedger} from './records.mjs';
 import {findingsOf, readLedger, draftFindings} from './finding.mjs';
 import {planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
-import {resolveArtifactAt} from './change-artifact.mjs';
+import {resolveArtifactAt, resolveDraftIn} from './change-artifact.mjs';
 import {git, readAt} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';
@@ -38,13 +38,7 @@ const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx
 // At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the tier slot the planner will start on, and nothing put to this session (the planner is started at the yes, on that slot).
 const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel, tier = st.called.split('.')[0]; return `The planner starts on the ${tier} tier's ${st.called} (${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The tier slot the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 const readWorktree = (root, rel) => { try { return readFileSync(join(root, rel), 'utf8'); } catch { return null; } };
-const draftArtifact = (dir, name) => {
-  const c = join(dir, 'change.md'), p = join(dir, 'plan.md'), hasC = existsSync(c), hasP = existsSync(p);
-  if (hasC && hasP) throw new Error(`both change and legacy artifacts exist in ${dir} for ${name}`);
-  if (hasC) return {path: c, rel: 'change.md', text: readFileSync(c, 'utf8')};
-  if (hasP) return {path: p, rel: 'plan.md', text: readFileSync(p, 'utf8')};
-  return null;
-};
+const draftArtifact = (dir, name) => resolveDraftIn(dir, name);
 const openArtifact = (repo, name) => resolveArtifactAt((_r, p) => readWorktree(repo, p), 'worktree', name);
 const headArtifact = (repo, name) => resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name);
 

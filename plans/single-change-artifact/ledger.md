@@ -746,3 +746,82 @@ none
 
 ## Findings
 - [corrected] 37 direct `plan.md` / `planFile(` references remain in 9 production modules outside the allowed boundary (`action-core.mjs`, `action.mjs`, `hand.mjs`, `level.mjs`, `models.mjs`, `place-state.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `records.mjs`), causing `tests/govkit/change-artifact-boundary.test.mjs` to fail · evidence: `node --test tests/govkit/change-artifact-boundary.test.mjs` output · touches: tasks · why: Added Task 11 to centralize all 37 remaining direct plan.md/planFile references into change-artifact.mjs helpers and remove the retired records/plan.md fallback in records.mjs
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: delivered
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: ca273a907
+summary: Task 11: centralized remaining direct plan.md and planFile( references into change-artifact.mjs
+task: 11
+outcome: done
+worker: tasks-20261217160157 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/change-artifact.mjs`: exported `isPlanDraftFile`, `draftFileFor`, `artifactPathFor`, `meaningKeyFor`, `ratingsKeyFor`, `legacyWholeKeyFor`, `resolveDraftIn`, and `resolveWorktreePath`.
+- `govkit/bin/lib/action-core.mjs` & `govkit/bin/lib/action.mjs`: removed `ratingsKey` and direct `planFile(`/`plan.md` references; parameterized `reviewedPlanRefusal` and `planWrittenBasics` in `action-core.mjs` (preserving the `action.mjs` `planWrittenBasics` default via `artifactPathFor`) and switched `action.mjs` to `artifactAt` and `change-artifact.mjs` helpers.
+- `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/place-state.mjs`, & `govkit/bin/lib/record-cmd.mjs`: replaced all remaining direct `plan.md` and `planFile(` references with `resolveDraftIn`, `resolveWorktreePath`, `resolveArtifactAt`, `isPlanDraftFile`, `artifactPathFor`, and `planAtRef`.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/level.mjs`, & `govkit/bin/lib/models.mjs`: replaced remaining direct `plan.md` and `planFile(` references with `resolveDraftIn` and `artifactPathFor`.
+- `govkit/bin/lib/records.mjs`: removed the retired `records/plan.md` expand-phase fallback check in `templateConditionProblems`.
+
+## Proof observed
+- Command: node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs tests/govkit/framework.test.mjs
+- Expected: passes with 0 boundary violations.
+- Observed: 62/62 tests passed (0 failed, 0 boundary violations).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: delivered
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: ca273a907
+summary: task 10: Contract cutover verified after Task 11 boundary cleanup
+task: 10
+outcome: done
+worker: tasks-20261217155840 · gemini-4-neon
+
+## Done
+Retired `govkit/records/plan.md`, updated `govkit/records/README.md`, updated maintained guides (`govkit/docs/what-every-record-asks.md`, `govkit/docs/action-command.md`), updated exact limits in `govkit/text-limits.txt` and `govkit/start-limits.txt`, and added `tests/govkit/change-artifact-boundary.test.mjs`. Re-verified after Task 11 centralized all remaining direct `plan.md`/`planFile(` references.
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs && node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with 0 boundary violations and exact limits.
+
+Observed: `node govkit/bin/text-limits.mjs` exited 0 with all file, card, and start limits exact; 47 of 47 tests passed (0 failures, 0.55s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

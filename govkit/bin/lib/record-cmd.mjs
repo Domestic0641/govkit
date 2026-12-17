@@ -8,8 +8,8 @@ import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, sharedGuidance, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {judgmentVerdict} from './records-core.mjs';
 import {footEntry} from './foot.mjs';
-import {changeFile, planFile, itemFile, planLedger} from './paths.mjs';
-import {isChangeFormat} from './change-artifact.mjs';
+import {changeFile, itemFile, planLedger} from './paths.mjs';
+import {isChangeFormat, resolveArtifactAt, resolveDraftIn, resolveWorktreePath, isPlanDraftFile, artifactPathFor} from './change-artifact.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
@@ -44,8 +44,8 @@ function draftKinds(ctx, name) {
 }
 const checkKind = (kind, ctx, name) => { if (!KINDS.includes(kind)) throw bad('bad-kind', `"${kind}" is not a record kind; the kinds are ${KINDS.join(', ')}${draftKinds(ctx, name)}.`); };
 const openPlanPath = (repo, name) => {
-  for (const rel of [changeFile(name), planFile(name)]) { const p = join(repo, rel); if (existsSync(p)) return p; }
-  return null;
+  const rel = resolveWorktreePath(repo, name);
+  return rel ? join(repo, rel) : null;
 };
 
 // ---- what is wrong, with its fix. A row is one section or one header field: {name, status, field?, key?, section?, label?, unnamed?}.
@@ -212,7 +212,7 @@ function recordNewRun(ctx, o) {
 // session), the records that wait on a choice with the exact line that makes them, and the one submit command.
 export function startRecords(ctx, t, dir, started, planning) {
   const {kitRoot} = ctx, name = t.name, doc = load(kitRoot), a = planning ? projectPlanning(doc, planning) : doc.actions.find(x => x.id === started.action);
-  const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && f !== 'plan.md' && f !== 'change.md' && existsSync(join(dir, f))), out = ['# Drafts', ''];
+  const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && !isPlanDraftFile(f) && existsSync(join(dir, f))), out = ['# Drafts', ''];
   if (!files.length) out.push('The command made no draft for this action.', '');
   for (const f of files) {
     const k = kindOf(dir, f), e = k.kind in LEDGER ? parseLedger(readFileSync(join(dir, f), 'utf8')).entries[0] : null;
@@ -239,7 +239,7 @@ const kindsOfStart = (ctx, name) => {
 // What each file of the draft folder is submitted as: a plan-review draft that holds the short sections of a re-check is a `recheck`.
 const kindOf = (dir, file) => { const k = kindOfFile(file); return k.kind === 'plan-review' && isPlanShort(readFileSync(join(dir, file), 'utf8')) ? {...k, kind: 'recheck'} : k; };
 function newAll(ctx, o) {
-  const {name} = o, {dir, started, files} = kindsOfStart(ctx, name), ledger = files.filter(f => !DRAFT_FILE.test(f) && f !== 'plan.md' && f !== 'change.md');
+  const {name} = o, {dir, started, files} = kindsOfStart(ctx, name), ledger = files.filter(f => !DRAFT_FILE.test(f) && !isPlanDraftFile(f));
   const out = [`records of ${started.action} for ${started.target}: ${ledger.map(f => kindOf(dir, f).kind).join(', ') || 'none'}`, ''];
   for (const f of ledger) { const k = kindOf(dir, f), r = recordNew(ctx, {name, kind: k.kind}); out.push(r.output.replace(/\nsubmit: .*\n$/s, '\n')); }
   const own = files.filter(f => !ledger.includes(f)).map(f => submitLine(name, f).replace(/^govkit record submit \S+ /, ''));
@@ -328,7 +328,7 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
   const {t, stage, dir} = where(ctx, name);
   let path = join(dir, fileOf(kind, id));
   if (kind === 'plan' && stage === 'open') path = openPlanPath(ctx.repo, t.name) ?? path;
-  else if (kind === 'plan' && !existsSync(path) && existsSync(join(dir, 'plan.md'))) path = join(dir, 'plan.md');
+  else if (kind === 'plan' && !existsSync(path)) path = resolveDraftIn(dir, t.name)?.path ?? path;
   if (!existsSync(path)) throw bad('no-draft', `there is no draft of ${kind}${id ? ` ${id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${id ? ` --id ${id}` : ''}${draftKinds(ctx, name)}.`);
   return {output: describe(ctx, {name, kind: kind === 'plan-review' && isPlanShort(readFileSync(path, 'utf8')) ? 'recheck' : kind, id, path, only: 'show', instr: instructions === true})};
 }
@@ -426,7 +426,7 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
   }
   if (entry === 'plan-review') {
     const plan = parsePlan(planText(repo, t.name) ?? ''), caps = [...new Set(plan.items.flatMap(id => (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name)))];
-    const rel = existsSync(join(repo, changeFile(t.name))) ? changeFile(t.name) : planFile(t.name);
+    const rel = resolveWorktreePath(repo, t.name) ?? artifactPathFor(t.name, {isChange: false});
     return fillSection(text, '## Checked', `Commit ${shortRef(repo, 'HEAD')}: ${rel}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
   }
   return text;
@@ -549,7 +549,7 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), records = effectiveItemRecords(repo, t, stage, dir, plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
   const kitText = kitTextOf(repo), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
   // A plan written on the simple path and raised since is still the short plan: the same relaxation as checkPlanWritten.
-  const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(readAt(repo, written.commit, changeFile(t.name)) ?? readAt(repo, written.commit, planFile(t.name)) ?? '') : null;
+  const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(resolveArtifactAt((r, p) => readAt(repo, r, p), written.commit, t.name)?.text ?? '') : null;
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && !!prior?.ratings?.present && follows(prior).path === 'simple';
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
   const checkedPlan = plan.format === 'change' && !asShort.name ? {...asShort, name: t.name} : asShort;
@@ -596,7 +596,8 @@ function submitAll(ctx, o) {
 function draftFiles(started, dir, stage) {
   const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && existsSync(join(dir, f)));
   if (stage !== 'open') {
-    for (const f of ['change.md', 'plan.md']) if (existsSync(join(dir, f)) && !files.includes(f)) files.push(f);
+    const draft = resolveDraftIn(dir);
+    if (draft && !files.includes(draft.rel)) files.push(draft.rel);
   }
   return files;
 }
@@ -613,7 +614,7 @@ function recordSubmitRun(ctx, o) {
   if ((kind === 'item' || kind === 'purpose') && o.id === undefined) throw bad('bad-name', `a ${kind} is submitted with --id <${kind === 'item' ? 'item id' : 'capability'}>.`);
   let planPath = path;
   if (kind === 'plan' && stage === 'open') planPath = openPlanPath(repo, t.name) ?? join(repo, changeFile(t.name));
-  else if (kind === 'plan' && !existsSync(planPath) && existsSync(join(dir, 'plan.md'))) { file = 'plan.md'; planPath = join(dir, 'plan.md'); }
+  else if (kind === 'plan' && !existsSync(planPath)) { const draft = resolveDraftIn(dir, t.name); if (draft) { file = draft.rel; planPath = draft.path; } }
   if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}${draftKinds(ctx, name)}.`);
   let text = readFileSync(planPath, 'utf8');
   if (o.file !== undefined) {
@@ -655,7 +656,7 @@ export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   const meta = kind === 'plan' ? intentMetaFrom(ctx.repo, t, text) : null;
   updateStart(dir, cur => {
     const receipts = {...(cur.receipts ?? {})};
-    if (kind === 'item') { delete receipts['plan.md']; delete receipts['change.md']; }
+    if (kind === 'item') { for (const k of Object.keys(receipts)) if (isPlanDraftFile(k)) delete receipts[k]; }
     receipts[file] = {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left, ...(meta ? {meta} : {})};
     return {...cur, receipts};
   });

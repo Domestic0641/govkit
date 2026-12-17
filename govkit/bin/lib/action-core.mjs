@@ -1,6 +1,6 @@
 // Pure action decisions and text composition from action.mjs. No I/O imports.
 import {join} from 'node:path';
-import {ACTIONS, NAME, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, planFile, planLedger} from './paths.mjs';
+import {ACTIONS, NAME, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, changeFile, planLedger} from './paths.mjs';
 import {FACTORS, RATINGS, isDue, follows, holdsOf, parsePlan, phaseOneRatingsOf, assignmentOf, revisedShown, intentShown, placeholderIn, tasksPartProblem} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {SEP, parseLedger, listEntries, answerOf} from './records-core.mjs';
@@ -94,8 +94,8 @@ const inPlaceLocation = wt => `Make the edit only in ${wt}.`;
 const inPlaceNext = t => `next: the route ${DONE_IN_PLACE} for ${t.label}, taken by this session once it has made the edit`;
 const planYesLine = t => `put the reviewed plan to the owner (govkit route planning ${t.name} "${PLAN_APPROVED}" --check prints the ask), then record their yes as the plan's approval: govkit route planning ${t.name} "${PLAN_APPROVED}" --owner "<their words>"`;
 
-export function reviewedPlanRefusal({t, tail, forAsk = false, reviewed = null, wasSimple = false, again = '', unapproved = false, itemYes = false, written = null, writtenAfterReview = false, dropped = [], moved = null, planChanged = false, inPlanning = false, writtenShort = '', reviewedShort = '', standsShort = ''}) {
-  const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
+export function reviewedPlanRefusal({t, tail, forAsk = false, reviewed = null, wasSimple = false, again = '', unapproved = false, itemYes = false, written = null, writtenAfterReview = false, dropped = [], moved = null, planChanged = false, inPlanning = false, writtenShort = '', reviewedShort = '', standsShort = '', rel = ''}) {
+  const targetRel = rel || changeFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
   if (!reviewed) {
     throw wasSimple ? refuse('plan-raised', 'stop', `a rating was raised after the plan was written, so the work is off the simple path and no plan review has passed; the owner is to be told, the plan is reviewed by a fresh reviewer (govkit start plan-review ${t.name}) and the work ends with the owner's acceptance.`, tail) : back('no review of this plan has passed on its branch');
   }
@@ -110,7 +110,7 @@ export function reviewedPlanRefusal({t, tail, forAsk = false, reviewed = null, w
   if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, tail);
   if (planChanged) {
     const id = standsShort;
-    throw refuse('plan-moved', 'stop', `the plan changed after its review passed (${id}). Put it back: git checkout ${id} -- ${rel}. ${inPlanning ? 'This session is in planning: if the plan must change, take the route corrected (the Meaning as approved) or plan written (the Meaning changed).' : 'If the plan must change, put it back first, take the route findings with an open finding that says so, and planning will change it.'}`, tail);
+    throw refuse('plan-moved', 'stop', `the plan changed after its review passed (${id}). Put it back: git checkout ${id} -- ${targetRel}. ${inPlanning ? 'This session is in planning: if the plan must change, take the route corrected (the Meaning as approved) or plan written (the Meaning changed).' : 'If the plan must change, put it back first, take the route findings with an open finding that says so, and planning will change it.'}`, tail);
   }
 }
 
@@ -216,7 +216,6 @@ export function nextUnit(tasks) {
   return {kind: isHere(first) ? 'planner' : 'worker', task: first, remaining: list.length > 1};
 }
 
-const ratingsKey = t => `${planFile(t.name)} (ratings)`;
 // What follows from a plan's ratings, for the card and the routes: null for a plan with none (a Review line, or no plan yet), so every step is due.
 // `requirementText`: whether the plan's items hold requirement text (the delivery review's step on scenarios is due for it, on the simple path too).
 // `kitText`: whether the project keeps a size list for its kit text (`kitTextOf(repo)`), which makes the proof of kit text due.
@@ -396,8 +395,8 @@ const staleItemMessage = (t, id, why, stage) => `the item ${id} is stale: ${why.
 
 // plan written: the plan file, its items, its check, and the items' freshness.
 // The early plan-file checks over plain plan text and items; `checkPlanWritten` reads the repository for them.
-export function planWrittenBasics({t, text = '', plan = null, placeholders = [], partly = false, expected = []}) {
-  if (text === '') throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
+export function planWrittenBasics({t, text = '', plan = null, placeholders = [], partly = false, expected = [], rel = ''}) {
+  if (text === '') throw refuse('no-plan-file', 'retry-safe', `${rel || changeFile(t.name)} is not in the worktree; write the plan there.`);
   // Under --check, the template's own task (its title still a placeholder) is "tasks not yet written", not a task to check.
   const p = partly ? {...plan, tasks: plan.tasks.filter(x => !(x.n === null && placeholderIn(x.title, placeholders)))} : plan;
   if (p.name !== t.name && !(p.format === 'change' && p.name === '')) throw refuse('plan-invalid', 'retry-safe', `the plan's title names "${p.name}", not ${t.name}.`);
@@ -456,4 +455,4 @@ export function draftPlanRefusal({t, path, exists = false, stage, rated = false}
 }
 
 
-export {CHECKED_ROUTES, AFTER_SHOWN, shownOf, recheckSaid, shownBlock, comesNextOf, specItem, lookOfPlan, LONG_START, YES_RECORDED, checkGroup, REVIEWED_ACTIONS, inPlaceYes, inPlaceOpen, inPlaceLocation, inPlaceNext, planYesLine, checkAction, taskTermsChanged, runLine, ownerRoutes, LEDGERS, draftsOf, draftNotDue, needOf, isReview, ratingsKey, lookFollows, inPlaceOf, rated, holdsToDraft, routesOf, ledgerCount, ratedPlan, isReviewEntry, pathOf, withdrawing0, weakerRefusal, LISTING_KEY, changedParts, fillIntentApproval, knownOf, sizesLine, staleItemMessage, LEDGER_DRAFT};
+export {CHECKED_ROUTES, AFTER_SHOWN, shownOf, recheckSaid, shownBlock, comesNextOf, specItem, lookOfPlan, LONG_START, YES_RECORDED, checkGroup, REVIEWED_ACTIONS, inPlaceYes, inPlaceOpen, inPlaceLocation, inPlaceNext, planYesLine, checkAction, taskTermsChanged, runLine, ownerRoutes, LEDGERS, draftsOf, draftNotDue, needOf, isReview, lookFollows, inPlaceOf, rated, holdsToDraft, routesOf, ledgerCount, ratedPlan, isReviewEntry, pathOf, withdrawing0, weakerRefusal, LISTING_KEY, changedParts, fillIntentApproval, knownOf, sizesLine, staleItemMessage, LEDGER_DRAFT};

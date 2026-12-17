@@ -1,5 +1,28 @@
+import {existsSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {changeFile, planFile} from './paths.mjs';
 import {parseChangeSections} from './section-hash.mjs';
+
+const CHANGE_DRAFT = 'change.md';
+const LEGACY_DRAFT = 'plan.md';
+
+export const isPlanDraftFile = file => file === CHANGE_DRAFT || file === LEGACY_DRAFT;
+export const draftFileFor = text => (isChangeFormat(text) ? CHANGE_DRAFT : LEGACY_DRAFT);
+export const artifactPathFor = (name, {isChange = true} = {}) => (isChange ? changeFile(name) : planFile(name));
+export const meaningKeyFor = (name, {isChange = true} = {}) => `${artifactPathFor(name, {isChange})} (Meaning)`;
+export const ratingsKeyFor = name => `${planFile(name)} (ratings)`;
+export const legacyWholeKeyFor = name => `${planFile(name)} (whole)`;
+
+export function resolveDraftIn(dir, name = '') {
+  const c = join(dir, CHANGE_DRAFT), p = join(dir, LEGACY_DRAFT), hasC = existsSync(c), hasP = existsSync(p);
+  if (hasC && hasP) throw new Error(`both change and legacy artifacts exist in ${dir}${name ? ` for ${name}` : ''}`);
+  if (hasC) return {path: c, rel: CHANGE_DRAFT, text: readFileSync(c, 'utf8')};
+  if (hasP) return {path: p, rel: LEGACY_DRAFT, text: readFileSync(p, 'utf8')};
+  return null;
+}
+
+export const resolveWorktreePath = (repo, name) =>
+  resolveArtifactAt((_r, p) => (existsSync(join(repo, p)) ? '' : null), 'worktree', name)?.path ?? null;
 
 export function resolveArtifactAt(readAtFn, ref, name) {
   const change = changeFile(name), legacy = planFile(name);

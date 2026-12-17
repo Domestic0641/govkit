@@ -8,8 +8,8 @@ import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, serializeLedger, appendEntry, validateEntry, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
-import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {resolveArtifactAt} from './change-artifact.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
+import {resolveArtifactAt, artifactPathFor} from './change-artifact.mjs';
 import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
@@ -192,7 +192,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null;
   const planReviewDecision = unit === 'plan-review' ? freshPlanDecision({repo, t, action: 'plan-review', es: ledger, yes: Boolean(parsePlan(text).ratings?.present) || planLevel(text) !== 'check', nowText: text}) : null;
   const replaced = unit === 'plan-review' ? planReviewDecision.replaced : meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
-  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = artifact?.path ?? planFile(t.name);
+  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = artifact?.path ?? artifactPathFor(t.name, {isChange: false});
   // A plan reviewed before the owner's yes (its ledger holds no approval of it): the packet says so, and reads nothing as approved.
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t), itemOnly = unapproved && onlyItemYes(repo, t);
   const notApproved = {heading: 'Approval', body: itemOnly
