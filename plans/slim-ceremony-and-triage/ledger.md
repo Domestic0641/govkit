@@ -860,4 +860,4 @@ none
 none
 
 ## Findings
-- [open] Live rehearsal blocked: `claude` CLI returned HTTP 403 `oauth_not_allowed_for_organization` (no Anthropic API key set), and `agy`, `codex`, and `paseo` lack a `$2 total` dollar-cap mechanism so cannot run without an unbounded substitute; owner can supply an Anthropic API key or approve an alternative cap/runner · evidence: `/tmp/govkit-rehearsal/logs/session-1-intake.jsonl` · touches: delivery
+- [corrected] Live rehearsal blocked: `claude` CLI returned HTTP 403 `oauth_not_allowed_for_organization` (no Anthropic API key set), and `agy`, `codex`, and `paseo` lack a `$2 total` dollar-cap mechanism so cannot run without an unbounded substitute; owner can supply an Anthropic API key or approve an alternative cap/runner · evidence: `/tmp/govkit-rehearsal/logs/session-1-intake.jsonl` · touches: tasks (the reviewer said delivery) · why: Owner approved running Task 11 live rehearsal on pi with deepseek/deepseek-flash:low under the 5-session and 8-minute caps (Owner: "Run the live test with deepseek flash low on pi").
