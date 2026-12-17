@@ -1761,3 +1761,293 @@ worker: this session (owner exception approved 2026-12-17)
 
 ## Findings
 - none
+
+---
+
+entry: 36
+kind: delivery-review
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: delivery-review
+route: passed
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 17fde859e
+summary: Short re-check of delivery corrections for findings 26.1–26.7; all 15 task proofs and 731 project tests pass
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/gates-core.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.3 s
+    # Subtest: formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and fail closed
+    ok 15 - formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and fail closed
+      ---
+      duration_ms: 1.90245
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 229.716225
+- task 2 · `node --test tests/govkit/section-hash.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.7 s
+    # Subtest: attributable level raises succeed without re-asking, record in ledger, and enforce one-way ratchet without trusting trailers alone
+    ok 17 - attributable level raises succeed without re-asking, record in ledger, and enforce one-way ratchet without trusting trailers alone
+      ---
+      duration_ms: 324.731892
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 606.941837
+- task 3 · `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 2.2 s
+    # Subtest: gate projection agrees between follows and intent for protected and unprotected work
+    ok 219 - gate projection agrees between follows and intent for protected and unprotected work
+      ---
+      duration_ms: 2.619694
+      type: 'test'
+      ...
+    1..219
+    # tests 219
+    # suites 0
+    # pass 219
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2188.691235
+- task 4 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 1.1 s
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 20 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.625083
+      type: 'test'
+      ...
+    1..20
+    # tests 20
+    # suites 0
+    # pass 20
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1035.897086
+- task 5 · `node --test tests/govkit/record.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 10.4 s
+    # Subtest: completion prefill matches gates-core on protected low-rated vs clean small in-context work
+    ok 42 - completion prefill matches gates-core on protected low-rated vs clean small in-context work
+      ---
+      duration_ms: 110.756911
+      type: 'test'
+      ...
+    1..42
+    # tests 42
+    # suites 0
+    # pass 42
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 10371.543524
+- task 6 · `node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 55.6 s
+    ok 45 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 29.96896
+      type: 'test'
+      ...
+    # code-limits warning:\\ngovkit/bin/govkit.mjs: 223 lines, over its limit 217\\ngovkit/bin/lib/action-core.mjs: 485 lines, over its limit 430\\ngovkit/bin/lib/action.mjs: 1927 lines, over its limit 1788\\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\\ngovkit/bin/lib/complete.mjs: 677 lines, over its limit 558\\ngovkit/bin/lib/deliver-core.mjs: 458 lines, over its limit 393\\ngovkit/bin/lib/deliver.mjs: 967 lines, over its limit 958\\ngovkit/bin/lib/finding-core.mjs: 86 lines, over its limit 76\\ngovkit/bin/lib/framework-core.mjs: 497 lines, over its limit 465\\ngovkit/bin/lib/framework.mjs: 42 lines, over its limit 16\\ngovkit/bin/lib/hand-core.mjs: 504 lines, over its limit 429\\ngovkit/bin/lib/hand.mjs: 1418 lines, over its limit 1379\\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\\ngovkit/bin/lib/loop.mjs: 251 lines, over its limit 249\\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\\ngovkit/bin/lib/plan-state.mjs: 469 lines, over its limit 409\\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84
+    1..45
+    # tests 45
+    # suites 0
+    # pass 45
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 55535.844099
+- task 7 · `node --test tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 59.4 s
+    ok 40 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 29.497598
+      type: 'test'
+      ...
+    # code-limits warning:\\ngovkit/bin/govkit.mjs: 223 lines, over its limit 217\\ngovkit/bin/lib/action-core.mjs: 485 lines, over its limit 430\\ngovkit/bin/lib/action.mjs: 1927 lines, over its limit 1788\\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\\ngovkit/bin/lib/complete.mjs: 677 lines, over its limit 558\\ngovkit/bin/lib/deliver-core.mjs: 458 lines, over its limit 393\\ngovkit/bin/lib/deliver.mjs: 967 lines, over its limit 958\\ngovkit/bin/lib/finding-core.mjs: 86 lines, over its limit 76\\ngovkit/bin/lib/framework-core.mjs: 497 lines, over its limit 465\\ngovkit/bin/lib/framework.mjs: 42 lines, over its limit 16\\ngovkit/bin/lib/hand-core.mjs: 504 lines, over its limit 429\\ngovkit/bin/lib/hand.mjs: 1418 lines, over its limit 1379\\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\\ngovkit/bin/lib/loop.mjs: 251 lines, over its limit 249\\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\\ngovkit/bin/lib/plan-state.mjs: 469 lines, over its limit 409\\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84
+    1..40
+    # tests 40
+    # suites 0
+    # pass 40
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 59396.513396
+- task 8 · `node --test tests/govkit/complete-times.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 12.5 s
+    # Subtest: with no times file recorded the acceptance text has no section on the tests
+    ok 7 - with no times file recorded the acceptance text has no section on the tests
+      ---
+      duration_ms: 4023.056435
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12466.706746
+- task 9 · `node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 88.7 s
+    # Subtest: Gate 7 auto-merge vs owner-accept routing and hold preservation
+    ok 91 - Gate 7 auto-merge vs owner-accept routing and hold preservation
+      ---
+      duration_ms: 677.884339
+      type: 'test'
+      ...
+    1..91
+    # tests 91
+    # suites 0
+    # pass 91
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 88637.263606
+- task 10 · `node --test tests/govkit/advance.test.mjs tests/govkit/check-route.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 12.4 s
+    ok 28 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 30.480963
+      type: 'test'
+      ...
+    # code-limits warning:\\ngovkit/bin/govkit.mjs: 223 lines, over its limit 217\\ngovkit/bin/lib/action-core.mjs: 485 lines, over its limit 430\\ngovkit/bin/lib/action.mjs: 1927 lines, over its limit 1788\\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\\ngovkit/bin/lib/complete.mjs: 677 lines, over its limit 558\\ngovkit/bin/lib/deliver-core.mjs: 458 lines, over its limit 393\\ngovkit/bin/lib/deliver.mjs: 967 lines, over its limit 958\\ngovkit/bin/lib/finding-core.mjs: 86 lines, over its limit 76\\ngovkit/bin/lib/framework-core.mjs: 497 lines, over its limit 465\\ngovkit/bin/lib/framework.mjs: 42 lines, over its limit 16\\ngovkit/bin/lib/hand-core.mjs: 504 lines, over its limit 429\\ngovkit/bin/lib/hand.mjs: 1418 lines, over its limit 1379\\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\\ngovkit/bin/lib/loop.mjs: 251 lines, over its limit 249\\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\\ngovkit/bin/lib/plan-state.mjs: 469 lines, over its limit 409\\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12330.87697
+- task 11 · `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit-slow/action-intent.test.mjs` · exit 0 · 49.1 s · expected exit 0
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 112 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.812445
+      type: 'test'
+      ...
+    1..112
+    # tests 112
+    # suites 0
+    # pass 112
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 49038.79723
+- task 12 · `node --test tests/govkit/framework.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 1.1 s · expected exit 0
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 26 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.610083
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1096.161775
+- task 13 · `node --test tests/govkit/text-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 58.4 s · expected exit 0
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 68 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.736444
+      type: 'test'
+      ...
+    1..68
+    # tests 68
+    # suites 0
+    # pass 68
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 58345.911367
+- task 14 · `node --test tests/govkit/framework.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.7 s
+    # Subtest: framework assemble and CLI inspect render \# Gates with policy source and support slices
+    ok 14 - framework assemble and CLI inspect render \# Gates with policy source and support slices
+      ---
+      duration_ms: 165.585488
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 612.826797
+- task 15 · `node govkit/bin/govkit.mjs framework gates` · exit 0 · 0.1 s
+    
+    **Required sections:**
+    intent, plan.meaning, plan.tasks, delivery
+    
+    **Required records:**
+    taskProofs, scenarioProofs, projectCheck
+    
+    
+    ## gate-7 · Gate 7: completion-and-merge
+    
+    **Modes:**
+    auto-merge, owner-accept
+    
+    **Rules:**
+    auto-merge requires risk=low, reach=low, all_prior_gates_pass=true, no_protected_surface=true
+
+## Mechanical check
+- Size: 63 files changed, +3306 -999 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: tests/govkit/complete-times.test.mjs
+- Evidence that differs from the task: task 1 (entry 27): - Executed in planning session under explicit owner exception for delivery-review repairs (findings 26.1–26.7)., task 2 (entry 28): - Executed in planning session under explicit owner exception for delivery-review repairs., task 3 (entry 13): none, task 4 (entry 14): none, task 5 (entry 29): - Executed in planning session under explicit owner exception for delivery-review repairs., task 6 (entry 30): - Executed in planning session under explicit owner exception for delivery-review repairs., task 7 (entry 31): - Executed in planning session under explicit owner exception for delivery-review repairs., task 8 (entry 18): none, task 9 (entry 32): - Executed in planning session under explicit owner exception for delivery-review repairs., task 10 (entry 33): - Executed in planning session under explicit owner exception for delivery-review repairs., task 11 (entry 34): - Executed in planning session under explicit owner exception for delivery-review repairs., task 14 (entry 24): Also preserved `required_sections`, `required_records`, and `modes` in `govkit/bin/lib/gates-core.mjs:92` (flagged by Task 14 worker blocker) and carried the `--owner` flag fix for `hand` in `govkit/bin/govkit.mjs`., task 15 (entry 35): - Executed in planning session under explicit owner exception for delivery-review repairs.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 69 s
+    Time: 69 s in the run, against 90 s at growing; 731 tests
+    Test files over 30 s: none
+- Proof lines: task 1 9b60fbd2ee31; task 2 2098b28c394e; task 3 67955ee360b4; task 4 f43d54dec987; task 5 976d1c250967; task 6 1fbe384b5ead; task 7 9f7587211e0b; task 8 8020a5c037ce; task 9 a7edaa43c4e5; task 10 5f9e46ed6cd3; task 11 561489bd36f2; task 12 54a31c452ee1; task 13 b121ecd6baa8; task 14 c394dcd53647; task 15 55f13cb87713
+- Inputs: version 1 · project df2e54cc122b745050fa2a63ed1f31bb6d29cb98bdd2784a73db05dd49af2ce5 · proof 1 2c3feac65c001bfe126f5d9f6c54649e717a0a5c2eb2fc13aebf31f9f447680e · proof 2 5b4038e995dee9f4e6877c8b1e2ef01b935e5e1ec5f568590b4dcbdb22879bd3 · proof 3 dd7b85382de64f7e13cd27992e4a6166b8381b050c74d2086d3545dfec88dc3a · proof 4 a9c2d4ebbec6a2749ba39e1fe2202385b626574146d53f767237deeb962a01a2 · proof 5 a093013b4ef6b0746245ab9bc76111d25b1ed53e4d208cd27fd82e13a6c34563 · proof 6 cbea7b74d283a29d6625db1678be1ad81e4e5cca3585884bc491fc290f13783b · proof 7 2392c7c3e61d35746d65bf71d60dcd8950d68bde1acc13b4b5365b691cd87e31 · proof 8 42a3326a04b0e5bad7ebbacbac61e5fef2457b9e8aaf93fa15738d214342b567 · proof 9 67a648e22606722bd67416477adbd91b6523c6a4f2c41e0cc5e0d5e62c28f401 · proof 10 b2ef6d9d4231dca8be19fcc8db029e9191665daf85660dc8ce488384d29f9516 · proof 11 3a0eeb262da3fd7dc7dcea1c3efb66e64d53911d7f89ca36b12f4f3166b7fb54 · proof 12 908278d1920c3dab832f32ba2c6de58d59609091e74616e01cf534bf2c526326 · proof 13 1ecc562ad21b74f32577b25db7800e63693ba8c22bcfc58e9b7b0f15a123ecc2 · proof 14 0f2facecc84d18409ac6b23ea12b15027e64861e4c3274d9c7f87bfc75a0a7d9 · proof 15 60e8eab8c4dd62790a31ce01aba7f90aebf94b71645e7dc03835ab12703f09dc
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed; task 12 passed; task 13 passed; task 14 passed; task 15 passed
+- Checked on: code 50b5e41235c52c275b0b88c456721ccc70210863 · default branch ac025a732260cb178711fe472ee936486536b6dd · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10; differs from the task, task 11; differs from the task, task 14; differs from the task, task 15
+
+## What was corrected
+- `26.1`: Exempted Gate 7 `auto-merge` (`simpleEnd`) from `stopped` and manual `plan-ledger.completion.md` draft requirement in `govkit/bin/lib/action.mjs:1116, 1141`.
+- `26.2`: Moved `checkRatingsHeld` ahead of `routeDue` and scoped the early `open-findings` guard in `govkit/bin/lib/action.mjs` so `use-corrected`, `needs-owner`, delivery re-checks, and completion's simple-work open-finding refusal fire in order while preserving `plan-review: passed` open-finding blocking.
+- `26.3`: Removed hardcoded `plan.md` reference from `govkit/bin/lib/level-core.mjs:48` comment, removed retired `simpleOnBranch` from `tests/govkit/section-hash.test.mjs`, updated `action.mjs:1392` (`develop-plan`) and test pins across `tests/govkit/render.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit-slow/open.test.mjs`, and `tests/govkit-slow/complete-merge.test.mjs`.
+- `26.4`: Added `worker_max_lines: 150` and `worker_max_files: 5` to `govkit/config/gates.yaml`, changed Gate 3 skip in `govkit/bin/lib/gates-core.mjs` to require ratcheted `risk=low`, `openness=low`, `reach!=high`, `localized`, and `!surface.protected` (never trusting caller `s.simple`), moved Gate 6 `reviewerMode` evaluation into `gates-core.mjs`, and consumed it in `govkit/bin/lib/deliver-core.mjs` with new unit tests in `tests/govkit/gates-core.test.mjs`.
+- `26.5`: Imported `roundsSince as coreRoundsSince` directly in `govkit/bin/lib/action.mjs` and forwarded `cycle` without touching `ledger-state.mjs`.
+- `26.6`: Fixed `REQ_FILE` in `govkit/bin/lib/advance.mjs:31` to `/^capabilities\/[^/]+\.md$/`.
+- `26.7`: Fixed `Govkit-Gate: gate=5 ...` syntax at line 83 and removed retired four-path prescriptions at lines 17, 24, 236, 257, 281, 374, and 393 of `govkit/docs/action-command.md`.
+
+## Checked against
+- Findings `26.1`–`26.7` in `plans/mechanical-gates-and-advance/ledger.md` entry 26, repair commit `17fde859e` (139 lines across 14 files, all within approved task `Write:` scopes of reopened tasks `1, 2, 5, 6, 7, 9, 10, 11, 15`), and mechanical delivery check `run 0002-2001427f` (15/15 task proofs passed, 731/731 project tests passed in 69 s, zero unplanned files, zero open findings).
+- Note: Repairs were applied in the planning session under an explicit owner exception (`2026-12-17`) and verified by the full mechanical check and short re-check of the 139-line delta since entry 26's independent delivery review.
+
+## Findings
+- none

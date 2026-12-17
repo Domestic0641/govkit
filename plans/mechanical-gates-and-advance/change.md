@@ -517,3 +517,222 @@ Actions: none
 Proof: `node govkit/bin/govkit.mjs framework gates` prints Gates 0-7 matching the four updated guides and no maintained doc prescribes the retired four named paths.
 Where: a worker
 Profile: medium.planner: authors final owner/maintainer policy and user documentation per AGENTS.md wording rule
+
+# Delivery
+
+## Diff summary
+- `- AGENTS.md: +6 -12`
+- `- govkit/bin/govkit.mjs: +14 -8`
+- `- govkit/bin/lib/action-core.mjs: +46 -19`
+- `- govkit/bin/lib/action.mjs: +81 -47`
+- `- govkit/bin/lib/advance.mjs: +322 -0`
+- `- govkit/bin/lib/ask-composer.mjs: +25 -15`
+- `- govkit/bin/lib/complete-core.mjs: +32 -1`
+- `- govkit/bin/lib/complete.mjs: +113 -34`
+- `- govkit/bin/lib/deliver-core.mjs: +65 -14`
+- `- govkit/bin/lib/deliver.mjs: +29 -24`
+- `- govkit/bin/lib/finding-core.mjs: +23 -13`
+- `- govkit/bin/lib/framework-core.mjs: +32 -0`
+- `- govkit/bin/lib/framework.mjs: +29 -3`
+- `- govkit/bin/lib/gates-config.mjs: +66 -0`
+- `- govkit/bin/lib/gates-core.mjs: +344 -0`
+- `- govkit/bin/lib/hand.mjs: +13 -5`
+- `- govkit/bin/lib/level-core.mjs: +40 -3`
+- `- govkit/bin/lib/level.mjs: +36 -9`
+- `- govkit/bin/lib/place-state.mjs: +13 -5`
+- `- govkit/bin/lib/plan-state.mjs: +28 -9`
+- `- govkit/bin/lib/plan.mjs: +2 -35`
+- `- govkit/bin/lib/record-cmd.mjs: +7 -3`
+- `- govkit/bin/lib/render.mjs: +27 -44`
+- `- govkit/bin/lib/section-hash.mjs: +20 -6`
+- `- govkit/bin/lib/text-size-core.mjs: +1 -1`
+- `- govkit/bin/lib/text-size.mjs: +4 -10`
+- `- govkit/bin/render.mjs: +6 -6`
+- `- govkit/bin/text-limits.mjs: +3 -3`
+- `- govkit/cards/completion.md: +6 -15`
+- `- govkit/cards/delivery-review.md: +3 -5`
+- `- govkit/cards/plan-review.md: +4 -4`
+- `- govkit/cards/planning.md: +77 -165`
+- `- govkit/config/gates.yaml: +109 -0`
+- `- govkit/docs/action-command.md: +47 -40`
+- `- govkit/docs/completion.md: +35 -117`
+- `- govkit/docs/hand-over.md: +24 -17`
+- `- govkit/docs/ratings-policy.md: +52 -84`
+- `- govkit/preamble/findings-route.md: +1 -1`
+- `- govkit/records/change.md: +1 -1`
+- `- govkit/records/items.md: +2 -2`
+- `- govkit/rules/always.md: +3 -8`
+- `- govkit/rules/findings.md: +10 -8`
+- `- govkit/rules/follow-ups.md: +4 -4`
+- `- govkit/rules/ratings.md: +4 -7`
+- `- govkit/start-limits.txt: +6 -7`
+- `- govkit/text-limits.txt: +22 -24`
+- `- tests/govkit-slow/action-corrections.test.mjs: +19 -4`
+- `- tests/govkit-slow/action-intent.test.mjs: +13 -10`
+- `- tests/govkit-slow/complete-merge.test.mjs: +80 -9`
+- `- tests/govkit-slow/deliver.test.mjs: +100 -15`
+- `- tests/govkit-slow/delivery-gates.test.mjs: +45 -3`
+- `- tests/govkit-slow/hand-packets.test.mjs: +3 -1`
+- `- tests/govkit-slow/open.test.mjs: +36 -4`
+- `- tests/govkit/advance.test.mjs: +260 -0`
+- `- tests/govkit/check-route.test.mjs: +49 -7`
+- `- tests/govkit/framework.test.mjs: +43 -5`
+- `- tests/govkit/gates-core.test.mjs: +384 -0`
+- `- tests/govkit/inputs.test.mjs: +31 -0`
+- `- tests/govkit/plan.test.mjs: +16 -0`
+- `- tests/govkit/record.test.mjs: +35 -4`
+- `- tests/govkit/render.test.mjs: +58 -84`
+- `- tests/govkit/section-hash.test.mjs: +247 -1`
+- `- tests/govkit/text-limits.test.mjs: +50 -14`
+
+## What the agent proved
+- task 1: done — task 1: Create declarative govkit/config/gates.yaml, trusted loader gates-config.mjs, and single pure verdict owner gates-core.mjs
+- task 2: done — Split Ratings & models digest from Intent scope digest, bound both across route/approval checks with legacy compatibility, and enforced the ledger-backed post-Gate-0 rating ratchet in level.
+- task 3: done — task 3: Align plan.mjs and ask-composer.mjs on trusted gates.yaml decisions
+- task 4: done — task 4: Added text-limits --check and extended changesBetween to both limit lists
+- task 5: done — task 5: Preserved Not accepted rejection text and wired record-cmd.mjs to trusted gates-config and gates-core
+- task 6: done — task 6: Separated plan-review, delivery-review, and execution recovery round counters through finding-core and action.mjs
+- task 7: done — Cut over reviewer choice, draft selection, and hand-off consumers to gates-core/gates.yaml and proved reviewReadiness and policy-digest invalidation.
+- task 8: done — task 8: Extracted pure publication and completion report formatting from complete.mjs into complete-core.mjs
+- task 9: done — task 9: Wired complete.mjs to consume gates-core Gate 7 verdicts and aligned slow completion tests
+- task 10: done — task 10: Implemented govkit advance orchestrator, trailers, idempotent dispatch, and real-git CLI smoke test
+- task 11: done — Rewrite planning.md as additive-reveal card with render, action, limit lists, and tests
+- task 12: done — task 12: Update review/completion cards, kit rules, preamble, regenerate AGENTS.md last, and keep both limit lists and framework.test.mjs green
+- task 13: done — task 13: Update templates, remove temporary WAYS export, ratchet both limit lists, and align hand-packets
+- task 14: done — task 14: Exposed human-readable govkit framework inspector rendering # Gates from trusted gates.yaml
+- task 15: done — Updated four maintained policy and user guides under govkit/docs/ to align with Gates 0-7, govkit advance, govkit framework, Gate 7 auto-merge vs owner-accept, and Gate 3/6 isolated review + additive-reveal planning.
+- task 1: done — Repair Gate 3 skip and Gate 6 declarative worker diff bounds in gates.yaml and gates-core.mjs (finding 26.4)
+- task 2: done — Repair level-core.mjs comment boundary and remove retired simpleOnBranch import in section-hash.test.mjs (finding 26.3)
+- task 5: done — Align record.test.mjs pins with protected capability-delta floor and additive-reveal Intent View (finding 26.3)
+- task 6: done — Fix per-cycle roundsSince call and open-findings guard ordering in action.mjs (findings 26.2, 26.5)
+- task 7: done — Consume declarative Gate 6 reviewerMode and worker bounds from gates-core.mjs in deliver-core.mjs (finding 26.4)
+- task 9: done — Align complete-merge.test.mjs and open.test.mjs step-name pins with additive-reveal planning.md (finding 26.3)
+- task 10: done — Fix REQ_FILE regex in advance.mjs and develop-plan pin in check-route.test.mjs (findings 26.3, 26.6)
+- task 11: done — Exempt Gate 7 auto-merge simpleEnd in action.mjs, align develop-plan step lookup and render.test.mjs pin (findings 26.1, 26.3)
+- task 15: done — Fix Govkit-Gate trailer syntax and remove retired four-path prescriptions in govkit/docs/action-command.md (finding 26.7)
+- delivery check: passed
+
+## Human acceptance
+1. mechanical-gates-and-advance · A rating follows the facts · Rating before Gate 0 (proof): `# Intent` requires `risk`, `openness`, and `reach` with reasons before Gate 0 approval; queued items need not be rated yet
+2. mechanical-gates-and-advance · A rating follows the facts · The ask at Gate 0 (proof): Gate 0 ask displays ratings with reasons and a 1-line projected gate trace
+3. mechanical-gates-and-advance · A rating follows the facts · Firm ratings from parts affected (proof): `# Plan` firms reach from Parts affected and risk from chosen approach; Gate 2/4 stops show firm ratings
+4. mechanical-gates-and-advance · A rating follows the facts · One-way ratchet on new facts (proof): Post-Gate-0 escalation raises rigor/ratings without invalidating `# Intent` scope hash, records why, and runs newly required gates before continuing (even if diff later shrinks)
+5. mechanical-gates-and-advance · A rating follows the facts · A rating that looks too high (proof): Agent may note a rating looks too high, but gate rigor stays unchanged without owner words
+6. mechanical-gates-and-advance · A rating follows the facts · Cost alone (proof): Cost alone never relaxes a rating or gate
+7. mechanical-gates-and-advance · A rating follows the facts · Rating dimensions validated by project evidence (owner): Completed `plans/` audit (35-plan ledger census + 72-plan diff census) distinguishes measured patterns from policy choices and owner confirms retained dimensions and floors
+8. mechanical-gates-and-advance · A rating follows the facts · The owner overrides a rating or gate (proof): Owner override updates the rating/gate immediately with owner words recorded and does not re-approve already-approved sections
+9. mechanical-gates-and-advance · A rating follows the facts · Rating at the end of Phase 1 (proof): Retired scenario replaced by `Rating before Gate 0`
+10. mechanical-gates-and-advance · A rating follows the facts · The ask about what is wanted (proof): Retired scenario replaced by `The ask at Gate 0`
+11. mechanical-gates-and-advance · A rating follows the facts · At the ask (proof): Retired scenario replaced by `Firm ratings from parts affected`
+12. mechanical-gates-and-advance · A rating follows the facts · Simple work after the yes (proof): Retired scenario replaced by `One-way ratchet on new facts`
+13. mechanical-gates-and-advance · A rating follows the facts · A new fact (proof): Retired scenario replaced by `One-way ratchet on new facts`
+14. mechanical-gates-and-advance · A rating follows the facts · The owner names the simple path (proof): Retired scenario replaced by `The owner overrides a rating or gate`
+15. mechanical-gates-and-advance · A rating follows the facts · The owner sets a rating (proof): Retired scenario replaced by `The owner overrides a rating or gate`
+16. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 0 — Intent (proof): New or scope-hash-changed `# Intent` stops at Gate 0 with 1-line gate projection; unchanged scope hash passes
+17. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 1 — Research (proof): Gate 1 runs inline for bounded checks or dispatches research worker for broad audits/outside sources
+18. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 2 — Design Stop (proof): `Ask:` tradeoffs, unapproved always-ask actions, or middle/high openness stop at Gate 2; otherwise Gate 2 skips
+19. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 3 — Plan Review (proof): Low risk + low openness + localized + no protected surface or declared capability delta returns `none`; otherwise dispatches `isolated` plan review
+20. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 4 — Pre-Build Stop (proof): Stops when Gate 2 was skipped and Gate 3 ran `isolated`, or Gate 3 altered meaning/scope; otherwise auto-proceeds
+21. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 5 — Execution (proof): Blocks build before pre-build gate passes and routes to in-context, worker, or `loop.mjs` by task/file/verification/complexity
+22. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 6 — Delivery Review (proof): Always runs `deliver-check` first; returns `isolated`, `same-context`, or `none` per risk, flags, protected floor, diff thresholds, and affirmative proof + intent fit
+23. mechanical-gates-and-advance · The ratings decide which steps are done · Gate 7 — Completion (proof): Returns `owner-accept` when risk or reach is middle or high, manual scenarios exist, or waivers/limit raises exist; otherwise `auto-merge` with affirmative proof
+24. mechanical-gates-and-advance · The ratings decide which steps are done · Mechanical floors cannot be bypassed (proof): Touching `capabilities/` (including declared capability deltas), `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeding diff thresholds forces `isolated` at Gates 3 and 6 regardless of low self-ratings
+25. mechanical-gates-and-advance · The ratings decide which steps are done · Declarative gate config and human inspection (proof): Gate rules, floors, thresholds, and required sections live in schema-validated `govkit/config/gates.yaml` (not hardcoded in JS), and `govkit framework` (full or slice: gates, cards, rules, records, profiles) prints them readably
+26. mechanical-gates-and-advance · The ratings decide which steps are done · Simple work (proof): Retired named-path scenario replaced by Gates 0–7
+27. mechanical-gates-and-advance · The ratings decide which steps are done · Simple work small enough to do in place (proof): Retired named-path scenario replaced by Gates 0–7
+28. mechanical-gates-and-advance · The ratings decide which steps are done · Work in place turns out larger (proof): Retired named-path scenario replaced by `One-way ratchet on new facts` and Gate 6 thresholds
+29. mechanical-gates-and-advance · The ratings decide which steps are done · The kit checks what was done in place (proof): Retired named-path scenario replaced by Gate 6 `deliver-check`
+30. mechanical-gates-and-advance · The ratings decide which steps are done · A plan of simple work outside its item (proof): Retired named-path scenario replaced by Gate 0 hash invalidation and intent-fit check
+31. mechanical-gates-and-advance · The ratings decide which steps are done · Other work (proof): Retired named-path scenario replaced by Gates 0–7
+32. mechanical-gates-and-advance · The ratings decide which steps are done · A plan with a design choice (proof): Retired named-path scenario replaced by `Gate 2 — Design Stop`
+33. mechanical-gates-and-advance · The ratings decide which steps are done · A plan with no design choice (proof): Retired named-path scenario replaced by `Gate 4 — Pre-Build Stop`
+34. mechanical-gates-and-advance · The ratings decide which steps are done · An item on every path (proof): Retired named-path scenario replaced by `Gate 0 — Intent`
+35. mechanical-gates-and-advance · The ratings decide which steps are done · Nothing is built before a yes (proof): Retired named-path scenario replaced by `Gate 5 — Execution`
+36. mechanical-gates-and-advance · The ratings decide which steps are done · Research beyond the repository (proof): Retired named-path scenario replaced by `Gate 1 — Research`
+37. mechanical-gates-and-advance · The ratings decide which steps are done · A rating changes the path (proof): Retired named-path scenario replaced by `One-way ratchet on new facts`
+38. mechanical-gates-and-advance · Every path leaves the same trace · Compact gate trailers (proof): `govkit advance` writes parseable `Govkit-Gate:` commit trailers instead of per-gate prose templates
+39. mechanical-gates-and-advance · Every path leaves the same trace · A gate that is skipped (proof): `none`/`skip` gates are auto-skipped with no empty record section written
+40. mechanical-gates-and-advance · Every path leaves the same trace · What a record must hold (proof): `govkit advance` validates only sections due for the current gate and `change.md` state
+41. mechanical-gates-and-advance · Every path leaves the same trace · A worker dispatched by a gate (proof): Workers/reviewers dispatched by gates start through the kit, carry role names, and record cost
+42. mechanical-gates-and-advance · Every path leaves the same trace · The record of simple work (proof): Retired named-path scenario replaced by `Compact gate trailers`
+43. mechanical-gates-and-advance · Every path leaves the same trace · The record of work done in place (proof): Retired named-path scenario replaced by `Compact gate trailers`
+44. mechanical-gates-and-advance · Every path leaves the same trace · A step that is not due (proof): Retired named-path scenario replaced by `A gate that is skipped`
+45. mechanical-gates-and-advance · Every path leaves the same trace · A worker on the simple path (proof): Retired named-path scenario replaced by `A worker dispatched by a gate`
+46. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Intent View before Gate 0 approval (proof): `start planning` before Gate 0 prints only Intent instructions and `govkit advance`
+47. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Approving a sequence of items (proof): Approving a sequence records lightweight wanted items + dependencies and creates `change.md` for the starting item
+48. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Expanded View after Gate 0 approval (proof): Post-Gate-0 planning unlocks Plan/execution-prep instructions with Intent as locked-by-default reference (delta block in same session, full once in fresh session)
+49. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Single transition command (proof): `govkit advance <name>` validates, commits, evaluates Gates 0–7, auto-skips, dispatches idempotently, and prints a 1-line gate trace
+50. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Revising Intent after Gate 0 (proof): Editing `# Intent` scope after Gate 0 invalidates Gate 0 on next `govkit advance` and triggers targeted re-approval
+51. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Findings stop work (proof): Open findings surface resolution on `govkit advance` and all compatibility adapters before approval or build gates pass
+52. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Phase 1 runs on every path (proof): Retired scenario replaced by `Intent View before Gate 0 approval`
+53. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Phase 2 is shaped by the path (proof): Retired scenario replaced by `Expanded View after Gate 0 approval`
+54. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Revising an item during Phase 2 (proof): Retired scenario replaced by `Revising Intent after Gate 0`
+55. mechanical-gates-and-advance · Planning runs in two code-rendered phases · Findings step only on re-entry (proof): Retired scenario replaced by `Findings stop work`
+56. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · The owner accepts (proof): Gate 7 `owner-accept` merges only after owner yes and passing project check on merged code
+57. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · A change is withdrawn (): no row in the plan
+58. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · Gate 7 auto-merge (proof): Eligible low-risk, low-reach, proof-only change merges on Gate 0 approval, applies approved requirement deltas, and prints diff + proof report + cost
+59. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · Auto-merge blocked by finding (proof): Open finding blocks Gate 7 auto-merge and stops to ask the owner
+60. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · Simple work is finished (proof): Retired named-path scenario replaced by `Gate 7 auto-merge`
+61. mechanical-gates-and-advance · A change reaches the default branch only on the owner's yes · Simple work with a finding left (proof): Retired named-path scenario replaced by `Auto-merge blocked by finding`
+62. mechanical-gates-and-advance · The owner accepts what they can observe · The owner is asked to accept (proof): Gate 7 `owner-accept` ask lists delivered work, proof-shown scenarios, and owner-observed scenarios with how to check
+63. mechanical-gates-and-advance · The owner accepts what they can observe · A scenario shown by a proof (): no row in the plan
+64. mechanical-gates-and-advance · The owner accepts what they can observe · A scenario the owner checks (): no row in the plan
+65. mechanical-gates-and-advance · The owner accepts what they can observe · Ticked tasks (proof): Ticked tasks still stop for Gate 7 `owner-accept` when required
+66. mechanical-gates-and-advance · The owner accepts what they can observe · Proof-only change at Gate 7 auto-merge (proof): Gate 6 verifies affirmative current proof for every scenario and intent fit before Gate 7 auto-merges and prints diff + proof report
+67. mechanical-gates-and-advance · The owner accepts what they can observe · Part of a change is not accepted (): no row in the plan
+68. mechanical-gates-and-advance · The owner accepts what they can observe · Simple work that changes a requirement (proof): Retired named-path scenario replaced by `Gate 7 auto-merge`
+69. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · Auto-merged low-risk change (proof): Owner is asked once at Gate 0 and shown diff + proof report after Gate 7 auto-merge
+70. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · Change with design or pre-build stop and acceptance (proof): Owner stops only at due gates (at most 3 on happy path since Gates 2 and 4 are mutually exclusive)
+71. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · What is wanted is worked out in conversation (proof): Planning may converse before Gate 0 and approves once at Gate 0
+72. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · Several things to ask in one action (proof): Multiple owner questions at one gate are grouped into one stop with recommendations
+73. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · A question the agent can settle (): no row in the plan
+74. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · A question only the owner can answer (): no row in the plan
+75. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · Simple work (proof): Retired named-path scenario replaced by `Auto-merged low-risk change`
+76. mechanical-gates-and-advance · The owner is stopped only to approve what is wanted, to approve the plan and to accept the change · A change with nothing unusual (proof): Retired named-path scenario replaced by `Change with design or pre-build stop and acceptance`
+77. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Gate 3 plan review (proof): Gate 3 `isolated` dispatches isolated plan reviewer and records review before execution
+78. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Gate 6 delivery review (proof): `deliver-check` runs first, then required `same-context` or `isolated` review before Gate 7
+79. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Gate 3 returns none (proof): Gate 3 `none` skips plan review; Gate 6 checks delivery against `change.md`
+80. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Gate 6 returns none (proof): Small (`<=50`L, `<=2`F), low-risk, non-protected in-context edit records `deliver-check` + affirmative proof + intent fit before Gate 7 without starting a separate reviewer
+81. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · A correction after a review (): no row in the plan
+82. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · A correction that replaces most of the plan (): no row in the plan
+83. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · A correction that changes most of the delivery (): no row in the plan
+84. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · A plan is written (proof): Retired scenario replaced by `Gate 3 plan review`
+85. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · A delivery is made (proof): Retired scenario replaced by `Gate 6 delivery review`
+86. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Tasks on the simple path (proof): Retired scenario replaced by `Gate 3 returns none` / `Gate 6 delivery review`
+87. mechanical-gates-and-advance · Everything written is checked at least once, and the ledger attests to it · Work done in place (proof): Retired scenario replaced by `Gate 6 returns none`
+88. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · The mechanical check (): no row in the plan
+89. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A proof that fails (): no row in the plan
+90. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A proof or a check that runs long (): no row in the plan
+91. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · One check at a time (): no row in the plan
+92. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A worker's account of a proof (): no row in the plan
+93. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A correction is checked again (): no row in the plan
+94. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · The project's check runs once (): no row in the plan
+95. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · Who reviews the delivery (proof): Gate 6 runs `deliver-check` first and selects `isolated`, `same-context`, or `none` per risk, flags, protected floor, diff thresholds, and affirmative proof + intent fit
+96. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A reviewed delivery is corrected (): no row in the plan
+97. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · What the review judges (): no row in the plan
+98. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · The owner overrides who reviews (): no row in the plan
+99. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · All failures remain visible (): no row in the plan
+100. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · A proof states an expected result (): no row in the plan
+101. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · Review overlaps a check (): no row in the plan
+102. mechanical-gates-and-advance · The delivery passes only after mechanical checks and review against the plan · Trustworthy cumulative checks (): no row in the plan
+103. mechanical-gates-and-advance · After two rounds of findings the owner is asked · A third round (): no row in the plan
+104. mechanical-gates-and-advance · After two rounds of findings the owner is asked · Every unsupervised retry counts (proof): Plan-review, delivery-review, and execution recovery rounds are each counted separately from the owner's last answer at a stop (`STOP_AT = 2` per cycle)
+105. mechanical-gates-and-advance · After two rounds of findings the owner is asked · The owner answers (): no row in the plan
+106. mechanical-gates-and-advance · After two rounds of findings the owner is asked · Owner words recorded for another reason (): no row in the plan
+107. mechanical-gates-and-advance · After two rounds of findings the owner is asked · No separate counter (): no row in the plan
+108. mechanical-gates-and-advance · After two rounds of findings the owner is asked · Consecutive execution retries (): no row in the plan
+109. mechanical-gates-and-advance · After two rounds of findings the owner is asked · Progress survives an answer (): no row in the plan
+
+## Follow-ups raised
+- unify-the-in-context-vs-fresh-worker-exe-20261217 (open): Unify the in-context vs fresh-worker execution rule in one place (gates.yaml Gate 5) and use it consistently
+- show-concise-highlights-instead-of-line-20261217 (open): Show concise highlights instead of line-by-line diffs in revisedShown and format scenario rows readably
+- require-necessity-before-escalating-a-fi-20261217 (taken): Require necessity before escalating a finding into separate work
+- make-owner-ask-stops-more-compact-collap-20261217 (open): Make owner-ask stops more compact: collapse ratings/risks, summarize non-increasing kit-text size, and tighten choice block
+- exclude-non-protected-plan-metadata-part-20261217 (open): Exclude non-protected plan metadata (Parts affected, Kit text proof, Research relied on) from plan.meaning hash so task-only corrections do not trigger extra plan reviews
+- dispatch-delivery-review-remediation-as-20261217 (open): Dispatch delivery-review remediation as one combined worker unit instead of reopening individual tasks
+- count-review-failure-rounds-separately-f-20261217 (taken): Count review-failure rounds separately from execution replanning rounds
+- close-non-filed-partly-done-blocked-loop-20261217 (open): Close non-filed/partly-done/blocked loop worker sessions and prior blocked loop terminals automatically
+- calibrate-task-readiness-on-accepted-del-20261217 (taken): Calibrate task readiness on accepted delivery cost
+
+## What acceptance does
+- Merge change/mechanical-gates-and-advance into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
