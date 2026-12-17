@@ -29,5 +29,5 @@ Whether the command already holds the ask text at every stop
 - for: owner-approvals
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: single-change-artifact (the owner said: Okay, that's approved.)
