@@ -30,6 +30,7 @@ Classify the owner's request before writing. With no direction, write nothing. O
 
 All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. The first ask names the path. Build nothing before the yes that path requires:
 
+- **Direct change (owner override):** when the owner explicitly directs a direct change, edit and commit directly on the current branch with no item, plan, worktree, or delivery check. Still ask before any action on the always-ask list, and run only the focused checks the owner asks for.
 - **Done in place:** approved wording or setting edit on the safe list, no requirement change. Intake edits only after the kit marks it in place.
 - **Simple:** approve the item, then its planner plans, builds through a worker, checks and closes without another ask. The owner may name this path for the scope they specify; record their words with the ratings.
 - **Beyond simple with a choice:** approve the plan, then review it.
