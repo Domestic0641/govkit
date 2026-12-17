@@ -20,7 +20,8 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 - `govkit/bin/govkit.mjs`: forward `--owner` to `hand(ctx, ...)` for single-hand scoped exceptions · used by: CLI
 - `govkit/bin/lib/launch.mjs`: add identity-bound terminal confirmation helper (`confirmWorkerStopped`) using `refOwner` for `pid:` refs and terminal `workerState`/`sessionOpen` for Paseo refs · used by: `hand.mjs`, `loop-host.mjs`, `action.mjs`
 - `govkit/bin/lib/hand.mjs`: enforce `strong-executor` ceiling and verified scoped owner exception (committed approval ledger entry matching task + resolved tuple, or single-hand `--owner`) before `startWorker`; update `handStop` and `endWorkers` to confirm terminal state or record unresolved worker state (hand ID + ref) · used by: `action.mjs`, `loop.mjs`, `govkit.mjs`
-- `govkit/bin/lib/plan.mjs`: update `atomicTaskProblems` for `executor`/`strong-executor`, require a stated reason on `Profile: strong-executor`, add a separate non-blocking `warnings` channel for >4 `Write:` files or >5 steps, and extend `planShown`/`reviewedShown` with worker mix and proposed exceptions · used by: `action.mjs`, `record-cmd.mjs`, `loop.mjs`
+- `govkit/bin/lib/plan.mjs`: update `atomicTaskProblems` for `executor`/`strong-executor`, require a stated reason on `Profile: strong-executor`, add a separate non-blocking `warnings` channel for >4 `Write:` files or >5 steps, and extend `planShown`/`reviewedShown` with worker mix and proposed exceptions · used by: `plan-state.mjs`, `action.mjs`, `record-cmd.mjs`, `loop.mjs`
+- `govkit/bin/lib/plan-state.mjs`: pass resolved slot metadata into `planShown`/`revisedShown` in `fillApproval` so committed `approval` entries record the exact resolved `(provider, model, effort)` tuples for approved exceptions · used by: `action.mjs`
 - `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan review-trigger warnings from `plan.mjs` without treating them as refusals · used by: `govkit.mjs`
 - `govkit/bin/lib/action.mjs`: surface non-blocking plan warnings; update `loopCommand` `stop`/`start` to fence new starts when a worker is active or unresolved and confirm/report active worker stop · used by: `govkit.mjs`
 - `govkit/bin/lib/loop-core.mjs`: stop for re-slicing on unchanged no-return assignment while preserving retries for transient launcher/provider errors; preserve unresolved-worker fence state · used by: `loop.mjs`, `action.mjs`
@@ -39,7 +40,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 |---|---|---|
 | Worker profiles | `profiles.mjs`, `models-core.mjs`, `model-roles.yaml` | `WORKERS` becomes `['executor', 'strong-executor']`, `FIXED.worker` stays `'executor'`, `escalateProfile` maps `'executor' -> 'strong-executor'`, legacy `'cheap-executor'` + `'executor'` config maps to `'executor'` + `'strong-executor'` without collision |
 | Launch ceiling | `models-core.mjs`, `hand.mjs`, `govkit.mjs` | Default-deny `exceedsWorkerCeiling` allows only `executor` or `strong-executor` `(provider, model)` at or below configured effort; `hand.mjs` verifies committed owner approval covering that exact task + resolved tuple (or single-hand `--owner` forwarded by `govkit.mjs`) before `startWorker` |
-| Plan check & ask | `plan.mjs`, `record-cmd.mjs`, `action.mjs` | `Profile: strong-executor` without reason refused; >4 `Write:` files or >5 steps emits non-blocking warning via separate channel; `planShown`/`reviewedShown` in `plan.mjs` prints worker mix and proposed exceptions |
+| Plan check & ask | `plan.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `action.mjs` | `Profile: strong-executor` without reason refused; >4 `Write:` files or >5 steps emits non-blocking warning via separate channel; `planShown`/`reviewedShown` in `plan.mjs` (and `fillApproval` in `plan-state.mjs`) prints and records worker mix and proposed exceptions with resolved `(provider, model, effort)` |
 | Loop no-return | `loop-core.mjs`, `loop.mjs` | Unchanged no-return worker failure stops loop for re-slicing; transient launcher/provider errors still retry |
 | Cancellation | `launch.mjs`, `hand.mjs`, `loop-host.mjs`, `action.mjs` | `loop stop` and `hand stop` fence new starts, signal active workers, confirm identity-bound terminal state (`refOwner` / terminal `workerState`/`sessionOpen`), or record/report unresolved worker (hand ID + ref) |
 | Kit text & docs | `cards/planning.md`, `cards/plan-review.md`, `rules/ratings.md`, `records/plan.md`, `text-limits.txt`, `AGENTS.md` | Tighten wording for `executor` default, `strong-executor` justification, bounded slicing across all three paths, and plan-review challenge with zero byte-limit growth |
@@ -55,7 +56,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 | `govkit/cards/plan-review.md` | remove | 2. review `check-tasks` · Check the tasks against the meaning, and that Parts affected lists every part the work touches. | `cards/plan-review.md` (Procedure) | Expanded to include worker profile and task-size review challenge |
 | `govkit/cards/plan-review.md` | add | 2. review `check-tasks` · Check tasks against meaning, Parts affected, unjustified `strong-executor`/exceptions, and unbounded tasks. | `cards/plan-review.md` (Procedure) | Directs plan review to challenge unjustified stronger workers and unbounded tasks |
 | `govkit/cards/planning.md` | remove | 16. act `write-simple-tasks` · Write the tasks in the plan draft, as the template asks. | `cards/planning.md` (Procedure) | Expanded to direct design judgment before slicing on the simple path |
-| `govkit/cards/planning.md` | add | 16. act `write-simple-tasks` · Settle design judgment, then write bounded tasks for total delivery cost. | `cards/planning.md` (Procedure) | Aligns simple path with design-before-slicing and bounded reads |
+| `govkit/cards/planning.md` | add | 16. act `write-simple-tasks` · Settle design, then write bounded tasks for low cost. | `cards/planning.md` (Procedure) | Aligns simple path with design-before-slicing and bounded reads at zero limit growth |
 | `govkit/cards/planning.md` | remove | 19. act `write-tasks` · In the worktree, write the plan's Tests and Documentation sections, then the tasks, as the template asks. | `cards/planning.md` (Procedure) | Expanded to direct design judgment before slicing on the ask-first path |
 | `govkit/cards/planning.md` | add | 19. act `write-tasks` · Settle design judgment, then write Tests, Documentation, and bounded tasks for total delivery cost. | `cards/planning.md` (Procedure) | Aligns ask-first path with design-before-slicing and bounded reads |
 | `govkit/cards/planning.md` | remove | 20. act `write-tasks-for-review` · In the plan draft, write the plan's Tests and Documentation sections, then the tasks, as the template asks. | `cards/planning.md` (Procedure) | Expanded to direct design judgment before slicing on the review-first path |
@@ -125,17 +126,17 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 ### Tests
 - `executor`/`strong-executor` profile defaults and legacy `cheap-executor` (including two-tier `cheap-executor` + `executor`) config mapping · regression could break existing host/project configs or silently overwrite `executor` with the stronger model · fast in-process unit test in `tests/govkit/models.test.mjs` · Task 1
 - Default-deny launch-time `strong-executor` ceiling refusal (unrecognized/stronger model or strictly higher effort, overrides, retries, fallbacks) and verified non-transferable scoped exceptions (committed approval ledger entry or `--owner`) · regression could allow unapproved spend or post-approval task edits to bypass approval · fast in-process test with fake launcher in `tests/govkit/launch.test.mjs` · Task 2
-- `Profile: strong-executor` reason requirement, non-blocking >4 `Write:` / >5 steps review-trigger warning, and `planShown`/`reviewedShown` worker mix/exception summary · regression could hide expensive worker choices or block plans on warnings · fast in-process test in `tests/govkit/plan.test.mjs` · Task 3
-- Loop stop on unchanged no-return assignment vs retry on transient launcher/provider error · regression could loop unchanged failed assignments or stop on transient blips · fast in-process test in `tests/govkit/loop.test.mjs` · Task 4
-- Cancellation fencing, identity-bound terminal confirmation, and unresolved-worker reporting (hand ID + ref) on `loop stop`, `hand stop`, and `hand end` · regression could report a live worker as stopped or allow a second worker to start · focused tests in `tests/govkit/loop.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, and `tests/govkit-slow/hand-end.test.mjs` · Task 6
-- Existing fast and slow-lane tests that reference `cheap-executor` or `escalateProfile` · regression from removing `cheap-executor` from `SLOTS` · focused updates in `tests/govkit/{provider,hold,loop-cli,loop-integration,render}.test.mjs` and `tests/govkit-slow/{loop-hand,hand-rereview,hand-packets,deliver,action-corrections,open}.test.mjs` · Tasks 8, 9, and 10
+- `Profile: strong-executor` reason requirement, non-blocking >4 `Write:` / >5 steps review-trigger warning, and `planShown`/`reviewedShown` worker mix/exception summary · regression could hide expensive worker choices or block plans on warnings · fast in-process test in `tests/govkit/plan.test.mjs` · Task 4
+- Loop stop on unchanged no-return assignment vs retry on transient launcher/provider error · regression could loop unchanged failed assignments or stop on transient blips · fast in-process test in `tests/govkit/loop.test.mjs` · Task 5
+- Cancellation fencing, identity-bound terminal confirmation, and unresolved-worker reporting (hand ID + ref) on `loop stop`, `hand stop`, and `hand end` · regression could report a live worker as stopped or allow a second worker to start · focused tests in `tests/govkit/loop.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, and `tests/govkit-slow/hand-end.test.mjs` · Task 7
+- Existing fast and slow-lane tests that reference `cheap-executor` or `escalateProfile` · regression from removing `cheap-executor` from `SLOTS` · focused updates in `tests/govkit/{provider,hold,loop-cli,loop-integration,render}.test.mjs` and `tests/govkit-slow/{open,loop-hand,hand-rereview,hand-packets,deliver,action-corrections}.test.mjs` · Tasks 4, 9, 10, and 11
 
 ### Documentation
-- `govkit/cards/planning.md` · planner sessions · policy/workflow context · direct planners to settle design judgment before slicing for total delivery cost and bounded reads across all three task-writing paths · Task 7
-- `govkit/cards/plan-review.md` · plan reviewers · policy/workflow context · direct plan review to challenge unjustified `strong-executor`/exceptions and unbounded tasks · Task 7
-- `govkit/rules/ratings.md` · planners and reviewers · policy/workflow context · state `executor` as default and `strong-executor` only with a stated reason · Task 7
-- `govkit/records/plan.md` · planners · policy/workflow context · update `Profile:` template instruction from `cheap-executor` to `strong-executor` · Task 7
-- `AGENTS.md` · agents working in this repo · policy/workflow context · update worker delegation line from `cheap-executor`/`executor` to `executor`/`strong-executor` · Task 7
+- `govkit/cards/planning.md` · planner sessions · policy/workflow context · direct planners to settle design judgment before slicing for total delivery cost and bounded reads across all three task-writing paths · Task 8
+- `govkit/cards/plan-review.md` · plan reviewers · policy/workflow context · direct plan review to challenge unjustified `strong-executor`/exceptions and unbounded tasks · Task 8
+- `govkit/rules/ratings.md` · planners and reviewers · policy/workflow context · state `executor` as default and `strong-executor` only with a stated reason · Task 8
+- `govkit/records/plan.md` · planners · policy/workflow context · update `Profile:` template instruction from `cheap-executor` to `strong-executor` · Task 8
+- `AGENTS.md` · agents working in this repo · policy/workflow context · update worker delegation line from `cheap-executor`/`executor` to `executor`/`strong-executor` · Task 9
 
 ### 1. Rename worker profiles to executor and strong-executor with legacy compatibility
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
@@ -165,102 +166,113 @@ Where: a worker
 
 ### 3. Add plan check rules, non-blocking oversized-task warning, and plan-ask worker mix summary
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
-Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/plan.test.mjs`
+Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`
 Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`, `capabilities/model-selection.md`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/lib/plan.mjs`: update `atomicTaskProblems` for `executor`/`strong-executor`, refuse `Profile: strong-executor` without a stated reason, add a separate non-blocking `warnings` channel for tasks with >4 `Write:` files or >5 steps, and extend `planShown`/`reviewedShown` to print `executor`/`strong-executor` counts, reasons, and proposed exceptions above `strong-executor`.
-- 3.2 `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan warnings from `plan.mjs` on submit without treating them as refusals.
-- 3.3 `govkit/bin/lib/action.mjs`: surface non-blocking plan warnings on route check without treating them as refusals.
-- 3.4 `tests/govkit/plan.test.mjs`: add tests proving `Profile: strong-executor` without reason is refused, >4 `Write:` / >5 steps emits a non-blocking warning, and `planShown`/`reviewedShown` prints the worker mix and proposed exceptions.
+- 3.1 `govkit/bin/lib/plan.mjs`: update `atomicTaskProblems` for `executor`/`strong-executor`, refuse `Profile: strong-executor` without a stated reason, add a separate non-blocking `warnings` channel for tasks with >4 `Write:` files or >5 steps, and extend `planShown`/`reviewedShown` to print `executor`/`strong-executor` counts, reasons, and proposed exceptions above `strong-executor` with resolved `(provider, model, effort)`.
+- 3.2 `govkit/bin/lib/plan-state.mjs`: pass resolved slot metadata into `planShown`/`revisedShown` in `fillApproval` so committed `approval` entries record the resolved `(provider, model, effort)` tuples for approved exceptions.
+- 3.3 `govkit/bin/lib/record-cmd.mjs`: print non-blocking plan warnings from `plan.mjs` on submit without treating them as refusals.
+- 3.4 `govkit/bin/lib/action.mjs`: surface non-blocking plan warnings on route check without treating them as refusals.
 Proof: `node --test tests/govkit/plan.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 4. Stop loop on unchanged no-return assignment while preserving transient retries
+### 4. Add plan-check/plan-ask tests and update open.test.mjs for profile rename
+Realizes: Worker launches enforce the approved ceiling and scoped exceptions
+Write: `tests/govkit/plan.test.mjs`, `tests/govkit-slow/open.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`
+Verify: command
+Actions: none
+- 4.1 `tests/govkit/plan.test.mjs`: add tests proving `Profile: strong-executor` without reason is refused, >4 `Write:` / >5 steps emits a non-blocking warning, and `planShown`/`reviewedShown`/`fillApproval` prints and records the worker mix and proposed exceptions with resolved `(provider, model, effort)`.
+- 4.2 `tests/govkit-slow/open.test.mjs`: update `Profile: cheap-executor` on line 572 to `executor` so `plan written --check` passes after `cheap-executor` is removed from `SLOTS`.
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 5. Stop loop on unchanged no-return assignment while preserving transient retries
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
 Write: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/models-core.mjs`, `capabilities/model-selection.md`
 Verify: command
 Actions: none
-- 4.1 `govkit/bin/lib/loop-core.mjs`: update `decideAttempt` / `validate` so a worker ending without a usable result on an unchanged assignment stops the loop for re-slicing rather than retrying unchanged, while transient launcher/provider errors still retry.
-- 4.2 `govkit/bin/lib/loop.mjs`: update worker profile list to `['executor', 'strong-executor']` and pass transient vs no-return classification into `decideAttempt`.
-- 4.3 `tests/govkit/loop.test.mjs`: add tests proving an unchanged no-return assignment stops the loop for re-slicing and a transient launcher/provider error still retries.
+- 5.1 `govkit/bin/lib/loop-core.mjs`: update `decideAttempt` / `validate` so a worker ending without a usable result on an unchanged assignment stops the loop for re-slicing rather than retrying unchanged, while transient launcher/provider errors still retry.
+- 5.2 `govkit/bin/lib/loop.mjs`: update worker profile list to `['executor', 'strong-executor']` and pass transient vs no-return classification into `decideAttempt`.
+- 5.3 `tests/govkit/loop.test.mjs`: add tests proving an unchanged no-return assignment stops the loop for re-slicing and a transient launcher/provider error still retries.
 Proof: `node --test tests/govkit/loop.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 5. Enforce cancellation fencing, terminal worker confirmation, and unresolved reporting
+### 6. Enforce cancellation fencing, terminal worker confirmation, and unresolved reporting
 Realizes: Cancellation accounts for active workers
 Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/action.mjs`
 Read: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `capabilities/sessions.md`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/launch.mjs`: add `confirmWorkerStopped(l, ref)` checking `refOwner(ref) === 'gone'` for `pid:` refs and terminal `workerState`/`sessionOpen` (`gone`/`closed`/`archived`/`failed`) for Paseo refs, never treating an interrupt receipt, `unknown`, or lone `idle` sample as confirmed stop.
-- 5.2 `govkit/bin/lib/hand.mjs`: update `handStop` and `endWorkers` to confirm terminal state via `confirmWorkerStopped`; if unconfirmed, record/report the worker as unresolved (naming hand ID and session/process reference) and preserve the fence against new starts.
-- 5.3 `govkit/bin/lib/loop-host.mjs`: coordinate `stopLoopHost` with active/launching worker stop and confirmation so `loop stop` does not report stopped while a worker is unresolved.
-- 5.4 `govkit/bin/lib/action.mjs`: update `loopCommand` `stop` and `start` to fence new starts when an active or unresolved worker exists and report any unresolved worker with its hand ID and reference.
+- 6.1 `govkit/bin/lib/launch.mjs`: add `confirmWorkerStopped(l, ref)` checking `refOwner(ref) === 'gone'` for `pid:` refs and terminal `workerState`/`sessionOpen` (`gone`/`closed`/`archived`/`failed`) for Paseo refs, never treating an interrupt receipt, `unknown`, or lone `idle` sample as confirmed stop.
+- 6.2 `govkit/bin/lib/hand.mjs`: update `handStop` and `endWorkers` to confirm terminal state via `confirmWorkerStopped`; if unconfirmed, record/report the worker as unresolved (naming hand ID and session/process reference) and preserve the fence against new starts.
+- 6.3 `govkit/bin/lib/loop-host.mjs`: coordinate `stopLoopHost` with active/launching worker stop and confirmation so `loop stop` does not report stopped while a worker is unresolved.
+- 6.4 `govkit/bin/lib/action.mjs`: update `loopCommand` `stop` and `start` to fence new starts when an active or unresolved worker exists and report any unresolved worker with its hand ID and reference.
 Proof: `node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 6. Add cancellation verification and unresolved-worker tests
+### 7. Add cancellation verification and unresolved-worker tests
 Realizes: Cancellation accounts for active workers
 Write: `tests/govkit/loop.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/action.mjs`
 Verify: command
 Actions: none
-- 6.1 `tests/govkit/loop.test.mjs`: add tests proving `loop stop` fences new starts, confirms terminal worker exit before reporting stopped, and reports unresolved (with hand ID and ref) when confirmation fails.
-- 6.2 `tests/govkit-slow/hand-return.test.mjs`: add tests proving `hand stop` records stopped only after terminal confirmation and reports unresolved (with hand ID and ref) when the worker may still be running.
-- 6.3 `tests/govkit-slow/hand-end.test.mjs`: verify `hand end` respects terminal confirmation and preserves unresolved state when a worker cannot be confirmed stopped.
+- 7.1 `tests/govkit/loop.test.mjs`: add tests proving `loop stop` fences new starts, confirms terminal worker exit before reporting stopped, and reports unresolved (with hand ID and ref) when confirmation fails.
+- 7.2 `tests/govkit-slow/hand-return.test.mjs`: add tests proving `hand stop` records stopped only after terminal confirmation and reports unresolved (with hand ID and ref) when the worker may still be running.
+- 7.3 `tests/govkit-slow/hand-end.test.mjs`: verify `hand end` respects terminal confirmation and preserves unresolved state when a worker cannot be confirmed stopped.
 Proof: `node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-end.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 7. Tighten planning, plan-review, ratings, and plan-template kit text with zero limit growth
+### 8. Tighten planning, plan-review, ratings, and plan-template kit text with zero limit growth
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
 Write: `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`
 Read: `govkit/docs/placement.md`, `capabilities/model-selection.md`, `govkit/text-limits.txt`
 Verify: structural
 Actions: none
-- 7.1 `govkit/rules/ratings.md`: replace the cheap-executor sentence with the `executor` default and `strong-executor` stated-reason rule.
-- 7.2 `govkit/cards/plan-review.md`: tighten `Purpose` and `check-tasks` to direct plan review to challenge unjustified `strong-executor`/exceptions and unbounded tasks.
-- 7.3 `govkit/cards/planning.md`: tighten `write-simple-tasks` (Step 16), `write-tasks` (Step 19), and `write-tasks-for-review` (Step 20) to direct planners to settle design judgment before slicing for total delivery cost and bounded reads.
-- 7.4 `govkit/records/plan.md`: update `Profile:` template instruction from `cheap-executor` to `strong-executor`.
+- 8.1 `govkit/rules/ratings.md`: replace the cheap-executor sentence with the `executor` default and `strong-executor` stated-reason rule.
+- 8.2 `govkit/cards/plan-review.md`: tighten `Purpose` and `check-tasks` to direct plan review to challenge unjustified `strong-executor`/exceptions and unbounded tasks.
+- 8.3 `govkit/cards/planning.md`: tighten `write-simple-tasks` (Step 16), `write-tasks` (Step 19), and `write-tasks-for-review` (Step 20) to direct planners to settle design judgment before slicing for total delivery cost and bounded reads.
+- 8.4 `govkit/records/plan.md`: update `Profile:` template instruction from `cheap-executor` to `strong-executor`.
 Proof: `node govkit/bin/text-limits.mjs --check` exits 0 with zero limit growth across all four files.
 Where: a worker
 
-### 8. Update text-limits, AGENTS.md, and fast tests for executor/strong-executor profile rename
+### 9. Update text-limits, AGENTS.md, and fast tests for executor/strong-executor profile rename
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
 Write: `govkit/text-limits.txt`, `AGENTS.md`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`
 Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`
 Verify: command
 Actions: none
-- 8.1 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` after Task 7's cuts so limits match exact byte counts with zero growth.
-- 8.2 `AGENTS.md`: update the worker delegation line from `cheap-executor`/`executor` to `executor`/`strong-executor`.
-- 8.3 `tests/govkit/provider.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
-- 8.4 `tests/govkit/hold.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
+- 9.1 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` after Task 8's cuts so limits match exact byte counts with zero growth.
+- 9.2 `AGENTS.md`: update the worker delegation line from `cheap-executor`/`executor` to `executor`/`strong-executor`.
+- 9.3 `tests/govkit/provider.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
+- 9.4 `tests/govkit/hold.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
 Proof: `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 9. Update remaining fast and slow-lane loop/hand tests for profile rename
+### 10. Update remaining fast and slow-lane loop/hand tests for profile rename
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
 Write: `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
 Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`
 Verify: command
 Actions: none
-- 9.1 `tests/govkit/loop-cli.test.mjs`: update `cheap-executor` profile fixtures and assertions to `executor`/`strong-executor`.
-- 9.2 `tests/govkit/loop-integration.test.mjs`: update `cheap-executor` profile fixtures and assertions to `executor`/`strong-executor`.
-- 9.3 `tests/govkit/render.test.mjs`: update rendered kit-text/profile assertions to `executor`/`strong-executor`.
-- 9.4 `tests/govkit-slow/loop-hand.test.mjs`: update `cheap-executor` / `escalateProfile` fixtures and assertions to `executor`/`strong-executor`.
+- 10.1 `tests/govkit/loop-cli.test.mjs`: update `cheap-executor` profile fixtures and assertions to `executor`/`strong-executor`.
+- 10.2 `tests/govkit/loop-integration.test.mjs`: update `cheap-executor` profile fixtures and assertions to `executor`/`strong-executor`.
+- 10.3 `tests/govkit/render.test.mjs`: update rendered kit-text/profile assertions to `executor`/`strong-executor`.
+- 10.4 `tests/govkit-slow/loop-hand.test.mjs`: update `cheap-executor` / `escalateProfile` fixtures and assertions to `executor`/`strong-executor`.
 Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/render.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 10. Update remaining slow-lane hand/deliver/open tests for profile rename
+### 11. Update remaining slow-lane hand/deliver/action-corrections tests for profile rename
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
 Write: `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`
-Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit-slow/open.test.mjs`
+Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/plan.mjs`
 Verify: command
 Actions: none
-- 10.1 `tests/govkit-slow/hand-rereview.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
-- 10.2 `tests/govkit-slow/hand-packets.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
-- 10.3 `tests/govkit-slow/deliver.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
-- 10.4 `tests/govkit-slow/action-corrections.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor` (and verify `tests/govkit-slow/open.test.mjs` if affected).
-Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/open.test.mjs` passes with 0 failures.
+- 11.1 `tests/govkit-slow/hand-rereview.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
+- 11.2 `tests/govkit-slow/hand-packets.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
+- 11.3 `tests/govkit-slow/deliver.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
+- 11.4 `tests/govkit-slow/action-corrections.test.mjs`: update `cheap-executor` profile fixtures to `executor`/`strong-executor`.
+Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/action-corrections.test.mjs` passes with 0 failures.
 Where: a worker
