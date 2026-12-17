@@ -1,33 +1,35 @@
 # Prevent unapproved worker upgrades and verify cancellation
 
 ## Why
-Seven of eight tasks were assigned Astra without disclosure, and stopping the loop left a worker running. A ten-step task passed an advisory check, then compacted 20 times across two failed attempts.
+Seven of eight tasks were assigned Astra without disclosure, and stopping the loop left a worker running; a ten-step job then compacted 20 times across two failed attempts. A predicted problem was presented as a required separate change without checking cheaper options, built and withdrawn.
 
 ## Contributes to
-- planning: reject oversized work before launch and keep each task independently verifiable.
+- review: choose the cheapest sufficient response and distinguish proposing a new wanted item from authorizing it.
+- planning: justify new work by its purpose independently of its dependencies, and require economical, verifiable tasks.
 - model-selection: keeps worker choices independent of the planner and enforces the cheapest capable assignment.
 - owner-approvals: shows the worker mix and exceptions before approval.
 - sessions: confirms whether cancellation actually stopped the workers.
 - Objective: Cost falls without relying on the owner to watch launches or check for lingering workers.
 
 ## What changes
-- Give each task one independently provable outcome. Split oversized jobs, but keep related changes together when splitting would duplicate setup without a cheaper proof.
-- Use the cheap executor for small mechanical work with command proof. The planner must explain internally why further splitting cannot make regular executor work cheaper. No extra owner approval for either.
-- Estimate reading before dispatch. Do not monitor compaction or change retry rules based on it.
-- The approval request shows the worker mix. A stronger worker needs a specific decision the cheaper worker cannot make and your approval for that work alone.
-- The kit blocks unauthorized launches, including overrides, retries and fallbacks. Agents must not bypass it by starting workers directly.
+- Before recommending another change, show what blocks the outcome and why cheaper fixes within scope cannot work. Settle findings with the cheapest sufficient response. A new wanted item is one possible response, not permission to start or to block other work.
+- Every new item, from intake or a finding, either delivers an outcome you explicitly requested or enables one. An enabling item must show what it enables, why it is necessary, why doing less or keeping it within existing work is insufficient and why the cost and risk are justified. You decide before work starts.
+- Dependencies determine order, not purpose. An outcome you want for its own sake can also come first.
+- Give each task one provable outcome, estimate its reading and split only where this improves verification or cost. Prefer the cheap executor; justify regular work internally. Show worker choices and require scoped approval for stronger assignments before launch, including overrides, retries and fallbacks. No direct bypass.
 - Cancel prevents new starts and checks that active workers stopped. If it cannot confirm that, it tells you what may still be running.
 
 ## Why this is the least
-A cheaper default alone would still let a plan override it, and blocking upgrades alone would not stop spending after cancellation.
+A cheaper default alone would still let a plan override it, and blocking upgrades alone would not stop spending after cancellation. Neither prevents spending on unnecessary work proposed through intake or a finding.
 
 ## You will see
+- The replay tests both the recommendation and the handoff. Future reuse alone cannot justify the detour. Your yes to planning stays planning-only in the next session. A necessary enabling item shows its chain to your goal, evidence, alternatives and trade-off. An independent owner outcome stays one even if another item needs it.
 - The ten-step task is rejected before dispatch; splitting it preserves completed work.
 - Replaying the seven Astra assignments blocks the blanket exceptions before any worker starts.
 - An Astra planner gets ordinary research on an executor. Approving one stronger worker does not upgrade the next.
 - A worker still running after cancellation is reported as unresolved, not stopped.
 
 ## Not included
+- No retrospective backlog classification, automatic cancellation, new review stage or general dependency redesign.
 - Changing planner or reviewer ratings, switching providers, adding spending caps or resuming the suspended change.
 - Changing host software or claiming control over sessions started outside the kit or hidden provider substitutions.
 
@@ -195,6 +197,54 @@ Cancellation prevents further starts for the cancelled work and reports success 
 
 ## Capability: planning
 ### Changed requirements
+#### Requirement: A wanted item is one outcome (R2)
+Each wanted item is one outcome that can be delivered, shown and accepted on its own, and the items are the fewest that deliver what the owner wants.
+
+##### Scenario: A request with several outcomes
+- WHEN a request holds outcomes that could each be delivered and accepted alone
+- THEN each becomes its own item, and none is a bundle joined only by timing
+
+##### Scenario: Nothing left over
+- WHEN the items for a request are put to the owner
+- THEN together they deliver all of what the owner asked, with no item the request does not need
+
+##### Scenario: One change, one item
+- WHEN an item is taken to plan
+- THEN the change delivers that one item, unless the owner chooses to deliver several together
+
+##### Scenario: What an item holds
+- WHEN an item is written
+- THEN it holds what is needed to deliver the outcome and no more: it says what is wanted, never how it will be built
+
+##### Scenario: An item that changes no requirement
+- WHEN a piece of work changes the project and none of its requirements
+- THEN its item names the capability it serves and holds no requirement text
+
+##### Scenario: Classify new work by its purpose
+- WHEN a new item is proposed through intake or from a finding
+- THEN before approval the kit requires one type: owner outcome with evidence of the owner's explicit request for the outcome itself, or enabling outcome with a necessity case; proposing, relaying an agent-written handoff or approving planning of the means alone is not evidence of an independent owner objective
+- THEN both origins use the same checks and owner decision without requiring a migration of existing items
+
+##### Scenario: An enabling outcome
+- WHEN a new item is proposed solely to enable other work
+- THEN the kit checks that the dependency chain leads to an explicitly wanted owner outcome and refuses missing, circular or unsupported chains
+- THEN the owner sees the demonstrated constraint, why cheaper alternatives and an in-scope amendment are insufficient, why this is the minimum separate outcome and why its benefit warrants its cost and risk; existing reviews challenge that case
+
+#### Requirement: The owner is told what can be done next (R3)
+When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first.
+
+##### Scenario: Items that depend on others
+- WHEN an item is written
+- THEN it names each item it depends on and why, or says that it depends on none
+
+##### Scenario: The recommendation
+- WHEN the items are put to the owner
+- THEN the ask recommends what to work on next, from the dependencies and from what the owner has said matters most, and the owner's choice is recorded
+
+##### Scenario: Purpose is independent of order
+- WHEN an item must precede another item
+- THEN the dependency determines their order without changing either type; a requested outcome can itself be a prerequisite, and neither a finding nor an item type alone makes another item wait
+
 #### Requirement: Tasks are sliced as independently verifiable units with clear edit boundaries (R16)
 Every worker task is an economical independently verifiable unit whose `Write` list keeps the repository self-consistent and green at its boundary, with explicit profile, scope, and verification mode.
 
@@ -220,6 +270,39 @@ Every worker task is an economical independently verifiable unit whose `Write` l
 - WHEN an oversized task is split after earlier tasks passed
 - THEN the unchanged completed work keeps its proof and only new or changed work is dispatched, with separate checks for each unit
 
+## Capability: review
+### Changed requirements
+#### Requirement: Findings are settled where they are raised (R6)
+The planner decides each finding once, on the finding's own line, and the work does not go on while a finding is open.
+
+##### Scenario: A finding is raised
+- WHEN a review, a worker or the owner raises a finding
+- THEN the planner accepts, narrows or rejects it, and writes the reason on the finding's line
+
+##### Scenario: An open finding
+- WHEN a finding is still open
+- THEN no approval and no write goes ahead on that plan until it is settled
+
+##### Scenario: A note
+- WHEN a finding does not touch the meaning and is harmless if left to the executor
+- THEN it is recorded as a note, and the review may still pass
+
+##### Scenario: A finding outside a worker's task
+- WHEN a worker finds something wrong outside its own task
+- THEN it corrects nothing there and returns the finding to the planner
+
+##### Scenario: A warning during work
+- WHEN work stops or the planner considers how to resolve a finding
+- THEN before any follow-up, settlement or owner request the stop report distinguishes what is held from what is unproven and identifies the next safe check or missing decision; before recommending separate work the planner shows why cheaper in-scope options are insufficient for the current outcome, not merely why broader work might help elsewhere
+- THEN a handoff preserves the scope of the owner’s decision; a yes to planning does not require a separate merge or authorize implementation
+- THEN on settlement the reason on the finding line distinguishes a demonstrated obstacle from a prediction and explains the cheapest sufficient response, including correcting or replanning within scope, deferring optional work or rejecting an unsupported remedy
+- THEN a warning alone does not establish a separate prerequisite; the unsafe step and any required gate stay stopped while the finding remains unresolved
+
+##### Scenario: A finding calls for a new wanted item
+- WHEN the planner settles a finding
+- THEN the resolution is an explicit choice to correct within scope, replan within scope, defer a follow-up, reject or propose a new wanted item, never inferred from words in the reason
+- THEN the new-item choice identifies the proposal for normal item assessment and owner approval, without itself creating approved work, implying a dependency or waiving a safety stop
+
 ## Follow-ups taken up
 - require-owner-approval-before-handing-wo-20261212
 - revisit-task-model-assignment-and-use-of-20261214
@@ -231,8 +314,8 @@ Every worker task is an economical independently verifiable unit whose `Write` l
 - record: items
 - action: planning
 - route: plan written
-- date: 2026-12-16
-- session: 01a27ed3-eceb-7098-8dce-3f649111d577
+- date: 2026-12-17
+- session: 01a2808c-8655-77d1-9860-57baf2241d3b
 - authority: Yes
 - base: 667875bca147a139740995dc13b77d2d3d1a8933
 - summary: Prevent unapproved worker upgrades and verify cancellation

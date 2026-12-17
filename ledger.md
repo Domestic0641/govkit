@@ -9547,3 +9547,196 @@ concerns: evidence-reuse
 
 ## What was withdrawn
 The plan evidence-reuse, for the items evidence-reuse. change/evidence-reuse holds commits, so the command kept it and its worktree.
+
+---
+
+entry: 84
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: Yes
+base: bc8bf3541
+summary: Distinguish owner and enabling outcomes from ordering and finding resolutions.
+concerns: execution-cost-guard (model-selection, owner-approvals, sessions, planning, review)
+checked: 2026-12-17T00:42:12.075Z
+recorded: 2026-12-17T00:42:45.813Z
+
+
+## Approved
+- item execution-cost-guard
+
+## Shown to the owner
+### Item 1 of 1: Prevent unapproved worker upgrades and verify cancellation
+
+- Capability: model-selection (existing), owner-approvals (existing), sessions (existing), planning (existing), review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: choose the cheapest sufficient response and distinguish proposing a new wanted item from authorizing it.
+- planning: justify new work by its purpose independently of its dependencies, and require economical, verifiable tasks.
+- model-selection: keeps worker choices independent of the planner and enforces the cheapest capable assignment.
+- owner-approvals: shows the worker mix and exceptions before approval.
+- sessions: confirms whether cancellation actually stopped the workers.
+- Objective: Cost falls without relying on the owner to watch launches or check for lingering workers.
+
+**Why**
+
+Seven of eight tasks were assigned Astra without disclosure, and stopping the loop left a worker running; a ten-step job then compacted 20 times across two failed attempts. A predicted problem was presented as a required separate change without checking cheaper options, built and withdrawn.
+
+**What changes**
+
+- Before recommending another change, show what blocks the outcome and why cheaper fixes within scope cannot work. Settle findings with the cheapest sufficient response. A new wanted item is one possible response, not permission to start or to block other work.
+- Every new item, from intake or a finding, either delivers an outcome you explicitly requested or enables one. An enabling item must show what it enables, why it is necessary, why doing less or keeping it within existing work is insufficient and why the cost and risk are justified. You decide before work starts.
+- Dependencies determine order, not purpose. An outcome you want for its own sake can also come first.
+- Give each task one provable outcome, estimate its reading and split only where this improves verification or cost. Prefer the cheap executor; justify regular work internally. Show worker choices and require scoped approval for stronger assignments before launch, including overrides, retries and fallbacks. No direct bypass.
+- Cancel prevents new starts and checks that active workers stopped. If it cannot confirm that, it tells you what may still be running.
+
+**You will see**
+
+- The replay tests both the recommendation and the handoff. Future reuse alone cannot justify the detour. Your yes to planning stays planning-only in the next session. A necessary enabling item shows its chain to your goal, evidence, alternatives and trade-off. An independent owner outcome stays one even if another item needs it.
+- The ten-step task is rejected before dispatch; splitting it preserves completed work.
+- Replaying the seven Astra assignments blocks the blanket exceptions before any worker starts.
+- An Astra planner gets ordinary research on an executor. Approving one stronger worker does not upgrade the next.
+- A worker still running after cancellation is reported as unresolved, not stopped.
+
+**Not included**
+
+- No retrospective backlog classification, automatic cancellation, new review stage or general dependency redesign.
+- Changing planner or reviewer ratings, switching providers, adding spending caps or resuming the suspended change.
+- Changing host software or claiming control over sessions started outside the kit or hidden provider substitutions.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Already taken by execution-cost-guard: require-owner-approval-before-handing-wo-20261212, revisit-task-model-assignment-and-use-of-20261214, revisit-when-task-work-actually-needs-th-20261214.
+- delivery-check-240-s-ceiling-and-lingeri-20261215: left open
+- on-retry-move-up-a-profile-tier-instead-20261214: left open
+- check-lock-mjs-s-treestate-and-stopowned-20261214: left open
+- reserve-strong-architect-plan-review-for-20261213: left open
+- grep-downstream-test-fixtures-before-wri-20261213: left open
+- git-apply-of-a-patch-kept-under-govkit-i-20261213: left open
+- automatically-start-independent-intake-f-20261212: left open
+- correct-the-separate-branch-created-noti-20261211: left open
+- this-repository-s-agent-rules-list-the-k-20261209: left open
+- tests-govkit-move-from-old-kit-test-mjs-20261209: left open
+- when-govkit-open-and-the-route-that-star-20261208: left open
+- the-offer-of-a-cheaper-planner-is-put-as-20261208: left open
+- the-messages-of-the-mark-show-the-look-i-20261208: left open
+- the-kit-omits-the-background-mark-so-a-w-20261208: left open
+- status-shows-whole-minutes-only-a-hand-o-20261208: left open
+- govkit-design-md-what-the-kit-does-not-g-20261208: left open
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208: left open
+- a-test-for-the-two-10-2-items-that-have-20261208: left open
+- a-planner-whose-change-was-withdrawn-is-20261208: left open
+- a-planner-on-a-stronger-profile-than-the-20261208: left open
+- a-later-kit-command-closes-the-workspace-20261208: left open
+- a-change-that-adds-a-setting-cannot-use-20261208: left open
+- when-risk-is-rated-high-the-plan-s-revie-20261207: left open
+- what-the-agent-says-to-the-owner-at-the-20261207: left open
+- the-planner-is-shown-for-each-file-a-tas-20261207: left open
+- the-capability-table-in-govkit-design-md-20261207: left open
+- test-the-profile-rules-by-replaying-fini-20261207: left open
+- setting-a-model-for-one-task-takes-the-p-20261207: left open
+- govkit-models-and-the-session-reading-de-20261207: left open
+- count-how-often-a-plan-review-sends-an-a-20261207: left open
+- a-way-for-a-scratch-project-to-be-given-20261207: left open
+- a-planning-hand-over-can-open-with-a-ver-20261207: left open
+- a-plan-has-no-command-to-add-or-revise-o-20261207: left open
+- a-one-word-yes-is-recorded-with-a-long-a-20261207: left open
+- work-whose-result-a-person-reads-or-uses-20261206: left open
+- the-live-check-has-no-fixed-default-mode-20261206: left open
+- a-relative-xdg-config-home-is-silently-i-20261206: left open
+- a-follow-up-filed-from-a-project-the-lis-20261206: left open
+- show-the-wanted-items-as-one-dependency-20261205: left open
+- Not applicable: compare-the-project-check-s-367-4-s-agai-20261216 and carry-successful-retry-edits-into-the-ne-20261216 are offers from the withdrawn change on timing and retry edits, not prerequisites or scope here; leave their status alone.
+- do-not-mark-unchanged-earlier-tasks-evid-20261215: left open
+- detached-delivery-check-dies-without-wri-20261215: left open
+- design-a-fast-slow-test-lane-split-and-p-20261215: left open
+- start-independent-delivery-review-only-w-20261214: left open
+- language-agnostic-mechanical-enforcement-20261214: left open
+- allow-govkit-to-recover-or-clear-a-deliv-20261214: left open
+- the-correction-evidence-guard-red-for-du-20261213: left open
+- avoid-crediting-unrelated-test-count-cha-20261212: left open
+- a-change-that-the-plan-says-must-merge-a-20261208: left open
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Prevent unapproved worker upgrades and verify cancellation (execution-cost-guard).
+
+Recommended next step: Continue execution-cost-guard alone, no dependencies. Preserve completed work and use the cheapest independently verifiable assignments; review the revised plan before any build.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner said “Yes” to including the verified recommendation, planning-only assent and agent-authored handoff in the existing regression and review criteria. This does not approve the plan or a worker exception. Owner: “But the agent stopped and told me that the other chnage was needed to continue .” “Yes” to revising the plan to start the replay before the first follow-up or ask. Owner: “and will you prevent the agent from blocking work and saying that another change is needed before proceeing that ultiamtely isnt even needed?” Answer “yes” to including the necessity test in this change. Owner “Ok approve” to applying the test first at finding disposition and retaining the planning backstop, without another stage, extra agent or separate project. Owner: “I think the disposition is new item, new wanted item.” “Yes” to distinguishing the new-item resolution, owner versus enabling outcome and dependency relationship, one approval mechanism for intake and findings, no keyword trigger. Preserve the approved cheap-first, task-size, disclosure, launch and cancellation outcomes. No pilot exception, automatic evidence reuse or new prerequisite. “use astra medium for planning nd sol medium for review.” These role settings confer no worker permission.
+
+## Research relied on
+#320 and #322 launch and cancellation incidents; #324 trial limit; #327–329 reading and task size; #341 and #343 original abort versus preventive warning and escalation; #345–346 real shared inputs and limits on rechecking. The current prerequisite and new-item inventories distinguish checked ordering from review judgment and trace settlement, draft overlays, owner routes and compatibility.
+
+## Capabilities and overlaps
+Review owns the choice of sufficient remedy on the finding line; planning owns item purpose, enabling evidence, dependency order and economical task boundaries. Model selection owns matching actual worker choices; owner approvals owns disclosure; sessions owns verified cancellation. Existing boundaries retained: no change to research-completeness, slim-ceremony-and-triage, single-change-artifact or mechanical-gates-and-advance (research coverage, presentation, storage, broader routing). No change to verification-integrity, wanted-items-compatible, profile defaults or broader worker orchestration. Withdrawn evidence-reuse stays dropped. No other competing item identified.
+
+## Why these items
+One cost-control outcome in the existing item: even a cheap worker is wasted if its work is unnecessary. The owner chose to include that decision before recommending more work, not to start another project.
+
+## What comes next
+Continue execution-cost-guard alone, no dependencies. Preserve completed work and use the cheapest independently verifiable assignments; review the revised plan before any build.
+
+## Follow-ups read
+Already taken by execution-cost-guard: require-owner-approval-before-handing-wo-20261212, revisit-task-model-assignment-and-use-of-20261214, revisit-when-task-work-actually-needs-th-20261214.
+- delivery-check-240-s-ceiling-and-lingeri-20261215: left open
+- on-retry-move-up-a-profile-tier-instead-20261214: left open
+- check-lock-mjs-s-treestate-and-stopowned-20261214: left open
+- reserve-strong-architect-plan-review-for-20261213: left open
+- grep-downstream-test-fixtures-before-wri-20261213: left open
+- git-apply-of-a-patch-kept-under-govkit-i-20261213: left open
+- automatically-start-independent-intake-f-20261212: left open
+- correct-the-separate-branch-created-noti-20261211: left open
+- this-repository-s-agent-rules-list-the-k-20261209: left open
+- tests-govkit-move-from-old-kit-test-mjs-20261209: left open
+- when-govkit-open-and-the-route-that-star-20261208: left open
+- the-offer-of-a-cheaper-planner-is-put-as-20261208: left open
+- the-messages-of-the-mark-show-the-look-i-20261208: left open
+- the-kit-omits-the-background-mark-so-a-w-20261208: left open
+- status-shows-whole-minutes-only-a-hand-o-20261208: left open
+- govkit-design-md-what-the-kit-does-not-g-20261208: left open
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208: left open
+- a-test-for-the-two-10-2-items-that-have-20261208: left open
+- a-planner-whose-change-was-withdrawn-is-20261208: left open
+- a-planner-on-a-stronger-profile-than-the-20261208: left open
+- a-later-kit-command-closes-the-workspace-20261208: left open
+- a-change-that-adds-a-setting-cannot-use-20261208: left open
+- when-risk-is-rated-high-the-plan-s-revie-20261207: left open
+- what-the-agent-says-to-the-owner-at-the-20261207: left open
+- the-planner-is-shown-for-each-file-a-tas-20261207: left open
+- the-capability-table-in-govkit-design-md-20261207: left open
+- test-the-profile-rules-by-replaying-fini-20261207: left open
+- setting-a-model-for-one-task-takes-the-p-20261207: left open
+- govkit-models-and-the-session-reading-de-20261207: left open
+- count-how-often-a-plan-review-sends-an-a-20261207: left open
+- a-way-for-a-scratch-project-to-be-given-20261207: left open
+- a-planning-hand-over-can-open-with-a-ver-20261207: left open
+- a-plan-has-no-command-to-add-or-revise-o-20261207: left open
+- a-one-word-yes-is-recorded-with-a-long-a-20261207: left open
+- work-whose-result-a-person-reads-or-uses-20261206: left open
+- the-live-check-has-no-fixed-default-mode-20261206: left open
+- a-relative-xdg-config-home-is-silently-i-20261206: left open
+- a-follow-up-filed-from-a-project-the-lis-20261206: left open
+- show-the-wanted-items-as-one-dependency-20261205: left open
+Not applicable: compare-the-project-check-s-367-4-s-agai-20261216 and carry-successful-retry-edits-into-the-ne-20261216 are offers from the withdrawn change on timing and retry edits, not prerequisites or scope here; leave their status alone.
+- do-not-mark-unchanged-earlier-tasks-evid-20261215: left open
+- detached-delivery-check-dies-without-wri-20261215: left open
+- design-a-fast-slow-test-lane-split-and-p-20261215: left open
+- start-independent-delivery-review-only-w-20261214: left open
+- language-agnostic-mechanical-enforcement-20261214: left open
+- allow-govkit-to-recover-or-clear-a-deliv-20261214: left open
+- the-correction-evidence-guard-red-for-du-20261213: left open
+- avoid-crediting-unrelated-test-count-cha-20261212: left open
+- a-change-that-the-plan-says-must-merge-a-20261208: left open

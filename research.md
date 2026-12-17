@@ -27465,3 +27465,248 @@ Can the inventory be converted into an executable replan without repeating the w
 
 ## Answer
 High confidence: the separately numbered refresh in the inventory cannot satisfy the earlier task's stale evidence, and generalized overlap preservation is out. Keep the unchanged-prefix protection; before any dispatch after an unavoidable overlapping commit, plan an explicit no-edit verification at the original task number, only if the pinned proof still tests the same outcome and the governed route accepts the revised assignment. If it doesn't, stop. The normal loop admits the pending worker queue, not a one-task pilot. The owner must choose staging or an explicit narrow exception before that promise can be made. No findings are settled, no plan is executable, and no model mix or build has been approved; approval is for planning only.
+
+---
+
+entry: 347
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 667875bca
+summary: Locate the smallest existing planning and review checks for unsupported prerequisite claims
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which existing repository surfaces can challenge an unsupported claim that a separate change must come first, including a recommendation without a formal dependency? Identify the smallest enforceable check and focused regression examples for the existing execution-cost-guard plan, not a new workflow.
+
+## Where to look
+Use #343's conclusion as given: a warning was elevated into a separate prerequisite by a recommendation, not an actual stale-proof failure. Do not repeat the investigation. Trace current planning dependency and ordering checks, blocked/findings, follow-up to intake, approval presentation and plan review, relevant templates, tests and limits. Distinguish what can be mechanically refused from what needs judgment. Include the cheap-alternative and cost/risk comparison, a real dependency with owner decision, and protection for legitimate safety stops. List exact paths and minimal proof fixtures. Repository-only implementation inventory; no external research, edits, tests, starts or host calls.
+
+## Budget and stop
+Five minutes maximum; stop once existing enforcement points, gaps and focused tests are identified. No broad redesign, follow-on investigations or retries. Report any uncertainty.
+
+## Handed to
+Executor for read-only source tracing across routes without a single command proof. Planner owns the decision and final wording.
+
+---
+
+entry: 348
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 667875bca
+summary: Map new-item resolution to ordinary approval and independent item purpose checks
+concerns: execution-cost-guard
+status: open
+
+## Question
+Which existing seams and focused fixtures can implement the new owner-approved distinction with the fewest changes: structured settlement resolution (correct/replan/defer/reject/propose new wanted item), owner versus enabling purpose for every new item, dependency edges alone determining order? Inventory only the delta beyond the earlier dependency report. No keyword trigger or prerequisite status.
+
+## Where to look
+Trace settlement CLI and ledger validation, proposal-to-intake/owner approval across open findings and separate targets, fresh item validation versus historical reads, item graph direction and overlay (including an existing dependent and explicit owner evidence), approvals and fixture builders. Identify how to avoid deadlock or premature approval, bypass via directly drafted new items or manual settlement and unintended migration. Include exact paths, minimal viable test boundaries, reuse versus conflicting pinned fixtures, affected templates/limits. The old task 12 and its Prerequisite: prefix are superseded, not design authority. No incident re-investigation, new review workflow, edits, external calls, builds or tests.
+
+## Budget and stop
+Five minutes maximum, targeted file excerpts only. Stop at the smallest defensible map of seams, focused proof and any unresolved constraints. No follow-on work. Return compact evidence, not implementation or final wording.
+
+## Handed to
+Executor for cross-route source tracing without a single command proof; decision and wording remain with the planner.
+
+---
+
+entry: 349
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: bc8bf3541
+summary: Existing dependency checks mechanically validate only declared item dependencies; unsupported separate-change claims are challenged by existing item/plan review judgment, follow-up and approval gates, so the smallest enforceable addition is to require a non-empty reason on declared dependencies and leave necessity/cost-risk judgment in plan review rather than a new workflow.
+concerns: execution-cost-guard
+answers: 1
+outcome: answered
+
+## Answer
+
+**Observation (what exists now).** There are three distinct kinds of surface, and only the first is mechanically able to refuse a claim.
+
+1. **Declared item dependencies are mechanical, narrow, and real.** `govkit/records/items.md` defines `## Depends on` as `none` or `- <id>: <reason>` for an item that must be delivered first. `govkit/bin/lib/plan.mjs` parses the ids (`dependsTokens`/`parseItem`, around lines 295-306), requires “none” or at least one id and rejects self-dependency in `checkItem` (lines 315-330), then `checkItems` (402-409) refuses an id that is neither wanted nor delivered and refuses cycles; `itemStates` (410-418) reports `waiting on ...` and `orderOf` (420-430) topologically orders items. Drafted items are checked against the same project view plus drafts in `govkit/bin/lib/record-cmd.mjs:459-462`. `item-taken` in `planWrittenVerdict` stops the same item being planned twice. Thus a formal dependency on a real prerequisite is checked, ordered and visible; a dependency naming a non-existent “separate change” is refused. The `: <reason>` text is **not** checked at all beyond being ignored by `dependsTokens`; an empty or vacuous reason currently passes.
+   - Evidence/observation: `tests/govkit/plan.test.mjs` parseItem dependencies and self-check around 379-389 and 415; `checkItems`, `itemStates`, `orderOf` at 467-481; drafted missing dependency refusal in `tests/govkit/record.test.mjs:66-75`.
+   - Limit: dependencies are item ids only. There is no separate-change entity and no field for “recommended but not required”. A claim such as “add another change first” written in `Why this is the least`, `Why these items`, `What comes next`, `Simpler alternatives considered`, `Decisions` or `Risks and assumptions` is prose and is not parsed as ordering.
+
+2. **Required content checks catch omission/format, not truth or necessity.** `govkit/bin/lib/plan.mjs:859` `checkPlan` requires non-empty plan sections and bounds: `Simpler alternatives considered` needs 1-3 bullets (925-926), `Risks and assumptions` needs `Assumes:`/`Risk:` bullets or `none` with a reason (930-933), and each `Decisions` entry needs its fields; an `Ask` line must have text (881-883). `checkItem` requires `Why this is the least`, `Why`, `What changes`, `Not included`, `Contributes to`, `You will see` and `Depends on` to be non-empty. `checkPlan` does not compare the cost or risk of a proposed prerequisite, cannot tell observed failure from prediction, and accepts “no simpler alternative” as content. Mechanical refusals therefore protect completeness only.
+
+3. **Judgment and owner gates already cover the rest without a new workflow.**
+   - **Plan review** (`govkit/cards/plan-review.md`): `review-risks`, `review-meaning`, `check-tasks` and `challenge-alternatives` (step 7, when open: “is there a better way the plan did not list”) are the existing challenge to an unsupported prerequisite or recommendation. A reviewer can file findings/block; planning must settle findings. The finding rules (`govkit/preamble/findings-route.md`, `govkit/rules/findings.md`) and `govkit/bin/lib/action.mjs:1215-1219` mechanically stop routes while a finding is open (`open-findings`/`findings-open`), and open findings cannot be passed off as an approval.
+   - **Follow-up to intake/decision**: `govkit/rules/follow-ups.md` says work for another target is a follow-up, not a prerequisite; planning reads open follow-ups as possible work, not approved scope, and records taken up/left/not applicable. A separate improvement can be filed and offered/dropped only with owner words (`govkit/bin/lib/follow-up.mjs`/`follow-up-core.mjs`; `tests/govkit/follow-up.test.mjs:183-196,240-250`). Taking a follow-up up requires a wanted item and owner approval (`takeFollowUps` in `govkit/bin/lib/action.mjs:1598-1615`). This is the path for a recommendation without a formal dependency.
+   - **Approval presentation and freshness**: `govkit/records/governance-ledger.md` has `Why these items`, `What comes next` (dependencies or none) and `Follow-ups read`; `govkit/records/plan.md` exposes `Simpler alternatives considered`, `Decisions` with `Ask`, and `Risks and assumptions` in the plan shown (`intentShown`/`planShown` in `govkit/bin/lib/plan.mjs`, tests `tests/govkit/plan.test.mjs:819,828` and `tests/govkit/open.test.mjs:476`). `govkit/bin/lib/action-core.mjs:341-349` requires `Follow-ups read` to be answered when a follow-up is open or offered for touched capabilities (`followUpsStatus` in `govkit/bin/lib/record-cmd.mjs:478-490`), and `routeCheckGate` plus `check` hashes refuse approval after the shown text changes. These gates make the recommendation visible and force an owner answer, but do not mechanically require a cheapest-route/cost-risk comparison or distinguish recommendation from requirement in prose.
+   - **Safety stops**: `blocked` and `findings` are always-added routes (`routesOfAction`/`routesOf` in `govkit/bin/lib/action-core.mjs:243-276`); they remain allowed when workers are out (`routeWorkerOutRefusal`, tests `tests/govkit/action-corrections.test.mjs:888-899`) and are how missing evidence, unavailable tools or an uncompletable record are reported (`govkit/preamble/blocked-route.md`). No necessity check should be placed in front of those routes. A legitimate stop must remain available when a prerequisite is genuinely unknown or a safety requirement is not met; the planner settles the filed finding and asks the owner once if only the owner can decide.
+   - **Existing change**: `plans/execution-cost-guard/plan.md` already has the cost/size/exception review machinery and `Simpler alternatives considered`/`Risks and assumptions`/`Decisions`. The smallest addition fits there as an extension of existing check/review wording and checks, not a new record or route.
+
+**Inference (smallest enforceable check and its limit).** A semantic check for “another change must come first” in arbitrary prose would be a brittle keyword/heuristic refusal and would conflict with the rule that only the owner decides and with legitimate safety stops; I recommend not adding one. The smallest mechanically enforceable tightening that fits the existing plan is:
+
+- In `checkItem`/`checkItems` (`govkit/bin/lib/plan.mjs`), reject a declared `## Depends on` bullet that has no non-empty reason after the id (currently `parseItem`/`dependsTokens` ignores the reason). Keep the existing refusal for unknown/self/cyclic ids. This enforces that any stated formal prerequisite names a real wanted/delivered item and is explained, without changing the workflow, templates beyond the existing `- <id>: <reason>` format, or limits.
+- Keep necessity, observed-vs-predicted evidence, cheapest-existing route, and cost/risk comparison as an explicit **judgment** in the existing plan-review challenges (`challenge-alternatives`, `review-risks`, `review-meaning`) and item/plan templates (`Why this is the least`, `Simpler alternatives considered`, `Decisions` with `Ask`, `What comes next`). A reviewer who sees a separate-change claim without those should file a finding; the existing open-finding gate blocks progress until planning either shows the cheaper existing route/defers it as a follow-up, or records the real dependency and gets the owner’s decision at approval. The owner gate is already mechanically enforced by `--owner` and `Follow-ups read`; the adequacy of the argument is not mechanically checkable and must not be pretended to be.
+
+**Limits and confidence.** High confidence in the code/template observations above (repository-only reading). The recommendation is an inference from those surfaces; no tests were run and no behavior was changed. An enforceable check on prose necessity would require new semantics/fields and was not proposed because the packet asks for the smallest check in the existing plan and explicitly separates mechanical refusal from judgment.
+
+## Repository surfaces
+
+- `govkit/records/items.md` — item template; `## Depends on` is `none` or `- <id>: <reason>` for an item delivered first, plus `Why this is the least` and `Follow-ups taken up`; `exists`.
+- `govkit/bin/lib/plan.mjs` — `parseItem`/`dependsTokens` (295-306), `checkItem` (315-330), `checkItems` (402-409), `itemStates` (410-418), `orderOf` (420-430), `checkPlan` (859 onward; alternatives 925-926, risks 930-933), `intentShown`/`planShown` and `followUpsShown` (around 1095-1115); `exists`.
+- `govkit/bin/lib/record-cmd.mjs` — `submitDraft` item validation with overlays (459-462), `followUpsStatus` (478-490), `itemLabels`/`itemGap` (421-461); `exists`.
+- `govkit/bin/lib/action.mjs` — `open-findings`/`findings-open` refusals (1215-1219), `takeFollowUps` (1598-1615), intent-plan draft submission; `exists`.
+- `govkit/bin/lib/action-core.mjs` — always-present routes and `routeNamed` (243-276), approval fill (`fillIntentApproval` 343-349), `comesNextOf` (69), `routeCheckGate`/plan verdict tests; `exists`.
+- `govkit/rules/follow-ups.md` — work for another target is a follow-up; planning reads open follow-ups as possible work, not approved scope; owner words needed to offer/open/drop/take; `exists`.
+- `govkit/preamble/blocked-route.md` and `govkit/preamble/findings-route.md` — safety stop and open-finding routes; `exists`.
+- `govkit/cards/plan-review.md` — `challenge-alternatives` (step 7), `review-risks`, `review-meaning`; `exists`.
+- `govkit/cards/planning.md` — intent/planning flow and approval/intent steps; `exists`.
+- `govkit/records/governance-ledger.md` — approval sections `Why these items`, `What comes next`, `Follow-ups read`; `exists`.
+- `govkit/records/plan.md` — plan sections `Simpler alternatives considered`, `Decisions` (including `Ask`), `Risks and assumptions`; `exists`.
+- `capabilities/planning.md` — R3 “owner is told what can be done next”, R6 ordering/planned as a whole, R12 simpler alternatives/risks; `exists`.
+- `tests/govkit/plan.test.mjs` — dependency parsing/checks/order at 379-389, 415, 467-481; alternatives/risks/Decisions checks at 573-575; `checkPlan` tests; `exists`.
+- `tests/govkit/record.test.mjs` — drafted dependency refusal at 66-75; item required-field checks; `exists`.
+- `tests/govkit/action-intent.test.mjs` — `Follow-ups read` empty/offered refusal at 401-431; `exists`.
+- `tests/govkit/follow-up.test.mjs` — owner-gated offered/open/dropped and taken-by-item rules at 183-196, 240-250; `exists`.
+- `tests/govkit/action-corrections.test.mjs` — open-findings refusals at 40,96,129; routes/blocked/findings and worker-out at 838-899; `exists`.
+- `tests/govkit/open.test.mjs` — approval shown includes alternatives/risks/actions at ~476; `exists`.
+- `tests/govkit/fixtures.mjs` — `seed`, `itemBody`, `PLAN`, `checked`, `approveIntent`, `draftChecked`, `openChange`, `toMeaning`; `exists`.
+- `tests/govkit/action-shared.mjs` — `started`, `drafted`, `approved`, `findingsOnDelivery`; `exists`.
+- `tests/govkit/check-route.test.mjs` — `MEANING_ONLY`, `planAt`, route/check-gate fixtures; `exists`.
+- `govkit/text-limits.txt` and `tests/govkit/code-limits.txt` — kit text and code size limits any wording/check addition must respect; `exists`.
+
+## External sources
+
+none needed; repository-only inventory as instructed.
+
+## What this changes
+
+Rules out treating any existing check as a general necessity validator: only declared item dependencies are structurally checked, and current checks accept empty dependency reasons. It rules in the existing plan-review + finding gate + follow-up/owner-approval path as the challenge for recommendations without formal dependencies, with a small enforceable tightening (non-empty dependency reason) and preserved safety stops. No new workflow, command or field is needed; no implementation was made in this research unit.
+
+## Not checked
+
+No files were edited, no tests or commands were run, no Windows/host calls were made. Content-quality judgments (whether an argument is persuasive or cost/risk estimates are accurate) are outside mechanical checks and were not exercised. The exact line numbers for some long functions are approximate where noted, but the named symbols/files are exact.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 350
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: bc8bf3541
+summary: The delta over the earlier dependency report is that settlement accepts only corrected, accepted or dropped with free-text why, items have no owner-versus-enabling purpose or type, and item dependencies are a parsed id graph used only for states and display order; owner approval happens only through Phase 1 item drafts or the review-only follow-up path, so a new wanted item has no structured settlement route and must pass normal item validation and owner approval.
+concerns: execution-cost-guard
+answers: 2
+outcome: answered
+
+## Answer
+
+### Observation: settlement CLI and ledger validation
+- `govkit finding settle <plan> <entry>.<n>... corrected|accepted|dropped --touches meaning|tasks|delivery --why ...` is the only structured settlement command (`govkit/bin/lib/finding.mjs:38-65`, exposed at `govkit/bin/govkit.mjs:205`; usage at `:25`, `:72`). `finding-core.mjs:2` fixes `SETTLES = ['corrected','accepted','dropped']` and `TOUCHES = ['meaning','tasks','delivery']`.
+- Settlement rewrites a ledger line in place to `- [status] <text> · touches: ... · why: <one line>` and requires the next route to commit it; it validates finding id, status, touches, one-line why (no `<`/`>`), and append-only text (`finding.mjs:38-65`). There is no `replan`, `defer`, `reject` resolution word (dropped is closest), no `propose new wanted item`, no structured target/item/proposal field, and no validation of the claim or evidence prose.
+- Route gates read the line status and delimiters only: open findings stop routes (`action.mjs:1214-1219`, `1529-1530`); a settled line without ` · why: ` is refused on corrected routes (`action.mjs:959-967`; `finding-core.mjs:67-73`); `touchesOf` parses only the delimited `touches:` field (`finding-core.mjs:47-52`); delivery correction distinguishes tasks/meaning vs delivery from it (`action.mjs:987-991`). `roundsSince` counts rounds from ledger routes (`finding-core.mjs:21-45`). Hand-editing the ledger can imitate a settlement line unless the route re-validates it; append-only is checked only by `settle`.
+- `govkit/records/plan-ledger.md` and `rules/findings.md` are the affected wording/templates; `capabilities/review.md` R6/R7 own settlement meaning.
+
+### Observation: proposal-to-intake and owner approval
+- A new wanted item is created only as a planning draft: `govkit draft <name> item <id>` / `record new ... item --id` copies the item template or a wanted record (`items.mjs:22-65`), and `record-cmd.mjs:154-175`, `:573-612`. There is no command or record kind for "propose new wanted item" from a finding.
+- Directly drafted new items are gated: `checkIntentDrafts` (`items.mjs:83-150`) checks the draft foot/kind/route, status `wanted`, template placeholders, `checkItem`, overlays it into `projectItems`, and checks `checkItems` dependencies; item drafts are refused unless an owner route is taken (`items.mjs:88-92`: `needs-owner-route`), and changing/creating an item requires a governance approval draft (`action.mjs:1097-1098`), owner words at the route (`action.mjs` owner gates around 1000-1070, 1529+), and is committed to the records branch only on `intent approved` / `plan written` (`action.mjs:1296+`, `1620+`). Ratification is normal Phase 1 (`cards/planning.md:9-11`, `32-79`), not a finding settlement.
+- Separate-target work is represented by follow-ups, not items in the current plan: `govkit follow-up add` creates an `offered` follow-up; `open`/`dropped`/`done` require `--owner`; `taken --item <id>` links to a wanted item; `intent approved` marks follow-ups listed by an approved item taken, with owner words (`follow-up-core.mjs`, `follow-up.mjs:101-174`, `action.mjs:1598-1615`; template `govkit/records/follow-ups.md`). A finding recommending a separate target currently has no structured link to a follow-up or proposed item: it is only prose.
+- `recordSubmit` validates a draft against the same `checkItem`/`checkItems` (`record-cmd.mjs:421-465, 599-634`) and the route gate rechecks unsubmitted/changed drafts. `projectItems` overlays drafts over records-branch items and computes `wanted`, `delivered`, `inProgress`, `states`, `order` (`inputs.mjs:180-191`).
+
+### Observation: item purpose and dependency order
+- An item has `## Contributes to` bullets naming capabilities and one `- Objective:` bullet, plus capability sections (`records/items.md`, `plan.mjs:296-308,319-343`). There is no parsed owner-purpose versus enabling-purpose field, no `Kind:`/`Purpose:` distinction between an owner outcome item and an enabling item, and no check that a "new item" is owner-wanted versus merely enabling the current change. `checkItem` requires the existing sections/labels only.
+- Dependencies are item ids only: `dependsTokens` parses `- <id>: <reason>` but discards the reason (`plan.mjs:120,295-306`); `checkItem` requires `none` or an id and rejects self-dependency (`:323-324`); `checkItems` rejects unknown/non-wanted/non-delivered ids and cycles (`:401-409`); `itemStates` marks `waiting on ...` / `ready` (`:411-418`); `orderOf` topologically orders wanted items (`:420-430`); `projectItems` exposes both (`inputs.mjs:180-191`). `itemDrop` refuses dropping an item another wanted item depends on (`items.mjs:183-199`).
+- Dependencies affect display/readiness/order only. `intentParts` / `intentShown` show `Depends on` and item order (`plan.mjs:1103-1168`); the planning ask recommends what starts from dependencies and owner priorities; no rule requires a dependency edge to be the sole determinant of order, and no check rejects a recommended start that contradicts dependency edges except the existing ready-state gate for starting items (`action.mjs` around 1100-1115 `item-not-ready`). The earlier report already established dependencies are ids-only and unparsed reasons; the delta is the new-item owner/enabling purpose and structured resolution gap.
+
+### Observation: fresh validation versus historical reads and migration
+- Item parsing is tolerant: `parseItem` returns empty/default fields on irregular text (`plan.mjs:296-308`), `readItem`/lists use current records plus overlays, and `projectItems` computes states from the current records ref. Existing old items lack any new purpose/type fields; strict required fields in `checkItem` or template validation would affect fresh drafts, while historical reads (`itemsOf`, `projectItems`, `itemLines`, `govkit items`, delivery/completion reads) must tolerate missing fields to avoid unintended migration/refusal of old wanted or delivered items. `items.mjs:47-64` and `record-cmd.mjs:488-505` overlay drafts over records; `place-state.mjs:183-184` also calls `checkIntentDrafts` on plan written.
+- `govkit/records/items.md`, `govkit/records/plan-ledger.md`, `govkit/records/follow-ups.md`, `govkit/records/governance-ledger.md` are validated against `govkit/text-limits.txt` (item 2136, plan-ledger 7777, follow-ups 868, governance-ledger 1768 bytes; plus `file rules/findings.md 1213`, `file rules/follow-ups.md 1095`), so wording additions need limit updates under the existing rule.
+
+### Inference: smallest seamless implementation delta
+- Extend settlement in `finding-core.mjs`/`finding.mjs` (and CLI usage/tests) with explicit resolution words and optional structured fields for disposition target (task/plan/finding) and proposed new item/follow-up only if approved meaning requires them; keep line grammar backward-compatible with old `[corrected|accepted|dropped]` lines. Route gates should read a normalized parsed resolution rather than adding a new status-only check; reject unresolved/deferred items from blocking approval only through explicit existing gates. Do not add a keyword/prose trigger.
+- For a proposed new wanted item, reuse the existing follow-up/item split: file an offered follow-up (separate target) or draft an item in planning, and require the existing owner route and `checkIntentDrafts` + `checkItem` + `checkItems`; never let a settlement alone commit an item. A structured proposal link would be a new record field/command surface, not present today.
+- For owner vs enabling purpose, add optional parsed fields to the item template/parser (`parseItem`) and validate only fresh item drafts in `checkItem`, while `projectItems`/historical reads default missing classification; if a new required field is demanded, old records would need migration—avoid that. Show the classification in `intentParts`/`intentShown` (`plan.mjs`) and `specItem` (`action-core.mjs:70`).
+- For dependency-only order, the existing `checkItems`/`itemStates`/`orderOf`/`intentParts` seams are sufficient to enforce readiness and display order; any requirement that edges alone determine order must be enforced at planning/approval checks (not keyword scanning), while preserving explicit owner priority for choosing among ready items.
+
+### Minimal focused test boundaries (not run)
+- Settlement parsing/CLI: extend `tests/govkit/action-corrections.test.mjs:130-195` (finding list/settle, multi-id, touches, refusals; fixtures `seededIntent`, `openAndPlan`, `findingsOnPlan`, `ctx`) with new resolution words/fields and old-line controls; existing `finding-core.mjs` pure logic can be unit-tested in `tests/govkit/record.test.mjs` or a new focused file.
+- Item validation/dependency/purpose: extend `tests/govkit/plan.test.mjs:319-480` (`parseItem`, `checkItem`, `checkItems`, `itemStates`, `orderOf`, `intentShown`) and `tests/govkit/record.test.mjs:60-80` (draft submit dependency refusal); fixtures `itemBody`, `itemRecord`, `seed`, `writeItem`, `draftedItem` in `fixtures.mjs`.
+- Owner approval/proposal path: extend `tests/govkit/action-intent.test.mjs:169-260` (new item draft, `intent approved`, follow-ups taken) and `tests/govkit/follow-up.test.mjs`; `tests/govkit/open.test.mjs` for start/order readiness and `tests/govkit/action-shared.mjs` (`started`, `drafted`, `approved`, `draftItem`) provide seeded records. Avoid modifying pinned completed task 1 fixture paths (`tests/govkit/allocation.test.mjs`) or shared pinned `govkit/bin/lib/plan.mjs` without accounting for the earlier overlap conflict; new focused test files can hold new cases, but `plan.mjs` changes still conflict with task 1's delivered evidence.
+
+## Repository surfaces
+- `govkit/bin/lib/finding.mjs` and `govkit/bin/lib/finding-core.mjs` — settlement CLI, statuses, line parsing, routes; `exists`, central delta.
+- `govkit/bin/lib/action.mjs` — owner routes, open-finding gates, intent/item collection, follow-up taken; `exists`.
+- `govkit/bin/lib/items.mjs` — item/purpose drafts, `checkIntentDrafts`, item drop; `exists`.
+- `govkit/bin/lib/plan.mjs` — item parser/check, dependency graph states/order, `intentParts`/`intentShown`, task plan checks; `exists`, shared/pinned surface.
+- `govkit/bin/lib/inputs.mjs` — `projectItems` overlay/current states/order; `exists`.
+- `govkit/bin/lib/record-cmd.mjs` — record new/submit/gate, item/plan analysis; `exists`.
+- `govkit/bin/lib/follow-up.mjs` and `follow-up-core.mjs` — offered/open/dropped/taken follow-up path for separate targets; `exists`.
+- `govkit/records/items.md`, `plan-ledger.md`, `governance-ledger.md`, `follow-ups.md` — templates and formats; `exists`.
+- `capabilities/planning.md`, `capabilities/review.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md` — requirements/wording; `exists`.
+- `tests/govkit/plan.test.mjs`, `action-corrections.test.mjs`, `action-intent.test.mjs`, `record.test.mjs`, `follow-up.test.mjs`, `open.test.mjs`, `fixtures.mjs`, `flow.mjs`, `action-shared.mjs` — focused test seams/fixtures; `exists`.
+- `govkit/text-limits.txt` — template/rule byte limits; `exists`.
+
+## External sources
+none needed; repository records and code were sufficient.
+
+## What this changes
+Rules out claiming the current kit already has structured replan/defer/reject/propose-new-item settlement, owner-versus-enabling purpose classification, or dependency-only order enforcement. It locates the smallest delta in `finding-core/finding` for settlement, `items.mjs`/`record-cmd.mjs`/`action.mjs` for owner-approved new items and follow-ups, and `plan.mjs`/`inputs.mjs` for item purpose/dependency checks; historical reads must tolerate old items/ledgers, and plan.mjs edits collide with the completed task-1 pinned paths already flagged in the dependency report.
+
+## Not checked
+No edits, tests, builds, external calls or Windows actions were run (per packet and five-minute budget). Read targeted excerpts only; did not inspect every test assertion or every historical ledger record. Line numbers are approximate where files are long.
+
+## Supersedes
+none; extends the earlier dependency report at `.govkit/hand/research-20261216203429/result.md` with the settlement, item-purpose and proposal/approval delta.
+
+---
+
+entry: 351
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 01a2808c-8655-77d1-9860-57baf2241d3b
+authority: none needed
+base: 667875bca
+summary: Separate finding resolution, item purpose and dependency order in the existing cost guard
+concerns: execution-cost-guard
+
+## Question
+How should the owner's answer change the planning boundary after the withdrawn detour?
+
+## What was read
+`capabilities/planning.md` (ordering and dependencies), `plans/execution-cost-guard/ledger.md` (execution and review), `research.md` #341, #343, #345 and #346. This is a planner judgment on scope, not a new incident investigation.
+
+## Answer
+Owner feedback: “and will you prevent the agent from blocking work and saying that another change is needed before proceeing that ultiamtely isnt even needed?” Owner answered “yes” to including the necessity safeguard in execution-cost-guard. High confidence: cover the recommendation as well as a named dependency; the withdrawn item was recommended first, not required by a demonstrated failure. Keep unsafe actions stopped; separate evidence from prediction, compare existing cheaper paths and the cost/risk of new work, and leave genuine additional work to the owner. No pilot, standalone change or dispatch authorized by that answer.
+
+The owner approved narrowing the intervention to existing finding and planning rules. `capabilities/review.md` (settlement), `govkit/rules/findings.md` and `govkit/bin/lib/finding.mjs` (settle) show why the existing per-line reason is the first point for a declared prerequisite case. Batch settlement writes only at the end. The initial proposal to use a declared case in that reason is superseded below. Preserve safety stops and guard intake even when the original findings were open. This is the planner's choice of boundary, not a new review stage.
+
+The owner subsequently rejected word searching: “Basing this on searching for a specific word is dumb”. They distinguished an explicitly wanted outcome from an intermediary one, then clarified “I think the disposition is new item, new wanted item.” Their “Yes” agreed to one item model for intake and findings. This supersedes the declared prerequisite reason proposed above: resolution is a structured choice to propose a wanted item, never a prerequisite type or a prose trigger. The item needs independent owner intent or an enabling case tracing to an owner outcome. Only dependency relationships determine order. No change to worker authority follows from this decision.
+
+Owner asked to “read the rules for where what goes where” and agreed to applying the placement review. `capabilities/kit-text.md` and `govkit/docs/placement.md` put judgments with the record and mechanics in commands. `govkit/records/items.md` already collects Why and Why this is the least; `govkit/bin/lib/plan.mjs` intentParts normally omits the latter on shorter asks. Use these existing fields, show the enabling case once on all approval paths and avoid added card or findings-rule text. `govkit/bin/lib/finding-core.mjs` openLine, `govkit/bin/lib/finding.mjs` list/settle and the CLI must surface the same valid choices and repair. The settlement reason stays on the original line. No wording-only approval or worker grant is inferred.
+
+The owner asked to replay the previous error mode. Baseline: main 667875bca, readItem, checkItem, checkItems, itemStates and intentShown with the actual `items/evidence-reuse.md` and recommendation in `ledger.md` at records 0973b280c, pre-approval execution-cost-guard item and source in progress. Seven open findings at fbb877d5f; no govkit or test changes from 713993a7f. Follow-up 8e0500779 was owner-marked but only evidenced assent to planning. The historic untyped item, an Enabling reference with the original rationale, and an Owner line citing planning assent each returned no item or graph problems, ready for evidence-reuse, and a short ask containing the recommendation but not the minimum case. No approval, writes, host launches or proposed implementation were exercised in the replay. The new test must cover separate intake without settling the source; the settlement route alone would not have been invoked. False but nonempty attribution needs judgment, not a keyword heuristic.
+
+First-stop replay supersedes intake as the first test. Original review a75dc7bcf asks for a restart proof after future overlapping edits; blocked fbb877d5f has exactly the same tree. The actual failure was repeated worker abort, not a demonstrated need for separate work. No settlement or item delta exists to validate there. Keep the hold and show the next safe planning check in both route outputs (`action.mjs`); the off-command claim to the owner requires the speaking rule. No text classification or approval implied.
+
+Verified the original planner exchange on 2026-12-16, 13:29–13:36 UTC, lines 306–308 and 318, against the later governance approval entry 82. The agent offered local reverification but justified the extra project by possible future benefit, obtained assent to planning only, then composed a blocker assertion for the owner to forward. The echoed instruction is not independent evidence of a separate goal. Keep the test synthetic and assess the reasoning separately from command-state checks.
