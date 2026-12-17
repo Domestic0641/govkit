@@ -499,4 +499,24 @@ Not ready to pass (`findings`): one factual error in user documentation (Task 5)
 - `govkit/docs/hand-over.md` lines 568–570 in "The execution loop" still refer to `cheap-executor` escalating to `executor` · why: outside Task 5's Models-section scope · seen: `govkit/docs/hand-over.md` · for: execution
 
 ## Findings
-- [open] `govkit/docs/hand-over.md` (Models section, around line 650) falsely states that a task's `Profile: <slot>: <reason>` line may name `researcher`, contradicting R2, R3, and `plan.mjs` which refuse `Profile: researcher` on tasks (violates Documentation standard rule 5, "True") · evidence: `git diff ffdcd39ae..c348a88c8 -- govkit/docs/hand-over.md` vs `govkit/bin/lib/plan.mjs` (`TASK_SLOTS`) · touches: delivery
+- [corrected] `govkit/docs/hand-over.md` (Models section, around line 650) falsely states that a task's `Profile: <slot>: <reason>` line may name `researcher`, contradicting R2, R3, and `plan.mjs` which refuse `Profile: researcher` on tasks (violates Documentation standard rule 5, "True") · evidence: `git diff ffdcd39ae..c348a88c8 -- govkit/docs/hand-over.md` vs `govkit/bin/lib/plan.mjs` (`TASK_SLOTS`) · touches: delivery · why: Added Task 6 to remove researcher from allowed task Profile slots in govkit/docs/hand-over.md
+
+---
+
+entry: 10
+kind: owner-answer
+record: plan-ledger
+plan: researcher-profile
+action: planning
+route: delivery corrected
+date: 2026-12-17
+session: 37b21ccd-d394-4426-877c-cb8940ec66cf
+authority: Yes
+base: d12eda860
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 3
+- entry 9
