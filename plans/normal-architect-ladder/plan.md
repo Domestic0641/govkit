@@ -1,7 +1,7 @@
 # Plan: normal-architect-ladder
 
 Items: difficulty-model-pairs
-Risk: middle: Changes the host and project model-roles config schema used by all projects on this host, though fully reversible by git revert and caught by tests
+Risk: high: Changes the host and project model-roles config schema used by all projects on this host, though fully reversible by git revert and caught by tests · raised: Replaces the host and project model-roles config schema shared by six active govkit-v0.4.0 projects on this host (with 8 open change worktrees); host migration must follow release and govkit update --all
 Openness: middle: Core pair structure and defaults are settled, with schema, migration, and host-config update choices to resolve before building
 Reach: middle: Touches profile picking, settings parsing, session comparison, hand-over resolution, config defaults, docs, and tests that other kit commands depend on
 
