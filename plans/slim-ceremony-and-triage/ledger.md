@@ -1385,3 +1385,269 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 24
+kind: delivery-review
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: delivery-review
+route: passed
+date: 2026-12-17
+session: 77c4794e-dea5-45b2-89a8-b09db9550c4d
+authority: none needed
+base: df15de4df
+summary: Re-review passed: Tasks 12 and 13 resolve all four entry 20 findings, all 13 task proofs and the full project check (1169/1169 tests) pass, and no unplanned changes or findings remain.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` · exit 0 · 2 s · expected exit 0
+    # Subtest: Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+    ok 1 - Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+      ---
+      duration_ms: 1600.467322
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1912.320733
+- task 2 · `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` · exit 0 · 1.8 s · expected exit 0
+    # Subtest: Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+    ok 1 - Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs
+      ---
+      duration_ms: 1468.715991
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1786.414395
+- task 3 · `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    # Subtest: limit: the kit's text matches its list of limits
+    ok 1 - limit: the kit's text matches its list of limits
+      ---
+      duration_ms: 106.989034
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 226.444577
+- task 4 · `node --test --test-name-pattern="Phase 1 records only actual take-ups" tests/govkit/action-intent.test.mjs` · exit 0 · 2.1 s · expected exit 0
+    # Subtest: Phase 1 records only actual take-ups
+    ok 1 - Phase 1 records only actual take-ups
+      ---
+      duration_ms: 1819.138017
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2052.221551
+- task 5 · `node --test --test-name-pattern="taken target or incomplete worker follow-up" tests/govkit/follow-up.test.mjs` · exit 0 · 1.4 s
+    # Subtest: taken target or incomplete worker follow-up: worker filing refuses missing or blank why and seen, reports each and files valid siblings
+    ok 2 - taken target or incomplete worker follow-up: worker filing refuses missing or blank why and seen, reports each and files valid siblings
+      ---
+      duration_ms: 390.168166
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1342.092729
+- task 6 · `node --test --test-name-pattern="slim item preserves the decision" tests/govkit/check-route.test.mjs` · exit 0 · 0.9 s · expected exit 0
+    # Subtest: slim item preserves the decision: a new item needs no retired headings, scope and outcomes survive, and only the scenario delta is asked and recorded
+    ok 1 - slim item preserves the decision: a new item needs no retired headings, scope and outcomes survive, and only the scenario delta is asked and recorded
+      ---
+      duration_ms: 621.004767
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 849.837157
+- task 7 · `node --test --test-name-pattern="authored scenario coverage" tests/govkit/record.test.mjs` · exit 0 · 2.2 s · expected exit 0
+    # Subtest: authored scenario coverage: delta rows pass, full legacy rows stay valid, lost changed or removed rows and a missing baseline fail
+    ok 1 - authored scenario coverage: delta rows pass, full legacy rows stay valid, lost changed or removed rows and a missing baseline fail
+      ---
+      duration_ms: 1863.201423
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2154.790801
+- task 8 · `node --test --test-name-pattern="completion keeps unchanged and removed scenarios" tests/govkit/complete-merge.test.mjs` · exit 0 · 9.7 s · expected exit 0
+    # Subtest: completion keeps unchanged and removed scenarios
+    ok 1 - completion keeps unchanged and removed scenarios
+      ---
+      duration_ms: 9386.25531
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9630.061063
+- task 9 · `node --test --test-name-pattern="exception-only review records" tests/govkit/records.test.mjs` · exit 0 · 0.4 s · expected exit 0
+    # Subtest: exception-only review records: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not
+    ok 1 - exception-only review records: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not
+      ---
+      duration_ms: 185.50955
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 350.698628
+- task 10 · `node --test --test-name-pattern="review keeps evidence and offers once" tests/govkit/hand-packets.test.mjs` · exit 0 · 5 s · expected exit 0
+    # Subtest: review keeps evidence and offers once
+    ok 1 - review keeps evidence and offers once
+      ---
+      duration_ms: 4738.687152
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4986.877331
+- task 11 · `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    # Subtest: limit: the kit's text matches its list of limits
+    ok 1 - limit: the kit's text matches its list of limits
+      ---
+      duration_ms: 86.078678
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 205.910864
+- task 12 · `node --test tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/plan.test.mjs` · exit 0 · 103.4 s · expected exit 0
+    # Subtest: itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+    ok 382 - itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+      ---
+      duration_ms: 0.991245
+      type: 'test'
+      ...
+    1..382
+    # tests 382
+    # suites 0
+    # pass 382
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 103321.608682
+- task 13 · `node --test tests/govkit/delivery-gates.test.mjs tests/govkit/open.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 65.4 s · expected exit 0
+    # Subtest: pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+    ok 59 - pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+      ---
+      duration_ms: 1.237087
+      type: 'test'
+      ...
+    1..59
+    # tests 59
+    # suites 0
+    # pass 59
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 65326.830238
+
+## Mechanical check
+- Size: 39 files changed, +1130 -732 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 6 (entry 11): No; added explicit absence assertions in `action-intent.test.mjs` where no existing assertion required the retired headings., task 13 (entry 23): Added `govkit/bin/lib/plan-state.mjs 408` to `tests/govkit/code-limits.txt` because `code-boundaries.test.mjs` failed on it being unlisted and over the 400-line default cap.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 289.9 s
+    Time: 289.9 s in the run, against 360 s at growing; 1169 tests
+    Test files over 150 s: none
+- Proof lines: task 1 f2b658a8e727; task 2 701df55ee953; task 3 05cdb3703108; task 4 a76567919304; task 5 609ca7ce232c; task 6 91403bf57ad0; task 7 94f706ac4c53; task 8 324592137e29; task 9 f07366ee3cf6; task 10 4dab6a507190; task 11 b6bc012cc168; task 12 479363c12868; task 13 bcf3de4cb06a
+- Inputs: version 1 · project 55de0949e2aa603a50977d873dd341886dc09c130ff1ef89130db48866d7e17d · proof 1 b92ffa37185b0751ae187cc9d63d800006d81503c5c7a0d471a4533140d83c08 · proof 2 1f31e654a45e2fccaea0799291e0f60a4e85ec0d2272624f7b820b06e391dde6 · proof 3 b0c26827a7679124478c3344095cd8819e43738fc78679a74586d2c75f5132c7 · proof 4 84d026a8de37ff8fb60c1134ba8e5e04dfaa6ec7aaa850135a270dad40c625b9 · proof 5 9c164ec292a1d2c33d4adb9eb08e158a74911cb50ab48e91b6ef95ae1cf58551 · proof 6 786cc2fb595ca0f3c493ad2bbba667153a67fbaf8fcb1cd3cef0ad5cee8562ab · proof 7 fa184035f564b21228871a0772cccd743084617a99653840bd1f82b2989f5b79 · proof 8 3ad6abdfbc8d87fcd6f22a4b9f36610f1303e94a3c8c231259973fa0484ae29c · proof 9 da57894375a16099f0c6d4eab7300e22f13ddb66ba5c2a88633ef62877245439 · proof 10 66d8188d750ceb753bf7f3027df56473e1b66bbdd0b131f2fdee5f526db2c8c1 · proof 11 ddf90846fa85a737df113d20dde796753803f5c96697fe91135e76f14552d408 · proof 12 fa8a9aa0ccc24d1a434a6d223b6f9f3032f45e1acb3ec916187093147a073415 · proof 13 e91d4768762dcd36bddca77eccc4dd22efe6e3c49f66fed5ea36aaaefc5982fa
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed; task 12 passed; task 13 passed
+- Checked on: code b1c18000d452530d34ef1784dcda25d122e9cd7e · default branch 667875bca147a139740995dc13b77d2d3d1a8933 · project check passed
+flags: differs from the task, task 6; differs from the task, task 13
+
+## What was read and what the check flagged?
+Read the re-review mechanical check at `df15de4df`, the amended plan (`plans/slim-ceremony-and-triage/plan.md`, Tasks 12–13 and updated Parts affected / Tests), evidence entries 22–23, the diff `ebd45f249..df15de4df` across all 9 touched files, earlier review entry 20 (`0bf209a59`), `tests/govkit/code-boundaries.test.mjs`, and the `code-design` and `testing` standards. The mechanical check passed all 13 task proofs and the full project check (`1169` tests in `289.9 s`, under the `360 s` growing ceiling, no file over `150 s`), reported `Changed outside all task write scopes: none`, `Named by a step, and not changed: none`, and `Open or note findings in the evidence: none`. It flagged `differs from the task, task 6` (already reviewed in entry 20) and `differs from the task, task 13` for adding `govkit/bin/lib/plan-state.mjs 408` to `tests/govkit/code-limits.txt`.
+
+## Is each task delivered as planned?
+Tasks 1–11: unchanged since entry 20.
+- Task 12 (entry 22): delivered as planned. `govkit/bin/lib/record-cmd.mjs` line 482 now accepts both `open` and `offered` follow-ups in `analyseItem`, matching its error message and `action.mjs` (resolving entry 20 finding 1). All six in-scope test updates in `action-corrections.test.mjs`, `action-intent.test.mjs`, `follow-up.test.mjs`, `hand-packets.test.mjs`, and `plan.test.mjs` match the approved contracts while keeping the `offered` take-up test (`action-corrections.test.mjs:191`) passing (resolving entry 20 finding 2). Proof of record exited 0 with 382/382 tests passing.
+- Task 13 (entry 23): delivered as planned with one disclosed, justified addition. `tests/govkit/delivery-gates.test.mjs` now asserts `records:research.md` in repeat delivery packets and `tests/govkit/open.test.mjs` matches the delta scenario row and ` (added)` refusal wording (resolving entry 20 finding 3). `tests/govkit/code-limits.txt` updates the 11 modified JS modules to their exact current line counts and adds `govkit/bin/lib/plan-state.mjs 408` (which grew from 389 lines on `main` to 408 lines in earlier tasks, exceeding the 400-line unlisted cap in `code-boundaries.test.mjs`; resolving entry 20 finding 4). Proof of record exited 0 with 59/59 tests passing.
+
+## Did anything unplanned change?
+No. `Changed outside all task write scopes: none`; all 9 files in `ebd45f249..df15de4df` are within Tasks 12–13 `Write:` lists. Task 13's disclosed addition of `govkit/bin/lib/plan-state.mjs 408` to `tests/govkit/code-limits.txt` is inside its write scope, required for `code-boundaries.test.mjs`, and consistent with the plan's approved decision to keep module splits in the queued `split-oversized-bin-modules` item.
+
+## Was every action taken covered by an approval?
+Tasks 1–11: unchanged since entry 20. Compared evidence entries 22–23 (`Actions that needed a yes: none`) against Tasks 12–13 (`Actions: none`) and the plan's `Actions that need a yes` (`none`); none taken.
+
+## Were the planned tests and documents made?
+Tasks 1–11 and documents: unchanged since entry 20. Tasks 12–13 updated all planned test files (`action-corrections.test.mjs`, `action-intent.test.mjs`, `follow-up.test.mjs`, `hand-packets.test.mjs`, `plan.test.mjs`, `delivery-gates.test.mjs`, `open.test.mjs`) and `code-limits.txt`, and all pass in both task proofs and the full project check (1169/1169 tests). Checked against `code-design` and `testing` standards: the 1-line fix in `record-cmd.mjs` keeps validation in its existing boundary owner, the updated tests pin workflow/form contracts rather than incidental layout, and `code-limits.txt` matches exact line counts without violating the approved non-split boundary.
+
+## Is each scenario shown by evidence?
+All four findings from entry 20 are resolved: `offered` follow-up take-up validation now passes (`tests/govkit/action-corrections.test.mjs:191`) and the full project check passes (1169/1169 tests). Scenario evidence mappings and `owner`-confirmed `To check:` instructions are otherwise unchanged since entry 20.
+
+## What could be improved
+none
+
+## Findings
+none
