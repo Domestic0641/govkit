@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: difficulty-model-pairs (the owner said: Approve)
