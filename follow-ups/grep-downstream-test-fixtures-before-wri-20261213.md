@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: unified-planner-and-fast-execution (the owner said: Okay, that's approved.)
