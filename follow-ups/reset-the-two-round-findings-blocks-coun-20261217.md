@@ -30,5 +30,5 @@ none
 - seen-in: researcher-profile
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, please attach one to the gates item and two complete it right now.)
