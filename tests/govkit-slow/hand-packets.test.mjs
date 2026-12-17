@@ -526,7 +526,7 @@ test('planner: hand --unit planning --items starts the planner of an item alread
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
   const run = calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--title') + 1], 'planning · p1'); assert.equal(run[run.indexOf('--cwd') + 1], wt);
-  assert.equal(handJson(wt, r.id).profile, 'medium.planner', 'openness high: the medium planner');
+  assert.equal(handJson(wt, r.id).profile, 'high.planner', 'openness high: the high planner');
   assert.equal(handJson(wt, r.id).state, 'handed-on');
   assert.match(r.output, /^made: change\/p1/m); assert.match(r.output, /^planner: planning · p1/m);
   refused('planner-exists', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'alpha'}), /talk to it/);

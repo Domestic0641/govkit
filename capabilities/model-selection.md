@@ -66,7 +66,7 @@ Each role in a piece of work runs on the model and effort named for its difficul
 
 #### Scenario: The planner
 - WHEN the Phase 1 ratings are given for what is starting now
-- THEN openness and reach pick the difficulty tier: `low` when both are low or when one is middle and the other low, `high` when both are high, and `medium` otherwise; the planner runs on that tier's `planner`, and unrated work defaults to the `low` tier; an executor profile never plans
+- THEN the higher of openness and reach picks the difficulty tier (`low` when both are low, `medium` when the higher is middle, `high` when either is high); the planner runs on that tier's `planner`, and unrated work defaults to the `low` tier; an executor profile never plans
 
 #### Scenario: One planner
 - WHEN a piece of work is planned
@@ -113,4 +113,4 @@ Each role in a piece of work runs on the model and effort named for its difficul
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's tier or worker slot, the provider, model and effort it names, and the rating or choice that picked it
 
-(plan `normal-architect-ladder`)
+(plan `max-rating-picks-tier`)

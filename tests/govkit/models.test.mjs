@@ -42,13 +42,13 @@ test('all nine combinations of openness and reach pick the tier and role slots; 
   }
   assert.deepEqual(got, [
     'low low low low.planner low.reviewer low.planner',
-    'low middle low low.planner low.reviewer low.planner',
-    'low high medium medium.planner medium.reviewer medium.planner',
-    'middle low low low.planner low.reviewer low.planner',
+    'low middle medium medium.planner medium.reviewer medium.planner',
+    'low high high high.planner high.reviewer high.planner',
+    'middle low medium medium.planner medium.reviewer medium.planner',
     'middle middle medium medium.planner medium.reviewer medium.planner',
-    'middle high medium medium.planner medium.reviewer medium.planner',
-    'high low medium medium.planner medium.reviewer medium.planner',
-    'high middle medium medium.planner medium.reviewer medium.planner',
+    'middle high high high.planner high.reviewer high.planner',
+    'high low high high.planner high.reviewer high.planner',
+    'high middle high high.planner high.reviewer high.planner',
     'high high high high.planner high.reviewer high.planner',
   ]);
   assert.equal(pickSlot('planner', {ratings: {risk: 'high', openness: 'low', reach: 'low'}}).slot, 'low.planner', 'risk does not move the tier');
@@ -261,7 +261,7 @@ test('slots are read from the kit, the host and the project, the narrowest winni
   assert.deepEqual(at({repo, env}), ['host-m', 'host', 'high', 'host']);
   project(repo, 'tiers:\n  medium:\n    planner:\n      thinking: low\n');
   assert.deepEqual(at({repo, env}), ['host-m', 'host', 'low', 'project']);
-  assert.equal(resolveModels({kitRoot, repo, env, ratings: {risk: 'low', openness: 'middle', reach: 'high'}}).planner.model, 'host-m', 'the role takes its picked slot\'s settings');
+  assert.equal(resolveModels({kitRoot, repo, env, ratings: {risk: 'low', openness: 'middle', reach: 'middle'}}).planner.model, 'host-m', 'the role takes its picked slot\'s settings');
   host('version: 1\ntiers:\n  mighty:\n    planner:\n      model: m\n');
   assert.throws(() => resolveProfiles({kitRoot, repo, env}), /not a tier/);
 }));

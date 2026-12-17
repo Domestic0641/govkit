@@ -93,14 +93,14 @@ low), `high.planner` (Fable 5.2, low), and `high.reviewer` (Fable 5.2,
 medium). The ratings pick the slot for each role; a choice the owner names for
 a role wins over the pick.
 
-Openness and reach alone pick the difficulty tier; risk governs whether
-reviews and owner acceptance happen, never model strength:
+Openness and reach alone pick the difficulty tier (`max(openness, reach)`);
+risk governs whether reviews and owner acceptance happen, never model strength:
 
 | Openness | Reach low | Reach middle | Reach high |
 |---|---|---|---|
-| low | `low` | `low` | `medium` |
-| middle | `low` | `medium` | `medium` |
-| high | `medium` | `medium` | `high` |
+| low | `low` | `medium` | `high` |
+| middle | `medium` | `medium` | `high` |
+| high | `high` | `high` | `high` |
 
 | Role | Runs on |
 |---|---|
@@ -656,11 +656,11 @@ as much again on average. Run on 2026-12-07 through Paseo (pi, the
 
 ### Difficulty tier follows openness and reach, while risk governs review presence
 
-- **Choice:** openness and reach alone pick the difficulty tier: `low` when
-  both are low or one is middle and the other low; `high` when both are high;
-  `medium` otherwise (`low` when unrated). Risk governs whether plan review,
-  fresh delivery review and owner acceptance happen, and never changes the
-  difficulty tier or model strength.
+- **Choice:** openness and reach alone pick the difficulty tier as
+  `max(openness, reach)`: `low` when both are low (or unrated), `medium` when
+  the higher is middle, and `high` when either is high. Risk governs whether
+  plan review, fresh delivery review and owner acceptance happen, and never
+  changes the difficulty tier or model strength.
 - **Why:** openness (how open-ended the problem is) and reach (how many coupled
   parts the change touches) measure the reasoning and coordination difficulty of
   planning and reviewing the design. Risk measures the reversibility and blast
