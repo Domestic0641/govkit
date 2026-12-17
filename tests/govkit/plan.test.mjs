@@ -8,7 +8,7 @@ import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/reco
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -53,17 +53,9 @@ const ITEM_A = `# Notes are kept and searched
 Notes are lost between runs
 and cannot be searched.
 
-## Contributes to
-- notes: notes are kept and can be searched.
-- shell: the shell exits cleanly.
-- Objective: owner experience, because notes are not lost.
-
 ## What changes
 - Notes are kept between runs.
 - Notes can be searched.
-
-## Why this is the least
-A smaller change would leave the wanted outcome undone.
 
 ## You will see
 - A note added yesterday is still listed today.
@@ -123,15 +115,8 @@ const ITEM_B = `# Tidy output
 ## Why
 Output is untidy.
 
-## Contributes to
-- notes: output is tidy.
-- Objective: owner experience.
-
 ## What changes
 - Output is tidy.
-
-## Why this is the least
-A smaller change would leave the wanted outcome undone.
 
 ## You will see
 - Each note on one line.
@@ -364,7 +349,7 @@ test('parseItem on a sound example: two capability sections', () => {
   assert.equal(it.dependsNone, true);
   assert.deepEqual(it.dependsOn, []);
   assert.equal(it.followUps, 'none');
-  assert.deepEqual(it.sections, ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections, ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
   assert.deepEqual(it.capabilities.map(c => [c.name, c.ops.map(o => [o.op, o.n, o.name]), c.bad]), [
     ['notes', [['add', undefined, 'Notes can be searched'], ['change', 1, 'Notes survive a restart'], ['remove', 3, 'Notes print in order']], []],
     ['shell', [['add', undefined, 'Shell exits cleanly']], []]]);
@@ -386,10 +371,24 @@ test('parseItem: dependencies, bad blocks, odd input', () => {
   assert.deepEqual(parseItem(null).capabilities, []);
 });
 
-// ---- checkItem: why it is the least, and a capability section that changes no requirement
-test('checkItem names an item without the line on why it is the least', () => {
-  const out = checkItem(parseItem(ITEM_B.replace(/## Why this is the least\n[^\n]*\n\n/, '')), itemCtx({id: 'item-b'}));
-  assert.ok(out.some(l => /Why this is the least.*missing or empty/.test(l)), out.join('\n'));
+// ---- checkItem: the slim fields, and a capability section that changes no requirement
+test('checkItem accepts an item without the retired headings and still requires You will see', () => {
+  const out = checkItem(parseItem(ITEM_B.replace(/## You will see\n[^\n]*\n\n/, '')), itemCtx({id: 'item-b'}));
+  assert.ok(out.some(l => /"## You will see" is missing or empty/.test(l)), out.join('\n'));
+  assert.deepEqual(checkItem(itemB(), itemCtx({id: 'item-b'})), []);
+});
+test('scenarioDiff matches by normalized name and WHEN/THEN, keeping deleted text; requirementDelta uses requirement identity', () => {
+  const before = [{n: 1, name: 'Old', removed: false, sentence: 's', scenarios: [
+    {name: 'Same', when: ['a  note is added'], then: ['`list` shows it']},
+    {name: 'Changes', when: ['old when'], then: ['old then']},
+    {name: 'Gone', when: ['gone when'], then: ['gone then']}]}];
+  const after = [{name: 'same', when: ['a note is added'], then: ['`list` shows it']},
+    {name: 'Changes', when: ['new when'], then: ['new then']}, {name: 'Fresh', when: ['fresh when'], then: ['fresh then']}];
+  const d = scenarioDiff(before[0].scenarios, after);
+  assert.deepEqual([d.unchanged.map(s => s.name), d.added.map(s => s.name), d.changed.map(x => [x.was.name, x.now.name]), d.removed.map(s => s.name)], [['same'], ['Fresh'], [['Changes', 'Changes']], ['Gone']]);
+  const delta = requirementDelta('notes', [{op: 'remove', n: 1, name: 'Old', reason: 'obsolete', raw: 'raw'}], before)[0];
+  assert.deepEqual([delta.beforeKnown, delta.removed.map(s => [s.name, s.when, s.then])], [true, [['Same', ['a note is added'], ['`list` shows it']], ['Changes', ['old when'], ['old then']], ['Gone', ['gone when'], ['gone then']]]]);
+  assert.deepEqual(requirementDelta('notes', [{op: 'change', n: 1, name: 'New', sentence: 's2', scenarios: after, raw: 'raw'}], before)[0].changed.map(x => x.was.name), ['Changes']);
 });
 test('checkItem accepts a capability section that states that no requirement changes, with its reason; acceptance applies nothing for it', () => {
   const noneOf = line => ITEM_B.replace(/## Capability: notes[\s\S]*?(?=## Follow-ups taken up)/, `## Capability: notes\n${line}\n\n`), none = noneOf('No requirement changes: the output is tidied by a wording fix.');
@@ -638,24 +637,21 @@ test('inLevel: a step belongs to its level and the ones above it; a step with no
   assert.deepEqual(at('review'), ['read-plan', 'check-tasks', 'review-risks', 'level-right']);
   assert.equal(at('challenge').length, 5);
 });
-test('parseItem reads Contributes to and You will see; an older item has neither and still parses and shows', () => {
+test('parseItem reads the stable fields; an older item with the retired headings still parses and shows without them', () => {
   const it = itemA();
-  assert.deepEqual(it.contributes.map(b => b.label), ['notes', 'shell', 'Objective']);
-  assert.equal(it.contributes[0].text, 'notes are kept and can be searched.');
   assert.equal(it.see, '- A note added yesterday is still listed today.');
-  const old = parseItem(ITEM_A.replace(/## Contributes to[\s\S]*?## What changes/, '## What changes').replace(/## You will see[\s\S]*?## Not included/, '## Not included'));
-  assert.deepEqual([old.contributes, old.see, old.capabilities.length], [[], '', 2]);
+  const oldText = ITEM_A.replace('## Why\n', '## Contributes to\n- notes: x.\n- Objective: owner experience.\n\n## Why\n').replace('## Not included\n', '## Why this is the least\nsmaller.\n\n## Not included\n');
+  const old = parseItem(oldText);
+  assert.deepEqual([old.why, old.see, old.capabilities.length], [it.why, it.see, 2]);
+  assert.ok(old.sections.includes('Contributes to') && old.sections.includes('Why this is the least'), 'the old headings are still readable');
+  const shown = intentShown({items: [{id: 'item-a', title: old.title, capabilities: old.capabilities.map(c => c.name), dependsOn: old.dependsOn, why: old.why, whatChanges: old.whatChanges, see: old.see, notIncluded: old.notIncluded}]});
+  assert.ok(shown.includes('**You will see**') && !shown.includes('Contributes to') && !shown.includes('Why this is the least'), shown);
 });
-test('checkItem: Contributes to and You will see are required, one bullet for each capability, one Objective', () => {
-  const run = (from, to) => checkItem(parseItem(mutate(ITEM_A, from, to)), itemCtx());
+test('checkItem: You will see is required; retired headings are neither required nor validated', () => {
   const has = (out, re) => assert.ok(out.some(x => re.test(x)), out.join('|'));
-  has(run('- shell: the shell exits cleanly.\n', ''), /no bullet for capability "shell"/);
-  has(run('- shell: the shell', '- other: the shell'), /names "other", which has no capability section/);
-  has(run('- Objective: owner experience, because notes are not lost.', ''), /exactly one "- Objective:/);
-  has(run('- Objective: owner experience, because notes are not lost.', '- Objective: \n'), /"Objective" says nothing|exactly one/);
-  has(run('## You will see\n- A note added yesterday is still listed today.', '## You will see\n'), /"## You will see" is missing/);
-  const bare = ITEM_A.replace(/## Contributes to[\s\S]*?## What changes/, '## What changes');
-  has(checkItem(parseItem(bare), itemCtx()), /"## Contributes to" is missing/);
+  has(checkItem(parseItem(mutate(ITEM_A, '## You will see\n- A note added yesterday is still listed today.', '## You will see\n')), itemCtx()), /"## You will see" is missing/);
+  const oldText = ITEM_A.replace('## Why\n', '## Contributes to\n- notes: x.\n\n## Why\n').replace('## Not included\n', '## Why this is the least\nsmaller.\n\n## Not included\n');
+  assert.deepEqual(checkItem(parseItem(oldText), itemCtx()), []);
 });
 test('a Why over two sentences or 60 words is a note, not a refusal; a long title is a note', () => {
   const run = why => parseItem(mutate(ITEM_A, 'Notes are lost between runs\nand cannot be searched.', why));
@@ -686,7 +682,7 @@ test('the raw item template parses without throwing and reports placeholders', (
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
   const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
-  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on']);
+  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: <name>', 'Follow-ups taken up']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -817,11 +813,12 @@ test('protectedChanges: the Items line and the parts a wording change may not to
   assert.deepEqual(protectedChanges(a, a.replace('## Not included', '## Decisions\n\n### D\n- **Choice:** c\n\n## Not included')), []);
 });
 test('intentShown numbers the items and names what each depends on; a new capability is explained once, before them', () => {
-  const item = (id, extra = {}) => ({id, title: `Title ${id}`, capabilities: ['tags'], dependsOn: [], why: `why ${id}`, contributesText: `- tags: helps ${id}`, whatChanges: `changes ${id}`, see: `- see ${id}`, notIncluded: `not ${id}`, ...extra});
+  const item = (id, extra = {}) => ({id, title: `Title ${id}`, capabilities: ['tags'], dependsOn: [], why: `why ${id}`, whatChanges: `changes ${id}`, see: `- see ${id}`, notIncluded: `not ${id}`, ...extra});
   const shown = intentShown({items: [item('a'), item('b', {dependsOn: ['a', 'z']})], newCapabilities: [{name: 'tags', whatItIs: 'tags notes.'}, {name: 'notes', whatItIs: 'old'}], existing: ['notes'], next: 'Build a first.'});
   assert.ok(shown.startsWith('### New capability: tags\n\ntags notes.\n\n### Item 1 of 2: Title a\n\n- Capability: tags (new)\n- Depends on: nothing\n'), shown);
-  assert.ok(shown.includes('- Depends on: nothing\n\n**Contributes to**\n\n- tags: helps a\n\n**Why**\n\nwhy a\n\n**What changes**\n\nchanges a\n\n**You will see**\n\n- see a\n\n**Not included**\n\nnot a'), shown);
-  assert.ok(!intentShown({items: [item('o', {contributesText: '', see: ''})]}).includes('Contributes to'), 'an older item shows without the new parts');
+  assert.ok(shown.includes('- Depends on: nothing\n\n**Why**\n\nwhy a\n\n**What changes**\n\nchanges a\n\n**You will see**\n\n- see a\n\n**Not included**\n\nnot a'), shown);
+  assert.ok(!shown.includes('Contributes to') && !shown.includes('Why this is the least'), 'the retired headings are not part of the ask');
+  assert.ok(intentShown({items: [item('o', {see: ''})]}).includes('**What changes**'), 'an older item without You will see still shows its scope');
   assert.ok(shown.includes('### Item 2 of 2: Title b\n\n- Capability: tags (new)\n- Depends on: item 1, z\n') && shown.split('### New capability').length === 2, 'notes exists: not explained');
   assert.ok(shown.endsWith('### If you say yes\n\n- The wanted items are recorded, in this order: item 1, Title a (a); item 2, Title b (b).\n- New capability recorded: tags.\n\nRecommended next step: Build a first.'), shown);
 });
@@ -829,7 +826,7 @@ test('planShown and meaningOf: what the owner is put, and the span the approval 
   const p = parsePlan(PLAN), shown = planShown(p);
   assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Review:'));
   assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: by a fresh reviewer, who tests each risk and assumption it states. Why: a sample plan, reviewed in the test's own context"));
-  assert.ok(shown.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && shown.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small (checked: read the sample)') && shown.indexOf('### Simpler') < shown.indexOf('### Risks') && shown.indexOf('### Risks') < shown.indexOf('How it is reviewed'));
+  assert.ok(shown.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && shown.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small (checked: read the sample)') && shown.includes('### Not included\n\n- syncing.') && shown.indexOf('### Simpler') < shown.indexOf('### Not included') && shown.indexOf('### Not included') < shown.indexOf('### Risks') && shown.indexOf('### Risks') < shown.indexOf('How it is reviewed'));
   assert.ok(shown.endsWith(`### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built.\n- ${ACTIONS_ONLY}\n\n${CHOICE_BEYOND}`), shown);
   assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
   const m = meaningOf(PLAN);
@@ -1017,7 +1014,7 @@ test('planShown for a plan with ratings shows them, a reason each and "After you
 });
 // ---- the four texts the owner is asked on: what is wanted (which is the one ask of simple work), a plan, a plan with decisions that are the owner's, and a plan reviewed first
 const LOOKED = (risk = 'low', openness = 'low', reach = 'low') => ({risk: {rating: risk, reason: 'r'}, openness: {rating: openness, reason: 'o'}, reach: {rating: reach, reason: 'x'}});
-const wanted = (extra = {}) => { const item = parseItem(ITEM_A); return {id: 'item-a', title: item.title, capabilities: item.capabilities.map(c => c.name), dependsOn: [], why: item.why, whatChanges: item.whatChanges, least: 'It is the least: one command.', notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops})), ...extra}; };
+const wanted = (extra = {}) => { const item = parseItem(ITEM_A); return {id: 'item-a', title: item.title, capabilities: item.capabilities.map(c => c.name), dependsOn: [], why: item.why, whatChanges: item.whatChanges, notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops})), ...extra}; };
 test('the ask about what is wanted ends with the way the item to begin on goes and when the owner is next asked or told, one text for each of the four ways', () => {
   const ask = (look, more = {}) => intentShown({items: [wanted()], next: 'Begin.', firstLook: look, ...more}), plain = wanted({capabilityOps: []});
   const ways = {simple: ask(LOOKED()), 'ask-first': ask(LOOKED('middle', 'middle')), 'review-first': ask(LOOKED('high')), 'in-place': intentShown({items: [plain], next: 'Begin.', firstLook: LOOKED(), inPlace: true})};
@@ -1036,16 +1033,17 @@ test('the ask about what is wanted ends with the way the item to begin on goes a
 test('the ask for simple work is the ask about what is wanted: the item whole, the first-look ratings and the known actions, with no parts, no tasks and no plan', () => {
   const op = wanted().capabilityOps.flatMap(c => c.ops)[0], shown = intentShown({items: [wanted()], next: 'Begin.', firstLook: LOOKED(), actions: ['Push the branch `change/p1` · where: origin · why: the owner reads it there']});
   assert.ok(shown.startsWith('First look (a first guess): risk low, openness low, reach low.\n\n### Item 1 of 1: Notes are kept and searched\n'), shown);
-  assert.ok(op && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && shown.includes(`**Added requirement, in ${wanted().capabilityOps[0].name}**\n\n${op.raw.trim()}`) && shown.includes('**Not included**'), shown);
+  assert.ok(op && !shown.includes('Why this is the least') && !shown.includes('Contributes to') && shown.includes(`**Added requirement, in ${wanted().capabilityOps[0].name}**\n\n${op.raw.trim()}`) && shown.includes('**Not included**'), shown);
   assert.ok(shown.includes(`### Actions that need your yes\n\n1. Push the branch change/p1 · where: origin · why: the owner reads it there\n\n### If you say yes\n\n- The wanted item is recorded: item 1, Notes are kept and searched (item-a).\n- ${ACTIONS_ONLY}\n\nRecommended next step: Begin.\n\nHow it goes: as simple work.`), shown);
   for (const gone of ['### Parts affected', '### Tasks', '### How it will be built', '### Your choice', '### The ratings', 'Executive summary']) assert.ok(!shown.includes(gone), `${gone} is not in the ask for simple work`);
   assert.ok(intentShown({items: [wanted()], firstLook: LOOKED()}).includes(`### Actions that need your yes\n\n${NO_ACTIONS_KNOWN}\n\n### If you say yes`), 'no action known: one line says so');
-  // only the item to begin on is shown whole, and work beyond simple is asked as before: no least, no requirement text, no actions block
-  const second = intentShown({items: [wanted({capabilityOps: []}), wanted({id: 'item-b'})], firstLook: LOOKED()});
-  assert.equal(second.split('**Why this is the least that does it**').length, 2, second);
-  assert.ok(!second.includes('requirement, in '), 'the second item\'s requirement text is not printed');
+  // only the item to begin on shows its requirement delta, and work beyond simple is asked with the concise item block only
+  const second = intentShown({items: [wanted(), wanted({id: 'item-b'})], firstLook: LOOKED()}), atSecond = second.indexOf('### Item 2 of 2');
+  assert.ok(second.indexOf('requirement, in ') > 0 && second.indexOf('requirement, in ') < atSecond, second);
+  assert.ok(!second.slice(atSecond).includes('requirement, in '), 'the second item\'s requirement text is not printed');
+  assert.ok(!second.includes('Why this is the least') && !second.includes('Contributes to'), second);
   const beyond = intentShown({items: [wanted()], next: 'Begin.', firstLook: LOOKED('middle')});
-  assert.ok(!beyond.includes('Why this is the least') && !beyond.includes('### Actions that need your yes') && !beyond.includes('requirement, in ') && !beyond.includes(ACTIONS_ONLY), beyond);
+  assert.ok(!beyond.includes('Why this is the least') && !beyond.includes('Contributes to') && !beyond.includes('### Actions that need your yes') && !beyond.includes('requirement, in ') && !beyond.includes(ACTIONS_ONLY), beyond);
 });
 const ASKED = '- **Choice:** plain grep over the file.', WITH_ASK = (ask = 'Should search read `the notes file` each time?') => mutate(PLAN, ASKED, `- **Ask:** ${ask}\n${ASKED}`);
 test('a decision may carry an "Ask" line: the ask on a plan prints those decisions first, each with its question, the choice recommended, the options rejected and the reason; a plan with none prints as before', () => {
@@ -1248,12 +1246,12 @@ test('Phase 1 requires a separate agent reason per factor', () => {
 
 test('Phase 1 uses selected items for whole-item text, the way line, and in-place eligibility', () => {
   const phaseOneRatings = Object.fromEntries([['risk', 'local writes'], ['openness', 'decided'], ['reach', 'one file']].map(([f, reason]) => [f, {rating: 'low', reason}]));
-  const items = [wanted(), wanted({id: 'item-b', least: 'Second is minimal.', capabilityOps: []}), wanted({id: 'item-c', least: 'Third is minimal.', capabilityOps: []})];
+  const items = [wanted(), wanted({id: 'item-b', capabilityOps: []}), wanted({id: 'item-c', capabilityOps: []})];
   const spec = {items, start: ['item-b', 'item-c'], phaseOneRatings, inPlace: true};
   assert.equal(wayOfLook(spec), 'in-place');
   assert.equal(wayOfLook({...spec, start: [items[0].id, 'item-b']}), 'simple');
   assert.equal(inPlaceEligible(phaseOneRatings, []), false);
-  assert.deepEqual(intentParts({...spec, whole: true}).blocks.map(block => block.includes('Why this is the least')), [false, true, true]);
+  assert.deepEqual(intentParts({...spec, whole: true}).blocks.map(block => block.includes('requirement, in ')), [false, false, false]);
   const shown = intentShown(spec);
   assert.match(shown, /Risk: low: local writes\n- Openness: low: decided\n- Reach: low: one file/);
   assert.match(shown, /How items 2, 3 go, the ones to begin on:/);

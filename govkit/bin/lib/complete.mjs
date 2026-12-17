@@ -11,7 +11,7 @@ import {git, inCommand, readsChanged, readAt, branchTip, commitOf, codeId} from 
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
-import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText} from './inputs.mjs';
+import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText, baselineOfItems} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, previewMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
@@ -107,7 +107,7 @@ function simpleEntry(ctx, t, {yes, where, rows, raised}) {
 export function completionBlocks(ctx, t) {
   const {repo} = ctx, L = [], text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ref = defaultOrHead(repo);
   const got = planItems(repo, plan.items, ref);
-  L.push(...completionScenarios(plan, got.items));
+  L.push(...completionScenarios(plan, got.items, baselineOfItems(repo, got.items)));
   let entries = [];
   try { entries = parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries; } catch { /* none yet */ }
   L.push('', '## Evidence', '');
@@ -188,7 +188,8 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     try { simpleLedger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
     const yes = yesOf(simpleLedger);
     if (!yes) throw refuse('no-yes', 'owner-action', `the ledger holds no approval entry with the owner's words, so no yes is recorded for this work; the owner is to be asked.`, 'Nothing was changed.');
-    const rows0 = confirmRows(planItems(repo, plan0.items, defaultOrHead(repo)).items, plan0);
+    const got0 = planItems(repo, plan0.items, defaultOrHead(repo)).items;
+    const rows0 = confirmRows(got0, plan0, baselineOfItems(repo, got0));
     mine = [...mine.filter(x => x.d.entry !== 'completion'), {d: {id: 'plan-ledger', entry: 'completion', file: '(written by the command)'}, raw: simpleEntry(ctx, t, {yes, where: yesWhere(simpleLedger), rows: rows0, raised: followUpsOf(repo).filter(f => f.seenIn === t.name)})}];
   }
   checkDiverged(repo, 'Nothing was changed.');
@@ -265,7 +266,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   if (report) {
     const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(limits && limitsChanged(limits) ? [`kit text limits: ${owner ? 'recorded with the owner\'s words' : 'the route will refuse limit-raised until the owner\'s words are passed with --owner'}:`, ...changesText(limits).split('\n').slice(1)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [])];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
-    return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
+    return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan, baselineOfItems(repo, got.items))), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   const said = simple ? simpleReport(simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: yesOf(simpleLedger)}) : null;

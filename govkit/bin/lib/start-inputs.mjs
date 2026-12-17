@@ -1,14 +1,13 @@
 // Pure rendering of the inputs a `start` action prints. It takes plain data gathered by `inputs.mjs` (or a test
 // fixture) and touches no repository, disk or clock. The per-stage matrix collapses sections a stage does not read
 // to one line (keeping their `## <title>` headings) and scopes planning follow-ups and research to touched capabilities.
+import {countsLine, shortlist} from './follow-up-core.mjs';
 import {matchCapabilities} from './research-core.mjs';
 import {meaningOf, planPart} from './plan.mjs';
 import {CHANGE_PREFIX, requirementsFile} from './paths.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const fence = body => { const n = Math.max(4, ...[...String(body ?? '').matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', String(body ?? '').replace(/\n+$/, ''), f]; };
-const STATUSES = ['offered', 'open', 'taken', 'dropped', 'done', 'merged'];
-const countsLine = list => STATUSES.map(s => `${list.filter(f => f.status === s).length} ${s}`).join(', ');
 const TOKEN = /[a-z0-9][a-z0-9_-]*/g;
 
 // The live capability names named as whole tokens in a request. Tokens keep hyphens and underscores inside a name, so
@@ -126,26 +125,29 @@ export function renderInputs(data = {}) {
     L.push('## Open follow-ups', '');
     const open = followUps.filter(f => f.status === 'open');
     if (!full && stage === 'open') L.push(`collapsed at this stage; ${open.length} open follow-ups; fetch them with: govkit follow-up list --status open`);
-    else if (full) {
-      L.push(`Follow-ups: ${countsLine(followUps)}`, '');
-      for (const f of open) L.push(`- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
-      if (!open.length) L.push('none');
-    } else {
-      L.push(`Follow-ups: ${countsLine(followUps)}`, '');
-      const matched = open.filter(f => touched.includes(f.for));
-      for (const f of matched) L.push(`- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
-      if (!matched.length) L.push('none');
-      L.push(`Other open follow-ups: ${open.length - matched.length} — list them: govkit follow-up list --status open`);
+    else {
+      const linked = data.openCount !== undefined;
+      const shown = linked ? followUps : stage === 'intent' ? shortlist(open, touched, data.request)
+        : full ? open : open.filter(f => touched.includes(f.for));
+      if (!linked) L.push(`Follow-ups: ${countsLine(followUps)}`, '');
+      for (const f of shown) L.push(`- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''}${f.status === 'open' ? '' : ` · ${f.status}`} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
+      if (!shown.length) L.push('none');
+      if (!full || stage === 'intent') {
+        const omitted = (data.openCount ?? open.length) - shown.filter(f => f.status === 'open').length;
+        L.push(`Other open follow-ups: ${omitted} — list them: govkit follow-up list --status open`);
+      }
     }
     L.push('');
 
-    L.push('## Offered follow-ups to put to the owner', '');
-    if (collapsed) L.push(collapseLine(action, name, `${offered.length} offered follow-ups`));
-    else {
-      for (const f of offered) L.push(`- ${f.id} · for ${f.for} · seen in ${f.seenIn}${f.project !== 'none' ? ` · from project ${f.project}` : ''} · ${f.summary}`);
-      if (!offered.length) L.push('none');
+    if (stage !== 'intent') {
+      L.push('## Offered follow-ups to put to the owner', '');
+      if (collapsed) L.push(collapseLine(action, name, `${offered.length} offered follow-ups`));
+      else {
+        for (const f of offered) L.push(`- ${f.id} · for ${f.for} · seen in ${f.seenIn}${f.project !== 'none' ? ` · from project ${f.project}` : ''} · ${f.summary}`);
+        if (!offered.length) L.push('none');
+      }
+      L.push('');
     }
-    L.push('');
 
     L.push('## Research entries', '');
     if (!research.readable) L.push('(the research file could not be read)');

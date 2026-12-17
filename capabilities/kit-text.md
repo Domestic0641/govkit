@@ -76,11 +76,11 @@ Whenever a plan changes kit text, whatever capability its items belong to, the k
 (plan `kit-text-changes-show-proof`)
 
 ### Requirement: An action is shown only what its stage needs (R5)
-The start of an action shows the inputs its stage reads and the follow-ups and research of the capabilities the work touches; anything else is counted and can be fetched by one command.
+The start of an action shows only the inputs its stage reads; other relevant records are counted and can be fetched by one command.
 
-#### Scenario: Follow-ups of other capabilities
-- WHEN planning starts for a request that touches one capability
-- THEN the start shows the open follow-ups of that capability, and the number of the others with the command that lists them
+#### Scenario: Other open follow-ups
+- WHEN planning starts and shows the follow-ups due under planning’s lookup or pre-scoped rule
+- THEN the start counts open follow-ups not shown and names the command that lists them
 
 #### Scenario: Research of other work
 - WHEN planning starts
@@ -90,4 +90,4 @@ The start of an action shows the inputs its stage reads and the follow-ups and r
 - WHEN an action starts at a stage that does not read an input
 - THEN that input is named in one line and not printed
 
-(plan `starts-show-only-what-is-needed`)
+(plan `slim-ceremony-and-triage`)

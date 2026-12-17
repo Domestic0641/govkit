@@ -104,7 +104,7 @@ test('packet: the first reviewer packet locates the actual approval and every ci
   assert.deepEqual(missingResearch(p), [], 'the first packet carries every cited report, including the later bullet and its continuation');
 }));
 
-test('packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research', () => inRepo(repo => {
+test('packet: a repeat delivery packet locates the earlier review, its evidence, and cited research via records:research.md', () => inRepo(repo => {
   const wt = deliveredWithResearch(repo);
   start(ctx(wt), {action: 'delivery-review', ...P});
   const draft = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
@@ -123,7 +123,7 @@ test('packet: a repeat delivery packet locates the earlier review and its eviden
   assert.ok(p.includes(priorCommit.slice(0, 9)), 'the earlier review commit is locatable');
   assert.ok(new RegExp(`\\bentr(y|ies) ${priorEntry}\\b`, 'i').test(p), 'the earlier review entry is named');
   assert.ok(names(p, 'evidence entr', evidenceEntry), 'the earlier evidence is located by its entry');
-  assert.deepEqual(missingResearch(p), [], 'the bounded packet still carries the cited research');
+  assert.ok(p.includes('records:research.md'), 'the bounded packet locates cited research via records:research.md');
 }));
 
 // ---- correction

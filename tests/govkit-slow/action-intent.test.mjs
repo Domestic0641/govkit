@@ -172,6 +172,7 @@ test('draft: a new item and a new purpose come from the templates; an existing o
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
   assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
+  assert.doesNotMatch(beta, /## Contributes to|## Why this is the least/, 'the new item template leaves the retired headings out');
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}).output, /from the template: a new capability purpose\n$/);
   assert.match(read(join(dir, 'purpose.tags.md')), /^# tags\n\n## Purpose\n[\s\S]*- \*\*What it is:\*\* <one or two sentences>[\s\S]*\n## Record\n- entry: \?\n- kind: purpose\n/);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output, /from the record on records: items\/alpha\.md\n$/);
@@ -223,6 +224,7 @@ test('intent approved: purposes, items, the approval and research in one records
   assert.match(itemShow(ctx(repo), {id: 'alpha'}).output, new RegExp(`^- base: ${base}$`, 'm'));
   assert.match(alpha, new RegExp(`^- date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
   assert.match(readRecord(repo, 'ledger.md'), /^entry: 1\nkind: approval\nrecord: governance-ledger\n[\s\S]*^authority: yes, both, as shown$/m);
+  assert.doesNotMatch(readRecord(repo, 'ledger.md'), /Contributes to|Why this is the least/, 'the recorded ask leaves the retired headings out');
   assert.match(readRecord(repo, 'ledger.md'), /## Approved\n- purpose tags\n- item alpha\n- item beta\n/, 'the Approved list is written from the drafts');
   assert.match(readRecord(repo, 'research.md'), /^entry: 1\nkind: question\n[\s\S]*^authority: none needed$/m);
   assert.match(out, /^commit: [0-9a-f]+ on records: /);
@@ -398,40 +400,52 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
   assert.ok(s1.stdout.trimEnd().split('\n').at(-1).includes('govkit route planning p2 "intent approved" --check'), 'the last lines name it too');
 }));
 
-test('an item left without a summary gets its title; the approval\'s concerns and an empty Follow-ups read are written by the command', () => inRepo(repo => {
+test('an item left without a summary gets its title; the approval\'s concerns are written by the command', () => inRepo(repo => {
   const dir = started(repo);
   draftItem(repo, 'alpha'); writeItem(join(dir, 'item.alpha.md'), itemBody(), '');
   const got = submitDraft(join(dir, 'item.alpha.md'));
   assert.ok(got.complete && !/^summary/m.test(got.output), got.output);
   fill(join(dir, 'governance-ledger.approval.md'));
-  writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
   take(repo, 'intent approved', {owner: 'yes, as shown'});
   assert.match(readRecord(repo, 'items/alpha.md'), /^- summary: It works$/m);
   assert.match(readRecord(repo, 'ledger.md'), /^concerns: alpha \(notes\)$/m);
-  assert.match(readRecord(repo, 'ledger.md'), /## Follow-ups read\nnone open\n/);
 }));
 
-test('a Follow-ups read left empty is incomplete while a follow-up is open for the capability', () => inRepo(repo => {
-  const dir = started(repo);
-  setFollowUp(ctx(repo), {id: addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id, status: 'open', owner: 'yes'});
+// The check snapshot, approval and follow-up transitions live on separate repository records.
+test('Phase 1 records only actual take-ups', () => inRepo(repo => {
+  const dir = started(repo), c = ctx(repo), file = join(dir, 'item.alpha.md');
+  const add = (summary, owner) => addFollowUp(c, {for: 'notes', summary, why: 'W', seen: 'S', owner}).id;
+  const selected = add('Find missing notes', 'yes'), skipped = add('Find missing tags', 'yes');
+  const offered = add('Show all tags'), dropped = add('Hide tags');
+  setFollowUp(c, {id: dropped, status: 'dropped', owner: 'no'});
+  const record = id => readRecord(repo, `follow-ups/${id}.md`), before = [skipped, offered].map(record);
+  const args = {action: 'planning', name: 'p1', route: 'intent approved'};
   draftItem(repo, 'alpha');
   fill(join(dir, 'governance-ledger.approval.md'));
-  writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
-  assert.match(submitDraft(join(dir, 'governance-ledger.approval.md')).output, /Follow-ups read: missing: 1 open or offered follow-up to answer: /);
+  const link = id => writeItem(file, itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${id}`));
+  for (const id of ['../bad', 'no-such-follow-up', dropped]) {
+    link(id);
+    const result = submitDraft(file);
+    assert.equal(result.complete, false, result.output);
+    assert.ok(result.output.includes(id), result.output);
+  }
+  link(selected);
+  const approve = () => route(c, {...args, owner: 'yes'});
+  refused('no-check', approve, 'stop');
+  const ask = route(c, {...args, check: true}).output;
+  assert.match(record(selected), /^- status: open$/m);
+  approve();
+  for (const text of [ask, readRecord(repo, 'ledger.md')]) {
+    assert.ok(text.includes(selected), text);
+    assert.ok(!text.includes(skipped) && !text.includes(offered));
+    assert.doesNotMatch(text, /^## Follow-ups read$/m);
+  }
+  assert.match(record(selected), /^- status: taken\n- note: taken: alpha /m);
+  assert.deepEqual([skipped, offered].map(record), before);
+  assert.ok(!existsSync(join(repo, worktreeDir('p1'))));
 }));
 
-test('Follow-ups read is checked on the simple path for an offered follow-up, and passes once answered', () => inRepo(repo => {
-  const dir = started(repo), file = join(dir, 'governance-ledger.approval.md');
-  const offered = addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id;
-  draftItem(repo, 'alpha');
-  fill(file);
-  writeFileSync(file, read(file).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
-  assert.match(submitDraft(file).output, new RegExp(`Follow-ups read: missing: 1 open or offered follow-up to answer: ${offered}`), 'an offered follow-up is settled in this same ask, on the simple path too');
-  writeFileSync(file, read(file).replace('## Follow-ups read\n', `## Follow-ups read\n- keep ${offered}: still wanted\n`));
-  assert.equal(submitDraft(file).complete, true, 'answered, the simple path passes');
-}));
-
-test('start planning labels an owner-raised open follow-up [owner] and keeps the newest first', () => inRepo(repo => {
+test('start planning labels an owner-raised open follow-up [owner] and ranks owner-raised first', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
   const ownerId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format', why: 'W', seen: 'S', owner: 'yes, keep it'}).id;
   const agentId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Zoom the note display', why: 'W', seen: 'S'}).id;
@@ -439,7 +453,7 @@ test('start planning labels an owner-raised open follow-up [owner] and keeps the
   const o = start(ctx(repo), {action: 'planning', name: 'p1', capability: 'notes'}).output;
   assert.match(o, new RegExp(`- ${ownerId} \\[owner\\] · for notes · Keep the note format`));
   assert.match(o, new RegExp(`- ${agentId} · for notes · Zoom the note display`));
-  assert.ok(o.indexOf(`- ${agentId} ·`) < o.indexOf(`- ${ownerId} [owner]`), 'the newest first, whatever raised it');
+  assert.ok(o.indexOf(`- ${ownerId} [owner]`) < o.indexOf(`- ${agentId} ·`), 'owner-raised first');
   assert.match(o, /Other open follow-ups: 0 — list them: govkit follow-up list --status open/);
   assert.match(o, /Other research entries: 0 — list them: govkit research list; show one: govkit research show <n>/);
 }));

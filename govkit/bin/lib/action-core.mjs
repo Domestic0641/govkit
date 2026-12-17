@@ -1,7 +1,7 @@
 // Pure action decisions and text composition from action.mjs. No I/O imports.
 import {join} from 'node:path';
 import {ACTIONS, NAME, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, planFile, planLedger} from './paths.mjs';
-import {FACTORS, RATINGS, isDue, follows, holdsOf, parsePlan, phaseOneRatingsOf, assignmentOf, revisedShown, placeholderIn, tasksPartProblem} from './plan.mjs';
+import {FACTORS, RATINGS, isDue, follows, holdsOf, parsePlan, phaseOneRatingsOf, assignmentOf, revisedShown, intentShown, placeholderIn, tasksPartProblem} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {SEP, parseLedger, listEntries, answerOf} from './records-core.mjs';
 import {hv, collapse, setHeader} from './target-core.mjs';
@@ -63,12 +63,13 @@ const recheckSaid = rc => { const m = /^(in context|fresh reviewer)(?:: (\S.*))?
   const d = freshPlanDecision({rc, revised: true}), why = m[2] ? ` Why: ${m[2]}` : '';
   return !d.fresh ? `After your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review.${why} Say "fresh review" to have one.`
     : `After your yes: a new fresh reviewer reviews the revised plan (recommended).${why} Say "no fresh review" to have the planner check it instead.`; };
-// What the owner is shown of an approval entry: the summary, and a plan's re-check line under it. A revised meaning's plan show is its delta.
-const shownBlock = (raw, revised = null) => { const rc = hv(parseLedger(raw).entries[0], 're-check'), shown = revised ? revisedShown(revised.was, revised.now, {sizes: revised.sizes}) : shownOf(raw); return shown + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
+// What the owner is shown of an approval entry: the summary, and a plan's re-check line under it. A revised meaning's plan show is its delta;
+// a simple ask passed as `simple` is composed from its item's scope, outcome, exclusions and scenario delta.
+const shownBlock = (raw, revised = null, simple = null) => { const rc = hv(parseLedger(raw).entries[0], 're-check'), shown = revised ? revisedShown(revised.was, revised.now, {sizes: revised.sizes}) : simple ? intentShown({...simple, actions: simple.actions ?? knownOf(raw)}) : shownOf(raw); return shown + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
 // The text the owner is shown of an intent approval, composed by the command from the drafted items and purposes and the entry's "What comes next".
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
-const specItem = (id, p) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, contributesText: p.contributesText, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded, least: p.least,
-  capabilityOps: p.capabilities.map(c => ({name: c.name, ops: c.ops ?? []}))});
+const specItem = (id, p, before = null) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded,
+  ...(before || p.before ? {before: before ?? p.before} : {}), capabilityOps: p.capabilities.map(c => ({name: c.name, ops: c.ops ?? []}))});
 
 const lookOfPlan = plan => Object.fromEntries(FACTORS.map(f => [f, {rating: plan.ratings?.[f]?.rating ?? '', reason: plan.ratings?.[f]?.reason ?? ''}]));
 
@@ -340,13 +341,12 @@ function changedParts(was, plan) {
   if ([...then.items].sort().join() !== [...plan.items].sort().join()) keys.unshift('Items');
   return keys.length ? `revised meaning; changed since the last approval: ${keys.join(', ')}` : 'revised meaning; only the Review and Why lines differ';
 }
-// An intent approval's `concerns` is the drafted items and purposes with their capabilities; "Follow-ups read" is "none open" when it was left
-// empty and none is open or offered for them, on any Phase 1 path.
-function fillIntentApproval(raw, intent, due) {
+// An intent approval's `concerns` is the drafted items and purposes with their capabilities, and an empty "Actions that need a yes" says none is known.
+// Historical "Follow-ups read" sections are left as they were; a new Phase 1 approval does not fill one.
+function fillIntentApproval(raw, intent) {
   const caps = x => x.item.parsed.capabilities.map(c => c.name).join(', ');
   raw = setHeader(raw, 'concerns', [...intent.items.map(x => `${x.id} (${caps(x)})`), ...intent.purposes.map(p => `purpose ${p.capability}`)].join('; '));
-  raw = raw.replace(/(^## Actions that need a yes\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none known\n` : all);   // left empty: none is known
-  return due.length ? raw : raw.replace(/(^## Follow-ups read\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none open\n` : all);
+  return raw.replace(/(^## Actions that need a yes\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none known\n` : all);   // left empty: none is known
 }
 // The actions an approval of what is wanted lists under "Actions that need a yes": one for each bullet; "none known" (or no section) is none.
 const knownOf = raw => { const m = /^## Actions that need a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(raw ?? ''), out = [];

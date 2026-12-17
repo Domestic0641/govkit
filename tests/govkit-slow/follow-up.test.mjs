@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
-import {add, set, merge, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {add, set, merge, list, show, followUpsOf, fileImprovements} from '../../govkit/bin/lib/follow-up.mjs';
 import {countsLine, similarOf, similarWarning, sortFollowUps, listedFollowUps, followUpListLine, followUpIdsOf, targetOf, movesText, followUpOf, mergedLines, improvementsOf} from '../../govkit/bin/lib/follow-up-core.mjs';
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
@@ -350,15 +350,62 @@ test('merge refuses a self-merge, a target that is not open or offered, a source
   refused('missing', () => merge(ctx(repo), {ids: [dup], owner: 'yes'}), /--into <kept-id> is required/);
   refused('no-such-follow-up', () => merge(ctx(repo), {ids: [dup, 'nope'], into: kept, owner: 'yes'}), /there is no follow-up "nope"/);
   refused('bad-target', () => merge(ctx(repo), {ids: [kept], into: kept, owner: 'yes'}), /cannot be merged into itself/);
-  set(ctx(repo), {id: kept, status: 'open', owner: 'yes'});
-  set(ctx(repo), {id: kept, status: 'taken', item: 'alpha'});
-  refused('bad-target', () => merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'}), new RegExp(`follow-up ${kept} is taken; the one kept is open or offered`));
+  set(ctx(repo), {id: kept, status: 'dropped', owner: 'no, drop it'});
+  refused('bad-target', () => merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'}), new RegExp(`follow-up ${kept} is dropped`));
   assert.equal(git(repo, 'rev-parse', 'records').trim().length > 0, true);
   merge(ctx(repo), {ids: [last], into: third, owner: 'yes, keep the third'});
   refused('bad-move', () => merge(ctx(repo), {ids: [last], into: third, owner: 'again'}), /is merged; it can move to nothing, not to merged/);
   assert.equal(val(checkEntry(repo, third), 'status'), 'offered');
   assert.equal(val(checkEntry(repo, dup), 'status'), 'offered', 'nothing moved on a refusal');
   assert.notEqual(git(repo, 'rev-parse', 'records').trim(), before);
+}));
+
+test('taken target or incomplete worker follow-up: a taken target can be kept, keeping its status, item link, authority and one commit', () => inRepo(repo => {
+  const kept = add(ctx(repo), {for: 'notes', summary: 'Already taken', why: 'W', seen: 'S', owner: 'yes, take it'}).id;
+  const dup = offered(repo, 'Duplicate of the taken one');
+  set(ctx(repo), {id: kept, status: 'taken', item: 'alpha'});
+  const before = git(repo, 'rev-parse', 'records').trim();
+  refused('needs-owner', () => merge(ctx(repo), {ids: [dup], into: kept}), /ask them, then pass their words/);
+  assert.equal(git(repo, 'rev-parse', 'records').trim(), before, 'a refusal writes nothing');
+  const commits = Number(git(repo, 'rev-list', '--count', 'records').trim());
+  merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes, keep the taken one'});
+  assert.equal(Number(git(repo, 'rev-list', '--count', 'records').trim()), commits + 1, 'one atomic commit');
+  const target = checkEntry(repo, kept);
+  assert.equal(val(target, 'status'), 'taken');
+  assert.equal(val(target, 'note'), 'taken: alpha');
+  assert.equal(val(target, 'authority'), 'yes, take it');
+  assert.match(readRecord(repo, PATH(kept)), new RegExp(`\\n## Merged from ${dup}\\n`));
+  const gone = checkEntry(repo, dup);
+  assert.equal(val(gone, 'status'), 'merged');
+  assert.equal(val(gone, 'note'), `merged: ${kept} (the owner said: yes, keep the taken one)`);
+}));
+
+test('taken target or incomplete worker follow-up: worker filing refuses missing or blank why and seen, reports each and files valid siblings', () => inRepo(repo => {
+  const entries = [{body: [
+    '## What could be improved',
+    '- First valid one · why: it bears on notes · seen: task one · for: notes',
+    '- Missing why · seen: task two · for: notes',
+    '- Blank why · why:    · seen: task three · for: notes',
+    '- Missing seen · why: it bears on notes · for: notes',
+    '- Second valid one · why: it also bears on notes · seen: task four · for: notes',
+  ].join('\n')}];
+  const lines = fileImprovements(ctx(repo), {entries, plan: 'p1'});
+  assert.equal(lines.length, 5);
+  assert.match(lines[0], /^filed follow-up: .* · offered · for notes: First valid one$/);
+  assert.match(lines[1], /^could not file "Missing why": .*why/);
+  assert.match(lines[2], /^could not file "Blank why": .*why/);
+  assert.match(lines[3], /^could not file "Missing seen": .*seen/);
+  assert.match(lines[4], /^filed follow-up: .* · offered · for notes: Second valid one$/);
+  const filed = followUpsOf(repo);
+  assert.deepEqual(filed.map(f => f.summary).sort(), ['First valid one', 'Second valid one']);
+  for (const f of filed) {
+    const raw = readRecord(repo, PATH(f.id));
+    assert.doesNotMatch(raw, /the worker gave no/);
+    assert.match(raw, /the worker gave no|## Why it matters\n.*\S/);
+  }
+  assert.match(readRecord(repo, PATH(filed.find(f => f.summary === 'First valid one').id)), /## Why it matters\nit bears on notes\n/);
+  assert.match(readRecord(repo, PATH(filed.find(f => f.summary === 'First valid one').id)), /## What was seen\ntask one\n/);
+  assert.equal(entries.length, 1, 'the task evidence is untouched');
 }));
 
 test('pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups', () => {

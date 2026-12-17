@@ -40,8 +40,8 @@ const noneOpen = file => writeFileSync(file, read(file).replace('## Follow-ups r
 
 const CHOICE_BEYOND = "### Your choice\n\n1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.\n2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.\n3. Revise: nothing is recorded; tell me what to change.\n4. Withdraw: the change is dropped and nothing is recorded.\n\nSay yes to approve and begin.";
 // The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
-// `whole`: the name of the requirement it adds, when the item is shown whole (the ask of simple work): why it is the least, and the requirement's exact text after "Not included".
-const ITEM_BLOCK = (cap, id, mark, whole = '') => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Contributes to**\n\n- ${cap}: it works.\n- Objective: owner experience.\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.${whole ? '\n\n**Why this is the least that does it**\n\nA smaller change would leave the wanted outcome undone.' : ''}\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.${whole ? `\n\n**Added requirement, in ${cap}**\n\n#### Requirement: ${whole}\nSearching finds notes by a word.\n\n##### Scenario: A word finds a note\n- WHEN a note holds "milk" and \`find milk\` runs\n- THEN the note is printed` : ''}`;
+// `whole`: the name of the requirement it adds, when the item is shown as the ask of simple work: its scope, outcome and requirement text.
+const ITEM_BLOCK = (cap, id, mark, whole = '') => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.${whole ? `\n\n**Added requirement, in ${cap}**\n\n#### Requirement: ${whole}\nSearching finds notes by a word.\n\n##### Scenario: A word finds a note\n- WHEN a note holds "milk" and \`find milk\` runs\n- THEN the note is printed` : ''}`;
 const LOOK = '### Ratings for what starts now\n\n- Risk: low: risk assessed for this fixture\n- Openness: low: openness assessed for this fixture\n- Reach: low: reach assessed for this fixture\n\n';
 // The end of the ask of simple work: the known actions, what a yes does, and the way it goes.
 const SIMPLE_END = (yes, next = 'Filled in.') => `### Actions that need your yes\n\n${NO_ACTIONS_KNOWN}\n\n### If you say yes\n\n${yes.map(l => `- ${l}\n`).join('')}- ${ACTIONS_ONLY}\n\n${next ? `Recommended next step: ${next}\n\n` : ''}How it goes: ${WAY_SAID.simple}`;
@@ -68,6 +68,63 @@ test('intent approved --check: refuses as the route would, passes without --owne
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
   assert.match(readRecord(repo, 'items/alpha.md'), /^- authority: yes$/m);
   assert.ok(parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1).body.includes(`## Shown to the owner\n${NEW_TAGS}\n`), 'the route records the text the check printed');
+}));
+
+test('slim item preserves the decision: a new item needs no retired headings, scope and outcomes survive, and only the scenario delta is asked and recorded', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo), dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(dir, 'item.alpha.md'), `# It works
+
+## Why
+Notes are lost. The owner wants them kept.
+
+## What changes
+- Notes survive a restart in a database.
+
+## You will see
+- A saved note is still listed after a restart.
+
+## Not included
+Sync.
+
+## Depends on
+none
+
+## Capability: notes
+
+### Changed requirements
+
+#### Requirement: Notes survive a restart (R1)
+Notes are kept in a database.
+
+##### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it
+
+##### Scenario: Search finds a saved note
+- WHEN a note is stored and \`find milk\` runs
+- THEN the note is printed
+
+## Follow-ups taken up
+none
+`);
+  fill(join(dir, 'governance-ledger.approval.md'));
+  noneOpen(join(dir, 'governance-ledger.approval.md'));
+  const out = route(c, {...args, check: true}).output;
+  const marker = 'Put this to the owner:\n\n', end = out.indexOf('\n\nAsk the owner, then: ');
+  assert.ok(out.includes(marker) && end > out.indexOf(marker), out);
+  const ask = out.slice(out.indexOf(marker) + marker.length, end);
+  assert.ok(ask.includes('Notes survive a restart in a database.') && ask.includes('A saved note is still listed after a restart.') && ask.includes('Sync.'), 'scope, outcome and exclusions are kept in the simple ask');
+  assert.ok(ask.includes('Search finds a saved note') && ask.includes('the note is printed'), 'the added scenario is shown');
+  assert.ok(!ask.includes('A note is kept after the terminal closes') && !ask.includes('a note is added and the terminal is closed'), 'the unchanged scenario is omitted from the simple ask');
+  for (const retired of ['Contributes to', 'Why this is the least']) assert.ok(!ask.includes(retired), `${retired} is retired from the ask`);
+  assert.ok(ask.includes('### Actions that need your yes') && ask.includes('### If you say yes'), 'approval actions stay in the simple ask');
+  assert.equal(read(join(dir, 'owner-text.md')), `${marker}${ask}\n`);
+  route(c, {...args, owner: 'yes'});
+  const entry = parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1);
+  assert.ok(entry.body.includes(`## Shown to the owner\n${ask}\n`), 'the recorded approval holds the same text the check printed');
 }));
 
 test('plan written and a review route pass --check without changes, then succeed', () => inRepo(repo => {

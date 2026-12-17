@@ -23,6 +23,17 @@ export function sectionsOf(body) {
 }
 // What a section holds besides its instruction lines.
 export const answerOf = lines => lines.filter(l => !isInstruction(l)).join('\n').trim();
+// The verdict text of a Judgment section, excluding any optional `### Improvements` subsection.
+export function judgmentVerdict(lines) {
+  const out = [];
+  let inImp = false;
+  for (const l of lines) {
+    if (/^###\s+Improvements\b/.test(l)) { inImp = true; continue; }
+    if (inImp && BLOCK.test(l)) inImp = false;
+    if (!inImp) out.push(l);
+  }
+  return answerOf(out);
+}
 // The body with the instruction lines of every section that holds an answer taken out.
 export const withoutInstructions = body => String(body ?? '').split('\n').reduce((acc, l) => { if (HEADING.test(l)) acc.push({heading: l, lines: []}); else if (acc.length) acc.at(-1).lines.push(l); else acc.push({heading: null, lines: [l]}); return acc; }, [])
   .map(s => s.heading === null ? s.lines.filter(l => !isInstruction(l)) : [s.heading, ...(answerOf(s.lines) === '' ? s.lines : s.lines.filter(l => !isInstruction(l)))]).flat().join('\n');
@@ -256,7 +267,15 @@ export function validateEntry(entry, holds, {keys: headerKeys, def = null, defEr
     out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
   }
   else for (const h of heads) {
-    if (answerOf(text[h]) === '') out.push(`${L}: section "${h}" is empty`);
+    const ans = answerOf(text[h]);
+    if (ans === '') out.push(`${L}: section "${h}" is empty`);
+    else if (h === '## Judgment') {
+      const verdict = judgmentVerdict(text[h]);
+      if (verdict === '') out.push(`${L}: section "${h}" has no verdict before "### Improvements"`);
+      else if (/<[^<>]+>/.test(verdict)) out.push(`${L}: section "${h}" still holds a placeholder: ${verdict.split('\n')[0]}`);
+    } else if (def.kind === 'delivery-review' && h === '## Mechanical check' && /(^|\n)\s*(running|pending|unavailable|not available)\b/i.test(ans)) {
+      out.push(`${L}: section "${h}" is not terminal (running, pending or unavailable)`);
+    }
   }
   return out;
 }

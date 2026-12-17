@@ -10,7 +10,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
-import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
@@ -210,9 +210,17 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); give(`Requirements now: ${c}`, r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`, `${requirementsFile(c)} on ${ref}`); }
   const kt = kitTextBlock(repo, plan, caps); if (kt) give(kt.heading, kt.body, `${requirementsFile('kit-text')} on ${ref}`);
   let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
-  // The research the plan relies on is authority, not delta: every cited report is given in full, in a bounded re-review too.
-  for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
+  // Fresh plan reviews receive cited research in full once; delivery reviews and bounded re-reviews receive stable locators for available research.
+  const freshPlan = unit === 'plan-review' && !again;
+  for (const n of new Set(plan.research.cited)) {
+    const e = research.find(x => x.number === n);
+    inputs.push({heading: `Research #${n}`, body: !e ? 'missing' : freshPlan ? fence(e.raw).join('\n') : `entry ${n} of ${RESEARCH_FILE} on the ${RECORDS_BRANCH} branch (\`git show ${RECORDS_BRANCH}:${RESEARCH_FILE}\`)`});
+  }
   give('The plan', fence(text).join('\n'), `${join(repo, rel)} (read it at HEAD)`);
+  if (unit === 'delivery-review') {
+    const criteria = deliveryCriteriaBlock(repo, t.name, plan.items);
+    if (criteria) inputs.push({heading: 'Complete review criteria', body: criteria.replace(/^## Complete review criteria\n\n/, '')});
+  }
   // The authority a limited review traces: the recorded plan approval, by the commit that holds it and its entry, or that there is none.
   if (unit === 'plan-review' && !unapproved) {
     const ap = [...ledger].reverse().find(e => hv(e, 'kind') === 'approval' && hv(e, 'approved') !== ITEM_YES), at2 = ap ? entryCommit(repo, t.name, ap.number) : null;

@@ -10,7 +10,7 @@ import {KINDS, DELIVERY_SHORT_SECTIONS, fileOf, kindOfFile, submitLine, bad, fol
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN, built} from './fixtures.mjs';
+import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN, built, git} from './fixtures.mjs';
 import {openAndPlan, draftsIn, seededIntent, planSimple} from './flow.mjs';
 import {started} from './action-shared.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -139,8 +139,8 @@ test('a record never submitted, or changed since its receipt, is validated by th
   writeFileSync(f, read(f).replace('## Findings\n', '## Findings\nnone, with an edit\n'));
   // changed so that a section is empty: refused with the list, and the retry after the repair needs no submit
   const whole = read(f);
-  writeFileSync(f, whole.replace(/(## Is the plan's level right\?\n)[^\n]*\n/, '$1'));
-  assert.throws(() => realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}), e => /^record-incomplete \(retry-safe\)[^]*Is the plan's level right\?: missing/.test(e.message));
+  writeFileSync(f, whole.replace(/(## Judgment\n)[^\n]*\n/, '$1'));
+  assert.throws(() => realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}), e => /^record-incomplete \(retry-safe\)[^]*Judgment: missing/.test(e.message));
   writeFileSync(f, whole);
   assert.match(realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
 }));
@@ -167,8 +167,8 @@ test('a review is one record with a section per question of its level; a short r
   seededIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
   const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
-  assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: /);
-  assert.doesNotMatch(out, /Is the research enough/);
+  assert.match(out, /## Judgment\ninstruction: /);
+  assert.match(out, /## Findings\ninstruction: /);
   assert.doesNotMatch(out, /## Answers/);
   assert.match(out, /filled by the command \(leave them\): authority, meaning-unchanged/);
   const re = recordNew(c, {name: 'p1', kind: 'recheck'}).output;
@@ -225,11 +225,12 @@ test('the command writes authority; a section not used is answered "not applicab
   assert.doesNotMatch(shown, /one section/);
   const file = join(intentDir(repo), 'governance-ledger.approval.md');
   assert.match(read(file), /^authority: \(written by the command\)$/m);
-  answer(file, {'Follow-ups read': 'not applicable: none were raised'}, {summary: 'a summary'});
+  answer(file, {'How it was worked out': 'not applicable: none were raised'}, {summary: 'a summary'});
   const out = recordSubmit(ctx(repo), {name: 'p1', kind: 'intent-approval'}).output;
   assert.match(out, /^received: intent-approval for p1\n/);
   assert.match(out, /\nsummary: ok\n/);
-  assert.match(out, /\nFollow-ups read: ok\n/);
+  assert.match(out, /\nHow it was worked out: ok\n/);
+  assert.doesNotMatch(out, /\nFollow-ups read:/);
 }));
 
 test('a plan review is made with its Read line and reviewer filled', () => inRepo(repo => {
@@ -238,7 +239,7 @@ test('a plan review is made with its Read line and reviewer filled', () => inRep
   start(c, {action: 'plan-review', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
   assert.match(text, /^reviewer: same context · model unknown$/m);
-  assert.match(text, /## Read\n(?:> [^\n]*\n)*Commit [0-9a-f]+: plans\/p1\/plan\.md; items alpha; purposes notes;/);
+  assert.match(text, /## Checked\n(?:> [^\n]*\n)*Commit [0-9a-f]+: plans\/p1\/plan\.md; items alpha; purposes notes;/);
 }));
 
 test('a section of the wrong form says "wrong" and names the line; a bad or missing kind lists the kinds that have a draft', () => inRepo(repo => {
@@ -308,10 +309,10 @@ test('the approval draft follows the Phase 1 ratings and keeps the common sectio
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md'), heads = () => [...read(file).matchAll(/^## (.+)$/gm)].map(m => m[1]);
   const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items'];
   planning(repo);
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND, 'What comes next', 'Follow-ups read'], 'before ratings the draft includes all conditional sections');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND, 'What comes next'], 'before ratings the draft includes all conditional sections');
   firstLook(c);
   const again = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next', 'Follow-ups read'], 'the untouched draft is made again for simple work, and Follow-ups read is due on every Phase 1 path');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next'], 'the untouched draft is made again for simple work, and has no Follow-ups read section');
   assert.ok(!read(file).includes('When:'), 'the condition line is not left in the draft');
   assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-(meaning|reviewed-plan)`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the card of simple work holds the ask about what is wanted, and no ask on a plan');
   assert.match(again, /check the drafts\. [^\n]* govkit route planning p1 "intent approved" --check\n/, 'the check before its one ask is the check of the ask about what is wanted');
@@ -320,8 +321,8 @@ test('the approval draft follows the Phase 1 ratings and keeps the common sectio
   assert.match(asked, /\nWhat it serves: missing\n/);
   assert.match(asked, /\nActions that need a yes: ok\n/, 'left empty, it asks nothing: none is known');
   for (const h of BEYOND) assert.ok(!asked.includes(`${h}: `), `${h} is not asked`);
-  assert.match(asked, /\nFollow-ups read: ok\n/, 'answered by the command as "none open", the simple path asks it too and passes');
-  answer(file, {'What it serves': 'notes; none open', 'What comes next': 'Start alpha; no dependencies.'}, {summary: 'a summary'});
+  assert.doesNotMatch(asked, /\nFollow-ups read:/, 'the simple path no longer asks for Follow-ups read');
+  answer(file, {'What it serves': 'notes', 'What comes next': 'Start alpha; no dependencies.'}, {summary: 'a summary'});
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
   // a first look given again that leaves the simple path: the short draft is asked for what the ratings now call for, and an untouched one is made again
   firstLook(c, 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
@@ -362,6 +363,92 @@ test('plan submission checks the revised item scenarios in meaning and open stag
     assert.equal(result.complete, true, `${stage}: ${result.output}`);
   });
 });
+
+test('authored scenario coverage: delta rows pass, full legacy rows stay valid, lost changed or removed rows and a missing baseline fail', () => inRepo(repo => {
+  seed(repo);
+  writeFileSync(join(repo, 'capabilities', 'notes.md'), `# notes
+
+## Requirements
+
+### Requirement: Notes survive a restart (R1)
+Notes are kept in a file.
+
+#### Scenario: Unchanged case
+- WHEN a note is added
+- THEN it is kept
+
+#### Scenario: Changed case
+- WHEN a note is changed
+- THEN it is new
+
+#### Scenario: Removed case
+- WHEN a note is removed
+- THEN it is gone
+`);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'scenarios before the change');
+  const wt = toMeaning(repo, {seeded: true}), c = ctx(wt), dir = draftsIn(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  const item = join(dir, 'item.alpha.md');
+  const body = itemBody().replace(/## Capability: notes[\s\S]*?(?=## Follow-ups)/, `## Capability: notes
+
+### Changed requirements
+
+#### Requirement: Notes survive a restart (R1)
+Notes are kept in a file.
+
+##### Scenario: Unchanged case
+- WHEN a note is added
+- THEN it is kept
+
+##### Scenario: Changed case
+- WHEN a note is changed
+- THEN it is changed
+
+### Added requirements
+
+#### Requirement: Notes can be searched
+Searching finds notes by a word.
+
+##### Scenario: Added case
+- WHEN a search runs
+- THEN it finds a note
+
+`);
+  writeItem(item, body);
+  recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  const plan = join(dir, 'plan.md'), oldRow = '| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |';
+  const row = (req, scen) => `| alpha | ${req} | ${scen} | the owner sees it | proof |`;
+  const withRows = rows => writeFileSync(plan, PLAN().replace(oldRow, rows.join('\n')).replace('Realizes: Notes can be searched', 'Realizes: Notes can be searched; Notes survive a restart'));
+  const submit = () => recordSubmit(c, {name: 'p1', kind: 'plan'});
+
+  // Delta-only rows: added, changed and removed; the unchanged case may be omitted.
+  withRows([row('Notes can be searched', 'Added case'), row('Notes survive a restart', 'Changed case'), row('Notes survive a restart', 'Removed case')]);
+  let r = submit();
+  assert.equal(r.complete, true, r.output);
+
+  // Explicit legacy rows for the full text (including the unchanged case) remain valid.
+  withRows([row('Notes can be searched', 'Added case'), row('Notes survive a restart', 'Changed case'), row('Notes survive a restart', 'Removed case'), row('Notes survive a restart', 'Unchanged case')]);
+  r = submit();
+  assert.equal(r.complete, true, r.output);
+
+  // An omitted changed row fails, and so does an omitted removed row.
+  withRows([row('Notes can be searched', 'Added case'), row('Notes survive a restart', 'Removed case'), row('Notes survive a restart', 'Unchanged case')]);
+  r = submit();
+  assert.equal(r.complete, false);
+  assert.match(r.output, /Changed case/);
+  withRows([row('Notes can be searched', 'Added case'), row('Notes survive a restart', 'Changed case'), row('Notes survive a restart', 'Unchanged case')]);
+  r = submit();
+  assert.equal(r.complete, false);
+  assert.match(r.output, /Removed case/);
+
+  // A change or remove whose pre-change baseline is absent fails rather than being treated as all-added.
+  withRows([row('Notes can be searched', 'Added case'), row('Notes survive a restart', 'Changed case'), row('Notes survive a restart', 'Removed case')]);
+  writeFileSync(item, read(item).replace(/^- base: .*$/m, '- base: none'));
+  r = submit();
+  assert.equal(r.complete, false);
+  assert.match(r.output, /baseline|base/i);
+}));
 
 test('a plan record on an open change branch without a plan file drafts the Meaning instead of reporting it approved', () => inRepo(repo => {
   seededIntent(repo);

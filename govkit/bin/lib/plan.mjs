@@ -129,6 +129,99 @@ const SCEN_HEAD = /^#{4,5} Scenario:[ \t]*(.*?)\s*$/;
 // A scenario is {name, when: [...], then: [...], text}: the lines `- WHEN …` and `- THEN …` under its heading.
 export const scenarioText = s => [...s.when.map(w => `WHEN ${w}`), ...s.then.map(t => `THEN ${t}`)].join('; ');
 const normScenario = s => ({name: collapse(s.name), when: (s.when ?? []).map(collapse), then: (s.then ?? []).map(collapse)});
+const normName = s => collapse(String(s ?? '')).toLowerCase();
+const normLines = list => (list ?? []).map(collapse);
+const scenEqual = (a, b) => normName(a.name) === normName(b.name) && JSON.stringify([normLines(a.when), normLines(a.then)]) === JSON.stringify([normLines(b.when), normLines(b.then)]);
+// The pure scenario difference for one requirement: scenarios matched by normalized name; an unchanged scenario is
+// omitted, changed and removed scenarios keep the deleted text, and added scenarios are all new.
+export function scenarioDiff(before = [], after = []) {
+  const queues = new Map();
+  for (const s of (before ?? []).map(normScenario)) { const k = normName(s.name); if (!queues.has(k)) queues.set(k, []); queues.get(k).push(s); }
+  const unchanged = [], changed = [], added = [], removed = [];
+  for (const now of (after ?? []).map(normScenario)) {
+    const queue = queues.get(normName(now.name));
+    if (!queue?.length) { added.push(now); continue; }
+    const was = queue.shift();
+    if (scenEqual(was, now)) unchanged.push(now); else changed.push({was, now});
+  }
+  for (const queue of queues.values()) removed.push(...queue);
+  return {unchanged, added, changed, removed};
+}
+// The pure requirement difference for an item's operations, by requirement identity (number, or an added name) and
+// scenario identity (normalized name plus WHEN/THEN). `before` is the trusted pre-change requirements of the capability.
+export function requirementDelta(capability, ops = [], before = null) {
+  return (ops ?? []).map(op => {
+    const old = op.op === 'add' ? null : (before ?? []).find(r => r.n === op.n) ?? null;
+    const base = {capability, op: op.op, n: op.n ?? null, name: op.name, sentence: op.sentence ?? '', oldName: old?.name ?? '', oldSentence: old?.sentence ?? '', reason: op.reason ?? '', raw: op.raw ?? '', before: old, beforeKnown: op.op === 'add' ? true : !!old && !old.removed};
+    if (op.op === 'add') return {...base, ...scenarioDiff([], op.scenarios), beforeKnown: true};
+    if (op.op === 'remove') return {...base, unchanged: [], added: [], changed: [], removed: (old?.scenarios ?? []).map(normScenario)};
+    return {...base, ...scenarioDiff(old?.scenarios ?? [], op.scenarios ?? [])};
+  });
+}
+// The full criteria for a plan's items against their pinned pre-change requirements: each scenario keeps its original
+// identity and text. `status` is unchanged, added, changed or removed; `authored` marks the rows a new plan must supply.
+// A change/remove whose baseline is missing stays unclassified (status unknown, beforeKnown false) so callers refuse it.
+export function criteriaOf(items, ids, baseline = {}) {
+  const out = [];
+  for (const id of ids ?? []) for (const c of items?.[id]?.capabilities ?? []) {
+    const beforeItem = baseline && Object.prototype.hasOwnProperty.call(baseline, id) ? baseline[id] : undefined;
+    const beforeKnownCap = beforeItem !== null && beforeItem !== undefined;
+    for (const op of c.ops) {
+      const before = beforeKnownCap ? beforeItem[c.name] ?? [] : null;
+      const d = requirementDelta(c.name, [op], before)[0];
+      const current = op.op === 'remove' ? [] : (op.scenarios ?? []).map(s => ({name: collapse(s.name), when: normLines(s.when), then: normLines(s.then), text: s.text ?? scenarioText(s)}));
+      const known = op.op === 'add' || (beforeKnownCap && !!before && d.beforeKnown);
+      if (!known) {
+        current.forEach((s, i) => out.push({item: id, capability: c.name, requirement: op.name, scenario: i + 1, name: s.name, text: s.text,
+          status: 'unknown', authored: false, beforeKnown: false, operation: op.op, was: null, now: {name: s.name, text: s.text}}));
+        continue;
+      }
+      const changedWas = new Map(d.changed.map(x => [JSON.stringify([normName(x.now.name), normLines(x.now.when), normLines(x.now.then)]), x.was]));
+      const addedKeys = new Set(d.added.map(s => JSON.stringify([normName(s.name), normLines(s.when), normLines(s.then)])));
+      const unchangedKeys = new Set(d.unchanged.map(s => JSON.stringify([normName(s.name), normLines(s.when), normLines(s.then)])));
+      let number = 0;
+      for (const s of current) {
+        const key = JSON.stringify([normName(s.name), s.when, s.then]);
+        const status = op.op === 'add' || addedKeys.has(key) ? 'added' : changedWas.has(key) ? 'changed' : unchangedKeys.has(key) ? 'unchanged' : 'unchanged';
+        const was = status === 'added' ? null : status === 'changed' ? changedWas.get(key) : {name: s.name, when: s.when, then: s.then};
+        out.push({item: id, capability: c.name, requirement: op.name, scenario: ++number, name: s.name, text: s.text,
+          status, authored: status !== 'unchanged', beforeKnown: true, operation: op.op,
+          was: was ? {name: was.name, text: scenarioText(was)} : null,
+          now: {name: s.name, text: s.text}});
+      }
+      for (const s of d.removed) {
+        const text = scenarioText(s), row = {name: s.name, when: s.when, then: s.then, text};
+        out.push({item: id, capability: c.name, requirement: op.name, scenario: ++number, name: s.name, text,
+          status: 'removed', authored: true, beforeKnown: true, operation: op.op,
+          was: {name: s.name, text}, now: null});
+      }
+    }
+  }
+  return out;
+}
+// Why a pinned baseline cannot classify the scenario delta, one line each: a change/remove item with no resolved base,
+// or a changed/removed requirement missing at its base. Empty when every scenario can be classified.
+export function baselineProblems(items, ids, baseline) {
+  const out = [];
+  if (baseline === undefined) return out;
+  for (const id of new Set(ids ?? [])) {
+    const it = items?.[id]; if (!it) continue;
+    const ops = (it.capabilities ?? []).flatMap(c => c.ops.filter(o => o.op !== 'add').map(o => ({c, o})));
+    if (!ops.length) continue;
+    const beforeItem = baseline?.[id];
+    if (beforeItem === null || beforeItem === undefined) {
+      out.push(`How each scenario is shown: the pre-change baseline for item ${id} at its recorded base is missing or is not a commit of this repository; its changed or removed scenarios cannot be classified`);
+      continue;
+    }
+    for (const {c, o} of ops) {
+      const before = beforeItem[c.name];
+      const d = requirementDelta(c.name, [o], before ?? null)[0];
+      if (before === undefined || !d.beforeKnown)
+        out.push(`How each scenario is shown: item ${id} · ${c.name} · requirement "${o.name}" (R${o.n}) has no pre-change requirement at the item's base; its changed or removed scenarios cannot be classified`);
+    }
+  }
+  return out;
+}
 // The sentence, the scenarios and the plan tail of a block's body lines.
 function blockParts(lines) {
   const scenarios = [], prose = [];
@@ -281,16 +374,6 @@ function parseOps(sec) {
   }
   return {ops, bad, noChange: false, why: ''};
 }
-// The `- <label>: <text>` bullets of a section, a bullet running on over its continuation lines.
-function labelled(text) {
-  const out = [];
-  for (const l of String(text ?? '').split('\n')) {
-    const m = /^- ([^:]+?):[ \t]*(.*)$/.exec(l);
-    if (m) out.push({label: m[1].trim(), text: m[2].trim()});
-    else if (out.length && l.trim() && !/^- /.test(l)) out.at(-1).text = collapse(`${out.at(-1).text} ${l}`);
-  }
-  return out;
-}
 // An item: `# <title>`, then the sections; the foot (`## Record`) is not part of what is given here.
 export function parseItem(body) {
   try {
@@ -299,12 +382,12 @@ export function parseItem(body) {
     const depends = textOf(find(/^Depends on$/i)), sections = secs.map(s => s.heading);
     const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
     return {
-      title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), least: textOf(find(/^Why this is the least$/i)), notIncluded: textOf(find(/^Not included$/i)),
-      contributes: labelled(textOf(find(/^Contributes to$/i))), contributesText: textOf(find(/^Contributes to$/i)), see: textOf(find(/^You will see$/i)),
+      title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), notIncluded: textOf(find(/^Not included$/i)),
+      see: textOf(find(/^You will see$/i)),
       dependsOn: dependsTokens(depends), dependsNone: startsNone(depends), dependsText: depends,
       capabilities, followUps: textOf(find(/^Follow-ups taken up$/i)), sections,
     };
-  } catch { return {title: '', why: '', whatChanges: '', least: '', notIncluded: '', contributes: [], contributesText: '', see: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
+  } catch { return {title: '', why: '', whatChanges: '', notIncluded: '', see: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
 }
 
 const WHY_SENTENCES = 2, WHY_WORDS = 60, TITLE_WORDS = 12;
@@ -321,21 +404,11 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
   for (const [k, v] of [['Why', it.why], ['What changes', it.whatChanges], ['Not included', it.notIncluded]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
   if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
   if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
-  if (!String(it.least ?? '').trim()) out.push(`${who}: "## Why this is the least" is missing or empty; say why this is the least that does what is wanted`);
   if (!String(it.see ?? '').trim()) out.push(`${who}: "## You will see" is missing or empty; say what the owner can look at or do to know it works`);
-  const bl = it.contributes ?? [], objective = bl.filter(b => /^objective$/i.test(b.label)), forCap = bl.filter(b => !/^objective$/i.test(b.label));
-  if (!bl.length) out.push(`${who}: "## Contributes to" is missing or empty; give one "- <capability>: <what the item does for it>" bullet for each capability section and one "- Objective: <objective it serves and how>"`);
-  else {
-    for (const c of caps) if (!forCap.some(b => b.label === c.name)) out.push(`${who}: Contributes to has no bullet for capability "${c.name}"`);
-    for (const b of forCap) if (!caps.some(c => c.name === b.label)) out.push(`${who}: Contributes to names "${b.label}", which has no capability section`);
-    for (const n of dupes(forCap.map(b => b.label))) out.push(`${who}: Contributes to has two bullets for "${n}"`);
-    if (objective.length !== 1) out.push(`${who}: Contributes to needs exactly one "- Objective: <which objective it serves and how>" bullet`);
-    for (const b of bl) if (!b.text) out.push(`${who}: Contributes to: the bullet "${b.label}" says nothing`);
-  }
   if (!caps.length) out.push(`${who} has no "## Capability:" section`);
   for (const n of dupes(caps.map(c => c.name))) out.push(`${who}: capability "${n}" has two sections`);
   const where = (k, v) => hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
-  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Why this is the least', it.least); where('Not included', it.notIncluded); where('Contributes to', it.contributesText); where('You will see', it.see); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
+  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Not included', it.notIncluded); where('You will see', it.see); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
   for (const c of caps) {
     const w = `${who}, capability "${c.name}"`;
     where(`capability "${c.name}"`, c.name);
@@ -426,7 +499,11 @@ export function orderOf(items, delivered = []) {
   ids.forEach(id => visit(id, []));
   return out;
 }
-export function scenariosOf(items, ids) {
+export function scenariosOf(items, ids, baseline) {
+  if (baseline !== undefined) return criteriaOf(items, ids, baseline).filter(c => c.authored);
+  // Items loaded by the plan-state helpers carry their baseline criteria (non-enumerable, so parsed items still compare cleanly).
+  const carried = (ids ?? []).some(id => items?.[id] && Object.prototype.hasOwnProperty.call(items[id], '__criteria'));
+  if (carried) return (ids ?? []).flatMap(id => items?.[id]?.__criteria ?? []).filter(c => c.authored);
   const out = [];
   for (const id of ids ?? []) for (const c of items?.[id]?.capabilities ?? []) for (const op of c.ops) {
     if (op.op === 'remove') continue;
@@ -450,7 +527,8 @@ function parseNoneSection(text) {
   return {none, reason, text, filled: lines.some(l => /^- /.test(l))};   // the lead-in sentences alone are not filled
 }
 // The scenarios of items as lines "- <item> · <requirement> · <number> (<name>)": what a row of the plan's scenario table may name, by name or by number.
-export const scenarioLines = (items, ids) => scenariosOf(items, ids).map(c => `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name})`);
+// With a pinned baseline, only the authored delta (added, changed, removed) is listed.
+export const scenarioLines = (items, ids, baseline) => scenariosOf(items, ids, baseline).map(c => `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name})`);
 // A row names its scenario by its name (or number). `s` is a scenario of scenariosOf.
 // A row of the scenario table names its scenario exactly: the item, the requirement and the scenario by its name or number, as the command wrote them.
 const exactRef = (m, s) => m.item === s.item && m.requirement === s.requirement && (typeof m.scenario === 'number' ? m.scenario === s.scenario : m.scenario === s.name);
@@ -852,7 +930,7 @@ function unifiedTaskProblems(t, who) {
 // Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
 // `kit`: for a project that keeps a size list for its kit text, `{isText(path), isFolder(path), sizes}` (text-size.mjs `isKitText`, `isKitTextFolder` and `proofSizes` of the plan's rows),
 // given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined} = {}) {
+export function checkPlan(plan, {items = {}, baseline = undefined, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   // The format a plan's tasks are held to: the one its start recorded (`format`), else the label its tasks carry. Pre-format plans keep old checks.
   const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify) ? PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh) ? 'atomic-1' : null) : null;
@@ -878,15 +956,21 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   if (present.has('Decisions')) for (const d of p.decisions ?? []) if (d.hasAsk && !d.ask.trim()) out.push(`Decisions: "${d.title}" has an empty Ask; write the question in the owner's words, or leave the line out`);
   if (present.has('How each scenario is shown')) {
-    const shown = p.shown ?? NO_SHOWN, rows = shown.rows, scen = scenariosOf(items, [...new Set(ids)]);
+    const shown = p.shown ?? NO_SHOWN, rows = shown.rows, unique = [...new Set(ids)], hasBaseline = baseline !== undefined;
+    const full = hasBaseline ? criteriaOf(items, unique, baseline) : null, scen = hasBaseline ? full.filter(s => s.status !== 'unknown') : scenariosOf(items, unique);
+    const required = hasBaseline ? scen.filter(s => s.authored) : scen;
+    if (hasBaseline) out.push(...baselineProblems(items, unique, baseline));
     for (const b of shown.bad) out.push(`How each scenario is shown: the row "${quote(b)}" has not five cells (Item, Requirement, Scenario, What the owner will see, Confirmed by)`);
     for (const m of rows) {
       if (!m.text) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} says nothing in "What the owner will see"`);
       if (!['owner', 'proof'].includes(m.confirmedBy)) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} needs "owner" or "proof" in Confirmed by${m.confirmedBy ? ` (it says "${m.confirmedBy}")` : ''}`);
     }
-    const list = scenarioLines(items, [...new Set(ids)]).join('; ');
-    for (const s of scen) {
-      if (!rows.some(m => exactRef(m, s))) out.push(`How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
+    const list = scen.map(s => `- ${s.item} · ${s.requirement} · ${s.scenario} (${s.name})`).join('; ');
+    // Omitted unchanged scenarios are explicitly allowed; changed, added and removed scenarios are each required.
+    for (const s of required) {
+      if (!rows.some(m => exactRef(m, s))) out.push(hasBaseline
+        ? `How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" (${s.status}) has no row`
+        : `How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
     }
     for (const m of rows) {
       if (scen.some(s => exactRef(m, s))) continue;
@@ -1023,7 +1107,7 @@ const ratingsShown = (plan, reviewed = false, delivered = false) => {
 export function planHow(plan, {reviewed = false, delivered = false} = {}) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
   const r = plan.review ?? parseReview(''), how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
-  return [delivered ? '### How it was built' : '### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
+  return [delivered ? '### How it was built' : '### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'), ...part('Not included', 'Not included'),
     ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`])].join('\n');
 }
 const yesBlock = (lines, next, way = '') => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : []), ...(way ? ['', way] : [])].join('\n');
@@ -1079,23 +1163,41 @@ export function reviewShown(review, {delivered = false} = {}) {
 export function reviewedShown(plan, review, {sizes, delivered = false} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true, delivered}), ...growthShown(sizes), reviewShown(review, {delivered}), ...asksEnd(plan, [delivered ? REVIEWED_DELIVERED_YES : REVIEWED_YES], '', true, delivered)].join('\n\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
-// `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
+// `items`: [{id, title, capabilities: [names], dependsOn, why, whatChanges, see, notIncluded, capabilityOps, before}] in the order they are recorded; `newCapabilities`:
 // [{name, whatItIs}] explained once, before the items; `existing`: the capability names that already exist; `next`: the recommendation; `planner`: an optional line naming the planner's profile, model and effort and the ratings that picked it, shown after the items.
-// `start`: IDs chosen to begin (defaults to the first). `whole`: starting items are shown whole, as the ask for simple work shows it: also why it is the least that does it (`least`) and the exact text of each requirement it adds, changes or removes (`capabilityOps`: [{name, ops}]).
+// `start`: IDs chosen to begin (defaults to the first). `whole`: starting items are shown as the ask for simple work shows them: their scope, observable outcome and exclusions, and only the scenario delta of each requirement they add, change or remove (`capabilityOps`: [{name, ops}] against `before`: {capability: requirements}).
 // Returns {blocks, yes, next}: the blocks (to be followed by "If you say yes") and the lines a yes sets going.
 const OPS = {add: 'Added', change: 'Changed', remove: 'Removed'};
-// The follow-ups block of the Phase 1 ask: the offered follow-ups the owner settles here, and what the planner proposes to keep, merge or
-// drop among the offered, duplicate or obsolete ones. Empty when there is nothing to settle; the simple and the beyond ask both hold it.
-export const FOLLOW_UPS_HEAD = '### Follow-ups';
-export function followUpsShown(followUps) {
-  const clean = s => collapse(String(s ?? '').replace(/`/g, '')), offered = followUps?.offered ?? [], proposals = (followUps?.proposals ?? []).map(clean).filter(Boolean);
-  if (!offered.length && !proposals.length) return [];
-  const blocks = [[FOLLOW_UPS_HEAD, '', 'These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.'].join('\n')];
-  if (offered.length) blocks.push(['Offered, waiting for your word:', '', ...offered.map((f, i) => `${i + 1}. ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${clean(f.for)} · ${clean(f.summary)}`)].join('\n'));
-  if (proposals.length) blocks.push(['What I propose for the others:', '', ...proposals.map(p => `- ${p}`)].join('\n'));
-  return blocks;
+const scenarioBlock = (s, tag = '') => [`##### Scenario: ${s.name}${tag}`, ...normLines(s.when).map(w => `- WHEN ${w}`), ...normLines(s.then).map(t => `- THEN ${t}`)];
+function requirementDeltaBody(d) {
+  if (d.op === 'add' || !d.beforeKnown) return d.raw;
+  if (d.op === 'remove') {
+    const lines = [`#### Requirement: ${d.name} (R${d.n})`];
+    if (d.reason) lines.push('', `Because ${d.reason}.`);
+    for (const s of d.removed) lines.push('', ...scenarioBlock(s, ' (removed)'));
+    return lines.join('\n');
+  }
+  const nameChanged = collapse(d.name) !== collapse(d.oldName), sentenceChanged = collapse(d.sentence) !== collapse(d.oldSentence);
+  if (!d.added.length && !d.changed.length && !d.removed.length && !nameChanged && !sentenceChanged) return '';
+  const lines = [`#### Requirement: ${d.name} (R${d.n})`];
+  if (d.sentence) lines.push('', d.sentence);
+  for (const s of d.added) lines.push('', ...scenarioBlock(s));
+  for (const {was, now} of d.changed) lines.push('', ...scenarioBlock(now), '', ...scenarioBlock(was, ' (deleted)'));
+  for (const s of d.removed) lines.push('', ...scenarioBlock(s, ' (removed)'));
+  return lines.join('\n');
 }
-export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = '', whole = false, start, followUps} = {}) {
+// The follow-ups block of the Phase 1 ask: the follow-ups the drafted items explicitly take up. Empty when there are none; no offered or
+// proposed disposition is shown. The simple and the beyond ask both hold it.
+export const FOLLOW_UPS_HEAD = '### Follow-ups taken up';
+export function followUpsShown(followUps) {
+  const clean = s => collapse(String(s ?? '').replace(/`/g, '')), takeUps = followUps?.takeUps ?? [];
+  if (!takeUps.length) return [];
+  return [[FOLLOW_UPS_HEAD, '', ...takeUps.map(f => {
+    const target = f.followUp?.for ? ` · for ${clean(f.followUp.for)}` : '', summary = clean(f.followUp?.summary ?? '');
+    return `- ${f.id}${target}${summary ? ` · ${summary}` : ''} · taken up by item ${f.item}`;
+  })].join('\n')];
+}
+export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = '', whole = false, start, followUps, baseline = {}} = {}) {
   const number = new Map(items.map((it, i) => [it.id, i + 1])), fresh = new Set(newCapabilities.map(c => c.name)), old = new Set(existing), blocks = [];
   const mark = n => `${n} (${old.has(n) || !fresh.has(n) ? 'existing' : 'new'})`, text = s => String(s ?? '').trim();
   for (const c of newCapabilities.filter(c => !old.has(c.name))) blocks.push(['### New capability: ' + c.name, '', text(c.whatItIs)].join('\n'));
@@ -1103,9 +1205,13 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
   items.forEach((it, i) => {
     const deps = (it.dependsOn ?? []).map(d => number.has(d) ? `item ${number.get(d)}` : d);
     const part = (head, body) => text(body) ? ['', `**${head}**`, '', text(body)] : [];
+    const before = it.before ?? baseline[it.id] ?? null;
+    const deltas = whole && starting.has(it) ? (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).map(o => {
+      const d = requirementDelta(c.name, [o], before?.[c.name] ?? null)[0], body = requirementDeltaBody(d);
+      return text(body) ? part(`${OPS[d.op] ?? d.op} requirement, in ${c.name}`, body) : [];
+    }).flat()) : [];
     blocks.push([`### Item ${i + 1} of ${items.length}: ${text(it.title)}`, '', `- Capability: ${(it.capabilities ?? []).map(mark).join(', ')}`, `- Depends on: ${deps.length ? deps.join(', ') : 'nothing'}`,
-      ...part('Contributes to', it.contributesText), ...part('Why', it.why), ...part('What changes', it.whatChanges), ...(whole && starting.has(it) ? part('Why this is the least that does it', it.least) : []), ...part('You will see', it.see), ...part('Not included', it.notIncluded),
-      ...(whole && starting.has(it) ? (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).flatMap(o => part(`${OPS[o.op] ?? o.op} requirement, in ${c.name}`, o.raw))) : [])].join('\n'));
+      ...part('Why', it.why), ...part('What changes', it.whatChanges), ...part('You will see', it.see), ...part('Not included', it.notIncluded), ...deltas].join('\n'));
   });
   blocks.push(...followUpsShown(followUps));
   if (text(planner)) blocks.push(text(planner));   // the planner's profile, model and effort, and the ratings that picked it (where a planner can start; work done in place has none)
@@ -1327,11 +1433,13 @@ export function revisedShown(was, now, opts = {}) {
   return lines.join('\n\n');
 }
 
-// The Meaning of a new plan, from its template: the Items line is written and the scenario table holds a row for each scenario of the items
-// (`scenarios`, as scenariosOf gives them), its last two cells left as the template has them (a placeholder, and empty).
-export function meaningDraft(template, ids, scenarios) {
+// The Meaning of a new plan, from its template: the Items line is written and the scenario table holds a row for each authored scenario
+// (`scenarios`, as scenariosOf gives them), its last two cells left as the template has them (a placeholder, and empty). `locator` adds
+// an instruction line pointing to the complete criteria; it is a template instruction and is stripped on submission.
+export function meaningDraft(template, ids, scenarios, {locator = ''} = {}) {
   const row = /^\|.*<scenario name>.*\|[ \t]*$/m, cell = s => `| ${s.item} | ${s.requirement} | ${s.name} | <what the owner will see> |  |`;
-  return String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`).replace(row, scenarios.map(cell).join('\n')).replace(/\n\n\n+/g, '\n\n');
+  const rows = scenarios.map(cell).join('\n') + (locator ? `${scenarios.length ? '\n' : ''}> ${locator}` : '');
+  return String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`).replace(row, rows).replace(/\n\n\n+/g, '\n\n');
 }
 // The three rating lines and the Path line of a plan, as they stand: what a check fingerprints beside the Meaning, which leaves them out.
 export const ratingLinesOf = text => { const k = parsePlan(text ?? '').ratings; return k?.present ? [k.risk.line, k.openness.line, k.reach.line, k.path.line].join('\n') : ''; };

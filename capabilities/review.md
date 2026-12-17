@@ -40,11 +40,11 @@ A fresh reviewer reviews every plan beyond the simple path, and on an open probl
 
 #### Scenario: What every plan review reads
 - WHEN a plan is reviewed, at any level
-- THEN the reviewer reads together the capabilities the change touches and their requirements, the wanted items, the research and the repository surfaces it lists, the plan's meaning, approved or still to be approved, and the tasks, and the review's record says what was read
+- THEN the reviewer reads together the capabilities the change touches and their requirements, the wanted items, the research and the repository surfaces it lists, the plan's meaning, approved or still to be approved, and the tasks, and records the review in an exception-only entry (`Checked`, `Judgment`, `Findings`)
 
 #### Scenario: What the review judges
 - WHEN a plan is reviewed
-- THEN a fresh reviewer judges whether the tasks carry the whole meaning and nothing more, whether the planned tests and documents are sound, whether the plan lists every part of the project the work affects, what the stated risks and assumptions leave out, whether the tasks can deliver the meaning and keep the capabilities' requirements true, and whether the ratings are right
+- THEN a fresh reviewer judges whether the tasks carry the whole meaning and nothing more, whether the planned tests and documents are sound, whether the plan lists every part of the project the work affects, what the stated risks and assumptions leave out, whether the tasks can deliver the meaning and keep the capabilities' requirements true, and whether the ratings are right, stating the verdict in `Judgment` and writing detail only for exceptions or findings
 
 #### Scenario: An open problem
 - WHEN the work's openness is rated middle or high
@@ -62,7 +62,7 @@ A fresh reviewer reviews every plan beyond the simple path, and on an open probl
 - WHEN a plan reviewed before the owner approved it is corrected for the review's findings
 - THEN the planner checks the correction in its own context, a fresh reviewer reviews it again only when more than half of the plan's meaning is replaced, and the ask to the owner says what the review found and what was corrected
 
-(plan `simple-work-approved-by-its-item`)
+(plan `slim-ceremony-and-triage`)
 
 ### Requirement: Review is in proportion (R3) (removed)
 (plan `levels`)
@@ -72,7 +72,7 @@ The review judges the delivery task by task using independently checked evidence
 
 #### Scenario: The mechanical check
 - WHEN a delivery review begins
-- THEN a command checks each required proof once unless valid evidence is reused, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
+- THEN a command checks each required proof once unless valid evidence is reused, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record without duplicating full research reports or redundant proof prose in the packet
 
 #### Scenario: A proof that fails
 - WHEN a proof fails
@@ -108,7 +108,7 @@ The review judges the delivery task by task using independently checked evidence
 
 #### Scenario: What the review judges
 - WHEN the delivery is reviewed
-- THEN the reviewer judges whether each task is delivered as planned, whether anything unplanned changed, whether the planned tests and documents were made, and whether each scenario is shown by evidence
+- THEN the reviewer judges whether each task is delivered as planned, whether anything unplanned changed, whether the planned tests and documents were made, and whether each scenario is shown by evidence, recording an exception-only entry (`Checked`, `Judgment`, `Findings`)
 
 #### Scenario: The owner overrides who reviews
 - WHEN the owner says who is to review a delivery
@@ -132,7 +132,7 @@ The review judges the delivery task by task using independently checked evidence
 - THEN use trusted default project settings, never a branch's weaker substitute, and reuse matching results across stages only for the same relevant code, base, checks, proofs and settings; stale or uncertain results cannot pass
 - THEN distinguish actual deviations from explanatory wording and judge the complete outcome against the approval
 
-(plan `delivery-convergence`)
+(plan `slim-ceremony-and-triage`)
 
 ### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
 A fresh reviewer works in a separate context from whoever wrote the work.

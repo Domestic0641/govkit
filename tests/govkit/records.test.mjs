@@ -5,6 +5,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {parseLedger, serializeLedger, newEntry, validateEntry, appendEntry, appendOnly, listEntries, entryDef, sectionsFor, HEADER_KEYS, REQUIRED} from '../../govkit/bin/lib/records.mjs';
+import {validateLedgerEntryWith} from '../../govkit/bin/lib/record-core.mjs';
 import {purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir, recordOf, followUpFile, GOVERNANCE_LEDGER, RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -164,34 +165,42 @@ test('a re-check in the planner\'s context may be the short entry; an independen
   assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');
 });
 
-const Q = {'check-tasks': '## Do the tasks carry the whole meaning and nothing more?', 'check-documents': '## Are the Tests and Documentation sections sound?', 'review-risks': '## Are the stated risks true, and what was left out?', 'review-meaning': '## Can the tasks deliver the meaning and serve the purposes?', 'challenge-research': '## Is the research enough to judge the approach?', 'challenge-alternatives': '## Is there a better way the plan did not list?', 'level-right': "## Is the plan's level right?"};
 const IMP = '## What could be improved';
-const SIMPLE_Q = '## Does the result stay within its listed parts, its ratings and every requirement the item did not name?';
-const DQ = ['## What was read and what the check flagged?', '## Is each task delivered as planned?', '## Did anything unplanned change?', '## Was every action taken covered by an approval?', SIMPLE_Q, '## Were the planned tests and documents made?', '## Is each scenario shown by evidence?'];
+const PLAN_REVIEW_SECTIONS = ['## Checked', '## Judgment', '## Findings'];
+const DELIVERY_REVIEW_SECTIONS = ['## Proofs run', '## Mechanical check', '## Checked', '## Judgment', '## Findings'];
 
-test('the two independent reviews hold one section for each question of their level', () => {
+test('exception-only review records: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not', () => {
   const heads = text => text.split('\n').filter(l => l.startsWith('## '));
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', ...Object.values(Q), IMP, '## Findings']);
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', ...DQ, IMP, '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'check')), ['## Read', Q['check-tasks'], Q['check-documents'], Q['level-right'], IMP, '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'review')), ['## Read', ...['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'level-right'].map(k => Q[k]), IMP, '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'challenge')), ['## Read', ...Object.values(Q), IMP, '## Findings']);
-  assert.deepEqual(heads(review('delivery-review')), ['## Proofs run', '## Mechanical check', ...DQ, IMP, '## Findings']);
-  const msg = validateEntry(kit, parsed(review('plan-review', 'check').replace(Q['check-documents'], '## Research covers')))[0];
-  assert.ok(msg.includes('"## Research covers" is not one of the template\'s headings'), msg);
-});
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, PLAN_REVIEW_SECTIONS);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, DELIVERY_REVIEW_SECTIONS);
+  for (const level of ['check', 'review', 'challenge']) assert.deepEqual(heads(review('plan-review', level)), PLAN_REVIEW_SECTIONS);
+  assert.deepEqual(heads(review('delivery-review')), DELIVERY_REVIEW_SECTIONS);
 
-test('the review entries carry the conditions of their steps: a plan with ratings is asked the sections that are due', () => {
-  const holds = (simple, open, text = false) => ({simple, beyond: !simple, open, 'requirement-text': text});
-  const delivery = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'delivery-review'), level, h).filter(x => DQ.includes(x));
-  assert.deepEqual(delivery(holds(true, false)), [DQ[0], DQ[1], DQ[2], DQ[3], SIMPLE_Q, DQ[5]], 'simple work with no requirement text: tests and documents, no scenarios');
-  assert.deepEqual(delivery(holds(true, false, true)), DQ, 'requirement text brings the question on scenarios');
-  assert.deepEqual(delivery(holds(false, false)), DQ.filter(x => x !== SIMPLE_Q), 'beyond the simple path: every question but the simple path\'s');
-  assert.deepEqual(delivery(null), DQ, 'a plan with no ratings is asked everything');
-  const plan = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'plan-review'), level, h);
-  assert.ok(!plan(holds(false, false), 'challenge').includes(Q['challenge-research']) && !plan(holds(false, false), 'challenge').includes(Q['challenge-alternatives']), 'openness low: neither question on an open problem');
-  assert.ok(plan(holds(false, true), 'challenge').includes(Q['challenge-research']) && plan(holds(false, true), 'challenge').includes(Q['challenge-alternatives']));
-  assert.ok(plan(null, 'challenge').includes(Q['challenge-research']), 'a plan with a Review line at challenge is asked both');
+  const shortPlan = review('plan-review', 'review', {reviewer: 'same context · test'});
+  const shortPlanText = shortPlan.slice(0, shortPlan.indexOf('\n\n')) + '\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
+  assert.deepEqual(problems(shortPlanText), [], 'short plan-review validates');
+
+  const shortDelivery = review('delivery-review', undefined, {reviewer: 'same context · test'});
+  const shortDeliveryText = shortDelivery.slice(0, shortDelivery.indexOf('\n\n')) + '\n\n## Proofs run\nall passed\n\n## Mechanical check\npassed\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
+  assert.deepEqual(validateLedgerEntryWith((e, h) => validateEntry(kit, e, h), parsed(shortDeliveryText)), [], 'short delivery-review with mechanical fields validates');
+
+  const fullPlanWithImp = review('plan-review', 'review').replace('## Judgment\nFilled in.\n', '## Judgment\npassed\n\n### Improvements\n- tidy · why: clarity · seen: here · for: cap\n');
+  assert.deepEqual(problems(fullPlanWithImp), [], 'judgment with verdict and optional Improvements validates');
+
+  const bareImp = review('plan-review', 'review').replace('## Judgment\nFilled in.\n', '## Judgment\n### Improvements\n- tidy · why: clarity · seen: here · for: cap\n');
+  assert.ok(problems(bareImp).some(m => /Judgment/i.test(m)), 'bare Improvements block without verdict is rejected');
+
+  const placeholderJudgment = review('plan-review', 'review').replace('## Judgment\nFilled in.\n', '## Judgment\n<verdict>\n\n### Improvements\n- tidy · why: clarity · seen: here · for: cap\n');
+  assert.ok(problems(placeholderJudgment).some(m => /Judgment/i.test(m)), 'placeholder verdict in Judgment is rejected');
+
+  const emptyJudgment = review('delivery-review').replace('## Judgment\nFilled in.\n', '## Judgment\n');
+  assert.ok(problems(emptyJudgment).some(m => /section "## Judgment" is empty/.test(m)), 'absent judgment is rejected');
+
+  const nonterminalMech = review('delivery-review').replace('## Mechanical check\nFilled in.\n', '## Mechanical check\npending\n');
+  assert.ok(problems(nonterminalMech).some(m => /Mechanical check/i.test(m)), 'nonterminal mechanical evidence is rejected');
+
+  const emptyProofs = shortDeliveryText.replace('## Proofs run\nall passed\n', '## Proofs run\n');
+  assert.ok(validateLedgerEntryWith((e, h) => validateEntry(kit, e, h), parsed(emptyProofs)).some(m => /section "## Proofs run" is empty/.test(m)), 'empty Proofs run in short delivery-review is rejected');
 });
 
 test('the evidence entry holds the section that asks what could be improved', () => {
@@ -206,12 +215,11 @@ const review = (kind, level, {findings = 'none', reviewer = 'independent · test
 };
 const problems = text => validateEntry(kit, parsed(text));
 
-test('each question section carries its criteria as an instruction, and an unanswered one is named', () => {
+test('each review section carries its guidance as an instruction, and an unanswered one is named', () => {
   const made = newEntry(kit, 'plan-ledger', 'plan-review', {...HEADER, plan: 'p', level: 'review'});
-  assert.match(made, /## Are the stated risks true, and what was left out\?\n> \S/);
-  assert.ok(!made.includes('Is the research enough'), 'a section of a deeper level is not made');
+  assert.match(made, /## Judgment\n> \S/);
   assert.ok(problems(made).every(m => !/Answers/.test(m)));
-  assert.ok(problems(made.replace(/(## Is the plan's level right\?\n)(> .*\n)+/, '$1')).some(m => /section "## Is the plan's level right\?" is empty/.test(m)));
+  assert.ok(problems(made.replace(/(## Judgment\n)(> .*\n)+/, '$1')).some(m => /section "## Judgment" is empty/.test(m)));
 });
 
 test('an answered review entry is accepted at each level and in the delivery review; the words are never judged', () => {

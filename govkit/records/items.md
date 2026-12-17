@@ -8,19 +8,11 @@
 ## Why
 > What is wrong today, in the owner's terms (at most two short sentences,
 > ~60 words). What is wanted instead goes under What changes.
-
-## Contributes to
-> One bullet per touched capability: `- <capability>: <how this serves its
-> purpose, one sentence>`. Then `- Objective: <project objective from
-> AGENTS.md or the owner's words, and how this serves it>`.
+> For simple or in-place work, say briefly why this is enough.
 
 ## What changes
 > Three to five bullets in plain words (no file or function names): what
 > will be true in the owner's terms — what is wanted, never how to build it.
-
-## Why this is the least
-> One or two plain sentences: why this is the least that delivers what is
-> wanted, and what a smaller version would leave undone.
 
 ## You will see
 > One to three bullets: what the owner can look at or do to know it works.

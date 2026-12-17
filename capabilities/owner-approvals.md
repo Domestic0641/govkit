@@ -7,7 +7,8 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
-- THEN the command composes the ask from the items, with the ratings for what starts now (each with its reason): for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order, the recommendation of what comes next, and for the item or items to begin on, the path their ratings give and when the owner is next asked or told
+- THEN the command composes a slim ask from the items, with the ratings for what starts now (each with its reason): for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included (omitting `Contributes to`, `Why this is the least`, and repetitive boilerplate); and last, what a yes does: the items recorded, their order, the recommendation of what comes next, and for the item or items to begin on, the path their ratings give and when the owner is next asked or told
+- THEN the ask names the follow-ups the items take up, but does not require a `Follow-ups read` accounting or keep, merge or drop decisions for unabsorbed or unrelated follow-ups
 
 #### Scenario: A new capability
 - WHEN the intent proposes a new capability
@@ -15,7 +16,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: A meaning to approve
 - WHEN the owner is asked to approve a meaning
-- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, what follows from them after a yes, and the actions that need the owner's yes, and ends with what a yes does and the choice
+- THEN the ask gives the plan's summary bullets, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, what follows from them after a yes, and the actions that need the owner's yes, and ends with what a yes does and the choice
 
 #### Scenario: The decisions that are the owner's
 - WHEN a plan put to the owner before its review rests on design decisions
@@ -31,7 +32,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: Simple work to approve
 - WHEN the owner is asked to approve what is wanted and the item to begin on is simple work
-- THEN the ask gives that item whole (what is wanted, why this is the least that does it, what is not included, and the exact text of any requirement added, changed or removed), the ratings for what starts now (each with its reason) and each action needing the owner's yes that is known; it holds no plan and no tasks, and what a yes does says that the work is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported; for work small enough to do in place it says instead that the session makes the edit itself
+- THEN the ask gives that item slimmed (what is wanted, what is not included, and only the added, changed or removed requirement scenarios), the ratings for what starts now (each with its reason) and each action needing the owner's yes that is known; it holds no plan and no tasks, and what a yes does says that the work is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported; for work small enough to do in place it says instead that the session makes the edit itself
 
 #### Scenario: The actions that need a yes
 - WHEN a plan is put to the owner
@@ -53,7 +54,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is not shown the full record text
 - THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-(plan `planning-redesign`)
+(plan `slim-ceremony-and-triage`)
 
 ### Requirement: A new capability needs a reason (R2) (removed)
 Moved to `planning`, "A new capability needs a reason".
@@ -61,13 +62,13 @@ Moved to `planning`, "A new capability needs a reason".
 (plan `direct-20261205`)
 
 ### Requirement: The minimum is shown before the approval (R3)
-Before an intent or a meaning is approved, the owner is shown why it is the least that does what was asked.
+Before an intent or a meaning is approved, the owner is shown what was left out (`Not included` at intent) and what simpler alternatives were weighed and rejected (`Simpler alternatives considered` at plan meaning), without requiring a separate `Why this is the least` item essay.
 
 #### Scenario: An intent or meaning put to the owner
 - WHEN an intent or a meaning is put to the owner
-- THEN the ask says what was considered and left out, and why each part that remains is needed
+- THEN an intent shows `Not included` and a meaning shows `Simpler alternatives considered` and `Not included`, guarding against overengineering without a separate `Why this is the least` paragraph on items
 
-(plan `owner-facing-approvals`)
+(plan `slim-ceremony-and-triage`)
 
 ### Requirement: Planning stops only where a decision is needed (R4)
 Planning stops for the owner only to settle something unclear or to approve, and proposes only the capabilities the request needs.

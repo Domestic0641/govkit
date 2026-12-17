@@ -87,25 +87,33 @@ The agent looks for what could improve the project or the way it works, and offe
 
 #### Scenario: The agent is asked
 - WHEN a task's evidence or a review is recorded
-- THEN the record asks what could be improved, and each answer is offered as a follow-up
+- THEN the record asks what could be improved, and each answer with both why it matters and what was seen is offered as a follow-up
+
+#### Scenario: A worker's follow-up omits why or what was seen
+- WHEN a worker returns a follow-up with an empty `why` or `seen`
+- THEN the kit refuses to file it instead of substituting placeholder text
 
 #### Scenario: The owner decides
 - WHEN a follow-up is offered
 - THEN it is kept only if the owner agrees, and the owner's words are recorded with it; a follow-up raised by the owner is marked as coming from the owner and keeps that mark
 
-#### Scenario: New work is planned
-- WHEN Phase 1 planning works out what is wanted, on any path
-- THEN it always reads the open follow-ups, takes up those that fit into the items and their order, and puts offered, duplicate or obsolete follow-ups to the owner to keep, merge or drop in the same Phase 1 ask
+#### Scenario: An ad-hoc request is planned
+- WHEN Phase 1 starts without an existing wanted item or an explicit list of follow-up IDs as the complete scope
+- THEN the command shows a bounded shortlist of open follow-ups matching the touched capabilities, named files or request terms, owner-raised matches first, and the planner may add matches that address the same work to the item’s `Follow-ups taken up` and ignore the rest without accounting for them
+
+#### Scenario: Pre-scoped work is planned
+- WHEN Phase 1 starts from an existing wanted item or an explicit list of follow-up IDs as the complete scope
+- THEN the command shows only the linked or named follow-ups and skips the broader lookup
 
 #### Scenario: A follow-up is taken up
 - WHEN the owner approves an item that takes up a follow-up
 - THEN the follow-up is marked taken and names the item
 
 #### Scenario: A follow-up is merged into another
-- WHEN a duplicate or overlapping follow-up is merged into another follow-up with the owner's approval
-- THEN the merged follow-up records a disposition naming the kept follow-up, and the kept follow-up carries what the merged one added
+- WHEN a duplicate or overlapping follow-up is merged into another follow-up (including one already marked `taken`) with the owner's approval
+- THEN the merged follow-up records a disposition naming the kept follow-up, and the kept follow-up keeps its status and carries what the merged one added
 
-(plan `phase-one-follow-up-hygiene`)
+(plan `slim-ceremony-and-triage`)
 
 ### Requirement: The wanted items are one set, planned as a whole (R6)
 The project has one list of wanted items, and it shows what each depends on.
