@@ -436,11 +436,12 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   // or forged entry, a mutated pass field, a warm start record or a matching commit label qualifies nothing.
   const structured = prior.filter(p => p && p.inputs && p.verdicts);
   const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
-  const proofPrior = t => commandsFor(t.proof).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
+  const taskCommands = t => t.verify === 'observation' ? [] : commandsFor(t.proof);
+  const proofPrior = t => taskCommands(t).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
   const projectExpected = {version: INPUT_VERSION, id: inputs.project, code, onto};
   const projectState = !project || bad ? 'unavailable' : !c ? 'none'
     : projectPrior ? (projectCoverage(projectPrior, projectExpected) ? 'passed' : 'failed') : 'pending';
-  const choices = new Map(chosen.map(t => [t.n, chooseProof({commands: commandsFor(t.proof), prior: proofPrior(t), checkCommand: c?.command ?? null, projectState})]));
+  const choices = new Map(chosen.map(t => [t.n, chooseProof({commands: taskCommands(t), prior: proofPrior(t), checkCommand: c?.command ?? null, projectState})]));
   const toRun = chosen.reduce((n, t) => { const choice = choices.get(t.n); return n + (choice.kind === 'commands' ? choice.commands.filter(x => x.action !== 'covered').length : 0); }, 0);
   const runCheck = !projectPrior && project && c;
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
