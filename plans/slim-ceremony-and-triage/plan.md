@@ -52,6 +52,9 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 - `govkit/bin/lib/hand.mjs`: Pass full criteria to independent delivery review; give fresh plan review full cited sources once, and give delivery or bounded re-review stable locators for already available research. Preserve current independent check and granular failures. Use existing result taking and filing path for an optional review offer. · used by: the affected kit workflow
 - `tests/govkit/hand-packets.test.mjs`: One named review hand/return workflow observes retained evidence locators and current results, returns a structured offer alongside ordinary bullets and proves taking the result twice files exactly one follow-up. Preserve fresh plan packet coverage of full sources. · used by: focused regression evidence
 - `govkit/start-limits.txt`: Lower any smaller measured start-output limit to its exact size; do not raise the limit to accommodate the shortlist. · used by: Phase 1 lookup and approval.
+- `tests/govkit/delivery-gates.test.mjs`: Align repeat delivery packet test with stable research locators. · used by: suite verification
+- `tests/govkit/open.test.mjs`: Align plan opening tests with delta scenario table and refusal wording. · used by: suite verification
+- `tests/govkit/code-limits.txt`: Update ratcheted JS line limits for the 11 modified kit modules. · used by: code-boundaries test
 - Evidence read: committed intent and chosen item, duplicate-merge dispositions, requirement and repository map (#317), backlog and boundary map (#318), and the owner’s targeted-discovery clarification checked against the three current main requirements.
 
 ## Actions that need a yes
@@ -262,6 +265,8 @@ Reach: middle: Several adjacent intake, item and review seams change, but execut
 - Each named regression is run red before its task fix and green unchanged afterward, using only that task’s single proof file. Other listed test changes update existing contracts for the changed surface; the independent project check remains the suite of record.
 
 - `tests/govkit/start-inputs.test.mjs`: Strengthen the same shortlist regression to distinguish the approved cap, signals and ranking without another fixture. · A passing weak check missed the difference. · task 2.
+- `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/plan.test.mjs`: Align existing assertions with the approved take-up, owner-first ranking, taken merge target, short review form, and item template contracts, plus prove offered follow-ups pass `analyseItem` validation. · Existing suite tests pin the changed contracts. · task 12.
+- `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/code-boundaries.test.mjs`: Align repeat delivery packet and plan opening assertions with research locators and delta scenario rows, and update `tests/govkit/code-limits.txt` for the modified JS modules. · Existing suite tests pin the changed contracts and JS line limits. · task 13.
 
 ### Documentation
 
@@ -443,3 +448,32 @@ Actions: none
 Proof: `node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs` exits 0 with exact source and rendered limits. Record the live observation separately.
 Where: a worker
 Profile: executor: follow the fixed scratch protocol and report observations, not final approval or policy judgment.
+
+### 12. Fix offered follow-up take-up validation and align in-scope test contracts
+Realizes: Every opportunity to improve is offered as a follow-up; An approval is a plain summary; The minimum is shown before the approval; A plan beyond the simple path is reviewed by a fresh reviewer
+Write: `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/plan.test.mjs`
+Read: `govkit/bin/lib/follow-up-core.mjs`, `govkit/records/items.md`
+Verify: command
+Actions: none
+- 12.1 govkit/bin/lib/record-cmd.mjs: In `analyseItem`, accept both `open` and `offered` follow-ups listed in `Follow-ups taken up` (matching the error message and `action.mjs`'s owner-approved take-up transition) instead of rejecting `offered` via `MOVES.offered`.
+- 12.2 tests/govkit/action-corrections.test.mjs: Update line 178 (`intent approved sets taken...`) to reflect strict take-up validation refusing dropped/unknown IDs while keeping the `offered` take-up test at line 194 passing.
+- 12.3 tests/govkit/action-intent.test.mjs: Update line 448 (`start planning labels an owner-raised open follow-up...`) to assert owner-first ranking rather than newest-first over owner-first.
+- 12.4 tests/govkit/follow-up.test.mjs: Update line 346/355 (`merge refuses...`) to reflect that `taken` is now a valid kept merge target while keeping self-merge, dropped/done/merged target, unmovable source, and no-owner refusals.
+- 12.5 tests/govkit/hand-packets.test.mjs: Update the two tests at line 411 (openness `middle` and `low`) to assert the short `plan-review` form (`## Checked`, `## Judgment`, `## Findings`) instead of retired essay headings.
+- 12.6 tests/govkit/plan.test.mjs: Fix line 681/685 to assert `'Capability: <name>'` matching `govkit/records/items.md`.
+Proof: `node --test tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/plan.test.mjs` exits 0 with all 5 test files passing.
+Where: a worker
+Profile: executor: narrow 1-line validation fix and six targeted test contract updates from delivery review findings 20.1 and 20.2.
+
+### 13. Align remaining suite tests and JS code-limit ratchet
+Realizes: Every opportunity to improve is offered as a follow-up; An approval is a plain summary; The delivery passes only after mechanical checks and review against the plan
+Write: `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/code-limits.txt`
+Read: `tests/govkit/code-boundaries.test.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/place-state.mjs`
+Verify: command
+Actions: none
+- 13.1 tests/govkit/delivery-gates.test.mjs: Update line 107 (`packet: a repeat delivery packet...`) to assert Task 10's stable `records:research.md` locator instead of inlined full cited research text.
+- 13.2 tests/govkit/open.test.mjs: Update lines 72/85 and 244/256 to match Task 7's delta scenario table with criteria locator and refusal wording including ` (added)`.
+- 13.3 tests/govkit/code-limits.txt: Update the ratcheted line limits for the 11 modified JS modules (`action.mjs`, `complete-core.mjs`, `complete.mjs`, `follow-up-core.mjs`, `follow-up.mjs`, `hand.mjs`, `inputs.mjs`, `plan.mjs`, `record-cmd.mjs`, `records-core.mjs`, `start-inputs.mjs`) to their exact current line counts so `code-boundaries.test.mjs` passes.
+Proof: `node --test tests/govkit/delivery-gates.test.mjs tests/govkit/open.test.mjs tests/govkit/code-boundaries.test.mjs` exits 0 with all 3 test files passing.
+Where: a worker
+Profile: executor: mechanical test alignment and code-limits update from delivery review findings 20.3 and 20.4.
