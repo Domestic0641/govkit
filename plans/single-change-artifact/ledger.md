@@ -825,3 +825,234 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: delivery-review
+record: plan-ledger
+plan: single-change-artifact
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 74d71aaa1
+summary: Delivery review finds 3 open issues: plan.test.mjs reads deleted records/plan.md, pure-core boundary check fails on change-artifact.mjs/section-hash.mjs/ask-composer.mjs, and change-artifact.mjs aboveTheLineOf disagrees with the above-the-line contract.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/section-hash.test.mjs` · exit 0 · 0.1 s
+    # Subtest: duplicate special plan sections fail closed
+    ok 8 - duplicate special plan sections fail closed
+      ---
+      duration_ms: 0.239641
+      type: 'test'
+      ...
+    1..8
+    # tests 8
+    # suites 0
+    # pass 8
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 101.625775
+- task 2 · `node --test tests/govkit/change-artifact.test.mjs tests/govkit/records.test.mjs` · exit 0 · 0.8 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 23 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 27.652516
+      type: 'test'
+      ...
+    1..23
+    # tests 23
+    # suites 0
+    # pass 23
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 711.089106
+- task 3 · `node --test tests/govkit/records.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 13.1 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 37 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 29.876209
+      type: 'test'
+      ...
+    1..37
+    # tests 37
+    # suites 0
+    # pass 37
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13016.271775
+- task 4 · `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/records.test.mjs` · exit 0 · 0.7 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 52 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 88.38134
+      type: 'test'
+      ...
+    1..52
+    # tests 52
+    # suites 0
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 691.399834
+- task 5 · `node --test tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs` · exit 1 · 9.3 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - tests/govkit/plan.test.mjs · tests/govkit/plan.test.mjs:1
+      error: 'test failed'
+      code: 'ERR_TEST_FAILURE'
+- task 6 · `node --test tests/govkit/record.test.mjs tests/govkit/start-inputs.test.mjs` · exit 0 · 8.8 s
+    # Subtest: ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+    ok 49 - ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+      ---
+      duration_ms: 295.613514
+      type: 'test'
+      ...
+    1..49
+    # tests 49
+    # suites 0
+    # pass 49
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8776.626011
+- task 7 · `node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 58 s
+    # Subtest: owner-approvals R6: alternate next step preserves the checked ask while recording the actual choice
+    ok 144 - owner-approvals R6: alternate next step preserves the checked ask while recording the actual choice
+      ---
+      duration_ms: 521.15723
+      type: 'test'
+      ...
+    1..144
+    # tests 144
+    # suites 0
+    # pass 144
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57936.441535
+- task 8 · `node --test tests/govkit/execution-exceptions.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 55 s
+    # Subtest: loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+    ok 225 - loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+      ---
+      duration_ms: 292.537736
+      type: 'test'
+      ...
+    1..225
+    # tests 225
+    # suites 0
+    # pass 225
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 54915.258825
+- task 9 · `node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 69.9 s
+    # Subtest: coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+    ok 86 - coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour
+      ---
+      duration_ms: 4556.011273
+      type: 'test'
+      ...
+    1..86
+    # tests 86
+    # suites 0
+    # pass 86
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 69851.384662
+- task 10 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 0.7 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 47 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.519282
+      type: 'test'
+      ...
+    1..47
+    # tests 47
+    # suites 0
+    # pass 47
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 539.953697
+- task 11 · `node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 11.9 s
+    # Subtest: completion prefill defaults Follow-ups raised to none only for simple plans
+    ok 62 - completion prefill defaults Follow-ups raised to none only for simple plans
+      ---
+      duration_ms: 256.682374
+      type: 'test'
+      ...
+    1..62
+    # tests 62
+    # suites 0
+    # pass 62
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 11833.917197
+
+## Mechanical check
+- Size: 57 files changed, +2876 -956 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: 6.1 [note] The handoff did not enumerate every above-the-line heading; the projection uses the owner-facing headings from the existing plan template and excludes unknown headings.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 59.1 s
+    Exit: 1
+    Complete failure inventory (spec): 2 failing tests
+    - pure cores and allowlisted pure modules have a zero-I/O import closure · tests/govkit/code-boundaries.test.mjs:23
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      + [
+    - tests/govkit/plan.test.mjs · tests/govkit/plan.test.mjs:1
+      'test failed'
+- Proof lines: task 1 dd2ec6c92c88; task 2 229e09adb48e; task 3 00f4ec55ae92; task 4 523771de4583; task 5 412788b777c6; task 6 534042f05dae; task 7 9ed66957f7b5; task 8 3099f2b0bff3; task 9 91373c57b8c3; task 10 71a7a919c155; task 11 cda9dbe0fb2a
+- Inputs: version 1 · project e5111f7fa31eebfdf3a333c201f86b79354099b7bfddbc7d03846b763d97da45 · proof 1 d2fbffa1586deb9ec671d0bfaac8b36291f605f45b167125b08e1aee5e6b9448 · proof 2 86a532c7ba38345db0ab58cdc6fd2a3d89baf8c446f63d632c191d2b94fe3386 · proof 3 4777ebd294c99f9b1828915b51275fd50710252254ed85e169aeadb3d61d3285 · proof 4 43c7ad9f725c98e2e95e3aa220bda2e03de5fa8c887bd2fcb8018c10da8314d5 · proof 5 ba62703c09d1975d6ac9c746bf08a459d025d97f88a607502f005090642f038e · proof 6 d984c6a383556a8d22e14bfeaadd172bf3c3b56156d2169319e4971b2c36b62a · proof 7 8b2ff0700a062e60c8f3230dc8792fcf853072bab0ddf858ad99039f0c2dd3d3 · proof 8 50af922c1fcd5bd53f2c29810125667455a48b06e002d7b66573dd7878043a42 · proof 9 f1b903e84cf1d3b81a2a934547adc0f815a563dd95880badee56e4a2f76dadda · proof 10 d4bea9d704258bf3106520ac0baea87336d8844af7fa181d2721e1ac5e4a5b4d · proof 11 2fbd06838bf4ab7777bf37d4274fddd7d23ef5ed6defb320486ddca45a3f3f29
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 failed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed
+- Checked on: code d2582e90a83fe39b8d8bc464182a14b3fe44e056 · default branch 04e6b3452760b7dcabcff2c03eac95555e2039fc · project check failed
+flags: proof failed, task 5; project check failed
+
+## Checked
+- Commit range `8351dec4a..74d71aaa1` (code `d2582e90a83fe39b8d8bc464182a14b3fe44e056` against default branch `04e6b3452760b7dcabcff2c03eac95555e2039fc`).
+- Mechanical check output, plan `single-change-artifact`, item `single-change-artifact`, capability specs (`planning`, `owner-approvals`, `records`, `kit-text`), evidence entries 5–16, and diffs across `govkit/bin/lib/` (`section-hash.mjs`, `change-artifact.mjs`, `ask-composer.mjs`, `plan.mjs`, `action-core.mjs`, `plan-state.mjs`, `hand-core.mjs`, `hand.mjs`, `deliver-core.mjs`, `deliver.mjs`, `complete-core.mjs`, `complete.mjs`), kit-text templates/cards/limits (`records/change.md`, `governance-ledger.md`, `plan-ledger.md`, `items.md`, `README.md`, `cards/planning.md`, `cards/completion.md`, `text-limits.txt`, `start-limits.txt`), maintained guides (`docs/what-every-record-asks.md`, `docs/action-command.md`), and tests (`tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`, `tests/govkit/change-artifact-boundary.test.mjs`, `tests/govkit/plan.test.mjs`).
+
+## Judgment
+Verdict: findings (cannot pass while Task 5 proof, project check, and pure-core/above-the-line boundaries have open findings).
+
+- Scope & approvals: All 57 changed code/test/doc/kit-text files fall within Tasks 1–11 write scopes with zero unplanned changes and zero steps skipped. Plan `Actions that need a yes`, every task `Actions:` line, and every evidence entry (`5`–`16`) report `none`; no unapproved always-ask action was taken. At acceptance (`kit-text` R2), put the exact `govkit/text-limits.txt` and `govkit/start-limits.txt` additions/removals/raises to the owner by name: added `file records/change.md` (5422), removed `file records/plan.md` (5792), and raised `card planning intent` (6851 → 6887), `file cards/planning.md` (12540 → 12576), `file records/README.md` (953 → 973), `file records/items.md` (1818 → 1903), `file records/plan-ledger.md` (4459 → 4573), and `start planning intent` (8929 → 8965) — net reduction of 1,597 file bytes and 459 completion-card bytes.
+- Proofs & standards exceptions:
+  1. Task 5 proof and project check both fail on `tests/govkit/plan.test.mjs:1` because `tests/govkit/plan.test.mjs` still calls `read('plan.md')` at lines 16, 692, 701, 911, and 1384 after Task 10 deleted `govkit/records/plan.md`.
+  2. Project check fails `tests/govkit/code-boundaries.test.mjs:23` (`pure cores and allowlisted pure modules have a zero-I/O import closure`): Task 11 added `import {existsSync, readFileSync} from 'node:fs'` directly to `govkit/bin/lib/change-artifact.mjs`, which is imported by pure modules `plan.mjs`, `hand-core.mjs`, and `deliver-core.mjs` (violating Code Design Standard Rule 2, "Pure decisions, thin I/O shell"). Additionally, `section-hash.mjs` (which imports `node:crypto`), `ask-composer.mjs`, and the pure portion of `change-artifact.mjs` are not registered in `PURE_MODULES` / `ALLOWED_NODE` (or split into `*-core.mjs`).
+  3. `govkit/bin/lib/change-artifact.mjs:47` (`OWNER_SECTIONS` in `aboveTheLineOf`) includes below-the-line `What changes where` and omits above-the-line `Execution exceptions`, contradicting `ask-composer.mjs` and the plan's above-the-line contract (confirming evidence note 6.1).
+  4. All other tasks (1, 3, 4, 6, 7, 8, 9, 10, 11) match their diffs and passed their proofs; structured execution-exception binding (`hand-core.mjs` `validateExceptionLaunch`, committed `plan-ledger` single-hand entries) and `# Delivery`-safe review-base hashing (`deliver-core.mjs`, `complete-core.mjs`) match the plan. All 9 planned documents match the `Kit text proof` rows and accurately describe what was built.
+- Criteria & scenarios:
+  - `planning` R3 · 1 (Items that depend on others, unchanged): `tests/govkit/record.test.mjs` (Task 6 proof, 49/49); `tests/govkit/plan.test.mjs` blocked by finding 1.
+  - `planning` R3 · 2 (The recommendation, changed): `tests/govkit-slow/action-intent.test.mjs` (Task 7 proof, 144/144); `composePhaseOneOrdering` unit test in `tests/govkit/plan.test.mjs` blocked by finding 1.
+  - `planning` R8 · 1 (A plan is being drafted, changed), 2 (Queued ideas stay lightweight, added), 3 (The owner says no, changed): proven by `tests/govkit/record.test.mjs` (Task 6, 49/49) and `tests/govkit-slow/action-intent.test.mjs` + `tests/govkit-slow/open.test.mjs` (Task 7, 144/144).
+  - `owner-approvals` R6 · 1 (The check passes, changed), 2 (A draft or approval changed after the check, changed), 3 (Editing another section does not invalidate an approved section, added), 4 (No check before the owner route, unchanged), 5 (Nothing changed since the check, changed), 7 (A different next step chosen, unchanged): proven by `tests/govkit/section-hash.test.mjs` (Task 1, 8/8), `tests/govkit/check-route.test.mjs` + `tests/govkit-slow/action-intent.test.mjs` + `tests/govkit-slow/action-corrections.test.mjs` (Task 7, 144/144), and `tests/govkit-slow/complete-merge.test.mjs` + `tests/govkit-slow/deliver.test.mjs` (Task 9, 86/86).
+  - `owner-approvals` R6 · 6 (Above the line vs below the line, added, confirmed by `owner`): `ask-composer.mjs` tests in `reviewed-approval-form.test.mjs` are blocked by Task 5's `plan.test.mjs` failure, and `change-artifact.mjs` `aboveTheLineOf` has finding 3.
+  - To check: inspect composed intent, plan, and completion asks from `change.md` to confirm only above-the-line owner content appears (intent outcome, Definition of Done, `Not included`, requirement deltas, `Ask:` decisions, `Simpler alternatives considered`, key risks, `owner`-confirmed scenarios, execution exceptions when present, always-ask actions, and delivery diff/proof summary) while `Parts affected`, `What changes where`, `Tasks`, test/doc tables, research citations, and unrelated follow-ups stay below the line.
+
+## Findings
+- [open] `tests/govkit/plan.test.mjs` still calls `read('plan.md')` at lines 16, 692, 701, 911, and 1384 after Task 10 deleted `govkit/records/plan.md`, failing both Task 5's proof and the project check · evidence: mechanical check (`task 5` exit 1, `project check` exit 1 on `tests/govkit/plan.test.mjs:1`) and `tests/govkit/plan.test.mjs:16,692,701,911,1384` · touches: delivery
+- [open] `tests/govkit/code-boundaries.test.mjs:23` fails the project check and violates Code Design Standard Rule 2: `govkit/bin/lib/change-artifact.mjs` imports `node:fs` (`existsSync`, `readFileSync`) while imported by pure modules `plan.mjs`, `hand-core.mjs`, and `deliver-core.mjs`, and new pure modules `section-hash.mjs` (`node:crypto`), `ask-composer.mjs`, and the pure change-artifact helpers are not separated/registered in `tests/govkit/code-boundaries.test.mjs` · evidence: mechanical check (`project check` exit 1 on `tests/govkit/code-boundaries.test.mjs:23`), `govkit/bin/lib/change-artifact.mjs:1`, `govkit/bin/lib/plan.mjs:4-6`, `govkit/bin/lib/hand-core.mjs:8-9`, `govkit/bin/lib/deliver-core.mjs:8-9`, and `tests/govkit/code-boundaries.test.mjs:11-12` · touches: tasks
+- [open] `govkit/bin/lib/change-artifact.mjs:47` (`OWNER_SECTIONS` in `aboveTheLineOf`) includes below-the-line `What changes where` and omits above-the-line `Execution exceptions`, disagreeing with `ask-composer.mjs` and the plan's above-the-line contract · evidence: `govkit/bin/lib/change-artifact.mjs:47`, evidence note 6.1, and `govkit/bin/lib/ask-composer.mjs` · touches: delivery
+- [note] `govkit/bin/lib/ask-composer.mjs` is 437 lines (over the 400-line diagnostic default cap in `tests/govkit/code-boundaries.test.mjs:122`), and `govkit/docs/what-every-record-asks.md:287` retains pre-existing `Mechanical:` prose above the updated `Verify:` bullet.
