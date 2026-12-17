@@ -29,5 +29,5 @@ none
 - for: completion
 - seen-in: kit-text-principles
 - project: none
-- status: open
-- note: open: 1 (accept, merge, keep the four follow-ups, and widen the next item so the principles are served whenever kit text is touched)
+- status: taken
+- note: taken: single-change-artifact (the owner said: Okay, that's approved.)
