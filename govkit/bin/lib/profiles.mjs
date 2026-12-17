@@ -4,8 +4,10 @@
 
 export const TIERS = ['low', 'medium', 'high'];
 export const TIER_ROLES = ['planner', 'reviewer'];
-export const WORKERS = ['executor', 'strong-executor'];
+export const TASK_WORKERS = ['executor', 'strong-executor'];
+export const WORKERS = [...TASK_WORKERS, 'researcher'];
 export const SLOTS = [...TIERS.flatMap(t => TIER_ROLES.map(r => `${t}.${r}`)), ...WORKERS];
+export const TASK_SLOTS = SLOTS.filter(slot => slot !== 'researcher');
 // The efforts, weakest to strongest, as the launcher (Paseo) lists them. One list in the kit.
 export const EFFORTS = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
 
@@ -31,14 +33,15 @@ export function pickTier(ratings) {
 }
 // The slot of a role and the reason for it. `ratings`: the work's ratings (or null); `taskProfile`: {name, reason} from a task's `Profile:` line.
 // Roles without a slot (the live check) give null.
-export function pickSlot(role, {ratings = null, taskProfile = null} = {}) {
+export function pickSlot(role, {ratings = null, taskProfile = null, unit = null} = {}) {
   if (!(role in FIXED)) return null;
   if (role === 'worker') {
     if (taskProfile) {
-      if (!SLOTS.includes(taskProfile.name)) throw new Error(`"${taskProfile.name}" is not a slot; the slots are ${SLOTS.join(', ')}`);
+      if (!TASK_SLOTS.includes(taskProfile.name)) throw new Error(`"${taskProfile.name}" is not a slot; the task slots are ${TASK_SLOTS.join(', ')}`);
       return {slot: taskProfile.name, why: `the plan's line on the task${taskProfile.reason ? `: ${taskProfile.reason}` : ''}`};
     }
-    return {slot: 'executor', why: 'a task or research runs on the executor'};
+    if (unit === 'research') return {slot: 'researcher', why: 'a research hand-over runs on the researcher'};
+    return {slot: 'executor', why: 'a task runs on the executor'};
   }
   const k = ratingWords(ratings);
   if (!k) return {slot: FIXED[role], why: unrated};

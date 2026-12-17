@@ -7,8 +7,8 @@ import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from '../../govkit/bin/lib/profiles.mjs';
-import {parse, choice, slotsOf, mergeSlots, resolveSlotsFrom, placeSession, coversChoice, escalateProfile, standingLine} from '../../govkit/bin/lib/models-core.mjs';
+import {TIERS, TIER_ROLES, WORKERS, TASK_WORKERS, SLOTS, TASK_SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from '../../govkit/bin/lib/profiles.mjs';
+import {parse, choice, slotsOf, mergeSlots, resolveSlotsFrom, placeSession, coversChoice, escalateProfile, exceedsWorkerCeiling, standingLine} from '../../govkit/bin/lib/models-core.mjs';
 import {resolveModels, resolveProfiles, hostFile, modelsList, modelsSet, readingLimitLine, ratingsOf, phaseOneRatingWords, standing, standingText} from '../../govkit/bin/lib/models.mjs';
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig, readConfig, readDefaultConfig, IN_PLACE_DEFAULT} from '../../govkit/bin/lib/config.mjs';
@@ -58,27 +58,48 @@ test('all nine combinations of openness and reach pick the tier and role slots; 
     'unrated defaults to low tier and executor',
   );
   assert.equal(pickTier(null).tier, 'low');
+  assert.deepEqual(pickSlot('worker', {unit: 'research'}), {slot: 'researcher', why: 'a research hand-over runs on the researcher'});
+  assert.equal(pickSlot('worker', {unit: 'tasks'}).slot, 'executor');
+  assert.equal(pickSlot('worker', {unit: 'research', taskProfile: {name: 'executor'}}).slot, 'executor');
+  assert.throws(() => pickSlot('worker', {taskProfile: {name: 'researcher'}}), /not a slot/);
   assert.equal(pickSlot('worker', {taskProfile: {name: 'strong-executor', reason: 'judgment'}}).slot, 'strong-executor');
   assert.equal(pickSlot('worker', {taskProfile: {name: 'medium.planner', reason: 'judgment'}}).slot, 'medium.planner');
   assert.throws(() => pickSlot('worker', {taskProfile: {name: 'strong-planner', reason: 'legacy'}}), /not a slot/);
 });
 
+test('research resolution picks the researcher profile and its configured settings', () => scratch(({repo, host, env}) => {
+  host('workers:\n  researcher:\n    model: research-model\n    thinking: high\n');
+  const research = resolveModels({kitRoot, repo, env, unit: 'research'}).worker;
+  assert.deepEqual([research.profile, research.model, research.modelLevel, research.thinking], ['researcher', 'research-model', 'host', 'high']);
+  assert.equal(resolveModels({kitRoot, repo, env, unit: 'tasks'}).worker.profile, 'executor');
+  assert.equal(resolveModels({kitRoot, repo, env, unit: 'research', taskProfile: {name: 'executor'}}).worker.profile, 'executor');
+}));
+
+test('models listing shows the researcher profile and research default', () => {
+  const output = modelsList({kitRoot, repo: null, env: {}}).output;
+  assert.match(output, /Research default profile: researcher\./);
+  assert.match(output, /Tiers and worker profiles:[\s\S]*\n- researcher: /);
+});
+
 test('tiers, workers, slots, and tierRank invariants', () => {
   assert.deepEqual(TIERS, ['low', 'medium', 'high']);
   assert.deepEqual(TIER_ROLES, ['planner', 'reviewer']);
-  assert.deepEqual(WORKERS, ['executor', 'strong-executor']);
-  assert.equal(SLOTS.length, 8);
+  assert.deepEqual(TASK_WORKERS, ['executor', 'strong-executor']);
+  assert.deepEqual(WORKERS, ['executor', 'strong-executor', 'researcher']);
+  assert.equal(SLOTS.length, 9);
+  assert.deepEqual(TASK_SLOTS, SLOTS.filter(s => s !== 'researcher'));
   assert.equal(EFFORTS.includes('medium'), true);
   assert.deepEqual([tierRank('low'), tierRank('low.planner'), tierRank('low.reviewer'), tierRank('medium.planner'), tierRank('high.reviewer'), tierRank('executor')], [0, 0, 0, 1, 2, -1]);
   assert.equal(ratingWords(null), null);
 });
 
-test('govkit/config/model-roles.yaml defines the eight slots and low-tier defaults', () => {
+test('govkit/config/model-roles.yaml defines the nine slots and low-tier defaults', () => {
   const doc = parse(readFileSync(join(ROOT, 'govkit', 'config', 'model-roles.yaml'), 'utf8'), 'model-roles.yaml');
   const slots = slotsOf(doc, 'model-roles.yaml', {all: true});
   assert.deepEqual(Object.keys(slots).sort(), [...SLOTS].sort());
   assert.deepEqual(slots.executor, {model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'});
   assert.deepEqual(slots['strong-executor'], {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'});
+  assert.deepEqual(slots.researcher, slots['strong-executor']);
   assert.deepEqual(slots['low.planner'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'low'});
   assert.deepEqual(slots['low.reviewer'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'medium'});
   assert.deepEqual(slots['medium.planner'], {model: 'claude-bridge/claude-opus-5-5', thinking: 'medium'});
@@ -104,6 +125,13 @@ test('slotsOf validates tiers/workers, rejects legacy profiles, and merges kit -
     slotsOf({workers: {'cheap-executor': {model: 'm1'}, executor: {model: 'm2'}}}, 'host'),
     {executor: {model: 'm1'}, 'strong-executor': {model: 'm2'}},
   );
+  for (const workers of [
+    {'cheap-executor': {model: 'old'}, researcher: {model: 'research'}},
+    {'cheap-executor': {model: 'old'}, executor: {model: 'previous'}, researcher: {model: 'research'}},
+    {'cheap-executor': {model: 'old'}, 'strong-executor': {model: 'strong'}, researcher: {model: 'research'}},
+    {executor: {model: 'exec'}, researcher: {model: 'research'}},
+  ]) assert.deepEqual(slotsOf({workers}, 'host').researcher, {model: 'research'});
+  assert.throws(() => slotsOf({workers: {'cheap-executor': {model: 'old'}, researcher: {}}}, 'host'), /names none/);
   assert.throws(() => slotsOf({tiers: {}, other: 1}, 'host: profile_sets.alt', {only: true}), /other/);
   assert.throws(() => choice({profile: 'strong-planner', model: 'm'}, 'c', ['model', 'profile']), /the slots are/);
   assert.deepEqual(choice({profile: 'medium.planner', model: 'm'}, 'c', ['model', 'profile']), {model: 'm'});
@@ -145,6 +173,7 @@ test('coversChoice uses tierRank and escalateProfile only escalates executor', (
   assert.equal(coversChoice(null, 'low.planner'), false);
   assert.equal(escalateProfile('executor'), 'strong-executor');
   assert.equal(escalateProfile('strong-executor'), null);
+  assert.equal(escalateProfile('researcher'), null);
   assert.equal(escalateProfile('cheap-executor'), null);
   assert.equal(escalateProfile('low.planner'), null);
   assert.match(standingLine({state: 'enough', called: 'low.planner', calledWhy: 'unrated', session: {model: 'm', thinking: 'low'}}), /matching/);
@@ -377,3 +406,25 @@ test('model change guidance identifies the Paseo agent and host fallback', () =>
     assert.match(out, /host without a model-change tool, tell the owner how to change it/);
   }
 }));
+
+test('worker ceilings use the unit-specific provider, model and effort allowlist', () => {
+  const slots = {
+    executor: {provider: 'a', model: 'exec', thinking: 'low'},
+    'strong-executor': {provider: 'b', model: 'strong', thinking: 'medium'},
+    researcher: {provider: 'c', model: 'research', thinking: 'high'},
+  };
+  const exec = slots.executor, strong = slots['strong-executor'], research = slots.researcher;
+  assert.equal(exceedsWorkerCeiling(exec, slots), false);
+  assert.equal(exceedsWorkerCeiling(strong, slots, {unit: 'tasks'}), false);
+  assert.equal(exceedsWorkerCeiling(research, slots, {unit: 'tasks'}), true);
+  assert.equal(exceedsWorkerCeiling(exec, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling(strong, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling(research, slots, {unit: 'research'}), false);
+  assert.equal(exceedsWorkerCeiling({...research, thinking: 'low'}, slots, {unit: 'research'}), false);
+  assert.equal(exceedsWorkerCeiling({...research, thinking: 'max'}, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling({...research, provider: 'a'}, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling({...research, model: 'exec'}, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling({...exec, thinking: 'medium'}, slots), true);
+  assert.equal(exceedsWorkerCeiling({...research, thinking: 'unknown'}, slots, {unit: 'research'}), true);
+  assert.equal(exceedsWorkerCeiling(null, slots, {unit: 'research'}), true);
+});

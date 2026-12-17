@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {loopIdentity} from '../../govkit/bin/lib/hand-core.mjs';
 import {ratingReasons} from '../../govkit/bin/lib/level.mjs';
 import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/records.mjs';
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
@@ -1131,6 +1132,18 @@ test('checkPlan: a task\'s Profile line names a known slot and gives its reason;
   }
   assert.match(checkPlan(parsePlan(withLine('Profile: executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
   assert.match(checkPlan(parsePlan(withLine('Profile: strong-executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
+});
+test('task profiles exclude researcher while retaining worker and tier slots', () => {
+  const check = profile => checkPlan(parsePlan(PLAN.replace('Where: here\n\n### 2.', `Where: here\nProfile: ${profile}: a reason\n\n### 2.`)), planCtx());
+  assert.match(check('researcher').join('\n'), /Profile line names "researcher", which is not a slot/);
+  for (const profile of ['executor', 'strong-executor', 'high.reviewer']) assert.deepEqual(check(profile), []);
+  const atomic = checkPlan(parsePlan(atomicPlan({mechanical: 'eligible', profile: 'researcher: research', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'})), planCtx());
+  assert.ok(atomic.some(x => /eligible task is handed to a worker profile/.test(x)));
+});
+test('loop task hands refuse the researcher profile', () => {
+  const hand = {run: 'run', task: 1, attempt: 1, profile: 'researcher'};
+  assert.throws(() => loopIdentity(hand), /researcher.*not a slot/);
+  for (const profile of ['executor', 'strong-executor', 'high.reviewer']) assert.equal(loopIdentity({...hand, profile}).profile, profile);
 });
 const TWO_ACTIONS = '## Actions that need a yes\n\n- Push the branch `change/p1` to the remote, to share it · where: origin · why: the owner reads it there\n- Delete the scratch folder `tmp/` · where: the worktree · why: the build leaves it behind\n\n';
 test('actions: a plan with ratings and no section is refused for the ask and passes otherwise; a plan with a Review line is not refused', () => {

@@ -22,8 +22,8 @@ export const wakeTimes = (opts = {}) => wakeTimesOf({...opts, now: opts.now ?? n
 // The role covering a workflow, with its model and effort and the level each was chosen at (models.mjs). The provider defaults to 'pi': the
 // model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}, ratings, taskProfile: {name, reason}}; without it the kit's defaults apply.
 // The role's profile and what picked it come back too (null for a role with none).
-export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null, ratings = null, taskProfile = null} = {}) {
-  const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null, ratings, taskProfile});
+export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null, ratings = null, taskProfile = null, unit = null} = {}) {
+  const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null, ratings, taskProfile, unit});
   return roleFor(roles, workflow);
 }
 
