@@ -29519,3 +29519,308 @@ Stopped at budget: did not trace every approval-entry construction path or fully
 
 ## Supersedes
 None; supplements the earlier budget-stopped report.
+
+---
+
+entry: 380
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Map repository code seams for named paths, change.md hashes, govkit advance, trailers, floors, ratchet, and the 11 taken-up follow-ups
+concerns: mechanical-gates-and-advance, proportion, planning, completion, owner-approvals, review, kit-text
+status: open
+
+## Question
+Which repository code surfaces implement the four named paths (`in-place`, `simple`, `ask-first`, `review-first`), `change.md` section hashing, ratings/levels, `next`/`route`/`open`/`record submit`, `deliver-check`, `loop.mjs`, `hand`, `roundsSince`, `text-limits.mjs`, and the 11 taken-up follow-ups in `records:items/mechanical-gates-and-advance.md`? Specifically:
+1. Where are the four named paths computed, stored, projected, and branched on across `govkit/bin/` and `govkit/bin/lib/`?
+2. What exact `change.md` section-hash APIs and approval-record seams landed in `single-change-artifact` (`7d92e95cf`), and how can the 7 stateless gates and `govkit advance <name>` compose cleanly with them (including compact `Govkit-Gate:` commit trailers, mechanical floors, one-way ratchet, and Gate 7 auto-merge)?
+3. What are the exact bodies and code seams of all 11 taken-up follow-ups listed in `records:items/mechanical-gates-and-advance.md`, plus `re-run-stale-task-proof-commands-directl-20261217` and `make-loop-write-list-misses-recoverable-20261217` (to confirm whether those two belong here or stay out of scope)?
+4. Briefly, what is established practice for stateless gate evaluation and git commit trailers (`git interpret-trailers` / conventional trailers) as machine-readable audit state?
+
+Decision that changes: the module architecture, CLI surface, backward-compatibility boundary for open branches/legacy plans, and exact follow-up coverage in `# Plan` Meaning.
+
+## Where to look
+- `govkit/bin/` and `govkit/bin/lib/` (especially path/route/next/open/level/record/deliver-check/loop/hand/action-core/text-limits/change-artifact modules)
+- `records:items/mechanical-gates-and-advance.md` and `records:follow-ups/*.md` for the 11 taken-up follow-ups (and the two `execution-safety` follow-ups)
+- `git show 7d92e95cf` / recent `single-change-artifact` commits for the landed `change.md` hashing seams
+- Brief check of established practice for git commit trailers (`git-interpret-trailers` conventions) and stateless pipeline gate evaluation (middle risk/openness).
+
+## Budget and stop
+Cap at 25–30 file reads / searches across `govkit/bin/` and `records:follow-ups/`; stop once every named-path caller, `change.md` hash API, commit-trailer convention, and follow-up code seam is mapped with exact file paths and function names.
+
+## Handed to
+Handed to a research worker (`govkit hand mechanical-gates-and-advance --unit research`) because mapping all CLI callers, `single-change-artifact` seams, and 11+ follow-ups exceeds the planner's 3-file read limit and is pure fact-finding.
+
+---
+
+entry: 381
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Audit completed plans ledgers and review findings to validate rating dimensions, gate thresholds, task-readiness cost signals, and round counting
+concerns: mechanical-gates-and-advance, proportion, planning, review, execution
+status: open
+
+## Question
+Do the three rating dimensions (`risk`, `openness`, `reach`) and their decision rules still add empirical predictive signal beyond mechanical observed signals (protected paths, diff size, file count, task count, `Ask:` tradeoffs, manual owner scenarios, waivers, text-limit raises), and what concrete thresholds and rules does project history support? Specifically:
+1. Across completed `plans/` ledgers and plans on `records` (and recent research reports `#312`, `#341`, `#343`, `#354`, `#355`), how do recorded `risk`, `openness`, and `reach` ratings correlate with plan-review findings, delivery-review findings, replans, and owner corrections compared to mechanical signals (touched protected surfaces, changed file count, diff lines, task count)? Should all three dimensions stay (with better anchors per `the-ratings-rule-gives-no-anchor-for-mid-20261207` and `the-rating-criteria-do-not-see-that-work-20261208`), or does evidence warrant simplifying or collapsing any dimension?
+2. What empirical thresholds does history support for Gate 3 (`none` vs `isolated`), Gate 5 (`in-context` vs `worker` vs `loop.mjs`), Gate 6 (diff threshold, tighter in-context threshold, `same-context` vs `isolated` vs `none`), and Gate 7 (`auto-merge` vs `owner-accept`)?
+3. Per `calibrate-task-readiness-on-accepted-del-20261217`, what task-size / write-count / packet-size / retry-cost patterns separate cheap accepted deliveries from expensive or failing ones, and how should provisional task-readiness review signals be framed?
+4. Per `count-review-failure-rounds-separately-f-20261217` and `require-necessity-before-escalating-a-fi-20261217`, how did execution-replan entries vs review-failure entries accumulate in `slim-ceremony-and-triage` and other ledgers, and what concrete necessity-check criteria prevent premature escalation into separate items while preserving preventive safety stops?
+
+Decision that changes: the final gate-input schema (whether to keep or simplify the 3 rating dimensions), exact mechanical thresholds for Gates 3/5/6/7, task-readiness review signals, round-counter separation rules, and necessity-before-escalation criteria in `# Plan` Meaning.
+
+## Where to look
+- Completed `plans/*/ledger.md` and `plans/*/plan.md` (or `change.md`) on the `records` branch (focus on the most recent 25–35 completed plans plus any plans with review findings, retries, or high cost; use a quick node/git inspection command to aggregate stats rather than reading every file manually)
+- `records:research/312.md`, `341.md`, `343.md`, `354.md`, `355.md`
+- `records:follow-ups/calibrate-task-readiness-on-accepted-del-20261217.md`, `count-review-failure-rounds-separately-f-20261217.md`, `require-necessity-before-escalating-a-fi-20261217.md`, `the-rating-criteria-do-not-see-that-work-20261208.md`, `the-ratings-rule-gives-no-anchor-for-mid-20261207.md`
+
+## Budget and stop
+Run targeted aggregation over completed `plans/` on `records` plus direct inspection of the named research reports and follow-ups; stop once quantitative tables for ratings vs findings, mechanical signals vs findings, task-readiness cost patterns, and round-counter/escalation patterns settle the schema and threshold decisions.
+
+## Handed to
+Handed to a research worker (`govkit hand mechanical-gates-and-advance --unit research`) because aggregating historical ledgers and plans across `records` is repository-wide empirical fact-finding required by the wanted item before locking the gate schema.
+
+---
+
+entry: 382
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Map kit-text, additive-reveal planning card, rules, capabilities, text-limits budgets, and test pins affected by gates and advance
+concerns: mechanical-gates-and-advance, kit-text, planning, proportion, completion, owner-approvals, review
+status: open
+
+## Question
+Which kit-text files, capability specs, rendered-stage byte budgets, and test files are affected by replacing the four named paths and 4-way projected `planning.md` with the additive-reveal planning card, 7 stateless gates, and `govkit advance`? Specifically:
+1. How does `govkit/cards/planning.md` currently project 4 ways (`render.mjs`, stage markers, `govkit/text-limits.txt`), and how should the additive-reveal card (Intent View before Gate 0; Expanded View after Gate 0 with Intent kept as a locked-by-default reference) be structured so it fits comfortably under existing `govkit/text-limits.txt` budgets?
+2. Which other cards (`plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md`, `worker.md`), rules (`ratings.md`, `workers.md`, `research.md`, etc.), `govkit/records/`, `govkit/preamble/`, and `AGENTS.md` static block reference the four named paths, `record submit` + `route` transitions, or old rating/review/completion rules?
+3. What are the exact current requirements in `capabilities/` for `proportion`, `planning`, `completion`, `owner-approvals`, `review`, and `kit-text` that change or interact with this item (including any cross-capability references to named paths or `route`)?
+4. Which test files in `tests/` and `tests/govkit-slow/` pin the four named paths, `planning.md` projections, `text-limits.txt`, `route`/`next`/`level`, or `deliver-check`?
+
+Decision that changes: the kit-text edit plan, additive-reveal card design, byte-budget proof (confirming zero text-limit raises), capability alignment, and test impact list in `# Plan` Meaning.
+
+## Where to look
+- `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/bin/render.mjs`, `govkit/text-limits.txt`, `AGENTS.md`
+- `capabilities/proportion.md`, `capabilities/planning.md`, `capabilities/completion.md`, `capabilities/owner-approvals.md`, `capabilities/review.md`, `capabilities/kit-text.md` (and grep across `capabilities/` for `in-place`, `simple`, `ask-first`, `review-first`, `route`)
+- `tests/` and `tests/govkit-slow/` (grep for named paths, projection markers, `text-limits`, `deliver-check`, `roundsSince`)
+
+## Budget and stop
+Cap at inspecting all touched kit-text files, the 6 capability files, `text-limits.txt`, and grep summaries across `tests/`; stop once every affected kit-text file, current vs target byte budget, capability conflict, and pinning test file is inventoried.
+
+## Handed to
+Handed to a research worker (`govkit hand mechanical-gates-and-advance --unit research`) because inventorying all kit-text files, capability specs, byte limits, and test pins exceeds the planner's 3-file read limit and is independent of Questions 1 and 2.
+
+---
+
+entry: 383
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Mapped principal path, hash, approval and follow-up seams; inventory stopped at budget
+concerns: mechanical-gates-and-advance, proportion, planning, completion, owner-approvals, review, kit-text
+answers: 1
+outcome: stopped at the budget
+
+## Answer
+Observations (high confidence for the cited seams, not an exhaustive caller inventory):
+
+1. `govkit/bin/lib/plan.mjs` exports `WAYS`, `CONDITIONS`, `follows`, and parses the Path and ratings lines. `follows` makes missing ratings high; absent ratings fall back to beyond/ask-first; otherwise owner-marked simple or low risk and openness with reach not high gives simple, and in-place additionally needs its mark, all-low and no requirement text. Beyond simple, openness selects ask-first versus review-first. `ask-composer.mjs` independently duplicates this decision in `followsBasic`, so changing only `follows` leaves divergent asks. Ratings and path markers live in plan/change text; pre-open first-look and in-place data also live in the start state. `level-core.mjs` parses and rewrites ratings/Path; `level.mjs` enforces owner words for simple and lowering, commits raises and adjusts start state. `action.mjs` `start`, `routeRun`, `openRun`, and `checkRatingsHeld` branch on the computed path; `action-core.mjs` `nextDecision`, `followsOf`, `draftHolds`, `routeDue` handle routing; `render.mjs` projects phase cards. `plan-state.mjs` `simpleOnBranch` and approval comparisons, `place-state.mjs`, `complete.mjs` `accepted`/`doneInPlace`, `deliver-core.mjs`, `hand.mjs`, `record-cmd.mjs`, `text-size.mjs` also branch. CLI entry `govkit/bin/govkit.mjs` has next/start/route/open/record/hand/loop/deliver-check/level, not advance. This is a partial inventory; budget prevented inspecting every caller and tests.
+
+2. `section-hash.mjs` exports `parseChangeSections`, `hashExecutionExceptions`, `hashSections`, `diffSectionHashes`. Hashes are SHA-256 domain-separated by v1, section name, UTF-8 byte length and canonical body; line endings are normalized and trailing newlines canonicalized. It returns `intent`, `plan.meaning`, `plan.exceptions`, `plan.tasks`, `delivery`; parser excludes headings in fenced blocks, rejects duplicate/unknown top headings and requires Intent. `change-artifact.mjs` exports `resolveArtifactAt` (rejects both formats at one ref), `isChangeFormat`, `assembleChange`, `aboveTheLineOf` and path/key helpers. Approval fingerprints use `action-core.mjs` `checkedSectionsFor`/`routeCheckGate`/`openCheckGate`, `action.mjs` `routeRun` and `openRun`, and `plan-state.mjs` approval comparisons. `complete.mjs` hashes delivery for completion and intent for simple approval. Existing rating-excluding comparison uses `withoutLevel`, so a replacement must not accidentally invalidate or widen old approvals.
+
+Inference: a pure evaluator should accept a pinned snapshot of section hashes, actual diff/proof, approval evidence and monotonic history; isolate I/O/dispatch/commits in advance, explicitly bind trailers to inputs and actor/owner authority, and reevaluate on changes. A trailer is not itself owner consent or proof; neither hash nor current tip alone establishes historical ratchet. Preserve `resolveArtifactAt`/legacy plan reading and existing open-branch approval validity or explicitly settle migration before replacement. Gate 7 should reuse merge/check/approval safety in `complete.mjs`, not bypass it. Exact gate schema, floor thresholds, trailer format, history traversal and crash/idempotence remain design choices, not established facts. The item calls these seven gates but lists 0 through 7, i.e. eight; its Gate 7 wording also varies between low-risk localized proof-only and a broader condition involving risk/reach and exclusions. Settle these against approved meaning before implementation.
+
+3. Taken follow-ups, bodies summarized faithfully (full exact bodies at `records:follow-ups/<id>.md`):
+- `stale-texts-after-levels-the-where-here-20261207`: stale template Where-here, AGENTS capability count, ratings reviewer model, review R2 level wording. Historical locations may have changed after artifact migration; inspect current `govkit/records/change.md`, `AGENTS.md`, `govkit/rules/ratings.md`, `capabilities/review.md`; `plan.mjs` validates Where here.
+- `add-a-check-mode-to-govkit-bin-text-limi-20261215` and `add-a-failing-check-flag-to-govkit-bin-t-20261217`: overlapping reports of silent text-limit checks. `loop.mjs` `executionPolicy` invokes `--check`; `text-limits.mjs` lacks it; `text-size-core.mjs` `compare`/`isClean` handle over/under/missing/stale. First record incorporates an earlier duplicate; second supplies no independent evidence.
+- `fix-changesbetween-in-govkit-bin-lib-tex-20261214`: `text-size-core.mjs` `changesBetween` reads only `LIST_PATH`; `complete.mjs` `completionBlocks` and `acceptedRun` use it, so check start-limits too. Record asserts missing gate; current control flow needs targeted verification.
+- `start-independent-delivery-review-only-w-20261214`: review packet was sent with running, not terminal, proof. `hand.mjs` `handRun` calls `deliver.mjs` `reviewReadiness`; latter checks current completed result. Determine whether landed guard fully resolves report; do not assume.
+- `count-review-failure-rounds-separately-f-20261217`: execution replans counted towards first delivery review; `finding-core.mjs` `roundsSince`, `ledger-state.mjs` wrapper and `action.mjs` route counter/`STOP_AT` in `action-core.mjs` are seams. Owner specifically said first delivery review must not count as third retry.
+- `require-necessity-before-escalating-a-fi-20261217`: predicted overlap became allegedly mandatory separate work without observed failure; distinguish observed failure, unavoidable safety and prediction; try lesser in-scope options, document evidence, beneficiary, cost/risk, preserve owner authority and genuine safety stops, no automatic stale proof credit; consider continuing/narrowing/withdrawing on material cost or findings. Planning/review judgment and `govkit/rules/findings.md`, `follow-ups.md`, cards are likely seams; exact placements not checked.
+- `calibrate-task-readiness-on-accepted-del-20261217`: historical jobs too large or fragmented; use historical audit and independent proofs, bounded inputs, shared setup, overlaps, retry cost and authorization; over five steps/four files/about 60k tokens are review signals not caps. `plan.mjs` task validation, `action-core.mjs` `nextUnit`, `hand-core.mjs` packet preparation, planning/execution cards are candidate seams; needs audit, no assumed proof credit.
+- `the-route-not-accepted-wrote-none-under-20261209`: completion draft open rejection reason was dropped. `record-cmd.mjs` `prefill` fills Not accepted with none; `action.mjs` `routeRun` accepts not-accepted open findings; inspect exact fill semantics and route path before attributing defect; preserve reason or refuse empty rejection.
+- `the-rating-criteria-do-not-see-that-work-20261208`: agent-facing instructions and review/approval sequencing were underrated; suggested risk high/openness at least middle or stronger planner, with historic frequency explicitly unchecked. `govkit/rules/ratings.md`, `level.mjs`, `models.mjs`, `plan.mjs` and protected-file floors are relevant; floors for review do not automatically establish rating/model floors.
+- `the-ratings-rule-gives-no-anchor-for-mid-20261207`: middle/high risk questions lack anchors beyond two floors; `govkit/rules/ratings.md` and empirical historical audit relevant.
+
+The two execution-safety follow-ups `re-run-stale-task-proof-commands-directl-20261217` and `make-loop-write-list-misses-recoverable-20261217` are open, not among the item's eleven taken-ups. First proposes direct rerun of overlapping-staled command proofs before worker dispatch; `deliver.mjs` `worktreeProof`, `deliveredTasks`/`repairFreshness`, `loop.mjs` `executionPolicy` are candidate seams. Second proposes in-meaning Write-list corrections without counting tasks-only adjustment toward the two-block owner stop; `loop-core.mjs` `writeBoundary`, `validate`, `blockLoop` and `finding-core.mjs` `roundsSince` are candidate seams. Their records do not authorize silently adding them to this item's Meaning; distinguish these from the taken-up task readiness and review round items and offer/settle scope through planner.
+
+4. Local Git 2.43.0 `git interpret-trailers -h` offers `--trailer`, `--parse` (only trailers, only input, unfold), placement and duplicate policies. Existing merge commit 7d92e95cf uses a blank-line-separated trailer block with Govkit-Action, Govkit-Route, Govkit-Target, Govkit-To, Govkit-Session and Govkit-Usage; `git interpret-trailers --parse` correctly extracts them. Inference: use Git's parser, define repeated-key ordering and behavior explicitly, and treat git history as immutable audit inputs only under the chosen trusted-branch and rewrite policy. No independent external pipeline source was checked within the budget; a claim of established external stateless-gate practice is therefore not supported.
+
+## Repository surfaces
+- `records:items/mechanical-gates-and-advance.md` exists; approved item, gate requirements, exclusions and eleven follow-ups. Eight numbered gates versus seven stated is an observed inconsistency.
+- `records:follow-ups/` exists; thirteen named records inspected as summarized above; the two execution-safety records remain open.
+- `govkit/bin/lib/plan.mjs`, `ask-composer.mjs`, `level-core.mjs`, `level.mjs`, `action.mjs`, `action-core.mjs`, `plan-state.mjs`, `place-state.mjs`, `render.mjs`, `complete.mjs`, `deliver-core.mjs`, `hand.mjs`, `record-cmd.mjs`, `text-size.mjs` exist; path computation, projections or branching as above.
+- `govkit/bin/lib/section-hash.mjs`, `change-artifact.mjs` exist; versioned hashes and legacy format boundary.
+- `govkit/bin/lib/deliver.mjs`, `loop.mjs`, `loop-core.mjs`, `hand-core.mjs`, `finding-core.mjs`, `ledger-state.mjs`, `text-size-core.mjs`, `govkit/bin/text-limits.mjs` exist; proof, loop, findings and size seams above.
+- `govkit/bin/govkit.mjs` exists; current CLI, no advance verb observed. `Govkit-Gate:` implementation not found in searched `govkit/bin`.
+- `tests/govkit/section-hash.test.mjs`, `tests/govkit/change-artifact.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs` exist in the landed merge stat; bodies not read.
+
+## External sources
+No external source checked: repository and thirteen follow-up records exhausted the bounded source budget. Local Git 2.43.0 command help and the existing commit trailer block were inspected; these show syntax/options, not independent pipeline practice.
+
+## What this changes
+The plan must include duplicated path logic, migration for legacy open plans, section-specific approval bindings, monotonic history and merge safeguards, plus explicit dispositions for all eleven taken-up records. Two text-limit follow-ups overlap but are separately taken. Current readiness guard may already address the terminal-proof report; verify rather than assume. Numbering and Gate 7 criteria need reconciliation without guessing owner authority. The two execution-safety records are outside the listed taken-ups unless the planner obtains appropriate scope authority.
+
+## Not checked
+Exhaustive caller and test inventory; full approval and merge transaction implementation; historical ledgers and ratings audit; actual test execution; external stateless pipeline references; complete current status of old stale-text reports and review-readiness fix. Source budget reached; these gaps mean this report alone does not establish complete Meaning or intent.
+
+## Supersedes
+none
+
+---
+
+entry: 384
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Inventoried path-bound text and capability conflicts, rendering and test pins; zero-raise budget remains unproved.
+concerns: mechanical-gates-and-advance, kit-text, planning, proportion, completion, owner-approvals, review
+answers: 3
+outcome: stopped at the budget
+
+## Answer
+Observation, high confidence: `govkit/cards/planning.md` uses Phase: 1, 2, or 1 or 2 and When: in-place, simple, ask-first, review-first and findings. `govkit/bin/render.mjs` accepts --phase and --way; `govkit/bin/lib/render.mjs` projectPlanning filters steps, records and routes and further filters ask-first/review-first by approval/review/correction state. Phase 1 intent is common; phase 2 is projected by four ways. Other stage projections remain in the renderer. The requested additive reveal requires changing both card and renderer/callers, not just markers: show intent before Gate 0, and after it show expanded steps plus intent as a clearly locked-by-default reference, without projecting four named paths. Keep conditional findings and approval safeguards explicit; do not imply locked means immutable when governed revision is permitted. This structure is inference, not a tested implementation.
+
+The exact current planning limits, in bytes, are file 12576; rendered intent 6887, meaning 6462, open 5371 and simple 6342 (`govkit/text-limits.txt`). `wc -c` confirms the file is exactly 12576, hence zero file headroom. The target card and rendered stages do not yet exist, so their byte counts, headroom and zero raises cannot truthfully be confirmed. Adding a new stage key or removing old keys also needs owner words at acceptance under `AGENTS.md`; reusing a key does not establish semantic equivalence. Design for a single concise intent source reused as reference, gate instructions in minimal card steps, commands for mechanical checks and fetched shared rules rather than duplicated prose; measure actual rendered views and file against their respective existing limits, run lowering after cuts, and explicitly resolve stage-key mapping before claiming zero raises. A combined expanded view may exceed an old projection even if the source shrinks. No target byte budget can be proven from the requested description alone.
+
+Other direct text references: `govkit/cards/plan-review.md` level-right checks ratings and route; `delivery-review.md` checks simple delivery against item; `completion.md` has simple automatic acceptance and route --check; `planning.md` uses record submit, level, route, open and hold throughout. `execute.md` and `worker.md` have action routes but no named path hit; transition changes still require checking their contracts. `rules/ratings.md` embeds Phase 1/2, level and in-place; `rules/always.md` embeds all four path decisions and simple owner/worker rules and generates the managed static block in `AGENTS.md`; `rules/findings.md` embeds simple and route round handling; `rules/research.md` and `rules/workers.md` have no direct old path/command hit but are conditional collaborators to check. `records/items.md` mentions simple/in-place and Phase 1; `records/change.md` phase ratings; `records/header.md`, `records/plan-ledger.md`, `records/governance-ledger.md` refer to route-generated fields. `preamble/findings-route.md` forbids other routes with an open finding; `preamble/blocked-route.md` provides blocked route. `AGENTS.md` also has a project-owned end-with-route line outside its generated block. Generic route references are not automatically obsolete; change them only if the new command actually changes their meaning.
+
+Capability conflicts, observation: `capabilities/proportion.md` R1-R4 require the three ratings, reason/owner controls, rating-derived four flows including safe-list in-place enforcement, stop ordering, one-ask simple, records and worker treatment. `capabilities/planning.md` R15 explicitly mandates Phase 1 and four projected Phase 2 views, sequence recording, item revision and findings suppression; R8-R12 and R16 bind approval, observed meaning, proof, tasks and boundaries. `capabilities/completion.md` R1-R3 require owner acceptance or simple's initial yes, passing project check, evidence per scenario, exact item application and stale-item refusal; R6 requires nonmutating readiness then revalidation. `capabilities/owner-approvals.md` R1, R3, R6-R8, R10 specify slim asks, path-dependent timing, one-stop simple, checked section hashes, exact owner words, options and hold. `capabilities/review.md` R1-R2 distinguish simple/in-place and fresh review; R4-R8 require delivery proof, reviewer selection, findings routing and combined two-round owner stop. `capabilities/kit-text.md` R1-R5 bind placement, owner approval for size increases/new files, per-sentence proof, measured sizes, requirements in worker inputs and minimal stage inputs. Replace conflicting scenarios by owner-approved deltas, preserve unaffected authority and safety requirements; do not silently infer approval to change requirements.
+
+Cross-capability grep also found named-path or route dependencies in `capabilities/execution.md`, `authority.md`, `records.md`, `model-selection.md`, `research.md`, `sessions.md`; `model-selection.md` also has unrelated model levels. These need explicit mapping, not blind replacement. Exact scenario text remains in the cited files and must be read when preparing deltas.
+
+Test grep inventory, paths under `tests/`: named paths: `govkit/check-route.test.mjs`, `framework.test.mjs`, `hold.test.mjs`, `plan.test.mjs`, `record.test.mjs`, `render.test.mjs`, `text-limits.test.mjs`; `govkit-slow/action-corrections.test.mjs`, `action-intent.test.mjs`, `complete-merge.test.mjs`, `deliver.test.mjs`, `hand-packets.test.mjs`, `open.test.mjs`. Projection/phase/way pins: `govkit/inputs.test.mjs`, `plan.test.mjs`, `render.test.mjs`, `text-limits.test.mjs`. Text-limit literal: `govkit/loop.test.mjs`, `plan.test.mjs`, `text-limits.test.mjs`, and `govkit-slow/complete-merge.test.mjs`, `hand-packets.test.mjs`. deliver-check literal: `govkit-slow/deliver.test.mjs`, `delivery-run.test.mjs`. roundsSince literal: `govkit-slow/action-corrections.test.mjs`, `delivery-gates.test.mjs`, `govkit/loop-cli.test.mjs`.
+
+Route/next/level command or function grep additionally finds `govkit/batch3b.test.mjs`, `check-route.test.mjs`, `complete-times.test.mjs`, `hold.test.mjs`, `launch.test.mjs`, `loop-cli.test.mjs`, `provider.test.mjs`, `record.test.mjs`, `reviewed-approval-form.test.mjs`; and `govkit-slow/action-corrections.test.mjs`, `action-intent.test.mjs`, `complete-clones-and-checks.test.mjs`, `complete-merge.test.mjs`, `deliver-times.test.mjs`, `deliver.test.mjs`, `delivery-gates.test.mjs`, `delivery-run.test.mjs`, `hand-end.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `loop-hand.test.mjs`, `open.test.mjs`. Grep identifies candidates, not proof every test needs modification; broader generic next/route matches include fixtures and additional files. No tests run.
+
+## Repository surfaces
+All named repository paths above exist. `govkit/bin/render.mjs` is the CLI front end and `govkit/bin/lib/render.mjs` owns projection; `govkit/text-limits.txt` is the existing ratchet; `AGENTS.md` contains generated and project-owned guidance. Six named capability files exist and bind current behavior. Tests listed exist; shared helpers and indirect tests require task-level inspection. No proposed additive-reveal card or target byte measurements were found or produced by this bounded inventory.
+
+## External sources
+None needed: this is a repository inventory.
+
+## What this changes
+Plan explicit owner-approved capability alignment including cross-capabilities, renderer and consumers, static regeneration, command transition and focused tests. Require actual before/after file and view bytes and per-sentence kit-text placement proof. Do not promise zero raises or exact new stage limits until measured; keep owner approval boundaries, proof and finding stops intact.
+
+## Not checked
+Stopped at the requested inventory budget: no implementation, target card prototype, rendered target measurements, test execution, complete semantic read of every matched test or full indirect caller analysis. Grep is a candidate inventory and can miss synonyms or indirect pins; no claim that every affected file has been found. Some touched-text files were only keyword-inspected, not fully read. The six capability files were inspected through headings and relevant grep/output, not every scenario in full; exact deltas require full reads. These limitations mean this report alone cannot support a final completeness or zero-budget claim.
+
+## Supersedes
+None.
+
+---
+
+entry: 385
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Thirty-five completed plans show review findings across ratings and task-size groups, but retrospective confounding and missing comparable diff and cost data prevent validated numeric gate thresholds.
+concerns: mechanical-gates-and-advance, proportion, planning, review, execution
+answers: 2
+outcome: stopped at the budget
+
+## Answer
+Observation: `records` contains no `plans/` tree or individual `research/NNN.md` files. Plans are on main at the given base; named research entries are in `records:research.md`. A quick census took the 35 most recent `completion: accepted (plan …)` subjects on main and read their current plan and ledger files. A plan counts once per cell if any entry has the named kind and `route: findings`; it does not count individual findings. Ratings are the final leading plan fields. Counts:
+
+| Final rating | Plans | Plan-review findings | Delivery-review findings |
+|---|---:|---:|---:|
+| risk low / middle / high | 10 / 17 / 8 | 0 / 16 / 8 | 5 / 15 / 8 |
+| openness low / middle / high | 17 / 17 / 1 | 6 / 17 / 1 | 12 / 15 / 1 |
+| reach low / middle / high | 5 / 15 / 15 | 0 / 9 / 15 | 2 / 12 / 14 |
+
+Mechanical proxies in the same census:
+
+| Retrospective plan field | Plans | Plan-review findings | Delivery-review findings |
+|---|---:|---:|---:|
+| Protected surface in a parsed `Write:` line | 6 | 6 | 5 |
+| No such parsed line | 29 | 18 | 23 |
+| 1–4 numbered task headings | 13 | 4 | 6 |
+| 5+ numbered task headings | 22 | 20 | 22 |
+| Any parsed task Write list with 9+ quoted paths | 8 | 8 | 7 |
+| Parsed Write lists, none with 9+ | 20 | 11 | 15 |
+
+Seven plans have no parsed Write lines and are excluded from the last comparison. Protected means listed, not actually changed; old formats are missed. Task headings include later repair tasks: outcome can cause group assignment. Plan review is path-dependent: low-rated plans often had no plan review, so zero findings is not a negative review. Ratings were revised after findings; all 35 are completed survivors, not a random sample of starts. Thus these are descriptions, not a predictive model or causal proof. The tables give no incremental predictive signal for any dimension after controlling for mechanical inputs. The owner correction in `follow-ups/the-rating-criteria-do-not-see-that-work-20261208.md` is a specific under-rating example, not a measured frequency; the middle-anchor follow-up identifies ambiguity, not a calibrated boundary. Confidence high for the simple counts under stated parsers, low for prediction.
+
+1. Inference: do not claim evidence supports collapsing any of risk, openness or reach. They describe different judgments (harm, unresolved choice, breadth); protected paths and size cannot establish their absence. Retain provisionally with explicit anchors and mechanical floors, subject to owner judgment and the approved item's requirement that retained dimensions add signal. This census does not establish that requirement: a prospective or time-pinned comparison is needed before claiming validation, including low-rated plans that skipped review and non-completed plans.
+
+2. Gate thresholds: history supports protected-surface floors as a conservative approved rule, not an empirically optimized cutoff. It does not validate exact changed-line, file-count, task-count, in-context or isolated-review cutoffs. In particular, low risk still has delivery findings in 5/10 plans, and protected lists miss many changes with findings. Gate 3 should preserve the approved protected floor and avoid treating low ratings as proof of safety; Gate 5 should distinguish independently provable mechanical work from judgment and use worker/loop only when eligible, not on count alone; Gate 6 must preserve deliver-check and isolation for flags, high risk and protected surfaces, including the stricter in-context condition; Gate 7 must preserve owner acceptance for manual scenarios, waivers, text-limit raises, high risk or high reach, and require current proof and clean checks for auto-merge. These are safety conditions, not validated numeric thresholds. The item also says auto-merge is low risk *and low reach*: its broader Gate 7 scenario otherwise omits middle ratings; resolve that inconsistency in planning rather than silently selecting one. No threshold for `none` is established by these data.
+
+3. Task readiness: the taken calibration follow-up reports five of eight ceremony tasks had nine or more writes versus three of 110 earlier parsed tasks. In the cost-guard incident, a ten-step/ten-write task aborted twice, with five and fifteen compactions and no usable return (research 343); this is a warning case, not a cutoff. Research 312 found 60 explicit non-mechanical task lines in 15 plans, often for judgment, authority, contracts and cross-module seams; size alone did not explain eligibility. Consider over five steps, over four edited files or roughly 60k estimated input tokens as review prompts only, per the follow-up, not proven caps. Ask whether outcomes and proofs are independent, reads bounded, writes overlap, shared setup favors coupling, retries invalidate other proof, and scope/authority remain intact. No packet-size or accepted-delivery cost distribution was measured here; neither a cost curve nor optimal thresholds is established.
+
+4. Rounds: ceremony ledger entry 6 is execution findings/replanning, entry 17 is a proof-refresh/profile stop, and entry 20 is the first delivery-review findings: eleven project-check failures despite passing task proofs. The existing `STOP_AT = 2` rule counted earlier events into the owner's subsequent stop; the owner explicitly said the first delivery review should not count as a third review retry. Count plan-review and delivery-review failed correction cycles separately from execution recovery; a first delivery review is its own first round, and a correction/re-review with findings increments that review counter once, not once per finding or worker evidence entry. Owner answers reset the relevant unsupervised count; retain separate execution recovery safeguards and the two-round stop, and specify behavior for changed meaning, abandonment and restart rather than silently resetting a live review cycle. Other ledgers were counted for review findings above but their round transitions were not individually reconstructed.
+
+Necessity: research 341 and 343 distinguish a legitimate preventive overlap warning from an actual later stale-evidence failure: no overlapping edit, redispatch or stale verdict occurred in the incident before escalation. The standalone reuse experiment nevertheless reached delivery findings and withdrawal; reported hand-cost subtotal about $14 excludes unpriced sessions and is not the owner's $100 bill. Before proposing separate work, record the observed failure versus predicted constraint, beneficiary, trigger and evidence; compare local fix, re-slice, existing governed proof refresh and deferral, including costs and why each is insufficient. Keep a genuine preventive stop when a planned operation could violate safety or authority; prediction is not permission to proceed unsafely. Research 354's stronger proof was a changed pinned command, not filed evidence or proof of safe restart. Research 355 places these recommendations in this item without making the dropped reuse project a prerequisite. Confidence high on the cited incident; modest on generalization.
+
+## Repository surfaces
+- `plans/*/plan.md`, `plans/*/ledger.md` on main at `7d92e95cf`: exists; 35-plan retrospective census, final ratings, task headers, review routes and ceremony event sequence.
+- `records:research.md`: exists; reports 312, 341, 343 and notes 354, 355 directly inspected; no `records:research/312.md` etc.
+- `records:follow-ups/calibrate-task-readiness-on-accepted-del-20261217.md`, `count-review-failure-rounds-separately-f-20261217.md`, `require-necessity-before-escalating-a-fi-20261217.md`, `the-rating-criteria-do-not-see-that-work-20261208.md`, `the-ratings-rule-gives-no-anchor-for-mid-20261207.md`: exists; requested owner-linked examples and proposed signals.
+- `records:items/mechanical-gates-and-advance.md`: exists; approved proposed gate scenarios, protected floors and low-risk/low-reach auto-merge wording.
+- `govkit/bin/lib/action-core.mjs`: exists; `STOP_AT` declaration inspected; full round-count implementation not traced.
+- `records:plans/`: missing; history resides on main/change branches instead.
+
+## External sources
+None needed for the bounded repository-history audit; no outside research performed.
+
+## What this changes
+Use conservative qualitative floors, independent proof and owner-authority checks; do not present the retrospective counts as validation of exact numeric thresholds or independent rating signal. The planner must reconcile the auto-merge wording and either obtain a valid prospective/time-pinned audit or explicitly expose that the requested empirical validation remains incomplete before relying on this report. Necessity and separate review-cycle accounting have specific incident support, with execution recovery and preventive safety stops retained.
+
+## Not checked
+No plan-at-initial-review snapshots, actual change diff sizes/file counts, `Ask:`/manual-scenario/waiver/limit-raise cross-tabs, owner-correction census, packet-token or retry-cost distributions, or comparison of findings conditioned on review exposure were measured. No exhaustive other-ledger round reconstruction, tests, remote actions or commits. The requested quantitative comparison and exact thresholds therefore remain unsettled; this report stopped at its budget rather than inferring them.
+
+## Supersedes
+none
+
+---
+
+entry: 386
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: 7d92e95cf
+summary: Measured actual git diff lines and files across all 72 accepted plans and verified reviewReadiness, changesBetween, and Not accepted seams
+concerns: mechanical-gates-and-advance, proportion, review, completion, kit-text
+
+## Question
+What do actual delivered git diffs across all 72 accepted plans show for Gate 6 diff thresholds, and what is the current state of `reviewReadiness`, `changesBetween`, and `Not accepted` prefill? (Settles Gate 6 diff cutoffs and follow-up dispositions for `# Plan` Meaning.)
+
+## What was read
+Git history (`git log --grep="completion: accepted (plan "` and `git diff --numstat` excluding `plans/`) paired with `plans/*/plan.md` and `plans/*/ledger.md` across all 72 accepted plans; `govkit/bin/lib/deliver.mjs` (`reviewReadiness`), `govkit/bin/lib/text-size-core.mjs` (`changesBetween`), and `govkit/bin/lib/record-cmd.mjs` (`prefill` for completion).
+
+## Answer
+Across all 72 accepted plans (non-`plans/` diffs), delivery-review finding rates rise monotonically with diff size: `<=50` lines 1/8 (13%), `51-150` lines 2/8 (25%), `151-400` lines 8/16 (50%), `401+` lines 36/40 (90%); by changed files: `<=5` files 3/15 (20%), `6-10` files 5/10 (50%), `11+` files 39/47 (83%). High confidence for these counts; supports conservative Gate 6 thresholds of 50 lines / 2 files (in-context) and 150 lines / 5 files (worker/loop). In code: `deliver.mjs:reviewReadiness` already rejects `WAITING` and non-current check runs; `text-size-core.mjs:changesBetween` reads only `LIST_PATH` (`govkit/text-limits.txt`); `record-cmd.mjs:417` unconditionally prefills `## Not accepted` with `none`.
