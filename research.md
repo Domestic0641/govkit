@@ -29847,3 +29847,97 @@ Web search on `git interpret-trailers` machine-readable CI gate audit practice (
 
 ## Answer
 Outside practice confirms RFC-822-style `git interpret-trailers` (`--parse` / `--trailer`) is the standard lightweight pattern for portable, machine-readable commit audit metadata, with three explicit caveats: preserve trailers across merges/squashes, document standardized keys, and never treat unverified trailers alone as authorization without an authoritative record/signature. In `capabilities/review.md`, R4 (`Who reviews the delivery`) currently requires fresh review whenever the planner carried out tasks and R8 (`Every unsupervised retry counts`) explicitly counts execution blocks and both review kinds together — both require exact owner-approved item deltas. Surviving path obligations in `owner-approvals` R1/R10 (hold semantics) and `execution`/`sessions`/`model-selection` remain preserved; four maintained docs (`ratings-policy.md`, `action-command.md`, `completion.md`, `hand-over.md`) require updates. High confidence.
+
+---
+
+entry: 388
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 4efcafe7-23fa-47d5-8619-e16c817776b9
+authority: none needed
+base: 1c60b9765
+summary: Design gate-driven minimal governed changes (skipping planning on unambiguous intent vs. in-context planning) and audit affected repo surfaces
+concerns: unified-planner-and-fast-execution, proportion, planning, execution, sessions, review, completion
+status: open
+
+
+## Question
+Which repository surfaces relate to supporting a minimal governed change inside the existing Gate 0–7 system—where unambiguous, directly verifiable intent can skip the planning phase (Gate 2) and go straight from intent to in-context execution to post-execution verification and completion, alongside an in-context planning rung—without hardcoding a new named path or relying on a brittle file-count cutoff?
+
+Decision this serves:
+1. How to express "unambiguous, directly verifiable intent" mechanically in `gates.yaml` / `gates-core.mjs` / `change.md` (instead of a naive file-count cap, recognizing that a mechanical 5-file rename can be unambiguous while a 1-file 1000-line refactor is not).
+2. Exactly which code, templates, and verification/completion checks (`advance.mjs`, `deliver.mjs`, `complete.mjs`, `plan.mjs`, `change-artifact.mjs`, `action.mjs`, `render.mjs`, cards) currently assume `# Plan` (`plan.meaning`, `plan.tasks`, `planReview`, `planApproval`) exists, and what post-execution verification + ledger entry is required when planning is skipped so the actual diff is verified against `# Intent`.
+3. How this compares to what was originally designed in `mechanical-gates-and-advance`, `single-change-artifact`, `unified-planner-and-fast-execution`, `automatic-in-place`, and the recent `direct` owner-override addition, and what concrete design options (with trade-offs and a recommendation) best fit the gate architecture.
+
+## Where to look
+- `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/advance.mjs`
+- `govkit/bin/lib/change-artifact.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/render.mjs`
+- `govkit/cards/`, `govkit/records/`, `capabilities/` (`proportion.md`, `planning.md`, `execution.md`, `review.md`, `completion.md`, `sessions.md`)
+- Completed plans `plans/mechanical-gates-and-advance/` and `plans/single-change-artifact/`, plus `git log` for the recent "direct" override commit(s)
+- Existing items `unified-planner-and-fast-execution` and `automatic-in-place`, and follow-ups linked from research #355
+
+## Budget and stop
+Focused repository audit and design comparison (no external web search needed unless a specific gate/state-machine pattern helps). Stop once all affected surfaces, `# Plan`-absence failure points, verification-against-intent options, and concrete recommendations are settled.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand unified-planner-and-fast-execution --unit research`: Gate 1 requires a worker (`G1=pass(worker)`) and this requires auditing multiple `govkit/bin/lib/` modules, cards, capabilities, and completed plans beyond the planner's inline read limit.
+
+---
+
+entry: 389
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 4efcafe7-23fa-47d5-8619-e16c817776b9
+authority: none needed
+base: 1c60b9765
+summary: Gate-based plan omission needs explicit evidence, intent-bound verification, and coordinated lifecycle changes
+concerns: unified-planner-and-fast-execution, proportion, planning, execution, sessions, review, completion
+answers: 1
+outcome: stopped at the budget
+
+## Answer
+Observation (high confidence): Gate 2 as implemented is a mandatory plan-and-tasks validator, not merely the owner design stop described in `capabilities/proportion.md`. It fails with no tasks; Gate 4 demands plan approval even when intent is approved; Gate 6 requires plan sections and task proofs. `advance` calls `pendingQueue`, so an empty task list does not cause execution: it proceeds to failing delivery. Its Gate 6 failure branch reuses an existing review hand or refuses; it does not start one there. Current simple snapshots also infer plan meaning, review and delivery from low ratings even if absent; this is not affirmative evidence. A skipped owner stop is therefore not a skipped planning phase, and changing YAML alone will not work: `evaluateGates` hardcodes requirements and thresholds' semantics despite the declarative requirement.
+
+Recommendation (design inference, medium confidence): retain Gates 0–7, but model independent, machine-checkable eligibility facts and gate outcomes rather than a named path or file cutoff. At Gate 0 require recorded owner approval of hashed intent, explicit observable outcome, exclusions, exact action permissions, a reproducible independent proof with expected outcome, scope/baseline and ratings. Record a bounded proposed edit specification sufficiently precise to compare actual edits: for mechanical renames, source/target, eligible occurrences and allowed collateral; for a setting, old/new and location. These are evidence-bearing facts, not a claimed boolean that prose is unambiguous. Restrict the no-plan case to operation kinds with a verifiable transformation contract or explicit bounded edit facts; unknown/ambiguous facts, unresolved design decisions, unapproved actions, protected changes, missing proof, or risk floors fail closed to in-context planning or normal review. A generic program cannot prove natural-language intent unambiguous. Do not equate verified mechanical scope with low risk, low reach, or authorization. A 5-file rename may qualify on transformation and proof; a 1-file refactor lacking a bounded contract does not; Gate 5 execution and Gate 6 reviewer floors still independently apply and can escalate a large rename. Firm ratings from observed affected parts without mandating a `# Plan` section, retain monotonic escalation and stop before further edits if new facts require pre-build review/approval. If protected surface discovered after execution, do not treat retroactive review as permission for work that needed prior approval.
+
+For eligible intent, Gate 2 returns not-due for plan creation/design stop, Gate 3 may return none only when its independent floor allows, Gate 4 accepts the actual Gate 0 build authorization only when no further pre-build stop is due, and Gate 5 emits an explicit in-context execution unit instead of faking a task or treating an empty queue as done. A second rung builds a small real plan/tasks in the same planner context when intent needs decomposition; higher risk/ambiguity and applicable floors continue through ordinary plan/review/approval. Re-evaluate gates after actual changes and before completion. Gate 7 does not auto-merge on a mere skipped plan; all applicable current evidence, owner-accept conditions and requirements remain binding. This proposal needs the owner's approval and likely requirement deltas; the existing approved item does not itself authorize no-plan semantics.
+
+For the post-execution ledger, require a durable delivery-check/review entry even when no separate reviewer is dispatched: recorded approved intent hash and owner words/reference, change/base and candidate code IDs, trusted policy and checker digest, exact edit contract and observed diff including exclusions and unplanned changes, proof commands and expected/observed outcomes, all applicable scenario-to-proof mappings and project check with reuse inputs, intent-fit judgment, flags/findings and review mode, actions taken/authorization, elapsed cost and result. Validate freshness against candidate, default base, intent, proof, config and settings; invalidate on drift, fail on missing, ambiguous, failed or stale proof, and preserve findings/owner-only scenario handling. A path list alone cannot prove excluded edits inside an allowed file; use a structured transformation/diff checker where possible plus accountable judgment against actual full diff and intent, not a dishonest claim of general mechanical semantic proof. Recording an in-context judgment is not the same as starting a separate reviewer. Preserve current merge-candidate checks, requirements concurrency and project-check reuse; do not assert that Gate 6 currently guarantees all these details merely because the design intended them.
+
+Alternatives: (1) always write a small real plan/task: lowest implementation and compatibility risk and reuses current proof and queue, but fails the requested genuine plan omission; good fallback. (2) synthesize an internal task from intent: reuses task-centric tooling, but risks hidden plan fiction, false scope/proof semantics, and must specify explicit persisted identity/freshness and never claim a human-written task; viable only if its data contract is transparent. (3) recommended explicit intent-bound execution/evidence unit in the same gate state machine: honest omission and avoids duplicate paths, but touches more adapters and requires narrowly defined edit schemas, migration and acceptance tests. All retain independent escalation; no unrestricted owner waiver inferred.
+
+## Repository surfaces
+- `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gates-config.mjs` — exists: config schema, trusted config loading/snapshot and evaluator. Localization is <=5 files/3 tasks; in-context is exactly one task <=2 files with command verification, low risk, unprotected; diff isolation uses 50 lines/2 files. Requirements are partly hardcoded in evaluator, while YAML lists sections/records. Gate 6 scenarios/fallback rely on task proofs; no scenario fallback requires project and at least one task proof. Change evaluator, schema, snapshots and policy tests together; don't repurpose size as semantic eligibility.
+- `govkit/bin/lib/advance.mjs` — exists: builds files from changed files plus task writes, approvals/review/proofs from ledger, checks intent hash only when an approval hash is found, validates Gates 0/2 then uses task queue. `unplanned` is empty if no named task writes, so no-plan scope needs a positive comparator. Simple heuristic supplies plan meaning/review/delivery; do not treat this as absence-safe. Gate 4 uses planning approval route; Gate 6 missing evidence does not by itself dispatch a new delivery reviewer.
+- `govkit/bin/lib/change-artifact.mjs`, `govkit/bin/lib/section-hash.mjs`, `govkit/bin/lib/plan.mjs` — exists: `assembleChange` rejects Delivery without Plan; section parser yields empty plan subdivisions and hashes even when absent; parsePlan builds tasks/meaning from those subdivisions, while much validation and scenario attribution expect them. Distinguish absent from empty; allow progressive Intent+Delivery only deliberately, preserve section hashes, fences, legacy reads and checked/authority separation.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/verification-inputs.mjs`, `govkit/bin/lib/proof-results.mjs` — exists: queue, assignments, changed-file comparison, proof commands/results, check inputs and review base derive from tasks and reviewed/written plan. No tasks means no task proofs, scope or credible queue. Add explicit no-plan proof/scope, baseline and current-input identity, not bypass the independent checker. Keep actual commands, expected output and observations distinct.
+- `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/complete-core.mjs`, `govkit/bin/lib/integrate.mjs` — exists: completion builds another task/plan-based snapshot; `accepted` requires last route delivery-review passed, a ledger approval, reviewed-plan/item movement checks, scenarios and current project proof, then merge checks. Scenario confirmation comes from plan rows, and no row is not proof. Intent-only evidence must satisfy these checks explicitly rather than skip completion; account for item/requirement concurrency, acceptance and merge candidate. Legacy in-place code synthesizes a `# Plan` and approval after editing and has a separate constrained route, not general Gate 6 evidence.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs` — exists: planning/open stages, approval fingerprints, task dispatch and review/return use plan-specific state; action's stage-open gate snapshot asserts plan sections; revise adapters, owner routes, restart/idempotency and packets, not just advance. Audit exact callers in implementation.
+- `govkit/bin/lib/render.mjs`, `govkit/records/change.md`, `govkit/records/plan-ledger.md`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md` — exists: staged planning render, plan/numbered task template, evidence/review and completion records, cards that review tasks/meaning. Need due-only rendering and a ledger contract that can represent plan-free execution and intent fit without inventing tasks; keep the in-context planning rung and independent review when due.
+- `capabilities/proportion.md`, `capabilities/planning.md`, `capabilities/execution.md`, `capabilities/review.md`, `capabilities/completion.md`, `capabilities/sessions.md` — exists: gate, progressive plan, task, review, evidence, completion and planner/session requirements. Proportion's Gate 2 is an owner stop, not plan absence; review's Gate 6 none requires current scenario proof and intent fit, and mechanical check still runs. Owner-approved requirement amendments may be necessary; do not silently weaken requirements.
+- `plans/mechanical-gates-and-advance/change.md` and ledger — exists: intended stateless Gates 0–7, policy digest, monotonic floors, affirmative intent fit/scenario proof, and Gate 6 none only with small clean in-context delivery. Existing code's plan/approval mechanics do not fully express the design; distinguish this observation from the plan's claims.
+- `plans/single-change-artifact/plan.md` — exists: progressive Intent/Plan/Delivery and independent hash scopes, owner ask and legacy reader, expressly leaves gates and warm planner to successor items. Do not conflate adding an absent plan with empty plan digest or invalidate approved intent merely by adding delivery.
+- `records:items/unified-planner-and-fast-execution.md` — exists on records branch: owner-approved wanted item retains session, proposes 1–3 file in-context tasks and read/research improvements; it does not promise plan omission. Its 3-file proposal differs from current 2-file gate and needs reconciliation with protected floors and actual diff limits.
+- `records:items/automatic-in-place.md` — exists on records branch but stale per `govkit next`: earlier automatic safe-list/owner-waiver design, including no-task verification and separate permissions, predates gate requirement changes. Not authority to implement stale requirement text; reconcile remaining scoped-waiver needs, don't duplicate a parallel named path.
+- `govkit/rules/always.md`, `AGENTS.md`, commit `9e39e0092` — exists: explicit owner-directed direct change bypasses item, plan, worktree and delivery check; only requested focused checks and separate permissions. It is an owner override outside governed gate flow, not a default or proof for governed minimal work.
+- `records:research.md` entry 355 and `records:follow-ups/reassess-quick-edits-against-gate-and-wa-20261217.md`, `records:follow-ups/optimize-whole-delivery-cost-with-warm-c-20261217.md` — exists: owner-approved sequencing, not new authorization/prerequisite; compare successors, preserve proof/escalation/authority, measure whole-delivery cost.
+- `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/change-artifact.test.mjs`, `tests/govkit/change-artifact-boundary.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit-slow/action-intent.test.mjs` — exists: likely focused seams. Add negative and positive tests for plan absence vs empty, no fake approval/proof, 5-file exact rename vs ambiguous single-file refactor, unauthorized drift and exclusions, protected late discovery, manual scenario, stale inputs, restart/queue, actual candidate and legacy compatibility; list affected slow files in task proof. No tests were run.
+- An existing general semantic verifier of arbitrary natural-language intent against all diff hunks — missing as established by the inspected gate snapshot and delivery interfaces, not a proof none exists anywhere in the repository. The proposed explicit contract and intent-fit evidence need implementation.
+
+## External sources
+None needed: this is a repository-specific gate, authority and lifecycle audit.
+
+## What this changes
+Rules in a data-driven eligibility contract and independent execution/verification rungs without a new named path; rules out file count alone, claiming a skipped design stop already skips planning, synthesizing approval from ratings, and unrestricted automatic waiver. The owner must decide any expansion of the approved item's scope and exact capability amendments; automatic-in-place remains separate until reconciled. In-context planning remains available where plan omission cannot be established.
+
+## Not checked
+Focused source pass only: not an exhaustive caller-by-caller or test assertion inventory, no live end-to-end trace, no test execution, no full reading of every capability/card or historical ledger, and no proof of a concrete transformation schema implementation. The report stops at budget rather than asserting every downstream failure point is exhausted. Follow-up design and targeted verification should settle these limits before reliance.
+
+## Supersedes
+None.

@@ -10570,3 +10570,76 @@ Unchanged sections omitted: Why, Not included.
 ### If you say yes
 
 - The wanted item is recorded: item 1, Replace four named paths with stateless mechanical gates and advance (mechanical-gates-and-advance).
+
+---
+
+entry: 93
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-17
+session: 4efcafe7-23fa-47d5-8619-e16c817776b9
+authority: Yes
+base: 1c60b9765
+summary: Intent approved for updated unified-planner-and-fast-execution with unified gate rules, plain-English gate overview, and fast in-context execution and research
+concerns: unified-planner-and-fast-execution (sessions, proportion, execution, research, kit-text)
+checked: 2026-12-17T23:09:33.709Z
+recorded: 2026-12-17T23:12:41.164Z
+
+
+## Approved
+- item unified-planner-and-fast-execution
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes core gates, review/approval sequencing, and agent-facing instructions (reversible in git, caught by tests)
+- Openness: middle: Design space had several viable options for minimal governed flow and per-task execution criteria, now settled
+- Reach: high: Touches core gate policy, evaluator, framework output, session ownership, research CLI, and cards used by every change
+
+### Item 1 of 1: Single-session planner with unified named gates, fast execution and research (updated)
+
+- Title updated from: Keep initial session as planner with fast in-context execution and research
+- Capability (updated): sessions (existing), proportion (existing), execution (existing), research (existing), kit-text (existing)
+
+**Why (updated)**
+
+Spawning a second planner session at Intent approval wastes time on cold starts while `gates.yaml` relies on brittle file-count cutoffs and opaque gate numbers (`Gate 0`–`Gate 7`). Planners also lack one consistent per-task execution rule and must hand-draft `research.question` entries to dispatch research.
+
+**What changes (updated)**
+
+- **Single Intent-phase workspace/session decision:** Evaluated mechanically at Intent (Gate 0) from already-known facts: when `risk = low`, `openness = low`, `reach = low`, and no protected surface is touched, the initial session stays active without spawning a second planner or separate workspace; otherwise (`risk/openness/reach >= middle` or protected surface), the kit opens a dedicated workspace with the planner living there. (If an in-context change later needs a worker or isolated review, a workspace can be created lazily for that worker.)
+- **Ultra-light planning aligned on `reach = low`:** Retire the `localized` file/task-count proxy. When `risk = low`, `openness = low`, `reach = low`, and no protected surface is touched (the same boundary already used for Completion auto-merge), the same session writes an ultra-light `# Plan` (brief task + proof), Plan Review is skipped, and Intent approval satisfies Build Approval (no second stop before execution).
+- **Research after planning scope:** Replace the arbitrary `inline_max_files: 3` rule with a bounded read-volume budget (`rg`, `git log`, `wc -l`, targeted line-range reads). After drafting its research plan, the planner runs targeted lookups inline within the read-volume guardrail and dispatches broad sweeps, unknown-surface discovery, large reads, or external sources (`min(risk, openness) >= middle`) to a fresh worker via one-command `govkit research <name> "<question>" --where "<paths>"`.
+- **One unified per-task execution rule (same for initial tasks and post-review fixes):** Evaluated in `gates.yaml` / `gates-core.mjs` without file counts or pre-execution diff-line guesses:
+  - **Mechanical worker-forcing checks (pre-execution):** `>= 3` pending tasks forces `loop`; `verify != command`, protected policy/spec files (`capabilities/`, `AGENTS.md`, `govkit/config/gates.yaml`), or `risk = high` forces `worker`.
+  - **Warm-context `Where: here` declaration:** Decided primarily once at the end of planning (especially when Plan Review is skipped and execution follows immediately while context is warm, or right after reading a targeted review finding), declaring the exact known edit boundary and warm anchor (1–3 localized hunks or one uniform mechanical transform) with fast command proof.
+  - **Mechanical post-hoc Verification (Gate 6):** Inspects the actual `git diff` (lines, hunks, files, unplanned files, protected surfaces) and proof command; automatically escalates to an isolated fresh reviewer whenever the diff exceeds post-hoc thresholds, touches a protected surface, is `risk >= middle`, or used the warm-context anchor on non-low-risk work.
+- **Plain-English gate names and generated overview:** Name all eight gates in plain English (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`) and update `govkit framework gates` to generate a plain-English overview of each gate's name, criteria and logic, decision, and consequences directly from the live gate policy.
+
+**You will see (updated)**
+
+- Running `govkit framework gates` prints a plain-English overview of every named gate (`Intent` through `Completion`), its criteria/logic, the decision it makes, and its consequences—generated directly from the live framework.
+- Low-risk, low-openness, low-reach, unprotected changes stay in one session, write an ultra-light plan with no plan review or second stop, run in-context right after planning, and verify via command proof + delivery ledger entry; anything `middle`/`high` or protected opens a dedicated workspace and runs full planning and review.
+- Every task (initial or post-review fix) uses the same mechanical pre-execution worker-forcing checks, structured warm-context declaration, and automatic post-hoc `git diff` (lines/hunks/files) escalation at Verification.
+- Running `govkit research <name> "<question>" --where "<paths>"` dispatches a research worker in one command, and planners decide inline vs. worker from their research plan and read-volume budget.
+
+**Not included (updated)**
+
+- Ripping `# Plan` out of `change.md`, `deliver`, or `complete` (ultra-light `# Plan` preserves compatibility with much lower risk).
+- Grouping post-review finding corrections into a single correction task instead of reopening multiple original tasks (filed as follow-up `group-post-review-finding-corrections-in-20261217`).
+- Removing the owner's explicit `direct` change override.
+- External non-plan worker hand-over (`general-hand-over`), scratch-run cleanup (`scratch-runs-leave-nothing`), or research completeness rules (`research-completeness`).
+
+**Requirements (updated)**
+
+Updated requirements in sessions, proportion, execution, research.
+
+Planner: when you say yes, it starts on the high tier's high.planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Single-session planner with unified named gates, fast execution and research (unified-planner-and-fast-execution).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
