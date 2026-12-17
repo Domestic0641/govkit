@@ -18,7 +18,8 @@ import {defaultBranch, publish} from './integrate.mjs';
 import {readConfig, parseConfig} from './config.mjs';
 import {BLOCK_NOTICE} from './render.mjs';
 import {endedOn, worktreeOf, primaryTop} from './inputs.mjs';
-import {planFile, draftsDir, CHANGE_PREFIX} from './paths.mjs';
+import {draftsDir, CHANGE_PREFIX} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {runningFolders} from './launch.mjs';
 
 import {MANIFEST, RECORD, LAUNCHER, SETTINGS, IGNORE, TAG_RE, BEGIN, END, HEAD, DEFAULT_SETTINGS, LAUNCHER_TEXT, KNOWN_LAUNCHERS, compareTags, sortTags, parseManifest, locateBlock, withBlock, blockOf} from './install-core.mjs';
@@ -173,7 +174,9 @@ function openChanges(top, def) {
     const branch = ref.slice('refs/heads/'.length), plan = branch.slice(CHANGE_PREFIX.length), tip = sha(top, ref);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(plan) || !tip || (base && isAncestor(top, tip, base))) continue;
     const wt = worktreeOf(top, branch);
-    const holdsPlan = git(top, ['cat-file', '-e', `${tip}:${planFile(plan)}`], {soft: true}) !== null || (wt && (existsSync(join(wt, planFile(plan))) || existsSync(join(wt, draftsDir(plan)))));
+    const hasArtifactAt = (readFn, ref) => { try { return resolveArtifactAt(readFn, ref, plan) !== null; } catch { return true; } };
+    const holdsPlan = hasArtifactAt((r, p) => git(top, ['cat-file', '-e', `${r}:${p}`], {soft: true}) !== null ? '' : null, tip)
+      || (wt && (hasArtifactAt((_r, p) => existsSync(join(wt, p)) ? '' : null, 'worktree') || existsSync(join(wt, draftsDir(plan)))));
     if (!holdsPlan || endedOn(top, ref, plan)) continue;
     out.push({plan, branch, tip, worktree: wt});
   }

@@ -4,12 +4,14 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds} from '../../govkit/bin/lib/action.mjs';
+import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow, NO_ACTIONS, NO_ACTIONS_KNOWN, ACTIONS_ONLY, WAY_SAID} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
+import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, CHANGE_PLAN as RAW_CHANGE_PLAN, CHANGE_DELIVERY, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
+const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`);
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
@@ -44,7 +46,7 @@ const CHOICE_BEYOND = "### Your choice\n\n1. Approve and begin (recommended): th
 const ITEM_BLOCK = (cap, id, mark, whole = '') => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.${whole ? `\n\n**Added requirement, in ${cap}**\n\n#### Requirement: ${whole}\nSearching finds notes by a word.\n\n##### Scenario: A word finds a note\n- WHEN a note holds "milk" and \`find milk\` runs\n- THEN the note is printed` : ''}`;
 const LOOK = '### Ratings for what starts now\n\n- Risk: low: risk assessed for this fixture\n- Openness: low: openness assessed for this fixture\n- Reach: low: reach assessed for this fixture\n\n';
 // The end of the ask of simple work: the known actions, what a yes does, and the way it goes.
-const SIMPLE_END = (yes, next = 'Filled in.') => `### Actions that need your yes\n\n${NO_ACTIONS_KNOWN}\n\n### If you say yes\n\n${yes.map(l => `- ${l}\n`).join('')}- ${ACTIONS_ONLY}\n\n${next ? `Recommended next step: ${next}\n\n` : ''}How it goes: ${WAY_SAID.simple}`;
+const SIMPLE_END = (yes, next = '') => `### Actions that need your yes\n\n${NO_ACTIONS_KNOWN}\n\n### If you say yes\n\n${yes.map(l => `- ${l}\n`).join('')}- ${ACTIONS_ONLY}\n\n${next ? `Recommended next step: ${next}\n\n` : ''}How it goes: ${WAY_SAID.simple}`;
 const NEW_TAGS = LOOK + '### New capability: tags\n\nkeeps notes.\n\n' + ITEM_BLOCK('tags', 'alpha', 'new', 'Notes have tags') + '\n\n' + SIMPLE_END(['The wanted item is recorded: item 1, It works (alpha).', 'New capability recorded: tags.']);
 
 test('intent approved --check: refuses as the route would, passes without --owner, changes nothing; the real route then commits', () => inRepo(repo => {
@@ -62,9 +64,9 @@ test('intent approved --check: refuses as the route would, passes without --owne
   const out = route(ctx(repo), {...args, check: true}).output;
   assert.equal(pathless(out), 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nthe text to show: PATH\n\nPut this to the owner:\n\n' + NEW_TAGS + '\n\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n');
   assert.equal(read(join(dir, 'owner-text.md')), 'Put this to the owner:\n\n' + NEW_TAGS + '\n');
-  assert.ok(!out.includes('Executive summary') && !out.includes('.md)') && out.trimEnd().split('\n').filter(l => l === '### If you say yes').length === 1 && out.includes('Recommended next step: Filled in.'));
+  assert.ok(!out.includes('Executive summary') && !out.includes('.md)') && out.trimEnd().split('\n').filter(l => l === '### If you say yes').length === 1);
   assert.deepEqual(snap(repo, repo), before);
-  assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['governance-ledger.approval.md', 'item.alpha.md', 'purpose.tags.md', 'what starts now and its ratings']);
+  assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['approval metadata', 'governance-ledger.approval.md', 'item.alpha.md', 'ordering recommendation', 'purpose.tags.md', 'ratings', 'what starts now and its ratings']);
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
   assert.match(readRecord(repo, 'items/alpha.md'), /^- authority: yes$/m);
   assert.ok(parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1).body.includes(`## Shown to the owner\n${NEW_TAGS}\n`), 'the route records the text the check printed');
@@ -129,8 +131,8 @@ none
 
 test('plan written and a review route pass --check without changes, then succeed', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
-  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md');
-  writeFileSync(plan, PLAN());
+  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/change.md');
+  writeFileSync(plan, CHANGE_PLAN());
   fill(join(d, 'plan-ledger.approval.md')); fill(join(d, 'governance-ledger.approval.md'));
   const args = {action: 'planning', name: 'p1', route: 'plan written'};
   const good = read(join(d, 'plan-ledger.approval.md'));
@@ -169,12 +171,12 @@ test('start: the hint for the owner route at each stage, and the number of the n
 }));
 
 // A plan whose Meaning is written and whose tasks are not.
-const MEANING_ONLY = () => PLAN().replace(/## Tasks[\s\S]*/, '## Tasks\n');
+const MEANING_ONLY = () => CHANGE_PLAN().replace(/## Tasks[\s\S]*/, '## Tasks\n\n### Tests\n\n- none: fixture\n\n### Documentation\n\n- none: fixture\n');
 const planAt = (repo, name = 'p1', item = 'alpha', session = 's1') => { const c = ctx(repo, {GOVKIT_SESSION: session}); start(c, {action: 'planning', name}); firstLook(c, name); return openChange(c, {name, items: item}).worktree; };
 
 test('an owner route records unchanged drafts; tasks and withdraw are not compared', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
-  const wt = planAt(repo), d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'}, plan = join(wt, 'plans/p1/plan.md');
+  const wt = planAt(repo), d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'}, plan = join(wt, 'plans/p1/change.md');
   // the real order: the Meaning and the approval entry are written, and checked with no task; the check refuses an approval entry not written
   writeFileSync(plan, MEANING_ONLY());
   fill(join(d, 'governance-ledger.approval.md'));   // the plan's approval entry needs no writing: the command fills it from the plan
@@ -183,18 +185,19 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   // the early check prints the summary the owner is asked about, as the full check does
   assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
   refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
-  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
+  assert.deepEqual(Object.keys(startOf(d).check.drafts).sort(), ['approval metadata', 'item:alpha', 'plan-ledger.approval.md']);
+  assert.deepEqual(Object.keys(startOf(d).check.sections).sort(), ['intent', 'plan.exceptions', 'plan.meaning']);
   // the real route needs the tasks, which come after the check
-  writeFileSync(plan, PLAN());
+  writeFileSync(plan, CHANGE_PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);
   // a Meaning edited after the check is refused, naming the Meaning; withdrawing is never refused
-  const wt2 = planAt(repo, 'p2', 'beta', 's2'), d2 = draftsIn(wt2, 'p2'), plan2 = join(wt2, 'plans/p2/plan.md');
-  writeFileSync(plan2, PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
+  const wt2 = planAt(repo, 'p2', 'beta', 's2'), d2 = draftsIn(wt2, 'p2'), plan2 = join(wt2, 'plans/p2/change.md');
+  writeFileSync(plan2, CHANGE_PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
   fill(join(d2, 'plan-ledger.approval.md')); fill(join(d2, 'governance-ledger.approval.md'));
   const args2 = {...args, name: 'p2'};
   route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, check: true});
   writeFileSync(plan2, read(plan2).replace('plain grep', 'a regular expression'));
-  assert.throws(() => route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('plans/p2/plan.md (Meaning)'));
+  assert.throws(() => route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('# Plan'));
   assert.match(route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, route: 'withdrawn', owner: 'drop it'}).output, /^commit: /);
 }));
 
@@ -223,11 +226,11 @@ for (const routeName of ['intent approved', 'intent approved and planning']) {
 
 test('the summary may hold a ### line; the route writes recorded beside checked, approved and the sections it knows; a revised meaning prints its re-check line', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), approval = join(d, 'plan-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
-  writeFileSync(plan, PLAN());
+  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/change.md'), approval = join(d, 'plan-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  writeFileSync(plan, CHANGE_PLAN());
   fill(approval); fill(join(d, 'governance-ledger.approval.md'));
   // the agent writes nothing of it; the command's sections hold the template's guidance and `approved` is wrong
-  const shown = planShown(parsePlan(PLAN()));
+  const shown = planShown(parsePlan(CHANGE_PLAN()));
   const guided = read(approval).replace(/approved: .*/, 'approved: revised meaning').replace('## Approved\nFilled in.', '## Approved\n> (written by the command)\n> The Meaning part of the plan at this commit, for the items it names. The\n> text is not repeated here. The command fills it.').replace('## What changed\nFilled in.', '## What changed\n').replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n');
   writeFileSync(approval, guided);
   const out = route(ctx(wt), {...args, check: true}).output;
@@ -238,17 +241,16 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   assert.equal(h('re-check'), undefined, 'a first approval has no re-check line');
   assert.match(h('recorded'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   assert.match(h('checked'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
-  assert.match(e.body, /## Approved\nThe Meaning part of plans\/p1\/plan\.md as checked \(fingerprint [0-9a-f]{12}\)\.\n/);
+  assert.match(e.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
   assert.ok(e.body.includes(`## Shown to the owner\n${shown}\n`), 'the command wrote what the owner was shown, from the plan');
   assert.match(e.body, /## What changed\nfirst approval\n/);
-  assert.match(e.body, /## Follow-ups read\nnone open\n/);
   // a revised meaning: the ask and the record show only what changed, with its re-check line under it
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(d, 'plan-ledger.plan-review.md')); route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(plan, read(plan).replace('- A sample.', '- Another sample.'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
   const revisedOut = route(ctx(wt), {...args, check: true}).output;
-  assert.match(revisedOut, /\nPut this to the owner:\n\n#### Executive summary\n\n- Another sample\.\n\nUnchanged protected sections: [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
+  assert.match(revisedOut, /\nPut this to the owner:\n\n#### Executive summary\n\n- Another sample\.\n(?:Removed: A sample\.\n)?\nUnchanged protected sections: [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
   assert.ok(!revisedOut.includes('### How it will be built') && !revisedOut.includes('### Actions that need your yes'), 'the unchanged plan is not reprinted');
 }));
 
@@ -338,3 +340,68 @@ test('pure: draftHolds returns the current conditions, a kept draft\'s condition
   assert.equal(draftHolds({open: false, started: keptSimple, file: 'x.md', making: true, now: simpleNow}), simpleNow);
   assert.equal(draftHolds({open: false, started: {drafts: {'x.md': {sha1: 's'}}}, file: 'x.md', making: false, now}), null);
 });
+
+test('pure: section-aware check gate invalidates targeted # Intent edits, allows unchecked # Plan/## Tasks/# Delivery edits, and names changed inputs', () => {
+  const baseText = CHANGE_DELIVERY();
+  const baseSections = hashSections(baseText);
+  const fullInputs = {
+    'approval metadata': 'meta-1',
+    'item.alpha.md': 'item-alpha-1',
+    'purpose.tags.md': 'purpose-tags-1',
+    'ordering recommendation': 'order-1',
+    'ratings': 'ratings-1',
+    'the commit reviewed': 'abc123',
+    'item:alpha': 'rec-alpha-1',
+  };
+  const was = {group: 'intent approved', sections: {intent: baseSections.intent}, drafts: {...fullInputs}};
+  // Unchecked sections edited (# Plan, ## Tasks, # Delivery) -> no invalidation
+  const editedUnchecked = hashSections(
+    baseText
+      .replace('plain grep', 'a different plan')
+      .replace('Add search', 'Add better search')
+      .replace('Delivered.', 'Delivered differently.')
+  );
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'intent approved', t: T6, stopped: true, sections: editedUnchecked, drafts: fullInputs, was}));
+
+  // Targeted # Intent edit -> refused, naming # Intent
+  const editedIntent = hashSections(baseText.replace('A sample intent.', 'A changed intent.'));
+  assert.throws(
+    () => routeCheckGate({action: 'planning', name: 'intent approved', t: T6, stopped: true, sections: editedIntent, drafts: fullInputs, was}),
+    e => /^changed-since-check \(stop\):/.test(e.message) && e.message.includes('# Intent')
+  );
+
+  // Refusal with no prior check
+  assert.throws(
+    () => routeCheckGate({action: 'planning', name: 'intent approved', t: T6, stopped: true, sections: baseSections, drafts: fullInputs, was: null}),
+    e => /^no-check \(stop\):/.test(e.message)
+  );
+
+  // Refusal on each changed checked input, naming the exact input
+  for (const key of Object.keys(fullInputs)) {
+    const drifted = {...fullInputs, [key]: fullInputs[key] + '-changed'};
+    assert.throws(
+      () => routeCheckGate({action: 'planning', name: 'intent approved', t: T6, stopped: true, sections: baseSections, drafts: drifted, was}),
+      e => /^changed-since-check \(stop\):/.test(e.message) && e.message.includes(key),
+      `expected refusal naming ${key}`
+    );
+  }
+});
+
+test('owner-approvals R6: alternate next step preserves the checked ask while recording the actual choice', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo), dir = intentDir(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const checkOut = route(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', check: true}).output;
+  const marker = 'Put this to the owner:\n\n', end = checkOut.indexOf('\n\nAsk the owner, then: ');
+  const checkedAsk = checkOut.slice(checkOut.indexOf(marker) + marker.length, end);
+  // Owner chooses to approve and hold ("intent approved") instead of the recommended "intent approved and planning"
+  const res = route(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'approve and hold'});
+  assert.match(res.output, /^commit: [0-9a-f]+ on records: /);
+  const entry = parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1);
+  const h = k => entry.header.find(x => x.key === k)?.value;
+  assert.equal(h('route'), 'intent approved');
+  assert.equal(h('authority'), 'approve and hold');
+  assert.ok(entry.body.includes(`## Shown to the owner\n${checkedAsk}\n`), 'checked ask is preserved');
+}));

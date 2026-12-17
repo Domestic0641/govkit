@@ -6,13 +6,14 @@ import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
-import {inRepo, seed, approveIntent} from './fixtures.mjs';
+import {inRepo, seed, approveIntent, CHANGE_PLAN} from './fixtures.mjs';
 import {openAndPlan, passPlanReview} from './flow.mjs';
 import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
 import {sessionNow} from '../../govkit/bin/lib/session.mjs';
 import {exceedsWorkerCeiling} from '../../govkit/bin/lib/models-core.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
-import {planFile, planLedger} from '../../govkit/bin/lib/paths.mjs';
+import {changeFile, planLedger} from '../../govkit/bin/lib/paths.mjs';
+import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {execFileSync} from 'node:child_process';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -603,13 +604,17 @@ test('exceedsWorkerCeiling default-denies unrecognized models, stronger models, 
   assert.equal(exceedsWorkerCeiling(null, slots), true);
 });
 
-test('hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer', () => inRepo(dir => {
+test('hand refuses launches exceeding strong-executor unless verified against structured approval ledger or --owner, and rejects prose-only, replay, post-approval edits, or cross-task transfer', () => inRepo(dir => {
   seed(dir);
   approveIntent(dir, 'one', 'First item');
-    const wt = openAndPlan(dir);
-    const planPathInit = join(wt, planFile('p1'));
-    writeFileSync(planPathInit, readFileSync(planPathInit, 'utf8').replace(/Where:\s*here/gi, 'Where: hand').replace(/^(#{2,3}\s+(?:Task\s+)?1\b)/m, '### 2. Second\n- Where: hand\n- Proof: `node -e "process.exit(0)"`\n- Expected: exits 0\n- Write: b.txt\n\n$1'));
-    execFileSync('git', ['-C', wt, 'add', '-f', planFile('p1')]);
+    const wt = openAndPlan(dir, {format: 'change.md', plan: CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\nA sample intent.')});
+    const planPathInit = join(wt, changeFile('p1'));
+    const updatedInit = readFileSync(planPathInit, 'utf8')
+      .replace(/Where:\s*here/gi, 'Where: hand')
+      .replace(/## Actions that need a yes/i, '## Execution exceptions\n- task 1: (pi, claude-bridge/claude-opus-5-5, high) — needs extra reasoning\n\n## Actions that need a yes')
+      .replace(/^(#{2,3}\s+(?:Task\s+)?1\b)/m, '### 2. Second\n- Where: hand\n- Proof: `node -e "process.exit(0)"`\n- Expected: exits 0\n- Write: b.txt\n\n$1');
+    writeFileSync(planPathInit, updatedInit);
+    execFileSync('git', ['-C', wt, 'add', '-f', changeFile('p1')]);
     execFileSync('git', ['-C', wt, 'commit', '-m', 'hand tasks']);
     passPlanReview(wt, 'p1');
 
@@ -634,21 +639,37 @@ test('hand refuses launches exceeding strong-executor unless verified against ap
         /exceeds the worker ceiling/
       );
 
-      // Single-hand --owner flag allows this one hand-over.
+      // Single-hand --owner flag allows this one hand-over and commits a plan-ledger entry.
       const resOwner = hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', owner: 'approved for task 1', autoStart});
       assert.ok(resOwner.id);
+      const ledgerAfterOwner = execFileSync('git', ['-C', wt, 'show', `HEAD:${planLedger('p1')}`], {encoding: 'utf8'});
+      assert.match(ledgerAfterOwner, /route: single-hand exception/);
+      assert.match(ledgerAfterOwner, /authority: approved for task 1/);
+      assert.ok(ledgerAfterOwner.includes(`- hand: ${resOwner.id}`));
+      assert.match(ledgerAfterOwner, /- model: claude-bridge\/claude-opus-5-5/);
+      assert.match(ledgerAfterOwner, /- effort: high/);
       rmSync(join(wt, '.govkit', 'hand'), {recursive: true, force: true});
 
-      // Without --owner, still refused.
+      // Without --owner, single-hand entry cannot be replayed.
       assert.throws(
         () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
         /exceeds the worker ceiling/
       );
 
-      // Record an approval ledger entry for task 1 with claude-opus-5-5 high.
+      // Prose-only approval entry is refused.
       const ledgerPath = join(wt, planLedger('p1'));
       const existing = readFileSync(ledgerPath, 'utf8');
-      writeFileSync(ledgerPath, `${existing}\n\n---\n\nentry: 99\nkind: approval\nrecord: plan-ledger\nplan: p1\napproved: plan\ndate: 2026-12-17\nauthority: test\n\nApproved task 1 with claude-bridge/claude-opus-5-5 high.\n`);
+      writeFileSync(ledgerPath, `${existing}\n\n---\n\nentry: 98\nkind: approval\nrecord: plan-ledger\nplan: p1\napproved: meaning\ndate: 2026-12-17\nauthority: test\n\nApproved task 1 with claude-bridge/claude-opus-5-5 high.\n`);
+      execFileSync('git', ['-C', wt, 'add', '-f', planLedger('p1')]);
+      execFileSync('git', ['-C', wt, 'commit', '-m', 'prose-only approval']);
+      assert.throws(
+        () => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', autoStart}),
+        /exceeds the worker ceiling/
+      );
+
+      // Structured build-authorizing approval ledger entry with plan.exceptions hash covers task 1 with claude-opus-5-5 high.
+      const hashes = hashSections(readFileSync(planPathInit, 'utf8'));
+      writeFileSync(ledgerPath, `${existing}\n\n---\n\nentry: 99\nkind: approval\nrecord: plan-ledger\nplan: p1\napproved: meaning\ndate: 2026-12-17\nauthority: yes, approved\n\n## Approved\nartifact: ${changeFile('p1')}\nintent: ${hashes.intent}\nplan.meaning: ${hashes.plan.meaning}\nplan.exceptions: ${hashes.plan.exceptions}\nplan.tasks: ${hashes.plan.tasks}\n\n## Shown to the owner\n- Exception: task 1 on medium.planner (pi, claude-bridge/claude-opus-5-5, high) — needs extra reasoning\n`);
       execFileSync('git', ['-C', wt, 'add', '-f', planLedger('p1')]);
       execFileSync('git', ['-C', wt, 'commit', '-m', 'approve task 1 opus']);
 
@@ -664,9 +685,9 @@ test('hand refuses launches exceeding strong-executor unless verified against ap
       );
 
       // Post-approval unapproved task edit is refused.
-      const planPath = join(wt, planFile('p1'));
+      const planPath = join(wt, changeFile('p1'));
       writeFileSync(planPath, readFileSync(planPath, 'utf8').replace(/^(#{2,3}\s+(?:Task\s+)?1\b[^\n]*)/m, '$1 edited'));
-      execFileSync('git', ['-C', wt, 'add', '-f', planFile('p1')]);
+      execFileSync('git', ['-C', wt, 'add', '-f', changeFile('p1')]);
       execFileSync('git', ['-C', wt, 'commit', '-m', 'unapproved edit to task 1']);
       passPlanReview(wt, 'p1');
       assert.throws(

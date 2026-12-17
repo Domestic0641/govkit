@@ -95,7 +95,7 @@ So the action needs a place to write before the route:
 |---|---|---|
 | A ledger entry (any ledger) | `.govkit/drafts/plan-<name>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
 | An item or a purpose | `item.<id>.md` or `purpose.<capability>.md` in the drafts folder, made by `govkit draft` from the present record or the template | commits the whole file to the records branch (`items/<id>.md`, `capabilities/<c>/purpose.md`); refuses if the file changed there since the draft was made |
-| The plan | `plans/<name>/plan.md` in the change's worktree, edited in place | commits it on the change's branch |
+| The active change | `plans/<name>/change.md` in the change's worktree, edited in place (legacy `plans/<name>/plan.md` remains readable at historical refs) | commits it on the change's branch |
 | The work of the tasks | the change's worktree, edited in place | commits them on the change's branch; the requirements files (`capabilities/<c>.md`) are written only by completion's merge |
 
 `.govkit/` is ignored through the repository's own exclude file, so it never
@@ -170,28 +170,28 @@ what to fix, and nothing is committed.
    entry's `authority` line.
    For the owner's routes `intent approved`, `intent approved and planning`,
    `plan written`, `plan approved` and `accepted`, a check (`--check`) must have been run
-   before, and every draft it saw, the approval entry included (all but the
-   header lines the route writes), must be unchanged since. The approval
-   entry is written before the check; for `accepted` the completion entry is
-   still written after the answer and is not compared, and the check lists
-   any offered follow-up instead of refusing. The check prints the approval's
-   "Shown to the owner" section as the text to put to the owner, and the
-   route writes the time of the check in the entry's `checked:` line and the
-   time of its own call in `recorded:`. Both approvals' summaries are
-   composed by the command, whatever the draft held in "Shown to the owner",
-   under `--check` and on the real route alike. An intent approval's is built
-   from the drafted items and purposes, the existing capability names and its
-   "What comes next" (an "Item n of m" block for each item, a new capability
-   explained once before them, "If you say yes" last). A combined ask, one
-   small item put with its plan, is one text: the item, how it will be built,
-   and one "If you say yes"; it carries no file labels. A plan's approval entry is written by
-   the command from the plan: `summary` (the first Executive summary bullet),
-   `approved:` (`meaning` or `revised meaning`), "Shown to the owner" (how it
-   will be built: the summary bullets, its What changes where when it has one,
-   how it is reviewed in plain words, and "If you say yes"), "Approved", "Follow-ups read" and, for a first
-   approval, "What changed". For a plan with ratings, "how it is reviewed" is
-   the three ratings, a line of reason for each, and the line "After your
-   yes: …" that says what follows from them. The fingerprint covers that text. For a revised
+   before, and every checked `change.md` section (`# Intent`, `plan.meaning`,
+   `plan.exceptions`, `plan.tasks`, `# Delivery`) and checked approval input
+   must be unchanged since. Independent SHA-256 section hashing lets `# Plan`
+   or `# Delivery` edits proceed without invalidating an approved `# Intent`,
+   while editing a checked section or input causes the route to refuse, name
+   what changed, and require a re-check. The check prints the command-composed
+   above-the-line "Shown to the owner" text to put to the owner (for intent,
+   plan, and completion acceptance asks alike), and the route writes the time
+   of the check in `checked:`, the time of its own call in `recorded:`, the
+   section hashes, and the owner's verbatim words with no hand-written essays
+   or duplicate manual fields. An intent ask is composed from `# Intent` (or
+   drafted items and purposes), existing capability names, mechanical Phase 1
+   ordering when multiple items are ordered, and "If you say yes". A plan ask
+   is composed from the above-the-line `# Plan` sections (Executive summary,
+   Decisions, Simpler alternatives considered, Risks and assumptions, How each
+   scenario is shown, Execution exceptions when present, Actions that need a
+   yes, Not included), ratings, and "If you say yes" (and diff-only revisions
+   on revised meanings); `Parts affected`, `Tasks`, test/doc tables, and
+   research citations stay below the line. A completion acceptance ask is
+   composed from `# Delivery` (including `Diff summary`, `What the agent
+   proved`, `Human acceptance`, command-written `Follow-ups raised`, and
+   `What acceptance does`). For a revised
    meaning the agent writes "What changed" and the `re-check:` line. A
    revised meaning with no `re-check:` line, or one that is neither `in context: <why>`
    nor `fresh reviewer`, is refused. The check prints the line under the summary. When
@@ -638,16 +638,16 @@ review", above).
 ## Opening a change
 
 `planning` starts on a plan name and ends on a plan. Until it is recorded
-the plan is a draft in the drafts folder: in the primary checkout
+the active change is a progressive `change.md` draft in the drafts folder: in the primary checkout
 at the intent stage, in the change's folder at the meaning stage. `govkit draft <name> plan --items
-<id>[,<id>]` writes `plan.md` there from the template, with the Items line and
+<id>[,<id>]` writes `change.md` there from the template, with the Items line and
 a row for each scenario; it works for drafted, unapproved items too. `govkit
 route planning <name> "plan written" --check` checks that draft as it checks a
-plan in a worktree, and prints the text to put to the owner.
+change in a worktree, hashes its checked sections, and prints the command-composed text to put to the owner.
 
 For a plan with a design choice, on the yes, `govkit open <name> --items
-<id>[,<id>] --approved "<their words>"` moves the plan draft in as
-`plans/<name>/plan.md` and records the approval in the start record. On
+<id>[,<id>] --approved "<their words>"` moves the draft in as
+`plans/<name>/change.md` and records the approval in the start record. On
 the other ways nobody types `open`: the route `plan written` opens the
 change itself, on the yes to what is wanted that the place keeps (simple
 work) or with no approval (a plan reviewed before the ask), and brings the

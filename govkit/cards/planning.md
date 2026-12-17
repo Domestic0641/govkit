@@ -58,7 +58,8 @@ planner
    - Phase: 1
 9. act `write-intent` · Write the purposes and the items (`govkit record
    new <plan name> purpose --id <capability>`, `... item --id <id>`) and
-   answer the approval draft the start printed.
+   write `# Intent` in `change.md` (or lightweight queued items for later
+   work).
    - Phase: 1
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval

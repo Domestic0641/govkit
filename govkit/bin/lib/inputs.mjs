@@ -9,7 +9,8 @@ import {git, defaultRef, readAt, listAt, revParse, commitOf, branchTip, codeTree
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './ledger-state.mjs';
-import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
+import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, changeFile, planFile, planLedger, draftsDir} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn, criteriaOf, baselineProblems} from './plan.mjs';
 import {followUpsOf, linkedFollowUps} from './follow-up-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
@@ -40,7 +41,12 @@ export function holdsFor(repo, name) {
 }
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
-export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
+export const templatePlaceholders = (kitRoot, name) => {
+  const file = name === 'plan' && existsSync(join(kitRoot, 'records', 'change.md'))
+    ? join(kitRoot, 'records', 'change.md')
+    : join(kitRoot, 'records', `${name}.md`);
+  return placeholdersOf(readFileSync(file, 'utf8'));
+};
 export const today = () => new Date().toISOString().slice(0, 10);
 export const sessionOf = env => env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? env.ANTIGRAVITY_CONVERSATION_ID ?? env.PASEO_AGENT_ID ?? 'unknown';
 const OPEN = /^- \[open\]/;
@@ -127,7 +133,7 @@ export function deliveredIds(repo, ref) {
     if (!m) continue;
     let accepted = false;
     try { accepted = parseLedger(readAt(repo, at, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* an unreadable ledger delivers nothing */ }
-    if (accepted) out.push(...parsePlan(readAt(repo, at, `plans/${m[1]}/plan.md`) ?? '').items);
+    if (accepted) out.push(...parsePlan(resolveArtifactAt((r, path) => readAt(repo, r, path), at, m[1])?.text ?? '').items);
   }
   return [...new Set(out)];
 }
@@ -136,7 +142,12 @@ export function deliveredIds(repo, ref) {
 export function itemBlobs(repo, ids, tip = branchTip(repo, RECORDS_BRANCH).tip) {
   return ids.map(id => [id, (tip && NAME.test(id) ? git(repo, ['rev-parse', '--verify', '--quiet', `${tip}:${itemFile(id)}`], {soft: true})?.trim() : null) || 'none']);
 }
-export const planText = (repo, plan) => { try { return readFileSync(join(repo, planFile(plan)), 'utf8'); } catch { return null; } };
+const readWorktreeAt = (repo, _, path) => { try { return readFileSync(join(repo, path), 'utf8'); } catch { return null; } };
+export function planArtifact(repo, plan) {
+  const found = resolveArtifactAt((r, path) => readWorktreeAt(repo, r, path), 'worktree', plan);
+  return found ? {path: join(repo, found.path), rel: found.path, text: found.text} : null;
+}
+export const planText = (repo, plan) => planArtifact(repo, plan)?.text ?? null;
 // The route a plan ended with on its branch, or null: its last route goes to no action (withdrawn), as `next` reads it.
 export function endedOn(repo, ref, plan) {
   const out = git(repo, ['log', '--topo-order', '-1', '--format=%B', `--grep=^Govkit-Target: plan ${plan}$`, ref], {soft: true});
@@ -153,7 +164,8 @@ export function openPlans(repo) {
     const plan = ref.slice(`refs/heads/${CHANGE_PREFIX}`.length);
     if (!NAME.test(plan)) continue;
     const wt = worktreeOf(repo, `${CHANGE_PREFIX}${plan}`);
-    let text = readAt(repo, ref, planFile(plan)), committed = text !== null;
+    const committedArtifact = resolveArtifactAt((r, path) => readAt(repo, r, path), ref, plan);
+    let text = committedArtifact?.text ?? null, committed = text !== null;
     if (text === null && wt) text = planText(wt, plan);
     const parsed = parsePlan(text ?? '');
     const start = wt ? readJson(join(wt, draftsDir(plan), '.start.json')) : null;
@@ -371,9 +383,10 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
       files: (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean),
     }));
     data.projectRules = projectRulesOf(repo, ref, o.config, action);
-    const text = o.plan ? o.plan.text : planText(repo, t.name);
+    const artifact = o.plan ? null : planArtifact(repo, t.name);
+    const text = o.plan ? o.plan.text : (artifact?.text ?? null);
     if (stage === 'open' || o.plan) {
-      data.plan = {path: o.plan?.path ?? join(repo, planFile(t.name)), text};
+      data.plan = {path: o.plan?.path ?? artifact?.path ?? join(repo, changeFile(t.name)), text};
       data.planItems = planItemsData(repo, t.name, ids);
       data.kitText = kitTextBlock(repo, parsePlan(text ?? ''), capsOfItems(repo, t.name, ids));
       data.findings = openFindings(repo, t.name);
@@ -381,8 +394,8 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     }
   } else {
     data.findings = openFindings(repo, t.name);
-    const text = planText(repo, t.name);
-    data.plan = {path: join(repo, planFile(t.name)), text};
+    const artifact = planArtifact(repo, t.name), text = artifact?.text ?? null;
+    data.plan = {path: artifact?.path ?? join(repo, changeFile(t.name)), text};
     data.planItems = planItemsData(repo, t.name, ids);
     if (action === 'delivery-review') data.changedFiles = changedFilesLines(repo, t.name, text);
     const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];

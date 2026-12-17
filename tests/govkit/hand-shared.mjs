@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLAN, kitRoot, route, built} from './fixtures.mjs';
+import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLAN, kitRoot, route, built, planPath} from './fixtures.mjs';
 import {draftsIn, openAndPlan, buildOpenAndPlan} from './flow.mjs';
 
 export const made = [];
@@ -99,13 +99,14 @@ export function buildBegin(repo) {
 export const begin = repo => built(repo, buildBegin);
 export const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
 // Opened for alpha, the plan written and routed: plan-review is next. Returns the worktree.
-function buildPlanned(repo, text) { buildBegin(repo); return buildOpenAndPlan(repo, {plan: text}); }
-export function planned(repo, review = undefined, begun = false, text = HPLAN(review)) {
-  if (begun) return buildOpenAndPlan(repo, {plan: text});   // the case made its own start: built fresh
-  return built(repo, buildPlanned, text);
+function buildPlanned(repo, text, format) { buildBegin(repo); return buildOpenAndPlan(repo, {plan: text, format}); }
+export function planned(repo, review = undefined, begun = false, text = HPLAN(review), format) {
+  if (begun) return buildOpenAndPlan(repo, {plan: text, format});   // the case made its own start: built fresh
+  return built(repo, buildPlanned, text, format);
 }
 export const P = {name: 'p1'};
 export const drafts = wt => draftsIn(wt);
+export const handPlanPath = (wt, format) => planPath(drafts(wt), format);
 export const passReview = wt => {
   start(ctx(wt), {action: 'plan-review', ...P});
   fill(join(drafts(wt), 'plan-ledger.plan-review.md'));
@@ -118,10 +119,10 @@ export const delivered = wt => {
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
 };
 // Planned and reviewed, or delivered, as a built state copied from plain-data arguments.
-function buildReviewed(repo, text) { const wt = buildPlanned(repo, text); passReview(wt); return wt; }
-export const reviewed = (repo, text = HPLAN()) => built(repo, buildReviewed, text);
-function buildDelivered(repo, text) { const wt = buildReviewed(repo, text); delivered(wt); return wt; }
-export const deliveredAt = (repo, text = HPLAN()) => built(repo, buildDelivered, text);
+function buildReviewed(repo, text, format) { const wt = buildPlanned(repo, text, format); passReview(wt); return wt; }
+export const reviewed = (repo, text = HPLAN(), format) => built(repo, buildReviewed, text, format);
+function buildDelivered(repo, text, format) { const wt = buildReviewed(repo, text, format); delivered(wt); return wt; }
+export const deliveredAt = (repo, text = HPLAN(), format) => built(repo, buildDelivered, text, format);
 export const packetOf = (repo, id) => readFileSync(join(repo, '.govkit', 'hand', id, 'packet.md'), 'utf8');
 export const handJson = (repo, id) => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'));
 // The result a worker would write: the skeleton of the packet, filled.

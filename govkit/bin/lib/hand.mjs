@@ -5,10 +5,11 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync,
 import {basename, join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
-import {newEntry, parseLedger, serializeLedger, SEP} from './records.mjs';
+import {newEntry, parseLedger, serializeLedger, appendEntry, validateEntry, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
+import {resolveArtifactAt} from './change-artifact.mjs';
 import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
@@ -31,7 +32,7 @@ import {setHeader, hv} from './target-core.mjs';
 import {ITEM_YES} from './action-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, unchangedReasons, planUnapproved, onlyItemYes, freshPlanDecision, planFormatOf, holdsOfDraft} from './plan-state.mjs';
 import {makePlace, bindContinuation, releaseContinuation, ensurePlaceToken} from './place-state.mjs';
-import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief} from './hand-core.mjs';
+import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief, taskBlockOf, validateExceptionLaunch} from './hand-core.mjs';
 export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, loopIdentity, LOOP_MAX, loopPacket, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -43,6 +44,8 @@ const writeJson = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, ms));
 const stamp = () => new Date().toISOString().replace(/\D/g, '').slice(0, 14);
 const headOf = repo => commitOf(repo, 'HEAD');
+const planArtifactAt = (repo, ref, name) => resolveArtifactAt((r, p) => readAt(repo, r, p), ref, name);
+const planAt = (repo, ref, name) => planArtifactAt(repo, ref, name)?.text ?? null;
 
 const handDirs = top => { const d = join(top, HAND); try { return readdirSync(d).map(x => join(d, x)).filter(x => existsSync(join(x, 'hand.json'))); } catch { return []; } };
 const worktrees = repo => worktreesOf(repo).map(w => w.path);
@@ -117,14 +120,14 @@ function researchInputs(dir, started, questions) {
 }
 
 function tasksInputs(repo, t, tasks) {
-  const text = readAt(repo, 'HEAD', planFile(t.name)), plan = parsePlan(text ?? '');
+  const text = planAt(repo, 'HEAD', t.name), plan = parsePlan(text ?? '');
   const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
 }
 
 function loopInputs(repo, t, loop) {
-  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
+  const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
 }
 
@@ -158,7 +161,7 @@ function approvedMeaning(repo, t) {
     if (at < 0) continue;
     for (const l of piece.slice(at + 1).split('\n')) { const x = /^Govkit-(Action|Route|Target|Meaning-Unchanged): (.*)$/.exec(l); if (x) m[x[1].toLowerCase()] = x[2]; }
     if (m.action !== 'planning' || m.route !== 'plan written' || m.target !== t.label) continue;
-    const now = approvedOf(readAt(repo, piece.slice(0, at).trim(), planFile(t.name)) ?? '');
+    const now = approvedOf(planAt(repo, piece.slice(0, at).trim(), t.name) ?? '');
     if (m['meaning-unchanged']) reasons.push(m['meaning-unchanged']);
     else if (text === null || now !== prev) { text = now; reasons = []; }
     prev = now;
@@ -181,15 +184,15 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
   // capability's requirements at the default ref, the research the plan cites, and the plan.
-  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [], ref = defaultOrHead(repo), caps = [];
+  const artifact = planArtifactAt(repo, 'HEAD', t.name), text = artifact?.text ?? '', plan = parsePlan(text), inputs = [], ref = defaultOrHead(repo), caps = [];
   let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = last && commitOf(repo, from) !== null;
-  const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
+  const meaningAt = c => approvedOf(planAt(repo, c, t.name) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null;
   const planReviewDecision = unit === 'plan-review' ? freshPlanDecision({repo, t, action: 'plan-review', es: ledger, yes: Boolean(parsePlan(text).ratings?.present) || planLevel(text) !== 'check', nowText: text}) : null;
   const replaced = unit === 'plan-review' ? planReviewDecision.replaced : meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
-  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = planFile(t.name);
+  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = artifact?.path ?? planFile(t.name);
   // A plan reviewed before the owner's yes (its ledger holds no approval of it): the packet says so, and reads nothing as approved.
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t), itemOnly = unapproved && onlyItemYes(repo, t);
   const notApproved = {heading: 'Approval', body: itemOnly
@@ -309,19 +312,15 @@ function approvalCoversLaunch(repo, t, unit, numbers, role) {
   if (!ap) return false;
   const apCommit = entryCommit(repo, t.name, ap.number);
   if (!apCommit) return false;
-  const headPlanText = readAt(repo, 'HEAD', planFile(t.name)) ?? '';
-  const apPlanText = readAt(repo, apCommit, planFile(t.name)) ?? '';
-  const apText = JSON.stringify(ap);
-  const provider = role.provider ?? 'pi';
-  if (!apText.includes(role.model) || !apText.includes(role.thinking)) return false;
-  if (provider !== 'pi' && !apText.includes(provider)) return false;
+  const headPlanText = planAt(repo, 'HEAD', t.name) ?? '';
+  const apPlanText = planAt(repo, apCommit, t.name) ?? '';
+  const provider = role.provider ?? 'pi', effort = role.thinking;
   for (const n of numbers) {
-    const secRe = new RegExp(`^#{2,3}\\s+(?:Task\\s+)?${n}\\b[\\s\\S]*?(?=^#{2,3}\\s+(?:Task\\s+)?\\d+\\b|$)`, 'm');
-    const headTask = headPlanText.match(secRe)?.[0];
-    const apTask = apPlanText.match(secRe)?.[0];
-    if (!headTask || !apTask || headTask !== apTask) return false;
-    const taskRe = new RegExp(`\\btasks?\\s+(?:[^.\\n]*\\b)?${n}\\b`, 'i');
-    if (hv(ap, 'task') !== String(n) && !taskRe.test(apText)) return false;
+    const headBlock = taskBlockOf(headPlanText, n);
+    const apBlock = taskBlockOf(apPlanText, n);
+    const taskHash = headBlock ? sha1(headBlock.text) : null;
+    const apTaskHash = apBlock ? sha1(apBlock.text) : null;
+    if (!validateExceptionLaunch({launch: {unit, task: n, taskHash, provider, model: role.model, effort}, entry: ap, approvalCommit: apCommit, apTaskHash, headPlanText}).ok) return false;
   }
   return true;
 }
@@ -410,14 +409,16 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   // The role's model and effort: kit, host, project, this plan's change choice, and this hand-over's own options (models.mjs).
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
-  const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
+  const ratings = ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name);
   try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+  let singleHandException = null;
   if ((unit === 'tasks' || unit === 'research') && exceedsWorkerCeiling(role, resolveProfiles({kitRoot, repo, env}))) {
     const hasOwnerFlag = typeof owner === 'string' && owner.trim() !== '';
     if (!hasOwnerFlag && !approvalCoversLaunch(repo, t, unit, got.numbers, role)) {
       throw refuse('ceiling-exceeded', 'stop', `${modelAt(role.model, role.thinking, role.provider)} exceeds the worker ceiling (strong-executor): pass --owner "<their words>" for a single-hand exception or record an approval entry in ${planLedger(t.name)} for this exact task and model.`, NOTHING_WRITTEN);
     }
+    if (hasOwnerFlag) singleHandException = owner.trim();
   }
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
@@ -432,9 +433,40 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     try { mkdirSync(folder); break; } catch (e) { if (e.code !== 'EEXIST') throw e; }
     id = `${unit}-${stamp()}-${k}`; folder = join(repo, HAND, id);
   }
+  const stage = stageOf(repo, t), open = stage === 'open', primaryResearch = unit === 'research' && stage === 'intent';
+  if (singleHandException && open) {
+    let exRaw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {
+      action,
+      route: 'single-hand exception',
+      date: today(),
+      session: sessionOf(env),
+      base: shortRefOf(repo, 'HEAD'),
+      plan: t.name,
+      authority: singleHandException,
+      summary: `single-hand execution exception for ${id} (${unit === 'tasks' ? `task ${got.numbers.join(',')}` : unit}: ${modelAt(role.model, role.thinking, role.provider)})`,
+    });
+    const exLines = [
+      '- none: single-hand execution exception',
+      `- hand: ${id}`,
+      `- unit: ${unit}`,
+      `- task: ${unit === 'tasks' ? got.numbers.join(',') : 'none'}`,
+      `- provider: ${role.provider ?? 'pi'}`,
+      `- model: ${role.model}`,
+      `- effort: ${role.thinking}`,
+      `- owner: ${singleHandException}`,
+    ].join('\n');
+    exRaw = exRaw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, h) => `${h}${exLines}\n`);
+    const bad = validateEntry(kitRoot, parseLedger(exRaw).entries[0]);
+    if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the single-hand exception entry: ${bad[0]}.`);
+    const lp = join(repo, planLedger(t.name)), prev = existsSync(lp) ? readFileSync(lp, 'utf8') : '';
+    writeFileSync(lp, appendEntry(prev, exRaw));
+    git(repo, ['add', '-f', planLedger(t.name)]);
+    git(repo, ['commit', '-m', `plan-ledger: single-hand exception for ${id}`, '--', planLedger(t.name)]);
+  }
   const packetPath = join(folder, 'packet.md'), resultPath = join(folder, 'result.md'), head = headOf(repo);
+  if (got.assignment) got.assignment.commit = head;
   const base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
+  const level = unit === 'plan-review' ? planLevel(planAt(repo, 'HEAD', t.name) ?? '') : '';
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   // The sections of the draft the packet's skeleton is made from are the ones due where the draft was made: a review asked for fewer than the template holds gets a skeleton of the same shape as its draft, so the two headings agree.
   const tpl = TEMPLATE[unit], holds = holdsOfDraft(repo, t, DRAFT[unit]), skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
@@ -452,7 +484,6 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
   const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const body = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n'), packet = body + result;
-  const stage = stageOf(repo, t), open = stage === 'open', primaryResearch = unit === 'research' && stage === 'intent';
   const wsTitle = primaryResearch ? 'primary checkout' : t.name;
   const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
   writeFileSync(packetPath, packet);
@@ -534,7 +565,7 @@ function handPlanningOn(ctx, {t, action, brief, provider, model, thinking}) {
   let text;
   try { text = readFileSync(brief, 'utf8'); } catch (e) { throw no('no-brief', `the brief ${brief} cannot be read: ${firstLine(e)}.`); }
   if (!text.trim()) throw no('no-brief', `the brief ${brief} is empty.`);
-  const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
+  const ratings = ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name);
   let role;
   try { role = resolveRole(kitRoot, WORKFLOW.planning, {repo, env, plan: t.name, ratings, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
@@ -664,7 +695,7 @@ function afterTakeIn(ctx, {file, ref, filed}) {
 // Why any worker task's hand cannot be read the ordinary way when its pin is missing: every worker task hand must carry its pinned
 // assignment, never be taken as a task from before the format, because that would drop the very check its hand was given.
 function pinMissing(repo, h) {
-  const text = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(text), n = (h.numbers ?? [])[0];
+  const text = planAt(repo, 'HEAD', h.plan) ?? '', plan = parsePlan(text), n = (h.numbers ?? [])[0];
   const task = (plan.tasks ?? []).find(x => x.n === n);
   return {why: `the hand holds no pinned assignment for task ${task?.n ?? n ?? '?'}, so its return cannot be checked`};
 }
@@ -672,7 +703,7 @@ function pinMissing(repo, h) {
 export function pinnedProblem(repo, h, text) {
   return pinnedProblemOf({h, text}, {
     head: () => git(repo, ['rev-parse', 'HEAD']).trim(),
-    planText: () => readAt(repo, 'HEAD', planFile(h.plan)) ?? '',
+    planText: () => planAt(repo, 'HEAD', h.plan) ?? '',
     snapshot: () => snapshotOf(repo),
     sha1,
   });

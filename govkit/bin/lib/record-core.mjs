@@ -15,12 +15,12 @@ export const KINDS = [...Object.keys(LEDGER), 'item', 'purpose', 'plan', 'follow
 // A delivery review's short re-check keeps the command's two mechanical sections before the short judgment sections.
 export const DELIVERY_SHORT_SECTIONS = ['## Proofs run', '## Mechanical check', ...SHORT_SECTIONS];
 export const DRAFT_FILE = /^(item|purpose)\.([a-z0-9][a-z0-9-]*)\.md$/;
-export const fileOf = (kind, id) => kind === 'item' || kind === 'purpose' ? `${kind}.${id}.md` : kind === 'plan' ? 'plan.md' : `${LEDGER[kind][0]}.${LEDGER[kind][1]}.md`;
+export const fileOf = (kind, id) => kind === 'item' || kind === 'purpose' ? `${kind}.${id}.md` : kind === 'plan' ? 'change.md' : `${LEDGER[kind][0]}.${LEDGER[kind][1]}.md`;
 // The kind (and id) a draft file is submitted as.
 export function kindOfFile(file) {
   const m = DRAFT_FILE.exec(file);
   if (m) return {kind: m[1], id: m[2]};
-  if (file === 'plan.md') return {kind: 'plan'};
+  if (file === 'change.md' || file === 'plan.md') return {kind: 'plan'};
   const k = Object.entries(LEDGER).find(([n, [r, e]]) => n !== 'recheck' && `${r}.${e}.md` === file);
   return k ? {kind: k[0]} : null;
 }

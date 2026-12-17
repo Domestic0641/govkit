@@ -2,15 +2,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {existsSync, writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {newEntry, validateEntry, dueSections, dueOf} from '../../govkit/bin/lib/records.mjs';
 import {parseLedger, serializeLedger, sectionsOf, answerOf, withoutInstructions, entryDef, dueText, newEntry as newEntryCore, validateEntry as validateEntryCore, appendEntry, listEntries, appendOnly} from '../../govkit/bin/lib/records-core.mjs';
 import {KINDS, DELIVERY_SHORT_SECTIONS, fileOf, kindOfFile, submitLine, bad, followName, STILL, plural, countOf, merge as mergeRows, unquoted, idArg, answerCommand, rowLinesFor, recheckTextFrom, headsOfText, sameReviewer, isPlanShort, isDeliveryShort, isShort, validateLedgerEntryWith, reviewerLineFrom, gateNeedsValidation, receiptOfResult, gateRefusal} from '../../govkit/bin/lib/record-core.mjs';
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
-import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN, built, git} from './fixtures.mjs';
+import {recordNew, recordShow, recordSubmit, prefill} from '../../govkit/bin/lib/record-cmd.mjs';
+import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN, CHANGE_PLAN, built, git} from './fixtures.mjs';
 import {openAndPlan, draftsIn, seededIntent, planSimple} from './flow.mjs';
 import {started} from './action-shared.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -25,6 +25,15 @@ function buildMeaning(repo) { return toMeaning(repo); }
 const meaning = repo => built(repo, buildMeaning);
 function buildHighStart(repo) { seed(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']); return intentDir(repo); }
 const highStarted = repo => built(repo, buildHighStart);
+function openPlanBranch(repo, {name = 'p1', text = PLAN(name), rel = `plans/${name}/plan.md`} = {}) {
+  const wt = join(repo, '.govkit', 'worktrees', name);
+  git(repo, 'worktree', 'add', '-q', '-b', `change/${name}`, wt);
+  mkdirSync(join(wt, 'plans', name), {recursive: true});
+  writeFileSync(join(wt, rel), text);
+  git(wt, 'add', rel);
+  git(wt, 'commit', '-q', '-m', `open ${name}\n\nGovkit-Action: planning\nGovkit-Route: plan written\nGovkit-Target: plan ${name}`);
+  return wt;
+}
 
 test('record new makes the draft with its instructions and names the submit command; item and purpose go through the same code', () => inRepo(repo => {
   planning(repo);
@@ -130,7 +139,7 @@ test('the route validates a record never submitted, and refuses only for what is
 
 test('a record never submitted, or changed since its receipt, is validated by the route there and then', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), d = draftsIn(wt), c = ctx(wt);
+  const wt = openPlanBranch(repo), d = draftsIn(wt), c = ctx(wt);
   start(c, {action: 'plan-review', name: 'p1'});
   const f = join(d, 'plan-ledger.plan-review.md');
   fill(f);
@@ -165,7 +174,7 @@ test('record submit with no kind submits every draft of the action, one receipt 
 
 test('a review is one record with a section per question of its level; a short re-check is its own kind', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt);
+  const wt = openPlanBranch(repo), c = ctx(wt);
   const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
   assert.match(out, /## Judgment\ninstruction: /);
   assert.match(out, /## Findings\ninstruction: /);
@@ -225,17 +234,22 @@ test('the command writes authority; a section not used is answered "not applicab
   assert.doesNotMatch(shown, /one section/);
   const file = join(intentDir(repo), 'governance-ledger.approval.md');
   assert.match(read(file), /^authority: \(written by the command\)$/m);
-  answer(file, {'How it was worked out': 'not applicable: none were raised'}, {summary: 'a summary'});
+  answer(file, {}, {summary: 'a summary'});
   const out = recordSubmit(ctx(repo), {name: 'p1', kind: 'intent-approval'}).output;
   assert.match(out, /^received: intent-approval for p1\n/);
   assert.match(out, /\nsummary: ok\n/);
-  assert.match(out, /\nHow it was worked out: ok\n/);
+  assert.match(out, /\nApproved: ok\n/);
+  assert.match(out, /\nShown to the owner: ok\n/);
   assert.doesNotMatch(out, /\nFollow-ups read:/);
+  recordNew(ctx(repo), {name: 'p1', kind: 'question'});
+  const qFile = join(intentDir(repo), 'research.question.md');
+  answer(qFile, {Question: 'q', 'Where to look': 'not applicable: none', 'Budget and stop': 'b', 'Handed to': 'here'}, {summary: 's', concerns: 'notes'});
+  assert.match(recordSubmit(ctx(repo), {name: 'p1', kind: 'question'}).output, /\nWhere to look: ok\n/);
 }));
 
 test('a plan review is made with its Read line and reviewer filled', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt);
+  const wt = openPlanBranch(repo), c = ctx(wt);
   start(c, {action: 'plan-review', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
   assert.match(text, /^reviewer: same context · model unknown$/m);
@@ -289,44 +303,40 @@ test('a template section with a When condition is drafted and asked only when it
 
 test('the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due', () => inRepo(repo => {
   const simple = follows({risk: 'low', openness: 'low', reach: 'low'}).holds, beyond = follows({risk: 'high', openness: 'low', reach: 'low'}).holds;
-  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Parts affected', 'Actions that need a yes']);
-  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Parts affected', 'Actions that need a yes', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on']);
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Actions that need a yes', 'Parts affected']);
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Decisions', 'Simpler alternatives considered', 'Risks and assumptions', 'How each scenario is shown', 'Actions that need a yes', 'Not included', 'Parts affected', 'Research relied on']);
   assert.equal(dueOf(KIT, parsePlan('# Plan: p1\n\nItems: alpha\nReview: check\nWhy: x\n')), null, 'a plan with a Review line is asked as it always was');
   const c = ctx(repo), draft = text => text.includes('\n## Decisions\n');
   started(repo);
   const dir = intentDir(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
-  const text = read(join(dir, 'plan.md'));
-  assert.ok(text.includes('\n## Parts affected\n') && text.includes('\n## Actions that need a yes\n') && !draft(text) && !text.includes('\n## Executive summary\n') && !text.includes('\n## Not included\n'), 'the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due');
+  const text = read(join(dir, 'change.md')), planPart = text.slice(text.indexOf('\n# Plan\n'));
+  assert.ok(planPart.includes('\n## Parts affected\n') && planPart.includes('\n## Actions that need a yes\n') && !draft(planPart) && !planPart.includes('\n## Executive summary\n') && !planPart.includes('\n## Not included\n'), 'the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due');
   assert.ok(!text.includes('When: beyond'), 'the condition line is not left in the draft');
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   assert.match(r.output, /Parts affected: /);
   assert.doesNotMatch(r.output, /Executive summary|Decisions|Not included|Research relied on|How each scenario/, 'no section that is not due is asked');
 }));
 
-test('the approval draft follows the Phase 1 ratings and keeps the common sections', () => inRepo(repo => {
+test('the approval draft drops governance essay and duplicate manual field checks', () => inRepo(repo => {
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md'), heads = () => [...read(file).matchAll(/^## (.+)$/gm)].map(m => m[1]);
-  const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items'];
   planning(repo);
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND, 'What comes next'], 'before ratings the draft includes all conditional sections');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner'], 'the approval draft keeps only command-filled Approved and Shown to the owner');
   firstLook(c);
   const again = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next'], 'the untouched draft is made again for simple work, and has no Follow-ups read section');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner'], 'no essay or duplicate manual sections are added after Phase 1 ratings');
   assert.ok(!read(file).includes('When:'), 'the condition line is not left in the draft');
   assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-(meaning|reviewed-plan)`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the card of simple work holds the ask about what is wanted, and no ask on a plan');
   assert.match(again, /check the drafts\. [^\n]* govkit route planning p1 "intent approved" --check\n/, 'the check before its one ask is the check of the ask about what is wanted');
   assert.doesNotMatch(again, /route planning p1 "plan written" --check/);
   const asked = recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).output;
-  assert.match(asked, /\nWhat it serves: missing\n/);
-  assert.match(asked, /\nActions that need a yes: ok\n/, 'left empty, it asks nothing: none is known');
-  for (const h of BEYOND) assert.ok(!asked.includes(`${h}: `), `${h} is not asked`);
-  assert.doesNotMatch(asked, /\nFollow-ups read:/, 'the simple path no longer asks for Follow-ups read');
-  answer(file, {'What it serves': 'notes', 'What comes next': 'Start alpha; no dependencies.'}, {summary: 'a summary'});
+  assert.match(asked, /\nsummary: missing\n/);
+  for (const h of ['What it serves', 'Follow-ups read', 'How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items']) {
+    assert.ok(!asked.includes(`${h}: `), `${h} is not asked`);
+  }
+  answer(file, {}, {summary: 'a summary'});
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
-  // a first look given again that leaves the simple path: the short draft is asked for what the ratings now call for, and an untouched one is made again
-  firstLook(c, 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
-  assert.match(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).output, /How it was worked out/);
 }));
 
 test('an answered approval draft is preserved when planning is restarted', () => inRepo(repo => {
@@ -335,25 +345,22 @@ test('an answered approval draft is preserved when planning is restarted', () =>
   fill(file);
   const r = recordSubmit(c, {name: 'p1', kind: 'intent-approval'});
   assert.equal(r.complete, true, r.output);
-  assert.match(r.output, /\nWhat comes next: ok\n/);
+  assert.match(r.output, /\nsummary: ok\n/);
+  assert.match(r.output, /\nApproved: ok\n/);
   start(c, {action: 'planning', name: 'p1'});
-  assert.match(read(file), /^## What comes next$/m, 'a draft that holds answers is kept as it is');
+  assert.match(read(file), /^## Shown to the owner$/m, 'a draft that holds answers is kept as it is');
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
 }));
 
 test('plan submission checks the revised item scenarios in meaning and open stages', () => {
   for (const stage of ['meaning', 'open']) inRepo(repo => {
-    const wt = meaning(repo), c = ctx(wt), dir = draftsIn(wt);
+    const wt = stage === 'meaning' ? meaning(repo) : (seededIntent(repo), openPlanBranch(repo, {rel: 'plans/p1/change.md', text: CHANGE_PLAN('p1', ['alpha'])})), c = ctx(wt), dir = draftsIn(wt);
     start(c, {action: 'planning', name: 'p1'});
-    if (stage === 'open') {
-      openChange(c, {plan: PLAN()});
-      start(c, {action: 'planning', name: 'p1'});
-    }
     recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
     const item = join(dir, 'item.alpha.md');
     writeItem(item, itemBody().replace('A word finds a note', 'A revised scenario'));
     if (stage === 'meaning') recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
-    const plan = stage === 'meaning' ? join(dir, 'plan.md') : join(wt, 'plans', 'p1', 'plan.md');
+    const plan = stage === 'meaning' ? join(dir, 'change.md') : join(wt, 'plans', 'p1', 'change.md');
     writeFileSync(plan, PLAN());
     let result = recordSubmit(c, {name: 'p1', kind: 'plan'});
     assert.equal(result.complete, false, `${stage}: committed scenario must not suffice`);
@@ -417,7 +424,7 @@ Searching finds notes by a word.
 `);
   writeItem(item, body);
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
-  const plan = join(dir, 'plan.md'), oldRow = '| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |';
+  const plan = join(dir, 'change.md'), oldRow = '| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |';
   const row = (req, scen) => `| alpha | ${req} | ${scen} | the owner sees it | proof |`;
   const withRows = rows => writeFileSync(plan, PLAN().replace(oldRow, rows.join('\n')).replace('Realizes: Notes can be searched', 'Realizes: Notes can be searched; Notes survive a restart'));
   const submit = () => recordSubmit(c, {name: 'p1', kind: 'plan'});
@@ -452,22 +459,19 @@ Searching finds notes by a word.
 
 test('a plan record on an open change branch without a plan file drafts the Meaning instead of reporting it approved', () => inRepo(repo => {
   seededIntent(repo);
-  const primary = ctx(repo);
-  start(primary, {action: 'planning', name: 'p1'});
-  const wt = openChange(primary, {name: 'p1', items: 'alpha', plan: PLAN('p1')}).worktree, c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
-  assert.equal(existsSync(plan), true, 'the opened change has its plan file');
-  rmSync(plan);
+  const wt = openPlanBranch(repo, {rel: 'README.md', text: 'open\n'}), c = ctx(wt);
+  start(c, {action: 'planning', name: 'p1'});
   // the branch reads as open and no plan file is there: the call drafts the plan's Meaning, and never says it is approved
   const r = recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
   assert.doesNotMatch(r.output, /The Meaning is approved/);
-  assert.equal(r.path, join(draftsIn(wt), 'plan.md'));
-  assert.equal(existsSync(join(draftsIn(wt), 'plan.md')), true, 'the Meaning is drafted in the worktree');
+  assert.equal(r.path, join(draftsIn(wt), 'change.md'));
+  assert.equal(existsSync(join(draftsIn(wt), 'change.md')), true, 'the Meaning is drafted in the worktree');
   assert.match(r.output, /The plan's Meaning is written here/);
 }));
 
 test('a plan record on an open change branch with its plan file says the Meaning is approved and gives the plan file path', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
+  const wt = openPlanBranch(repo, {rel: 'plans/p1/change.md', text: CHANGE_PLAN('p1', ['alpha'])}), c = ctx(wt), plan = join(wt, 'plans', 'p1', 'change.md');
   const r = recordNew(c, {name: 'p1', kind: 'plan'});
   assert.equal(r.path, plan);
   assert.match(r.output, /The Meaning is approved; write the tasks in this file/);
@@ -480,7 +484,7 @@ test('a plan with ratings that put it beyond the simple path is drafted and aske
   const dir = intentDir(repo);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
-  const text = read(join(dir, 'plan.md'));
+  const text = read(join(dir, 'change.md'));
   for (const h of ['Executive summary', 'Parts affected', 'Decisions', 'Not included', 'Research relied on']) assert.ok(text.includes(`\n## ${h}\n`), h);
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   for (const h of ['Executive summary', 'Parts affected', 'Decisions', 'Not included']) assert.match(r.output, new RegExp(`${h}: `), h);
@@ -507,7 +511,8 @@ const RATED_PLAN = () => PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: not
 const SIMPLE_PLAN = () => RATED_PLAN().replace(/## Executive summary\n\n- A sample\.\n\n/, '');
 
 test('raised simple plan: record submit relaxes the missing beyond-simple sections as checkPlanWritten does', () => inRepo(repo => {
-  const {wt} = planSimple(repo, {plan: SIMPLE_PLAN()});
+  seededIntent(repo);
+  const wt = openPlanBranch(repo, {text: SIMPLE_PLAN()});
   const c = ctx(wt);
   level(c, {name: 'p1', words: ['reach', 'high'], why: 'a new fact'});
   start(c, {action: 'planning', name: 'p1'});
@@ -526,11 +531,11 @@ test('record submit names Risk, Openness, Reach and Path gap rows with their tem
     .replace(/^Risk: .*$/m, '')
     .replace(/^Openness: low: one clear way$/m, 'Openness: low')
     .replace(/^Reach: low: one file$/m, 'Reach: tiny: reason\nPath: quick');
-  writeFileSync(join(dir, 'plan.md'), broken);
+  writeFileSync(join(dir, 'change.md'), broken);
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   assert.equal(r.complete, false);
   for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\n${L}: wrong: `), `${L} has its own row: ${r.output}`);
-  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\\n${L}: wrong: [^\\n]*\\n  instruction: rule \`ratings\``), `${L} carries its template instruction`);
+  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\\n${L}: wrong: [^\\n]*\\n  instruction: [Rr]ule \`ratings\``), `${L} carries its template instruction`);
   assert.match(r.output, /\nPath: wrong: [^\n]*is not "simple"/);
 }));
 
@@ -552,8 +557,9 @@ test('shared template instructions are emitted once across describe, newEntry, a
     assert.match(q.output, /shared:\n- Any section may be answered "not applicable: <why>"\./);
     recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody());
     recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
-    const planText = read(join(intentDir(repo), 'plan.md'));
-    assert.match(planText, /^# Plan: p1\n\n> Any section may be answered "not applicable: <why>"\./m);
+    const planText = read(join(intentDir(repo), 'change.md'));
+    assert.match(planText, /^# Intent\n[\s\S]*\n# Plan\n/m);
+    assert.match(planText, /^> Any section may be answered "not applicable: <why>"\./m);
   });
 });
 
@@ -601,15 +607,17 @@ test('pure record kinds: fileOf, kindOfFile and submitLine map each kind and dra
     ['plan-ledger.approval.md', 'plan-ledger.plan-review.md', 'research.question.md', 'governance-ledger.approval.md', 'plan-ledger.delivery-review.md']);
   assert.equal(fileOf('item', 'alpha'), 'item.alpha.md');
   assert.equal(fileOf('purpose', 'tags'), 'purpose.tags.md');
-  assert.equal(fileOf('plan'), 'plan.md');
+  assert.equal(fileOf('plan'), 'change.md');
   assert.deepEqual(kindOfFile('item.alpha.md'), {kind: 'item', id: 'alpha'});
   assert.deepEqual(kindOfFile('purpose.tags.md'), {kind: 'purpose', id: 'tags'});
+  assert.deepEqual(kindOfFile('change.md'), {kind: 'plan'});
   assert.deepEqual(kindOfFile('plan.md'), {kind: 'plan'});
   assert.deepEqual(kindOfFile('plan-ledger.plan-review.md'), {kind: 'plan-review'});
   assert.equal(kindOfFile('nope.md'), null);
   assert.equal(submitLine('p1', 'item.alpha.md'), 'govkit record submit p1 item --id alpha');
   assert.equal(submitLine('p1', 'plan-ledger.evidence.md'), 'govkit record submit p1 evidence');
   assert.equal(submitLine('p1', 'governance-ledger.approval.md'), 'govkit record submit p1 intent-approval');
+  assert.equal(submitLine('p1', 'change.md'), 'govkit record submit p1 plan');
   assert.equal(submitLine('p1', 'plan.md'), 'govkit record submit p1 plan');
   assert.equal(submitLine('p1', 'nope.md'), null);
   assert.match(bad('bad-kind', 'x').message, /^bad-kind \(retry-safe\): x/);
@@ -717,4 +725,49 @@ test('pure delivery short recheck validation keeps Proofs run and Mechanical che
   assert.ok(validateLedgerEntryWith(validate, empty, undefined).some(m => m.includes('section "## Proofs run" is empty')));
   const full = {...entry, header: [{key: 'kind', value: 'delivery-review'}, {key: 'reviewer', value: 'independent · m'}], body: '## Findings\nnone\n'};
   assert.deepEqual(validateLedgerEntryWith((e) => ['plain'], full, undefined), ['plain']);
+});
+
+test('progressive change.md drafting populates # Intent and derives actions and capability metadata without a second manual record', () => inRepo(repo => {
+  const c = ctx(repo);
+  started(repo);
+  const dir = intentDir(repo);
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(dir, 'item.alpha.md'), itemBody());
+  const drafted = recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  const changePath = join(dir, 'change.md');
+  assert.equal(drafted.path, changePath);
+  const text = read(changePath);
+  assert.match(text, /^# Intent\nItems: alpha\n/m);
+  assert.match(text, /## Purpose\n[\s\S]*- notes: /);
+  assert.match(text, /## Ratings & models\n[\s\S]*Models: /);
+  assert.match(text, /## Capability deltas\n[\s\S]*- notes: add Notes can be searched/);
+  assert.match(text, /^# Plan\n/m);
+  assert.match(text, /^## Tasks\n/m);
+  const withAction = text
+    .replace('- none: none known at intent', '- push: push release tag, because owner asked')
+    .replace(/\n- none: <why>/, '\n- none: no actions in plan')
+    .replace('- `<path>`: <what changes> · used by: <what uses it>', '- `README.md`: update notes · used by: readers')
+    .replace('- Evidence read: <evidence read, or "none bears on this work", with reason>', '- Evidence read: none bears on this work, because small');
+  writeFileSync(changePath, withAction);
+  const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  assert.equal(r.complete, true, r.output);
+  const meta = startOf(dir).receipts?.['change.md']?.meta;
+  assert.deepEqual(meta?.capabilities, ['notes']);
+  assert.deepEqual(meta?.actions, ['push: push release tag, because owner asked']);
+  assert.equal(existsSync(join(dir, 'governance-ledger.approval.md')), true);
+}));
+
+test('completion prefill defaults Follow-ups raised to none only for simple plans', () => {
+  for (const [label, text, expectNone] of [
+    ['simple', CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: safe\nOpenness: low: clear\nReach: low: one file\nPath: simple: owner asked\n'), true],
+    ['beyond-simple', CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: high: broad\nOpenness: low: clear\nReach: low: one file\n'), false],
+  ]) inRepo(repo => {
+    seededIntent(repo);
+    const wt = openPlanBranch(repo, {rel: 'plans/p1/change.md', text}), c = ctx(wt);
+    const blank = newEntry(KIT, 'plan-ledger', 'completion', {plan: 'p1', action: 'completion', route: 'pending', date: '2026-12-14', session: 's1', base: 'abc'});
+    const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
+    const section = /## Follow-ups raised\n([\s\S]*?)(?=\n## |$)/.exec(draft)?.[1] ?? '';
+    if (expectNone) assert.match(section, /\bnone\b/, `${label}: simple completion defaults Follow-ups raised to none`);
+    else assert.doesNotMatch(section, /\bnone\b/, `${label}: non-simple completion does not default Follow-ups raised to none`);
+  });
 });

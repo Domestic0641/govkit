@@ -3,7 +3,7 @@
 import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
-import {rateStartingItems, git, ctx, intentDir, fill, checked, PLAN, openChange, route, toMeaning, built, seed, approveIntent} from './fixtures.mjs';
+import {rateStartingItems, git, ctx, intentDir, fill, checked, PLAN, openChange, route, toMeaning, built, seed, approveIntent, planPath} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -64,10 +64,10 @@ function buildSeededIntent(repo, o = {}) { seed(repo); approveIntent(repo, o); }
 export const seededIntent = (repo, o = {}) => built(repo, buildSeededIntent, o);
 
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
-export function buildOpenAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
+export function buildOpenAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), format, owner = 'the meaning, yes'} = {}) {
   start(ctx(repo), {action: 'planning', name});
   rateStartingItems(ctx(repo), name);
-  const wt = openChange(ctx(repo), {name, items: items.join(','), plan}).worktree;
+  const wt = openChange(ctx(repo), {name, items: items.join(','), plan, format}).worktree;
   checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;
 }
@@ -83,10 +83,10 @@ function buildDeliveredStage(repo, o = {}) { const wt = buildExecutedStage(repo,
 export const delivered = (repo, o = {}) => built(repo, buildDeliveredStage, o);
 // Simple work by the new way: the owner's yes to what is wanted makes its place, and its plan is recorded under that yes with no second ask
 // (or under the owner's words, when given). Returns the change's folder and the output of plan written.
-function buildPlanSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
+function buildPlanSimple(repo, {name = 'p1', plan, format, owner, seeded = false} = {}) {
   const wt = toMeaning(repo, {name, words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], seeded});
   start(ctx(wt), {action: 'planning', name}); draftPlan(ctx(wt), {name, items: 'alpha'});
-  writeFileSync(join(wt, '.govkit', 'drafts', `plan-${name}`, 'plan.md'), plan);
+  writeFileSync(planPath(draftsIn(wt, name), format), plan);
   const out = route(ctx(wt), {action: 'planning', name, route: 'plan written', ...(owner ? {owner} : {})}).output;
   return {wt, out};
 }

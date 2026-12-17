@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {parsePlan, intentShown, planShown, revisedShown, completionShown} from '../../govkit/bin/lib/plan.mjs';
 import {PLAN, ctx, fill, git, inRepo, read, route} from './fixtures.mjs';
 import {draftsIn, execute, passPlanReview, planSimple} from './flow.mjs';
 
@@ -72,3 +73,123 @@ for (const outcome of ['absent', 'partly done', 'blocked']) {
     assert.doesNotMatch(shown, /no further build is planned/i);
   }));
 }
+
+test('above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary', () => {
+  // Intent: Purpose, Definition of Done, Ratings & models, Not included; omits ordering when single-item.
+  const intentSingle = intentShown({
+    items: [{
+      id: 'item-a', title: 'Single item', capabilities: ['notes'], dependsOn: [],
+      purpose: 'notes: keep user notes across restarts.',
+      definitionOfDone: '- Running `list` after restart shows the note.',
+      notIncluded: '- Cloud sync.',
+      ratingsAndModels: 'Risk: low · Models: executor',
+    }],
+    ordering: '1. item-a (ready)',
+  });
+  assert.match(intentSingle, /\*\*Purpose\*\*\n\nnotes: keep user notes/);
+  assert.match(intentSingle, /\*\*Definition of Done\*\*/);
+  assert.match(intentSingle, /\*\*Ratings & models\*\*/);
+  assert.match(intentSingle, /\*\*Not included\*\*\n\n- Cloud sync\./);
+  assert.doesNotMatch(intentSingle, /### Ordering/, 'single-item intent omits ordering');
+
+  // Plan: keeps Executive summary, Not included, Execution exceptions, kit-text growth above the line;
+  // keeps Parts affected, What changes where, Tasks, Kit text proof sentence dumps, Research relied on below the line.
+  const planText = `# Plan: boundary-check
+
+Items: item-a
+Risk: low: isolated
+Openness: low: clear
+Reach: low: one file
+
+## Executive summary
+- Ship the feature.
+- Keep it small.
+
+## Simpler alternatives considered
+- Do nothing: leaves bug open.
+
+## Risks and assumptions
+- Assumes: file exists (checked: read)
+
+## Execution exceptions
+- task 1: medium.planner — wording judgment
+
+## Actions that need a yes
+- none: branch-only
+
+## Not included
+- Cloud sync.
+
+## Parts affected
+- \`src/app.mjs\`: core logic · used by: cli
+- Evidence read: none
+
+## What changes where
+| Part | Where | What changes |
+|---|---|---|
+| app | src/app.mjs | add handler |
+
+## Kit text proof
+| File | Change | Sentence | Place | Why |
+|---|---|---|---|---|
+| govkit/cards/a.md | add | Exact sentence dump. | card | rule |
+
+## Research relied on
+- #1 internal note.
+
+## Tasks
+
+### Tests
+- Unit test · regression · fast · task 1
+
+### Documentation
+- none, because internal.
+
+### 1. Implement
+Realizes: Executive summary
+Write: \`src/app.mjs\`
+Read: none
+Verify: command
+Actions: none
+- 1.1 \`src/app.mjs\`: add handler
+Proof: \`echo ok\` prints ok
+Where: a worker
+`;
+  const p = parsePlan(planText);
+  const shown = planShown(p, {sizes: {files: [{file: 'govkit/cards/a.md', wordsBefore: 10, wordsAfter: 13, wordsChange: 3}], kit: {wordsBefore: 10, wordsAfter: 13, wordsChange: 3}, removed: []}});
+  assert.match(shown, /Ship the feature/);
+  assert.match(shown, /### Not included\n\n- Cloud sync\./);
+  assert.match(shown, /### Execution exceptions\n\n- task 1: medium\.planner/);
+  assert.match(shown, /### What this does to the size of kit text/);
+  assert.doesNotMatch(shown, /Parts affected|src\/app\.mjs/);
+  assert.doesNotMatch(shown, /What changes where/);
+  assert.doesNotMatch(shown, /Exact sentence dump/);
+  assert.doesNotMatch(shown, /Research relied on|#1 internal note/);
+  assert.doesNotMatch(shown, /### 1\. Implement/);
+
+  // Revised: diff-only prints only changed bullet and omits unchanged bullet in the same section.
+  const revised = revisedShown(planText, planText.replace('- Ship the feature.', '- Ship the feature safely.'));
+  assert.match(revised, /- Ship the feature safely\./);
+  assert.doesNotMatch(revised, /- Keep it small\./, 'unchanged bullet in changed section is omitted');
+  assert.match(revised, /Unchanged protected sections:/);
+
+  // Completion: What the agent proved (real vs mocked) + numbered Human acceptance (owner-only, no proof-only rows) + change-raised follow-ups only.
+  const completion = completionShown({
+    diffSummary: '- Added handler.',
+    proved: '- Real run: `node --test tests/app.test.mjs` passed (no mocks).',
+    humanAcceptance: [
+      {scenario: 'User runs list', expected: 'sees saved note', confirmedBy: 'owner'},
+      {scenario: 'Internal parser check', expected: 'unit test passes', confirmedBy: 'proof'},
+    ],
+    followUpsRaised: [
+      {id: 'f-1', summary: 'Raised by this change'},
+      {id: 'f-2', summary: 'Unrelated backlog item', unrelated: true},
+    ],
+    whatAcceptanceDoes: '- Merges to main.',
+  });
+  assert.match(completion, /### What the agent proved\n\n- Real run:/);
+  assert.match(completion, /### Human acceptance\n\n1\. User runs list — sees saved note/);
+  assert.doesNotMatch(completion, /Internal parser check/, 'proof-only rows stay below the line');
+  assert.match(completion, /### Follow-ups raised\n\n- f-1 · Raised by this change/);
+  assert.doesNotMatch(completion, /Unrelated backlog item/, 'unrelated follow-ups stay below the line');
+});

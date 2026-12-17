@@ -341,3 +341,408 @@ Ratings (risk middle, openness middle, reach high) remain accurate.
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 8351dec4a
+summary: task 1: Build pure section-hashing core
+task: 1
+outcome: done
+worker: tasks-20261217145020 · openai-codex/gpt-6.1-terra
+
+## Done
+Implemented fence-aware section parsing, canonical SHA-256 hashes and hash differences in govkit/bin/lib/section-hash.mjs. Added regression tests in tests/govkit/section-hash.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/section-hash.test.mjs
+- Expected: passes with all section-hashing and grammar-rejection tests green.
+
+Observed: eight tests passed. Before implementation, the same command failed because the module did not exist.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 8351dec4a
+summary: task 2: build ref-aware change-artifact boundary owner
+task: 2
+outcome: done
+worker: tasks-20261217145127 · openai-codex/gpt-6.1-terra
+
+## Done
+Added the change path in govkit/bin/lib/paths.mjs; added ref-aware resolution, progressive assembly and projection helpers in govkit/bin/lib/change-artifact.mjs; added boundary tests in tests/govkit/change-artifact.test.mjs. The projection uses an allowlist of owner-facing plan headings and keeps unknown headings below the line.
+
+## Proof observed
+- Command: node --test tests/govkit/change-artifact.test.mjs tests/govkit/records.test.mjs
+- Expected: passes.
+
+First run failed because the new module did not exist; after implementation the command passed all 23 tests. Fence handling in the projection and malformed format detection are not separately tested.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The handoff did not enumerate every above-the-line heading; the projection uses the owner-facing headings from the existing plan template and excludes unknown headings.
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: task 3: Add dual-format support to shared test fixtures before consumer cutover
+task: 3
+outcome: done
+worker: tasks-20261217145359 · openai-codex/gpt-6.1-terra
+
+## Done
+Added progressive `change.md` fixture builders and format-aware helpers alongside legacy `plan.md` helpers in `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, and `tests/govkit/hand-shared.mjs`. (Consumers switch to `change.md` in Tasks 6–9 per the expand-and-contract plan.)
+
+## Proof observed
+- Command: node --test tests/govkit/records.test.mjs tests/govkit/check-route.test.mjs
+- Expected: passes with zero regressions on existing callers.
+
+Observed: 35 of 35 tests passed (0 failures, 11.7s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: Added progressive change.md template, stripped governance/plan approval essays, updated planning/completion cards, and enabled dual-template loading in render.mjs and records.mjs.
+task: 4
+outcome: done
+worker: tasks-20261217145552 · gemini-4-neon
+
+## Done
+- `govkit/records/change.md` (reader: planning, review, execution, and completion agents; point: defines the progressive `# Intent`, `# Plan`, and `# Delivery` record contract with `intent`, `meaning`, `tasks`, and `delivery` entry kinds, preserving `Realizes:`, `Write:`, `Read:`, `Verify:`, `Actions:`, `Proof:`, `Where:`, `Profile:`, at 5422 bytes < `govkit/records/plan.md` 5792 bytes).
+- `govkit/records/governance-ledger.md` (reader: planning agents and auditors; point: removed all five hand-written essays and duplicate manual `Actions that need a yes` and `What it serves` prompts while keeping metadata, owner words, `## Approved`, and `## Shown to the owner`).
+- `govkit/records/plan-ledger.md` (reader: planning and completion agents; point: removed `## Follow-ups read` from `approval` and added command-written `checked:`, `recorded:`, `## Approved`, `## Shown to the owner`, and `> (written by the command)` under `## Follow-ups raised` in `completion`).
+- `govkit/records/items.md` (reader: planning agents; point: added optional `## Priority` for mechanical Phase 1 ordering on lightweight queued items).
+- `govkit/cards/planning.md` (reader: planning sessions; point: updated `write-intent` to write `# Intent` in `change.md` or lightweight queued items without essay drafting).
+- `govkit/cards/completion.md` (reader: completion sessions; point: updated `accept` to use the hash-checked command-composed ask from `govkit route completion <name> "accepted" --check`).
+- `govkit/bin/lib/render.mjs` and `govkit/bin/lib/records.mjs`: updated `templateOf` to resolve logical record `plan` to `records/change.md` with `records/plan.md` fallback, exported `PLAN_ENTRY_KINDS` and added `intent`/`delivery` getters in `seedDuePlanSections`, and validated both `change.md` and `plan.md` in `templateConditionProblems` while both exist.
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/records.test.mjs
+- Expected: passes.
+
+Observed: 52/52 tests passed (0 failed); `wc -c govkit/records/change.md govkit/records/plan.md` reported 5422 vs 5792 bytes.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: task 5: Build pure owner-ask composer and extend plan.mjs/items.mjs for change.md and mechanical ordering
+task: 5
+outcome: done
+worker: tasks-20261217145921 · gemini-4-neon
+
+## Done
+- `govkit/bin/lib/ask-composer.mjs`: added pure (no-I/O) owner-ask composer exporting `intentShown`, `planShown`, `reviewedShown`, diff-only `composeRevisedShown`, `completionShown`, and shared ask helpers enforcing the above-the-line vs. below-the-line boundary (keeping `kit-text` R3 growth summary, `Not included`, `Execution exceptions`, `What the agent proved`, numbered owner-only `Human acceptance`, and change-raised `Follow-ups raised` above the line; keeping `Parts affected`, `What changes where`, `Tasks`, test/doc tables, `proof`-only rows, `Kit text proof` sentence dumps, `Research relied on`, and unrelated follow-ups below the line).
+- `govkit/bin/lib/plan.mjs`: extended `parsePlan` to parse progressive `change.md` (`# Intent`, `# Plan`, `## Execution exceptions`, `# Delivery`, preserving task `Verify:`, `Where:`, and `Profile:`) alongside legacy `plan.md`; extended `parseItem` to parse optional `## Priority`; updated `orderOf` with priority-aware topological ordering and deterministic ID tie-break; delegated ask composition and `revisedShown` to `ask-composer.mjs`.
+- `govkit/bin/lib/items.mjs`: added `composePhaseOneOrdering` to compose Phase 1 ordering and next-item recommendation mechanically from `Depends on`, item states, and optional `Priority:` with deterministic ID tie-break.
+- `tests/govkit/plan.test.mjs`: added tests for progressive `change.md` parsing, `## Execution exceptions`, `## Priority`, and mechanical priority+dependency ordering; updated existing template/boundary assertions for `Priority`, `change.md`, and below-the-line `What changes where`.
+- `tests/govkit/reviewed-approval-form.test.mjs`: added tests verifying above-the-line vs. below-the-line ask output for intent, plan, diff-only revised, and completion stops.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs
+- Expected: passes.
+- Observed: 217 passed, 0 failed (exit code 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: 8351dec4a
+summary: task 6: Switch active drafts to change.md, derive approval metadata, and route inputs through change-artifact.mjs
+task: 6
+outcome: done
+worker: tasks-20261217150459 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/record-core.mjs`: mapped `fileOf('plan')` to `change.md` and accepted both `change.md` and `plan.md` in `kindOfFile` as `{kind: 'plan'}`.
+- `govkit/bin/lib/place-state.mjs`: updated `readyToPlan` and `draftPlanRun` to draft active changes into `.govkit/drafts/plan-<name>/change.md`, populating `# Intent` from starting items and ratings/models while unlocking `# Plan` and `## Tasks` in Phase 2.
+- `govkit/bin/lib/record-cmd.mjs`: updated `recordNew`, `recordShow`, `recordSubmit`, `startRecords`, `newAll`, `showAll`, `draftFiles`, `analysePlan`, `prefill`, and `receive` to handle progressive `change.md` drafts alongside legacy `plan.md`; dropped the governance-ledger `Actions that need a yes` essay special case; derived `actions` and `capabilities` from `# Intent` as command metadata in `receive`; and stopped defaulting `## Follow-ups raised` to `none` in `completion` prefill for non-simple plans.
+- `govkit/bin/lib/inputs.mjs`: added `planArtifact` using `resolveArtifactAt` from `change-artifact.mjs` and routed `planText`, `deliveredIds`, `openPlans`, `templatePlaceholders`, and `inputsBlock` through it so both `change.md` and legacy `plan.md` resolve cleanly.
+- `tests/govkit/record.test.mjs` and `tests/govkit/start-inputs.test.mjs`: updated tests for `change.md` drafting/submission and dropped governance-ledger essay sections, and added tests for progressive `change.md` `# Intent` metadata derivation, `completion` `Follow-ups raised` prefill, and ref-aware start inputs.
+
+## Proof observed
+- Command: node --test tests/govkit/record.test.mjs tests/govkit/start-inputs.test.mjs
+- Expected: passes.
+
+Observed: `node --test tests/govkit/record.test.mjs tests/govkit/start-inputs.test.mjs` ran after the final edit and passed (49 tests, 49 passed, 0 failed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: task 8: wire structured execution-exception binding and committed single-hand exception evidence
+task: 8
+outcome: done
+worker: tasks-20261217153558 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/hand-core.mjs`: routed `Tasks` block extraction (`blocksOf`, `taskBlockOf`) through `isChangeFormat` (`change-artifact.mjs`) and `parseChangeSections` (`section-hash.mjs`) so `# Delivery` never bleeds into task pins, and added pure `validateExceptionLaunch` checking `{task, taskHash, provider, model, effort, ownerWords, approvalCommit}` against build-authorizing `approval` entries and `plan.exceptions` hash while rejecting prose-only matches, planning-only (`what is wanted`) approvals, `findings`/review entries, wrong scope, and single-hand replay.
+- `govkit/bin/lib/hand.mjs`: replaced loose substring/regex matching in `approvalCoversLaunch` with `validateExceptionLaunch`, committed single-hand `--owner` exceptions as `owner-answer` entries in `plan-ledger.md` (binding owner words, hand ID, task, and resolved `{provider, model, effort}` before pinning `HEAD` and `assignment.commit`), and switched plan reads to `resolveArtifactAt` (`change-artifact.mjs`).
+- `govkit/bin/lib/loop.mjs`: switched committed plan reads in `executionPolicy` to `resolveArtifactAt` (`change-artifact.mjs`) while preserving retry bounds and hand ceiling checks.
+- `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: added unit tests for `validateExceptionLaunch` and `# Delivery` non-interference, updated `launch.test.mjs` ceiling-enforcement test for `change.md`, single-hand ledger commits, and prose/replay rejection, and updated `hand-packets.test.mjs` to write `change.md`.
+
+## Proof observed
+- Command: node --test tests/govkit/execution-exceptions.test.mjs tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes.
+
+Observed: 225 tests passed, 0 failed in 60056ms.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: task 9: wired # Delivery-safe freshness, hash-checked completion, and remaining change-artifact readers
+task: 9
+outcome: done
+worker: tasks-20261217154508 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/deliver.mjs`: switched plan reads to `change-artifact.mjs`, added `sameReviewBaseArtifact` comparing `intent` + `plan.meaning` + `plan.tasks` section hashes so `# Delivery` edits do not invalidate `reviewBase`, and made `filesSince` tolerate 2-argument calls.
+- `govkit/bin/lib/complete-core.mjs`, `govkit/bin/lib/complete.mjs`: preserved separation of `owner`-confirmed observations vs. `proof`-confirmed rows, stripped `[to: ...]` annotations from `authority`, built structured `# Delivery` and `completionShown` acceptance-ask inputs, switched plan reads and `done in place` to `change-artifact.mjs` (`change.md`), and recorded `checked:`, `recorded:`, `## Approved`, `## Shown to the owner`, and command-filled `## Follow-ups raised` on completion entries.
+- `govkit/bin/lib/level.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/install.mjs`: switched draft/open/ref plan reads to ref-aware `change-artifact.mjs`.
+- `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit-slow/deliver.test.mjs`: updated `buildReviewFirstRevised` and `done in place` for `change.md` and added tests for `# Delivery`-safe `reviewBase`, progressive `change.md` completion (`accepted --check`, changed-`# Delivery` refusal, unchanged acceptance, command-filled `Follow-ups raised`), and progressive simple completion.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: passes.
+
+Observed: 86 tests run, 86 passed, 0 failed (exit 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: task 7: Wire independent section-hash approval checks, full checked inputs, continuing authority, and # Delivery persistence
+task: 7
+outcome: done
+worker: tasks-20261217153214 · gemini-4-hydrogen
+
+## Done
+Implemented independent section-hash approval checks (`intent`, `plan.meaning`, `plan.exceptions`, `plan.tasks`, `delivery`), full checked input validation (metadata, sibling/purpose drafts, ordering, ratings, reviewed commit, item texts), continuing authority across task additions/edits, `# Delivery` pre-check persistence, and essay-free routing across `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan-state.mjs`, and `govkit/bin/lib/action.mjs`, with tests in `tests/govkit/check-route.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, and `tests/govkit-slow/open.test.mjs`. Re-verified after Task 9 updated `complete.mjs` and `level.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/open.test.mjs
+- Expected: passes.
+
+Observed: 144 of 144 tests passed (0 failures, 57.5s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: single-change-artifact
+action: execute
+route: findings
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: 8351dec4a
+summary: Retired records/plan.md, updated guides, exact limits, and tests; boundary test caught 37 direct plan.md/planFile( references in 9 out-of-unit production modules.
+task: 10
+outcome: partly done
+worker: tasks-20261217155840 · gemini-4-neon
+
+## Done
+- Deleted `govkit/records/plan.md`.
+- Updated `govkit/records/README.md` (reader: kit contributors and record loaders; point: maps logical record `plan` to `change.md` with entry kinds `intent, meaning, tasks, delivery`).
+- Updated `govkit/docs/what-every-record-asks.md` (reader: kit users and operators; point: replaced broken `plan.md` links and record tables with `change.md` sections, `Verify:`, essay-free approvals, and completion fields).
+- Updated `govkit/docs/action-command.md` (reader: kit users and operators; point: updated active-change draft/route/fingerprint/completion-ask instructions for `plans/<name>/change.md`, independent SHA-256 section hashing, and command-composed acceptance asks).
+- Ran `node govkit/bin/text-limits.mjs --lower` and updated `govkit/text-limits.txt` and `govkit/start-limits.txt` to exact measured UTF-8 byte sizes (removed `file records/plan.md`, added `file records/change.md 5422`, aligned raised/lowered entries).
+- Added `tests/govkit/change-artifact-boundary.test.mjs` scanning `govkit/bin/` for direct `plan.md` or `planFile(` references outside `change-artifact.mjs`, `paths.mjs`, `record-core.mjs`, `render.mjs`, and `text-size.mjs`.
+- Updated `tests/govkit/framework.test.mjs` (`framework.test.mjs:63`) to test `records/change.md` instead of the deleted `records/plan.md`.
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs && node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with 0 boundary violations and exact limits.
+- Observed: `node govkit/bin/text-limits.mjs` exited 0 with exact limits; `framework.test.mjs`, `render.test.mjs`, and `text-limits.test.mjs` all passed; `change-artifact-boundary.test.mjs` failed (exit 1) with 37 boundary violations across 9 production modules outside Task 10's Write scope — not verified (blocked on out-of-unit production modules).
+
+## Differs from the task
+- `tests/govkit/render.test.mjs` and `tests/govkit/text-limits.test.mjs` needed no edits: `render.test.mjs` already passes against `render.mjs` (`templateOf` still reports `records/plan.md` for missing logical `plan` entries) and `text-limits.test.mjs` passes with the updated `text-limits.txt` and `start-limits.txt`.
+- Task 10's Proof could not exit 0 because 9 production modules outside Task 10's `Write:` list still contain direct `plan.md` / `planFile(` references; reported as an open finding for the planner.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] 37 direct `plan.md` / `planFile(` references remain in 9 production modules outside the allowed boundary (`action-core.mjs`, `action.mjs`, `hand.mjs`, `level.mjs`, `models.mjs`, `place-state.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `records.mjs`), causing `tests/govkit/change-artifact-boundary.test.mjs` to fail · evidence: `node --test tests/govkit/change-artifact-boundary.test.mjs` output · touches: tasks

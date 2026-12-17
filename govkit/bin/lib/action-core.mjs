@@ -46,7 +46,7 @@ export function freshPlanDecision({action = 'plan-review', es = null, yes = true
 const LEDGERS = ['governance-ledger', 'research', 'follow-ups', 'plan-ledger'];
 
 // `intent approved` and `intent approved and planning` share one check.
-const CHECKED_ROUTES = ['intent approved', 'intent approved and planning', 'plan written', 'accepted'];
+const CHECKED_ROUTES = ['intent approved', 'intent approved and planning', 'plan written', 'plan approved', 'accepted'];
 // The header lines of an entry that the route writes, which a check does not compare (docs/action-command.md, "What `route` checks").
 const ROUTE_LINES = /^(authority|date|route|checked|approved|recorded):/;
 export const withoutRouteLines = text => String(text).split(SEP).map(piece => {
@@ -313,15 +313,50 @@ export function correctedTo({tasks = [], delivered = [], reopened = 0}) {
   const done = new Set(delivered), todo = tasks.filter(x => !done.has(x.n));
   return {to: reopened || !(tasks.length && todo.length === 0) ? 'execute' : 'delivery-review', todo};
 }
-// The check gate of an owner-decided route: plain fingerprints compared with the stored check.
-export function changedDraftKeys({drafts = {}, was = null}) {
-  return [...new Set([...Object.keys(drafts ?? {}), ...Object.keys(was?.drafts ?? {})])].filter(k => (drafts ?? {})[k] !== was?.drafts?.[k]);
+// The check gate of an owner-decided route: section digests and checked inputs compared with the stored check.
+export const SECTION_LABELS = {
+  intent: '# Intent',
+  'plan.meaning': '# Plan',
+  'plan.exceptions': '## Execution exceptions',
+  'plan.tasks': '## Tasks',
+  delivery: '# Delivery',
+};
+export function flatSections(sections) {
+  if (!sections) return {};
+  if (sections.plan && typeof sections.plan === 'object') {
+    return {
+      ...(sections.intent !== undefined ? {intent: sections.intent} : {}),
+      ...(sections.plan.meaning !== undefined ? {'plan.meaning': sections.plan.meaning} : {}),
+      ...(sections.plan.exceptions !== undefined ? {'plan.exceptions': sections.plan.exceptions} : {}),
+      ...(sections.plan.tasks !== undefined ? {'plan.tasks': sections.plan.tasks} : {}),
+      ...(sections.delivery !== undefined ? {delivery: sections.delivery} : {}),
+    };
+  }
+  return {...sections};
 }
-export function routeCheckGate({action, name, t, stopped = false, byItem = false, drafts = null, was = null}) {
+export function checkedSectionsFor(sections, keys = []) {
+  const flat = flatSections(sections);
+  return Object.fromEntries(keys.filter(k => flat[k] !== undefined).map(k => [k, flat[k]]));
+}
+export function changedDraftKeys({drafts = {}, sections = null, inputs = null, was = null} = {}) {
+  const changed = [];
+  if (was?.sections || sections) {
+    const nowSec = flatSections(sections), wasSec = flatSections(was?.sections);
+    const keys = was?.sections ? Object.keys(wasSec) : Object.keys(nowSec);
+    for (const k of keys) if (nowSec[k] !== wasSec[k]) changed.push(SECTION_LABELS[k] ?? k);
+  }
+  const nowDrafts = inputs ? {...(drafts ?? {}), ...inputs} : (drafts ?? {});
+  const wasDrafts = was?.inputs ? {...(was?.drafts ?? {}), ...was.inputs} : (was?.drafts ?? {});
+  for (const k of new Set([...Object.keys(nowDrafts), ...Object.keys(wasDrafts)])) {
+    if (nowDrafts[k] !== wasDrafts[k]) changed.push(k);
+  }
+  return changed;
+}
+export function routeCheckGate({action, name, t, stopped = false, byItem = false, drafts = null, sections = null, inputs = null, was = null}) {
   if (!CHECKED_ROUTES.includes(name) || !stopped || byItem) return;
   if (!was || was.group !== checkGroup(name))
     throw refuse('no-check', 'stop', `no check was run for ${name}; run govkit route ${action} ${t.name} "${name}" --check, show the owner what it checked, and ask again.`);
-  const changed = changedDraftKeys({drafts, was});
+  const changed = changedDraftKeys({drafts, sections, inputs, was});
   if (changed.length)
     throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route ${action} ${t.name} "${name}" --check, and show the owner the changed text.`);
 }
@@ -365,7 +400,7 @@ export function planWrittenBasics({t, text = '', plan = null, placeholders = [],
   if (text === '') throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
   // Under --check, the template's own task (its title still a placeholder) is "tasks not yet written", not a task to check.
   const p = partly ? {...plan, tasks: plan.tasks.filter(x => !(x.n === null && placeholderIn(x.title, placeholders)))} : plan;
-  if (p.name !== t.name) throw refuse('plan-invalid', 'retry-safe', `the plan's title names "${p.name}", not ${t.name}.`);
+  if (p.name !== t.name && !(p.format === 'change' && p.name === '')) throw refuse('plan-invalid', 'retry-safe', `the plan's title names "${p.name}", not ${t.name}.`);
   const key = l => [...l].sort().join(', ');
   if (key(p.items) !== key(expected)) throw refuse('plan-invalid', 'retry-safe', `the plan's items are ${p.items.join(', ') || 'none'}; the change was opened for ${expected.join(', ') || 'none'}. A plan keeps the items it was opened for.`);
   return {plan: p};
@@ -408,10 +443,11 @@ export function openPlanDraft({t, plan = '', wanted = [], planExists = true}) {
   if (key(parsedPlan.items) !== key(wanted)) throw refuse('bad-items', 'retry-safe', `the plan draft is for the items ${parsedPlan.items.join(', ') || 'none'}, not ${wanted.join(', ')}.`, NOTHING_WRITTEN);
   return parsedPlan;
 }
-export function openCheckGate({t, itemYes = false, reviewFirst = false, startedCheck = null, changed = []}) {
+export function openCheckGate({t, itemYes = false, reviewFirst = false, startedCheck = null, changed = [], drafts = null, sections = null, inputs = null}) {
   if (itemYes || reviewFirst) return;
   if (!startedCheck || startedCheck.group !== 'plan written') throw refuse('no-check', 'stop', `no check was run on the plan draft; run govkit route planning ${t.name} "plan written" --check, show the owner what it checked, and ask again.`, NOTHING_WRITTEN);
-  if (changed.length) throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route planning ${t.name} "plan written" --check, and show the owner the changed text.`, NOTHING_WRITTEN);
+  const drift = changed.length ? changed : (drafts || sections || inputs ? changedDraftKeys({drafts, sections, inputs, was: startedCheck}) : []);
+  if (drift.length) throw refuse('changed-since-check', 'stop', `${drift.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route planning ${t.name} "plan written" --check, and show the owner the changed text.`, NOTHING_WRITTEN);
 }
 // The draft-plan refusals over plain existence and ratings facts.
 export function draftPlanRefusal({t, path, exists = false, stage, rated = false}) {

@@ -12,6 +12,7 @@ import {findingsOf as coreFindingsOf} from './finding-core.mjs';
 import {sumTests, totalsLine, pickBaseline, costAgainst, costLines, recommendMove, moveLine, permissionOf} from './test-times.mjs';
 
 export const collapseWords = w => String(w ?? '').replace(/\s+/g, ' ').trim();
+export const stripOwnerAnnotation = w => collapseWords(w).replace(/\s*\[to:[^\]]*\]/gi, '').trim();
 export const firstLine = e => String(e?.message ?? e).split('\n')[0];
 export const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
 
@@ -150,7 +151,50 @@ export function ratingLinesFrom(now, then) {
 const yesEntry = ledger => ledger.filter(e => hv(e, 'kind') === 'approval' && hv(e, 'authority')).at(-1) ?? null;
 export const yesOf = ledger => { const e = yesEntry(ledger); return e ? hv(e, 'authority') : ''; };
 export const yesWhere = ledger => { const e = yesEntry(ledger); return e && hv(e, 'approved') === ITEM_YES ? 'to what is wanted' : 'given at the plan'; };
-export const section = (raw, head, body) => raw.replace(new RegExp(`(^## ${head}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, h) => `${h}${body}\n`);
+export const section = (raw, head, body) => raw.replace(new RegExp(`(^## ${head}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, h) => `${h}${String(body ?? '').replace(/\n+$/, '')}\n`);
+export function setHeaderLine(raw, key, value) {
+  const re = new RegExp(`^(${key}:)[ \\t]*.*$`, 'm');
+  if (re.test(raw)) return raw.replace(re, `$1 ${value}`);
+  const i = raw.indexOf('\n\n');
+  return i < 0 ? `${raw}\n${key}: ${value}` : `${raw.slice(0, i)}\n${key}: ${value}${raw.slice(i)}`;
+}
+export const followUpsRaisedBody = (raised = []) => raised.length
+  ? raised.map(f => `- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`).join('\n')
+  : 'none';
+export function deliverySpec({plan, rows = [], diffFiles = [], evidence = [], deliveryCheck = null, followUps = [], branch = '', def = '', sizes = null} = {}) {
+  const d = plan?.delivery ?? null;
+  const ownerRows = rows.filter(r => !r.by || r.by === 'owner');
+  const proofRows = rows.filter(r => r.by === 'proof');
+  const diffSummary = String(d?.diffSummary || (diffFiles.length ? diffFiles.map(f => `- \`${f}\``).join('\n') : '- none')).trim();
+  const provedLines = [
+    ...evidence.map(e => `- task ${hv(e, 'task')}: ${hv(e, 'outcome') || 'done'}${hv(e, 'summary') ? ` — ${hv(e, 'summary')}` : ''}`),
+    ...(deliveryCheck?.state ? [`- delivery check: ${deliveryCheck.state}`] : []),
+    ...proofRows.map(r => `- proof-confirmed: ${r.key} — ${confirmRowText(r)}`),
+  ];
+  const proved = String(d?.proved || (provedLines.length ? provedLines.join('\n') : '- none')).trim();
+  const humanAcceptance = d?.humanAcceptance
+    ? String(d.humanAcceptance).trim()
+    : ownerRows.map(r => ({confirmedBy: 'owner', text: `${r.key}: ${confirmRowText(r)}`}));
+  const followUpsRaised = followUps.map(f => ({id: f.id, status: f.status, for: f.for, summary: f.summary, unrelated: Boolean(f.unrelated)}));
+  const whatAcceptanceDoes = String(d?.whatAcceptanceDoes || `- Merge ${branch} into ${def}, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.`).trim();
+  return {diffSummary, proved, humanAcceptance, followUpsRaised, whatAcceptanceDoes, ...(sizes ? {sizes} : {})};
+}
+export function formatDeliveryMarkdown(spec = {}) {
+  const human = Array.isArray(spec.humanAcceptance)
+    ? (spec.humanAcceptance.length ? spec.humanAcceptance.map((r, i) => `${i + 1}. ${typeof r === 'string' ? r : r.text}`) : ['1. none'])
+    : [String(spec.humanAcceptance || '1. none').trim()];
+  const raised = Array.isArray(spec.followUpsRaised)
+    ? (spec.followUpsRaised.length ? spec.followUpsRaised.map(f => `- ${f.id} (${f.status}): ${f.summary}`) : ['- none'])
+    : [String(spec.followUpsRaised || '- none').trim()];
+  return [
+    '# Delivery', '',
+    '## Diff summary', String(spec.diffSummary || '- none').trim(), '',
+    '## What the agent proved', String(spec.proved || '- none').trim(), '',
+    '## Human acceptance', ...human, '',
+    '## Follow-ups raised', ...raised, '',
+    '## What acceptance does', String(spec.whatAcceptanceDoes || '- none').trim(),
+  ].join('\n') + '\n';
+}
 // What the owner is told when simple work is merged: what was done, what the check found, the ratings and any raise (the cost and the requirement text are added after the merge).
 export function simpleReport(ledger, {ratings, check, offered, yes}) {
   const where = yesWhere(ledger);
@@ -209,6 +253,17 @@ export function completionEntry(raw, name) {
   const e = parseLedger(raw).entries[0], outcome = hv(e, 'outcome');
   if (outcome && ['accepted', 'not accepted'].includes(outcome) && outcome !== name && ['accepted', 'not accepted'].includes(name))
     throw refuse('draft-invalid', 'retry-safe', `plan-ledger.completion.md: its outcome is "${outcome}" but this call takes "${name}".`);
+  const auth = hv(e, 'authority'), cleanAuth = stripOwnerAnnotation(auth);
+  if (auth && cleanAuth !== auth) raw = setHeaderLine(raw, 'authority', cleanAuth);
+  const isEmptyOrNote = head => {
+    const m = new RegExp(`^## ${head}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(raw);
+    if (!m) return false;
+    return !m[1].split('\n').some(l => l.trim() && !/^>/.test(l.trim()));
+  };
+  const placeholder = name === 'accepted' ? 'Written by the command when the merge is built.' : 'none: not accepted.';
+  if (isEmptyOrNote('Approved')) raw = section(raw, 'Approved', placeholder);
+  if (isEmptyOrNote('Shown to the owner')) raw = section(raw, 'Shown to the owner', placeholder);
+  if (isEmptyOrNote('Follow-ups raised')) raw = section(raw, 'Follow-ups raised', name === 'accepted' ? placeholder : 'none');
   return setIntegrated(raw, name === 'accepted' ? 'Written by the command when the merge is built.' : 'none: not integrated.');
 }
 

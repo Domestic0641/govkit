@@ -23,6 +23,9 @@
 ## Depends on
 > "none", or `- <id>: <reason>` for each item that must be delivered first.
 
+## Priority
+> Optional. Owner priority or ordering note for Phase 1 recommendation.
+
 ## Capability: <name>
 > One section per touched capability; omit unused groups below. If no
 > requirement changes, write only `No requirement changes: <why>`.

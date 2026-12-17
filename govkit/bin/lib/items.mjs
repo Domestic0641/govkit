@@ -8,7 +8,7 @@ import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {branchTip, inCommand, readAt, ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
-import {checkItem, checkItems, itemNotes, placeholderIn, scenarioLines, dropInstructionLines} from './plan.mjs';
+import {checkItem, checkItems, itemNotes, itemStates, orderOf, placeholderIn, scenarioLines, dropInstructionLines} from './plan.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf, whatItIs} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, collapse, shortOf, firstLine} from './target.mjs';
@@ -158,6 +158,29 @@ export function commitText(text, {route, owner, base, session}) {
   if (at('kind') === 'purpose' && !at('summary')) raw = setFoot(raw, 'summary', collapse(whatItIs(raw)));
   if (at('kind') === 'item' && !at('summary')) raw = setFoot(raw, 'summary', collapse(/^# (.+)$/m.exec(raw)?.[1] ?? ''));
   return raw.endsWith('\n') ? raw : raw + '\n';
+}
+
+// Mechanical Phase 1 ordering and next-item recommendation from Depends on, item states, and optional Priority (deterministic ID tie-break).
+export function composePhaseOneOrdering(items = {}, {delivered = [], inProgress = {}} = {}) {
+  const orderedIds = orderOf(items, delivered);
+  const states = itemStates(items, delivered, inProgress);
+  const entries = orderedIds.map((id, i) => ({
+    position: i + 1,
+    id,
+    title: items[id]?.title ?? id,
+    state: states[id],
+    priority: items[id]?.priority ?? '',
+    dependsOn: items[id]?.dependsOn ?? [],
+  }));
+  const nextEntry = entries.find(e => e.state === 'ready') ?? null;
+  const next = nextEntry ? nextEntry.id : null;
+  const recommendation = nextEntry
+    ? `Start with ${nextEntry.id}${nextEntry.priority ? ` (priority: ${nextEntry.priority})` : ''}`
+    : 'No ready item to start';
+  const lines = entries.length > 1
+    ? entries.map(e => `${e.position}. ${e.id} (${e.state}${e.priority ? `, priority: ${e.priority}` : ''})`)
+    : [];
+  return {order: orderedIds, entries, next, recommendation, text: lines.join('\n')};
 }
 
 // ---- govkit items, item show, item drop

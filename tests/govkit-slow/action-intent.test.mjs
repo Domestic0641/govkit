@@ -27,7 +27,8 @@ import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follo
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
 import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route, rateStartingItems, built} from '../govkit/fixtures.mjs';
 import {seededIntent, openAndPlan, passPlanReview, execute, draftsIn, add} from '../govkit/flow.mjs';
-import {PLAN} from '../govkit/fixtures.mjs';
+import {PLAN, CHANGE_PLAN as RAW_CHANGE_PLAN, planPath} from '../govkit/fixtures.mjs';
+const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`);
 import {plan, take, draftItem, records, config, findingsOnDelivery, started} from '../govkit/action-shared.mjs';
 import {fake} from '../govkit/hand-shared.mjs';
 import {mkdirSync as mkdirP} from 'node:fs';
@@ -754,7 +755,7 @@ test('work done in place: a yes recorded on the holding route keeps the mark and
   assert.match(out, /^next: the route done in place for plan p1/m);
   const st = startOf(join(wt, '.govkit', 'drafts', 'plan-p1'));
   assert.deepEqual(st.inPlace, {check: 'the read-me shows the line'}); assert.equal(st.itemYes.words, 'yes, fix it now');
-  assert.equal(existsSync(join(wt, 'plans', 'p1', 'plan.md')), false, 'no plan is written');
+  assert.equal(existsSync(join(wt, 'plans', 'p1', 'change.md')), false, 'no plan is written');
   assert.match(next(ctx(wt), {name: 'p1'}).output, /It is done in place: [^\n]*govkit route planning p1 "done in place"\./);
 }));
 test('work done in place: govkit open with the owner\'s words, for an item already wanted, keeps the mark and names the edit and its closing route', () => inRepo(repo => {
@@ -933,7 +934,7 @@ const OLDPLAN = () => NEWPLAN().replace(/### 1\. Add search[\s\S]*$/, OLDTASK);
 const NO_WRITE_ROUTES = {
   simple: repo => { const wt = toMeaning(repo, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
     start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-    writeFileSync(join(wt, '.govkit', 'drafts', 'plan-p1', 'plan.md'), NEWPLAN({write: null, ratings: ['low', 'low', 'low']}));
+    writeFileSync(planPath(join(wt, '.govkit', 'drafts', 'plan-p1')), NEWPLAN({write: null, ratings: ['low', 'low', 'low']}));
     return () => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}); },
   'meaning-first': repo => { seededIntent(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
     const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN({write: null})}).worktree;
@@ -1011,7 +1012,7 @@ const ROUTE_PLAN = (o = {}) => NEWPLAN().replace(/### 1\. Add search[\s\S]*$/, R
 // A fresh planning start with a plan written into its draft, for the receipt and the route to read.
 const drafted = (repo, plan) => { const c = ctx(repo), dir = intentDir(repo);
   start(c, {action: 'planning', name: 'p1'}); rateStartingItems(c, 'p1'); draftPlan(c, {name: 'p1', items: 'alpha'});
-  writeFileSync(join(dir, 'plan.md'), plan); return c; };
+  writeFileSync(planPath(dir), plan); return c; };
 
 // ---- atomic Read reporting (plan atomic-task-slicing, task 2.6; plan delivery-check-coordination, task 12): naming a file for
 // reading is not granting a write. The changed-files report credits the file the task's Write list owns, and the delivery check's
@@ -1075,6 +1076,40 @@ test('pure: draftPlanRefusal refuses an existing draft and an unrated intent, an
   assert.doesNotThrow(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: false, stage: 'intent', rated: true}));
   assert.doesNotThrow(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: false, stage: 'meaning', rated: false}));
 });
+
+test('change.md open/withdraw, essay-free approvals, and unchanged Meaning proceeding after task additions', () => inRepo(repo => {
+  seed(repo);
+  approveIntent(repo);
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'});
+  rateStartingItems(c, 'p1');
+  draftPlan(c, {name: 'p1', items: 'alpha'});
+  const dir = intentDir(repo);
+  const meaningOnly = CHANGE_PLAN().replace(/## Tasks[\s\S]*/, '## Tasks\n');
+  writeFileSync(join(dir, 'change.md'), meaningOnly);
+  route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  const opened = open(c, {name: 'p1', items: 'alpha', approved: 'yes [to: should be stripped]'});
+  const wt = opened.worktree;
+  assert.ok(existsSync(join(wt, 'plans/p1/change.md')), 'change.md moved to plans/p1/change.md on open');
+  assert.ok(!existsSync(join(dir, 'change.md')), 'draft change.md removed from intent drafts');
+  // Add tasks after ask-first Meaning approval: Meaning remains valid and plan written proceeds without re-asking
+  writeFileSync(join(wt, 'plans/p1/change.md'), CHANGE_PLAN());
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
+  const approval = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.find(e => /^kind: approval$/m.test(e.raw));
+  assert.ok(approval, 'approval entry recorded');
+  assert.equal(approval.header.find(h => h.key === 'authority')?.value, 'yes', 'no [to: ...] annotation in authority');
+  assert.match(approval.body, /## Approved\nartifact: plans\/p1\/change\.md\nintent: sha256:[0-9a-f]{64}\nplan\.meaning: sha256:[0-9a-f]{64}\nplan\.exceptions: sha256:[0-9a-f]{64}\n/);
+  assert.match(approval.body, /## Shown to the owner\n### How it will be built/);
+  // Withdraw a draft change.md at meaning stage deletes change.md and its branch
+  inRepo(repo2 => {
+    const wt2 = toMeaning(repo2, {name: 'p2'});
+    draftPlan(ctx(wt2), {name: 'p2', items: 'alpha'});
+    assert.ok(existsSync(join(wt2, '.govkit/drafts/plan-p2/change.md')));
+    route(ctx(wt2), {action: 'planning', name: 'p2', route: 'withdrawn', owner: 'drop it'});
+    assert.ok(!existsSync(join(wt2, '.govkit/drafts/plan-p2/change.md')), 'change.md deleted on withdrawal');
+    assert.equal(git(repo2, 'branch', '--list', 'change/p2').trim(), '', 'branch deleted on withdrawal');
+  });
+}));
 
 test('pure: freshPlanDecision chooses a fresh or in-context plan review from plain ledger entries and re-check facts', () => {
   assert.deepEqual([freshPlanDecision({es: [entry6({kind: 'evidence'})], yes: true}).why, freshPlanDecision({es: [entry6({kind: 'evidence'})], yes: true}).fresh], ['first', true]);

@@ -3,13 +3,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {renderInputs, capabilitiesFromRequest} from '../../govkit/bin/lib/start-inputs.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS} from '../../govkit/bin/lib/inputs.mjs';
+import {splitInputs, changedInputs, NAMED_INPUTS, deliveredIds, openPlans, planText, inputsBlock} from '../../govkit/bin/lib/inputs.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {inRepo, foot, itemRecord, seed, ctx, approveIntent, rateStartingItems} from './fixtures.mjs';
+import {inRepo, foot, itemRecord, seed, ctx, approveIntent, rateStartingItems, git, CHANGE_PLAN} from './fixtures.mjs';
 
 const PLAN = `# Plan: p1
 
@@ -299,4 +299,43 @@ test('Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item a
   }
   for (const request of ['Item: missing', 'Follow-ups: aa-near, missing', 'aa-near, missing']) assert.throws(() => run('bad', request), /missing/);
   for (const full of [false, true]) check(run('discover', 'The BROKER-retry in lib/cache.mjs', full), ['z-path-owner', 'z-terms-owner', 'z-owner', 'b-path', 'c-terms', 'cap-z-new', 'cap-tie-a', 'cap-tie-b'], 5);
+}));
+
+test('ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans', () => inRepo(repo => {
+  seed(repo);
+  // Completed plans on default branch: one change.md and one legacy plan.md.
+  for (const [name, rel, item, text] of [
+    ['done-change', 'plans/done-change/change.md', 'alpha', CHANGE_PLAN('done-change', ['alpha'], 'Items: alpha')],
+    ['done-legacy', 'plans/done-legacy/plan.md', 'beta', PLAN.replace('Items: alpha', 'Items: beta')],
+  ]) {
+    mkdirSync(join(repo, 'plans', name), {recursive: true});
+    writeFileSync(join(repo, rel), text);
+    writeFileSync(join(repo, 'plans', name, 'ledger.md'), `entry: 1\nkind: completion\nrecord: plan-ledger\nplan: ${name}\naction: completion\nroute: accepted\ndate: 2026-12-14\nsession: s1\nauthority: yes\nbase: abc\nsummary: done\noutcome: accepted\n\n## Scenarios\nnone\n`);
+  }
+  git(repo, 'add', 'plans');
+  git(repo, 'commit', '-q', '-m', 'completed plans');
+  assert.deepEqual(deliveredIds(repo, 'HEAD').sort(), ['alpha', 'beta']);
+
+  // Open plans on change/<name> branches: one change.md and one legacy plan.md.
+  for (const [name, rel, text] of [
+    ['open-change', 'plans/open-change/change.md', CHANGE_PLAN('open-change', ['gamma'], 'Items: gamma')],
+    ['open-legacy', 'plans/open-legacy/plan.md', PLAN.replace('Items: alpha', 'Items: delta')],
+  ]) {
+    const wt = join(repo, '.govkit', 'worktrees', name);
+    git(repo, 'worktree', 'add', '-q', '-b', `change/${name}`, wt);
+    mkdirSync(join(wt, 'plans', name), {recursive: true});
+    writeFileSync(join(wt, rel), text);
+    git(wt, 'add', rel);
+    git(wt, 'commit', '-q', '-m', `open ${name}`);
+  }
+  const open = openPlans(repo);
+  assert.deepEqual(open.find(p => p.plan === 'open-change')?.items, ['gamma']);
+  assert.deepEqual(open.find(p => p.plan === 'open-legacy')?.items, ['delta']);
+
+  const wtChange = join(repo, '.govkit', 'worktrees', 'open-change');
+  const wtLegacy = join(repo, '.govkit', 'worktrees', 'open-legacy');
+  assert.match(planText(wtChange, 'open-change'), /^# Intent/m);
+  assert.match(planText(wtLegacy, 'open-legacy'), /^# Plan: p1/m);
+  assert.match(inputsBlock(ctx(wtChange), {name: 'open-change', label: 'plan open-change'}, 'execute', {action: 'execute', why: 'open'}, null, {items: ['gamma']}), /Path: .*plans\/open-change\/change\.md/);
+  assert.match(inputsBlock(ctx(wtLegacy), {name: 'open-legacy', label: 'plan open-legacy'}, 'execute', {action: 'execute', why: 'open'}, null, {items: ['delta']}), /Path: .*plans\/open-legacy\/plan\.md/);
 }));

@@ -12,9 +12,14 @@ const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m
 const appliesOf = r => String(r.fields.Applies).trim();
 
 // The template of one entry of a record: the first fenced block after `## Entry kind: <entry>`, else the section `## <entry>`.
+// Logical record `plan` resolves to `records/change.md` first, falling back to `records/plan.md` when absent.
 export function templateOf(kitRoot, recordId, entryName) {
-  const file = join(kitRoot, 'records', `${recordId}.md`), missing = new Error(`template for ${recordId} › ${entryName} not found in records/${recordId}.md`);
-  if (!existsSync(file)) throw missing;
+  const candidates = recordId === 'plan'
+    ? [join(kitRoot, 'records', 'change.md'), join(kitRoot, 'records', 'plan.md')]
+    : [join(kitRoot, 'records', `${recordId}.md`)];
+  const file = candidates.find(f => existsSync(f));
+  const missing = new Error(`template for ${recordId} › ${entryName} not found in records/${recordId}.md`);
+  if (!file) throw missing;
   const lines = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
   const kind = lines.findIndex(l => l.trim() === `## Entry kind: ${entryName}`);
   if (kind >= 0) {

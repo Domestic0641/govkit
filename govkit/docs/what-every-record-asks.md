@@ -140,7 +140,7 @@ Template: [`govkit/records/governance-ledger.md`](../records/governance-ledger.m
 
 ### Entry: approval
 
-See [`govkit/records/governance-ledger.md`](../records/governance-ledger.md) for the authoritative Phase 1 approval fields and prompts.
+See [`govkit/records/governance-ledger.md`](../records/governance-ledger.md) for the authoritative essay-free Phase 1 approval fields and prompts (metadata, owner words, section hashes, and command-written `Shown to the owner`).
 
 ### Entry: withdrawn
 
@@ -151,9 +151,13 @@ See [`govkit/records/governance-ledger.md`](../records/governance-ledger.md) for
 
 (written by the command)
 
-## Plan
+## Change (`plan` logical record)
 
-Template: [`govkit/records/plan.md`](../records/plan.md)
+Template: [`govkit/records/change.md`](../records/change.md)
+
+### Entry: intent
+
+See [`govkit/records/change.md`](../records/change.md) for the progressive `# Intent` fields (`Items`, `Purpose`, `Ratings & models`, `What changes`, `Definition of Done`, `Not included`, `Depends on`, `Capability deltas`, `Actions that need a yes`, `Follow-ups taken up`).
 
 ### Entry: meaning
 
@@ -238,7 +242,7 @@ One bullet per assumption and risk (as below), or "none" with the reason.
 
 Due only when the work is beyond the simple path.
 
-See [`govkit/records/plan.md`](../records/plan.md) for the current delta-row prompt and table columns.
+See [`govkit/records/change.md`](../records/change.md) for the current delta-row prompt, `## Execution exceptions`, and table columns.
 
 **Not included**
 
@@ -285,13 +289,17 @@ Realizes: exact requirement names, separated by semicolons. Mechanical: `eligibl
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>`
 - `Read: <read-only files in backticks, or none>`
-- `Mechanical: <eligible, or ineligible: reason>`
+- `Verify: <command | structural | observation>`
 - `Actions: <the approved actions the task takes, separated by semicolons, or none>`
 - `- <n>.1 <file>: <what becomes true there>`
 - `- <n>.2 (no file): <what becomes true>`
 - `Proof: <one named test or one short check, and its expected result>`
 - `Where: <a worker, or here: why it is small enough to do in the planning session>`
 - `Profile: <optional: a profile, and why this task is on it>`
+
+### Entry: delivery
+
+See [`govkit/records/change.md`](../records/change.md) for the `# Delivery` sections (`Diff summary`, `What the agent proved`, `Human acceptance`, command-written `Follow-ups raised`, `What acceptance does`).
 
 ## Plan ledger (approval, reviews, evidence, completion)
 
@@ -317,10 +325,6 @@ Template: [`govkit/records/plan-ledger.md`](../records/plan-ledger.md)
 **What changed**
 
 "first approval" (written by the command), or the parts of the Meaning that changed.
-
-**Follow-ups read**
-
-(written by the command)
 
 ### Entry: plan-review
 
@@ -374,6 +378,16 @@ See [`govkit/records/plan-ledger.md`](../records/plan-ledger.md) for the authori
 - `<header, as `header.md`>`
 - `summary: <outcome and first Executive summary bullet> (written by the command)`
 - `outcome: <accepted | not accepted> (written by the command)`
+- `checked: <time of the check> (written by the command)`
+- `recorded: <time the route recorded the entry> (written by the command)`
+
+**Approved**
+
+(written by the command)
+
+**Shown to the owner**
+
+(written by the command)
 
 **Scenarios**
 
@@ -385,7 +399,7 @@ Requirements the owner set aside, with their words (replace "none" if any; an un
 
 **Follow-ups raised**
 
-Follow-ups this change raised, with target and status (replace "none" if any).
+(written by the command)
 
 **Not accepted**
 

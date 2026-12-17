@@ -18,9 +18,6 @@ recorded: <time the route recorded the entry> (written by the command)
 
 ## What changed
 > "first approval" (written by the command), or the parts of the Meaning that changed.
-
-## Follow-ups read
-> (written by the command)
 ```
 
 ## Entry kind: plan-review
@@ -131,6 +128,14 @@ reviewer: written by the command: "same context" or "independent", and the model
 <header, as `header.md`>
 summary: <outcome and first Executive summary bullet> (written by the command)
 outcome: <accepted | not accepted> (written by the command)
+checked: <time of the check> (written by the command)
+recorded: <time the route recorded the entry> (written by the command)
+
+## Approved
+> (written by the command)
+
+## Shown to the owner
+> (written by the command)
 
 ## Scenarios
 > On each `owner` row after `observed:`, write what the owner saw in their
@@ -142,7 +147,7 @@ outcome: <accepted | not accepted> (written by the command)
 > an unlooked-at acceptance is `not observed:` under Scenarios, not a waiver).
 
 ## Follow-ups raised
-> Follow-ups this change raised, with target and status (replace "none" if any).
+> (written by the command)
 
 ## Not accepted
 > Replace "none" with the owner's reasons (one finding line each) when not

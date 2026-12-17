@@ -9,7 +9,10 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync}
 import {join} from 'node:path';
 import {git, inCommand, readsChanged, readAt, branchTip, commitOf, codeId} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
-import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
+import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, changeFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
+import {resolveArtifactAt, isChangeFormat} from './change-artifact.mjs';
+import {hashSections} from './section-hash.mjs';
+import {completionShown} from './ask-composer.mjs';
 import {parsePlan, scenariosOf, shownFor, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText, baselineOfItems} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, previewMerge, advance, publish, cleanup} from './integrate.mjs';
@@ -21,7 +24,7 @@ import {planCostLine} from './usage.mjs';
 import {refuse} from './refusal.mjs';
 import {hv} from './target-core.mjs';
 import {droppedRefusal, followsOf, ITEM_YES, DONE_IN_PLACE} from './action-core.mjs';
-import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, itemsMoved, itemsDropped, inPlaceApproval, planItems, scenarioRows, acceptedCompletionOf, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
+import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, itemsMoved, itemsDropped, inPlaceApproval, kitProofOf, planItems, scenarioRows, acceptedCompletionOf, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
 import {checkIntakeCaller} from './place-state.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
@@ -31,10 +34,11 @@ import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, c
 import {findingsOf, readLedger} from './finding.mjs';
 import {Refusal} from './refusal.mjs';
 import {updateStart, readStart, draftDir, changeFolder, collapse} from './target.mjs';
-import {collapseWords, firstLine, within, planCostLineFrom, costBlockText, testsLinesFrom, requirementChanges, preflightBlockers, changeLines, deliveredText, deliveredLines, confirmRows, confirmLines, ratingLinesFrom, LABEL, yesOf, yesWhere, section, simpleReport, appliedText, completionScenarios, completionReviewLines, testsBlockLines, setIntegrated, completionEntry, reportHeading, endLines} from './complete-core.mjs';
+import {collapseWords, stripOwnerAnnotation, firstLine, within, planCostLineFrom, costBlockText, testsLinesFrom, requirementChanges, preflightBlockers, changeLines, deliveredText, deliveredLines, confirmRows, confirmLines, ratingLinesFrom, LABEL, yesOf, yesWhere, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, appliedText, completionScenarios, completionReviewLines, testsBlockLines, setIntegrated, completionEntry, reportHeading, endLines} from './complete-core.mjs';
 export {within, requirementChanges, preflightBlockers, changeLines, deliveredText, deliveredLines, confirmLines, simpleReport, appliedText, completionEntry, reportHeading, endLines} from './complete-core.mjs';
 
 const sha = commitOf;
+const planAt = (repo, ref, name) => resolveArtifactAt((r, path) => readAt(repo, r, path), ref, name);
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or take the route blocked.';
 
@@ -61,7 +65,7 @@ export function preflight(ctx, {name, check = null}) {
   const {repo} = ctx;
   const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
   const tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
-  const plan = parsePlan(tip ? readAt(repo, tip, planFile(name)) ?? '' : '');
+  const plan = parsePlan(tip ? planAt(repo, tip, name)?.text ?? '' : '');
   let es = []; try { es = parseLedger(tip ? readAt(repo, tip, planLedger(name)) ?? '' : '').entries; } catch { /* none */ }
   const reviewed = reviewedPlan(repo, {name, label: `plan ${name}`});
   const expected = tip ? projectInputs(repo, {name, base: reviewed?.commit ?? null, snapshot: codeId(repo, name, tip)}) : null;
@@ -81,21 +85,28 @@ const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only'
 
 // ---- the ratings and any raise since the approval (the plan's rating lines as they are at `ref`, against the plan as it was written)
 export function ratingLines(repo, t, ref) {
-  const now = parsePlan(readAt(repo, ref, planFile(t.name)) ?? '').ratings;
+  const now = parsePlan(planAt(repo, ref, t.name)?.text ?? '').ratings;
   if (!now?.present) return [];
-  const w = writtenPlan(repo, t), then = w ? parsePlan(readAt(repo, w.commit, planFile(t.name)) ?? '').ratings : null;
+  const w = writtenPlan(repo, t), then = w ? parsePlan(planAt(repo, w.commit, t.name)?.text ?? '').ratings : null;
   return ratingLinesFrom(now, then);
 }
 
 // ---- simple work (docs/completion.md): merged on the owner's yes, with a report in place of an ask
 // The completion entry of simple work, written by the command from the plan and the ledger (nobody answered here: the yes is the approval's).
-function simpleEntry(ctx, t, {yes, where, rows, raised}) {
+function simpleEntry(ctx, t, {yes, where, rows, raised, planText = '', checkedAt = null}) {
   const {repo, kitRoot, env} = ctx;
-  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), plan: t.name, authority: yes,
+  const nowIso = new Date().toISOString(), parsed = parsePlan(planText);
+  const approvedBody = isChangeFormat(planText)
+    ? [`items: ${parsed.items.join(', ')}`, `intent: ${hashSections(planText).intent}`].join('\n')
+    : `items: ${parsed.items.join(', ')}`;
+  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), plan: t.name, authority: stripOwnerAnnotation(yes),
+    checked: checkedAt ?? nowIso, recorded: nowIso,
     summary: `accepted on the owner's yes ${where}: ${t.name}`, outcome: 'accepted'});
+  raw = section(raw, 'Approved', approvedBody);
+  raw = section(raw, 'Shown to the owner', 'none: simple work merged on the owner\'s earlier yes; nobody was asked at completion.');
   raw = section(raw, 'Scenarios', rows.length ? rows.map(r => `- ${r.key}: accepted on the delivery review: its check judged the scenario shown by evidence`).join('\n') : 'none: the item changes no requirement.');
   raw = section(raw, 'Waived', 'none');
-  raw = section(raw, 'Follow-ups raised', raised.length ? raised.map(f => `- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`).join('\n') : 'none');
+  raw = section(raw, 'Follow-ups raised', followUpsRaisedBody(raised));
   raw = section(raw, 'Not accepted', 'none');
   raw = section(raw, 'Integrated', 'Written by the command when the merge is built.');
   raw = withoutInstructions(raw);
@@ -105,7 +116,7 @@ function simpleEntry(ctx, t, {yes, where, rows, raised}) {
 }
 // ---- what start completion shows (docs/completion.md)
 export function completionBlocks(ctx, t) {
-  const {repo} = ctx, L = [], text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ref = defaultOrHead(repo);
+  const {repo} = ctx, L = [], text = planAt(repo, 'HEAD', t.name)?.text ?? '', plan = parsePlan(text), ref = defaultOrHead(repo);
   const got = planItems(repo, plan.items, ref);
   L.push(...completionScenarios(plan, got.items, baselineOfItems(repo, got.items)));
   let entries = [];
@@ -177,20 +188,21 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     throw refuse('not-next', 'stop', `completion follows delivery-review: passed, and the last route on ${branch} is ${last ? `${last.action}: ${last.route}` : 'none'}.`);
   // The owner decides the follow-ups this change raised before the merge (rules/follow-ups.md, "The owner decides, once").
   const offered = followUpsOf(repo).filter(f => f.seenIn === t.name && f.status === 'offered');
-  const plan0 = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), simple = followsOf(readAt(repo, tip, planFile(t.name)) ?? '')?.path === 'simple';
+  const found = planAt(repo, tip, t.name), planText = found?.text ?? '', isChange = Boolean(found && isChangeFormat(planText));
+  const plan = parsePlan(planText), simple = followsOf(planText)?.path === 'simple';
   // Simple work is merged on the yes given at the plan: follow-ups it offered are put to the owner at the next ask about what is wanted, and hold nothing.
   if (offered.length && !report && !simple) throw refuse('follow-ups-offered', 'owner-action', `follow-ups this change raised are still offered: ${offered.map(f => f.id).join(', ')}. Ask the owner about them once; for each, run govkit follow-up set <id> open --owner "<their words>" to take it up, or govkit follow-up set <id> dropped --owner "<their words>" to drop it; then take the route again.`, 'Nothing was changed.');
   const dirty = (git(repo, ['status', '--porcelain', '--untracked-files=no']) ?? '').split('\n').filter(Boolean).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `the worktree has uncommitted changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; commit them through a route or put them back.`);
-  const plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
+  const def = defaultName(repo), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name);
   let mine = entries.filter(x => x.d.id === 'plan-ledger'), simpleLedger = [];
   if (simple) {
     try { simpleLedger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
     const yes = yesOf(simpleLedger);
     if (!yes) throw refuse('no-yes', 'owner-action', `the ledger holds no approval entry with the owner's words, so no yes is recorded for this work; the owner is to be asked.`, 'Nothing was changed.');
-    const got0 = planItems(repo, plan0.items, defaultOrHead(repo)).items;
-    const rows0 = confirmRows(got0, plan0, baselineOfItems(repo, got0));
-    mine = [...mine.filter(x => x.d.entry !== 'completion'), {d: {id: 'plan-ledger', entry: 'completion', file: '(written by the command)'}, raw: simpleEntry(ctx, t, {yes, where: yesWhere(simpleLedger), rows: rows0, raised: followUpsOf(repo).filter(f => f.seenIn === t.name)})}];
+    const got0 = planItems(repo, plan.items, defaultOrHead(repo)).items;
+    const rows0 = confirmRows(got0, plan, baselineOfItems(repo, got0));
+    mine = [...mine.filter(x => x.d.entry !== 'completion'), {d: {id: 'plan-ledger', entry: 'completion', file: '(written by the command)'}, raw: simpleEntry(ctx, t, {yes, where: yesWhere(simpleLedger), rows: rows0, raised: raisedAll, planText, checkedAt: started?.check?.at ?? null})}];
   }
   checkDiverged(repo, 'Nothing was changed.');
   const defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
@@ -212,6 +224,13 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a plan delivers only wanted items. Take the route blocked: planning settles it with the owner.`, 'Nothing was changed.');
     if (got.stale.length) throw refuse('item-stale', 'owner-action', `${got.stale.join('; ')}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
   }
+  const buildAskText = () => {
+    const reviewedForAsk = reviewedPlan(repo, t);
+    const evidenceForAsk = (() => { try { return parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return []; } })();
+    const diffForAsk = reviewedForAsk?.commit ? (git(repo, ['diff', '--name-only', `${reviewedForAsk.commit}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
+    const rowsForAsk = confirmRows(got.items, plan, baselineOfItems(repo, got.items));
+    return completionShown(deliverySpec({plan, rows: rowsForAsk, diffFiles: diffForAsk, evidence: evidenceForAsk, deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, branch, def, sizes: kitProofOf(repo, plan)?.sizes ?? null}));
+  };
   // In the merge's scratch tree: the requirement changes of the plan's items, and the plan's ledger entries with Integrated.
   let limits = null;   // the kit text limits the merge raises, adds or removes, found in the merged tree
   const change = ({dir, base}) => {
@@ -239,10 +258,26 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
       throw Object.assign(new Error(`the merge changes the kit's text limits (${LIST_PATH}) and no words of the owner for it were passed on the route.\n${changesText(limits)}\nPut it to the owner, then take the route again with --owner "<their words>".`), {govkitCode: 'limit-raised'});
     const body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, ...(lines.length ? lines.map(l => `- ${l}`) : ['- Requirements: no change']),
       `- Items delivered: ${plan.items.join(', ')}`, ...(limitsChanged(limits) && limitWords ? limitLines(limits, limitWords).map(l => `- Kit text limit: ${l}`) : [])].join('\n');
+    const askText = simple ? '' : buildAskText();
+    const approvedText = isChange
+      ? [`artifact: ${found.path}`, `delivery: ${hashSections(planText).delivery}`, `items: ${plan.items.join(', ')}`].join('\n')
+      : [`artifact: ${found?.path ?? ''}`, `items: ${plan.items.join(', ')}`].filter(Boolean).join('\n');
+    const fillCompletionRaw = raw => {
+      let out = setIntegrated(raw, body);
+      if (simple) return out;
+      if (!hv(parseLedger(out).entries[0], 'checked')) out = setHeaderLine(out, 'checked', started?.check?.at ?? new Date().toISOString());
+      out = setHeaderLine(out, 'recorded', new Date().toISOString());
+      const authVal = hv(parseLedger(out).entries[0], 'authority');
+      if (authVal) out = setHeaderLine(out, 'authority', stripOwnerAnnotation(authVal));
+      out = section(out, 'Approved', approvedText);
+      out = section(out, 'Shown to the owner', askText || 'none');
+      out = section(out, 'Follow-ups raised', followUpsRaisedBody(raisedAll));
+      return out;
+    };
     const lpath = join(dir, planLedger(t.name));
     let ledger = null; try { ledger = readFileSync(lpath, 'utf8'); } catch { /* new */ }
     ledger = ledger ?? `# Plan ledger: ${t.name}\n`;
-    for (const x of mine) ledger = appendEntry(ledger, x.d.entry === 'completion' ? setIntegrated(x.raw, body) : x.raw);
+    for (const x of mine) ledger = appendEntry(ledger, x.d.entry === 'completion' ? fillCompletionRaw(x.raw) : x.raw);
     mkdirSync(join(lpath, '..'), {recursive: true});
     writeFileSync(lpath, ledger);
     return {delivered: {changes, items: plan.items}};
@@ -264,7 +299,8 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     throw refuse(m.code, 'stop', detail, 'Nothing was changed.');
   }
   if (report) {
-    const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(limits && limitsChanged(limits) ? [`kit text limits: ${owner ? 'recorded with the owner\'s words' : 'the route will refuse limit-raised until the owner\'s words are passed with --owner'}:`, ...changesText(limits).split('\n').slice(1)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [])];
+    const askText = isChange ? buildAskText() : '';
+    const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(limits && limitsChanged(limits) ? [`kit text limits: ${owner ? 'recorded with the owner\'s words' : 'the route will refuse limit-raised until the owner\'s words are passed with --owner'}:`, ...changesText(limits).split('\n').slice(1)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : []), ...(askText ? ['', askText] : [])];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
     return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan, baselineOfItems(repo, got.items))), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
@@ -461,7 +497,7 @@ const OFF = (t, wt) => `put the edit back first (in ${wt}: git restore . and rem
 const lookCommand = check => /^`([^`]+)`/.exec(String(check ?? '').trim())?.[1] ?? null;
 const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the recorded Phase 1 rating'}`);
 function inPlacePlan(t, {items, look, check, files}) {
-  return [`# Plan: ${t.name}`, '', `Items: ${items.join(', ')}`, ...ratingsOfLook(look), `Path: in place: ${check}`, '', '## Done in place', '',
+  return ['# Intent', `Items: ${items.join(', ')}`, '', '## Ratings & models', ...ratingsOfLook(look), `Path: in place: ${check}`, '', '# Plan', '', '## Done in place', '',
     'Done by the session the owner talked to, on their yes to what is wanted; no planner, tasks or review. The files changed:', '', ...files.map(f => `- \`${f}\``), ''].join('\n');
 }
 const diffLines = (repo, a, b, files, max = 120) => {
@@ -502,9 +538,9 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
     if (r.status !== 0) throw refuse('look-failed', 'blocked', `the recorded look, \`${cmd}\`, ${r.error?.code === 'ETIMEDOUT' ? 'did not finish in 600 s' : `ended with exit ${r.status ?? r.signal}`}${outText ? `:\n${outText}` : ''}\nNothing was merged and the edit is left in ${wt}: correct it and take the route again, or ${OFF(t, wt)}.`, NOTHING);
     lookSaid = `\`${cmd}\` passed`;
   }
-  if (opts.check) return {output: [`check passed: planning for ${t.label}: ${DONE_IN_PLACE} can be taken.`, `files: ${cmp.files.join(', ')}`, `look: ${lookSaid}`, `would commit on ${branch}: the edit, ${planFile(t.name)} and ${planLedger(t.name)}; then merge into ${def} after the project's check`].join('\n') + '\n', check: true};
+  if (opts.check) return {output: [`check passed: planning for ${t.label}: ${DONE_IN_PLACE} can be taken.`, `files: ${cmp.files.join(', ')}`, `look: ${lookSaid}`, `would commit on ${branch}: the edit, ${changeFile(t.name)} and ${planLedger(t.name)}; then merge into ${def} after the project's check`].join('\n') + '\n', check: true};
   // The edit, the plan and the approval of what is wanted, committed on the change's branch.
-  const plan = inPlacePlan(t, {items, look, check: started.inPlace.check, files: cmp.files}), planPath = join(wt, planFile(t.name)), ledgerPath = join(wt, planLedger(t.name));
+  const plan = inPlacePlan(t, {items, look, check: started.inPlace.check, files: cmp.files}), planPath = join(wt, changeFile(t.name)), ledgerPath = join(wt, planLedger(t.name));
   const undo = () => { git(wt, ['reset', '-q', '--mixed', base], {soft: true}); rmSync(join(wt, 'plans', t.name), {recursive: true, force: true}); readsChanged(); };
   let tip;
   try {
@@ -519,8 +555,12 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
     readsChanged();
     tip = sha(repo, `refs/heads/${branch}`);
   } catch (e) { undo(); if (e instanceof Refusal) throw e; throw refuse('commit-failed', 'stop', `the commit on ${branch} failed: ${firstLine(e)}.`, `${NOTHING} The edit is left in ${wt}.`); }
-  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: short(repo, tip), plan: t.name, authority: yes,
+  const nowIso = new Date().toISOString();
+  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: short(repo, tip), plan: t.name, authority: stripOwnerAnnotation(yes),
+    checked: started.itemYes?.at ?? nowIso, recorded: nowIso,
     summary: `accepted, done in place on the owner's yes to what is wanted: ${t.name}`, outcome: 'accepted'});
+  raw = section(raw, 'Approved', [`items: ${items.join(', ')}`, `artifact: ${changeFile(t.name)}`, `intent: ${hashSections(plan).intent}`].join('\n'));
+  raw = section(raw, 'Shown to the owner', 'none: done in place on the owner\'s yes to what is wanted; nobody was asked at completion.');
   raw = section(raw, 'Scenarios', 'not applicable: done in place; the item changes no requirement.');
   raw = section(raw, 'Waived', 'none');
   raw = section(raw, 'Follow-ups raised', 'none');
