@@ -328,3 +328,19 @@ Actions: none
 Proof: `node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs tests/govkit/framework.test.mjs` passes with 0 boundary violations.
 Where: a worker
 Profile: strong-executor: cross-module boundary cleanup across 10 core library files
+
+
+### 12. Fix delivery-review findings: pure change-artifact split, plan.test.mjs template reads, and OWNER_SECTIONS alignment
+Realizes: A plan is only a draft until the owner approves it; What is recorded as approved is what was shown
+Write: `govkit/bin/lib/change-artifact.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/ask-composer.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/change-artifact.test.mjs`
+Read: `govkit/bin/lib/section-hash.mjs`, `tests/govkit/change-artifact-boundary.test.mjs`
+Verify: command
+Actions: none
+- 12.1 `govkit/bin/lib/change-artifact.mjs`: remove all `node:fs` imports so `change-artifact.mjs` is 100% pure (zero I/O), and update `OWNER_SECTIONS` in `aboveTheLineOf` to drop `What changes where` and include `Execution exceptions` (matching `ask-composer.mjs` and the plan's above-the-line contract).
+- 12.2 `govkit/bin/lib/inputs.mjs`: host the thin filesystem wrappers (`resolveDraftIn`, `findArtifactIn`) and update I/O callers (`action.mjs`, `level.mjs`, `models.mjs`, `place-state.mjs`, `plan-state.mjs`, `record-cmd.mjs`) to import them from `inputs.mjs` while keeping `change-artifact-boundary.test.mjs` at 0 violations.
+- 12.3 `govkit/bin/lib/ask-composer.mjs`: tighten helper formatting so `ask-composer.mjs` stays within the 400-line diagnostic cap in `tests/govkit/code-boundaries.test.mjs`.
+- 12.4 `tests/govkit/code-boundaries.test.mjs`: add `'ask-composer.mjs'`, `'change-artifact.mjs'`, and `'section-hash.mjs'` to `PURE_MODULES` and `'node:crypto'` to `ALLOWED_NODE` (pure deterministic hashing, zero I/O), and update `tests/govkit/change-artifact.test.mjs` for the corrected `OWNER_SECTIONS`.
+- 12.5 `tests/govkit/plan.test.mjs`: replace remaining `read('plan.md')` calls at lines 16, 692, 701, 911, and 1384 with `read('change.md')` (or appropriate progressive template fixtures).
+Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/change-artifact-boundary.test.mjs tests/govkit/change-artifact.test.mjs tests/govkit/plan.test.mjs tests/govkit/reviewed-approval-form.test.mjs` passes with 0 violations and 0 failures.
+Where: a worker
+Profile: strong-executor: cross-module pure/I/O boundary split and test alignment

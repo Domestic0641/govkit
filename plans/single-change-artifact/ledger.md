@@ -1052,7 +1052,27 @@ Verdict: findings (cannot pass while Task 5 proof, project check, and pure-core/
   - To check: inspect composed intent, plan, and completion asks from `change.md` to confirm only above-the-line owner content appears (intent outcome, Definition of Done, `Not included`, requirement deltas, `Ask:` decisions, `Simpler alternatives considered`, key risks, `owner`-confirmed scenarios, execution exceptions when present, always-ask actions, and delivery diff/proof summary) while `Parts affected`, `What changes where`, `Tasks`, test/doc tables, research citations, and unrelated follow-ups stay below the line.
 
 ## Findings
-- [open] `tests/govkit/plan.test.mjs` still calls `read('plan.md')` at lines 16, 692, 701, 911, and 1384 after Task 10 deleted `govkit/records/plan.md`, failing both Task 5's proof and the project check · evidence: mechanical check (`task 5` exit 1, `project check` exit 1 on `tests/govkit/plan.test.mjs:1`) and `tests/govkit/plan.test.mjs:16,692,701,911,1384` · touches: delivery
-- [open] `tests/govkit/code-boundaries.test.mjs:23` fails the project check and violates Code Design Standard Rule 2: `govkit/bin/lib/change-artifact.mjs` imports `node:fs` (`existsSync`, `readFileSync`) while imported by pure modules `plan.mjs`, `hand-core.mjs`, and `deliver-core.mjs`, and new pure modules `section-hash.mjs` (`node:crypto`), `ask-composer.mjs`, and the pure change-artifact helpers are not separated/registered in `tests/govkit/code-boundaries.test.mjs` · evidence: mechanical check (`project check` exit 1 on `tests/govkit/code-boundaries.test.mjs:23`), `govkit/bin/lib/change-artifact.mjs:1`, `govkit/bin/lib/plan.mjs:4-6`, `govkit/bin/lib/hand-core.mjs:8-9`, `govkit/bin/lib/deliver-core.mjs:8-9`, and `tests/govkit/code-boundaries.test.mjs:11-12` · touches: tasks
-- [open] `govkit/bin/lib/change-artifact.mjs:47` (`OWNER_SECTIONS` in `aboveTheLineOf`) includes below-the-line `What changes where` and omits above-the-line `Execution exceptions`, disagreeing with `ask-composer.mjs` and the plan's above-the-line contract · evidence: `govkit/bin/lib/change-artifact.mjs:47`, evidence note 6.1, and `govkit/bin/lib/ask-composer.mjs` · touches: delivery
+- [corrected] `tests/govkit/plan.test.mjs` still calls `read('plan.md')` at lines 16, 692, 701, 911, and 1384 after Task 10 deleted `govkit/records/plan.md`, failing both Task 5's proof and the project check · evidence: mechanical check (`task 5` exit 1, `project check` exit 1 on `tests/govkit/plan.test.mjs:1`) and `tests/govkit/plan.test.mjs:16,692,701,911,1384` · touches: delivery · why: Task 12 updates tests/govkit/plan.test.mjs to read change.md instead of deleted plan.md
+- [corrected] `tests/govkit/code-boundaries.test.mjs:23` fails the project check and violates Code Design Standard Rule 2: `govkit/bin/lib/change-artifact.mjs` imports `node:fs` (`existsSync`, `readFileSync`) while imported by pure modules `plan.mjs`, `hand-core.mjs`, and `deliver-core.mjs`, and new pure modules `section-hash.mjs` (`node:crypto`), `ask-composer.mjs`, and the pure change-artifact helpers are not separated/registered in `tests/govkit/code-boundaries.test.mjs` · evidence: mechanical check (`project check` exit 1 on `tests/govkit/code-boundaries.test.mjs:23`), `govkit/bin/lib/change-artifact.mjs:1`, `govkit/bin/lib/plan.mjs:4-6`, `govkit/bin/lib/hand-core.mjs:8-9`, `govkit/bin/lib/deliver-core.mjs:8-9`, and `tests/govkit/code-boundaries.test.mjs:11-12` · touches: tasks · why: Task 12 makes change-artifact.mjs 100% pure (moving fs wrappers to inputs.mjs), registers change-artifact.mjs/section-hash.mjs/ask-composer.mjs in code-boundaries.test.mjs with node:crypto, and trims ask-composer.mjs under 400 lines
+- [corrected] `govkit/bin/lib/change-artifact.mjs:47` (`OWNER_SECTIONS` in `aboveTheLineOf`) includes below-the-line `What changes where` and omits above-the-line `Execution exceptions`, disagreeing with `ask-composer.mjs` and the plan's above-the-line contract · evidence: `govkit/bin/lib/change-artifact.mjs:47`, evidence note 6.1, and `govkit/bin/lib/ask-composer.mjs` · touches: delivery · why: Task 12 aligns OWNER_SECTIONS in change-artifact.mjs by dropping What changes where and adding Execution exceptions
 - [note] `govkit/bin/lib/ask-composer.mjs` is 437 lines (over the 400-line diagnostic default cap in `tests/govkit/code-boundaries.test.mjs:122`), and `govkit/docs/what-every-record-asks.md:287` retains pre-existing `Mechanical:` prose above the updated `Verify:` bullet.
+
+---
+
+entry: 18
+kind: owner-answer
+record: plan-ledger
+plan: single-change-artifact
+action: planning
+route: corrected
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: yes
+base: a36ef9afb
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 5
+- entry 17
