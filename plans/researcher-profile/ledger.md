@@ -557,3 +557,111 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: researcher-profile
+action: delivery-review
+route: passed
+date: 2026-12-17
+session: 37b21ccd-d394-4426-877c-cb8940ec66cf
+authority: none needed
+base: fb19f07da
+summary: Delivery recheck passed: finding 9.1 corrected in govkit/docs/hand-over.md and mechanical delivery check run 0002-c74bd0ae passed.
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/provider.test.mjs` · exit 0 · 3 s
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 30 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 467.893224
+      type: 'test'
+      ...
+    1..30
+    # tests 30
+    # suites 0
+    # pass 30
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2960.492244
+- task 2 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1.7 s
+    # Subtest: worker ceilings use the unit-specific provider, model and effort allowlist
+    ok 24 - worker ceilings use the unit-specific provider, model and effort allowlist
+      ---
+      duration_ms: 0.389563
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1679.956463
+- task 3 · `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 0 · 57.2 s
+    # Subtest: hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+    ok 157 - hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+      ---
+      duration_ms: 3796.337657
+      type: 'test'
+      ...
+    1..157
+    # tests 157
+    # suites 0
+    # pass 157
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57135.04221
+- task 4 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 2 s
+    # Subtest: checkPlan: Profile: strong-executor without a reason is refused
+    ok 212 - checkPlan: Profile: strong-executor without a reason is refused
+      ---
+      duration_ms: 0.753644
+      type: 'test'
+      ...
+    1..212
+    # tests 212
+    # suites 0
+    # pass 212
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1988.092402
+- task 5 · observation: not run by the command · Proof: `git diff --stat govkit/docs/hand-over.md govkit/docs/install-and-update.md` shows only the planned documentation updates.
+
+## Mechanical check
+- Size: 14 files changed, +185 -60 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): The tests were not verified red before the fix: the repository instruction limits affected tests to one run and forbids rerunning a failure. The pinned proof ran once after implementation., task 2 (entry 4): Tests were not verified red before the implementation; the named proof was run once after the changes., task 3 (entry 6): No; the implementation and test edits were already present when this attempt began.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 68.1 s
+    Time: 68.1 s in the run, against 90 s at growing; 678 tests
+    Test files over 30 s: none
+- Proof lines: task 1 9dc2f2eb4216; task 2 a76145433363; task 3 92c0981ab543; task 4 7133a508f3f1; task 5 85b8f87d39b6
+- Inputs: version 1 · project 56d6c0f93a4039630efe1c75e692453ef05ba5bbe85d5cc02e711e3826dfdb6b · proof 1 3d9377ef05e351e9ed697529eaa58e3e70176c2d7c96d331dfe003190db5a331 · proof 2 6816cd9582a58a7548573a84a587e93ff1aeeb0afce7ad83a0fa799cdb47a896 · proof 3 c4bf297bbfea3bb650d340d562d94ae6f368b85a718456c3317938803764cd32 · proof 4 d284beeb70628c8a20f78ccbc021c30fddb254ed35931af0020335362b91fcf2 · proof 5 825eb7a99d6613a34951fd916f1c5f63d8bbe2e29cb108623b1e3d3c7c1730eb
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code b379778d2d9413d529a8c143ea008afd59b9922f · default branch 49d5dbe1b0688b7f99676be531a3d90083cd975b · project check passed
+flags: proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## What was corrected
+Removed `researcher` from the list of allowed task `Profile:` slots in `govkit/docs/hand-over.md:651` (finding `9.1`).
+
+## Checked against
+Finding `9.1`, commit `fb19f07da` (`git diff c348a88c8..HEAD -- govkit/docs/hand-over.md`), Task 5 of `plans/researcher-profile/plan.md`, and mechanical delivery check `run 0002-c74bd0ae` (all 678 project tests and all task proofs passed).
+
+## Findings
+none
