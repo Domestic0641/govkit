@@ -895,4 +895,4 @@ none
 none
 
 ## Findings
-- [open] Downgrade Task 1 profile from strong-architect to cheap-executor and add verify-only guard so proof refresh does not re-implement or revert Tasks 2–7 · evidence: tasks-20261217030116 hand.json (strong-architect -> gemini-4-carbon medium, failed without result) · touches: tasks
+- [corrected] Downgrade Task 1 profile from strong-architect to cheap-executor and add verify-only guard so proof refresh does not re-implement or revert Tasks 2–7 · evidence: tasks-20261217030116 hand.json (strong-architect -> gemini-4-carbon medium, failed without result) · touches: tasks · why: Downgraded Task 1 from strong-architect to cheap-executor and added verify-only guard so it refreshes proof without reverting Tasks 2-7.

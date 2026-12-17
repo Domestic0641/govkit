@@ -283,7 +283,7 @@ Write: `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/follow-up-state.mjs`
 Read: `govkit/bin/lib/text-size.mjs`
 Verify: command
 Actions: none
-- 1.1 govkit/bin/lib/follow-up-core.mjs: Own pure mode selection, path and normalized-term matching, deterministic owner-first ranking, and the discovery cap. Restrict candidates to open records; explicit links are not candidate matches.
+- 1.1 govkit/bin/lib/follow-up-core.mjs: Code is already committed on the branch (entry 6 plus Task 2's 8-cap/order fix and Tasks 3–7); do NOT rewrite or revert existing changes — run the proof command and file the refreshed evidence, editing only if the proof fails. Own pure mode selection, path and normalized-term matching, deterministic owner-first ranking, and the discovery cap. Restrict candidates to open records; explicit links are not candidate matches.
 - 1.2 govkit/bin/lib/follow-up-state.mjs: Provide searchable observation text from the existing read-only record boundary for discovery; pre-scoped rendering needs only named records and the open count.
 - 1.3 govkit/bin/lib/inputs.mjs: Gather touched capabilities, request paths/terms and the searchable summary and observation, using the existing records view; do not inspect nonlinked bodies in pre-scoped mode.
 - 1.4 govkit/bin/lib/start-inputs.mjs: Show only the bounded shortlist or explicit links, the omitted-open count and list command. Do not spill ignored offers or candidates into Phase 1, even on repeat starts; preserve other stages and the separate list command.
@@ -295,7 +295,7 @@ Actions: none
 - 1.10 govkit/start-limits.txt: Measure the rendered starts and lower any smaller limit to its exact size. If a start would grow, trim the rendered input rather than raising a limit.
 Proof: `node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs` exits 0: the command output distinguishes capped ad-hoc matches from both pre-scoped modes.
 Where: a worker
-Profile: strong-architect: judgment about the scope, record and approval boundaries.
+Profile: cheap-executor: implementation is already committed; run the existing proof command and file refreshed evidence without rewriting code.
 
 ### 2. Match the approved discovery order and bound
 Realizes: Every opportunity to improve is offered as a follow-up; An action is shown only what its stage needs
