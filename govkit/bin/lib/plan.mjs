@@ -1,6 +1,6 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
-import {SLOTS, WORKERS, tierRank} from './profiles.mjs';
+import {TASK_SLOTS, TASK_WORKERS, tierRank} from './profiles.mjs';
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
@@ -654,7 +654,7 @@ export function assignmentOf(task, {actions = []} = {}) {
     actions: [...(actions ?? [])],
   };
 }
-// A task's `Profile: <name>: <reason>` line as {name, reason}, or null; names are checked against SLOTS (profiles.mjs).
+// A task's `Profile: <name>: <reason>` line as {name, reason}, or null; names are checked against TASK_SLOTS (profiles.mjs).
 function parseProfileLine(text) {
   const t = String(text ?? '').trim();
   if (!t) return null;
@@ -902,7 +902,7 @@ function atomicTaskProblems(t, who) {
   else if (!m) out.push(`${who}: Mechanical is neither "eligible" nor "ineligible: <why>"`);
   else if (!m.eligible && !m.reason) out.push(`${who}: Mechanical is ineligible with no reason; write "ineligible: <why it needs judgment or final wording>"`);
   if (m?.eligible) {
-    if (!WORKERS.includes(t.profile?.name)) out.push(`${who}: an eligible task is handed to a worker profile; write "Profile: executor: <why>" or "Profile: strong-executor: <why>"`);
+    if (!TASK_WORKERS.includes(t.profile?.name)) out.push(`${who}: an eligible task is handed to a worker profile; write "Profile: executor: <why>" or "Profile: strong-executor: <why>"`);
     if (!String(t.where ?? '').trim() || /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: an eligible task is handed to a worker; write "Where: a worker"`);
     if (!command) out.push(`${who}: Proof of an eligible task gives no command; write \`<one command>\` <what it should show>`);
     else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of an eligible task holds more than one command; write one command and its expected result`);
@@ -1051,7 +1051,7 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
     const known = [...reqNames, ...REALIZABLE], miss = realizesOf(t.realizes).filter(n => !known.includes(n));
     if (miss.length) out.push(`${who}: Realizes names ${miss.map(n => `"${quote(n)}"`).join(', ')}, which ${miss.length === 1 ? 'is' : 'are'} not a requirement of the items; copy exactly, separated by semicolons: ${known.join('; ')}`);
     if (t.profile) {
-      if (!SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${SLOTS.join(', ')}`);
+      if (!TASK_SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${TASK_SLOTS.join(', ')}`);
       else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
     }
     if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);

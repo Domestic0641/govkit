@@ -157,6 +157,24 @@ test('research hand uses its configured profile and enforces its own ceiling', t
   assert.equal(run[run.indexOf('--thinking') + 1], 'high');
 }));
 
+test('research ceiling permits a single-hand owner exception', t => inRepo(repo => {
+  const dir = begin(repo), fake = fakePaseo({
+    'workspace ls': {out: [{workspaceId: 'primary', name: 'govkit · primary', cwd: repo}]},
+    run: {out: {id: 'a1', cwd: repo}},
+  });
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  const config = join(fake.dir, 'govkit'); mkdirSync(config);
+  writeFileSync(join(config, 'model-roles.yaml'), 'workers:\n  researcher:\n    model: research/distinct\n    thinking: high\n');
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));
+  const ctx = {repo, kitRoot, env: {XDG_CONFIG_HOME: fake.dir}, launcher: fake.l};
+  const options = {name: 'p1', unit: 'research', model: 'other/distinct', thinking: 'high'};
+  assert.throws(() => hand(ctx, options), /worker ceiling \(researcher\)/);
+  const result = hand(ctx, {...options, owner: 'approve this hand'});
+  const record = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', result.id, 'hand.json'), 'utf8'));
+  assert.equal(record.model, 'other/distinct');
+  assert.equal(fake.calls().filter(c => c[0] === 'run').length, 1);
+}));
+
 test('launcherFor picks the form from the environment', () => {
   const {l} = fakePaseo({});
   assert.deepEqual(launcherFor({GOVKIT_PASEO_CLI: '/x/paseo', PATH: ''}), {kind: 'paseo', cli: '/x/paseo'});

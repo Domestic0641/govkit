@@ -263,3 +263,123 @@ none
 
 ## Findings
 - [corrected] The research placement test still requires the old executor model, preventing the pinned proof from passing; its file is outside the permitted Write list and the planner must amend the task or assign the correction · evidence: tests/govkit-slow/hand-packets.test.mjs:63 and the pinned proof (155 passed, 1 failed) · touches: tasks · why: Added tests/govkit-slow/hand-packets.test.mjs to Task 3 Write list and step 3.4 to update the research placement assertion to researcher
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: dfdc6e232
+summary: Research hand dispatch and separate worker ceilings verified; pinned tests pass.
+task: 3
+outcome: done
+worker: tasks-20261217143422 · openai-codex/gpt-6.1-terra
+
+## Done
+The existing wiring in govkit/bin/lib/launch.mjs and govkit/bin/lib/hand.mjs passes the unit to model resolution and ceiling enforcement, including the research-specific refusal. Existing tests in tests/govkit/launch.test.mjs cover distinct research dispatch, ceiling refusals and a scoped exception, and task ceiling isolation. The existing change to tests/govkit-slow/hand-packets.test.mjs expects the researcher profile. No further code edits were needed.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-return.test.mjs
+- Expected: passes with all tests green.
+
+Observed: exit 0; 157 tests passed, 0 failed.
+
+## Differs from the task
+No; the implementation and test edits were already present when this attempt began.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: dfdc6e232
+summary: Task profile and loop hand validation refuse researcher; pinned proof passes.
+task: 4
+outcome: done
+worker: tasks-20261217143746 · openai-codex/gpt-6.1-terra
+
+## Done
+The existing changes in govkit/bin/lib/plan.mjs validate task profiles against TASK_SLOTS and eligible workers against TASK_WORKERS, retaining the existing worker counts and exception summaries. govkit/bin/lib/hand-core.mjs validates loop task profiles against TASK_SLOTS. tests/govkit/plan.test.mjs covers researcher refusal, accepted worker and tier profiles, atomic eligibility and loop hands.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with all tests green.
+
+Observed: exit 0; 212 tests passed, 0 failed. The previous attempt's implementation and tests were already present, so a red-before-fix run was not observed in this attempt.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: researcher-profile
+action: execute
+route: delivered
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: dfdc6e232
+summary: Updated user documentation in hand-over.md and install-and-update.md for executor, strong-executor, and researcher worker profiles and the research default.
+task: 5
+outcome: done
+worker: tasks-20261217143816 · gemini-4-neon
+
+## Done
+- `govkit/docs/hand-over.md` (reader: agents handing work and the owner choosing models; point: document the nine fixed slots including `executor`, `strong-executor`, and `researcher`, the `researcher` default for `--unit research`, updated host config example, and `govkit models` output including the research default profile line).
+- `govkit/docs/install-and-update.md` (reader: the owner and agents bringing a project onto the kit; point: update the "Choosing models" section to name the three worker profiles `executor`, `strong-executor`, and `researcher`).
+
+## Proof observed
+- Command: git diff --stat govkit/docs/hand-over.md govkit/docs/install-and-update.md
+- Expected: shows only the planned documentation updates.
+
+Observed:
+```
+ govkit/docs/hand-over.md          | 45 ++++++++++++++++++++++-----------------
+ govkit/docs/install-and-update.md | 16 +++++++-------
+ 2 files changed, 34 insertions(+), 27 deletions(-)
+```
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `govkit/docs/hand-over.md` lines 568–570 in "The execution loop" still refer to `cheap-executor` escalating to `executor` · why: left untouched because task 5.1 scoped edits to the Models section · seen: govkit/docs/hand-over.md · for: execution
+
+## Findings
+none

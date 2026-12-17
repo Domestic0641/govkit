@@ -224,16 +224,16 @@ same. The kit's planning puts such follow-ups to the owner at its intent stop.
 ## Choosing models
 
 The kit ships three difficulty tiers (`low`, `medium`, `high`), each naming an
-explicit `planner` and `reviewer` slot, alongside two worker profiles
-(`cheap-executor` and `executor`). Each slot names a provider (default `pi`), a
-model and an effort (`thinking`), and openness and reach pick the difficulty
-tier (`low` when unrated). Intake runs on whatever session the owner starts,
-with no `intake` setting. A project and a host change the defaults in block
-form:
+explicit `planner` and `reviewer` slot, alongside three worker profiles
+(`executor`, `strong-executor` and `researcher`). Each slot names a provider
+(default `pi`), a model and an effort (`thinking`), and openness and reach pick
+the difficulty tier (`low` when unrated). Intake runs on whatever session the
+owner starts, with no `intake` setting. A project and a host change the defaults
+in block form:
 
 - `tiers` (`low`, `medium`, `high`, each with `planner` and/or `reviewer`) and
-  `workers` (`cheap-executor`, `executor`) change a slot's `provider`, `model`
-  or `thinking`.
+  `workers` (`executor`, `strong-executor`, `researcher`) change a slot's
+  `provider`, `model` or `thinking`.
 - `profile_sets` and `active_set` define named sets of `tiers` and `workers`
   and select one (switched on the host with `bin/govkit models use <set>`, or
   cleared with `default`), with any top-level `tiers` or `workers` in the same
