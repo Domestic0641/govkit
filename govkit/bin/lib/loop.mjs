@@ -74,7 +74,7 @@ const pendingWorkerTasks = pending => {
   for (const t of pending ?? []) {
     if (isHere(t)) break;
     const a = assignmentOf(t, {actions: t.actions});
-    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null, verify: a.verify});
+    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? 'executor', verify: a.verify});
   }
   return out;
 };

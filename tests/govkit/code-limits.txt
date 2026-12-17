@@ -7,7 +7,7 @@ govkit/bin/lib/complete-core.mjs 201
 govkit/bin/lib/complete.mjs 557
 govkit/bin/lib/config.mjs 163
 govkit/bin/lib/deliver-core.mjs 393
-govkit/bin/lib/deliver.mjs 956
+govkit/bin/lib/deliver.mjs 957
 govkit/bin/lib/finding-core.mjs 76
 govkit/bin/lib/finding.mjs 68
 govkit/bin/lib/follow-up-core.mjs 92

@@ -7,7 +7,7 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, rmSync, mkdirSync, chmodSync, writeFileSync, renameSync, statSync, existsSync, copyFileSync} from 'node:fs';
+import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, rmSync, mkdirSync, chmodSync, writeFileSync, renameSync, statSync, existsSync, copyFileSync, symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
@@ -409,6 +409,7 @@ function snapshotAt(repo, ref = 'HEAD') {
   try {
     git(repo, ['read-tree', ref], {env});
     git(repo, ['checkout-index', '-a', '-f', `--prefix=${dir}/`], {env});
+    if (existsSync(join(repo, 'node_modules')) && !existsSync(join(dir, 'node_modules'))) try { symlinkSync(join(repo, 'node_modules'), join(dir, 'node_modules')); } catch { /* best-effort */ }
     return dir;
   } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
   finally { rmSync(idx, {recursive: true, force: true}); }
@@ -883,7 +884,7 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
     const reuse = reuseSentence({already: how, runId: rec.id});
     return {dc: adopted, reuse, running: false, state: current.state, id: rec.id, output: `${current.text}${reuse}\n`};
   }
-  let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }
+  let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * (limit ?? 120) + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }
   // A recent run of exactly these inputs and scope is the measured duration for the one wake; any other record is not a match.
   const matching = rec && rec.inputs === inputKey(inputs) && sameScope(rec.request, scope) && Number.isFinite(rec.startedAt) && Number.isFinite(rec.endedAt) && rec.endedAt > rec.startedAt
     ? [rec.endedAt - rec.startedAt] : [];
