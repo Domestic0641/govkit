@@ -696,3 +696,23 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: owner-answer
+record: plan-ledger
+plan: execution-safety
+action: planning
+route: corrected
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: File the follow up and go
+base: 4d1a0c5dc
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 7
+- entry 13

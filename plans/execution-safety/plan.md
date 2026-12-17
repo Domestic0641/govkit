@@ -27,7 +27,7 @@ Reach: middle: Touches model/profile resolution, plan check/ask, loop retry/stop
 - `govkit/bin/lib/loop-core.mjs`: stop for re-slicing on unchanged no-return assignment while preserving retries for transient launcher/provider errors; preserve unresolved-worker fence state · used by: `loop.mjs`, `action.mjs`
 - `govkit/bin/lib/loop.mjs`: update profile list to `['executor', 'strong-executor']` and wire no-return vs transient error classification · used by: `action.mjs`
 - `govkit/bin/lib/loop-host.mjs`: coordinate host stop with active worker confirmation so `loop stop` does not report cleanly stopped while a worker is unresolved · used by: `action.mjs`, `hand.mjs`
-- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `govkit/text-limits.txt`, `AGENTS.md`: tighten guidance for `executor` default, `strong-executor` justification, design-before-slicing (all three paths), bounded tasks, and plan template with zero byte-limit growth · used by: `render.mjs`, `text-limits.mjs`
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `AGENTS.md`: tighten guidance for `executor` default, `strong-executor` justification, design-before-slicing (all three paths), bounded tasks, and plan template with zero byte-limit growth · used by: `render.mjs`, `text-limits.mjs`
 - `tests/govkit/models.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/open.test.mjs`: add and update focused unit and slow-lane tests for the new contracts and profile rename · used by: `node --test`
 - Evidence read: item `execution-cost-guard` (`1b9d17d26`), follow-ups `narrow-dispatch-safeguards-before-the-pr-20261217` and `verify-worker-cancellation-separately-fr-20261217`, prior research `#322`, `#327`, `#355`, and fresh HEAD (`1b9d17d26`) research reports `#362` and `#363`.
 
@@ -241,11 +241,11 @@ Where: a worker
 
 ### 9. Update text-limits, AGENTS.md, and fast tests for executor/strong-executor profile rename
 Realizes: Worker launches enforce the approved ceiling and scoped exceptions
-Write: `govkit/text-limits.txt`, `AGENTS.md`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`
+Write: `govkit/text-limits.txt`, `govkit/start-limits.txt`, `AGENTS.md`, `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`
 Read: `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models-core.mjs`
 Verify: command
 Actions: none
-- 9.1 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` after Task 8's cuts so limits match exact byte counts with zero growth.
+- 9.1 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` after Task 8's cuts so `govkit/text-limits.txt` and `govkit/start-limits.txt` match exact byte counts with zero growth.
 - 9.2 `AGENTS.md`: update the worker delegation line from `cheap-executor`/`executor` to `executor`/`strong-executor`.
 - 9.3 `tests/govkit/provider.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
 - 9.4 `tests/govkit/hold.test.mjs`: update `cheap-executor` profile assertions to `executor`/`strong-executor`.
