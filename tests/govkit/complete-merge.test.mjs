@@ -556,3 +556,87 @@ test('limit: simple work that raises a kit text limit is refused without the own
   assert.match(c.body, new RegExp(`- Kit text limit: raised file a\\.md from 10 to 12 bytes, on the owner's words: "${RAISE_WORDS}"\n`));
   assert.match(reportOf(out), new RegExp(`Kit text limits changed:\n- raised file a\\.md from 10 to 12 bytes, on the owner's words: "${RAISE_WORDS}"`));
 }));
+
+test('completion keeps unchanged and removed scenarios', () => {
+  const BASE_REQS = `# notes
+
+## Requirements
+
+### Requirement: Notes survive a restart (R1)
+Notes are kept in a file.
+
+#### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it
+
+#### Scenario: A note is saved on exit
+- WHEN a note is added before exit
+- THEN the old file holds it
+
+#### Scenario: A note is backed up
+- WHEN a backup runs
+- THEN the backup copy holds it
+
+(plan \`seed\`)
+`;
+  const ITEM_TEXT = body({notes: [{group: 'Changed', text: `#### Requirement: Notes survive a restart (R1)
+Notes are kept in a file.
+
+##### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it
+
+##### Scenario: A note is saved on exit
+- WHEN a note is added before exit
+- THEN the new store holds it`}]});
+  const seedThree = repo => {
+    seed(repo);
+    commitOnMain(repo, {'capabilities/notes.md': BASE_REQS}, 'seed three scenarios');
+    const c = ctx(repo);
+    start(c, {action: 'planning', name: 'p1'});
+    draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+    writeItem(join(intentDir(repo), 'item.alpha.md'), ITEM_TEXT);
+    firstLook(c, 'p1');
+    fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+    checked(c, {action: 'planning', name: 'p1', route: 'intent approved', start: 'alpha', owner: 'yes, as shown'});
+  };
+  inRepo(repo => {
+    seedThree(repo);
+    const plan = planFor('p1', ['alpha'], [
+      ['alpha', 'Notes survive a restart', 'A note is saved on exit'],
+      ['alpha', 'Notes survive a restart', 'A note is backed up'],
+    ]).replace('| alpha | Notes survive a restart | A note is backed up | a test shows it | proof |',
+      '| alpha | Notes survive a restart | A note is backed up | backup removed | owner |');
+    const wt = openAndPlan(repo, {plan});
+    passPlanReview(wt); execute(wt); passDeliveryReview(wt);
+    const started = start(ctx(wt), {action: 'completion', name: 'p1'}).output;
+    assert.match(started, /A note is kept after the terminal closes\): WHEN a note is added and the terminal is closed; THEN `list` shows it/);
+    assert.match(started, /A note is saved on exit\)[\s\S]*the new store holds it[\s\S]*the old file holds it/);
+    assert.match(started, /A note is backed up\)[\s\S]*WHEN a backup runs; THEN the backup copy holds it/);
+    assert.match(started, /A note is backed up[\s\S]*Confirmed by: owner/);
+    const checkedOut = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+    assert.match(checkedOut, /Rows the owner confirms[\s\S]*- alpha · Notes survive a restart · A note is backed up:[^\n]*WHEN a backup runs; THEN the backup copy holds it/);
+    assert.match(checkedOut, /Rows a test or check confirms[\s\S]*- alpha · Notes survive a restart · A note is saved on exit:[^\n]*the old file holds it/);
+    assert.match(checkedOut, /Rows the plan does not mark:[\s\S]*- alpha · Notes survive a restart · A note is kept after the terminal closes:/);
+    const draftFile = join(draftsIn(wt), 'plan-ledger.completion.md');
+    writeFileSync(draftFile, read(draftFile).replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, [
+      '## Scenarios',
+      '- alpha · Notes survive a restart · A note is saved on exit: accepted on the proof: test',
+      '- alpha · Notes survive a restart · A note is backed up: observed: the owner confirmed backup removal',
+    ].join('\n') + '\n'));
+    assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
+    assert.match(finish(wt).output, /^merged: /);
+  });
+  inRepo(repo => {
+    seedThree(repo);
+    const wt = openAndPlan(repo, {plan: SIMPLE(false).replace(/^Realizes: .*/m, 'Realizes: Notes survive a restart')});
+    execute(wt, 'p1', undefined, 'no', 'w1 · test'); passDeliveryReview(wt);
+    const out = merge(wt).output;
+    assert.match(out, /^merged: /);
+    const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+    assert.match(c.body, /- alpha · Notes survive a restart · A note is kept after the terminal closes: accepted on the delivery review/);
+    assert.match(c.body, /- alpha · Notes survive a restart · A note is saved on exit: accepted on the delivery review/);
+    assert.match(c.body, /- alpha · Notes survive a restart · A note is backed up: accepted on the delivery review/);
+    assert.doesNotMatch(c.body, /observed:/i);
+  });
+});

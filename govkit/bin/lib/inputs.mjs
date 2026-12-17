@@ -10,7 +10,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './ledger-state.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
+import {parsePlan, follows, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn, criteriaOf, baselineProblems} from './plan.mjs';
 import {followUpsOf, linkedFollowUps} from './follow-up-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {keepsSizeList} from './text-size.mjs';
@@ -89,6 +89,19 @@ const readJson = path => { try { return JSON.parse(readFileSync(path, 'utf8')); 
 // The names with a purpose on the records branch.
 export const capabilityNames = repo => [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\/purpose\.md$/.exec(p)?.[1]).filter(n => n && NAME.test(n)))].sort();
 export const requirementsAt = (repo, ref, c) => parseRequirements(readAt(repo, ref, requirementsFile(c)) ?? '').requirements;
+// The pre-change requirements of each item at the base recorded in its foot, keyed by item and capability; null for one whose
+// base is missing or is not a commit of this repository. This is the baseline scenario comparison and criteria locators use.
+export function baselineOfItems(repo, items) {
+  const out = {};
+  for (const [id, it] of Object.entries(items ?? {})) {
+    const base = it?.base && it.base !== 'none' ? commitOf(repo, it.base) : null;
+    if (!base) { out[id] = null; continue; }
+    const caps = {};
+    for (const c of it?.parsed?.capabilities ?? []) caps[c.name] = requirementsAt(repo, base, c.name);
+    out[id] = caps;
+  }
+  return out;
+}
 
 // ---- items
 // Every item file on the records branch: {id: item}. A file that does not parse is left out.
@@ -272,16 +285,44 @@ function roundsText(repo, t) {
   catch (e) { return `Rounds since the owner's last answer: cannot be counted (${e.message}).`; }
   return `Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= 3 ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`;
 }
-// The item texts, whether drafted, and scenarios a plan's items block shows.
-function planItemsData(repo, name, ids) {
+// The item texts, authored scenario delta and complete criteria (with original scenario text) a plan's items block shows.
+function planCriteriaData(repo, name, ids) {
   const texts = Object.fromEntries(ids.map(id => [id, NAME.test(id) ? draftedItem(repo, name, id) : null]));
+  const records = Object.fromEntries(ids.map(id => [id, readItem(texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null))]).filter(([, it]) => it));
+  const parsed = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed]));
+  const baseline = baselineOfItems(repo, records), full = criteriaOf(parsed, ids, baseline), authored = full.filter(c => c.authored);
+  return {texts, records, parsed, baseline, full, authored, missing: baselineProblems(parsed, ids, baseline)};
+}
+const criteriaLocator = (repo, ids, data) => `Complete criteria (item texts and the requirements at each recorded base: ${ids.map(id => `${id} at ${data.records[id]?.base && data.records[id].base !== 'none' ? shortRef(repo, data.records[id].base) : 'no base'}`).join(', ')}):`;
+const fullCriteriaLines = data => data.full.map(c => {
+  if (c.status === 'changed') return `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}) [changed]: was ${c.was.text}; now ${c.text}`;
+  if (c.status === 'removed') return `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}) [removed]: was ${c.was.text}`;
+  if (c.status === 'unknown') return `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}) [unclassified: pre-change baseline missing]: ${c.text}`;
+  return `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}) [${c.status}]: ${c.text}`;
+});
+// The complete criteria of a plan's items for the local delivery start, or '' when the plan has none.
+export function deliveryCriteriaBlock(repo, name, ids) {
+  return deliveryCriteriaLines(repo, name, ids).join('\n');
+}
+const deliveryCriteriaLines = (repo, name, ids) => {
+  const data = planCriteriaData(repo, name, ids);
+  if (!data.full.length && !data.missing.length) return [];
+  return [`## Complete review criteria`, '', criteriaLocator(repo, ids, data), ...data.missing.map(m => `- ${m}`), ...fullCriteriaLines(data)];
+};
+function planItemsData(repo, name, ids) {
+  const data = planCriteriaData(repo, name, ids);
   const items = ids.map(id => {
-    const drafted = texts[id] !== null;
-    const text = texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null);
+    const drafted = data.texts[id] !== null;
+    const text = data.texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null);
     return {id, text, drafted};
   });
-  const parsed = Object.fromEntries(ids.map(id => [id, readItem(texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null))?.parsed]).filter(([, p]) => p));
-  return {ids, items, scenarios: scenarioLines(parsed, ids)};
+  const scenarios = scenarioLines(data.parsed, ids, data.baseline);
+  if (data.full.length || data.missing.length) {
+    scenarios.push(criteriaLocator(repo, ids, data));
+    scenarios.push(...data.missing.map(m => `- ${m}`));
+    scenarios.push(...fullCriteriaLines(data));
+  }
+  return {ids, items, scenarios};
 }
 // The action's project rules as plain data: the rule names and the paths to read, with missing ones flagged.
 function projectRulesOf(repo, ref, config, action) {

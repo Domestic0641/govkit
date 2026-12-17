@@ -172,6 +172,7 @@ test('draft: a new item and a new purpose come from the templates; an existing o
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
   assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
+  assert.doesNotMatch(beta, /## Contributes to|## Why this is the least/, 'the new item template leaves the retired headings out');
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}).output, /from the template: a new capability purpose\n$/);
   assert.match(read(join(dir, 'purpose.tags.md')), /^# tags\n\n## Purpose\n[\s\S]*- \*\*What it is:\*\* <one or two sentences>[\s\S]*\n## Record\n- entry: \?\n- kind: purpose\n/);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output, /from the record on records: items\/alpha\.md\n$/);
@@ -223,6 +224,7 @@ test('intent approved: purposes, items, the approval and research in one records
   assert.match(itemShow(ctx(repo), {id: 'alpha'}).output, new RegExp(`^- base: ${base}$`, 'm'));
   assert.match(alpha, new RegExp(`^- date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
   assert.match(readRecord(repo, 'ledger.md'), /^entry: 1\nkind: approval\nrecord: governance-ledger\n[\s\S]*^authority: yes, both, as shown$/m);
+  assert.doesNotMatch(readRecord(repo, 'ledger.md'), /Contributes to|Why this is the least/, 'the recorded ask leaves the retired headings out');
   assert.match(readRecord(repo, 'ledger.md'), /## Approved\n- purpose tags\n- item alpha\n- item beta\n/, 'the Approved list is written from the drafts');
   assert.match(readRecord(repo, 'research.md'), /^entry: 1\nkind: question\n[\s\S]*^authority: none needed$/m);
   assert.match(out, /^commit: [0-9a-f]+ on records: /);

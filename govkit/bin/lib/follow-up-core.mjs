@@ -59,18 +59,29 @@ export function similarWarning(hits) {
   return `warning: ${one ? 'a follow-up is' : `${hits.length} follow-ups are`} already open or offered and may be the same:\n${hits.map(h => `- ${h.id} · ${h.status} · for ${h.for} · ${h.summary}`).join('\n')}\nIt is filed anyway. If it duplicates one, the owner may merge them: govkit follow-up merge <id> --into <kept-id> --owner "<their words>".\n`;
 }
 
-// The bullets under "What could be improved" in an entry's body, each `<summary> · why: … · seen: … · for: <capability>` (a missing part is tolerated): [{summary, why, seen, target, line}].
-// "none" and a bullet that names a follow-up that exists (by its id) are not improvements to file.
-export function improvementsOf(body, known = []) {
-  const m = /^## What could be improved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(body ?? '');
-  if (!m) return [];
+function parseImprovementLines(block, known) {
   const out = [];
-  for (const raw of m[1].split('\n')) {
+  for (const raw of block.split('\n')) {
     const line = /^\s*[-*] (.*\S)\s*$/.exec(raw)?.[1];
     if (!line || /^none\b/i.test(line) || known.some(id => line.includes(id))) continue;
     const parts = line.split(' · ').map(x => x.trim()), part = k => parts.find(x => x.toLowerCase().startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
     const summary = collapse(parts.filter(x => !/^(why|seen|for):/i.test(x))[0] ?? ''), why = part('why'), seen = part('seen'), target = part('for');
     if (summary) out.push({summary, why, seen, target, line});
+  }
+  return out;
+}
+
+// The bullets under "What could be improved" in an entry's body, or under "### Improvements" inside "## Judgment" for a review,
+// each `<summary> · why: … · seen: … · for: <capability>` (a missing part is tolerated): [{summary, why, seen, target, line}].
+// "none" and a bullet that names a follow-up that exists (by its id) are not improvements to file.
+export function improvementsOf(body, known = []) {
+  const src = body ?? '', out = [];
+  const worker = /^## What could be improved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(src);
+  if (worker) out.push(...parseImprovementLines(worker[1], known));
+  const judgment = /^## Judgment\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(src);
+  if (judgment) {
+    const offers = /^### Improvements\n([\s\S]*?)(?=\n### |(?![\s\S]))/m.exec(judgment[1]);
+    if (offers) out.push(...parseImprovementLines(offers[1], known));
   }
   return out;
 }
@@ -115,18 +126,35 @@ export function startScope(request, known, wanted, previous) {
 // A path is one signal, never several shared words from a common directory or extension.
 function signals(raw) {
   const paths = new Set();
-  const prose = raw.replace(/(?:\.\/)?(?:[\w.-]+\/)+[\w.-]+|\b[\w-]+(?:\.[\w-]+)+\b/g, path => {
+  const prose = String(raw ?? '').replace(/(?:\.\/)?(?:[\w.-]+\/)+[\w.-]+|\b[\w-]+(?:\.[\w-]+)+\b/g, path => {
     paths.add(path.replace(/^\.\//, '').replace(/\.+$/, ''));
     return ' ';
   });
-  return {paths, terms: new Set(wordsOf(prose))};
+  return {paths, terms: wordsOf(prose)};
 }
+const similarWords = (a, b) => {
+  if (!a.length || !b.length) return false;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  const common = shorter.filter(w => longer.includes(w)).length;
+  const aText = a.join(' '), bText = b.join(' ');
+  return aText.includes(bText) || bText.includes(aText) || common * 2 >= shorter.length;
+};
 export function shortlist(records, touched, request) {
   const query = signals(request ?? '');
-  return records.filter(f => {
-    if (f.status !== 'open') return false;
-    if (touched.includes(f.for)) return true;
-    const {paths, terms} = signals(`${f.summary} ${f.seen ?? ''}`);
-    return [...paths].some(p => query.paths.has(p)) || [...terms].filter(w => query.terms.has(w)).length >= 2;
-  }).sort((a, b) => Number(b.raisedBy === 'owner') - Number(a.raisedBy === 'owner') || a.id.localeCompare(b.id)).slice(0, 5);
+  const matched = [];
+  for (const f of records) {
+    if (f.status !== 'open') continue;
+    const summary = signals(f.summary ?? ''), seen = signals(f.seen ?? '');
+    const path = [...query.paths].some(p => summary.paths.has(p) || seen.paths.has(p));
+    const terms = similarWords(query.terms, summary.terms);
+    const capability = touched.includes(f.for);
+    if (path || terms || capability) matched.push({f, path, terms, capability});
+  }
+  return matched.sort((a, b) =>
+    Number(b.f.raisedBy === 'owner') - Number(a.f.raisedBy === 'owner') ||
+    Number(b.path) - Number(a.path) ||
+    Number(b.terms) - Number(a.terms) ||
+    Number(b.capability) - Number(a.capability) ||
+    (b.f.date ?? '').localeCompare(a.f.date ?? '') ||
+    a.f.id.localeCompare(b.f.id)).slice(0, 8).map(({f}) => f);
 }

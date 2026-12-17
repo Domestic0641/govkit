@@ -31,52 +31,13 @@ reviewer: written by the command: "same context" or "independent", and the model
 level: <check | review | challenge>
 meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
 
-## Read
-> Commit and sources read (capabilities, purposes, items, research, Meaning,
-> Tasks); add what you read beyond the printed inputs. Read nothing unapproved
-> as approved.
+## Checked
+> Name the commit and sources checked.
 
-## Do the tasks carry the whole meaning and nothing more?
-> Each scenario of the items has a task that delivers it. Each proof shows
-> what it claims and is one named test or short check (a suite or long job is
-> a finding). Each `Where: here` is a small, bounded, low-risk edit. State
-> what you checked and what it showed, or point to a finding.
-
-## Are the Tests and Documentation sections sound?
-> Tests and Documentation are sound; each document names its file, reader and
-> point. When code or tests change, check planned boundaries and tests against
-> the code-design and testing standards. State what you checked and what it
-> showed.
-
-## Are the stated risks true, and what was left out?
-> Level review. Test each risk and assumption the plan states (is it true, is
-> damage limited as claimed?). Check against the repository itself that research
-> covers every surface the Meaning touches.
-
-## Can the tasks deliver the meaning and serve the purposes?
-> The tasks deliver the Meaning, the Meaning delivers its items and serves
-> their purposes, and untouched requirements of touched capabilities stay
-> true. State what you read and what it showed.
-
-## Is the research enough to judge the approach?
-> When: open
-> Say whether the research is enough to judge the approach and alternatives:
-> every decision and claim in the Meaning rests on a report, with no key
-> question unasked.
-
-## Is there a better way the plan did not list?
-> When: open
-> Test "Simpler alternatives considered": find a simpler or better unlisted
-> way or say why none exists, state what would make the approach fail, and say
-> what you read.
-
-## Is the plan's level right?
-> Rate risk, openness and reach yourself by rule `ratings`; state what you
-> weighed and whether you agree (or judge the `Review` line and `Why`). A
-> rating or level that is too low is a finding touching the meaning.
-
-## What could be improved
-> Follow-ups worth offering, or "none".
+## Judgment
+> Give the verdict; detail exceptions only. Check scope, proof, standards,
+> risk, ratings and any research or alternatives due. If needed, use
+> `### Improvements` here: `- <what> · why: <why> · seen: <where> · for: <capability>`.
 
 ## Findings
 > Open findings, notes, or "none" (notes alone allow `passed`; a meaning
@@ -141,46 +102,14 @@ reviewer: written by the command: "same context" or "independent", and the model
 ## Mechanical check
 > (written by the command)
 
-## What was read and what the check flagged?
-> State what you read (mechanical check, plan, evidence, changed files) and
-> what the check flagged.
+## Checked
+> Name the commit and sources checked.
 
-## Is each task delivered as planned?
-> Read the diff task by task against the mechanical check's proof of record
-> (run no test; evidence is the worker's account, not proof). A failing or
-> timed-out proof is a finding; judge an observation proof by what it names.
-
-## Did anything unplanned change?
-> Every changed file no task names is explained, and each other change is
-> inside its task.
-
-## Was every action taken covered by an approval?
-> Compare evidence "Actions that needed a yes" against tasks' `Actions:`,
-> plan "Actions that need a yes", and later owner yeses; any uncovered action
-> is a finding. State what you compared, or "none taken".
-
-## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
-> When: simple
-> Judge in order, stating what you checked for each:
-> 1. Result matches only the item (nothing unlisted or excluded), even if a
->    task asked for it.
-> 2. Tasks and Parts affected stayed inside the item.
-> 3. Every changed file is in Parts affected, ratings still hold, and no
->    unnamed requirement is made untrue.
-
-## Were the planned tests and documents made?
-> Each planned test was written and run. Each document makes its planned point
-> to its reader and is true of what was built. When code or tests changed,
-> check the diff against the code-design and testing standards.
-
-## Is each scenario shown by evidence?
-> When: beyond or requirement-text
-> Each added or changed scenario is shown by evidence and the proposed
-> Delivered text is true. For each `owner`-confirmed scenario, add
-> `To check: <what to look at or run, and what they should see>`.
-
-## What could be improved
-> Follow-ups worth offering, or "none".
+## Judgment
+> Give the verdict; detail exceptions only. Check scope, approvals, standards,
+> proof and scenarios due; keep owner observation instructions. Name valid
+> evidence for unchanged scenarios too. If needed, use `### Improvements`
+> here: `- <what> · why: <why> · seen: <where> · for: <capability>`.
 
 ## Findings
 > Open findings, notes, or "none" (notes alone allow `passed`; a meaning

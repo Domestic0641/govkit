@@ -260,8 +260,8 @@ test('startRun threads --capability, --request capability tokens and the Phase 2
 // The records branch and saved start determine both the reads and what a second session sees.
 test('Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item and explicit IDs', () => inRepo(repo => {
   const base = seed(repo);
-  const row = (id, {summary = 'unrelated', seen = '', cap = 'new', status = 'open', by = 'agent'} = {}) => ({
-    path: `follow-ups/${id}.md`, content: `# ${summary}\n\n## What was seen\n${seen}\n\n${foot('follow-up', 'follow-ups', {summary, status})}- for: ${cap}\n- raised-by: ${by}\n`,
+  const row = (id, {summary = 'unrelated', seen = '', cap = 'new', status = 'open', by = 'agent', date = '2026-01-01'} = {}) => ({
+    path: `follow-ups/${id}.md`, content: `# ${summary}\n\n## What was seen\n${seen}\n\n${foot('follow-up', 'follow-ups', {summary, status}).replace('- date: 2026-01-01', `- date: ${date}`)}- for: ${cap}\n- raised-by: ${by}\n`,
   });
   commitRecords({repo, message: 'scope', files: [
     row('a-cap', {cap: 'notes'}), row('b-path', {seen: 'See `lib/cache.mjs`.'}),
@@ -269,6 +269,11 @@ test('Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item a
     row('e-overflow', {cap: 'notes'}), row('z-owner', {cap: 'notes', by: 'owner'}),
     row('aa-near', {seen: 'the broker in lib/cache.mjs.bak', by: 'owner'}),
     row('ab-closed', {cap: 'notes', status: 'done'}), row('ac-offer', {cap: 'notes', status: 'offered'}),
+    row('z-path-owner', {summary: 'lib/cache.mjs', by: 'owner'}),
+    row('z-terms-owner', {summary: 'Broker retry', by: 'owner'}),
+    row('cap-z-new', {cap: 'notes', date: '2026-12-03'}),
+    row('cap-tie-b', {cap: 'notes', date: '2026-12-02'}), row('cap-tie-a', {cap: 'notes', date: '2026-12-02'}),
+    row('u-unrelated', {cap: 'other', summary: 'Garden notes'}),
     {path: 'items/alpha.md', content: itemRecord('alpha', {base}).replace('## Follow-ups taken up\nnone', '## Follow-ups taken up\n- aa-near\n- d-agent (answered elsewhere)')},
   ]});
   let session = 0;
@@ -284,14 +289,14 @@ test('Phase 1 shortlists open follow-ups: capped ad-hoc matches vs wanted item a
     process.env.GIT_TRACE = trace;
     for (const [name, request, ids] of [['p1', 'Item: alpha', ['aa-near']], ['p2', 'Follow-ups: aa-near, b-path', ['aa-near', 'b-path']], ['p3', 'aa-near b-path', ['aa-near', 'b-path']]]) {
       const first = run(name, request);
-      check(first, ids, 7 - ids.length);
+      check(first, ids, 13 - ids.length);
       assert.ok(!readFileSync(join(first.dir, '.start.json'), 'utf8').includes(request));
-      check(run(name, undefined, true), ids, 7 - ids.length);
+      check(run(name, undefined, true), ids, 13 - ids.length);
     }
     assert.doesNotMatch(readFileSync(trace, 'utf8'), /:follow-ups\/a-cap\.md/);
   } finally {
     if (old === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = old;
   }
   for (const request of ['Item: missing', 'Follow-ups: aa-near, missing', 'aa-near, missing']) assert.throws(() => run('bad', request), /missing/);
-  for (const full of [false, true]) check(run('discover', 'The BROKER-retry in lib/cache.mjs', full), ['z-owner', 'a-cap', 'b-path', 'c-terms', 'd-agent'], 2);
+  for (const full of [false, true]) check(run('discover', 'The BROKER-retry in lib/cache.mjs', full), ['z-path-owner', 'z-terms-owner', 'z-owner', 'b-path', 'c-terms', 'cap-z-new', 'cap-tie-a', 'cap-tie-b'], 5);
 }));

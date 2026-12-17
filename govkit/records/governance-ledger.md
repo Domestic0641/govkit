@@ -46,11 +46,6 @@ recorded: <time the route recorded the entry> (written by the command)
 ## What comes next
 > Which item(s) to start next and why, dependencies (or none), and what the
 > owner said matters most.
-
-## Follow-ups read
-> Each open follow-up for these capabilities: taken up (by which item), left,
-> or not applicable; plus any offered, duplicate, or obsolete follow-ups to
-> keep, merge, or drop.
 ```
 
 ## Entry kind: withdrawn

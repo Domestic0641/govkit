@@ -2,7 +2,7 @@
 import {join, sep} from 'node:path';
 import {CHANGE_PREFIX} from './paths.mjs';
 import {parseLedger} from './records-core.mjs';
-import {scenariosOf, shownFor, applyRequirements, FACTORS, RATINGS} from './plan.mjs';
+import {criteriaOf, scenariosOf, shownFor, applyRequirements, FACTORS, RATINGS} from './plan.mjs';
 import {hv} from './target-core.mjs';
 import {refuse} from './refusal.mjs';
 import {ITEM_YES} from './action-core.mjs';
@@ -98,15 +98,34 @@ export const deliveredText = changes => changes.flatMap(r => changeLines(r).map(
 // The output lines of a merge's requirement changes and items.
 export const deliveredLines = d => [...(deliveredText(d?.changes ?? []).map(l => `requirement: ${l}`)), ...(d?.changes?.some(r => changeLines(r).length) ? [] : ['requirements: no change']), `items delivered: ${(d?.items ?? []).join(', ') || 'none'}`];
 
+const criteriaFor = (items, ids, baseline) => {
+  const parsed = Object.fromEntries(Object.entries(items).map(([id, it]) => [id, it.parsed]));
+  return baseline === undefined ? scenariosOf(parsed, ids) : criteriaOf(parsed, ids, baseline);
+};
+
 // ---- who confirms each scenario (the plan's Confirmed by column)
-// [{key, by, text}] for each scenario of the plan's items: `key` is "<item> · <requirement> · <scenario name>" (`also`: with the number, as start completion prints it), `by` the row's Confirmed by ('' for a plan from before the column).
-export const confirmRows = (items, plan) => scenariosOf(Object.fromEntries(Object.entries(items).map(([id, it]) => [id, it.parsed])), plan.items).map(s => {
+// [{key, also, by, text}] for each scenario of the plan's items: `key` is "<item> · <requirement> · <scenario name>" (`also`: with the number, as start completion prints it), `by` the row's Confirmed by ('' for a plan from before the column).
+export const confirmRows = (items, plan, baseline) => criteriaFor(items, plan.items, baseline).map(s => {
   const row = shownFor(plan.shown.rows, s);
-  return {key: `${s.item} · ${s.requirement} · ${s.name}`, also: `${s.item} · ${s.requirement} · ${s.scenario} (${s.name})`, by: row?.confirmedBy ?? '', text: row?.text ?? 'no row in the plan'};
+  return {
+    key: `${s.item} · ${s.requirement} · ${s.name}`,
+    also: `${s.item} · ${s.requirement} · ${s.scenario} (${s.name})`,
+    by: row?.confirmedBy ?? '',
+    text: row?.text ?? 'no row in the plan',
+    ...(s.status ? {status: s.status} : {}),
+    ...(s.was?.text ? {was: s.was.text} : {}),
+    ...(s.text ? {scenarioText: s.text} : {}),
+  };
 });
+const confirmRowText = r => {
+  const base = r.text === 'no row in the plan' && r.scenarioText ? `${r.text} (${r.scenarioText})` : r.text;
+  if (r.status === 'changed' && r.was) return `${base} (was: ${r.was})`;
+  if (r.status === 'removed' && r.scenarioText && r.text !== 'no row in the plan') return `${base} [removed: ${r.scenarioText}]`;
+  return base;
+};
 // The check's lines: the rows by who confirms them, and how the completion entry's Scenarios should read.
 export const confirmLines = rows => {
-  const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${r.text}`), L = [];
+  const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${confirmRowText(r)}`), L = [];
   if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line holds "observed: <what the owner said they saw, in their words>" or "observed: not observed: <their words accepting without looking>"):', ...list(by('owner')));
   if (by('proof').length) L.push('Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):', ...list(by('proof')));
   if (rows.some(r => !['owner', 'proof'].includes(r.by))) L.push('Rows the plan does not mark:', ...list(rows.filter(r => !['owner', 'proof'].includes(r.by))));
@@ -157,10 +176,14 @@ export const appliedText = changes => changes.flatMap(r => [...r.added, ...r.cha
 }));
 
 // ---- completion-block composition from plain plan, item and entry facts
-export const completionScenarios = (plan, items) => {
+export const completionScenarios = (plan, items, baseline) => {
   const L = ['## Scenarios', ''];
-  const scen = scenariosOf(Object.fromEntries(Object.entries(items).map(([id, it]) => [id, it.parsed])), plan.items);
-  for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}): ${c.text}`, `  - What the owner will see: ${shownFor(plan.shown.rows, c)?.text ?? 'no row in the plan'}`, `  - Confirmed by: ${shownFor(plan.shown.rows, c)?.confirmedBy || 'not marked'}`);
+  const scen = criteriaFor(items, plan.items, baseline);
+  for (const c of scen) {
+    const label = c.status === 'removed' ? ` (${c.name}) [removed]` : ` (${c.name})`;
+    const text = c.status === 'changed' && c.was?.text ? `${c.text} (was: ${c.was.text})` : c.text;
+    L.push(`- ${c.item} · ${c.requirement} · ${c.scenario}${label}: ${text}`, `  - What the owner will see: ${shownFor(plan.shown.rows, c)?.text ?? 'no row in the plan'}`, `  - Confirmed by: ${shownFor(plan.shown.rows, c)?.confirmedBy || 'not marked'}`);
+  }
   if (!scen.length) L.push('none');
   return L;
 };

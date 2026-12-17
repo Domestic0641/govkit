@@ -8,83 +8,11 @@ A line "Due only when …" under a section gives the condition its template carr
 
 ## Item (what the owner wants)
 
-Template: `govkit/records/items.md`
+Template: [`govkit/records/items.md`](../records/items.md)
 
 ### Entry: item
 
-**<title: a plain outcome in under twelve words>**
-
-**Why**
-
-What is wrong today, in the owner's terms (at most two short sentences, ~60 words). What is wanted instead goes under What changes.
-
-**Contributes to**
-
-One bullet per touched capability: `- <capability>: <how this serves its purpose, one sentence>`. Then `- Objective: <project objective from AGENTS.md or the owner's words, and how this serves it>`.
-
-**What changes**
-
-Three to five bullets in plain words (no file or function names): what will be true in the owner's terms — what is wanted, never how to build it.
-
-**Why this is the least**
-
-One or two plain sentences: why this is the least that delivers what is wanted, and what a smaller version would leave undone.
-
-**You will see**
-
-One to three bullets: what the owner can look at or do to know it works.
-
-**Not included**
-
-What a reader might expect that this item does not do, one bullet each.
-
-**Depends on**
-
-"none", or `- <id>: <reason>` for each item that must be delivered first.
-
-**Capability: <name>**
-
-One section per touched capability; omit unused groups below. If no requirement changes, write only `No requirement changes: <why>`. A requirement is one plain sentence (what will be true, no design choice). Offer concrete scenarios (edge cases included) and ask the owner which are right, wrong or missing. Write a changed requirement whole with all scenarios.
-
-**Added requirements**
-
-No `(R<n>)` number; assigned at acceptance.
-
-**Requirement: <name>**
-
-- `<One plain sentence: what will be true.>`
-
-**Scenario: <short name>**
-
-- `- WHEN <a situation>`
-- `- THEN <what happens>`
-
-**Changed requirements**
-
-**Requirement: <name> (R<n>)**
-
-- `<The requirement as it will read, whole: its sentence and every scenario.>`
-
-**Scenario: <short name>**
-
-- `- WHEN <a situation>`
-- `- THEN <what happens>`
-
-**Removed requirements**
-
-**Requirement: <name> (R<n>)**
-
-- `Because <the reason>.`
-
-**Follow-ups taken up**
-
-Each follow-up this item answers, by id, or "none".
-
-**Record**
-
-- `- <header, as `header.md`>`
-- `- status: <wanted | dropped>`
-- `- note: <dropped: the owner's words>`
+See [`govkit/records/items.md`](../records/items.md) for the authoritative item fields and prompts.
 
 ## Capability: purpose and requirements
 
@@ -208,64 +136,11 @@ What the repository shows, and confidence (one or two lines).
 
 ## Governance ledger (approvals before a plan exists)
 
-Template: `govkit/records/governance-ledger.md`
+Template: [`govkit/records/governance-ledger.md`](../records/governance-ledger.md)
 
 ### Entry: approval
 
-- `<header, as `header.md`>`
-- `concerns: <capabilities and items covered> (written by the command)`
-- `checked: <time of the check> (written by the command)`
-- `recorded: <time the route recorded the entry> (written by the command)`
-
-**Approved**
-
-(written by the command)
-
-**Shown to the owner**
-
-(written by the command)
-
-**Actions that need a yes**
-
-Optional. Known actions on the always-ask list (rule `always`), one bullet each: what it is and where. Leave empty if none is known.
-
-**What it serves**
-
-Due only when the work is on the simple path.
-
-The capability the item serves, in one line.
-
-**How it was worked out**
-
-Due only when the work is beyond the simple path.
-
-The owner's request in their words, and what the conversation settled: what changed and what the owner ruled out.
-
-**Research relied on**
-
-Due only when the work is beyond the simple path.
-
-Research entries this intent rests on (`#n` and what it settled), or "none needed: <why>".
-
-**Capabilities and overlaps**
-
-Due only when the work is beyond the simple path.
-
-Why each requirement belongs in its capability (existing or new; rule `capabilities`). Each overlap with another item or open plan: taken in, kept apart (boundary), or follow-up; or "none found".
-
-**Why these items**
-
-Due only when the work is beyond the simple path.
-
-Why each item is needed and why no two can be one (fewest items, each an outcome the owner would accept alone).
-
-**What comes next**
-
-Which item(s) to start next and why, dependencies (or none), and what the owner said matters most.
-
-**Follow-ups read**
-
-Each open follow-up for these capabilities: taken up (by which item), left, or not applicable; plus any offered, duplicate, or obsolete follow-ups to keep, merge, or drop.
+See [`govkit/records/governance-ledger.md`](../records/governance-ledger.md) for the authoritative Phase 1 approval fields and prompts.
 
 ### Entry: withdrawn
 
@@ -278,7 +153,7 @@ Each open follow-up for these capabilities: taken up (by which item), left, or n
 
 ## Plan
 
-Template: `govkit/records/plan.md`
+Template: [`govkit/records/plan.md`](../records/plan.md)
 
 ### Entry: meaning
 
@@ -363,11 +238,7 @@ One bullet per assumption and risk (as below), or "none" with the reason.
 
 Due only when the work is beyond the simple path.
 
-Fill the last two cells of each row: "What the owner will see" in the owner's terms (no test, file or command), and "Confirmed by": `owner` (the owner would notice it in practice) or `proof` (a test or check shows it).
-
-| Item | Requirement | Scenario | What the owner will see | Confirmed by |
-|---|---|---|---|---|
-| <item id> | <requirement name> | <scenario name> | <what the owner will see> | <owner or proof> |
+See [`govkit/records/plan.md`](../records/plan.md) for the current delta-row prompt and table columns.
 
 **Not included**
 
@@ -424,7 +295,7 @@ Realizes: exact requirement names, separated by semicolons. Mechanical: `eligibl
 
 ## Plan ledger (approval, reviews, evidence, completion)
 
-Template: `govkit/records/plan-ledger.md`
+Template: [`govkit/records/plan-ledger.md`](../records/plan-ledger.md)
 
 ### Entry: approval
 
@@ -453,70 +324,7 @@ Template: `govkit/records/plan-ledger.md`
 
 ### Entry: plan-review
 
-- `<header, as `header.md`>`
-- `reviewer: written by the command: "same context" or "independent", and the model`
-- `level: <check | review | challenge>`
-- `meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)`
-
-**Read**
-
-Commit and sources read (capabilities, purposes, items, research, Meaning, Tasks); add what you read beyond the printed inputs. Read nothing unapproved as approved.
-
-**Do the tasks carry the whole meaning and nothing more?**
-
-Each scenario of the items has a task that delivers it. Each proof shows what it claims and is one named test or short check (a suite or long job is a finding). Each `Where: here` is a small, bounded, low-risk edit. State what you checked and what it showed, or point to a finding.
-
-**Are the Tests and Documentation sections sound?**
-
-Tests and Documentation are sound; each document names its file, reader and point. State what you checked and what it showed.
-
-**Are the stated risks true, and what was left out?**
-
-Level review. Test each risk and assumption the plan states (is it true, is damage limited as claimed?). Check against the repository itself that research covers every surface the Meaning touches.
-
-**Can the tasks deliver the meaning and serve the purposes?**
-
-The tasks deliver the Meaning, the Meaning delivers its items and serves their purposes, and untouched requirements of touched capabilities stay true. State what you read and what it showed.
-
-**Is the research enough to judge the approach?**
-
-Due only when the work's openness is rated middle or high.
-
-Say whether the research is enough to judge the approach and alternatives: every decision and claim in the Meaning rests on a report, with no key question unasked.
-
-**Is there a better way the plan did not list?**
-
-Due only when the work's openness is rated middle or high.
-
-Test "Simpler alternatives considered": find a simpler or better unlisted way or say why none exists, state what would make the approach fail, and say what you read.
-
-**Is the plan's level right?**
-
-Rate risk, openness and reach yourself by rule `ratings`; state what you weighed and whether you agree (or judge the `Review` line and `Why`). A rating or level that is too low is a finding touching the meaning.
-
-**What could be improved**
-
-Follow-ups worth offering, or "none".
-
-**Findings**
-
-Open findings, notes, or "none" (notes alone allow `passed`; a meaning change is a finding touching the meaning).
-
-### made by `govkit start delivery-review`
-
-- `<header, as above; `reviewer: same context · <model>`>`
-
-**What was corrected**
-
-What changed since the last review, and the finding that caused it.
-
-**Checked against**
-
-Finding, commit, and parts of the plan the correction touches.
-
-**Findings**
-
-Open findings, notes, or "none".
+See [`govkit/records/plan-ledger.md`](../records/plan-ledger.md) for the authoritative plan-review fields and prompts (`Checked`, `Judgment` with optional `### Improvements`, `Findings`, and the short correction form).
 
 ### Entry: evidence
 
@@ -551,59 +359,7 @@ Open findings, notes, or "none".
 
 ### Entry: delivery-review
 
-- `<header, as `header.md`>`
-- `reviewer: written by the command: "same context" or "independent", and the model`
-
-**Proofs run**
-
-(written by the command)
-
-**Mechanical check**
-
-(written by the command)
-
-**What was read and what the check flagged?**
-
-State what you read (mechanical check, plan, evidence, changed files) and what the check flagged.
-
-**Is each task delivered as planned?**
-
-Read the diff task by task against the mechanical check's proof of record (run no test; evidence is the worker's account, not proof). A failing or timed-out proof is a finding; judge an observation proof by what it names.
-
-**Did anything unplanned change?**
-
-Every changed file no task names is explained, and each other change is inside its task.
-
-**Was every action taken covered by an approval?**
-
-Compare evidence "Actions that needed a yes" against tasks' `Actions:`, plan "Actions that need a yes", and later owner yeses; any uncovered action is a finding. State what you compared, or "none taken".
-
-**Does the result stay within its listed parts, its ratings and every requirement the item did not name?**
-
-Due only when the work is on the simple path.
-
-Judge in order, stating what you checked for each:
-1. Result matches only the item (nothing unlisted or excluded), even if a    task asked for it.
-2. Tasks and Parts affected stayed inside the item.
-3. Every changed file is in Parts affected, ratings still hold, and no    unnamed requirement is made untrue.
-
-**Were the planned tests and documents made?**
-
-Each planned test was written and run. Each document makes its planned point to its reader and is true of what was built.
-
-**Is each scenario shown by evidence?**
-
-Due only when the work is beyond the simple path, or the item holds requirement text.
-
-Each added or changed scenario is shown by evidence and the proposed Delivered text is true. For each `owner`-confirmed scenario, add `To check: <what to look at or run, and what they should see>`.
-
-**What could be improved**
-
-Follow-ups worth offering, or "none".
-
-**Findings**
-
-Open findings, notes, or "none" (notes alone allow `passed`; a meaning change is a finding touching the meaning).
+See [`govkit/records/plan-ledger.md`](../records/plan-ledger.md) for the authoritative delivery-review fields and prompts (`Proofs run`, `Mechanical check`, `Checked`, `Judgment` with optional `### Improvements`, and `Findings`).
 
 ### Entry: owner-answer
 

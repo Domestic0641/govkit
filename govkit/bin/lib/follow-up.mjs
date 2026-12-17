@@ -133,7 +133,9 @@ export function fileImprovements(ctx, {entries, plan}) {
     if (have.some(f => f.seenIn === seenIn && f.summary === x.summary)) continue;
     const target = names.includes(x.target) ? x.target : TARGET_NEW;   // the capability the bullet names in its `for:` part, exactly; else new
     try {
-      const r = commitFollowUp(ctx, {target: checkTarget(repo, target), summary: x.summary, seenIn, owner: '', bodies: {why: x.why || 'the worker gave no reason', seen: x.seen || 'the worker gave no evidence', approach: 'none', notChecked: 'none'}});
+      if (collapse(x.why) === '') throw refuse('missing', 'retry-safe', `the improvement "${x.summary}" needs a why: how this bears on the target.`, NOTHING_WRITTEN);
+      if (collapse(x.seen) === '') throw refuse('missing', 'retry-safe', `the improvement "${x.summary}" needs a seen: what happened, with the commit, file or entry that shows it.`, NOTHING_WRITTEN);
+      const r = commitFollowUp(ctx, {target: checkTarget(repo, target), summary: x.summary, seenIn, owner: '', bodies: {why: x.why, seen: x.seen, approach: 'none', notChecked: 'none'}});
       have.push({id: r.id, seenIn, summary: x.summary});
       lines.push(`filed follow-up: ${r.id} · offered · for ${target === TARGET_NEW ? 'new' : target}: ${x.summary}`);
     } catch (err) { lines.push(`could not file "${x.summary}": ${String(err.message).split('\n')[0]}`); }
@@ -194,7 +196,7 @@ export function merge(ctx, opts = {}) {
     return raw;
   };
   const keptRaw = read(into), kept = footEntry(keptRaw) ?? {header: []}, keptStatus = hv(kept, 'status');
-  if (!['open', 'offered'].includes(keptStatus)) throw refuse('bad-target', 'stop', `follow-up ${into} is ${keptStatus || 'in no status'}; the one kept is open or offered, not ${keptStatus || 'that'}.`, NOTHING_WRITTEN);
+  if (!['open', 'offered', 'taken'].includes(keptStatus)) throw refuse('bad-target', 'stop', `follow-up ${into} is ${keptStatus || 'in no status'}; the one kept is open, offered or taken, not ${keptStatus || 'that'}.`, NOTHING_WRITTEN);
   const files = [], lines = [];
   let content = keptRaw;
   for (const id of ids) {

@@ -72,9 +72,8 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## How each scenario is shown
 > When: beyond
-> Fill the last two cells of each row: "What the owner will see" in the owner's
-> terms (no test, file or command), and "Confirmed by": `owner` (the owner
-> would notice it in practice) or `proof` (a test or check shows it).
+> For changed, added or removed scenarios, say what the owner sees and who
+> confirms: `owner` or `proof`.
 
 | Item | Requirement | Scenario | What the owner will see | Confirmed by |
 |---|---|---|---|---|

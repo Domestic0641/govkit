@@ -6,20 +6,22 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, sharedGuidance, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
+import {judgmentVerdict} from './records-core.mjs';
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, isPlanFormat} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf, baselineOfItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
-import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf} from './plan-state.mjs';
+import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf, takeUpLinks} from './plan-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
 import {draftPlan} from './place-state.mjs';
 import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
+import {MOVES} from './follow-up-core.mjs';
 import {NAME, CHANGE_PREFIX} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded, hasBranch} from './target.mjs';
@@ -338,7 +340,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
     }
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
-      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Follow-ups read' && record === 'governance-ledger' && entry === 'approval' ? followUpsStatus(ctx, dir, stage) : a === '' && h === '## Actions that need a yes' && record === 'governance-ledger' && entry === 'approval' ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
+      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Actions that need a yes' && record === 'governance-ledger' && entry === 'approval' ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     // An explicitly pending or unavailable mechanical result is not proof of a delivery: only a terminal result may be recorded.
@@ -346,6 +348,16 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
       const sec = secs.find(x => x.heading === '## Mechanical check'), a = sec ? answerOf(sec.lines) : '';
       if (a && /(^|\n)\s*(running|pending|unavailable|not available)\b/i.test(a))
         problems.push({name: `${pre}Mechanical check`, what: 'the mechanical result is not terminal (running, pending or unavailable); it cannot be recorded as proof: run govkit deliver-check and record its terminal result', section: 'Mechanical check', ...at});
+    }
+    if (['plan-review', 'delivery-review'].includes(entry) && !shortEntry) {
+      const sec = secs.find(x => x.heading === '## Judgment');
+      if (sec) {
+        const a = answerOf(sec.lines), v = judgmentVerdict(sec.lines);
+        if (a !== '' && v === '')
+          problems.push({name: `${pre}Judgment`, what: 'give the verdict before "### Improvements"; an optional Improvements block alone is not a judgment', section: 'Judgment', ...at});
+        else if (v !== '' && /<[^<>]+>/.test(v))
+          problems.push({name: `${pre}Judgment`, what: `still holds a placeholder: ${v.split('\n')[0]}`, section: 'Judgment', ...at});
+      }
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
     for (const m of validateLedgerEntry(kitRoot, e, holds)) {
@@ -401,7 +413,7 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
   }
   if (entry === 'plan-review') {
     const plan = parsePlan(planText(repo, t.name) ?? ''), caps = [...new Set(plan.items.flatMap(id => (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name)))];
-    return fillSection(text, '## Read', `Commit ${shortRef(repo, 'HEAD')}: ${planFile(t.name)}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
+    return fillSection(text, '## Checked', `Commit ${shortRef(repo, 'HEAD')}: ${planFile(t.name)}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
   }
   return text;
 }
@@ -418,7 +430,7 @@ function fillSection(text, heading, words) {
   all.splice(at, 0, words);
   return all.join('\n');
 }
-const itemLabels = ['Why this is the least', 'Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Follow-ups taken up'];
+const itemLabels = ['Why', 'What changes', 'You will see', 'Not included', 'Depends on', 'Follow-ups taken up'];
 // The row a problem of checkItem belongs to, by the name its message starts with.
 function itemGap(msg, first) {
   const L = itemLabels.find(l => msg.startsWith(l) || msg.startsWith(`"## ${l}"`)), c = /^capability "([^"]+)"/.exec(msg) ?? (/^(add|change|remove) /.test(msg) && first ? [0, first] : null);
@@ -443,8 +455,8 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
   if (!it) return {rows: [{name: '(the draft)', status: 'wrong: it must be a title, the sections, then a "## Record" foot of "- key: value" lines', unnamed: true}]};
   const heads = it.parsed.sections ?? [];
   rows.push({name: 'title', status: it.parsed.title ? 'ok' : 'missing', field: true, key: 'title'});
-  for (const h of ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on']) {
-    const v = { 'Why': it.parsed.why, 'Contributes to': it.parsed.contributesText, 'What changes': it.parsed.whatChanges, 'Why this is the least': it.parsed.least, 'You will see': it.parsed.see, 'Not included': it.parsed.notIncluded, 'Depends on': it.parsed.dependsText }[h];
+  for (const h of ['Why', 'What changes', 'You will see', 'Not included', 'Depends on']) {
+    const v = { 'Why': it.parsed.why, 'What changes': it.parsed.whatChanges, 'You will see': it.parsed.see, 'Not included': it.parsed.notIncluded, 'Depends on': it.parsed.dependsText }[h];
     rows.push({name: h, section: h, status: heads.includes(h) && String(v ?? '').trim() ? 'ok' : 'missing'});
   }
   for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length || c.noChange ? 'ok' : c.bad.length ? `wrong: ${c.bad.join('; ')}` : 'missing'});
@@ -460,6 +472,15 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     const view = projectItems(repo, ref, {overlay: {...draftedItems(dir, 'intent'), [id]: it}, except: t.name});
     for (const m of checkItems(view.wanted, view.delivered)) if (m.startsWith(`item "${id}" depends on "`)) problems.push({...itemGap(m.replace(/^item "[^"]*" /, ''), null), what: m.replace(/^item "[^"]*" /, '')});
   } catch { /* the route check says why */ }
+  // An item's actual take-up references: known follow-up ids that can still be taken, or be answered elsewhere.
+  const followUps = new Map(followUpsOf(repo).map(f => [f.id, f]));
+  for (const {id: fid, answered} of takeUpLinks(text)) {
+    const wrong = what => problems.push({name: 'Follow-ups taken up', what, section: 'Follow-ups taken up'});
+    if (!NAME.test(fid)) { wrong(`"${fid}" is not a follow-up id`); continue; }
+    const f = followUps.get(fid);
+    if (!f) { wrong(`there is no follow-up "${fid}"`); continue; }
+    if (!answered && !(MOVES[f.status] ?? []).includes('taken')) wrong(`follow-up ${fid} is ${f.status || 'in no status'}; it can be taken up only from open or offered`);
+  }
   return {rows: merge(rows, problems), notes: itemNotes(it.parsed, id)};
 }
 // The row a problem of checkPlan belongs to: the section its message starts with, or a task.
@@ -474,17 +495,6 @@ function planGap(msg, plan, names) {
   if (/^Tasks:|^the plan has no task/.test(msg)) return {name: 'Tasks', section: 'Tasks'};
   if (/Items line|names no item|names item|the item "/.test(msg)) return {name: 'Items', field: true, key: 'Items'};
   return {name: '(the draft)', unnamed: true};
-}
-// A governance approval's "Follow-ups read" left empty: fine (the command writes "none open") when no follow-up is open for the capabilities the drafts touch.
-export function intentCapabilities(dir, stage) {
-  let files = []; try { files = readdirSync(dir); } catch { /* none */ }
-  return new Set([...Object.values(draftedItems(dir, stage)).flatMap(it => it.parsed.capabilities.map(c => c.name)), ...files.map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean)]);
-}
-function followUpsStatus(ctx, dir, stage) {
-  // Every Phase 1 path, simple and in place included: an open follow-up for a capability drafted here must be answered, and an offered
-  // one is settled in the same ask (keep, merge or drop), so it is asked for too.
-  const caps = intentCapabilities(dir, stage), due = followUpsOf(ctx.repo).filter(f => (f.status === 'open' || f.status === 'offered') && caps.has(f.for));
-  return due.length ? `missing: ${due.length} open or offered follow-up${due.length > 1 ? 's' : ''} to answer: ${due.map(f => f.id).join(', ')}` : 'ok';
 }
 // The item drafts in planning, as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {
@@ -502,9 +512,12 @@ function draftedItems(dir, stage) {
   }
   return out;
 }
-export function effectiveItems(repo, t, stage, dir, ids) {
+export function effectiveItemRecords(repo, t, stage, dir, ids) {
   const view = projectItems(repo, defaultOrHead(repo), {overlay: draftedItems(dir, stage), except: t.name});
-  return Object.fromEntries(ids.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
+  return Object.fromEntries(ids.filter(id => view.wanted[id]).map(id => [id, view.all[id]]).filter(([, it]) => it));
+}
+export function effectiveItems(repo, t, stage, dir, ids) {
+  return Object.fromEntries(Object.entries(effectiveItemRecords(repo, t, stage, dir, ids)).map(([id, it]) => [id, it.parsed]));
 }
 // The newest `plan written` commit on a change's branch, read from Git here so that record-cmd needs no new import from action.mjs.
 function writtenCommit(repo, t) {
@@ -518,14 +531,14 @@ function writtenCommit(repo, t) {
   return null;
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
-  const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
+  const {repo, kitRoot} = ctx, plan = parsePlan(text), records = effectiveItemRecords(repo, t, stage, dir, plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
   const kitText = kitTextOf(repo), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
   // A plan written on the simple path and raised since is still the short plan: the same relaxation as checkPlanWritten.
   const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(readAt(repo, written.commit, planFile(t.name)) ?? '') : null;
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && !!prior?.ratings?.present && follows(prior).path === 'simple';
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
   const due = dueOf(kitRoot, asShort, kitText), blocks = dueBlocksOf(kitRoot, asShort, kitText);
-  const bad = checkPlan(asShort, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
+  const bad = checkPlan(asShort, {items, baseline, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
   // The new format's exact lists are checked here as the route checks them, with a Git file predicate: a folder is not a file and
   // "none" is a list with nothing on it. Paths removed or renamed since the merge-base count as having been there. A plan from before the format keeps the receipt it always had.
   const mb = (git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true}) ?? '').trim(), gone = new Set();

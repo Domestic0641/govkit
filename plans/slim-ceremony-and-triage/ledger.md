@@ -452,3 +452,412 @@ none
 ## Findings
 - [corrected] Replan pending assignments economically before dispatch. Owner: “Yes and ensure you have captured all of these recommendations linked them to the appropsote items so they get incorporated into the planning” (yes to re-sequencing and recovery planning only, not resuming execution). · evidence: Seven of eight assignments select strong architect; five have at least nine writes. Keep the first outcome and proof, check overlap, bound reads, settle judgment before handing down focused command-proven work, compare shared setup and total cost, and show remaining mix and exceptions before any restart. Do not add replacement safeguards to ceremony. · touches: tasks · why: Replanned remaining work into 10 bounded tasks (9 executor, 1 consolidated strong-architect wording/limits pass) with symbol pointers and bounded reads, plus narrow Task 2 for the shortlist cap/order gap.
 - [corrected] Account for the interrupted take-up test and worker state before reuse. · evidence: Loop stopped; tasks-20261216052059 hand marked running, local turn ended aborted. Comparing its pre-launch worktree snapshot to current files found only tests/govkit/action-intent.test.mjs changed since then. Preserve it without credit; the prior nine changed files still match the snapshot. No take-up proof observed. Confirm the hand is settled and require current proof before counting that test. · touches: tasks · why: Confirmed aborted hand tasks-20261216052059 is gone; Task 4 starts from the preserved uncredited edit in tests/govkit/action-intent.test.mjs and requires red-then-green proof.
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Extend the Phase 1 discovery shortlist to rank open matches owner, path, summary terms, capability, newest date and ID, capped at eight while leaving scoped modes unchanged.
+task: 2
+outcome: done
+worker: tasks-20261217022415 · deepseek/deepseek-flash
+
+## Done
+- Extended `tests/govkit/start-inputs.test.mjs` Phase 1 shortlist test with dated rows, eleven ad-hoc matches, competing owner/path/terms/capability signals, a newest-date and same-date ID tie, and an unrelated open record; kept wanted-item and explicit-ID scoped cases, the omitted count and the no-unrelated-read check.
+- Updated `signals` and `shortlist` only in `govkit/bin/lib/follow-up-core.mjs`: open only; owner first; then exact repo path in summary/observation, summary-term similarity using `similarOf` word semantics, capability, newest date and ID; capped at eight. Explicit and wanted-item scope still bypass shortlist.
+
+## Proof observed
+- Command: node --test --test-name-pattern="Phase 1 shortlists open follow-ups" tests/govkit/start-inputs.test.mjs
+- Expected: exits 0: the command output distinguishes capped ad-hoc matches from both pre-scoped modes. Require eight in approved order with the correct remainder.
+
+Observed red before implementation: old order and five-match cap failed. After the change the command exits 0 with one passing test.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Applied approved kit wording edits, linked authoritative templates in docs, and lowered exact text and start limits.
+task: 3
+outcome: done
+worker: tasks-20261217022809 · gemini-4-neon
+
+## Done
+- `govkit/cards/planning.md` · kit planner or intent author · user guidance · Deleted the Phase 1 capability-backlog triage sentence from `shape-items` using only the approved Kit text proof row.
+- `govkit/rules/follow-ups.md` · kit planner, reviewer or record author · user guidance · Kept completion offers unchanged, separated newly noticed work outside a change from intent, retained taking up only follow-ups the item resolves, and pointed workers to the current record's improvement prompt.
+- `govkit/records/governance-ledger.md` · kit planner or intent author · user guidance · Removed the Phase 1 `## Follow-ups read` section and prompt from new approval drafts.
+- `govkit/docs/what-every-record-asks.md` · intent author, kit planner, reviewer or record author · user guidance · Removed the retired Phase 1 `Follow-ups read` accounting prompt and replaced duplicate instructions for changed item, Phase 1 approval, plan scenario-delta, and review entries with links to their authoritative templates; left completion guidance unchanged.
+- `govkit/records/items.md` · kit planner, reviewer or record author · user guidance · Removed `## Contributes to` and `## Why this is the least`, and added the brief simple/in-place sufficiency prompt under `## Why`.
+- `govkit/records/plan.md` · kit planner, reviewer or record author · user guidance · Replaced the `## How each scenario is shown` prompt with the approved delta-row wording for changed, added or removed scenarios.
+- `govkit/records/plan-ledger.md` · kit planner, reviewer or record author · user guidance · Replaced `plan-review` and `delivery-review` essay sections with `## Checked`, `## Judgment` (including optional `### Improvements` format and unchanged-scenario evidence on delivery review), and `## Findings`, retaining `## Proofs run`, `## Mechanical check`, and the correction block.
+- `govkit/cards/plan-review.md` · kit planner, reviewer or record author · user guidance · Removed per-question `- Ask:` lines while keeping all review steps and `When: open` gates.
+- `govkit/cards/delivery-review.md` · kit planner, reviewer or record author · user guidance · Removed per-question `- Ask:` lines and replaced the `criteria-shown` step text with checking all criteria against evidence with or without a plan table.
+- `govkit/text-limits.txt` and `govkit/start-limits.txt` · Ran `node govkit/bin/text-limits.mjs --lower`, lowering 18 exact source, rendered-card, and start limits with 0 raises, 0 additions, and 0 removals.
+
+## Proof observed
+- Command: node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with exact source and rendered limits.
+- Observed: exited 0 (`✔ limit: the kit's text matches its list of limits`, 1 test, 1 pass, 0 fail); passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Phase 1 asks and records only the items' explicit follow-up take-ups; item take-up references are validated at submission, and the Phase 2 trace is item-scoped.
+task: 4
+outcome: done
+worker: tasks-20261217023036 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan-state.mjs`: `followUpsSpec` now passes only unanswered item take-ups (`takeUps`) to the Phase 1 ask; removed the Phase 1 offered/proposal projection. `fillApproval` now fills the Phase 2 `Follow-ups read` trace from the plan items' take-ups only.
+- `govkit/bin/lib/action.mjs`: removed the Phase 1 capability-wide follow-up filter from the `fillIntentApproval` call; kept the check-before-yes snapshot and the item take-up transition unchanged.
+- `govkit/bin/lib/action-core.mjs`: `fillIntentApproval` no longer fills or rewrites Phase 1 `Follow-ups read`; historical approvals are left untouched.
+- `govkit/bin/lib/plan.mjs`: `followUpsShown` prints only item take-ups in the Phase 1 ask and no offered follow-ups, discoveries or disposition prompts.
+- `govkit/bin/lib/record-cmd.mjs`: removed capability-wide Phase 1 `Follow-ups read` accounting (`followUpsStatus`, `intentCapabilities`); `analyseItem` validates item take-up references by id, existence and the existing `taken` transition rule.
+- `tests/govkit/record.test.mjs`: adapted the simple/beyond intent form assertions for removal of Follow-ups read and kept the rest of the submission gate.
+
+## Proof observed
+- Command: node --test --test-name-pattern="Phase 1 records only actual take-ups" tests/govkit/action-intent.test.mjs
+- Expected: exits 0: only the selected take-up is shown and marked taken; skipped items and offers require no answer.
+- Observed: exited 0 (1 pass, 0 fail).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Worker filing requires nonblank why and seen, reporting each refusal without losing valid siblings; merge now accepts a taken kept target and preserves its status and item link.
+task: 5
+outcome: done
+worker: tasks-20261217023333 · deepseek/deepseek-flash
+
+## Done
+- govkit/bin/lib/follow-up.mjs: `fileImprovements` now refuses improvements with missing or blank why/seen before filing, reports each refusal through the existing per-improvement failure path, and leaves valid siblings and task entries untouched. `merge` now accepts a `taken` kept target; the kept file keeps its status and note/item link, still requires the owner's words and commits all changes atomically.
+- tests/govkit/follow-up.test.mjs: added the taken-target merge regression and the incomplete worker follow-up regression using the existing temporary-records fixture.
+
+## Proof observed
+- Command: node --test --test-name-pattern="taken target or incomplete worker follow-up" tests/govkit/follow-up.test.mjs
+- Expected: passes: a taken target retains its original disposition, and missing/blank reasons or observations do not file.
+Observed red on both cases before the code change, then green on the same command with the tests unchanged (2 passed, 0 failed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Slimmed item validation and asks to keep scope, outcome, exclusions and only the requirement scenario delta, with the trusted pre-change baseline bound to the checked and recorded approval.
+task: 6
+outcome: done
+worker: tasks-20261217023421 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`: kept old records readable while `parseItem` and `checkItem` stop requiring `Contributes to` and `Why this is the least`; item asks keep Why, What changes, You will see and Not included; `planHow` shows Not included after Simpler alternatives considered; added pure `scenarioDiff` and `requirementDelta` keyed by requirement identity and normalized scenario name plus WHEN/THEN, preserving deleted and removed scenario text; `intentParts` renders only the starting item's requirement scenario delta against its pre-change baseline.
+- `govkit/bin/lib/action-core.mjs`: `specItem` carries the item's baseline and drops retired fields; `shownBlock` composes a supplied simple ask with its item scope, observable outcome, exclusions and approval actions, while non-simple intent keeps the concise item block.
+- `govkit/bin/lib/action.mjs`: added baseline lookup from the item's recorded base commit via `requirementsAt`/`revParse` and supplied it through the intent spec where the ask is checked and recorded, so the same checked text binds to approval.
+- `govkit/bin/lib/record-cmd.mjs`: item record labels and generated header loop now use Why, What changes, You will see, Not included, Depends on and Follow-ups taken up, leaving old recorded fields untouched.
+- `tests/govkit/check-route.test.mjs`: adapted the checked-to-recorded fixture's item block to the slim form and added the focused regression covering an item without retired headings, an omitted unchanged scenario, kept scope/outcomes/exclusions/actions, and matching checked and recorded asks.
+- `tests/govkit/action-intent.test.mjs`: added explicit absence assertions for the retired headings in the new item draft template and recorded intent ask while keeping workflow and approval assertions.
+- `tests/govkit/plan.test.mjs`: aligned item parsing, validation, formatter, plan ask and simple ask tests with the stable field contract and added pure coverage for scenario/requirement differences.
+
+## Proof observed
+- Command: node --test --test-name-pattern="slim item preserves the decision" tests/govkit/check-route.test.mjs
+- Expected: exits 0: the checked and recorded ask match, scope and outcomes survive, and unchanged scenarios do not repeat in the simple ask.
+Observed red before the fix with the item rejected for missing `Contributes to` and `Why this is the least`; after the code and aligned test changes the same command exits 0 with 1 passing test.
+
+## Differs from the task
+No; added explicit absence assertions in `action-intent.test.mjs` where no existing assertion required the retired headings.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Task 7: authored scenario coverage now compares each item's scenarios against requirements at its stored base, requires only added, changed and removed rows, keeps full legacy rows valid and refuses a missing baseline; drafts and inputs show the authored delta with the full criteria.
+task: 7
+outcome: done
+worker: tasks-20261217024151 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`: added `criteriaOf` and `baselineProblems`, made `scenariosOf`/`scenarioLines` and `checkPlan` compare against a pinned baseline when supplied, required authored delta rows only, accepted explicit full legacy rows, retained original scenario identity/text for changed and removed scenarios, and let draft templates carry a criteria locator.
+- `govkit/bin/lib/inputs.mjs`: added `baselineOfItems`, a shared criteria locator and full-criteria formatter, `deliveryCriteriaBlock`, and updated `planItemsData` to show the authored delta and complete criteria.
+- `govkit/bin/lib/plan-state.mjs`: loaded pre-change requirements through the item base for plan items and carried authored criteria (including original text for changed and removed scenarios) on parsed items for completion.
+- `govkit/bin/lib/place-state.mjs`: `draftPlanRun` now seeds authored delta rows only and adds a locator to the complete criteria; existing plans remain refused rather than rewritten.
+- `govkit/bin/lib/action.mjs`: supplied the shared item baseline to plan write/check and baseline-backed item criteria to the simple ask, and appended full review criteria at local delivery-review start.
+- `govkit/bin/lib/record-cmd.mjs`: exposed raw effective item records, passed the item baseline into plan submission checks, and kept explicit legacy rows valid while refusing missing baselines.
+- `tests/govkit/record.test.mjs`: added the `authored scenario coverage` regression test covering delta-only pass, full legacy rows pass, omitted changed/removed rows fail, and absent base fails.
+
+## Proof observed
+- Command: node --test --test-name-pattern="authored scenario coverage" tests/govkit/record.test.mjs
+- Expected: exits 0: delta-only and legacy pass, lost changed or removed rows and missing baseline fail.
+- Observed: the test first failed on the pre-change code with the omitted unchanged and removed-row checks, then passed after the change (1 test, 1 pass, 0 fail).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Legacy plans whose scenario table keeps all rows could be distinguished explicitly from delta plans during completion if historical plan-aware criteria are needed beyond the authored delta now carried on parsed items.
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: task 8: keep full criteria including unchanged and removed scenarios at completion
+task: 8
+outcome: done
+worker: tasks-20261217024744 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/complete-core.mjs`: Added `criteriaFor` using `criteriaOf` when `baseline` is provided so `confirmRows` and `completionScenarios` enumerate unchanged, added, changed (with pinned `was` text), and removed (with WHEN/THEN text) criteria, preserve explicit `owner` and `proof` rows, and leave unmarked rows without `confirmedBy` (`confirmLines` places them under `Rows the plan does not mark:` rather than `proof`).
+- `govkit/bin/lib/complete.mjs`: Passed `baselineOfItems(repo, ...)` to `completionScenarios` in `completionBlocks`, `confirmRows` in `acceptedRun` (`--check` report), and `confirmRows` in `acceptedRun` (`simple` completion path -> `simpleEntry`).
+- `tests/govkit/complete-merge.test.mjs`: Added `completion keeps unchanged and removed scenarios` exercising both the owner-facing confirmation workflow (unchanged, changed with original promised text, and removed with WHEN/THEN text and `owner` confirmation) and the simple no-table path with the same fixture facts; observed red before changing `complete-core.mjs`/`complete.mjs` and green after without modifying the test.
+
+## Proof observed
+- Command: node --test --test-name-pattern="completion keeps unchanged and removed scenarios" tests/govkit/complete-merge.test.mjs
+- Expected: exits 0: a retained regression proof is named, the removed case is still confirmable, and the simple no-table path does not lose any criterion.
+
+Observed: exited 0 (`1 passed, 0 failed`, 7425.636ms) after the final edits.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Validate exception-only review records, require verdict in Judgment, and update review record tests.
+task: 9
+outcome: done
+worker: tasks-20261217025037 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/records-core.mjs`: added `judgmentVerdict` to strip optional `### Improvements` when checking `## Judgment`, and updated `validateEntry` to reject a `## Judgment` with no verdict or a placeholder verdict as well as a nonterminal `## Mechanical check` in `delivery-review` while preserving historical readers, `dueSections`/`sectionsFor`, `sharedGuidance`, and `SHORT_SECTIONS`.
+- `govkit/bin/lib/record-cmd.mjs`: updated `analyseLedger` to reject `## Judgment` lacking a verdict before `### Improvements` or holding a placeholder verdict, and updated `prefill` for `plan-review` to populate `## Checked` instead of `## Read`.
+- `tests/govkit/records.test.mjs`: replaced older essay-heading and conditional-subset review fixtures with the exception-only review headings and added the `exception-only review records` test covering both short forms, `## Judgment` with/without verdict, placeholder verdict, and nonterminal/empty mechanical evidence.
+- `tests/govkit/record.test.mjs`: updated `plan-review` draft/gate fixtures from `## Is the plan's level right?` / `## Do the tasks carry the whole meaning and nothing more?` / `## Read` to `## Judgment` / `## Findings` / `## Checked` while retaining submission, route-gate, and legacy recheck coverage.
+
+## Proof observed
+- Command: node --test --test-name-pattern="exception-only review records" tests/govkit/records.test.mjs
+- Expected: exits 0: both short forms validate, while absent judgment or nonterminal required mechanical evidence does not.
+- Observed: ran red before fixing (failed on bare `### Improvements` without verdict), then exited 0 after fixing with 1 pass, 0 fail (`144.103379ms`); passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Keep review evidence reachable and file structured review offers once
+task: 10
+outcome: done
+worker: tasks-20261217025316 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/hand.mjs`: updated `reviewInputs` to pass `deliveryCriteriaBlock` (`Complete review criteria`) to independent `delivery-review`, give fresh `plan-review` cited research reports in full once, and give `delivery-review` and bounded re-reviews stable `records:research.md` locators for available cited research while preserving the current mechanical check.
+- `govkit/bin/lib/follow-up-core.mjs`: updated `improvementsOf` to parse `### Improvements` only inside `## Judgment` while continuing to read `## What could be improved` for worker evidence and ignoring ordinary verdict bullets.
+- `tests/govkit/hand-packets.test.mjs`: added `review keeps evidence and offers once` verifying fresh plan review full cited sources, delivery review full criteria + current mechanical check + fetchable research locator, and exactly-once follow-up filing from `### Improvements` alongside ordinary verdict bullets.
+
+## Proof observed
+- Command: node --test --test-name-pattern="review keeps evidence and offers once" tests/govkit/hand-packets.test.mjs
+- Expected: exits 0: the review can fetch the sources, sees independent check results, and only the explicit offer is filed once.
+- Observed: ran red before fixing (failed on missing `Complete review criteria` in delivery review packet), then ran green unchanged after edits (`1` test, `1` pass, `0` fail, exit 0), passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: slim-ceremony-and-triage
+action: execute
+route: findings
+date: 2026-12-17
+session: unknown
+authority: none needed
+base: c44940ebc
+summary: Limit lists verified with zero raises, additions or removals; live rehearsal blocked on unavailable $2-capped agent runner
+task: 11
+outcome: blocked
+worker: Gemini 4 Hydrogen (Medium)
+
+## Done
+- Verified `govkit/text-limits.txt` (15 lines lowered, 0 raised/added/removed) and `govkit/start-limits.txt` (3 lines lowered, 0 raised/added/removed) against both `c44940ebc` and merge-base `667875bca`.
+- Prepared disposable Linux repository at `/tmp/govkit-rehearsal/repo` with bare `origin.git`, `GOVKIT_LAUNCHER=none`, `notes` capability, and two offered follow-ups (`warn-when-note-text-is-empty-20261217`, `add-json-output-flag-20261217`), then attempted live intake via `claude -p --max-budget-usd 0.65 --output-format stream-json`.
+
+## Proof observed
+- Command: node --test --test-name-pattern="text matches its list of limits" tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with exact source and rendered limits. Record the live observation separately.
+- Result: exited 0 (1 passed, 0 failed in 75.3ms; exact source and rendered limits).
+- Live observation: 0 of 3 rehearsal sessions reached a decision point (0 of 1 intake, 0 of 1 fresh plan review, 0 of 1 delivery review). `claude -p` failed on turn 1 (`total_cost_usd: 0`, `api_error_code: oauth_not_allowed_for_organization`, HTTP 403) in `/tmp/govkit-rehearsal/logs/session-1-intake.jsonl`. `agy`, `codex`, and `paseo` have no `$2 total` dollar-cap flag/enforcement, so no live run was started on them.
+
+## Differs from the task
+- Stopped before completing the 3-session rehearsal cycle because no available real-agent runner supports both working auth and the required `$2 total` cost cap.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Live rehearsal blocked: `claude` CLI returned HTTP 403 `oauth_not_allowed_for_organization` (no Anthropic API key set), and `agy`, `codex`, and `paseo` lack a `$2 total` dollar-cap mechanism so cannot run without an unbounded substitute; owner can supply an Anthropic API key or approve an alternative cap/runner · evidence: `/tmp/govkit-rehearsal/logs/session-1-intake.jsonl` · touches: delivery

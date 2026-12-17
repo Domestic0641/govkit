@@ -1,18 +1,18 @@
 // Read-only plan state and approval/review helpers shared by action, completion, delivery, hand and record commands.
 import {footEntry} from './foot.mjs';
 import {commitOf, git, branchTip, readAt, listAt} from './git-store.mjs';
-import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer} from './inputs.mjs';
+import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer, baselineOfItems} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, itemFile} from './paths.mjs';
 import {parseLedger, answerOf} from './records-core.mjs';
 import {newEntry, withoutInstructions} from './records.mjs';
 import {readRecord} from './store.mjs';
-import {parsePlan, follows, phaseOneRatingsOf, approvedOf, withoutLevel, lineDiff, orderOf, intentShown, revisedShown, planShown, planLevel, isPlanFormat} from './plan.mjs';
+import {parsePlan, follows, phaseOneRatingsOf, approvedOf, withoutLevel, lineDiff, orderOf, intentShown, revisedShown, planShown, planLevel, isPlanFormat, criteriaOf} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {hv, collapse, setHeader, firstLine} from './target-core.mjs';
 import {targetOf, shortOf, hasBranch, stageOf, changeFolder, checkout, draftDir, readStart, sha1} from './target.mjs';
 import {specItem, comesNextOf, lookOfPlan, ITEM_YES, DONE_IN_PLACE, reviewedPlanRefusal, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, draftHolds, inPlaceOf, nextDecision, followsOf, ratedPlan, changedParts} from './action-core.mjs';
 import {confirmRows, requirementChanges} from './complete-core.mjs';
-import {openFor, followUpsOf} from './follow-up.mjs';
+import {followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {purposeField} from './items.mjs';
 import {holdFromText} from './level-core.mjs';
@@ -42,24 +42,21 @@ export function freshPlanDecision({repo = null, t = null, action = 'plan-review'
 
 // How a revised Meaning is checked after the owner's yes, said to the owner in plain words with the planner's reason and the word that changes it.
 // `more`: {inPlace, actions}: the mark of work done in place and the actions needing a yes that are known, for the ask of simple work.
-// `followUps`: what the one Phase 1 ask settles on every path, {offered: <the offered follow-ups of these capabilities>, proposals: <the
-// keep, merge or drop lines of the approval's "## Follow-ups read">}.
+// `followUps`: the follow-ups the drafted items explicitly take up, for the one Phase 1 ask.
 export function intentSpec(repo, intent, raw, firstLook, planner = '', more = {}) {
   const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed]));
   return {items: orderOf(parsed).map(id => specItem(id, parsed[id])),
-    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', followUps: followUpsSpec(repo, intent, raw), ...(firstLook ? {phaseOneRatings: firstLook} : {}), ...(planner ? {planner} : {}), ...more};
+    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', followUps: followUpsSpec(repo, intent), ...(firstLook ? {phaseOneRatings: firstLook} : {}), ...(planner ? {planner} : {}), ...more};
 }
 // The capabilities the intent's items and purposes draft.
 export const intentCaps = intent => new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))]);
-// The follow-ups the Phase 1 ask settles: the open and offered ones for the capabilities drafted here, which the planner reads and answers, and
-// the proposals it makes in "## Follow-ups read" to keep, merge or drop offered, duplicate or obsolete ones. The proposals are the answered
-// lines of that section, without its instructions and without the "none open" the command writes.
-const followUpsSpec = (repo, intent, raw) => {
-  const caps = intentCaps(intent);
-  return {offered: followUpsOf(repo).filter(f => f.status === 'offered' && caps.has(f.for)),
-    proposals: (/^## Follow-ups read\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(raw ?? '')?.[1] ?? '').split('\n')
-      .map(l => collapse(l.replace(/^[-*]\s*/, ''))).filter(l => l && !/^none open$/i.test(l))};
-};
+// The follow-ups the drafted items list under "## Follow-ups taken up": only these explicit take-ups reach the Phase 1 ask.
+const followUpsSpec = (repo, intent) => ({takeUps: takeUpList(repo, intent.items.map(x => ({id: x.id, raw: x.text})))});
+// The unanswered take-ups of items: [{id, item, followUp}], with the follow-up record when it is found.
+function takeUpList(repo, items) {
+  const found = new Map(followUpsOf(repo).map(f => [f.id, f]));
+  return items.flatMap(({id, raw}) => takeUpLinks(raw).filter(l => !l.answered).map(l => ({id: l.id, item: id, followUp: found.get(l.id) ?? null})));
+}
 // The spec of the items a plan names, for the ask of simple work: the drafts of this intent, else the items already recorded.
 function planSpec(repo, intent, plan) {
   if (intent.items.length) return intentSpec(repo, intent, '', null);
@@ -263,6 +260,14 @@ export function planItems(repo, ids, ref) {
     const why = staleOf(repo, it, ref);
     if (why.length) stale.push(`the item ${id} is stale: ${why.join('; ')}`);
   }
+  // Carry the criteria computed against each item's stored base on its parsed text, so completion reports the original
+  // scenario identity and text (removed and changed scenarios included) instead of recomputing from the proposed text alone.
+  const baseline = baselineOfItems(repo, Object.fromEntries(ids.map(id => [id, items[id]]).filter(([, it]) => it)));
+  for (const id of ids) {
+    const parsed = items[id]?.parsed;
+    if (!parsed) continue;
+    Object.defineProperty(parsed, '__criteria', {value: criteriaOf({[id]: parsed}, [id], baseline).filter(c => c.authored), enumerable: false, configurable: true});
+  }
   return {items, notWanted, stale, blobs};
 }
 // The plan's scenario rows with who confirms each ({key, also, by, text}), for the plan at HEAD.
@@ -316,12 +321,11 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
     if (decision.fresh && !decision.freshLine) throw refuse('draft-invalid', 'retry-safe', `${d.file}: the re-check line says "in context", but ${decision.reason}; the plan review needs a fresh reviewer, so write "re-check: fresh reviewer: <why>".`);
   }
   const plan = parsePlan(text);
-  const caps = new Set(plan.items.flatMap(id => NAME.test(id) ? (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name) : []));
-  const open = openFor(repo, caps);
+  const taken = takeUpList(repo, plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) ?? '' : ''})));
   const fills = {'Approved': byItem ? `What is wanted: the item${plan.items.length === 1 ? '' : 's'} ${plan.items.join(', ')}, as shown below, on the simple path. The owner was not shown this plan; their yes is not an approval of its Meaning or its tasks, which the planner recorded under it with no second ask.`
       : reviewed ? `The plan ${planFile(t.name)} as reviewed before the ask and put to the owner (the Meaning's fingerprint ${sha1(approvedOf(text) ?? '').slice(0, 12)}; the plan at ${reviewed.at}).`
       : `The Meaning part of ${planFile(t.name)} as checked (fingerprint ${sha1(approvedOf(text) ?? '').slice(0, 12)}).`,
-    'Follow-ups read': open.length ? open.map(f => `- ${f.id} · ${f.summary} (open when the Meaning was checked)`).join('\n') : 'none open', 'What changed': revised ? changedParts(approvedPlan(repo, t), plan) : reviewed ? 'first approval, on the plan as reviewed' : 'first approval'};
+    'Follow-ups read': taken.length ? taken.map(({id, item, followUp}) => `- ${id} · ${followUp?.summary ?? 'follow-up'} (taken up by item ${item})`).join('\n') : 'none open', 'What changed': revised ? changedParts(approvedPlan(repo, t), plan) : reviewed ? 'first approval, on the plan as reviewed' : 'first approval'};
   // A plan on the simple path has no Executive summary: its summary is the title of its item.
   const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
   if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || titleOf || `the Meaning of ${t.name}`);

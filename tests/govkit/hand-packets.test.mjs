@@ -8,6 +8,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start, targetOf, sha1, hand} from '../../govkit/bin/lib/action.mjs';
+import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
+import {commitRecords} from '../../govkit/bin/lib/store.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {holdsOfDraft} from '../../govkit/bin/lib/plan-state.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
@@ -977,3 +980,52 @@ test('pure packet format helpers: fences outgrow inner backticks, results unwrap
   assert.equal(numbersOf('0'), null);
   assert.equal(numbersOf(null), undefined);
 });
+
+test('review keeps evidence and offers once', () => inRepo(repo => {
+  seed(repo);
+  approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  const researchBody = fillText(newEntry(kitRoot, 'research', 'report', {action: 'planning', route: 'returned', date: '2026-12-17', session: 's1', base: 'b', summary: 'Research 1'}))
+    .replace(/^entry: \?/m, 'entry: 1')
+    .replace('Filled in.', 'CITED-RESEARCH-BODY');
+  commitRecords({repo, files: [{path: RESEARCH_FILE, content: `# Research${SEP}${researchBody}`}], message: 'add research 1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const planText = HPLAN().replace('- none needed, because nothing is unknown.', '- #1: cited research');
+  const wt = planned(repo, undefined, true, planText), {l} = fake();
+  const planHand = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  const planPacket = packetOf(wt, planHand.id);
+  assert.equal(planPacket.split('CITED-RESEARCH-BODY').length - 1, 1, 'fresh plan review includes full cited research once');
+  writeResult(wt, planHand.id);
+  handWait(ctx(wt, {launcher: l}), {id: planHand.id});
+  passReview(wt);
+  delivered(wt);
+  start(ctx(wt), {action: 'delivery-review', ...P});
+  const delivHand = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'});
+  const delivPacket = packetOf(wt, delivHand.id);
+  assert.match(delivPacket, /^### Complete review criteria\n/m, 'delivery review receives full criteria');
+  assert.match(delivPacket, /^### Mechanical check\n[\s\S]*?- Checked on: code [0-9a-f]{40}/m, 'delivery review sees current independent check');
+  assert.ok(!delivPacket.includes('CITED-RESEARCH-BODY'), 'delivery review does not repeat full cited research');
+  assert.match(delivPacket, /### Research #1\n\n.*records:research\.md/, 'delivery review gets stable locator for cited research');
+  assert.ok(git(wt, 'show', 'records:research.md').includes('CITED-RESEARCH-BODY'), 'the locator fetches the cited source');
+  const resultText = fillText(skeleton(delivPacket), {summary: 'Delivery looks good'})
+    .replace(/## Judgment\n[\s\S]*?(?=\n## )/, [
+      '## Judgment',
+      '- Verdict: all scenarios hold.',
+      '- Note: kept small.',
+      '### Improvements',
+      '- Cache the search index · why: repeated scans are slow · seen: delivery of p1 · for: notes',
+    ].join('\n') + '\n')
+    .replace(/## Findings\n[\s\S]*$/, '## Findings\nnone\n');
+  writeFileSync(join(wt, '.govkit', 'hand', delivHand.id, 'result.md'), resultText);
+  const first = handWait(ctx(wt, {launcher: l}), {id: delivHand.id});
+  assert.equal(first.state, 'returned');
+  assert.equal(first.filed, true);
+  assert.match(first.output, /filed follow-up: .* · offered · for notes: Cache the search index/);
+  const second = handWait(ctx(wt, {launcher: l}), {id: delivHand.id});
+  assert.equal(second.state, 'returned');
+  assert.doesNotMatch(second.output, /filed follow-up:/);
+  const filed = followUpsOf(wt);
+  assert.equal(filed.length, 1);
+  assert.equal(filed[0].summary, 'Cache the search index');
+  assert.equal(filed[0].status, 'offered');
+  assert.equal(filed[0].for, 'notes');
+}));
