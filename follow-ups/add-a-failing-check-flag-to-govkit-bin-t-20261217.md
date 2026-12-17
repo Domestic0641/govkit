@@ -30,5 +30,5 @@ none
 - seen-in: normal-architect-ladder
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: mechanical-gates-and-advance (the owner said: Okay, that's approved.)
