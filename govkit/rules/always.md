@@ -52,6 +52,6 @@ A main session or a planner whose change was accepted owns new intake until the 
 
 One planner owns the change through the end, simple work included. Intake names the planner to the owner and writes nothing more for the change. It keeps work done in place or when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
 
-Research, tasks and reviews may go to fresh workers. They commit nothing and return to the session that handed them the work, which directs blocked workers.
+Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start `planning` first if none is open), never through a host's native subagent tool. They commit nothing and return to the session that handed them the work, which directs blocked workers.
 
 At a finish notice or timed wake, run `govkit next <name>` before anything else, using the notice's form if given, after finishing any running turn. Judge the proof and result from the filed entry, not the notice; leave a full reread to delivery review.
