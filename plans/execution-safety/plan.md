@@ -221,8 +221,8 @@ Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib
 Verify: command
 Actions: none
 - 7.1 `tests/govkit/loop.test.mjs`: add tests proving `loop stop` fences new starts, confirms terminal worker exit before reporting stopped, and reports unresolved (with hand ID and ref) when confirmation fails.
-- 7.2 `tests/govkit-slow/hand-return.test.mjs`: add tests proving `hand stop` records stopped only after terminal confirmation and reports unresolved (with hand ID and ref) when the worker may still be running.
-- 7.3 `tests/govkit-slow/hand-end.test.mjs`: verify `hand end` respects terminal confirmation and preserves unresolved state when a worker cannot be confirmed stopped.
+- 7.2 `tests/govkit-slow/hand-return.test.mjs`: add tests proving `hand stop` records stopped only after terminal confirmation and reports unresolved (with hand ID and ref) when the worker may still be running, and update any remaining `cheap-executor` profile fixtures or old `hand stop` expectations so the whole file passes.
+- 7.3 `tests/govkit-slow/hand-end.test.mjs`: verify `hand end` respects terminal confirmation and preserves unresolved state when a worker cannot be confirmed stopped, and update any remaining `cheap-executor` profile fixtures or old `hand end` expectations so the whole file passes.
 Proof: `node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-end.test.mjs` passes with 0 failures.
 Where: a worker
 
