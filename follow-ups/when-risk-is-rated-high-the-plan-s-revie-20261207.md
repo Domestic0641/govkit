@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: profiles
 - project: none
-- status: open
-- note:
+- status: dropped
+- note: dropped: Approve
