@@ -1355,4 +1355,4 @@ flags: differs from the task, task 12
 Findings 17.1, 17.2, 17.3 (and note 17.4); commit e575f8e8f (including Task 12 at 9360fc15d and clean merge of main); deliver-check run 0003-c0a56126 (project check passed; all 12 task proofs passed; 0 unplanned changes; 0 boundary violations). Task 12's minor naming note (`resolveWorktreePath` vs `findArtifactIn`) is accurate and cleaner.
 
 ## Findings
-- [open] Merging main into change/single-change-artifact at e575f8e8f updated govkit/bin/lib/hand.mjs and govkit/bin/lib/plan.mjs after Task 12's pre-merge evidence (9360fc15d), requiring a fresh Task 12 evidence entry at merged HEAD · evidence: repair-outstanding on delivery-review passed · touches: delivery
+- [corrected] Merging main into change/single-change-artifact at e575f8e8f updated govkit/bin/lib/hand.mjs and govkit/bin/lib/plan.mjs after Task 12's pre-merge evidence (9360fc15d), requiring a fresh Task 12 evidence entry at merged HEAD · evidence: repair-outstanding on delivery-review passed · touches: delivery · why: Re-record Task 12 evidence at merged HEAD after main merge (e575f8e8f)
