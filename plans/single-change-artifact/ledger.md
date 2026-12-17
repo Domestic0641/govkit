@@ -745,4 +745,4 @@ none
 none
 
 ## Findings
-- [open] 37 direct `plan.md` / `planFile(` references remain in 9 production modules outside the allowed boundary (`action-core.mjs`, `action.mjs`, `hand.mjs`, `level.mjs`, `models.mjs`, `place-state.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `records.mjs`), causing `tests/govkit/change-artifact-boundary.test.mjs` to fail · evidence: `node --test tests/govkit/change-artifact-boundary.test.mjs` output · touches: tasks
+- [corrected] 37 direct `plan.md` / `planFile(` references remain in 9 production modules outside the allowed boundary (`action-core.mjs`, `action.mjs`, `hand.mjs`, `level.mjs`, `models.mjs`, `place-state.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `records.mjs`), causing `tests/govkit/change-artifact-boundary.test.mjs` to fail · evidence: `node --test tests/govkit/change-artifact-boundary.test.mjs` output · touches: tasks · why: Added Task 11 to centralize all 37 remaining direct plan.md/planFile references into change-artifact.mjs helpers and remove the retired records/plan.md fallback in records.mjs

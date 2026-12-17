@@ -312,3 +312,19 @@ Actions: none
 Proof: `node govkit/bin/text-limits.mjs && node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/text-limits.test.mjs` exits 0 with 0 boundary violations and exact limits.
 Where: a worker
 Profile: low.planner: final wording of maintained user guides what-every-record-asks.md and action-command.md plus contract cutover
+
+
+### 11. Centralize remaining direct plan.md and planFile references into change-artifact.mjs
+Realizes: A plan is only a draft until the owner approves it; What is recorded as approved is what was shown
+Write: `govkit/bin/lib/change-artifact.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/records.mjs`
+Read: `tests/govkit/change-artifact-boundary.test.mjs`, `govkit/bin/lib/paths.mjs`
+Verify: command
+Actions: none
+- 11.1 `govkit/bin/lib/change-artifact.mjs`: export shared draft-resolution and path helpers (`resolveDraftIn`, `artifactPathFor`, `isPlanDraftFile`, `meaningKeyFor`, `ratingsKeyFor`, `legacyWholeKeyFor`) so no other module hardcodes `plan.md` or calls `planFile(` directly.
+- 11.2 `govkit/bin/lib/action.mjs`: replace all remaining direct `plan.md` and `planFile(` references (including `action.mjs:138` direct `readAt` and `action-core.mjs:98,219,400`) with `change-artifact.mjs` helpers.
+- 11.3 `govkit/bin/lib/plan-state.mjs`: replace remaining direct `plan.md` and `planFile(` references (including `plan-state.mjs:116,204,316,353`, `place-state.mjs:167,233`, and `record-cmd.mjs:47,215,242,331,429,552,599,616,658`) with `change-artifact.mjs` helpers.
+- 11.4 `govkit/bin/lib/hand.mjs`: replace remaining direct `plan.md` and `planFile(` references in `hand.mjs:195`, `level.mjs:42,45`, and `models.mjs:155,254` with `change-artifact.mjs` helpers.
+- 11.5 `govkit/bin/lib/records.mjs`: remove the retired `records/plan.md` expand-phase fallback check (`records.mjs:75-76`).
+Proof: `node --test tests/govkit/change-artifact-boundary.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs tests/govkit/framework.test.mjs` passes with 0 boundary violations.
+Where: a worker
+Profile: strong-executor: cross-module boundary cleanup across 10 core library files
