@@ -25,7 +25,11 @@ export const liveness = (host, child) => {
 
 // The decision for a record read under the lock: what the current generation is, and whether a new one may start.
 export function inspect(rec, {inKey, host, options, now}) {
-  if (rec.state === 'starting' || rec.state === 'uncertain') return {blocked: rec.state};
+  if (rec.state === 'starting') return {blocked: rec.state};
+  if (rec.state === 'uncertain') {
+    if (rec.child && liveness(host, rec.child) === 'stopped') return {finished: {...rec, state: 'lost', endedAt: now}, safe: true};
+    return {blocked: 'uncertain'};
+  }
   if (rec.state === 'running') {
     if (rec.inputs !== inKey) return {blocked: 'stale'};
     const ceiling = options.ceiling ?? rec.ceiling;
