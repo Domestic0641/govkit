@@ -1124,3 +1124,315 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 26
+kind: delivery-review
+record: plan-ledger
+plan: mechanical-gates-and-advance
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: 903bbf9a-b599-4173-a11b-7296a1211999
+authority: none needed
+base: bb2d6ddca
+summary: Findings: project check and 8 task proofs fail at bb2d6ddca due to cross-task regressions, plus gate-policy, regex, round-counter, and doc defects.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/gates-core.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.3 s
+    # Subtest: formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and fail closed
+    ok 15 - formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and fail closed
+      ---
+      duration_ms: 1.85689
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 238.700895
+- task 2 · `node --test tests/govkit/section-hash.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 0.2 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - tests/govkit/section-hash.test.mjs · tests/govkit/section-hash.test.mjs:1
+      error: 'test failed'
+      code: 'ERR_TEST_FAILURE'
+- task 3 · `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 2.2 s
+    # Subtest: gate projection agrees between follows and intent for protected and unprotected work
+    ok 219 - gate projection agrees between follows and intent for protected and unprotected work
+      ---
+      duration_ms: 3.179416
+      type: 'test'
+      ...
+    1..219
+    # tests 219
+    # suites 0
+    # pass 219
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2130.244254
+- task 4 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 1.1 s
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 20 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.710564
+      type: 'test'
+      ...
+    1..20
+    # tests 20
+    # suites 0
+    # pass 20
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1024.84689
+- task 5 · `node --test tests/govkit/record.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 9.4 s
+    Exit: 1
+    Complete failure inventory (tap): 3 failing tests
+    - the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due · tests/govkit/record.test.mjs:304
+      error: 'the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - the approval draft drops governance essay and duplicate manual field checks · tests/govkit/record.test.mjs:322
+      error: 'the card of simple work holds the ask about what is wanted, and no ask on a plan'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - progressive change.md drafting populates \# Intent and derives actions and capability metadata without a second manual record · tests/govkit/record.test.mjs:730
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 6 · `node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 49.5 s
+    Exit: 1
+    Complete failure inventory (tap): 2 failing tests
+    - plan written with --unchanged records the reason and needs no owner; the next plan review quotes it · tests/govkit-slow/action-corrections.test.mjs:30
+      error: 'expected needs-owner (owner-action)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - corrected: tasks corrected with the Meaning as approved go to execute, with no owner, approval or review; plan written then names corrected · tests/govkit-slow/action-corrections.test.mjs:90
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 7 · `node --test tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 53 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - a re-check of a delivery after a fresh review: the start prints the changed files, the record is short, and the planning session routes it · tests/govkit-slow/deliver.test.mjs:264
+      error: 'open-findings (stop): entry 4, finding 4.1 is still open ("a finding"); settle it: govkit finding settle p1 4.1 corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>".…
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+- task 8 · `node --test tests/govkit/complete-times.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 11.6 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - the simple-work report shows the same, and says there is no baseline when no earlier change recorded its times · tests/govkit/complete-times.test.mjs:27
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+- task 9 · `node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/open.test.mjs` · exit 1 · 81.7 s
+    Exit: 1
+    Complete failure inventory (tap): 13 failing tests
+    - simple work: the route merges on the yes recorded at the plan, asks nothing, applies the item's requirement text and prints the report · tests/govkit-slow/complete-merge.test.mjs:279
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - simple work by the yes to its item: the merge reads that yes and says so in its entry and report, with the firm ratings; no yes recorded is refused · tests/govkit-slow/complete-merge.test.mjs:301
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - simple work: the report names the cost although the kit that is running lived in the worktree the merge removes · tests/govkit-slow/complete-merge.test.mjs:442
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - simple work with an open finding: nothing is merged and the route says the owner is to be asked · tests/govkit-slow/complete-merge.test.mjs:451
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - done in place: the yes makes the branch and folder with no planner and names the route; the route records the edit, merges it and reports the change · tests/govkit-slow/complete-merge.test.mjs:480
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - limit: simple work that raises a kit text limit is refused without the owner's words, and merged with them, the entry and the report holding the raise and the words · tests/govkit-slow/complete-merge.test.mjs:587
+      error: '/^limit-raised \\(stop\\): [\\s\\S]*raised: file a\\.md, from 10 to 12 bytes[\\s\\S]*--owner/'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - completion keeps unchanged and removed scenarios · tests/govkit-slow/complete-merge.test.mjs:602
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - progressive change.md simple completion: merges without a new stop and records checked, recorded, Approved, Shown to the owner, and Follow-ups raised · tests/govkit-slow/complete-merge.test.mjs:716
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - Gate 7 auto-merge: succeeds on gates-core verdict (low risk + low reach + affirmative current proof + scope fit + HEAD equality) and prints diff, proof report, and cost · tests/govkit-slow/complete-merge.test.mjs:731
+      error: 'needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - Gate 7 auto-merge fails closed on human-only, missing, or stale scenarios, excluded edit in allowed file, zero-scenario missing proof, changed merge candidate, or open findings · tests/govkit-slow/complete-merge.test.mjs:742
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - a no before the yes deletes the drafts and nothing else; start planning finds a plan draft and says it is drafted, not approved · tests/govkit-slow/open.test.mjs:228
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - corrected after findings on the tasks needs no owner, no check and no approval entry while the Meaning is as approved; a Meaning edit goes by plan written and the owner · tests/govkit-slow/open.test.mjs:327
+      error: 'expected use-corrected (retry-safe)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - at meaning: start planning keeps the first look and prints the meaning steps; next and status say meaning, not approved · tests/govkit-slow/open.test.mjs:618
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 10 · `node --test tests/govkit/advance.test.mjs tests/govkit/check-route.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 13.2 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - an owner route records unchanged drafts; tasks and withdraw are not compared · tests/govkit/check-route.test.mjs:178
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 11 · `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit-slow/action-intent.test.mjs` · exit 1 · 48.3 s · expected exit 0
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule · tests/govkit/render.test.mjs:33
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 12 · `node --test tests/govkit/framework.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 1.1 s · expected exit 0
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 26 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.574403
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1081.131834
+- task 13 · `node --test tests/govkit/text-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 58.6 s · expected exit 0
+    # Subtest: limit: changes between refs include both independent limit lists
+    ok 68 - limit: changes between refs include both independent limit lists
+      ---
+      duration_ms: 0.623043
+      type: 'test'
+      ...
+    1..68
+    # tests 68
+    # suites 0
+    # pass 68
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 58549.723162
+- task 14 · `node --test tests/govkit/framework.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.7 s
+    # Subtest: framework assemble and CLI inspect render \# Gates with policy source and support slices
+    ok 14 - framework assemble and CLI inspect render \# Gates with policy source and support slices
+      ---
+      duration_ms: 161.046626
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 610.859572
+- task 15 · `node govkit/bin/govkit.mjs framework gates` · exit 0 · 0.2 s
+    
+    **Required sections:**
+    intent, plan.meaning, plan.tasks, delivery
+    
+    **Required records:**
+    taskProofs, scenarioProofs, projectCheck
+    
+    
+    ## gate-7 · Gate 7: completion-and-merge
+    
+    **Modes:**
+    auto-merge, owner-accept
+    
+    **Rules:**
+    auto-merge requires risk=low, reach=low, all_prior_gates_pass=true, no_protected_surface=true
+
+## Mechanical check
+- Size: 63 files changed, +3233 -973 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: tests/govkit/complete-times.test.mjs
+- Evidence that differs from the task: task 3 (entry 13): none, task 4 (entry 14): none, task 5 (entry 15): Also added `kitRoot` governing-kit fallback and `planGateSnapshot` in `govkit/bin/lib/gates-config.mjs` and refined `gateBlocksSimple` in `govkit/bin/lib/ask-composer.mjs` so pre-execution callers without `projectCheck` still evaluate protected floors and rating bounds cleanly., task 6 (entry 16): Also forwarded the optional `cycle` parameter in the 1-line wrapper `govkit/bin/lib/ledger-state.mjs`., task 8 (entry 18): none, task 9 (entry 19): Narrowed `whereDefault` in `govkit/bin/lib/place-state.mjs:253` to low-risk/low-openness drafts so non-simple drafts keep their `Where: <...>` placeholder., task 11 (entry 21): - In `tests/govkit-slow/action-intent.test.mjs` line 1104, also updated the `## Approved` regex to include the `ratings: sha256:...` line introduced by Task 2 so the slow-lane test passes cleanly, and updated two `edit-in-place` step assertions to match the additive-reveal Expanded View delta (`advance-plan`). - Kept legacy `{phase: 1|2}` normalization in `projectPlanning` so callers outside Task 11's `Write:` list (`record-cmd.mjs`, `place-state.mjs`) continue working without modification., task 14 (entry 24): Also preserved `required_sections`, `required_records`, and `modes` in `govkit/bin/lib/gates-core.mjs:92` (flagged by Task 14 worker blocker) and carried the `--owner` flag fix for `hand` in `govkit/bin/govkit.mjs`.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 66 s
+    Exit: 1
+    Complete failure inventory (spec): 8 failing tests
+    - no production module outside the allowed boundary hardcodes plan.md or calls planFile( directly · tests/govkit/change-artifact-boundary.test.mjs:21
+      AssertionError [ERR_ASSERTION]: Direct plan.md / planFile( references outside allowed boundary:
+      lib/level-core.mjs:48: // Line-index predicate covering the rating block: inside `## Ratings & models` for change.md, or above the first `## ` for legacy plan.md.
+      + actual - expected
+    - an owner route records unchanged drafts; tasks and withdraw are not compared · tests/govkit/check-route.test.mjs:178
+      AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      assert.ok(/^check passed for the Meaning: meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --…
+      at file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/check-route.test.mjs:185:10
+    - the simple-work report shows the same, and says there is no baseline when no earlier change recorded its times · tests/govkit/complete-times.test.mjs:27
+      Refusal: needs-owner (owner-action): accepted is decided by the owner; ask them, then pass their words: --owner "<their words>". Nothing was committed.
+      at refuse (file:///tmp/govkit-snapshot-PLbYt2/govkit/bin/lib/refusal.mjs:6:70)
+      at routeRun (file:///tmp/govkit-snapshot-PLbYt2/govkit/bin/lib/action.mjs:1124:11)
+    - the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due · tests/govkit/record.test.mjs:304
+      AssertionError [ERR_ASSERTION]: the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due
+      at file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/record.test.mjs:315:10
+      at inRepo (file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/fixtures.mjs:65:109)
+    - the approval draft drops governance essay and duplicate manual field checks · tests/govkit/record.test.mjs:322
+      AssertionError [ERR_ASSERTION]: the card of simple work holds the ask about what is wanted, and no ask on a plan
+      at file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/record.test.mjs:330:10
+      at inRepo (file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/fixtures.mjs:65:109)
+    - progressive change.md drafting populates # Intent and derives actions and capability metadata without a second manual record · tests/govkit/record.test.mjs:730
+      AssertionError [ERR_ASSERTION]: received: plan for p1
+      Items: ok
+      Actions that need a yes: ok
+    - the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule · tests/govkit/render.test.mjs:33
+      AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      assert.ok(card.includes('- `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`'))
+      at TestContext.<anonymous> (file:///tmp/govkit-snapshot-PLbYt2/tests/govkit/render.test.mjs:39:10)
+    - tests/govkit/section-hash.test.mjs · tests/govkit/section-hash.test.mjs:1
+      'test failed'
+- Proof lines: task 1 9b60fbd2ee31; task 2 2098b28c394e; task 3 67955ee360b4; task 4 f43d54dec987; task 5 976d1c250967; task 6 1fbe384b5ead; task 7 9f7587211e0b; task 8 8020a5c037ce; task 9 a7edaa43c4e5; task 10 5f9e46ed6cd3; task 11 561489bd36f2; task 12 54a31c452ee1; task 13 b121ecd6baa8; task 14 c394dcd53647; task 15 55f13cb87713
+- Inputs: version 1 · project f6a240afe5bd5679c388ce93d0f5f72c3d3a0898e546e6acd8a96b6900907f86 · proof 1 4c49d48892ddd7557916f43bb9edd18c91ff1bf51d4a0c43805083402f14f706 · proof 2 bc46e4d3291253043ed0c1f1d0ac993731389f3995ee2ef21e6db7b946b3b645 · proof 3 5fc91564f3868fe6861f7690d5539c2aba45c1fd695e358a9576dc58c4fb0011 · proof 4 39b5e35c225836911801346da175e25aa74ec0b979c97e012082840192b174a6 · proof 5 4b8c69164f3a22070100cecd5883bdaefc8ac58aee248e07c41cf6f82c5ba194 · proof 6 ec900388bc69ab8dc576ca49b8f995f723ee40413a47f8dd141014c4e47f2041 · proof 7 e110b8e918f22650b2dcbd79441a0109af49f1894ecdd2dfbce46f1445b917eb · proof 8 14c39aec6674fe8707ae827a827416d284119d6c89ed9d21ff84db42f483497f · proof 9 0f413425a53fe3fb97c8a6af8f5d6044d3d095d146f7dca30bd9ba725317856f · proof 10 d7244cfff917b84ea80cdf435e5f5f7951787772061c8f7d3fc8c6da540edbe8 · proof 11 e056cea7897b05735236d0c5c0a1360dda4bb958340464890f9c53d5ca673d8f · proof 12 06ffeb9e071db9e541b9def7b582894636044e939d4b185d823e56588ce2e9fe · proof 13 25296f36fee1cd58f98af5c27ae5444a30a4a48dacd8b1d53811f2726b3e5316 · proof 14 6a50a8a05f8e2764243570dfa4256cf3ed7cdba4ddbe38228a2a0c13e7159c8d · proof 15 1ff1cb3a38684596a2721ebdf81cda4d8e4c11de6a31260ca1ab786d991e758e
+- Verdicts: project failed; task 1 passed; task 2 failed; task 3 passed; task 4 passed; task 5 failed; task 6 failed; task 7 failed; task 8 failed; task 9 failed; task 10 failed; task 11 failed; task 12 passed; task 13 passed; task 14 passed; task 15 passed
+- Checked on: code 4b1defe35f777255c6a7ebb13855f41e39ebcd16 · default branch ac025a732260cb178711fe472ee936486536b6dd · project check failed
+flags: proof failed, task 2; proof failed, task 5; proof failed, task 6; proof failed, task 7; proof failed, task 8; proof failed, task 9; proof failed, task 10; proof failed, task 11; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 8; differs from the task, task 9; differs from the task, task 11; differs from the task, task 14; project check failed
+
+## Checked
+- Commit `bb2d6ddca` (range `96aafd14e..bb2d6ddca`, 63 files changed outside ledger, `+3233 -973`).
+- Mechanical check (`deliver-check` on code `4b1defe35f777255c6a7ebb13855f41e39ebcd16`, default `ac025a732260cb178711fe472ee936486536b6dd`), all 15 task evidence entries (entries 11–25), plan `mechanical-gates-and-advance`, item `mechanical-gates-and-advance` (base `7d92e95cf`), capability specs (`proportion`, `planning`, `completion`, `owner-approvals`, `review`, `kit-text`), and standards (`code-design`, `testing`, `documentation`).
+- Source and diff inspection of `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gates-config.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/ledger-state.mjs`, `govkit/cards/completion.md`, `govkit/rules/always.md`, `govkit/rules/findings.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `govkit/docs/*.md`, and failing test files. No tests were run by this review.
+
+## Judgment
+Verdict: **findings** (delivery does not pass).
+
+- **Proofs and project check:** The independent mechanical check failed the project check (8 failing tests) and 8 of 15 task proofs (Tasks 2, 5, 6, 7, 8, 9, 10, 11). Tasks 1, 3, 4, 12, 13, 14, 15 passed their standalone proof commands, though Tasks 1, 7, 10, and 15 also have substantive code/doc defects detailed in Findings.
+- **Scope and unplanned changes:** No files changed outside task `Write:` scopes (`Changed outside all task write scopes: none`). `tests/govkit/complete-times.test.mjs` was named by Task 8.3 to verify unchanged behaviour and was appropriately not edited in Task 8 (its failure is caused by Task 12 + `action.mjs:1111-1125`).
+- **Actions that needed a yes:** All 15 evidence entries report `none`, matching all tasks (`Actions: none`) and the plan (`Actions that need a yes: none`). No unapproved always-ask action was taken.
+- **Kit text (`kit-text` R1–R4):** All 11 edited kit-text files shrank (`govkit/cards/planning.md` 12,576 -> 7,841 B). New stage keys (`card planning expanded` 8,930 B, `start planning expanded` 11,128 B) replace retired keys in `govkit/text-limits.txt` and `govkit/start-limits.txt` and require explicit owner approval at acceptance under `kit-text` R2 (disclosed in plan).
+- **Criteria and owner observation:** Unchanged scenarios in `completion` R1/R2, `owner-approvals` R8, and `review` R1/R4/R8 are covered by the project check and slow-lane suite once the failing tests below are repaired. `proportion` R2 (`Rating dimensions validated by project evidence`) is `Confirmed by: owner` and remains for owner confirmation at acceptance (owner reviews the 35-plan ledger census in research `#385` and 72-plan diff census in `#386` and confirms the retained three dimensions and mechanical floors).
+
+## Findings
+- [open] `route completion <name> accepted` without `--owner` is refused for Gate 7 `auto-merge` / `simple` work after Task 12 removed `merge-on-yes` from `govkit/cards/completion.md`: `action.mjs:1111-1112` computes `simpleEnd` but never exempts it from `stopped = ownerRoutes(a, folHere).includes(name) && !ownerless`, breaking Gate 7 `auto-merge` and 6 tests (`complete-times.test.mjs:27`, `complete-merge.test.mjs:279, 301, 442, 716, 731`) · evidence: `govkit/bin/lib/action.mjs:1111-1125`, `govkit/cards/completion.md:36-41`, mechanical check Tasks 8–9 and project check · touches: delivery
+- [open] `action.mjs:969-972` throws `open-findings` (`Nothing was committed.`) ahead of `use-corrected` (`action.mjs:1001`), `needs-owner` (`action.mjs:1124`), delivery re-checks (`deliver.test.mjs:264`), and completion's `Nothing was merged ... the owner is to be asked` refusal (`complete-merge.test.mjs:451`), breaking 5 tests across Tasks 6, 7, and 9 · evidence: `govkit/bin/lib/action.mjs:967-973`, mechanical check (`action-corrections.test.mjs:30, 90`, `deliver.test.mjs:264`, `complete-merge.test.mjs:451`, `open.test.mjs:327`) · touches: delivery
+- [open] Cross-task test and boundary regressions leave the project check (8 failures) and Tasks 2, 5, 9, 10, 11 proofs failing at `bb2d6ddca`: `tests/govkit/section-hash.test.mjs:11` imports removed `simpleOnBranch`; `govkit/bin/lib/level-core.mjs:48` mentions `plan.md` in a comment (failing `change-artifact-boundary.test.mjs:21`); `tests/govkit/render.test.mjs:39` pins the pre-Task-12 `findings` rule summary; `tests/govkit/check-route.test.mjs:185` pins removed `write-tasks`; and `tests/govkit/record.test.mjs:304, 322, 730`, `tests/govkit-slow/open.test.mjs:228, 618`, and `tests/govkit-slow/complete-merge.test.mjs:480, 587, 602, 742` fail after Tasks 5, 9, 11, and 12 · evidence: mechanical check project check and Tasks 2, 5, 9, 10, 11 proofs; `tests/govkit/section-hash.test.mjs:11`, `govkit/bin/lib/level-core.mjs:48`, `tests/govkit/render.test.mjs:39`, `tests/govkit/check-route.test.mjs:185` · touches: delivery
+- [open] Gate 3 and Gate 6 violate `proportion` R3 (`Gate 3 — Plan Review`, `Declarative gate config and human inspection`) and Code Design Standard §1: `gates-core.mjs:209` skips Gate 3 on caller-supplied `Boolean(s.simple) && !surface.protected` (ignoring `ratchet.localized` and ratcheted ratings), and `deliver-core.mjs:372` hardcodes the worker/loop `150`-line diff threshold in JS instead of declaring it in `govkit/config/gates.yaml` and evaluating Gate 6 reviewer mode in `gates-core.mjs` · evidence: `govkit/bin/lib/gates-core.mjs:209`, `govkit/bin/lib/advance.mjs:140`, `govkit/config/gates.yaml:29-34`, `govkit/bin/lib/deliver-core.mjs:372` · touches: delivery
+- [open] `govkit/bin/lib/ledger-state.mjs:9` silently drops the `cycle` argument (`roundsSince = text => coreRoundsSince(parseLedger, text)`), defeating the per-cycle round-counting calls in `action.mjs:1020, 1028, 1095` despite Evidence entry 16 claiming `ledger-state.mjs` was updated · evidence: `govkit/bin/lib/ledger-state.mjs:9`, `govkit/bin/lib/action.mjs:1020, 1028, 1095`, `git diff --name-only 96aafd14e..bb2d6ddca -- govkit/bin/lib/ledger-state.mjs` (empty), Evidence entry 16 · touches: delivery
+- [open] `govkit/bin/lib/advance.mjs:31` uses `^capabilities\/[^/]+\/requirements\.md$` instead of `^capabilities\/[^/]+\.md$` (compare `complete.mjs:158`), so `editsRequirements` in `advance.mjs:163` never detects direct `capabilities/<name>.md` edits for `capabilityDeltas` · evidence: `govkit/bin/lib/advance.mjs:31, 163`, `govkit/bin/lib/complete.mjs:158` · touches: delivery
+- [open] `govkit/docs/action-command.md` fails Documentation Standard §5 and Task 15's proof: line 83 shows an invalid `Govkit-Gate: 5 status=pass ...` example (missing `gate=` required by `gates-core.mjs:297, 331`), and lines 17, 24, 236, 257, 281, 374, and 393 still prescribe the retired four named paths (`simple`, `in-place`, `done in place`, "The four ways") as active behaviour · evidence: `govkit/docs/action-command.md:17, 24, 83, 236, 257, 281, 374, 393`, `govkit/bin/lib/gates-core.mjs:297, 331` · touches: delivery
