@@ -868,3 +868,246 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 22
+kind: delivery-review
+record: plan-ledger
+plan: execution-safety
+action: delivery-review
+route: findings
+date: 2026-12-17
+session: c52f2e8e-dc35-4d64-a1cb-4215fcf7c71d
+authority: none needed
+base: 4c9e55e44
+summary: Delivery fails project check on 4 tests (record-cmd.mjs ReferenceError, code-limits.txt ratchets on 7 files, and usage.test.mjs model fixture); all 11 task proofs and scenario coverage pass.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1.7 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 21 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 21.48724
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1680.691667
+- task 2 · `node --test tests/govkit/launch.test.mjs` · exit 0 · 9.9 s
+    # Subtest: hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+    ok 44 - hand refuses launches exceeding strong-executor unless verified against approval ledger or --owner, and rejects post-approval edits or cross-task transfer
+      ---
+      duration_ms: 3203.597934
+      type: 'test'
+      ...
+    1..44
+    # tests 44
+    # suites 0
+    # pass 44
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9873.832712
+- task 3 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 1.9 s
+    # Subtest: checkPlan: Profile: strong-executor without a reason is refused
+    ok 209 - checkPlan: Profile: strong-executor without a reason is refused
+      ---
+      duration_ms: 0.758885
+      type: 'test'
+      ...
+    1..209
+    # tests 209
+    # suites 0
+    # pass 209
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1844.792824
+- task 4 · `node --test tests/govkit/plan.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 32.7 s
+    # Subtest: checkPlan: Profile: strong-executor without a reason is refused
+    ok 243 - checkPlan: Profile: strong-executor without a reason is refused
+      ---
+      duration_ms: 0.794644
+      type: 'test'
+      ...
+    1..243
+    # tests 243
+    # suites 0
+    # pass 243
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 32625.024477
+- task 5 · `node --test tests/govkit/loop.test.mjs` · exit 0 · 2.3 s
+    # Subtest: loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+    ok 44 - loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+      ---
+      duration_ms: 244.227045
+      type: 'test'
+      ...
+    1..44
+    # tests 44
+    # suites 0
+    # pass 44
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2255.5832
+- task 6 · `node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs` · exit 0 · 10.3 s
+    # Subtest: loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+    ok 88 - loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+      ---
+      duration_ms: 264.393917
+      type: 'test'
+      ...
+    1..88
+    # tests 88
+    # suites 0
+    # pass 88
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 10242.261693
+- task 7 · `node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-end.test.mjs` · exit 0 · 44.9 s
+    # Subtest: loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+    ok 116 - loop stop confirms terminal worker exit before reporting stopped and fences new starts when unresolved
+      ---
+      duration_ms: 254.477021
+      type: 'test'
+      ...
+    1..116
+    # tests 116
+    # suites 0
+    # pass 116
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 44888.945474
+- task 8 · `node govkit/bin/text-limits.mjs --check` · exit 0 · 0.1 s · expected exit 0
+    file rules/research.md: 1058 bytes, limit 1058
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/code-design.md: 2105 bytes, limit 2105
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/refactoring.md: 1842 bytes, limit 1842
+    file standards/test-operations.md: 3677 bytes, limit 3677
+    file standards/testing.md: 4167 bytes, limit 4167
+    start completion whole: 3777 bytes, limit 3777
+    start delivery-review whole: 5208 bytes, limit 5208
+    start execute whole: 3684 bytes, limit 3684
+    start plan-review whole: 5663 bytes, limit 5663
+    start planning intent: 8929 bytes, limit 8929
+    start planning meaning: 8919 bytes, limit 8919
+    start planning open: 7569 bytes, limit 7569
+- task 9 · `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs` · exit 0 · 5.4 s
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 9 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 519.16878
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5179.310933
+- task 10 · `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/render.test.mjs tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 21.1 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 66 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 99.721437
+      type: 'test'
+      ...
+    1..66
+    # tests 66
+    # suites 0
+    # pass 66
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 21002.317806
+- task 11 · `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 0 · 77.9 s
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 141 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 0.763484
+      type: 'test'
+      ...
+    1..141
+    # tests 141
+    # suites 0
+    # pass 141
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 77866.758287
+
+## Mechanical check
+- Size: 37 files changed, +740 -228 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 6 (entry 12): - In `govkit/bin/lib/hand.mjs`, the worker-ending function is `endHands` (no `endWorkers` symbol exists in the module), so `endHands` was updated alongside `handStop`.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 62.4 s
+    Exit: 1
+    Complete failure inventory (spec): 4 failing tests
+    - intent approved --check: refuses as the route would, passes without --owner, changes nothing; the real route then commits · tests/govkit/check-route.test.mjs:50
+      ReferenceError: tasksStage is not defined
+      at analyseItem (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/record-cmd.mjs:452:49)
+      at receive (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/record-cmd.mjs:617:154)
+    - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files · tests/govkit/code-boundaries.test.mjs:129
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      + [
+    - a taken hand adds Govkit-Worker-Usage to the route · tests/govkit/usage.test.mjs:139
+      Refusal: no-such-model (stop): the host does not offer the model claude-bridge/claude-haiku-5-5 on provider pi (role worker, profile executor), chosen at the kit level. Nothing was written.
+      at refuse (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/refusal.mjs:6:70)
+      at handRun (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/hand.mjs:422:42)
+    - a failed hand keeps its usage, and the route writes Govkit-Worker-Usage · tests/govkit/usage.test.mjs:158
+      Refusal: no-such-model (stop): the host does not offer the model claude-bridge/claude-haiku-5-5 on provider pi (role worker, profile executor), chosen at the kit level. Nothing was written.
+      at refuse (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/refusal.mjs:6:70)
+      at handRun (file:///tmp/govkit-snapshot-XF27uO/govkit/bin/lib/hand.mjs:422:42)
+- Proof lines: task 1 9609bd49fa07; task 2 1b522b0d76fc; task 3 dd812cb5b901; task 4 5ac7ccfa0696; task 5 662ad53363c3; task 6 d34cc08942f6; task 7 6dc17855b3fe; task 8 2d2e40daa8eb; task 9 0afd366e2701; task 10 c02c72374d6f; task 11 afd43f0cab4f
+- Inputs: version 1 · project f71b3cbd0e613da6cd435c51888273b1b174507dbba024bb232a6573b0a03252 · proof 1 575500d1668ac7afa58c97604d8a7e5bd4d1c6c2202993245b95b960b49f6488 · proof 2 a96476ce529c60487a26972a7f906bdb22df211e9383a11714ce254c90ead010 · proof 3 9c3bf4a6290e83cbb026424247db859b18b22f92555b47089fc05ec0e7e54c85 · proof 4 f28822e155750b1e43fc7ad8c5d6392c3c32d233c57eb28b3ce9d9c368ada2a8 · proof 5 40d38e80a11f9bbad2fdf518023a54548b63929270dd5787d5f7322cfd8a3cab · proof 6 aef50d965e95ebb0a06bba712c56a9c32e8283ad1eef9b3631098a1ef74132b5 · proof 7 96c56b0b9c5d5f2555f3513f51703a701d81d81983e2c30213df9f81c43d0d0a · proof 8 7c5db9e076c68191a669a864eff92cb43c1e71d562a0917112fcef6607c5fb6b · proof 9 c41640af33e91897fe7183ea554843fc26c82b9a121d3804fc3e603b05120c4c · proof 10 53fed5cf356bfcebc3f1e50d2448be21faf84179e649cdb90e41c64a688f521e · proof 11 a4f38c69faed670c949847a656cacc841043bf48b7d818733eee09294bf94c00
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed
+- Checked on: code e67589ed0fede0b8ec840b16bdd17e43d6444339 · default branch e302f8f94cd99b96c1e40c27da20f20b0efd0b9c · project check failed
+flags: differs from the task, task 6; project check failed
+
+## Checked
+Commit `4c9e55e44` (diff `56e413e9a..4c9e55e44`), plan `execution-safety`, item `execution-cost-guard`, capabilities `model-selection`, `sessions`, and `kit-text`, evidence entries 7–16 and 18–21, the mechanical check output, and the diff across `govkit/bin/govkit.mjs`, `govkit/bin/lib/{profiles,models-core,hand,launch,plan,plan-state,record-cmd,action,loop-core,loop,loop-host}.mjs`, `govkit/config/model-roles.yaml`, `govkit/cards/{planning,plan-review}.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `AGENTS.md`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`, and `tests/govkit/usage.test.mjs`.
+
+## Judgment
+Verdict: **findings** (cannot pass while the project check fails on 4 tests).
+
+- **Scope & approvals:** All 37 changed files are within task write scopes (`Changed outside all task write scopes: none`). Actions that needed a yes are `none` in the plan and all evidence entries. Task 6's note (`endHands` instead of `endWorkers` in `hand.mjs`) is truthful and benign.
+- **Kit text & documentation:** Tasks 8 and 9 updated `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/ratings.md`, `govkit/records/plan.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, and `AGENTS.md` with zero byte-limit growth (`node govkit/bin/text-limits.mjs --check` exits 0).
+- **Criteria & proofs:** All 11 task proofs pass and cover all 7 added scenarios for `execution-cost-guard` (profile rename and legacy `cheap-executor` compatibility, oversized-task non-blocking warning, default-deny `strong-executor` ceiling and verified scoped exceptions, worker mix/exception summary in plan ask, loop stop on unchanged no-return vs transient retry, and cancellation fencing with identity-bound terminal confirmation and unresolved-worker reporting).
+- **Exceptions (project check failures):** Three defects cause 4 failures in `tests/govkit/*.test.mjs`:
+  1. `govkit/bin/lib/record-cmd.mjs:452` (`analyseItem`) references undefined `tasksStage` and `plan` (`notes: tasksStage ? planWarnings(plan) : []`), breaking `tests/govkit/check-route.test.mjs:50`.
+  2. Seven modified JS files exceed their ratcheted line limits in `tests/govkit/code-limits.txt` (`action.mjs` 1788>1779, `hand.mjs` 1379>1336, `launch.mjs` 581>554, `loop.mjs` 249>247, `models-core.mjs` 147>124, `plan-state.mjs` 409>408, `plan.mjs` 1475>1445), breaking `tests/govkit/code-boundaries.test.mjs:129`.
+  3. `tests/govkit/usage.test.mjs:139,158` still uses a fake launcher that does not offer `claude-bridge/claude-haiku-5-5` (the new `executor` default), causing `no-such-model` refusals.
+
+## Findings
+- [open] `govkit/bin/lib/record-cmd.mjs:452` in `analyseItem` returns `notes: tasksStage ? planWarnings(plan) : []` where `tasksStage` and `plan` are undefined, causing `ReferenceError: tasksStage is not defined` in `tests/govkit/check-route.test.mjs:50` (remove `notes` from `analyseItem`; `analysePlan` at line 560 already returns it) · evidence: mechanical check failure at `tests/govkit/check-route.test.mjs:50` and `git diff 56e413e9a..4c9e55e44 -- govkit/bin/lib/record-cmd.mjs` · touches: delivery
+- [open] Seven modified JS files exceed their ratcheted line limits in `tests/govkit/code-limits.txt` (`action.mjs` +9, `hand.mjs` +43, `launch.mjs` +27, `loop.mjs` +2, `models-core.mjs` +23, `plan-state.mjs` +1, `plan.mjs` +30), failing `tests/govkit/code-boundaries.test.mjs:129` (either trim/extract or update `tests/govkit/code-limits.txt` per code-design standard) · evidence: mechanical check failure at `tests/govkit/code-boundaries.test.mjs:129` and line counts vs `tests/govkit/code-limits.txt` · touches: tasks
+- [open] `tests/govkit/usage.test.mjs:139,158` fails with `no-such-model` for `claude-bridge/claude-haiku-5-5` because its fake launcher fixture was not updated for the `executor` profile rename · evidence: mechanical check failures at `tests/govkit/usage.test.mjs:139` and `:158` · touches: tasks
