@@ -30,5 +30,5 @@ none
 - seen-in: researcher-profile
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: done
+- note: done: Okay, please attach one to the gates item and two complete it right now.
