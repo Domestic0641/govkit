@@ -307,3 +307,37 @@ Unchanged protected sections: Items, Simpler alternatives considered, Not includ
 
 ## Follow-ups read
 none open
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: single-change-artifact
+action: plan-review
+route: passed
+date: 2026-12-17
+session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+authority: none needed
+base: be446db79
+summary: In-context re-check passed: all 10 findings (2.1-2.10) resolved and owner approved revised Meaning and wording exceptions
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+
+## Checked
+Commit be446db79: plans/single-change-artifact/plan.md; items single-change-artifact; purposes planning, owner-approvals, records, kit-text; the inputs printed by the start.
+
+## Judgment
+Passed (owner-approved in-context re-check against findings 2.1–2.10). Every finding is resolved in commit be446db79:
+- 2.1: `Kit text proof` now gives sentence-level rows for `records/change.md`, accounts for full `records/plan.md` removal and `records/README.md` registry update, and distinguishes projected word estimates from exact acceptance byte limits.
+- 2.2: `records/README.md`, `render.mjs`, `records.mjs`, and `framework.test.mjs` are included in `Parts affected` and `Write` with logical `plan` → `change.md` mapping.
+- 2.3: Tasks 1–10 are resliced in green expand-and-contract order (pure cores → fixtures → dual-template expand → writers/checks → final `plan.md` retirement and structural guard) with single-command proofs naming every affected slow file.
+- 2.4–2.5: Sub-section hashes (`intent`, `plan.meaning`, `plan.exceptions`, `plan.tasks`, `delivery`) separate checked snapshots from continuing owner authority while preserving the full checked input set and alternate-next-step proof.
+- 2.6–2.8: `# Delivery` writer/persistence is assigned to `complete.mjs`/`action.mjs`, single-hand `--owner` exceptions are committed to `plan-ledger` (not gitignored `hand.json`) with `launch.test.mjs` coverage, and duplicate manual `Actions`/`What it serves` prompts are removed from `governance-ledger.md`.
+- 2.9–2.10: Reasoned tier slots (`medium.planner`, `low.planner`) are assigned and owner-approved for Tasks 4, 5, and 10; pure `ask-composer.mjs` is extracted; research locators are corrected to `#377`/`#378`/`#379`; and maintained guides `what-every-record-asks.md` and `action-command.md` are in `Parts affected`, `Documentation`, and Task 10 `Write`.
+Ratings (risk middle, openness middle, reach high) remain accurate.
+
+## Findings
+none
