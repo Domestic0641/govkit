@@ -35,9 +35,9 @@ import {setHeader, hv} from './target-core.mjs';
 import {ITEM_YES} from './action-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, unchangedReasons, planUnapproved, onlyItemYes, freshPlanDecision, planFormatOf, holdsOfDraft} from './plan-state.mjs';
 import {makePlace, bindContinuation, releaseContinuation, ensurePlaceToken} from './place-state.mjs';
-import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief, taskBlockOf, validateExceptionLaunch} from './hand-core.mjs';
+import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, parseExtraFiles, closeDecision, plannerBrief, taskBlockOf, validateExceptionLaunch} from './hand-core.mjs';
 import {takeInStandalone} from './hand-standalone.mjs';
-export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, loopIdentity, LOOP_MAX, loopPacket, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
+export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, loopIdentity, LOOP_MAX, loopPacket, parseExtraFiles, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -804,6 +804,15 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
   // filed, the worker's edits are left as they are, and nothing is retried here.
   if (h.unit === 'tasks') {
     const bad = h.assignment ? pinnedProblem(repo, h, text) : pinMissing(repo, h);
+    if (bad && isLoopHand(h) && bad.loopOutside) {
+      const entries = parseLedger(text).entries;
+      const passed = entries.every(e => /^done$/i.test(String(hv(e, 'outcome') ?? '').trim()));
+      const {why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
+      writeJson(file, {...base, state: 'returned', taken: true, passed, awaitingFiling: true, loopOutside: bad.loopOutside, workerState: s.state, cost: s.cost, ...kept, came: came ?? h.came ?? 'later', ended: new Date().toISOString()});
+      dropParts(folder);
+      noteHand();
+      return {output: [`${id}: returned to the loop (with outside-Write files)`, `task: ${h.assignment?.task ?? h.numbers?.[0]} · attempt ${h.loop?.attempt} · ${passed ? 'the result says done' : 'the result does not say done'}`, `outside Write: ${bad.loopOutside.outside.join(', ')}`, 'Not filed: the loop checks protection, coverage, and proof before filing.', ...resultSummary(text)].join('\n') + '\n', state: 'returned', filed: false, passed, text, loopOutside: bad.loopOutside};
+    }
     if (bad) {
       if (repairing) return stillFailed();   // not repaired: no second finding and no second comparison are written
       // A loop-owned return that cannot count goes back to the loop as its blocker; the loop decides what reaches the drafts.
@@ -861,7 +870,7 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
 
 // The one settled evidence entry of a loop-owned hand, filed after the loop has run the task's proof in code. A hand that is not the loop's, or that
 // has not returned, is refused; a second call finds the entry in the draft and writes nothing. Returns {output, filed}.
-export function fileLoopEvidence(ctx, {id}) {
+export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null, pauseReview = null} = {}) {
   const {repo, folder, file, h} = locateHand(ctx, id);
   if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
   // A filed pass is not filed again: a repeated filing only finishes the close its earlier filing did not make.
@@ -870,18 +879,32 @@ export function fileLoopEvidence(ctx, {id}) {
     return {output: [`${id}: already filed`, ...(closed.line ? [closed.line] : [])].join('\n') + '\n', filed: true, closed: closed.closed};
   }
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
+  if (pauseReview) {
+    const lo = h.loopOutside;
+    if (!lo) throw refuse('no-pause-review', 'retry-safe', `the hand ${id} has no paused outside-Write state to bind a review to.`, NOTHING_WRITTEN);
+    if (pauseReview.head && lo.head && pauseReview.head !== lo.head) throw refuse('pause-mismatch', 'retry-safe', `the reviewed HEAD (${pauseReview.head}) does not match the paused return (${lo.head}).`, NOTHING_WRITTEN);
+    if (pauseReview.diffHash && lo.diffHash && pauseReview.diffHash !== lo.diffHash) throw refuse('pause-mismatch', 'retry-safe', `the reviewed diff hash does not match the paused return.`, NOTHING_WRITTEN);
+    if (pauseReview.taskSha1 && lo.terms?.taskSha1 && pauseReview.taskSha1 !== lo.terms.taskSha1) throw refuse('pause-mismatch', 'retry-safe', `the reviewed task terms do not match the paused return.`, NOTHING_WRITTEN);
+  }
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
   if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
   const {t, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}.`, NOTHING_WRITTEN);
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile);
-  // The loop's attempts are internal: the entry is the task's one settled evidence, and its route stays `pending` whatever the worker wrote there. A route
-  // the worker named (findings, say) is the planner's to take, not the loop's, and a loop attempt never counts as a round since the owner's last answer.
-  const entries = parseLedger(text).entries.map(e => ({...e, raw: setHeader(e.raw, 'route', 'pending')}));
+  const extras = Array.isArray(acceptedExtraFiles) ? acceptedExtraFiles.filter(x => x?.path && x?.reason) : [];
+  // The loop's attempts are internal: a code-verified passing entry keeps `route: delivered` so a later blocked route never overwrites it;
+  // any other entry stays `pending` whatever the worker wrote there. A route the worker named (findings, say) is the planner's to take, not the loop's.
+  const entries = parseLedger(text).entries.map(e => {
+    let raw = setHeader(e.raw, 'route', /^done$/i.test(String(hv(e, 'outcome') ?? '').trim()) ? 'delivered' : 'pending');
+    if (extras.length && !/^## Extra files\s*$/m.test(raw)) {
+      raw = `${raw.trimEnd()}\n\n## Extra files\n${extras.map(x => `- ${x.path}: ${x.reason}`).join('\n')}\n`;
+    }
+    return {...e, raw};
+  });
   const {receipt} = appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, entries, id});
   noteHand();
   const {awaitingFiling, why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
-  writeJson(file, {...base, filed: true});
+  writeJson(file, {...base, filed: true, ...(extras.length ? {acceptedExtraFiles: extras} : {}), ...(pauseReview ? {pauseReview} : {})});
   const out = [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])];
   // The loop's worker has finished its task, so its session is closed here as an ordinary filed result closes its own worker's session, through the one
   // close path the later filing and recovery of this filed pass use too.

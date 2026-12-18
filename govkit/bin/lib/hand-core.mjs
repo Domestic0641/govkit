@@ -248,7 +248,8 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
     `- Write: ${(a.write ?? []).join(', ') || 'none'}`,
     `- Read: ${(a.read ?? []).join(', ') || 'none'}`,
     `- Actions: ${(a.actions ?? []).join('; ') || 'none'}`, '',
-    'Edit only the Write files or children of Write folders ending in /, and run the Command above. Commit nothing in the change worktree.', ''];
+    'Edit only the Write files or children of Write folders ending in /, and run the Command above. Commit nothing in the change worktree.',
+    'If you must touch an unprotected file outside Write, list it under an optional `## Extra files` section in your result as `- <path>: <reason>`.', ''];
   const f = boundedText(failure), d = boundedText(diff);
   if (f || d) {
     out.push(`## The previous attempt (attempt ${attempt})`, '');
@@ -398,6 +399,19 @@ export function pinProofFields(raw, a) {
   return raw.replace(/(^## Proof observed\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m,
     (all, head) => `${head}${lines.join('\n')}\n\nReturn ${lines.length === 1 ? 'this line' : 'these two lines'} as pinned; a different, missing or repeated one is refused.\n\n`);
 }
+// Parse optional `## Extra files` lines (`- <path>: <reason>`) from a result entry.
+export function parseExtraFiles(text) {
+  const sec = part(text, /^## Extra files\s*$/, /^## /);
+  if (!sec) return [];
+  const out = [];
+  for (const line of sec.split('\n').slice(1)) {
+    const m = /^-\s+([^:]+):\s*(.*)$/.exec(line.trim());
+    if (!m) continue;
+    const p = m[1].trim().replace(/^\.\//, ''), reason = m[2].trim();
+    if (p) out.push({path: p, reason});
+  }
+  return out;
+}
 // The value of each `- <name>:` line of an entry's "Proof observed" section.
 function proofFieldOf(entry, name) {
   const body = /^## Proof observed\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(entry?.body ?? '')?.[1] ?? '';
@@ -419,17 +433,40 @@ export function pinnedProblemOf({h, text}, {head, planText, snapshot, sha1}) {
   if (!usableSnapshot(a.snapshot)) return no(`the state before the hand cannot be read: the pinned baseline is absent or malformed, so neither side of the return can be compared with it`);
   let now;
   try { now = snapshot(); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
-  const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
+  const indexChanged = changedPaths(a.snapshot, now, 'index');
+  const worktreeChanged = changedPaths(a.snapshot, now, 'worktree');
+  const changed = [...new Set([...indexChanged, ...worktreeChanged])];
   const unsafe = unsafeScope(a, now);
   if (unsafe) return no(unsafe);
   const outside = changed.filter(f => !pathIn(f, a.write));
-  if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
   const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]].filter(([, want]) => want !== null && want !== undefined);
   for (const [name, want] of pinned) {
     const got = proofFieldOf(parseLedger(text).entries[0], name);
     if (!got.length) return no(`the returned proof has no ${name} field; the pinned ${name} must be returned exactly, or the return cannot count`);
     if (got.length > 1) return no(`the returned proof holds ${got.length} ${name} fields; the pinned ${name} is returned once`);
     if (got[0] !== want) return no(`the returned ${name} differs from the pinned terms: "${got[0]}" is not "${want}"`);
+  }
+  if (outside.length) {
+    const why = `the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`;
+    if (isLoopHand(h) && (a.write ?? []).length > 0) {
+      const idxSet = new Set(indexChanged), wtSet = new Set(worktreeChanged);
+      const statuses = Object.fromEntries(outside.map(f => [f, idxSet.has(f) && wtSet.has(f) ? 'both' : idxSet.has(f) ? 'staged' : wtSet.has(f) ? 'unstaged' : 'unknown']));
+      const entryBody = parseLedger(text).entries[0]?.body ?? text;
+      const declared = parseExtraFiles(entryBody);
+      const diffHash = sha1(JSON.stringify({head: nowHead, outside: [...outside].sort(), statuses}));
+      return {
+        why,
+        loopOutside: {
+          outside,
+          statuses,
+          declared,
+          head: nowHead,
+          terms: {task: a.task, write: a.write, read: a.read, proof: a.proof, taskSha1: a.taskSha1},
+          diffHash,
+        },
+      };
+    }
+    return no(why);
   }
   return null;
 }

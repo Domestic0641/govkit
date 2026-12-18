@@ -301,3 +301,22 @@ first approval
     rmSync(tmp, {recursive: true, force: true});
   }
 });
+
+
+test('protected meaning excludes only metadata outside fences and retains preamble and unknown sections', async () => {
+  const {protectedPlanMeaning, hashLegacyPlanMeaning} = await import('../../govkit/bin/lib/section-hash.mjs');
+  const doc = '# Intent\na\n# Plan\npreamble\n## Parts affected\nfiles\n## Kit text proof\nproof-body\n## Research relied on\nresearch-body\n## Unknown\nsecret\n```md\n## Parts affected\nfenced\n```\n## Decisions\nchoice\n';
+  const full = parseChangeSections(doc).plan.meaning;
+  const protectedText = protectedPlanMeaning(full);
+  assert.match(full, /files/);
+  assert.doesNotMatch(protectedText, /files|proof-body|research-body/);
+  assert.match(protectedText, /# Plan\npreamble/);
+  assert.match(protectedText, /## Unknown\nsecret/);
+  assert.match(protectedText, /## Parts affected\nfenced/);
+  for (const word of ['files', 'proof-body', 'research-body']) assert.equal(hashSections(doc).plan.meaning, hashSections(doc.replace(word, word + ' changed')).plan.meaning);
+  for (const word of ['preamble', 'secret', 'fenced', 'choice']) assert.notEqual(hashSections(doc).plan.meaning, hashSections(doc.replace(word, word + ' changed')).plan.meaning);
+  const body = full.replace(/\n*$/, '\n');
+  const expected = 'sha256:' + createHash('sha256').update(`v1\0plan.meaning\0${Buffer.byteLength(body)}\0${body}`).digest('hex');
+  assert.equal(hashLegacyPlanMeaning(doc), expected);
+  assert.equal(hashLegacyPlanMeaning(parseChangeSections(doc)), expected);
+});

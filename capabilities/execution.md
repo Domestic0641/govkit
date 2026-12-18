@@ -74,7 +74,7 @@ Workers return evidence to the planner directly or through the mechanical loop w
 (plan `mechanical-execution-loop`)
 
 ### Requirement: Worker tasks run through a serial, code-owned execution loop (R7)
-All worker tasks (`Where: a worker`) are dispatched serially as isolated single-task units by deterministic code, with uniform pre-launch snapshots, write-boundary enforcement, explicit verification modes, and profile-bounded cold retries.
+All worker tasks (`Where: a worker`) are dispatched serially as isolated single-task units by deterministic code, with uniform pre-launch snapshots, write-boundary enforcement, explicit verification modes, immutable completed tasks with in-code proof refresh, safe non-protected recovery, and profile-bounded cold retries.
 
 #### Scenario: Dispatching a worker task
 - WHEN the loop dispatches a worker task
@@ -86,13 +86,24 @@ All worker tasks (`Where: a worker`) are dispatched serially as isolated single-
 - THEN code checks the returned diff against the pre-launch snapshot and pinned `Write` boundary before accepting the result
 - THEN for `command` verification, code runs the pinned proof command itself rather than trusting the worker's claim; for `structural` or `observation` verification, code runs boundary and schema/limit checks and leaves semantic quality to delivery review
 
+#### Scenario: Completed tasks stay immutable and stale proofs refresh in code
+- WHEN a previously completed and verified task's proof becomes stale because a later task edited a shared file or appended new tasks
+- THEN the kit re-runs that task's pinned proof command directly in code rather than spawning a fresh worker session to redo the completed task
+- THEN if the proof passes, the task stays completed with refreshed evidence; if the proof fails, a new fix task or finding is raised rather than silently reopening the original task
+
+#### Scenario: Recoverable non-protected write-list miss and retry continuity
+- WHEN a worker attempt on a writable task (`Write` is not `none`) edits non-protected, safe files outside the task's pinned `Write` list
+- THEN if every extra non-protected path is explicitly declared with a reason in the return, does not overlap any remaining pending task's `Write:` or `Read:` list, is directly verified by the task's `Proof:` command, and the independent proof passes, the loop accepts the task, records the added paths and reasons in ledger evidence, authorizes them for subsequent tasks, and surfaces a consolidated list for planner review at the end of the loop (and delivery review) without pausing mid-loop
+- THEN if any non-protected outside-`Write` path is uncovered by `Proof:`, overlaps a remaining pending task's `Write:` or `Read:` list, or is undeclared, the loop leaves uncommitted work intact and pauses before accepting so the planner can review the extra file(s) and reason, run any needed check, and accept or amend `Write:` without re-running the worker, triggering a plan review, or counting an owner-stop round; protected-surface, owner-only, `Write: none`, mixed, unsafe, or uncertain edits remain hard stops
+- THEN passing in-bound edits produced across a retry remain authorized for the next task in the run so the loop does not falsely block on its own work
+
 #### Scenario: Profile-bounded cold retries and escalation
 - WHEN a worker task fails verification
 - THEN retry and escalation ceilings follow the task's profile and verification mode, using cold retries with a compact bounded failure-and-diff envelope
-- THEN expensive judgment or architect profiles (`normal-planner`, `strong-architect`) take zero automatic retries and stop straight to the planner; timeouts and repeated identical failures also stop immediately
+- THEN judgment and planner/reviewer tier profiles (`low.planner` through `high.reviewer`) take zero automatic retries and stop straight to the planner; timeouts and repeated identical failures also stop immediately
 
 #### Scenario: Yielding to the planner
 - WHEN the next pending task is marked `Where: here`, or a worker task blocks, or all worker tasks finish
 - THEN the loop stops cleanly, records its state for recovery, and wakes the planner
 
-(plan `unified-execution-loop`)
+(plan `loop-correctness-and-recovery`)

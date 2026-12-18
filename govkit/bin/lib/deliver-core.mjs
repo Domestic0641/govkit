@@ -224,6 +224,29 @@ export function entrySound(e) {
   return /^(none needed|yes|the owner|waived)\b/i.test(who) || /\bthe owner\b/i.test(who);
 }
 export const repairNamedTasks = pinned => [...new Set([...pinned.map.values()].flatMap(d => d.tasks))].sort((a, b) => a - b);
+// Map each repair task number to the finding ids assigned to it (supports multiple findings grouped onto one remediation task).
+export function repairFindingsByTask(pinned) {
+  const byTask = new Map();
+  if (!pinned?.map) return byTask;
+  for (const [id, d] of pinned.map.entries()) {
+    for (const n of d?.tasks ?? []) {
+      const list = byTask.get(n) ?? [];
+      if (!list.includes(id)) list.push(id);
+      byTask.set(n, list);
+    }
+  }
+  return byTask;
+}
+// Finding ids cleared by a round's genuine repair evidence: a finding clears when all of its mapped repair tasks are genuine.
+export function clearedFindingsFromFresh(pinned, fresh) {
+  if (!pinned?.map || !fresh?.genuine) return [];
+  const cleared = [];
+  for (const [id, d] of pinned.map.entries()) {
+    const tasks = d?.tasks ?? [];
+    if (tasks.length && tasks.every(n => fresh.genuine.has(n))) cleared.push(id);
+  }
+  return cleared;
+}
 export function repairEntryGenuine({task, e, at, addedAt, head, pinnedCommit, holds, termsHold, holdsNow}) {
   return !!task && !!e && hv(e, 'outcome') === 'done' && (e.drafted || entrySound(e)) && !!at && !!addedAt
     && holds([pinnedCommit, at]) && holds([at, e.drafted ? head : `${addedAt}^`]) && (e.drafted ? termsHold(pinnedCommit, task) : holdsNow(addedAt, task));
@@ -456,4 +479,31 @@ export function sameReviewBaseArtifact(a, b) {
     } catch { return false; }
   }
   return a === b;
+}
+
+// Whether a task's verification mode requires a runnable command proof refresh.
+export const isCommandFreeVerify = verify => verify === 'observation' || verify === 'structural';
+
+// Pure classification of a completed task's proof freshness for both committed completions
+// and same-run draft passes. Immutable task completion is decoupled from proof freshness:
+// - `valid`: current input-bound proof already matches or code is unchanged (skip run)
+// - `command-free`: observation/structural task (skip worker re-dispatch and command run)
+// - `stale`: needs in-code command proof refresh without reopening the task
+export function completedProofState({
+  completed = false,
+  drafted = false,
+  verify = 'command',
+  codeMatches = false,
+  currentProofId = null,
+  recordedProofId = null,
+} = {}) {
+  if (!completed) return {completed: false, drafted: Boolean(drafted), proofState: 'incomplete', needsRefresh: false};
+  if (isCommandFreeVerify(verify)) {
+    return {completed: true, drafted: Boolean(drafted), proofState: 'command-free', needsRefresh: false};
+  }
+  const inputBoundValid = Boolean(currentProofId && recordedProofId && currentProofId === recordedProofId);
+  if (inputBoundValid || codeMatches) {
+    return {completed: true, drafted: Boolean(drafted), proofState: 'valid', needsRefresh: false};
+  }
+  return {completed: true, drafted: Boolean(drafted), proofState: 'stale', needsRefresh: true};
 }

@@ -3,10 +3,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds, followsOf, routeDue} from '../../govkit/bin/lib/action.mjs';
+import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds, followsOf, routeDue, snapshotCheckKind} from '../../govkit/bin/lib/action.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
-import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
+import {hashSections, hashLegacyPlanMeaning} from '../../govkit/bin/lib/section-hash.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -452,4 +452,27 @@ test('compatibility routes: gate-backed routing, trusted policy change invalidat
 
 test('planning rejects the retired read limit rather than treating it as a line budget', () => {
   assert.throws(() => parseConfig('planning:\n  read_limit: 3\n'), /planning\.read_limit is not a setting/);
+});
+
+test('metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed', () => {
+  const base = '# Intent\n\nItems: alpha\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Parts affected\n- a.mjs\n\n## Kit text proof\n- none\n\n## Research relied on\n- r1\n\n## Tasks\n\n### Task 1. Do it\n';
+  const metaEdited = base
+    .replace('- a.mjs', '- a.mjs\n- b.mjs')
+    .replace('- none', '- updated proof')
+    .replace('- r1', '- r1\n- r2');
+  const protectedEdited = base.replace('Keep notes.', 'Lose notes.');
+  const unknownEdited = base.replace('## Tasks', '## Extra notes\nSomething new.\n\n## Tasks');
+  const was = {group: 'plan written', sections: hashSections(base), drafts: {}};
+  const t = {name: 'p1', label: 'plan p1'};
+  // Metadata-only edits preserve --check
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'plan written', t, stopped: true, sections: hashSections(metaEdited), was}));
+  // Protected and unknown-section edits fail --check
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t, stopped: true, sections: hashSections(protectedEdited), was}), /changed-since-check/);
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t, stopped: true, sections: hashSections(unknownEdited), was}), /changed-since-check/);
+  // Digest-only legacy --check record fails closed and requires a fresh --check
+  const legacyCheck = {group: 'plan written', sections: {...hashSections(base), plan: {...hashSections(base).plan, meaning: hashLegacyPlanMeaning(base)}}, drafts: {}};
+  assert.equal(snapshotCheckKind({digest: legacyCheck.sections.plan.meaning}), 'digest-only');
+  assert.equal(snapshotCheckKind({snapshot: base, digest: legacyCheck.sections.plan.meaning}), 'snapshot');
+  assert.equal(snapshotCheckKind({}), 'none');
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t, stopped: true, sections: hashSections(base), was: legacyCheck}), /changed-since-check/);
 });

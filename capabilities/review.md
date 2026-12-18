@@ -199,6 +199,10 @@ The planning session settles what each review finding touches, and each correcti
 - WHEN a delivery review's finding needs only the delivery corrected
 - THEN it goes to the execute step, with no plan review and no stop for the owner, and the fix is made in the planner's context if it is a small, bounded, low-risk edit, otherwise by a worker
 
+#### Scenario: Grouped remediation task for delivery findings
+- WHEN a delivery review raises one or more delivery findings across completed tasks
+- THEN the planner dispatches the coordinated fixes as one new remediation task with per-finding traceability and independent proof rather than reopening the completed original tasks
+
 #### Scenario: A finding that changes the meaning
 - WHEN a finding needs the approved meaning changed
 - THEN the planning session stops and asks the owner
@@ -211,19 +215,24 @@ The planning session settles what each review finding touches, and each correcti
 - WHEN settlement needs only an owner decision or evidence and no work remains to execute
 - THEN obtain required decisions and verify the evidence directly at the affected review without a token execution, bypassing no outstanding work or approval
 
-(plan `delivery-convergence`)
+(plan `loop-correctness-and-recovery`)
 
 ### Requirement: After two rounds of findings the owner is asked (R8)
 A change is not sent back for another try a third time without the owner, and the kit refuses it whether or not the agent remembers the rule.
 
 #### Scenario: A third round
-- WHEN the change has been sent back twice since the owner last answered on it, and it would be sent back again
+- WHEN the change has been sent back twice in the same active cycle (or twice on the same task during execution) since the owner last answered on it, and it would be sent back again
 - THEN the kit refuses to send the work back until the owner answers
 - THEN the planning session shows the owner what keeps failing and why, and asks how to go on
 
 #### Scenario: Every unsupervised retry counts
 - WHEN plan-review findings, delivery-review findings, or execution blocks/replans send the work back
 - THEN plan-review failure rounds, delivery-review failure rounds, and execution recovery rounds are each counted separately from the owner's last answer at a stop (so a first delivery review is round 1), and any cycle reaching a third unsupervised retry stops for the owner
+
+#### Scenario: Execution round count resets on task completion or phase advance
+- WHEN a task that blocked once succeeds and execution moves on to a new task, or when execution finishes and the change advances into review
+- THEN the execution recovery round counter resets so an earlier resolved task block does not trigger an owner stop on a later unrelated task
+- THEN passing task evidence committed alongside a later task's block retains its passing outcome and is not counted as a blocked round
 
 #### Scenario: The owner answers
 - WHEN the owner answers at a stop on the change, and the answer is recorded with the change
@@ -238,15 +247,15 @@ A change is not sent back for another try a third time without the owner, and th
 - THEN it reads it from the change's own records, and keeps no count of its own
 
 #### Scenario: Consecutive execution retries
-- WHEN successive execution findings or blocks cause distinct retries without an intervening review
-- THEN each distinct cycle counts once toward the same stop regardless of how many tasks were returned in one execution-findings route, and duplicate reports of one attempt do not count twice
+- WHEN successive execution findings or blocks recur on the same task without completing it or advancing phase
+- THEN each distinct retry cycle on that task counts once toward the stop, and duplicate reports of one attempt do not count twice
 
 #### Scenario: Progress survives an answer
 - WHEN another correction is proposed after the first
 - THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
 - THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
 
-(plan `mechanical-gates-and-advance`)
+(plan `loop-correctness-and-recovery`)
 
 ### Requirement: The delivery check shows what the tests cost (R9)
 The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.

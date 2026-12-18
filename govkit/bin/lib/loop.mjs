@@ -14,15 +14,15 @@ import {parsePlan, assignmentOf} from './plan.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {admitTaskExecution} from './hand-core.mjs';
 import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand} from './hand.mjs';
-import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, repairTasks, draftEvidence} from './deliver.mjs';
+import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, repairTasks, draftEvidence, refreshStaleProofs} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 import {fileStore} from './loop-host.mjs';
 import {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, engine as engineCore,
   reloadStop, markStarted, pathIn, dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress,
-  dispatch, recoverLoop, runLoop, notifyText} from './loop-core.mjs';
+  dispatch, recoverLoop, runLoop as runLoopCore, notifyText} from './loop-core.mjs';
 export {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, reloadStop, markStarted, pathIn,
-  dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress, dispatch, runLoop, notifyText} from './loop-core.mjs';
+  dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress, dispatch, notifyText} from './loop-core.mjs';
 
 const iso = ms => new Date(ms).toISOString();
 export function engine({plan, run = null, mode = 'execution', policy, host, store = null, repo = null, clock = () => Date.now()}) {
@@ -122,6 +122,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     try { return parsePlan(planAtHead()); } catch { return null; }
   };
   const kitRoot = ctx?.kitRoot ?? DEFAULT_KIT_ROOT;
+  let gatesConfig = null;
+  try { gatesConfig = loadGatesConfig(repo, {kitRoot}).config; } catch { /* synthetic non-git repo path */ }
   // The one queue the ordinary start reads too (`loopTasks`), so `loop start` and this process never see a different set of tasks.
   const tasks = () => (planNow() ? loopTasks(repo, name, {kitRoot}) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
@@ -129,8 +131,15 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const taskOf = n => { try { return parsePlan(planAtHead()).tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; } };
   const verifyOf = rec => { const t = rec.verify ? null : taskOf(rec.n); return rec.verify ?? (t ? assignmentOf(t, {actions: t.actions}).verify : 'command'); };
   const l = ctx?.launcher ?? null, me = l ? ownSession(l, ctx?.env ?? process.env)?.id ?? null : null;
+  const loopNotifyText = state => {
+    const base = notifyText(state);
+    const extras = acceptedExtraFilesOf(state);
+    if (!extras.length || state?.state !== 'finished') return base;
+    return `${base} Accepted extra files: ${extras.map(x => `${x.path} (${x.reason})`).join('; ')}.`;
+  };
   return {
     mode: 'execution',
+    gatesConfig,
     // The session that started the run, read when the policy is made in the planner's own turn and saved in the loop record by engine(); a loop process
     // outside that session wakes it from the record instead of its own empty session (Task 7.1).
     plannerSession: me,
@@ -152,7 +161,40 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
         const touched = (rec.attempts?.at(-1)?.changed ?? rec.changed ?? []).some(p => /^govkit\/(?:(?:cards|rules|records|standards|preamble)\/.+\.md|text-limits\.txt|start-limits\.txt)$/.test(p));
         return touched && existsSync(join(repo, 'govkit', 'bin', 'text-limits.mjs')) ? worktreeProof(repo, {name, proof: {command: 'node govkit/bin/text-limits.mjs --check', expected: ''}, limit, clock}) : {ok: true, verdict: 'structural', boundedOutput: '', command: null};
       }
-      return worktreeProof(repo, {name, assignment: a, verify, limit, clock});
+      const res = worktreeProof(repo, {name, proof: task.proof, assignment: a, verify, limit, clock});
+      if (res?.ok && !res.verifiedPaths) {
+        const out = String(res.boundedOutput ?? '');
+        let files = [];
+        if (command && !/&&|\|\||[;|`<>]|\$\(|[\r\n]/.test(command)) {
+          const tokens = command.split(/\s+/);
+          if (tokens[0] === 'node' && tokens[1] === '--test') {
+            const positional = [];
+            let valid = true;
+            for (const tok of tokens.slice(2)) {
+              if (tok.startsWith('--')) continue;
+              if (/\.test\.[cm]?js$/.test(tok)) positional.push(tok);
+              else { valid = false; break; }
+            }
+            if (valid && positional.length === 1) {
+              const passMatch = out.match(/^# pass (\d+)/m) || out.match(/\bpass\s+(\d+)/i);
+              const passedCount = passMatch ? Number(passMatch[1]) : 0;
+              const hasBad = /\b(?:fail|skipped|cancelled|todo)\s+[1-9]\d*/i.test(out) || /^# (?:fail|skipped|cancelled|todo) [1-9]\d*/m.test(out);
+              if (passedCount > 0 && !hasBad) files = positional;
+            }
+          }
+        }
+        return {...res, verifiedPaths: files, coveredPaths: files};
+      }
+      return res;
+    },
+    refreshCompletedProofs: (loop, {recordedProofs = null, extra = null} = {}) => {
+      const draft = extra ?? draftEvidence(repo, name);
+      return refreshStaleProofs(repo, name, {
+        extra: draft,
+        recordedProofs,
+        limit,
+        clock,
+      });
     },
     yield: () => {
       try {
@@ -160,15 +202,20 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
         const idx = q.pending.findIndex((t, i) => isInContextAt(t, i, q));
         if (idx < 0) return null;
         const here = q.pending[idx];
-        return {kind: 'where-here', task: here.n, why: `task ${here.n} is done Where: here, so the loop yields to the planner`};
+        const refreshed = refreshStaleProofs(repo, name, {extra: draftEvidence(repo, name), limit, clock});
+        if (!refreshed.ok) {
+          return {kind: 'proof-refresh-failed', task: refreshed.failedTask, why: refreshed.finding, refreshed, reopened: false};
+        }
+        return {kind: 'where-here', task: here.n, why: `task ${here.n} is done Where: here, so the loop yields to the planner`, refreshed};
       } catch { return null; }
     },
     // The hand helper answers with its filing receipt (`filed`), while the engine accepts a filing by `ok`. A receipt that filed — fresh or
     // already filed, so replay writes nothing — is the engine's success; a refusal keeps the hand's own reason and blocks the run. A throw is
     // left to the engine, whose own handling turns it into the same blocker.
-    file: (loop, rec, got) => {
+    file: (loop, rec, got, extra) => {
       if (!ctx) return {ok: true, skipped: true, why: 'no command context: nothing is filed'};
-      const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});
+      const acceptedExtraFiles = extra?.acceptedExtraFiles ?? got?.acceptedExtraFiles ?? rec?.attempts?.at(-1)?.acceptedExtraFiles ?? null;
+      const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand, ...(acceptedExtraFiles ? {acceptedExtraFiles} : {})});
       if (receipt?.filed === true) return {ok: true, filed: true, output: receipt.output};
       return {ok: false, why: firstLine(receipt?.output) || 'the evidence could not be filed', output: receipt?.output};
     },
@@ -178,7 +225,7 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
       if (operationsOf(l).notify !== true) return {ok: false, why: 'the host cannot tell a session'};
       return notifySession(l, planner, text, ctx?.env ?? process.env);
     },
-    notifyText: notifyText,
+    notifyText: loopNotifyText,
   };
 }
 // How long one read of a plain process's state waits before reading it again: short enough to notice a finish, long enough not to spin.
@@ -226,7 +273,7 @@ function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
   if (taken.state === 'returned') {
     let text = taken.text ?? null;
     if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
-    return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
+    return {state: 'returned', text, hand: id, run: loop.run, task, why: null, ...(taken.loopOutside ? {loopOutside: taken.loopOutside} : {})};
   }
   if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id, transient: isTransientError(hostWhy)};
   return {state: 'unknown', why: `the hand is ${taken.state}${hostWhy ? ` (${hostWhy})` : ''}, so the attempt cannot be settled`, hand: id};
@@ -264,6 +311,91 @@ export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = ()
     diff() { return git(repo, ['diff', 'HEAD', '--', '.', ':(exclude).govkit'], {soft: true}) ?? ''; },
     notify(loop, state, text) { const p = loop.policy; return p?.notify ? p.notify(loop, state, text) : {ok: false, why: 'the policy has no way to tell a session'}; },
   };
+}
+
+// Collects all accepted worker-declared extra files and their reasons from a loop state.
+export function acceptedExtraFilesOf(state) {
+  const out = [];
+  const seen = new Set();
+  for (const t of state?.tasks ?? []) {
+    for (const a of t?.attempts ?? []) {
+      for (const x of a?.acceptedExtraFiles ?? []) {
+        if (!x?.path || !x?.reason) continue;
+        const key = `${t.n}:${x.path}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({task: t.n, path: x.path, reason: String(x.reason).trim()});
+      }
+    }
+  }
+  return out;
+}
+
+// Resumes a loop paused on a recoverable `write-scope-miss` after the planner amends ONLY the task's non-protected Write: list.
+// Verifies original pins and exact reviewed scope delta, rejects content/index drift, changed Proof:/other terms, blocked returns,
+// failed proofs, and duplicate resumes, then files evidence once.
+export function resumePausedScopeMiss(loop, {task = null, head = null, diffHash = null, terms = null, deltaWrite = null, outcome = 'done', hand: handId = null} = {}) {
+  const st = loop?.state, b = st?.blocker;
+  if (!st || st.state !== 'blocked' || b?.kind !== 'write-scope-miss') {
+    return {ok: false, reason: 'not-paused-scope-miss', why: 'the loop is not paused on a recoverable write-scope-miss'};
+  }
+  if (b.resumed === true || (handId && (st.seen ?? []).includes(handId))) {
+    return {ok: false, reason: 'duplicate-resume', why: 'this paused write-scope-miss was already resumed'};
+  }
+  if (String(outcome ?? '').trim().toLowerCase() === 'blocked') {
+    return {ok: false, reason: 'blocked-return', why: 'a blocked return cannot be resumed as accepted scope'};
+  }
+  const targetN = Number(task ?? b.task);
+  const rec = taskRec(st, targetN);
+  if (!rec) return {ok: false, reason: 'unknown-task', why: `task ${targetN} is not in this run`};
+  if (b.head && head && b.head !== head) {
+    return {ok: false, reason: 'head-drift', why: `original HEAD pin drifted (${b.head} vs ${head})`};
+  }
+  if (b.diffHash && diffHash && b.diffHash !== diffHash) {
+    return {ok: false, reason: 'content-drift', why: `worktree content/index drifted (${b.diffHash} vs ${diffHash})`};
+  }
+  if (b.terms && terms) {
+    const {write: _bw, ...bRest} = b.terms;
+    const {write: _tw, ...tRest} = terms;
+    if (JSON.stringify(bRest) !== JSON.stringify(tRest)) {
+      return {ok: false, reason: 'terms-changed', why: 'Proof or other pinned terms changed alongside Write:'};
+    }
+  }
+  const expected = new Set(b.paths ?? []);
+  const provided = new Set(deltaWrite ?? b.paths ?? []);
+  if (expected.size !== provided.size || [...expected].some(p => !provided.has(p))) {
+    return {ok: false, reason: 'scope-delta-mismatch', why: 'amended Write: delta does not match the exact reviewed paths'};
+  }
+  const proof = loop.policy?.proof?.(loop, rec, {hand: handId ?? rec.attempts?.at(-1)?.hand});
+  if (!proof || proof.ok !== true) {
+    return {ok: false, reason: 'proof-failed', why: proof?.boundedOutput ?? 'independent proof failed on resume'};
+  }
+  const id = handId ?? rec.attempts?.at(-1)?.hand ?? null;
+  if (id && (st.seen ?? []).includes(id)) {
+    return {ok: false, reason: 'duplicate-resume', why: `hand ${id} was already filed`};
+  }
+  let filed = {ok: true, skipped: true};
+  try { filed = loop.policy?.file?.(loop, rec, {hand: id}) ?? filed; } catch (e) { filed = {ok: false, why: firstLine(e)}; }
+  if (filed.ok !== true) return {ok: false, reason: 'filing-failed', why: filed.why ?? 'evidence could not be filed'};
+  rec.write = [...new Set([...(rec.write ?? []), ...provided])];
+  rec.state = 'passed';
+  if (id) { rec.hand = id; st.seen = [...new Set([...(st.seen ?? []), id])]; }
+  st.authorized = [...new Set([...(st.authorized ?? []), ...provided])];
+  b.resumed = true;
+  st.blocker = null;
+  st.current = null;
+  st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
+  loop.save();
+  return {ok: true, action: 'resumed-accepted', task: rec.n, proof, filed};
+}
+
+export function runLoop(loop, opts = {}) {
+  if (loop?.state?.state === 'blocked' && loop.state.blocker?.kind === 'write-scope-miss' && opts?.resumeScopeMiss) {
+    const res = resumePausedScopeMiss(loop, opts.resumeScopeMiss === true ? {} : opts.resumeScopeMiss);
+    if (!res.ok) return {...res, state: 'blocked', reason: res.reason, why: res.why, resumed: res, lines: [res.why ?? `scope-miss resume refused: ${res.reason}`]};
+    if (loop.state.state === 'finished') return {...res, state: 'finished', resumed: res, lines: [`resumed task ${res.task}: loop finished`]};
+  }
+  return runLoopCore(loop, opts);
 }
 
 // The loop-owned hands of one run, read from a checkout's hand folders, each with its result text when it has one: what recovery reconciles against.

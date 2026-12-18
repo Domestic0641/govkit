@@ -1917,3 +1917,15 @@ test('plan review is skipped only for all-low unprotected ratings', async () => 
     assert.equal(follows({...ratings, gateSnapshot: {ratings, files: ['capabilities/a.md']}}, config).planReview.due, true);
   }
 });
+
+
+test('change approval agrees with protected meaning for metadata, fenced headings and unknown sections', async () => {
+  const {parseChangeSections, protectedPlanMeaning} = await import('../../govkit/bin/lib/section-hash.mjs');
+  const doc = '# Intent\nItems: a\n# Plan\npreamble\n## Parts affected\nfiles\n## Kit text proof\nproof-body\n## Research relied on\nresearch-body\n## Unknown\nsecret\n```md\n## Parts affected\nfenced\n```\n## Decisions\nchoice\n## Tasks\ntask\n';
+  const projected = x => protectedPlanMeaning(parseChangeSections(x).plan.meaning);
+  for (const word of ['files', 'proof-body', 'research-body', 'preamble', 'secret', 'fenced', 'choice']) {
+    const changed = doc.replace(word, word + ' changed');
+    assert.equal(approvedOf(doc) === approvedOf(changed), projected(doc) === projected(changed), word);
+    assert.equal(approvedOf(doc) === approvedOf(changed), ['files', 'proof-body', 'research-body'].includes(word), word);
+  }
+});

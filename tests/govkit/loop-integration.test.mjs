@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, handCheck} from '../../govkit/bin/lib/action.mjs';
-import {engine, progress, executionPolicy, executionHost} from '../../govkit/bin/lib/loop.mjs';
+import {engine, progress, recover, executionPolicy, executionHost} from '../../govkit/bin/lib/loop.mjs';
 import {fileStore} from '../../govkit/bin/lib/loop-host.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
 
@@ -115,6 +115,29 @@ test('the real execution loop runs a retried task and a following task over subd
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'no worker check was hijacked into a planner timer');
   assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /INTEGRATION-THIRD/);
   assert.equal(wakes, 1, 'the planner is woken once, at the finished boundary');
+}));
+
+test('a recovered unfiled return without a baseline stops before filing or starting the next task', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake({wait: {out: {status: 'idle', message: 'the worker is idle'}}, archive: {out: {}}});
+  const x = ctx(wt, {launcher: l});
+  const policy = {...executionPolicy({repo: wt, name: 'p1', ctx: x}), notify: () => ({ok: true})};
+  const loop = engine({plan: 'p1', policy, host: executionHost({repo: wt, ctx: x}), store: fileStore(wt, 'p1'), repo: wt});
+  assert.equal(progress(loop).action, 'dispatched');
+  const id = loop.state.tasks[0].attempts[0].hand;
+  mkdirSync(join(wt, 'notes'), {recursive: true});
+  writeFileSync(join(wt, 'notes', 'a.txt'), 'unverifiable edit\n');
+  const text = doneResult(wt, id, 'UNVERIFIABLE');
+  loop.state.baseline = null;
+  loop.state.tasks[0].attempts[0].baseline = null;
+  recover(loop, [{id, owner: 'loop', state: 'returned', awaitingFiling: true,
+    loop: {run: loop.state.run, task: 1, attempt: 1, profile: 'executor'}, result: {text}}]);
+  assert.equal(progress(loop).blocker.kind, 'no-baseline');
+  assert.equal(loop.state.tasks[0].state === 'passed', false);
+  assert.equal(loop.state.tasks[1].attempts.length, 0);
+  assert.equal(handJson(wt, id).filed === true, false);
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 0);
 }));
 
 const YIELD_TASK_TWO = `### 2. Check the notes wording

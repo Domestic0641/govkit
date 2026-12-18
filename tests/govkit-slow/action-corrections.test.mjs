@@ -8,7 +8,8 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {next, start, open, loopCommand} from '../../govkit/bin/lib/action.mjs';
 import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
-import {itemsMoved, reviewedPlan, writtenPlan, checkReviewedPlan, nextOf} from '../../govkit/bin/lib/plan-state.mjs';
+import {itemsMoved, reviewedPlan, writtenPlan, checkReviewedPlan, nextOf, verifyApprovalHashes} from '../../govkit/bin/lib/plan-state.mjs';
+import {hashSections, hashLegacyPlanMeaning} from '../../govkit/bin/lib/section-hash.mjs';
 import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 import {draft, items} from '../../govkit/bin/lib/items.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -22,7 +23,7 @@ import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryRevie
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
-import {nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, withoutRouteLines, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
+import {appendOnlyDiff, nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, withoutRouteLines, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {PLAN} from '../govkit/fixtures.mjs';
 import {plan, take, records, findingsOnDelivery, started} from '../govkit/action-shared.mjs';
@@ -236,7 +237,7 @@ test('pure: roundsSince counted from the ledger text alone', () => {
   assert.deepEqual(roundsSince(interleaved), {count: 2, entries: [2, 6]});
   assert.deepEqual(roundsSince(ledgerOf(['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'])), {count: 1, entries: [5]});
   assert.deepEqual(roundsSince(ledgerOf(['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings'])), {count: 1, entries: [5]});
-  same([['approval', 'plan written', 'yes'], ['evidence', 'blocked'], ['plan-review', 'passed'], ['evidence', 'blocked']], 2, [2, 4]);
+  same([['approval', 'plan written', 'yes'], ['evidence', 'blocked'], ['plan-review', 'passed'], ['evidence', 'blocked']], 1, [4]);
   // owner words that are not an answer at a stop (a reviewer line, an entry of another kind) do not restart the count
   same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['question', 'plan written', 'carry on'], ['plan-review', 'findings']], 2, [2, 4]);
   assert.equal(roundsSince(ledgerOf(['approval', 'plan written', 'yes'], ['plan-review', 'findings'])).count, 1);
@@ -265,11 +266,11 @@ test('pure: roundsSince contiguous evidence of one route is one round; a review,
   // an interleaved plan-review breaks the run: two blocked rounds
   assert.deepEqual(
     roundsSince(ledger(entryText(1, ...approval), ev(2, 'blocked'), entryText(3, 'plan-review', 'passed'), ev(4, 'blocked'))),
-    {count: 2, entries: [2, 4]});
+    {count: 1, entries: [4]});
   // two separate routed returns are two rounds
   assert.deepEqual(
     roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings'), entryText(3, 'plan-review', 'passed'), ev(4, 'findings'))),
-    {count: 2, entries: [2, 4]});
+    {count: 1, entries: [4]});
   // a different route is a distinct round, and a duplicate report of one attempt adds none
   assert.deepEqual(
     roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings'), ev(3, 'blocked'), ev(4, 'blocked'))),
@@ -681,26 +682,31 @@ test('delivery disposition: a corrected delivery line without a disposition is r
   // The old unqualified route is the silent bounce: it must refuse and write nothing.
   refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'}), 'retry-safe');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
-  // The mapped repair names the approved task, and only it.
-  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=1`]}).output;
+  // Reopening an already-completed original task is refused.
+  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=1`]}), 'retry-safe');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
+  // Append a grouped remediation task 3 and map the corrected delivery finding to it.
+  const planFile = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planFile, `${read(planFile).trimEnd()}\n\n${DTASK(3, 'Remediate delivery findings', 'search.txt')}`);
+  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=3`]}).output;
   assert.match(out, /^next: execute for plan p1$/m);
   assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-To: execute\n/);
   const started = start(c, {action: 'execute', name: 'p1'}).output;
-  assert.doesNotMatch(started, /## Already delivered[\s\S]*- task 1:/, 'the repaired task is not read as delivered from its pre-correction evidence');
-  assert.match(started, /## Already delivered[\s\S]*- task 2:/, 'the unaffected task keeps its evidence');
-  assert.match(started, /govkit loop start p1/, 'the named task is dispatched through the unified loop');
-  assert.match(started, /task 1, handed to its own worker/, 'only task 1 is named as next');
+  assert.match(started, /## Already delivered[\s\S]*- task 1:/, 'completed task 1 stays delivered');
+  assert.match(started, /## Already delivered[\s\S]*- task 2:/, 'completed task 2 stays delivered');
+  assert.match(started, /govkit loop start p1/, 'the appended remediation task is dispatched through the unified loop');
+  assert.match(started, /task 3, handed to its own worker/, 'only task 3 is named as next');
   // Old evidence cannot deliver the repair: the unqualified delivered route refuses instead of bouncing to review.
   assert.throws(() => route(c, {action: 'execute', name: 'p1', route: 'delivered'}), e =>
     /^(record-missing|data-missing|evidence-stale|repair-outstanding) \(/.test(e.message));
-  // Fresh, verifier-eligible evidence after the real repair returns to review; task 2's old evidence is reused.
+  // Fresh, verifier-eligible evidence after the real repair returns to review; tasks 1 and 2's old evidence are reused.
   writeFileSync(join(wt, 'search.txt'), 'SEARCH-REPAIRED\n');
   start(c, {action: 'execute', name: 'p1'});
-  repairEvidence(wt, 1, 'REPAIR-EVIDENCE-MARK');
+  repairEvidence(wt, 3, 'REPAIR-EVIDENCE-MARK');
   const back = route(c, {action: 'execute', name: 'p1', route: 'delivered'}).output;
   assert.match(back, /^next: delivery-review for plan p1$/m);
   const es = parseLedger(read(ledger)).entries.filter(e => /^kind: evidence$/m.test(e.raw));
-  assert.deepEqual(es.map(e => Number(/^task: (.*)$/m.exec(e.raw)[1])), [1, 2, 1], 'the repair adds one current-round entry and reuses the other task');
+  assert.deepEqual(es.map(e => Number(/^task: (.*)$/m.exec(e.raw)[1])), [1, 2, 3], 'the grouped remediation adds one current-round entry and reuses completed tasks');
 }));
 
 test('delivery disposition: the loop starts and recovers on the computed pending queue, not on every task in the plan', () => inRepo(repo => {
@@ -736,8 +742,10 @@ Profile: executor: a mechanical edit a command proves
   start(ctx(wt), {action: 'planning', name: 'p1'});
   const ref = deliveryFinding(ctx(wt));
   settle(ctx(wt), {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the notes fix was never made'});
-  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=2`]}).output;
-  assert.match(out, /^next: execute for plan p1$/m, 'the reopened task 2 is what remains');
+  const planFile = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planFile, `${read(planFile).trimEnd()}\n\n${eligible.replace('### 2. Add notes', '### 3. Remediate notes').replace('- 2.1 ', '- 3.1 ')}`);
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=3`]}).output;
+  assert.match(out, /^next: execute for plan p1$/m, 'the appended remediation task 3 is what remains');
   const launches = [];
   const host = {
     snapshot: () => ({index: {}, worktree: {}}), changed: () => [], dirty: () => [], diff: () => '',
@@ -749,12 +757,12 @@ Profile: executor: a mechanical edit a command proves
     proof: () => ({ok: true, verdict: 'passed', boundedOutput: '', command: 'true'}), file: () => ({ok: true})};
   loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't1'})});
   const file = join(wt, '.govkit', 'hand', 'loop-p1.json'), saved = () => JSON.parse(read(file));
-  assert.deepEqual(saved().tasks.map(t => t.n), [2], 'the saved queue is the reopened task only, though task 1 is ineligible and delivered');
+  assert.deepEqual(saved().tasks.map(t => t.n), [3], 'the saved queue is the appended remediation task only, though task 1 is ineligible and delivered');
   assert.deepEqual(launches, [], 'starting the loop dispatches nothing');
   const ran = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
-  assert.deepEqual(launches, [2], 'only the second task is dispatched');
+  assert.deepEqual(launches, [3], 'only the appended remediation task is dispatched');
   assert.equal(ran.state, 'finished');
-  assert.deepEqual(saved().tasks.map(t => t.n), [2], 'adoption keeps exactly the saved task, and the delivered ineligible predecessor never empties the queue');
+  assert.deepEqual(saved().tasks.map(t => t.n), [3], 'adoption keeps exactly the saved task, and the delivered ineligible predecessor never empties the queue');
 }));
 const LOOP_ENTRY = task => `entry: 1
 kind: evidence
@@ -976,4 +984,102 @@ test('pure: withoutRouteLines drops route-filled headers and changedDraftKeys/ro
   assert.throws(() => routeCheckGate({...args, was, drafts: {'plan.md': '2'}}), e => /^changed-since-check \(stop\): plan\.md changed since the check/.test(e.message));
   assert.doesNotThrow(() => routeCheckGate({...args, was, drafts: {'plan.md': '1'}}));
   assert.doesNotThrow(() => routeCheckGate({...args, byItem: true}));
+});
+
+test('verifyApprovalHashes validates snapshot-bound legacy plan.meaning and fails closed without or with tampered snapshot', () => {
+  const base = '# Intent\n\nItems: alpha\n\n## Ratings & models\nRisk: low\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Parts affected\n- a.mjs\n\n## Kit text proof\n- none\n\n## Research relied on\n- r1\n\n## Tasks\n\n### Task 1. Do it\n';
+  const metaEdited = base.replace('- a.mjs', '- a.mjs\n- b.mjs').replace('- r1', '- r2');
+  const protectedEdited = base.replace('Keep notes.', 'Change scope.');
+  const tamperedSnapshot = base.replace('- a.mjs', '- tampered.mjs');
+  const h = hashSections(base);
+  const legacyEntry = [
+    'entry: 1',
+    'kind: approval',
+    '',
+    '## Approved',
+    `intent: ${h.intent}`,
+    `ratings: ${h.ratings}`,
+    `plan.meaning: ${hashLegacyPlanMeaning(base)}`,
+    `plan.exceptions: ${h.plan.exceptions}`,
+    `plan.tasks: ${h.plan.tasks}`,
+    '',
+  ].join('\n');
+  // With valid committed snapshot: metadata-only edit passes
+  const okRes = verifyApprovalHashes(legacyEntry, metaEdited, base);
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.legacy, true);
+  assert.deepEqual(okRes.changed, []);
+  // Without snapshot: fails closed
+  assert.deepEqual(verifyApprovalHashes(legacyEntry, metaEdited).changed, ['plan.meaning']);
+  // With tampered snapshot: fails closed
+  assert.deepEqual(verifyApprovalHashes(legacyEntry, metaEdited, tamperedSnapshot).changed, ['plan.meaning']);
+  // Protected meaning edit even with valid snapshot: fails closed
+  assert.deepEqual(verifyApprovalHashes(legacyEntry, protectedEdited, base).changed, ['plan.meaning']);
+});
+
+test('corrected: updating Parts affected, Kit text proof, or Research relied on while settling task findings needs no extra plan review', () => inRepo(repo => {
+  seededIntent(repo);
+  const c0 = ctx(repo);
+  start(c0, {action: 'planning', name: 'p1'}); firstLook(c0, 'p1');
+  const wt = openChange(c0, {name: 'p1', items: 'alpha'}).worktree;
+  const c = ctx(wt), p = join(wt, 'plans/p1/change.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  writeFileSync(p, CHANGE_PLAN('p1', ['alpha']));
+  route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(c, {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+  findingsOnPlan(wt);
+  settle(c, {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'the task and metadata are clearer'});
+  const cur = read(p);
+  writeFileSync(p, cur
+    .replace('## Tasks', '## Parts affected\n- extra.mjs\n\n## Kit text proof\n- none\n\n## Research relied on\nnone\n\n## Tasks')
+    .replace('the search file is made', 'the search file is made, with a line'));
+  const beforeKinds = [...read(ledger).matchAll(/^kind: (\S+)$/gm)].map(m => m[1]);
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output, /\nnext: execute for plan p1\n/);
+  assert.deepEqual([...read(ledger).matchAll(/^kind: (\S+)$/gm)].map(m => m[1]), beforeKinds);
+}));
+
+test('execution rounds reset on passing task evidence and phase advance', () => {
+  const ev = (n, task, route, outcome, summary = 's') => entryText(n, 'evidence', route).replace('action: x', `action: execute\ntask: ${task}\noutcome: ${outcome}`).replace('summary: s', `summary: ${summary}`);
+  const ledger = (...es) => ['# Plan ledger: p1', ...es].join('\n\n---\n\n') + '\n';
+  const failures = [ev(1, '1', 'blocked', 'blocked', 'a'), ev(2, '1', 'blocked', 'blocked', 'b')];
+  assert.deepEqual(roundsSince(ledger(...failures)), {count: 2, entries: [1, 2]});
+  assert.deepEqual(roundsSince(ledger(...failures, ev(3, '1', 'pending', 'done'), ev(4, '2', 'blocked', 'blocked'))), {count: 1, entries: [4]});
+  assert.deepEqual(roundsSince(ledger(...failures, entryText(3, 'evidence', 'delivered'))), {count: 0, entries: []});
+  assert.deepEqual(roundsSince(ledger(...failures, entryText(3, 'plan-review', 'passed'))), {count: 0, entries: []});
+  assert.deepEqual(roundsSince(ledger(...failures, entryText(3, 'delivery-review', 'passed'))), {count: 0, entries: []});
+  assert.deepEqual(roundsSince(ledger(entryText(1, 'plan-review', 'findings'), ev(2, '1', 'blocked', 'blocked'), ev(3, '1', 'pending', 'done'), entryText(4, 'delivery-review', 'findings'), entryText(5, 'plan-review', 'findings'))), {count: 2, entries: [1, 5]});
+});
+
+test('delivery corrected guard: appendOnlyDiff and verifyApprovalHashes reject mutations to Intent, protected plan.meaning, and Execution exceptions even with append-only Tasks', () => {
+  const base = '# Intent\n\nItems: alpha\n\n## Ratings & models\nRisk: low\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Execution exceptions\nnone\n\n## Tasks\n\n### 1. Do it\n';
+  const h = hashSections(base);
+  const approval = [
+    'entry: 1',
+    'kind: approval',
+    '',
+    '## Approved',
+    `intent: ${h.intent}`,
+    `ratings: ${h.ratings}`,
+    `plan.meaning: ${h.plan.meaning}`,
+    `plan.exceptions: ${h.plan.exceptions}`,
+    `plan.tasks: ${h.plan.tasks}`,
+    '',
+  ].join('\n');
+  const appended = base + '\n### 2. Remediation\n';
+  const intentMut = appended.replace('Items: alpha', 'Items: alpha, beta');
+  const meaningMut = appended.replace('Keep notes.', 'Change scope.');
+  const excMut = appended.replace('## Execution exceptions\nnone', '## Execution exceptions\n- waive check');
+
+  assert.equal(appendOnlyDiff(base, appended).ok, true);
+  assert.deepEqual(appendOnlyDiff(base, appended).appended, [2]);
+  assert.equal(appendOnlyDiff(base, intentMut).ok, false);
+  assert.match(appendOnlyDiff(base, intentMut).reason, /# Intent/);
+  assert.equal(appendOnlyDiff(base, meaningMut).ok, false);
+  assert.match(appendOnlyDiff(base, meaningMut).reason, /meaning/);
+  assert.equal(appendOnlyDiff(base, excMut).ok, false);
+  assert.match(appendOnlyDiff(base, excMut).reason, /Execution exceptions/);
+
+  assert.deepEqual(verifyApprovalHashes(approval, appended, base).changed, ['plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, intentMut, base).changed, ['intent', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, meaningMut, base).changed, ['plan.meaning', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, excMut, base).changed, ['plan.exceptions', 'plan.tasks']);
 });

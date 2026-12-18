@@ -414,22 +414,20 @@ test('correction evidence guard: an ordinary and a loop repair hand carry only t
   const ids = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
   assert.deepEqual(ids.length, 2);
   for (const ref of ids) settle(ctx(wt), {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the mapped repair was not made'});
-  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=2`]});
+  const planFile = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planFile, `${readFileSync(planFile, 'utf8').trimEnd()}\n\n### 3. Remediate delivery findings\n\nRealizes: Delivery findings resolved\n\nWrite: \`README.md\`\n\n- 3.1 Fix both delivery findings\nProof: passes\nWhere: a worker\nProfile: executor: a mechanical edit a command proves\n`);
+  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=3`, `${ids[1]}=3`]});
   start(ctx(wt), {action: 'execute', ...P});
   const x = ctx(wt, {launcher: fake().l});
-  // The ordinary hand of task 1: its own line only, under the assignment the plan pins for it.
-  const ordinary = hand(x, {...P, unit: 'tasks', tasks: '1'}).id, op = packetOf(wt, ordinary);
-  assert.match(op, /REPAIR-ONE-MARK/); assert.doesNotMatch(op, /REPAIR-TWO-MARK/, 'the other repair line is not in this packet');
-  assert.match(op, /The pinned terms of task 1[\s\S]*Write: [^\n]*README\.md/, 'the approved assignment is given unchanged');
+  // The ordinary hand of the grouped remediation task 3 carries both mapped repair lines under the assignment the plan pins for it.
+  const ordinary = hand(x, {...P, unit: 'tasks', tasks: '3'}).id, op = packetOf(wt, ordinary);
+  assert.match(op, /REPAIR-ONE-MARK/); assert.match(op, /REPAIR-TWO-MARK/, 'both repair lines are grouped in this packet');
+  assert.match(op, /The pinned terms of task 3[\s\S]*Write: [^\n]*README\.md/, 'the remediation assignment is given unchanged');
   failHand(wt, ordinary);
-  // The loop's own hand of task 1: the same one line, not the other task's.
-  const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 1, attempt: 1, profile: 'executor'}}).id, lp = packetOf(wt, looped);
-  assert.match(lp, /REPAIR-ONE-MARK/); assert.doesNotMatch(lp, /REPAIR-TWO-MARK/, 'the loop packet carries only its own repair line');
+  // The loop's own hand of task 3 carries both mapped repair lines as well.
+  const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 3, attempt: 1, profile: 'executor'}}).id, lp = packetOf(wt, looped);
+  assert.match(lp, /REPAIR-ONE-MARK/); assert.match(lp, /REPAIR-TWO-MARK/, 'the loop packet carries both grouped repair lines');
   failHand(wt, looped);
-  // Task 2 was reopened without a fresh warm anchor, so unified Gate 5 routes its repair hand to a worker with only its own repair line.
-  const repairTwo = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'executor'}}).id, r2p = packetOf(wt, repairTwo);
-  assert.match(r2p, /REPAIR-TWO-MARK/); assert.doesNotMatch(r2p, /REPAIR-ONE-MARK/, 'task 2 repair packet carries only its own repair line');
-  failHand(wt, repairTwo);
   // A non-reopened planner-only (Where: here: small local edit, Verify: command) task is refused by both the loop hand and the ordinary hand.
   inRepo(r2 => {
     const wt2 = reviewed(r2, REPAIR_MIXED.replace('Proof: passes', 'Proof: `test -f README.md` shows it').replace(/Where: here(\n?)$/, 'Where: here: small local edit$1'));
@@ -517,4 +515,151 @@ test('pure meaning section of a re-review: moved meaning diff, wording-only reas
   assert.equal(M.join('\n'), 'Unchanged since its approval: yes.');
   M = meaningReReview({meaningMoved: false, sinceMeaning: null, approved: {text: 'same', reasons: []}, meaningNow: 'same', meaningAtFrom: 'same', unapproved: true});
   assert.equal(M.join('\n'), 'Unchanged since the earlier review; the owner has not approved it yet.');
+});
+
+test('grouped remediation: repairFindingsByTask and clearedFindingsFromFresh deduplicate multiple findings onto one task', async () => {
+  const {repairFindingsByTask, clearedFindingsFromFresh} = await import('../../govkit/bin/lib/deliver-core.mjs');
+  const pinned = {
+    reviewEntry: 5,
+    map: new Map([
+      ['5.1', {id: '5.1', tasks: [3]}],
+      ['5.2', {id: '5.2', tasks: [3]}],
+      ['5.3', {id: '5.3', tasks: [4]}],
+    ]),
+  };
+  const byTask = repairFindingsByTask(pinned);
+  assert.deepEqual(byTask.get(3), ['5.1', '5.2']);
+  assert.deepEqual(byTask.get(4), ['5.3']);
+  assert.deepEqual(clearedFindingsFromFresh(pinned, {genuine: new Map([[3, {number: 7, drafted: false}]])}), ['5.1', '5.2']);
+  assert.deepEqual(clearedFindingsFromFresh(pinned, {genuine: new Map([[3, {number: 7, drafted: false}], [4, {number: 8, drafted: false}]])}), ['5.1', '5.2', '5.3']);
+});
+
+test('grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here', async () => {
+  const {tasksPacket, loopInputsOf} = await import('../../govkit/bin/lib/hand-core.mjs');
+  const {loadGatesConfig} = await import('../../govkit/bin/lib/gates-config.mjs');
+  const {sha1} = await import('../../govkit/bin/lib/target.mjs');
+  return inRepo(repo => {
+  const planText = [
+    '# Plan: grouped',
+    '',
+    'Status: approved',
+    'Items: alpha',
+    'Review: check',
+    '',
+    '## Executive summary',
+    '- Grouped remediation.',
+    '',
+    '## Tasks',
+    '',
+    '### 1. Original task',
+    '- Write: a.txt',
+    '- Read: none',
+    '- Proof: `echo ok`',
+    '- Where: worker',
+    '',
+    '### 2. Grouped remediation',
+    '- Write: b.txt',
+    '- Read: none',
+    '- Proof: `echo fixed`',
+    '- Where: worker',
+    '',
+    '### 3. In-context remediation',
+    'Write: c.txt',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo here`',
+    'Where: here: c.txt',
+    '',
+  ].join('\n');
+  const plan = parsePlan(planText);
+  const ledgerText = [
+    'entry: 5',
+    'kind: delivery-review',
+    'record: plan-ledger',
+    'plan: grouped',
+    'action: delivery-review',
+    'route: findings',
+    'date: 2026-12-18',
+    'session: s',
+    'authority: none needed',
+    'base: abc1234',
+    'summary: two findings for remediation',
+    '',
+    '## Findings',
+    '- [corrected] First issue · evidence: e1 · touches: delivery · settled: grouped into task 2',
+    '- [corrected] Second issue · evidence: e2 · touches: delivery · settled: grouped into task 2',
+    '- [corrected] Unrelated issue · evidence: e3 · touches: delivery · settled: task 1',
+    '',
+  ].join('\n');
+  const pinned = {
+    reviewEntry: 5,
+    map: new Map([
+      ['5.1', {id: '5.1', tasks: [2]}],
+      ['5.2', {id: '5.2', tasks: [2]}],
+      ['5.3', {id: '5.3', tasks: [1]}],
+    ]),
+  };
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const pkt = tasksPacket({
+    text: planText,
+    plan,
+    tasks: [2],
+    commit: 'abc1234',
+    planFormat: 'plan',
+    ledgerText,
+    pinned,
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [2],
+    freshWarmTasks: [],
+  }, {sha1});
+  const fixSection = pkt.inputs.find(i => i.heading === 'Delivery review entry 5: the lines to fix');
+  assert.ok(fixSection);
+  assert.match(fixSection.body, /First issue/);
+  assert.match(fixSection.body, /Second issue/);
+  assert.doesNotMatch(fixSection.body, /Unrelated issue/);
+
+  const lp = loopInputsOf({
+    text: planText,
+    plan,
+    loop: {run: 'r1', task: 2, attempt: 1, profile: 'executor', failure: null, diff: null},
+    commit: 'abc1234',
+    ledgerText,
+    pinned,
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [2],
+    freshWarmTasks: [],
+  }, {sha1});
+  assert.match(lp.inputs[0].body, /First issue/);
+  assert.match(lp.inputs[0].body, /Second issue/);
+  assert.doesNotMatch(lp.inputs[0].body, /Unrelated issue/);
+
+  assert.throws(() => tasksPacket({
+    text: planText,
+    plan,
+    tasks: [3],
+    commit: 'abc1234',
+    planFormat: 'plan',
+    ledgerText,
+    pinned,
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [],
+    freshWarmTasks: [3],
+  }, {sha1}), /planner-only/);
+  assert.equal(plan.tasks.find(t => t.n === 3).where, 'here: c.txt');
+  assert.throws(() => loopInputsOf({
+    text: planText,
+    plan,
+    loop: {run: 'r1', task: 3, attempt: 1, profile: 'executor', failure: null, diff: null},
+    commit: 'abc1234',
+    ledgerText,
+    pinned,
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [],
+    freshWarmTasks: [3],
+  }, {sha1}), /planner-only/);
+  });
 });

@@ -426,8 +426,10 @@ function buildRepairing(repo) {
   const ids = finding.findingsOf(read(ledger)).filter(f => f.status === 'open').map(finding.idOf);
   assert.equal(ids.length, 2);
   for (const id of ids) finding.settle(ctx(wt), {name: 'p1', ref: id, status: 'corrected', touches: 'delivery', why: 'the mapped repair was not made'});
+  const planFile = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planFile, `${read(planFile).trimEnd()}\n\n### 3. Remediate delivery findings\n\nRealizes: Delivery findings resolved\n\nWrite: \`README.md\`\n\n- 3.1 Fix both delivery findings\nProof: \`test -f README.md\` shows both delivery findings are fixed\nWhere: a worker\nProfile: executor: a mechanical edit a command proves\n`);
   const pre = git(wt, 'rev-parse', 'HEAD').trim();
-  const shown = route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=2`]}).output;
+  const shown = route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=3`, `${ids[1]}=3`]}).output;
   return {wt, ids, pre, shown};
 }
 const repairing = repo => built(repo, buildRepairing);
@@ -439,21 +441,13 @@ function oneRepair(wt, task, {base = null, outcome = 'done'} = {}) {
   writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
   if (base) writeFileSync(f, read(f).replace(/^base: .*$/m, `base: ${base}`));
 }
-const bothRepairs = wt => {
-  start(ctx(wt), {action: 'execute', ...P});
-  const f = evidenceDraft(wt);
-  fill(f, {extra: {summary: 'REPAIR-1', outcome: 'done', task: '1', worker: 'w1 · test'}});
-  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
-  const one = parseLedger(read(f)).entries[0].raw;
-  const two = one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: REPAIR-2');
-  writeFileSync(f, appendEntry(read(f), two));
-};
+const bothRepairs = wt => oneRepair(wt, 3);
 
-test('delivery disposition: a mapped repair is not cleared at the delivered route by one of two repairs, a pre-round base or an incomplete result', () => {
+test('delivery disposition: a mapped repair is not cleared at the delivered route by an unmapped task, a pre-round base or an incomplete result', () => {
   for (const [name, breakIt] of [
-    ['one of two repairs', wt => oneRepair(wt, 1)],
-    ['a fresh-looking entry with a pre-round base', (wt, pre) => oneRepair(wt, 1, {base: pre.slice(0, 9)})],
-    ['an incomplete result', wt => oneRepair(wt, 1, {outcome: 'partly done'})],
+    ['an unmapped task instead of remediation task 3', wt => oneRepair(wt, 1)],
+    ['a fresh-looking entry with a pre-round base', (wt, pre) => oneRepair(wt, 3, {base: pre.slice(0, 9)})],
+    ['an incomplete result', wt => oneRepair(wt, 3, {outcome: 'partly done'})],
   ]) inRepo(repo => {
     const {wt, pre, shown} = repairing(repo);
     assert.match(shown, /^next: execute for plan p1$/m, `${name}: the mapped repair goes to execute, not straight to review`);
@@ -531,7 +525,7 @@ test('correction evidence guard: a committed pre-round entry is not genuine, and
     stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /repair-outstanding/);
     const started = start(ctx(wt), {action: 'execute', ...P}).output;
     assert.match(started, /govkit loop start p1/, 'the still-outstanding repair is dispatched through the unified loop');
-    assert.match(started, /task 1, handed to its own worker/, 'only the still-outstanding repair is handed');
+    assert.match(started, /task 3, handed to its own worker/, 'only the still-outstanding repair is handed');
     assert.doesNotMatch(started, /task 2, handed to its own worker/, 'the already repaired task is not dispatched again');
   });
 });
@@ -649,4 +643,14 @@ test('missing or stale proofs refuse Gate 6/7 and escalate freshDecision', () =>
   assert.equal(stale.gates.byGate[6].status, 'fail');
   assert.equal(stale.gates.byGate[7].status, 'fail');
   assert.ok(stale.gates.byGate[7].reasons.includes('stale-proof-veto'));
+});
+
+test('execution stop counts anew after passing a task and still requires an answer after two retries', () => {
+  const ev = (n, task, route, outcome, summary) => entry(n, '', {kind: 'evidence', route}).replace('summary:', `task: ${task}\noutcome: ${outcome}\nsummary:`).replace(/^summary:.*$/m, `summary: ${summary}`);
+  const es = [ev(1, 1, 'blocked', 'blocked', 'a'), ev(2, 1, 'blocked', 'blocked', 'b'), ev(3, 1, 'pending', 'done', 'pass'), ev(4, 2, 'blocked', 'blocked', 'c')];
+  assert.equal(finding.roundsSince(ledgerOf(es)).count, 1);
+  es.push(ev(5, 2, 'blocked', 'blocked', 'd'));
+  assert.equal(finding.roundsSince(ledgerOf(es)).count, STOP_AT);
+  es.push(entry(6, '## Rounds answered\n\n- entry 4\n- entry 5', {kind: 'owner-answer', route: 'corrected'}), ev(7, 2, 'blocked', 'blocked', 'e'));
+  assert.equal(finding.roundsSince(ledgerOf(es)).count, 1);
 });

@@ -25,11 +25,11 @@ import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand as handRaw, handStop, handCheck as handCheckRaw, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, loopLines, loopActive} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
-import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy, executionHost, markStarted, authorizedPaths, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
+import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy, executionHost, markStarted, authorizedPaths, acceptedExtraFilesOf, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
 import {fileStore, stopLoopHost} from './loop-host.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness, refreshStaleProofs} from './deliver.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -65,8 +65,8 @@ export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const handCheck = (ctx, opts = {}) => handCheckRaw(ctx, {timedReviewRecovery, ...opts});
 
 
-import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics as planWrittenBasicsCore, planWrittenVerdict, planYesLine, rated, ratedPlan, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
-export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
+import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, appendOnlyDiff, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics as planWrittenBasicsCore, planWrittenVerdict, planYesLine, rated, ratedPlan, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
+export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, snapshotCheckKind, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
 export const planWrittenBasics = ({rel, ...rest}) => planWrittenBasicsCore({rel: rel ?? artifactPathFor(rest.t.name, {isChange: false}), ...rest});
 
 const OPEN = /^- \[open\]/;
@@ -138,7 +138,7 @@ const newLoopRun = () => `loop-${new Date().toISOString().replace(/\D/g, '').sli
 export {pendingQueue as pendingTasks, loopTasks, loopQueue};
 const loopWorkspace = (ctx, t) => { try { return ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path: ctx.repo, title: t.name}).id ?? null; } catch { return null; } };
 
-export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost}) {
+export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost, resumeScopeMiss = null}) {
   const {repo, env} = ctx, t = targetOf(name), stage = stageOf(repo, t), store = fileStore(repo, t.name), saved = store.load();
   if (sub === 'status') {
     const lines = loopLines(ctx, {name: t.name});
@@ -197,8 +197,8 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     const marker = loop.state.started ? null : markStarted(loop);
     let rec = null;
     try { rec = recover(loop, readLoopHands(repo, loop.state.run)); } catch (e) { rec = {action: 'unknown', why: firstLine(e)}; }
-    const r = runLoop(loop);
-    return {output: [marker ?? LOOP_MARKER, ...r.lines].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null};
+    const r = runLoop(loop, resumeScopeMiss ? {resumeScopeMiss} : {});
+    return {output: [marker ?? LOOP_MARKER, ...(r.lines ?? [])].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null, ...(r.resumed ? {resumed: r.resumed} : {})};
   }
   if (sub === 'stop') {
     // The record is read, ended and written inside the lock, so a stop beside a start or another stop decides on the record as it stands.
@@ -446,6 +446,15 @@ function startRun(ctx, opts) {
       if (d.entry === 'delivery-review' && need?.recheck) text = recheckText(ctx, text);
       else { if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc); text = prefill(ctx, t, d.entry, text); }
       if (d.entry === 'delivery-review' && need?.recheck && dc) text = fillDelivery(text, dc);
+      if (d.entry === 'delivery-review') {
+        try {
+          const loopRec = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', `loop-${t.name}.json`), 'utf8'));
+          const extras = acceptedExtraFilesOf(loopRec).map(x => `- Task ${x.task}: \`${x.path}\` — ${x.reason}`);
+          if (extras.length && !/^## Accepted extra files$/m.test(text)) {
+            text = `${text.replace(/\s+$/, '')}\n\n## Accepted extra files\n\n${extras.join('\n')}\n`;
+          }
+        } catch { /* no loop record or unreadable */ }
+      }
       // Evidence already filed in this draft (by an earlier execution cycle or the loop) is kept as it was, before the fresh skeleton: a new
       // start makes the next cycle's draft, never discarding the entries a cycle settled. An unreadable file or one with no answered entry
       // keeps the old behaviour.
@@ -549,7 +558,7 @@ function startRun(ctx, opts) {
   let rounds = null; if ((free || preYesFindings) && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
   if (owned && (free || preYesFindings) && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "corrected" --owner "<their words>"\n`;
   else if (owned && preYesFindings) hint = `\nThe plan was reviewed before the owner's yes. Settle the findings, correct the plan, and take govkit route ${action} ${t.name} "corrected" (no second fresh review unless more than half of the Meaning is replaced; then put the reviewed plan to the owner with govkit route ${action} ${t.name} "${PLAN_APPROVED}" --check).\n`;
-  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected or accepted delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<approved task> reopens that task and goes to execute (an accepted line takes =review only).` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected or accepted delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<appended task> maps corrected findings to the newly appended grouped remediation task and goes to execute (an accepted line takes =review only; completed original tasks cannot be reopened).` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
   let full;
@@ -799,7 +808,8 @@ function passEvidenceGate(repo, t) {
     const testOnly = scope.length > 0 && scope.every(isTestPath);
     const historicalRed = genuine && redProof && testOnly && !!termsAt && termsOfTask(termsAt) === termsOfTask(task);
     const unchangedTask = genuine && done.has(task.n) && !!termsAt && termsOfTask(termsAt) === termsOfTask(task) && (codeId(repo, t.name, at) === codeId(repo, t.name, added) || codeId(repo, t.name, at) === codeId(repo, t.name, `${added}^`));
-    if (!afterReview && !settled && !historicalRed && !unchangedTask)
+    const refreshedAccepted = genuine && done.has(task.n) && !!termsAt && termsOfTask(termsAt) === termsOfTask(task) && run?.state === 'passed';
+    if (!afterReview && !settled && !historicalRed && !unchangedTask && !refreshedAccepted)
       throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is neither at or after the plan review (${String(rb).slice(0, 9)}) nor the code its entry (${added ? String(added).slice(0, 9) : 'none found'}) was added on; that evidence is stale: check the correction again.`);
     const who = hv(e, 'authority') || '';
     if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))
@@ -989,7 +999,8 @@ function routeRun(ctx, opts) {
   const look = phaseOneRatingsOf(started);
   const planning = action === 'planning' && ((!phaseOneApproval && name === 'plan written') || (phaseOneApproval && !inPlaceOf(started) && (!canStartPlanner(ctx.launcher) || folderTaken(join(primaryTop(repo), worktreeDir(t.name))) || hasBranch(repo, t.name)))) ? plannerStanding(ctx, t) : null;
   if (planning?.st.state === 'weaker' && !planning.covered) throw weakerRefusal(planning, t, name);
-  if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
+  if (REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
+  else if (action === 'planning' && name === 'delivery corrected') checkReviewedPlan(repo, t, NOTHING_COMMITTED, {forDeliveryCorrected: true});
   // A passing verdict needs the current, complete evidence and a check that is not still running: the judgement is deferred, never weakened,
   // and no duplicate reviewer is started to get round it.
   // A passing verdict is gated on the shared readiness completion will apply: every discoverable blocker is printed at once, and
@@ -1057,7 +1068,7 @@ function routeRun(ctx, opts) {
     if (collapse(opts.owner)) return false;
     try { return roundsSince(readLedger(repo, t.name), name === 'delivery corrected' ? 'delivery-review' : 'latest').count >= STOP_AT; } catch { return false; }
   };
-  const declareDispositions = (lines, tasks, reviewEntry) => dispositionsOf({declared, lines, tasks, reviewEntry});
+  const declareDispositions = (lines, tasks, reviewEntry, extra = {}) => dispositionsOf({declared, lines, tasks, reviewEntry, ...extra});
   const roundLine = () => { const round = currentDeliveryReview(readLedger(repo, t.name)); return {round, lines: deliveryCorrections(round)}; };
   if (corrects && opts.unchanged !== undefined) throw refuse('unchanged-refused', 'retry-safe', '--unchanged belongs to the route plan written.');
   // `corrected`: tasks corrected with the Meaning as approved, after a plan review; it goes on from the step that raised the finding, to execute or, when every task is delivered, to the delivery review.
@@ -1083,9 +1094,15 @@ function routeRun(ctx, opts) {
     // is no substitute for saying what each still needs.
     const {round, lines} = roundLine();
     if (lines.length && !unansweredRound()) {
-      disposition = declareDispositions(lines, all, round.number);
       const stands = standingPlan(repo, t), then = stands ? planAtRef(repo, stands.commit, t.name) : null;
-      if (then === null || !taskTermsChanged(then, planNow()))
+      const doneNow = doneTasksNow();
+      const diff = then ? appendOnlyDiff(then, planNow()) : null;
+      const completedTasks = new Set(doneNow.keys());
+      disposition = declareDispositions(lines, all, round.number, {
+        completedTasks,
+        appendedTasks: diff?.ok ? diff.appended : null,
+      });
+      if (then === null || (!taskTermsChanged(then, planNow()) && !(diff?.ok && diff.appended.length > 0)))
         throw refuse('bad-disposition', 'retry-safe', `the corrected or accepted delivery line${lines.length > 1 ? 's' : ''} ${lines.map(idOf).join(', ')} ${lines.length > 1 ? 'are' : 'is'} settled through corrected, but no approved task's terms changed since the standing plan${stands ? ` (${shortOf(repo, stands.commit)})` : ''}: a delivery correction goes by delivery corrected, with each line's disposition, and a repair through corrected changes the repaired task's terms. Nothing was written.`, NOTHING_WRITTEN);
     } else if (declared !== null)
       throw refuse('bad-disposition', 'retry-safe', 'corrected takes --disposition only when a real task amendment is made and the current delivery review also left corrected or accepted delivery lines; there is none here. Nothing was written.', NOTHING_WRITTEN);
@@ -1102,12 +1119,19 @@ function routeRun(ctx, opts) {
     const real = raised.some(f => f.status === 'corrected' && ['tasks', 'meaning'].includes(touchesOf(f).value));
     if (round && real)
       throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) settled a line that touches the ${raised.some(f => touchesOf(f).value === 'meaning') ? 'Meaning' : 'tasks'}: that amends the plan, so it goes by corrected, with the task repaired in planning; delivery corrected carries a delivery line's mapping only. Nothing was written.`, NOTHING_WRITTEN);
+    const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = doneTasksNow();
+    const stands = standingPlan(repo, t), then = stands ? planAtRef(repo, stands.commit, t.name) : null;
+    const diff = appendOnlyDiff(then, planNow());
+    if (!diff.ok)
+      throw refuse('bad-disposition', 'retry-safe', `delivery corrected only allows appending a single grouped remediation task with all prior terms unchanged (${diff.reason}). Nothing was written.`, NOTHING_WRITTEN);
     if (round && (lines.length || declared !== null) && !(unansweredRound() && declared === null)) {
       if (!lines.length) throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) left no corrected or accepted delivery line, so --disposition has nothing to answer; a plan or task point goes by corrected. Nothing was written.`, NOTHING_WRITTEN);
-      disposition = declareDispositions(lines, parsePlan(planNow()).tasks.filter(x => x.n !== null), round.number);
+      disposition = declareDispositions(lines, all, round.number, {
+        completedTasks: new Set(done.keys()),
+        appendedTasks: diff.appended,
+      });
     } else if (declared !== null) throw refuse('bad-disposition', 'retry-safe', 'there is no delivery review entry whose corrected or accepted delivery lines this disposition could answer. Nothing was written.', NOTHING_WRITTEN);
     // A settlement that touches the tasks or the Meaning was refused above; separated accepted, dropped and note lines are never work.
-    const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = doneTasksNow();
     const {to} = correctedTo({tasks: all, delivered: [...done.keys()], reopened: disposition?.tasks.size ?? 0});
     r = {...r, to};
   }
@@ -1279,7 +1303,7 @@ function routeRun(ctx, opts) {
       const want = {record: d.id, kind: d.entry, action, ...(d.id === 'plan-ledger' ? {plan: t.name} : {})};
       for (const [k, v] of Object.entries(want)) if (hv(e, k) !== v) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "${k}" is "${hv(e, k)}" but this call is for "${v}"; an entry written for other work is not committed here.`);
       const route = hv(e, 'route');
-      if (route !== 'pending' && route !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "route" is "${route}" but this call takes "${name}".`);
+      if (route !== 'pending' && route !== name && !(action === 'execute' && name === 'blocked' && d.entry === 'evidence' && route === 'delivered' && /^done$/i.test(String(hv(e, 'outcome') ?? '').trim()))) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "route" is "${route}" but this call takes "${name}".`);
     }
     parsed.push({d, ledger});
   }
@@ -1356,6 +1380,13 @@ function routeRun(ctx, opts) {
     const extra = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'evidence').flatMap(x => { try { return parseLedger(x.raw).entries; } catch { return []; } });
     const left = outstandingRepairs(repo, t.name, {text: readLedger(repo, t.name), extra, plan: planNow(), tree: worktreeTree(repo)});
     if (left.length) throw refuse('repair-outstanding', 'retry-safe', `the correction reopened ${left.length === 1 ? `task ${left[0]}` : `tasks ${left.join(', ')}`}, and ${left.length === 1 ? 'it has' : 'they have'} no genuine current-round evidence: each needs an evidence entry added after the correction commit, with a base at or after it and the outcome done. Run the task and record its evidence, then take delivered again; nothing was committed.`);
+    const planTasks = parsePlan(planNow()).tasks.filter(x => x.n !== null);
+    const hereTasks = new Set(planTasks.filter(x => x.where === 'here').map(x => x.n));
+    if (hereTasks.size) {
+      const earlierExtra = extra.filter(e => !hereTasks.has(Number(hv(e, 'task'))));
+      const refreshed = refreshStaleProofs(repo, t.name, {plan: planNow(), tree: worktreeTree(repo), extra: earlierExtra, env});
+      if (!refreshed.ok) throw refuse('evidence-stale', 'retry-safe', `${refreshed.finding}; nothing was committed.`);
+    }
   }
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'corrected', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {

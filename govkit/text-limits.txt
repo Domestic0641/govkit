@@ -7,8 +7,8 @@ card plan-review check 2895
 card plan-review review 4003
 card planning expanded 8907
 card planning intent 6370
-card worker research 4021
-card worker review 15534
+card worker research 4000
+card worker review 15513
 file cards/completion.md 1886
 file cards/delivery-review.md 2735
 file cards/execute.md 1730
@@ -29,7 +29,7 @@ file records/research.md 2137
 file records/testing-guide.md 2027
 file rules/always.md 4374
 file rules/capabilities.md 2390
-file rules/findings.md 1194
+file rules/findings.md 1173
 file rules/follow-ups.md 767
 file rules/ratings.md 2537
 file rules/research.md 1055

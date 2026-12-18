@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {handWait, handStop, handAgain, handReconcile, status, wakeTimesOf, firstCheckOf, timerName, kindOfWork, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
-import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResult, resultProblem, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
+import {expectedFrom, expectedWords, STARTING_MINUTES, closeDecision, normalResult, resultProblem, pinnedProblemOf, parseExtraFiles} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 import {usageTrailers, start, stageOf, sha1, hand, handCheck} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
@@ -1039,4 +1039,36 @@ test('hand stop records stopped only after terminal confirmation and reports unr
       rmSync(cliDir, {recursive: true, force: true});
     }
   });
+});
+
+test('non-loop hands refuse outside-Write edits while loop hands parse ## Extra files and return structured loopOutside', () => {
+  const planText = `# Plan: demo\n\n## Tasks\n\n### 1. Edit app\n\nRealizes: something\nWrite: \`src/app.mjs\`\nRead: \`README.md\`\nVerify: command\nProfile: executor: small edit\nActions: none\n- 1.1 \`src/app.mjs\`: update\nProof: \`node --test tests/app.test.mjs\` shows pass\nWhere: a worker\n`;
+  const block = '### 1. Edit app\n\nRealizes: something\nWrite: `src/app.mjs`\nRead: `README.md`\nVerify: command\nProfile: executor: small edit\nActions: none\n- 1.1 `src/app.mjs`: update\nProof: `node --test tests/app.test.mjs` shows pass\nWhere: a worker';
+  const task = parsePlan(planText).tasks[0];
+  const assignment = {
+    ...assignmentOf(task, {actions: task.actions}),
+    taskSha1: sha1(block),
+    snapshot: {index: {'src/app.mjs': '100644 aaa'}, worktree: {'src/app.mjs': '100644 aaa'}},
+  };
+  const nowSnap = {
+    index: {'src/app.mjs': '100644 aaa'},
+    worktree: {'src/app.mjs': '100644 bbb', 'tests/extra.test.mjs': '100644 ccc'},
+  };
+  const resultText = `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: demo\naction: execute\nroute: pending\ndate: 2026-12-18\nsession: s\nauthority: -\nbase: head123\nsummary: done\ntask: 1\noutcome: done\nworker: -\n\n## Proof observed\n- Command: node --test tests/app.test.mjs\n- Expected: shows pass\n\n## Extra files\n- tests/extra.test.mjs: added focused regression test\n`;
+  assert.deepEqual(parseExtraFiles(resultText), [{path: 'tests/extra.test.mjs', reason: 'added focused regression test'}]);
+
+  const deps = {head: () => 'head123', planText: () => planText, snapshot: () => nowSnap, sha1};
+  // Non-loop hand fails closed with no loopOutside metadata
+  const nonLoop = pinnedProblemOf({h: {head: 'head123', assignment}, text: resultText}, deps);
+  assert.ok(nonLoop?.why);
+  assert.equal(nonLoop.loopOutside, undefined);
+
+  // Loop hand surfaces structured loopOutside with declared reason and status
+  const loopRes = pinnedProblemOf({h: {owner: 'loop', head: 'head123', assignment}, text: resultText}, deps);
+  assert.ok(loopRes?.loopOutside);
+  assert.deepEqual(loopRes.loopOutside.outside, ['tests/extra.test.mjs']);
+  assert.equal(loopRes.loopOutside.statuses['tests/extra.test.mjs'], 'unstaged');
+  assert.deepEqual(loopRes.loopOutside.declared, [{path: 'tests/extra.test.mjs', reason: 'added focused regression test'}]);
+  assert.equal(loopRes.loopOutside.head, 'head123');
+  assert.ok(loopRes.loopOutside.diffHash);
 });

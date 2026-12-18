@@ -14,8 +14,8 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof, reviewReadiness, repairTasks, pendingTaskList} from '../../govkit/bin/lib/deliver.mjs';
-import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay, termsOf} from '../../govkit/bin/lib/deliver-core.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof, reviewReadiness, repairTasks, pendingTaskList, refreshStaleProofs} from '../../govkit/bin/lib/deliver.mjs';
+import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay, termsOf, completedProofState, isCommandFreeVerify} from '../../govkit/bin/lib/deliver-core.mjs';
 import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
@@ -779,4 +779,115 @@ test('repairTasks and pendingTaskList annotate reopened tasks with executionDeci
   const pendingFresh = pendingTaskList(wt, 'p1');
   assert.equal(pendingFresh[0].warmAnchorFresh, true, 'warm anchor updated after finding is marked fresh');
   assert.equal(pendingFresh[0].executionDecision.mode, 'worker');
+}));
+
+test('pure: completedProofState decouples immutable completion from proof freshness', () => {
+  assert.equal(isCommandFreeVerify('observation'), true);
+  assert.equal(isCommandFreeVerify('structural'), true);
+  assert.equal(isCommandFreeVerify('command'), false);
+  assert.deepEqual(completedProofState({completed: false}), {completed: false, drafted: false, proofState: 'incomplete', needsRefresh: false});
+  assert.deepEqual(completedProofState({completed: true, verify: 'observation'}), {completed: true, drafted: false, proofState: 'command-free', needsRefresh: false});
+  assert.deepEqual(completedProofState({completed: true, drafted: true, verify: 'structural'}), {completed: true, drafted: true, proofState: 'command-free', needsRefresh: false});
+  assert.deepEqual(completedProofState({completed: true, verify: 'command', currentProofId: 'abc', recordedProofId: 'abc'}), {completed: true, drafted: false, proofState: 'valid', needsRefresh: false});
+  assert.deepEqual(completedProofState({completed: true, verify: 'command', codeMatches: true}), {completed: true, drafted: false, proofState: 'valid', needsRefresh: false});
+  assert.deepEqual(completedProofState({completed: true, drafted: true, verify: 'command', currentProofId: 'def', recordedProofId: 'abc'}), {completed: true, drafted: true, proofState: 'stale', needsRefresh: true});
+});
+
+test('deliveredTasks and pendingTaskList keep completed tasks across shared Write edits, appended tasks, and candidate plan/tree forwarding', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const twoTaskPlan = `${PLAN().trimEnd()}\n\n### 2. Second\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: none\n- 2.1 \`README.md\`: edit again\nVerify: command\nProof: \`test -f README.md\` exists\nWhere: here\nProfile: executor: small edit\n`;
+  const wt = openAndPlan(repo, {plan: twoTaskPlan});
+  const planPath = join(wt, 'plans/p1/plan.md');
+  const ledgerPath = join(wt, 'plans/p1/ledger.md');
+  writeFileSync(join(wt, 'shared.txt'), 'v1\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'task 1 work');
+  const evNum = parseLedger(read(ledgerPath)).entries.at(-1).number + 1;
+  const ev1 = `entry: ${evNum}\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-18\nsession: s1\nauthority: none needed\nbase: ${git(wt, 'rev-parse', 'HEAD').trim().slice(0, 9)}\nsummary: task 1 done\ntask: 1\noutcome: done\nworker: executor\n\n## Proof observed\n- \`test -f shared.txt\` passed\n`;
+  writeFileSync(ledgerPath, appendEntry(read(ledgerPath), ev1));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'task 1 evidence');
+
+  // Task 2 (Where: here) edits the shared file
+  writeFileSync(join(wt, 'README.md'), 'v2\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'task 2 shared edit');
+  assert.ok(deliveredTasks(wt, 'p1').has(1), 'task 1 stays delivered when task 2 edits README.md');
+  const pending = pendingTaskList(wt, 'p1');
+  assert.deepEqual(pending.map(t => t.n), [2], 'task 1 is not re-queued');
+
+  // Candidate plan with a newly appended task 3 forwarded via pendingTaskList
+  const appendedPlan = `${read(planPath).trimEnd()}\n\n### 3. Appended\nRealizes: Notes can be searched\nWrite: \`new: extra.txt\`\nRead: none\n- 3.1 new: \`extra.txt\`: add extra file\nVerify: observation\nProof: observed\nWhere: a worker\nProfile: executor\n`;
+  const pendingWithAppended = pendingTaskList(wt, 'p1', null, {plan: appendedPlan, tree: 'HEAD'});
+  assert.deepEqual(pendingWithAppended.map(t => t.n), [2, 3], 'forwarded candidate plan keeps task 1 delivered and queues task 2 and appended task 3');
+}));
+
+test('refreshStaleProofs skips valid/command-free proofs, refreshes stale command proofs, and stops on failure without reopening', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`test -f README.md` shows it'});
+  let calls = 0;
+  const runFake = (r, args) => { calls++; return {ok: true, verdict: 'passed', command: args.assignment?.proof?.command ?? 'cmd', boundedOutput: 'ok', inputs: {id: 'refreshed-id'}}; };
+
+  // Code matches committed evidence: no duplicate run
+  const validRes = refreshStaleProofs(wt, 'p1', {runProof: runFake});
+  assert.equal(validRes.ok, true);
+  assert.equal(calls, 0, 'does not re-run when code matches committed proof');
+  assert.equal(validRes.results[0].status, 'skipped-valid');
+
+  // Same-run draft pass with matching recorded proof id: no duplicate run
+  const draftEntry = {number: 99, header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'outcome', value: 'done'}], body: '## Proof observed\nok', raw: ''};
+  const draftValid = refreshStaleProofs(wt, 'p1', {extra: [draftEntry], recordedProofs: {1: validRes.refreshedProofs[1]}, runProof: runFake});
+  assert.equal(draftValid.ok, true);
+  assert.equal(calls, 0, 'does not re-run when recordedProofs matches currentProofId');
+
+  // Stale proof refresh failure stops cleanly with finding and reopened: false
+  const planPath = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planPath, `${read(planPath).trimEnd()}\n\n### 2. Shared\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: none\n- 2.1 \`README.md\`: edit README\nVerify: command\nProof: \`true\` ok\nWhere: here\nProfile: executor\n`);
+  writeFileSync(join(wt, 'README.md'), 'changed by task 2\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'shared edit');
+
+  const failRes = refreshStaleProofs(wt, 'p1', {runProof: () => ({ok: false, verdict: 'failed', command: 'test', boundedOutput: 'boom'})});
+  assert.equal(failRes.ok, false);
+  assert.equal(failRes.failedTask, 1);
+  assert.equal(failRes.reopened, false);
+  assert.match(failRes.finding, /stale proof refresh failed for task 1/);
+
+  // Command-free observation task skips runProof
+  const obsPlan = read(planPath).replace(/^Proof: .*$/m, 'Verify: observation\nProof: observed');
+  const obsRes = refreshStaleProofs(wt, 'p1', {plan: obsPlan, extra: [draftEntry], runProof: () => { throw new Error('should not run'); }});
+  assert.equal(obsRes.ok, true);
+  assert.equal(obsRes.results[0].status, 'skipped-command-free');
+}));
+
+test('refreshStaleProofs honors task.proof line (including exits N) and skips non-command prose after a Where: here edit', () => inRepo((wt) => {
+  const planPath = join(wt, 'plans/p1/plan.md');
+  writeFileSync(join(wt, 'ok.mjs'), 'export const v = 1;\n');
+  mkdirSync(join(wt, 'plans/p1'), {recursive: true});
+  const planText = [
+    '# Intent', '', 'Test plan.', '', '# Plan', '', '## Tasks', '',
+    '### 1. Check exit code',
+    'Realizes: exit code check',
+    'Write: `ok.mjs`',
+    'Read: none',
+    '- 1.1 `ok.mjs`: add v',
+    'Verify: command',
+    'Proof: `node -e "process.exit(2)"` exits 2',
+    'Where: here',
+    'Profile: executor', '',
+  ].join('\n');
+  writeFileSync(planPath, planText);
+  git(wt, 'add', '.');
+  git(wt, 'commit', '-q', '-m', 'add plan');
+
+  const draftEntry = {
+    number: 1,
+    header: [
+      {key: 'kind', value: 'evidence'},
+      {key: 'task', value: '1'},
+      {key: 'outcome', value: 'done'},
+    ],
+    body: '## Proof observed\nok',
+    raw: '',
+  };
+
+  const res = refreshStaleProofs(wt, 'p1', {plan: planText, extra: [draftEntry]});
+  assert.equal(res.ok, true);
+  assert.equal(res.results[0].status, 'refreshed');
+  assert.equal(res.results[0].verdict, 'passed');
 }));
