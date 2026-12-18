@@ -207,41 +207,29 @@ Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration
 Where: a worker
 Profile: strong-executor: spans action.mjs, large hand.mjs, govkit.mjs, and loop CLI/integration tests for live status log and pause rendering
 
-### 5. Filter task-worker card routes/rules and fix task-scoped standards and kit-text block
+### 5. Wire lean task-worker packets and kit-text delivery across render, inputs, and hand dispatch
 Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
-Write: `govkit/bin/lib/render.mjs`, `govkit/bin/lib/inputs.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/inputs.test.mjs`
+Write: `govkit/bin/lib/render.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/inputs.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
 Read: `govkit/bin/lib/inputs-core.mjs`, `govkit/cards/worker.md`, `capabilities/execution.md`, `capabilities/kit-text.md`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/render.mjs`: add unit-specific filtering for task-worker packets (serving `execution` R7 minimal single-task dispatch) so only task-relevant routes and worker-relevant rules are rendered (stripping research/review routes and planner-only rules), leaving research and review packets unchanged.
-- 5.2 `govkit/bin/lib/inputs.mjs`: support task-scoped standard selection and allow `kitTextBlock` for task workers even when the item itself names `kit-text` (serving `kit-text` R4 without duplicating for planner/review consumers).
-- 5.3 `tests/govkit/render.test.mjs`: add tests verifying task-unit worker card rendering strips non-task routes and planner-only rules while preserving research/review rendering.
-- 5.4 `tests/govkit/inputs.test.mjs`: add tests for `kitTextBlock` on kit-text items, non-kit-text items touching kit text, non-kit-text plans (omitted), and task-scoped standard selection.
-Proof: `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs` passes with all new assertions green.
+- 5.1 `govkit/bin/lib/render.mjs`: verify/complete unit-specific filtering for task-worker packets (serving `execution` R7 minimal single-task dispatch) so only task-relevant routes and worker-relevant rules are rendered, leaving research and review packets unchanged.
+- 5.2 `govkit/bin/lib/inputs.mjs`: verify/complete task-scoped standard selection and `kitTextBlock` for task workers even when the item itself names `kit-text` (serving `kit-text` R4 without duplicating for planner/review consumers).
+- 5.3 `govkit/bin/lib/hand-core.mjs`: trim ordinary task inputs to task-relevant sections while keeping task steps, pinned terms, retry/correction context, and result contract intact (`execution` R7).
+- 5.4 `govkit/bin/lib/hand.mjs`: pass unit-specific task rendering options and task-scoped standards for task workers, and include `kitTextBlock` on both ordinary (`tasksInputs`) and loop (`loopInputs`) task dispatch when the plan/task touches kit text (`kit-text` R4).
+- 5.5 `tests/govkit-slow/hand-packets.test.mjs`: add tests asserting ordinary task packet size reduction, absence of planner-only rules/irrelevant standards, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
+- 5.6 `tests/govkit-slow/loop-hand.test.mjs`: add tests asserting loop task packet size reduction, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
+Proof: `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: focused 4-file render and inputs seam with command-run proof
+Profile: strong-executor: wires already-added render/inputs helpers into hand.mjs and hand-core.mjs with full packet-level proof
 
-### 6. Wire lean task packets and kit-text delivery on ordinary and loop dispatch
-Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
-Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
-Read: `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/render.mjs`, `capabilities/execution.md`, `capabilities/kit-text.md`
-Verify: command
-Actions: none
-- 6.1 `govkit/bin/lib/hand-core.mjs`: trim ordinary task inputs to task-relevant sections while keeping task steps, pinned terms, retry/correction context, and result contract intact (`execution` R7).
-- 6.2 `govkit/bin/lib/hand.mjs`: pass unit-specific task rendering options and task-scoped standards for task workers, and include `kitTextBlock` on both ordinary (`tasksInputs`) and loop (`loopInputs`) task dispatch when the plan/task touches kit text (`kit-text` R4).
-- 6.3 `tests/govkit-slow/hand-packets.test.mjs`: add tests asserting ordinary task packet size reduction, absence of planner-only rules/irrelevant standards, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
-- 6.4 `tests/govkit-slow/loop-hand.test.mjs`: add tests asserting loop task packet size reduction, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
-Proof: `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
-Where: a worker
-Profile: executor: focused 4-file packet assembly seam with command-run proof
-
-### 7. Update hand-over documentation for detached loop, live status log, and cleanup
+### 6. Update hand-over documentation for detached loop, live status log, and cleanup
 Realizes: A finished session is closed; Task execution runs as a visible background loop that wakes the planner only at boundaries
 Write: `govkit/docs/hand-over.md`
 Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
 Verify: command
 Actions: none
-- 7.1 `govkit/docs/hand-over.md`: update operator-facing reference wording to match the implemented commands and behavior in `govkit.mjs`, `loop.mjs`, `action.mjs`, and `hand.mjs` (detached background loop default, durable live status log in `govkit loop status` and `govkit status`, permission pause marker, terminal non-filed loop worker cleanup, and prior ended loop terminal output preservation + cleanup).
+- 6.1 `govkit/docs/hand-over.md`: update operator-facing reference wording to match the implemented commands and behavior in `govkit.mjs`, `loop.mjs`, `action.mjs`, and `hand.mjs` (detached background loop default, durable live status log in `govkit loop status` and `govkit status`, permission pause marker, terminal non-filed loop worker cleanup, and prior ended loop terminal output preservation + cleanup).
 Proof: `rg -n -e "loop status" -e "detached" -e "pause" -e "terminal" govkit/docs/hand-over.md` outputs matching sections for all four topics aligned with the implemented commands and status output in govkit/bin/govkit.mjs and govkit/bin/lib/hand.mjs.
 Where: a worker
 Profile: low.planner: final operator-facing documentation wording per difficulty-tier rule
