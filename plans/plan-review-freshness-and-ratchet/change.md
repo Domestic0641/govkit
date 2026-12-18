@@ -180,3 +180,54 @@ Actions: none
 Proof: `node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs` passes (0 failures).
 Where: a worker
 Profile: executor: clear code seam with command-run proof
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/govkit.mjs: +3 -3`
+- `- govkit/bin/lib/action-core.mjs: +8 -3`
+- `- govkit/bin/lib/action.mjs: +10 -2`
+- `- govkit/bin/lib/advance.mjs: +4 -2`
+- `- govkit/bin/lib/hand.mjs: +13 -6`
+- `- govkit/bin/lib/level-core.mjs: +30 -1`
+- `- govkit/bin/lib/level.mjs: +56 -10`
+- `- govkit/bin/lib/plan-state.mjs: +14 -13`
+- `- govkit/bin/lib/plan.mjs: +7 -2`
+- `- tests/govkit/hand-plan-review-guard.test.mjs: +36 -0`
+- `- tests/govkit/plan-review-freshness.test.mjs: +34 -0`
+- `- tests/govkit/ratchet-phase1-seed.test.mjs: +55 -0`
+
+## What the agent proved
+- task 1: done — Level-aware and post-review-approval plan-review freshness wired across action-core, plan-state, plan, action, and advance; 52/52 proof tests pass
+- task 2: done — Guarded isolated plan-review hand-overs and added the owner fresh-review flag.
+- task 3: done — Phase 1 ratings seed and meaning-stage lowering guard implemented across level-core, level, and action; all 105 proof tests pass
+- task 3: done — task 3: Record initial ratings on the change branch and block lowering without the owner
+- task 3: done — task 3: Record initial ratings on the change branch and block lowering without the owner
+- task 3: done — task 3: Record initial ratings on the change branch and block lowering without the owner
+- delivery check: passed
+
+## Human acceptance
+1. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · What every plan review reads (): no row in the plan
+2. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · What the review judges (): no row in the plan
+3. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · An open problem (): no row in the plan
+4. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · A revised meaning (): no row in the plan
+5. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · The ask for a revised meaning (): no row in the plan
+6. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · A plan corrected before the owner's yes (): no row in the plan
+7. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · Review level raised after an earlier independent review (proof): Raising `openness` from `low` to `middle` after a `review`-level independent plan review causes `freshPlanDecision` to require a fresh `challenge` review
+8. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · First approval after a pre-approval review changed the meaning (proof): Approving Meaning for the first time after a pre-approval review changed Meaning requires a fresh review unless the approval carries `re-check: in context: ...`
+9. plan-review-freshness-and-ratchet · A plan beyond the simple path is reviewed by a fresh reviewer · No unnecessary isolated plan review hand-over (proof): `govkit hand <name> --unit plan-review` refuses before packet creation or launch when `!decision.fresh`, directing to re-review in context unless `--fresh "<owner words>"` is given
+10. plan-review-freshness-and-ratchet · A rating follows the facts · Rating before Gate 0 (): no row in the plan
+11. plan-review-freshness-and-ratchet · A rating follows the facts · The ask at Gate 0 (): no row in the plan
+12. plan-review-freshness-and-ratchet · A rating follows the facts · Firm ratings from parts affected (): no row in the plan
+13. plan-review-freshness-and-ratchet · A rating follows the facts · One-way ratchet on new facts (): no row in the plan
+14. plan-review-freshness-and-ratchet · A rating follows the facts · A rating that looks too high (): no row in the plan
+15. plan-review-freshness-and-ratchet · A rating follows the facts · Cost alone (): no row in the plan
+16. plan-review-freshness-and-ratchet · A rating follows the facts · Rating dimensions validated by project evidence (): no row in the plan
+17. plan-review-freshness-and-ratchet · A rating follows the facts · The owner overrides a rating or gate (): no row in the plan
+18. plan-review-freshness-and-ratchet · A rating follows the facts · Phase 1 ratings seed the monotonic ratchet (proof): Lowering a Phase 1 rating on the first plan draft or after first commit without `--owner` is refused by `govkit level`, `route`, and `advance`
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merge change/plan-review-freshness-and-ratchet into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
