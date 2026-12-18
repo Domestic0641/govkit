@@ -233,3 +233,48 @@ Actions: none
 Proof: `rg -n -e "loop status" -e "detached" -e "pause" -e "terminal" govkit/docs/hand-over.md` outputs matching sections for all four topics aligned with the implemented commands and status output in govkit/bin/govkit.mjs and govkit/bin/lib/hand.mjs.
 Where: a worker
 Profile: strong-executor: highest worker profile within worker ceiling for operator-facing documentation wording
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/govkit.mjs: +1 -1`
+- `- govkit/bin/lib/action.mjs: +34 -7`
+- `- govkit/bin/lib/hand-core.mjs: +5 -5`
+- `- govkit/bin/lib/hand.mjs: +48 -8`
+- `- govkit/bin/lib/inputs.mjs: +15 -4`
+- `- govkit/bin/lib/loop-core.mjs: +38 -17`
+- `- govkit/bin/lib/loop-host.mjs: +53 -0`
+- `- govkit/bin/lib/loop.mjs: +4 -3`
+- `- govkit/bin/lib/render.mjs: +3 -1`
+- `- govkit/docs/hand-over.md: +30 -13`
+- `- tests/govkit-slow/hand-packets.test.mjs: +41 -4`
+- `- tests/govkit-slow/hand-return.test.mjs: +54 -0`
+- `- tests/govkit-slow/loop-hand.test.mjs: +39 -1`
+- `- tests/govkit/inputs.test.mjs: +32 -1`
+- `- tests/govkit/loop-cli.test.mjs: +109 -0`
+- `- tests/govkit/loop-integration.test.mjs: +28 -3`
+- `- tests/govkit/loop.test.mjs: +66 -15`
+- `- tests/govkit/render.test.mjs: +10 -0`
+
+## What the agent proved
+- task 1: done — Close settled non-filed loop workers and retry closure during recovery.
+- task 2: done — added safe prior ended loop terminal cleanup with durable output preservation and dead-loop idle hand fence clearing on confirmed close
+- task 3: done — Detached loop launch and durable permission pause state.
+- task 4: done — Verified task 4 live progress log and status rendering; updated loop-integration archive assertion for closed failed attempt.
+- task 5: done — Wired lean task-worker packets and kit-text delivery across hand-core, hand, and slow packet tests.
+- task 6: done — Updated govkit/docs/hand-over.md for detached loop default, live progress log, permission pause marker, and terminal cleanup.
+- delivery check: passed
+
+## Human acceptance
+1. loop-hygiene-and-lean-packets · A finished session is closed · A result is filed (): no row in the plan
+2. loop-hygiene-and-lean-packets · A finished session is closed · A failed worker (proof): A non-loop failed worker session remains open until re-handed or the change ends.
+3. loop-hygiene-and-lean-packets · A finished session is closed · A terminal loop worker or ended loop terminal (proof): Settled non-filed loop worker sessions and prior ended loop terminals are closed automatically with logs readable, while active/uncertain workers stay untouched.
+4. loop-hygiene-and-lean-packets · A finished session is closed · A change ends (): no row in the plan
+5. loop-hygiene-and-lean-packets · Task execution runs as a visible background loop that wakes the planner only at boundaries · Worker finishes a task attempt inside the loop (proof): Running a loop opens no blank terminal tab; `govkit loop status` and `govkit status` show live task progress, attempts, pause state, and blockers without waking the planner between worker tasks.
+6. loop-hygiene-and-lean-packets · Task execution runs as a visible background loop that wakes the planner only at boundaries · Loop reaches a planner boundary (): no row in the plan
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merge change/loop-hygiene-and-lean-packets into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
