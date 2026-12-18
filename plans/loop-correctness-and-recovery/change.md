@@ -409,3 +409,101 @@ Actions: none
 Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit/code-boundaries.test.mjs` — all pass
 Where: a worker
 Profile: strong-executor: 4 focused edits for single-file proof parsing and the 3 remaining real runtime test blocks
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/lib/action-core.mjs: +76 -6`
+- `- govkit/bin/lib/action.mjs: +57 -18`
+- `- govkit/bin/lib/deliver-core.mjs: +50 -0`
+- `- govkit/bin/lib/deliver.mjs: +83 -8`
+- `- govkit/bin/lib/finding-core.mjs: +17 -9`
+- `- govkit/bin/lib/hand-core.mjs: +40 -3`
+- `- govkit/bin/lib/hand.mjs: +60 -22`
+- `- govkit/bin/lib/loop-core.mjs: +97 -11`
+- `- govkit/bin/lib/loop.mjs: +141 -9`
+- `- govkit/bin/lib/plan-state.mjs: +37 -25`
+- `- govkit/bin/lib/plan.mjs: +9 -4`
+- `- govkit/bin/lib/section-hash.mjs: +25 -1`
+- `- govkit/rules/findings.md: +1 -1`
+- `- govkit/text-limits.txt: +5 -5`
+- `- tests/govkit-slow/action-corrections.test.mjs: +125 -19`
+- `- tests/govkit-slow/deliver.test.mjs: +113 -2`
+- `- tests/govkit-slow/delivery-gates.test.mjs: +19 -15`
+- `- tests/govkit-slow/hand-rereview.test.mjs: +157 -12`
+- `- tests/govkit-slow/hand-return.test.mjs: +33 -1`
+- `- tests/govkit-slow/loop-hand.test.mjs: +228 -4`
+- `- tests/govkit/check-route.test.mjs: +25 -2`
+- `- tests/govkit/loop-cli.test.mjs: +8 -2`
+- `- tests/govkit/loop-integration.test.mjs: +24 -1`
+- `- tests/govkit/loop.test.mjs: +201 -4`
+- `- tests/govkit/plan.test.mjs: +12 -0`
+- `- tests/govkit/section-hash.test.mjs: +19 -0`
+
+## What the agent proved
+- task 1: done — task 1: protected plan meaning projection and legacy hash
+- task 2: done — Wired snapshot-bound legacy plan.meaning hash verification, single-owner metadata exclusion in changedParts, and snapshotCheckKind helper; added tests for metadata-only edits, legacy digest fail-closed checks, and corrected flow.
+- task 3: done — Verified execution 2-round counter reset on task completion and phase advance in finding-core.mjs with all 89 proof tests passing.
+- task 4: done — Preserved passing route on code-verified loop task evidence during mixed execute blocked stops and fixed the new end-to-end test in loop-hand.test.mjs.
+- task 5: done — Stop unverifiable returns and retain retry attribution across recovery.
+- task 6: done — Implemented declared non-protected write-list extensions, pre-filing full-diff check, and non-destructive pause for loop hands.
+- task 7: done — Wired pinned paused-return acceptance, loop-boundary extension persistence, delivery-review surfacing, and fixed usable baseline in loop-hand.test.mjs realHost; all 26 tests pass.
+- task 8: done — Keep completed tasks immutable across shared Write edits and appended tasks, refresh stale command proofs in code, and fix the Task 8 slow-test fixtures so all 67 tests pass.
+- task 9: done — Staged grouped remediation helpers in deliver-core/deliver and added regression tests in hand-rereview.test.mjs
+- task 10: done — Switched `delivery corrected` and mixed `corrected` to append-only grouped remediation via `--disposition` and durable `standingPlan`, and migrated affected slow test fixtures.
+- task 11: done — Rewrote the Delivery bullet in govkit/rules/findings.md and lowered govkit/text-limits.txt with zero raises.
+- task 12: done — Fixed delivery-review findings across plan-state, action-core, action, loop-core, loop, loop-cli.test, and hand-rereview.test; all 206 tests in the pinned command pass.
+- task 12: done — Verified delivery-review findings 18.1–18.7 already resolved in working tree and wired refreshCompletedProofs before loop finished state with regression test
+- task 2: done — Verified snapshot-bound legacy plan.meaning compatibility, single-owner metadata exclusion, and fail-closed digest-only checks; all 64 tests pass
+- task 3: done — Verified Task 3 (`roundsSince` per-task and phase-advance execution counter resets) is already implemented on the branch and all 89 proof tests pass.
+- task 4: done — Verified Task 4 passing route preservation for code-verified loop task evidence on mixed blocked stops
+- task 5: done — Verified Task 5 recovery/no-baseline hard stop, ownedPaths baseline precedence, and integration regression coverage; all 54 loop tests pass.
+- task 6: done — Verified Task 6 implementation and proof tests (111/111 pass) for declared non-protected write-list extensions, pre-filing full-diff check, and non-destructive pause.
+- task 7: done — Task 7 verified against current worktree; all 26 tests in loop-hand.test.mjs pass
+- task 8: done — verified Task 8 implementation already present on HEAD; all 67 tests in deliver.test.mjs and delivery-gates.test.mjs pass
+- task 9: done — Verified grouped remediation packet assembly, repair-freshness readers, and regression coverage are already in place and passing
+- task 10: done — Verified Task 10 grouped remediation implementation and ran pinned slow test suite (131/131 pass).
+- task 13: done — Fixed task 3 Where: here syntax in hand-rereview.test.mjs and verified all 139 tests in the pinned proof command pass.
+- task 12: done — Verified all Task 12 delivery-review fixes (12.1–12.11) are present and the pinned test suite passes (210/210).
+- task 14: done — Fixed delivery-results regressions, production loop wiring for acceptedExtraFiles/resumeScopeMiss/conservative verifiedPaths, and replaced weak test assertions.
+- task 2: done — Verified snapshot-bound legacy plan.meaning compatibility, single-owner metadata exclusions, fail-closed legacy check handling, and all 65 tests pass
+- task 3: done — Verified Task 3 implementation and proof tests pass (90/90)
+- task 4: done — Task 4 already implemented and verified passing in loop-hand.test.mjs
+- task 7: done — Verified Task 7 wiring and tests in loop.mjs, action.mjs, finding-core.mjs, and loop-hand.test.mjs are already in place and passing (27/27)
+- task 8: done — Task 8 implementation and tests verified already present and passing (68/68)
+- task 9: done — Verified grouped remediation packet assembly, repair-freshness readers, and regression tests; all 63 tests pass.
+- task 10: done — Verified task 10 grouped remediation implementation and all 133 affected slow tests pass.
+- task 13: done — Verified Task 13 wiring (13.1/13.2 already in place) and updated hand-rereview.test.mjs to assert actual planner-only Where: here refusal (13.3); all 139 pinned tests pass.
+- task 15: done — Tightened executionPolicy.proof single-file node --test parsing in loop.mjs and replaced the three remaining runtime tests in hand-rereview, action-corrections, and loop-hand test suites.
+- task 15: done — Verified Task 15 single-file node --test proof parsing and the three remaining runtime tests; all 96 tests pass
+- delivery check: passed
+
+## Human acceptance
+1. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Dispatching a worker task (): no row in the plan
+2. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Verifying a worker task return (): no row in the plan
+3. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Completed tasks stay immutable and stale proofs refresh in code (proof): A multi-task run where a later task or final `Where: here` edit touches a shared file or appends new tasks refreshes stale `command` proofs directly in code (for both committed and same-run draft passes, without duplicating valid runs) rather than re-spawning workers, and stops with a failure/finding if a refreshed proof fails
+4. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Recoverable non-protected write-list miss and retry continuity (proof): Declared non-protected outside-`Write` edits that do not overlap remaining tasks' `Write:`/`Read:` and are verified by `Proof:` pass without pausing and appear in one consolidated list for planner review at loop end (and delivery review); uncovered, overlapping, or undeclared non-protected misses leave work intact and pause before accepting so the planner can review and accept without re-running the worker (no plan review or blocked round); protected, mixed, `Write: none`, unsafe, and uncertain edits hard-stop; and passing retries carry verified edits into the next task
+5. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Profile-bounded cold retries and escalation (proof): A failed attempt on a judgment/tier profile (`low.planner` through `high.reviewer`) returns straight to the planner with zero automatic retries, and timeouts or repeated identical failures also stop immediately
+6. loop-correctness-and-recovery · Worker tasks run through a serial, code-owned execution loop · Yielding to the planner (): no row in the plan
+7. loop-correctness-and-recovery · A correction goes only as far back as it must · A finding is written (): no row in the plan
+8. loop-correctness-and-recovery · A correction goes only as far back as it must · A correction within the meaning (): no row in the plan
+9. loop-correctness-and-recovery · A correction goes only as far back as it must · A correction that changed the meaning (): no row in the plan
+10. loop-correctness-and-recovery · A correction goes only as far back as it must · A delivery-only finding (): no row in the plan
+11. loop-correctness-and-recovery · A correction goes only as far back as it must · Grouped remediation task for delivery findings (proof): Multiple delivery-review findings map via `--disposition` to one newly appended remediation task with per-finding traceability and durable `standingPlan` baseline, routing via `delivery corrected` without reopening completed tasks or triggering a plan review
+12. loop-correctness-and-recovery · A correction goes only as far back as it must · A finding that changes the meaning (): no row in the plan
+13. loop-correctness-and-recovery · A correction goes only as far back as it must · Related symptoms appear (): no row in the plan
+14. loop-correctness-and-recovery · A correction goes only as far back as it must · No implementation remains (): no row in the plan
+15. loop-correctness-and-recovery · After two rounds of findings the owner is asked · A third round (proof): Two consecutive rounds on the same task during execution or in the same active review cycle stop on the third attempt for the owner, while resolved tasks do not carry over
+16. loop-correctness-and-recovery · After two rounds of findings the owner is asked · Every unsupervised retry counts (): no row in the plan
+17. loop-correctness-and-recovery · After two rounds of findings the owner is asked · Execution round count resets on task completion or phase advance (proof): Blocking once on Task 1 and succeeding resets the execution counter going into Task 2 (and on phase advance to review), and passing task evidence committed alongside a later task's block retains its passing outcome
+18. loop-correctness-and-recovery · After two rounds of findings the owner is asked · The owner answers (): no row in the plan
+19. loop-correctness-and-recovery · After two rounds of findings the owner is asked · Owner words recorded for another reason (): no row in the plan
+20. loop-correctness-and-recovery · After two rounds of findings the owner is asked · No separate counter (): no row in the plan
+21. loop-correctness-and-recovery · After two rounds of findings the owner is asked · Consecutive execution retries (proof): Successive distinct retry blocks on the same task count once per retry cycle toward the stop, and duplicate reports of one attempt do not count twice
+22. loop-correctness-and-recovery · After two rounds of findings the owner is asked · Progress survives an answer (): no row in the plan
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merge change/loop-correctness-and-recovery into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
