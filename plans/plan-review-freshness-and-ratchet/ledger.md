@@ -78,3 +78,45 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: plan-review
+route: findings
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: 4b29d9214
+summary: Challenge-level plan review found 4 task-level gaps (CLI --fresh switch collision, planApprovedRun re-check input seam, advance.mjs Gate 3 freshness wiring, and Phase 1 ledger/ratchet unification).
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+- Commit `4b29d9214` (`plans/plan-review-freshness-and-ratchet/change.md` and approval entry 1 in `plans/plan-review-freshness-and-ratchet/ledger.md`).
+- Item `plan-review-freshness-and-ratchet` and capabilities `review` and `proportion` (purposes and current requirements).
+- Research `#410` and report `#411` on `records:research.md`.
+- Code and contracts inspected: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/records/plan-ledger.md`, `tests/govkit/code-boundaries.test.mjs`, and `tests/govkit/code-limits.txt`.
+
+## Judgment
+Findings: the Meaning, item alignment, capability deltas, ratings (`risk: middle`, `openness: middle`, `reach: middle`), worker profiles (`executor`), and test strategy are sound, but four concrete implementation seams are missing or underspecified in `Parts affected` and Tasks 1–3 (see Findings below).
+
+Exceptions and challenges:
+- **CLI & `--fresh` collision (Finding 1):** `govkit/bin/govkit.mjs` is absent from `Parts affected` and Task 2, and `--fresh` is already a global boolean `SWITCH` (`govkit/bin/govkit.mjs:62`) for `start` and `deliver-check`. Verb-aware parsing in `govkit.mjs` (taking a value for `hand`, staying a switch elsewhere) keeps the approved Meaning unchanged; renaming the flag would touch Meaning.
+- **Pre-approval Meaning change + first approval (Finding 2):** `planApprovedRun` (`govkit/bin/lib/action.mjs:1739-1820`) creates its approval entry fresh from `newEntry(...)` with no draft file and renders via `reviewedShown` (`govkit/bin/lib/plan.mjs`, unlisted), so there is currently no input or render path for `re-check: in context: ...` on `plan approved`.
+- **Gate 3 freshness in `advance.mjs` (Finding 3):** `advance.mjs:154` sets `records.planReview = Boolean(reviewed)` without checking `freshPlanDecision`, so raising `openness` from `low` to `middle` after a `review`-level review would pass Gate 3 instead of triggering a fresh `challenge` review.
+- **Single ratchet owner & Phase 1 ledger shape (Finding 4):** `action.mjs:634-664` (`checkRatingsHeld`) duplicates ratchet enforcement via `Govkit-Level:` trailers instead of calling `branchRatchetFloor` / `ratchetFloorFromHistory` (importable from `level.mjs` without a cycle). Task 3 also needs to specify the exact `plan-ledger` entry shape compatible with `validateEntry` (without editing `govkit/records/plan-ledger.md`) and how a `--owner` lowering during `meaning` stage survives the first commit.
+- **Research & alternatives:** Report `#411` explicitly left CLI parsers and ledger templates unchecked; inspecting them revealed Findings 1, 2, and 4. The chosen persistence approach (start record in `meaning` stage + ledger anchor on first commit) and dedicated forced-fresh flag remain better than the rejected alternatives once those seams are wired.
+- **Ratings & readiness:** All three ratings (`middle/middle/middle`) are accurate. Task 3 touches 5 files (`>4` prompt) and Task 1 may reach 5 files once `advance.mjs`/`plan.mjs` are included, which remains bounded if `checkRatingsHeld` delegates to `branchRatchetFloor` (removing direct ratchet duplication in `advance.mjs`).
+
+## Findings
+- [open] `govkit/bin/govkit.mjs` is missing from `Parts affected` and Task 2, and `--fresh` is already a global boolean `SWITCH` (`govkit.mjs:62`, used by `start` and `deliver-check`) and not in `allowed.hand` (`govkit.mjs:114`) or `hand(...)` dispatch (`govkit.mjs:171`), making `govkit hand <name> --unit plan-review --fresh "<owner words>"` unreachable without verb-aware CLI parsing (or a different flag name) and CLI test coverage · evidence: `govkit/bin/govkit.mjs:62,99-105,114,171` · touches: tasks
+- [open] Task 1 does not specify how `re-check: in context: <findings>` is supplied, shown, and fingerprinted on first Meaning approval in `planApprovedRun` (`action.mjs:1763-1795`, which builds the entry via `newEntry` with no draft file and renders via `reviewedShown` in unlisted `govkit/bin/lib/plan.mjs`), nor does it cover updating `checkIndependent` (`action.mjs:698-702`) and `reviewInputs` (`hand.mjs:286-291`) for new `freshPlanDecision` `why` codes · evidence: `govkit/bin/lib/action.mjs:698-702,1763-1795`, `govkit/bin/lib/hand.mjs:286-291` · touches: tasks
+- [open] `govkit/bin/lib/advance.mjs:154` sets `records.planReview = Boolean(reviewed)` without checking `freshPlanDecision`, so raising `openness` (`review` -> `challenge`) or approving a changed Meaning after a pre-approval review will still satisfy Gate 3 in `govkit advance` instead of dispatching a fresh plan review · evidence: `govkit/bin/lib/advance.mjs:154,257-270` · touches: tasks
+- [open] Task 3 leaves `action.mjs:634-664` (`checkRatingsHeld`) as a second trailer-based ratchet owner instead of unifying it onto `branchRatchetFloor`/`ratchetFloorFromHistory` (violating Code Design Standard rule 1), and does not specify the `validateEntry`-compatible `plan-ledger` entry shape for the Phase 1 ratings anchor or how a `--owner` lowering during `meaning` stage is preserved across the first commit · evidence: `govkit/bin/lib/action.mjs:43,634-664`, `govkit/bin/lib/level.mjs:69-75,108-149`, `govkit/records/plan-ledger.md` · touches: tasks
+- [note] Task 1 should explicitly state whether prior independent reviews with `route: findings` satisfy a level and whether a prior `challenge` review covers a lowered `review` level (both flagged in research `#411`).
+- [note] `action.mjs` (2029 lines vs 1788 limit) and `hand.mjs` (1459 lines vs 1379 limit) exceed `tests/govkit/code-limits.txt`; per Code Design Standard rules 4 and 6, note why growing them in place is accepted, and execute Tasks 1 and 3 sequentially since both edit `govkit/bin/lib/action.mjs`.
