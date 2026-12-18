@@ -95,8 +95,10 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 ## Parts affected
 - `govkit/bin/lib/action-core.mjs`: add ordered review-level comparison (`review` < `challenge`) and post-review first-approval check to `freshPlanDecision` · used by: `plan-state.mjs`, `action.mjs`, `hand.mjs`
 - `govkit/bin/lib/plan-state.mjs`: pass current required `level` and `meaningChanged` into `freshPlanDecisionCore`; preserve explicit `re-check` on first Meaning approval after pre-approval review changed Meaning · used by: `action.mjs`, `hand.mjs`
+- `govkit/bin/lib/plan.mjs`: include `re-check` recommendation/authorization line in `reviewedShown` when a pre-approval review changed Meaning · used by: `action.mjs`
 - `govkit/bin/lib/action.mjs`: wire updated `freshPlanDecision` on review/approval routes, persist Phase 1 ratings anchor into `plans/<name>/ledger.md` on first change-branch commit, and enforce Phase 1 floor against draft/committed ratings · used by: `govkit/bin/govkit.mjs`, `advance.mjs`
-- `govkit/bin/lib/hand.mjs`: guard `plan-review` hand-over in `handRun` with `freshPlanDecision` before packet creation/launch, with `--fresh "<owner words>"` override · used by: `govkit/bin/govkit.mjs`
+- `govkit/bin/lib/hand.mjs`: guard `plan-review` hand-over in `handRun` with `freshPlanDecision` before packet creation/launch, with `--fresh-review "<owner words>"` override · used by: `govkit/bin/govkit.mjs`
+- `govkit/bin/govkit.mjs`: add `--fresh-review` value flag to `allowed.hand` and pass it to `hand(...)` dispatch · used by: CLI entrypoint
 - `govkit/bin/lib/level-core.mjs`: accept `seedFloor` in `ratchetFloorFromHistory` and enforce chronological owner-override verification · used by: `level.mjs`, `action.mjs`
 - `govkit/bin/lib/level.mjs`: enforce Phase 1 start-record floor during `meaning` stage and pass persisted ledger Phase 1 floor into `ratchetFloorFromHistory` in `branchRatchetFloor` · used by: `govkit/bin/govkit.mjs`
 - `govkit/bin/lib/advance.mjs`: ensure advance-time rating tamper check honors the seeded Phase 1 floor · used by: `govkit/bin/govkit.mjs`
@@ -137,26 +139,29 @@ not applicable: no card, rule, or template prose is changed; enforced purely in 
 
 ### 1. Enforce level-aware and post-review-approval plan-review freshness
 Realizes: A plan beyond the simple path is reviewed by a fresh reviewer
-Write: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `new: tests/govkit/plan-review-freshness.test.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/records-core.mjs`, `tests/govkit/reviewed-approval-form.test.mjs`
+Write: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/advance.mjs`, `new: tests/govkit/plan-review-freshness.test.mjs`
+Read: `govkit/bin/lib/records-core.mjs`, `tests/govkit/reviewed-approval-form.test.mjs`
 Verify: command
 Actions: none
-- 1.1 `new: tests/govkit/plan-review-freshness.test.mjs`: add red tests covering level-raised freshness (`review` → `challenge`, legacy absent level, same/higher level) and post-review first Meaning approval with/without `re-check: in context: ...`; verify red before code edits.
-- 1.2 `govkit/bin/lib/action-core.mjs`: extend `freshPlanDecision` with ordered review-level comparison (`REVIEW_LEVELS = ['review', 'challenge']`) and `meaningChanged` post-review first-approval handling.
+- 1.1 `new: tests/govkit/plan-review-freshness.test.mjs`: add red tests covering level-raised freshness (`review` → `challenge`, prior `challenge` covers `review`, both `passed` and `findings` independent reviews qualify, legacy absent level fails conservatively), post-review first Meaning approval with/without `re-check: in context: ...`, and Gate 3 `records.planReview` requiring `!freshPlanDecision(...).fresh`; verify red before code edits.
+- 1.2 `govkit/bin/lib/action-core.mjs`: extend `freshPlanDecision` with ordered review-level comparison (`REVIEW_LEVELS = ['review', 'challenge']`, returning `why: 'level'` when raised or prior level absent/unknown) and `meaningChanged` post-review first-approval handling (`why: 'post-review-approval'` unless `re-check: in context: ...`).
 - 1.3 `govkit/bin/lib/plan-state.mjs`: compute current required `level` and `meaningChanged` in `freshPlanDecision`, and allow `re-check` to be retained on first Meaning approval only when a pre-approval review and Meaning change occurred.
-- 1.4 `govkit/bin/lib/action.mjs`: wire the updated `freshPlanDecision` and first-approval `re-check` handling on plan-review and approval routes.
+- 1.4 `govkit/bin/lib/plan.mjs`: include the `re-check` line in `reviewedShown` when a pre-approval review changed Meaning so it is shown and fingerprinted in the owner ask.
+- 1.5 `govkit/bin/lib/action.mjs`: update `checkIndependent` for the new `why` codes (`level`, `post-review-approval`), and update `planApprovedRun` to carry `re-check` on the `newEntry` first Meaning approval when shown and approved.
+- 1.6 `govkit/bin/lib/advance.mjs`: update Gate 3 (`records.planReview`) to require `Boolean(reviewed) && !freshPlanDecision({repo, t, action: 'plan-review'}).fresh`.
 Proof: `node --test tests/govkit/plan-review-freshness.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit-slow/action-corrections.test.mjs` passes (0 failures).
 Where: a worker
 Profile: executor: clear code seam with command-run proof
 
 ### 2. Refuse unnecessary isolated plan-review hand-overs
 Realizes: A plan beyond the simple path is reviewed by a fresh reviewer
-Write: `govkit/bin/lib/hand.mjs`, `new: tests/govkit/hand-plan-review-guard.test.mjs`
+Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/govkit.mjs`, `new: tests/govkit/hand-plan-review-guard.test.mjs`
 Read: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/level-core.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`
 Verify: command
 Actions: none
-- 2.1 `new: tests/govkit/hand-plan-review-guard.test.mjs`: add red tests proving `handRun` refuses `plan-review` when `!decision.fresh` without creating a packet or launching a worker, accepts `--fresh "<owner words>"`, and still allows required fresh reviews; verify red before code edits.
-- 2.2 `govkit/bin/lib/hand.mjs`: check `freshPlanDecision({repo, t, action: 'plan-review'})` in `handRun` before packet creation and launch; refuse with in-context re-review guidance when `!decision.fresh` unless `--fresh "<owner words>"` (validated one-line plain words) is supplied.
+- 2.1 `new: tests/govkit/hand-plan-review-guard.test.mjs`: add red tests proving `handRun` (and CLI parsing via `govkit.mjs`) refuses `plan-review` when `!decision.fresh` without creating a packet or launching a worker, accepts `--fresh-review "<owner words>"`, and still allows required fresh reviews; verify red before code edits.
+- 2.2 `govkit/bin/govkit.mjs`: add `--fresh-review` value flag to `allowed.hand` and pass it into `hand(...)` dispatch (distinct from the global boolean `--fresh` switch).
+- 2.3 `govkit/bin/lib/hand.mjs`: check `freshPlanDecision({repo, t, action: 'plan-review'})` in `handRun` before packet creation and launch, refusing with in-context re-review guidance when `!decision.fresh` unless `--fresh-review "<owner words>"` (validated one-line plain words) is supplied; also handle the new `why` codes (`level`, `post-review-approval`) in `reviewInputs`.
 Proof: `node --test tests/govkit/hand-plan-review-guard.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs` passes (0 failures).
 Where: a worker
 Profile: executor: clear code seam with command-run proof
@@ -167,11 +172,11 @@ Write: `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/
 Read: `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/advance.test.mjs`
 Verify: command
 Actions: none
-- 3.1 `new: tests/govkit/ratchet-phase1-seed.test.mjs`: add red tests for seeded `ratchetFloorFromHistory` (including chronological owner overrides), `meaning`-stage lowering refusal without `--owner`, and durable Phase 1 floor persistence in `plans/<name>/ledger.md` after `.start.json` removal; verify red before code edits.
+- 3.1 `new: tests/govkit/ratchet-phase1-seed.test.mjs`: add red tests for seeded `ratchetFloorFromHistory` (including chronological owner overrides), `meaning`-stage lowering refusal without `--owner` and preservation of `--owner` overrides across the first commit, unified `checkRatingsHeld`, and durable Phase 1 floor persistence in `plans/<name>/ledger.md` after `.start.json` removal; verify red before code edits.
 - 3.2 `govkit/bin/lib/level-core.mjs`: extend `ratchetFloorFromHistory(commits, ledgerEntries, seedFloor)` to seed initial floors from `seedFloor` and verify owner overrides chronologically.
-- 3.3 `govkit/bin/lib/level.mjs`: enforce start-record Phase 1 ratings during `meaning` stage in `levelRun`, and pass persisted Phase 1 ratings from `plans/<name>/ledger.md` (or `.start.json`) as `seedFloor` in `branchRatchetFloor`.
-- 3.4 `govkit/bin/lib/action.mjs`: persist Phase 1 ratings anchor into `plans/<name>/ledger.md` on the first change-branch commit (`plan written` / `plan approved`) and refuse lowered Phase 1 ratings without `--owner`.
-- 3.5 `govkit/bin/lib/advance.mjs`: ensure advance-time rating validation enforces the seeded Phase 1 floor.
+- 3.3 `govkit/bin/lib/level.mjs`: enforce start-record Phase 1 ratings during `meaning` stage in `levelRun` (recording any `--owner` lowering in `.start.json` for first-commit persistence), and pass persisted Phase 1 ratings from `plans/<name>/ledger.md` (`kind: owner-answer`, `action: level`, `route: phase1-seed`) or `.start.json` as `seedFloor` in `branchRatchetFloor` (run sequentially after Task 1 since both edit `action.mjs` and `advance.mjs`).
+- 3.4 `govkit/bin/lib/action.mjs`: unify `checkRatingsHeld` onto `branchRatchetFloor`/`ratchetFloorFromHistory`, and persist the `validateEntry`-compatible `phase1-seed` entry (plus any `meaning`-stage `--owner` override entry) into `plans/<name>/ledger.md` on the first change-branch commit (`plan written` / `plan approved`).
+- 3.5 `govkit/bin/lib/advance.mjs`: ensure advance-time rating validation enforces the seeded Phase 1 floor via the unified helper.
 Proof: `node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs` passes (0 failures).
 Where: a worker
 Profile: executor: clear code seam with command-run proof
