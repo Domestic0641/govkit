@@ -734,3 +734,23 @@ Passed. Both findings from review entry 10 are resolved cleanly within scope:
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: owner-answer
+record: plan-ledger
+plan: research-anytime
+action: planning
+route: corrected
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: 1
+base: aa7a8696f
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 10
+- entry 14
