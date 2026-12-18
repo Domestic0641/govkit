@@ -10643,3 +10643,22 @@ Planner: when you say yes, it starts on the high tier's high.planner (antigravit
 - The wanted item is recorded: item 1, Single-session planner with unified named gates, fast execution and research (unified-planner-and-fast-execution).
 
 How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 94
+kind: withdrawn
+record: governance-ledger
+action: planning
+route: withdrawn
+date: 2026-12-18
+session: d6e4c587-db82-4ce4-905b-22fde8428f7b
+authority: approve ALL (withdraw and drop completion-item-blob; its fix is already on main)
+base: 9343eb068
+summary: the plan completion-item-blob was withdrawn; nothing was committed on change/completion-item-blob, so it was removed
+concerns: completion-item-blob
+
+> Any section may be answered "not applicable: <why>".
+
+## What was withdrawn
+The plan completion-item-blob, for the items completion-item-blob. Nothing was committed on change/completion-item-blob, so the command removed the branch, its worktree, its drafts and its workspaces.
