@@ -99,7 +99,7 @@ export {commandsOf};
 export const WORKTREE_PROOF_MAX = 4000;
 export function worktreeProof(repo, {name = null, proof, verify = null, assignment = null, limit = 120, clock = Date.now, env = null, max = WORKTREE_PROOF_MAX} = {}) {
   const mode = verify ?? assignment?.verify ?? null;
-  const line = assignment ? `\`${String(assignment.proof?.command ?? '').trim()}\`` : typeof proof === 'string' ? proof : `\`${String(proof?.command ?? '').trim()}\``;
+  const line = typeof proof === 'string' && proof.trim() ? proof : assignment ? `\`${String(assignment.proof?.command ?? '').trim()}\`` : `\`${String(proof?.command ?? '').trim()}\``;
   const inputs = proofInputs(repo, {name, proof: line, ...(env ? {env} : {})});
   if (mode === 'observation') return {ok: true, verdict: 'observation', boundedOutput: '', command: null, inputs};
   const specs = commandsFor(line).filter(s => s.command);
@@ -429,7 +429,7 @@ export function refreshStaleProofs(repo, name, {plan = null, tree = 'HEAD', extr
     if (!isCommitted && !isDrafted) continue;
     const a = assignmentOf(task, {actions: task.actions});
     const verify = a.verify ?? 'command';
-    const proofLine = a.proof?.command ? `\`${String(a.proof.command).trim()}\`` : String(task.proof ?? '');
+    const proofLine = String(task.proof ?? '').trim() || (a.proof?.command ? `\`${String(a.proof.command).trim()}\`` : '');
     const currentProof = proofInputs(repo, {name, proof: proofLine, ...(env ? {env} : {})});
     let codeMatches = false;
     if (isCommitted) {
@@ -452,7 +452,7 @@ export function refreshStaleProofs(repo, name, {plan = null, tree = 'HEAD', extr
       if (currentProof?.id) refreshedProofs[task.n] = currentProof.id;
       continue;
     }
-    const r = runProof(repo, {name, assignment: a, verify, limit, clock, env});
+    const r = runProof(repo, {name, proof: proofLine, assignment: a, verify, limit, clock, env});
     if (r && r.ok === true) {
       const pid = r.inputs?.id ?? currentProof?.id ?? null;
       results.push({task: task.n, status: 'refreshed', verdict: r.verdict, command: r.command, output: r.boundedOutput, proofId: pid, ok: true});

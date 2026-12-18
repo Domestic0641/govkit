@@ -855,8 +855,39 @@ test('refreshStaleProofs skips valid/command-free proofs, refreshes stale comman
   assert.equal(obsRes.results[0].status, 'skipped-command-free');
 }));
 
-test('action.mjs invokes refreshStaleProofs when executing delivered with Where: here tasks', () => {
-  const src = readFileSync(join(process.cwd(), 'govkit/bin/lib/action.mjs'), 'utf8');
-  assert.match(src, /refreshStaleProofs\(/);
-  assert.match(src, /planTasks\.some\(x => x\.where === 'here'\)/);
-});
+test('refreshStaleProofs honors task.proof line (including exits N) and skips non-command prose after a Where: here edit', () => inRepo((wt) => {
+  const planPath = join(wt, 'plans/p1/plan.md');
+  writeFileSync(join(wt, 'ok.mjs'), 'export const v = 1;\n');
+  mkdirSync(join(wt, 'plans/p1'), {recursive: true});
+  const planText = [
+    '# Intent', '', 'Test plan.', '', '# Plan', '', '## Tasks', '',
+    '### 1. Check exit code',
+    'Realizes: exit code check',
+    'Write: `ok.mjs`',
+    'Read: none',
+    '- 1.1 `ok.mjs`: add v',
+    'Verify: command',
+    'Proof: `node -e "process.exit(2)"` exits 2',
+    'Where: here',
+    'Profile: executor', '',
+  ].join('\n');
+  writeFileSync(planPath, planText);
+  git(wt, 'add', '.');
+  git(wt, 'commit', '-q', '-m', 'add plan');
+
+  const draftEntry = {
+    number: 1,
+    header: [
+      {key: 'kind', value: 'evidence'},
+      {key: 'task', value: '1'},
+      {key: 'outcome', value: 'done'},
+    ],
+    body: '## Proof observed\nok',
+    raw: '',
+  };
+
+  const res = refreshStaleProofs(wt, 'p1', {plan: planText, extra: [draftEntry]});
+  assert.equal(res.ok, true);
+  assert.equal(res.results[0].status, 'refreshed');
+  assert.equal(res.results[0].verdict, 'passed');
+}));

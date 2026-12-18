@@ -711,7 +711,7 @@ test('task 7: resumePausedScopeMiss validates pins, delta, independent proof, on
   assert.equal(ok.filed(), 1);
 });
 
-test('task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run', () => {
+test('task 14: production runLoop returns lines on resumePausedScopeMiss and executionPolicy.file accepts 4th acceptedExtraFiles arg', () => {
   const store = memoryStore();
   const s = emptyLoop({plan: 'p1', run: 'r-prod', tasks: [{n: 1, write: ['a.js'], read: [], profile: 'executor', verify: 'command'}]});
   s.state = 'blocked';
@@ -737,6 +737,7 @@ test('task 13: production runLoop invokes resumePausedScopeMiss when resuming a 
     resumeScopeMiss: {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], hand: 'h-prod'},
   });
   assert.equal(out.state, 'finished');
+  assert.ok(Array.isArray(out.lines) && out.lines.length > 0);
   assert.equal(out.resumed.ok, true);
   assert.equal(out.resumed.action, 'resumed-accepted');
   assert.equal(filed, 1);

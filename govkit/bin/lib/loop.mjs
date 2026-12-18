@@ -161,10 +161,14 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
         const touched = (rec.attempts?.at(-1)?.changed ?? rec.changed ?? []).some(p => /^govkit\/(?:(?:cards|rules|records|standards|preamble)\/.+\.md|text-limits\.txt|start-limits\.txt)$/.test(p));
         return touched && existsSync(join(repo, 'govkit', 'bin', 'text-limits.mjs')) ? worktreeProof(repo, {name, proof: {command: 'node govkit/bin/text-limits.mjs --check', expected: ''}, limit, clock}) : {ok: true, verdict: 'structural', boundedOutput: '', command: null};
       }
-      const res = worktreeProof(repo, {name, assignment: a, verify, limit, clock});
+      const res = worktreeProof(repo, {name, proof: task.proof, assignment: a, verify, limit, clock});
       if (res?.ok && !res.verifiedPaths && /\bnode\s+--test\b/.test(command)) {
+        const out = String(res.boundedOutput ?? '');
         const files = command.split(/\s+/).filter(tok => /\.test\.[cm]?js$/.test(tok));
-        if (files.length) return {...res, verifiedPaths: files, coveredPaths: files};
+        const hasSkipped = /\b(?:skipped|todo)\s+[1-9]\d*/i.test(out) || /^# skipped [1-9]\d*/m.test(out);
+        const passMatch = out.match(/^# pass (\d+)/m) || out.match(/\bpass\s+(\d+)/i);
+        const passedCount = passMatch ? Number(passMatch[1]) : 0;
+        if (files.length && passedCount > 0 && !hasSkipped) return {...res, verifiedPaths: files, coveredPaths: files};
       }
       return res;
     },
@@ -193,9 +197,9 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     // The hand helper answers with its filing receipt (`filed`), while the engine accepts a filing by `ok`. A receipt that filed — fresh or
     // already filed, so replay writes nothing — is the engine's success; a refusal keeps the hand's own reason and blocks the run. A throw is
     // left to the engine, whose own handling turns it into the same blocker.
-    file: (loop, rec, got) => {
+    file: (loop, rec, got, extra) => {
       if (!ctx) return {ok: true, skipped: true, why: 'no command context: nothing is filed'};
-      const acceptedExtraFiles = got?.acceptedExtraFiles ?? rec?.attempts?.at(-1)?.acceptedExtraFiles ?? null;
+      const acceptedExtraFiles = extra?.acceptedExtraFiles ?? got?.acceptedExtraFiles ?? rec?.attempts?.at(-1)?.acceptedExtraFiles ?? null;
       const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand, ...(acceptedExtraFiles ? {acceptedExtraFiles} : {})});
       if (receipt?.filed === true) return {ok: true, filed: true, output: receipt.output};
       return {ok: false, why: firstLine(receipt?.output) || 'the evidence could not be filed', output: receipt?.output};
@@ -373,8 +377,8 @@ export function resumePausedScopeMiss(loop, {task = null, head = null, diffHash 
 export function runLoop(loop, opts = {}) {
   if (loop?.state?.state === 'blocked' && loop.state.blocker?.kind === 'write-scope-miss' && opts?.resumeScopeMiss) {
     const res = resumePausedScopeMiss(loop, opts.resumeScopeMiss === true ? {} : opts.resumeScopeMiss);
-    if (!res.ok) return {state: 'blocked', reason: res.reason, why: res.why, resumed: res};
-    if (loop.state.state === 'finished') return {state: 'finished', resumed: res};
+    if (!res.ok) return {...res, state: 'blocked', reason: res.reason, why: res.why, resumed: res, lines: [res.why ?? `scope-miss resume refused: ${res.reason}`]};
+    if (loop.state.state === 'finished') return {...res, state: 'finished', resumed: res, lines: [`resumed task ${res.task}: loop finished`]};
   }
   return runLoopCore(loop, opts);
 }

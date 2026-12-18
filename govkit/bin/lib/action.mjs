@@ -138,7 +138,7 @@ const newLoopRun = () => `loop-${new Date().toISOString().replace(/\D/g, '').sli
 export {pendingQueue as pendingTasks, loopTasks, loopQueue};
 const loopWorkspace = (ctx, t) => { try { return ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path: ctx.repo, title: t.name}).id ?? null; } catch { return null; } };
 
-export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost}) {
+export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost, resumeScopeMiss = null}) {
   const {repo, env} = ctx, t = targetOf(name), stage = stageOf(repo, t), store = fileStore(repo, t.name), saved = store.load();
   if (sub === 'status') {
     const lines = loopLines(ctx, {name: t.name});
@@ -197,8 +197,8 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     const marker = loop.state.started ? null : markStarted(loop);
     let rec = null;
     try { rec = recover(loop, readLoopHands(repo, loop.state.run)); } catch (e) { rec = {action: 'unknown', why: firstLine(e)}; }
-    const r = runLoop(loop);
-    return {output: [marker ?? LOOP_MARKER, ...r.lines].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null};
+    const r = runLoop(loop, resumeScopeMiss ? {resumeScopeMiss} : {});
+    return {output: [marker ?? LOOP_MARKER, ...(r.lines ?? [])].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null, ...(r.resumed ? {resumed: r.resumed} : {})};
   }
   if (sub === 'stop') {
     // The record is read, ended and written inside the lock, so a stop beside a start or another stop decides on the record as it stands.
@@ -1378,8 +1378,10 @@ function routeRun(ctx, opts) {
     const left = outstandingRepairs(repo, t.name, {text: readLedger(repo, t.name), extra, plan: planNow(), tree: worktreeTree(repo)});
     if (left.length) throw refuse('repair-outstanding', 'retry-safe', `the correction reopened ${left.length === 1 ? `task ${left[0]}` : `tasks ${left.join(', ')}`}, and ${left.length === 1 ? 'it has' : 'they have'} no genuine current-round evidence: each needs an evidence entry added after the correction commit, with a base at or after it and the outcome done. Run the task and record its evidence, then take delivered again; nothing was committed.`);
     const planTasks = parsePlan(planNow()).tasks.filter(x => x.n !== null);
-    if (planTasks.some(x => x.where === 'here')) {
-      const refreshed = refreshStaleProofs(repo, t.name, {plan: planNow(), tree: worktreeTree(repo), extra, env});
+    const hereTasks = new Set(planTasks.filter(x => x.where === 'here').map(x => x.n));
+    if (hereTasks.size) {
+      const earlierExtra = extra.filter(e => !hereTasks.has(Number(hv(e, 'task'))));
+      const refreshed = refreshStaleProofs(repo, t.name, {plan: planNow(), tree: worktreeTree(repo), extra: earlierExtra, env});
       if (!refreshed.ok) throw refuse('evidence-stale', 'retry-safe', `${refreshed.finding}; nothing was committed.`);
     }
   }
