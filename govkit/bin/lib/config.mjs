@@ -77,11 +77,15 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('planning' in doc) {
     const p = doc.planning;
     if (!isMap(p)) throw bad('planning is not a mapping');
-    for (const k of Object.keys(p)) if (k !== 'read_limit') throw bad(`planning.${k} is not a setting; planning has read_limit`);
+    for (const k of Object.keys(p)) if (!['read_limit', 'read_budget_lines'].includes(k)) throw bad(`planning.${k} is not a setting; planning has read_limit and read_budget_lines`);
     if ('read_limit' in p) {
       if (!Number.isInteger(p.read_limit) || p.read_limit < 0) throw bad('planning.read_limit is not a whole number, at least 0');
       out.planning = {readLimit: p.read_limit, from: 'govkit.yaml'};
     }
+    if ('read_budget_lines' in p) {
+      if (!Number.isInteger(p.read_budget_lines) || p.read_budget_lines < 0) throw bad('planning.read_budget_lines is not a whole number, at least 0');
+      out.planning.readBudgetLines = p.read_budget_lines;
+    } else if ('read_limit' in p) out.planning.readBudgetLines = p.read_limit;
   }
   if ('in_place' in doc) {
     if (!lines(doc.in_place)) throw bad('in_place is not a list of one-line patterns (one file pattern to a line, such as "docs/**/*.md")');

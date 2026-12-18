@@ -405,3 +405,41 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: b004b011d
+summary: Wired the planning read budget into gate inspection and added a policy-driven flow and decision overview.
+task: 2
+outcome: done
+worker: tasks-20261218033138 · openai-codex/gpt-6.1-terra
+
+## Done
+Configured read-budget parsing, legacy fallback and effective policy override in config.mjs and gates-core.mjs. Framework rendering loads the project configuration and describes the live gates, including a flow and decision table. Added focused coverage in tests/govkit/framework.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs
+- Expected: passes with 0 failures.
+
+Final run: 12 passed, 0 failed. With the four implementation files temporarily restored to HEAD, the new overview test failed on the missing flow; the pre-existing gate-name assertion also failed against HEAD. Restored the implementation and corrected the stale assertion before the passing run.
+
+## Differs from the task
+No. The stale existing gate-name assertion was updated to accept the live configured name.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -464,9 +464,25 @@ export function profileSections(yamlText) {
     if (/^ {4}workflows:/.test(l)) { inFlows = true; continue; } const w = l.match(/^ {6}- ([a-z0-9-]+)/); if (inFlows && w) names.add(w[1]); else if (/^ {4}\S/.test(l)) inFlows = false; }
   return [...names].map(n => `## ${n} · ${n}\n\n**Status:**\ndraft\n\n**Model:**\nFrom config/model-roles.yaml.\n\n**Definition:**\nThe ${n} profile.\n`);
 }
-export function gateSections(gatesConfig, revisionLabel = 'governing-kit') {
+export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descriptor) {
   if (!gatesConfig?.gates) return [];
   const ps = gatesConfig.protectedSurfaces ?? {}, th = gatesConfig.thresholds ?? {}, rt = gatesConfig.ratchet ?? {};
+  const budget = descriptor.researchReadBudget;
+  const flow = descriptor.gates.map(g => `Gate ${g.gate}: ${g.name}`).join(' → ');
+  const rows = descriptor.gates.map(g => {
+    const requirements = [g.requiredSections?.length && `sections: ${g.requiredSections.join(', ')}`, g.requiredRecords?.length && `records: ${g.requiredRecords.join(', ')}`].filter(Boolean).join('; ');
+    const details = {
+      1: [`Inline when planned reading is known and at most ${budget.maxLines} lines, the lower of risk and openness is at most ${th.research.inlineMaxMinRiskOpenness}, and there is no unknown surface, broad sweep or external source`, 'Inline or worker', 'Otherwise send research to a worker'],
+      3: ['Review may be skipped only when all ratings are low and the surface is unprotected; otherwise a plan review is required', 'Skip or review', 'Missing required review stops progress'],
+      4: [requirements + '; protected surfaces also require a plan review and owner approval', 'Pass or fail', 'Missing approval or policy digest stops progress'],
+      5: [`In-context needs at most ${th.execution.inContextMaxTasks} tasks and ${th.execution.inContextMaxFiles} files, risk ${th.execution.inContextRisk}, verification ${th.execution.inContextVerify}${th.execution.inContextRequireUnprotected ? ', and an unprotected surface' : ''}; worker allows at most ${th.execution.workerMaxTasks} tasks; loop starts at ${th.execution.loopMinTasks} tasks`, 'In-context, worker or loop', 'Route execution to the selected mode; ratchets can keep a higher mode'],
+      6: ['Required sections and passing scenario proofs; without scenarios, passing task proofs and project check. Stale policy, waivers, limit raises and excluded edits can stop verification', 'Pass or fail', 'Failure stops progress; review isolation depends on risk and execution'],
+      7: [`Auto-merge needs risk at most ${g.autoMergeRequires?.risk} and reach at most ${g.autoMergeRequires?.reach}${g.autoMergeRequires?.requireAllPriorGatesPass ? ', all prior gates passed' : ''}${g.autoMergeRequires?.requireNoProtectedSurface ? ', an unprotected surface' : ''}, and no vetoes`, 'Auto-merge or owner acceptance', 'Otherwise owner acceptance is required; failed prior gates still stop progress'],
+    };
+    const [criteria, decision, consequence] = details[g.gate] ?? [requirements || 'Review the applicable evidence', 'Pass or fail', 'Pass continues; missing requirements stop progress'];
+    return `| Gate ${g.gate}: ${g.name} | ${criteria} | ${decision} | ${consequence} |`;
+  });
+  const overview = ['### Gate flow', '', flow, '', '### Decision overview', '', '| Gate | Criteria and logic | Decision | Consequences |', '| --- | --- | --- | --- |', ...rows].join('\n');
   const policyBlock = [
     `## policy · Gate policy`,
     '',
@@ -475,8 +491,7 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit') {
     '',
     `**Rules:**`,
     `- Protected prefixes: ${(ps.prefixes ?? []).join(', ') || 'none'} (capability deltas protected: ${ps.capabilityDeltasAlwaysProtected ? 'yes' : 'no'})`,
-    `- Localized: <=${th.localized?.maxFiles ?? '?'} files, <=${th.localized?.maxTasks ?? '?'} tasks`,
-    `- Research inline: <=${th.research?.inlineMaxFiles ?? '?'} files, min(risk, openness) <= ${th.research?.inlineMaxMinRiskOpenness ?? '?'}`,
+    `- Research inline: at most ${budget.maxLines} lines (${budget.from}); tools: ${budget.tools.join(', ')}; min(risk, openness) <= ${th.research?.inlineMaxMinRiskOpenness ?? '?'}`,
     `- Execution: in-context <=${th.execution?.inContextMaxTasks ?? '?'} task / <=${th.execution?.inContextMaxFiles ?? '?'} files (risk ${th.execution?.inContextRisk ?? '?'}, verify ${th.execution?.inContextVerify ?? '?'}, unprotected: ${th.execution?.inContextRequireUnprotected ? 'yes' : 'no'}); worker <=${th.execution?.workerMaxTasks ?? '?'} tasks; loop >=${th.execution?.loopMinTasks ?? '?'} tasks`,
     `- Diff isolation: in-context <=${th.diffIsolation?.inContextMaxLines ?? '?'} lines / <=${th.diffIsolation?.inContextMaxFiles ?? '?'} files; mixed authorship isolated: ${th.diffIsolation?.isolateOnMixedAuthorship ? 'yes' : 'no'}; middle-risk in-context isolated: ${th.diffIsolation?.isolateOnMiddleRiskInContext ? 'yes' : 'no'}`,
     `- Ratchet: monotonic=${rt.monotonic ? 'yes' : 'no'}, shrink_does_not_downgrade=${rt.shrinkDoesNotDowngrade ? 'yes' : 'no'}`,
@@ -493,5 +508,5 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit') {
     }
     return out.join('\n');
   });
-  return [policyBlock, ...perGate];
+  return [policyBlock, overview, ...perGate];
 }

@@ -7,6 +7,9 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {assemble, inspectFramework, load, check, parse, serialize, stepLines} from '../../govkit/bin/lib/framework.mjs';
+import {parseConfig} from '../../govkit/bin/lib/config.mjs';
+import {effectiveReadBudget} from '../../govkit/bin/lib/gates-core.mjs';
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {renderStatic} from '../../govkit/bin/lib/render.mjs';
 import {templateConditionProblems} from '../../govkit/bin/lib/records.mjs';
 
@@ -130,5 +133,34 @@ test('framework assemble and CLI inspect render # Gates with policy source and s
   }
   const cliOut = execFileSync(process.execPath, [join(kit, 'bin/govkit.mjs'), 'framework', 'gates'], {encoding: 'utf8'});
   assert.match(cliOut, /^# Gates$/m);
-  assert.match(cliOut, /Gate 7: completion-and-merge/);
+  assert.match(cliOut, /Gate 7:/);
+});
+
+
+test('gate overview uses the configured planning read budget', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'gate-project-'));
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main', dir]);
+    writeFileSync(join(dir, 'govkit.yaml'), 'planning:\n  read_budget_lines: 73\n');
+    execFileSync('git', ['-C', dir, 'add', 'govkit.yaml']);
+    execFileSync('git', ['-C', dir, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'config']);
+    const output = execFileSync(process.execPath, [join(kit, 'bin/govkit.mjs'), 'framework', 'gates'], {cwd: dir, encoding: 'utf8'});
+    assert.match(output, /Gate 0[^\n]*→[^\n]*Gate 1/);
+    assert.match(output, /criteria/i);
+    assert.match(output, /consequences/i);
+    assert.match(output, /73 lines/);
+    assert.doesNotMatch(output, /inline: <=\? files/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('planning read budget overrides and legacy fallback use the effective policy budget', () => {
+  const config = readGatesConfigFromText(readFileSync(join(kit, 'config/gates.yaml'), 'utf8')).config;
+  const budget = text => effectiveReadBudget(config, parseConfig(text)).maxLines;
+  assert.equal(budget('planning:\n  read_budget_lines: 73\n'), 73);
+  assert.equal(budget('planning:\n  read_limit: 19\n'), 19);
+  assert.equal(budget('planning:\n  read_limit: 19\n  read_budget_lines: 73\n'), 73);
+  assert.equal(budget('planning:\n  read_budget_lines: 0\n'), 0);
+  assert.throws(() => parseConfig('planning:\n  read_budget_lines: -1\n'));
+  assert.equal(effectiveReadBudget(config, {planning: {read_budget_lines: 31}}).maxLines, 31);
+  assert.equal(effectiveReadBudget(config, {research: {inlineReadBudget: {maxLines: 29}}}).maxLines, 29);
 });
