@@ -578,3 +578,93 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: a7936bc2a
+summary: Re-review of task 3 corrections: findings 9.1 and 9.2 fixed, but meaning-stage --owner overrides are no longer persisted on first commit
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/plan-review-freshness.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 0 · 58.2 s
+    # Subtest: above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+    ok 52 - above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+      ---
+      duration_ms: 5.925952
+      type: 'test'
+      ...
+    1..52
+    # tests 52
+    # suites 0
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 58118.637782
+- task 2 · `node --test tests/govkit/hand-plan-review-guard.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 63.6 s
+    # Subtest: fresh-review is parsed as a value by the CLI
+    ok 75 - fresh-review is parsed as a value by the CLI
+      ---
+      duration_ms: 176.33595
+      type: 'test'
+      ...
+    1..75
+    # tests 75
+    # suites 0
+    # pass 75
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 63556.972138
+- task 3 · `node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 69.8 s
+    # Subtest: first change-branch commit persists phase1-seed into ledger.md and enforces floor after .start.json removal
+    ok 106 - first change-branch commit persists phase1-seed into ledger.md and enforces floor after .start.json removal
+      ---
+      duration_ms: 1619.549562
+      type: 'test'
+      ...
+    1..106
+    # tests 106
+    # suites 0
+    # pass 106
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 69754.621193
+
+## Mechanical check
+- Size: 12 files changed, +253 -42 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): none, task 2 (entry 5): No. Invalid owner-words validation uses the existing oneLine boundary; no separate test was added for its established validation behavior.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 98.1 s (expected 90 s)
+    Time: 98.1 s in the run, against 90 s at growing; 777 tests
+    Test files over 30 s: tests/govkit/advance.test.mjs 36.1 s in the run (old)
+- Ran long: the project's check took 98.1 s (expected 90 s); it passed, and a follow-up is offered
+- Proof lines: task 1 73ad1dd47fe6; task 2 2d34dc4bf61b; task 3 81c6538552b6
+- Inputs: version 1 · project 7b77bf2fbbce274c90be06a3e7a0ded86c82f553c9da6325f3764748e84d7bce · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 bd28f32ed85e276212df85d26c410c641d90071ef75e70668421045b51ccd9bf · proof 2 c412388a36c484d7fa7cf0951df8aff88e8a682bf2080fe895e7be19bee2e76b · proof 3 e780bcaebd178bda13c41d27f09df81ae98ca4627fcd5e6d34e7fb628322d8a6
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed
+- Checked on: code 9915d2acded0a215376bfbcecad6bcaa3becd12d · default branch cf07866460eb964ec8e81c1add89c2b440eed141 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2
+
+## Checked
+- Diff `bfdd90f1a..a7936bc2a` (`govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/level.mjs`, `tests/govkit/ratchet-phase1-seed.test.mjs`), evidence entry 11, mechanical check at `a7936bc2a`, and `plans/plan-review-freshness-and-ratchet/change.md`. Unchanged parts: unchanged since entry 9.
+
+## Judgment
+Verdict: findings. Findings 9.1 and 9.2 are resolved: `appendPhaseOneSeedEntries` now guards against a null/undefined `phaseOneRatingsOf(started)`, writes a `phase1-ratings:` header line under `# Plan ledger:` without shifting entry numbers, and all mechanical checks (777 fast tests and all 3 task proofs) pass. However, the rewrite of `appendPhaseOneSeedEntries` dropped persistence of `started?.phaseOneOverrides`, so an owner-approved `--owner` lowering recorded during `meaning` stage (`govkit/bin/lib/level.mjs:87-93`) is not persisted on the first change-branch commit while `phase1-ratings:` still records the un-overridden Phase 1 floor, causing `branchRatchetFloor` / `ratchetFloorFromHistory` to reject the owner-approved lowered rating after first commit (violating Task 3.3/3.4 and criterion `A rating follows the facts · 8`). Scope, approvals, standards, and unchanged scenarios remain sound as verified at entry 9.
+
+## Findings
+- [open] `appendPhaseOneSeedEntries` in `govkit/bin/lib/level.mjs` dropped persistence of `started?.phaseOneOverrides` when switching to the `phase1-ratings:` header line, so a `meaning`-stage `--owner` lowering is lost on the first change-branch commit and `branchRatchetFloor` enforces the un-overridden Phase 1 floor · evidence: `govkit/bin/lib/level.mjs:87-93` writes `phaseOneOverrides` to `.start.json`, but `govkit/bin/lib/level.mjs:138-147` writes raw `look[f].rating` into `phase1-ratings:` and ignores `started?.phaseOneOverrides`; no test in `tests/govkit/ratchet-phase1-seed.test.mjs` covers a `meaning`-stage `--owner` lowering surviving the first commit · touches: delivery
