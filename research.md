@@ -31556,3 +31556,71 @@ No tests run; this is static research. Did not trace every CLI parser, ledger te
 
 ## Supersedes
 none
+
+---
+
+entry: 412
+kind: question
+record: research
+action: standalone
+route: standalone
+date: 2026-12-18
+session: b00c9289-b902-40e5-900f-2184e9a19cd6
+authority: none needed
+base: 13b6fa14a
+summary: Which file in govkit/bin/lib defines the function resolveRole? Answer with the path only.
+concerns: research
+status: open
+
+> Any section may be answered "not applicable: <why>".
+
+## Question
+Which file in govkit/bin/lib defines the function resolveRole? Answer with the path only.
+
+## Where to look
+repository surfaces related to this work
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a standalone research worker via govkit research
+
+---
+
+entry: 413
+kind: report
+record: research
+action: standalone
+route: standalone
+date: 2026-12-18
+session: b00c9289-b902-40e5-900f-2184e9a19cd6
+authority: none needed
+base: 13b6fa14a
+summary: resolveRole is defined in govkit/bin/lib/launch.mjs.
+concerns: research
+answers: 412
+outcome: answered
+
+> Any section may be answered "not applicable: <why>".
+
+## Answer
+govkit/bin/lib/launch.mjs
+
+Observed: `rg` finds `export function resolveRole(` at line 25 of that file. It is the only definition; other files (hand.mjs, hand-standalone.mjs, action.mjs) import and call it. Confidence: high.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` - defines resolveRole (line 25); exists.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `govkit/bin/lib/action.mjs` - import and call it; exist.
+
+## External sources
+none needed
+
+## What this changes
+Nothing; a lookup only.
+
+## Not checked
+Tests and docs outside govkit/bin/lib; the question was limited to that folder.
+
+## Supersedes
+none
