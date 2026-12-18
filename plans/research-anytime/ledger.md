@@ -375,3 +375,117 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: research-anytime
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: 53e965bc9
+summary: Delivery review found two gaps: standalone dispatch omits expected time from stdout, and task 3 overwrote task 1's pure unit tests
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/research-standalone.test.mjs` · exit 0 · 5.5 s
+    # Subtest: (f) 2-positional plan-scoped govkit research <name> "<question>" still routes to the plan checkout and refuses if not started
+    ok 6 - (f) 2-positional plan-scoped govkit research <name> "<question>" still routes to the plan checkout and refuses if not started
+      ---
+      duration_ms: 314.61812
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5470.629395
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs` · exit 0 · 5.9 s
+    # Subtest: CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+    ok 19 - CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+      ---
+      duration_ms: 680.322428
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5883.371761
+- task 3 · `node --test tests/govkit/research-standalone.test.mjs tests/govkit/research.test.mjs tests/govkit/usage.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 0 · 42.5 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 82 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.966485
+      type: 'test'
+      ...
+    1..82
+    # tests 82
+    # suites 0
+    # pass 82
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 42446.413299
+- task 4 · `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 1 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 34 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 52.365594
+      type: 'test'
+      ...
+    1..34
+    # tests 34
+    # suites 0
+    # pass 34
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 859.806382
+
+## Mechanical check
+- Size: 10 files changed, +596 -24 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 76.6 s
+    Time: 76.6 s in the run, against 90 s at growing; 759 tests
+    Test files over 30 s: none
+- Proof lines: task 1 828176456835; task 2 75ce56a2c46b; task 3 b58c6b6161d3; task 4 73bb133104f9
+- Inputs: version 1 · project 08d00f41f603e255ee40042bbbcacd27f8afd385c9d172179c643ec1f52afe7b · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 873aac8913bae370f6b917e82596cfe2f10627e7fd4877d266b2b4f4f6c1e251 · proof 2 5c84310fb4b042d69232bdd7564ed5f5a9e0a66ca668c3b13c4c4aa7ad610d7d · proof 3 2c4a54eefc852fabc9387185e346ece8ca2fce35d27bf911ab5b47b5feab76e9 · proof 4 78fe131e4211d197b759e6df993448a504fa395374ad03a31266fdafcfd196af
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 6456e1d85ccc644457864fbb03b449c1d26ba0de · default branch 7420b9fa7d71f9ecec705630117fa5386be53448 · project check passed
+flags: none
+
+## Checked
+- Commit `53e965bc9` (diff `486c1102d..53e965bc9`) across all 10 changed files (`AGENTS.md`, `govkit/bin/govkit.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/research-store.mjs`, `govkit/bin/lib/research.mjs`, `govkit/rules/always.md`, `govkit/text-limits.txt`, `tests/govkit/research-standalone.test.mjs`).
+- Plan `research-anytime`, item `research-anytime`, capabilities `research`, `sessions`, `kit-text`, evidence entries 5, 6, 8, 9, and the mechanical check.
+
+## Judgment
+Findings open; needs two targeted delivery fixes (tasks 2 and 3) before passing.
+
+- **Scope & approvals:** All 10 changed files stay within task write scopes, `# Intent`, and clear of `Not included`. No actions needed a yes (`none` in plan, tasks, and all evidence entries).
+- **Code design & kit-text:** `research-core.mjs` stays pure, `research-store.mjs` is an acyclic leaf module with 3-retry `ConflictError` handling, `hand-standalone.mjs` isolates standalone launch/take-in, and `hand.mjs` has only thin delegation hooks (`code-boundaries.test.mjs` passed). `govkit/rules/always.md` matches the Kit text proof table verbatim (−16 bytes), `AGENTS.md` is regenerated, and `govkit/text-limits.txt` lowered both ceilings with zero raises.
+- **Exceptions:**
+  1. `handStandaloneResearch` in `govkit/bin/lib/hand-standalone.mjs` omits the expected time from its printed `output` (lines 134–140), violating R2 Scenario 2 and Definition of Done ("prints its name and expected time"); test `(a)` only checked `h.expected?.minutes > 0` in `hand.json`.
+  2. Task 3 overwrote `tests/govkit/research-standalone.test.mjs` with integration tests `(a)`–`(f)`, dropping Task 1's planned pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries`.
+- **Scenarios:** R2 Scenarios 1, 3, 4, 5 and R4 Scenarios 1, 2, 3 (unchanged Scenario 3 preserved by existing `research.md` and `always.md` rules; `framework.test.mjs` and `research.test.mjs` passed) are confirmed by the mechanical check and diff; R2 Scenario 2 is blocked by finding 1 above.
+
+## Findings
+- [open] `handStandaloneResearch` does not print the worker's expected time to stdout, violating R2 Scenario 2 and Definition of Done, and test `(a)` only asserts `h.expected?.minutes > 0` in `hand.json` rather than stdout · evidence: `govkit/bin/lib/hand-standalone.mjs` lines 134–140 (`output` prints `handed`, `worker`, `session`, `model`, `packet` only) and `tests/govkit/research-standalone.test.mjs` test `(a)` · touches: delivery
+- [open] Task 1's planned pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries` were overwritten by Task 3 in `tests/govkit/research-standalone.test.mjs` · evidence: `tests/govkit/research-standalone.test.mjs` at `53e965bc9` contains only the 6 integration tests `(a)`–`(f)` and does not import or test `research-core.mjs` directly · touches: delivery
