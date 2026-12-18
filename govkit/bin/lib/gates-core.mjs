@@ -257,21 +257,14 @@ export function evaluateTaskExecution(task = {}, config) {
   const diCfg = config.thresholds.diffIsolation;
   const reopened = Boolean(task.reopened);
   const freshWarmAnchor = Boolean(task.freshWarmAnchor);
-  const hasWhere = task.where !== undefined;
-  const warmAnchor = hasWhere ? parseWarmAnchor(task.where) : null;
+  const warmAnchor = parseWarmAnchor(task.where);
   let rawMode;
   if (effectivePending >= exCfg.loopMinTasks) {
     rawMode = 'loop';
   } else if (task.verify !== exCfg.inContextVerify || (exCfg.inContextRequireUnprotected && surface.protected) || risk === 'high') {
     rawMode = 'worker';
-  } else if (hasWhere) {
-    rawMode = warmAnchor && (!reopened || freshWarmAnchor) ? 'in-context' : 'worker';
   } else {
-    const canInContext = effectivePending <= exCfg.workerMaxTasks
-      && fileCount <= exCfg.inContextMaxFiles
-      && risk === exCfg.inContextRisk
-      && (!reopened || freshWarmAnchor);
-    rawMode = canInContext ? 'in-context' : 'worker';
+    rawMode = warmAnchor && (!reopened || freshWarmAnchor) ? 'in-context' : 'worker';
   }
 
   const isolationReasons = [];

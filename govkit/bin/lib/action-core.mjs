@@ -219,8 +219,20 @@ export function nextUnit(tasks, ctx = {}) {
   if (ctx.gatesConfig) {
     const has = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
     const fresh = !has(ctx.reopenedTasks, first.n) || has(ctx.freshWarmTasks, first.n);
+    const reopened = has(ctx.reopenedTasks, first.n);
+    const freshWarmAnchor = has(ctx.freshWarmTasks, first.n);
     const files = (first.write ?? []).map(x => typeof x === 'string' ? x : x.path);
-    const verdict = evaluateTaskExecution({files, taskCount: list.length, ratings: ctx.ratings, capabilityDeltas: ctx.capabilityDeltas, verify: first.verify}, ctx.gatesConfig);
+    const verdict = evaluateTaskExecution({
+      files,
+      taskCount: list.length,
+      pendingCount: list.length,
+      where: first.where ?? '',
+      reopened,
+      freshWarmAnchor,
+      ratings: ctx.ratings,
+      capabilityDeltas: ctx.capabilityDeltas,
+      verify: first.verify,
+    }, ctx.gatesConfig);
     planner = Boolean(parseWarmAnchor(first.where) && fresh && verdict.mode === 'in-context');
   }
   return {kind: planner ? 'planner' : 'worker', task: first, remaining: list.length > 1};

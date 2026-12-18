@@ -1162,7 +1162,17 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
     const hasTask = (list, n) => list instanceof Set ? list.has(n) : Array.isArray(list) && list.includes(n);
     if (gatesConfig && here && !anchor) out.push(`${who}: Where: here needs a non-placeholder boundary`);
     if (anchor && hasTask(reopenedTasks, t.n) && !hasTask(freshWarmTasks, t.n)) out.push(`${who}: warm anchor is stale for a reopened task`);
-    const execution = gatesConfig ? evaluateTaskExecution({files: (t.write ?? []).map(x => typeof x === 'string' ? x : x.path), taskCount: tasks.length, ratings, capabilityDeltas, verify: t.verify}, gatesConfig) : null;
+    const execution = gatesConfig ? evaluateTaskExecution({
+      files: (t.write ?? []).map(x => typeof x === 'string' ? x : x.path),
+      taskCount: tasks.length,
+      pendingCount: tasks.length,
+      where: t.where ?? '',
+      reopened: hasTask(reopenedTasks, t.n),
+      freshWarmAnchor: hasTask(freshWarmTasks, t.n),
+      ratings,
+      capabilityDeltas,
+      verify: t.verify,
+    }, gatesConfig) : null;
     if (execution && here && anchor && execution.mode !== 'in-context') out.push(`${who}: warm anchor cannot bypass the execution floor`);
     // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
     if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim()) && !(gatesConfig && anchor && execution.mode === 'in-context')) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);

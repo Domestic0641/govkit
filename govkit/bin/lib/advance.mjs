@@ -24,7 +24,7 @@ import {hand, outFor, activeLoopFor} from './hand.mjs';
 import {pendingQueue} from './loop.mjs';
 import {accepted} from './complete.mjs';
 import {confirmRows} from './complete-core.mjs';
-import {recordedCheck, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {recordedCheck, projectCoverage, reviewReadiness, repairTasks} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 const WAITING = ['starting', 'running', 'uncertain'];
 import {readStart} from './target.mjs';
@@ -284,10 +284,16 @@ function advanceRun(ctx, opts) {
     const nextTask = pending[0];
     const nextAssign = assignmentOf(nextTask, {actions: nextTask.actions});
     const nextFiles = nextAssign.write ?? [];
+    const reopenedList = repairTasks(repo, t.name, ledgerText, {detailed: true});
+    const reopenedEntry = reopenedList.find(d => d.n === nextTask.n) ?? null;
     const taskExec = evaluateTaskExecution({
       files: nextFiles.length ? nextFiles : snapshot.files,
       fileCount: nextFiles.length || snapshot.fileCount,
       taskCount: pending.length,
+      pendingCount: pending.length,
+      where: nextTask.where ?? '',
+      reopened: Boolean(reopenedEntry),
+      freshWarmAnchor: Boolean(reopenedEntry?.warmAnchorFresh),
       diffLines: snapshot.diffLines,
       diffHunks: snapshot.diffHunks,
       ratings: snapshot.ratings,

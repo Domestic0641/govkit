@@ -2170,3 +2170,166 @@ Passed. Approved Meaning is unchanged (`meaning-unchanged: yes`). Adding `tests/
 
 ## Findings
 none
+
+---
+
+entry: 46
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: dd1480be9
+summary: Accepted the legacy planning read-limit fallback; the existing gate display and override wiring already implement the remaining requested behavior.
+task: 2
+outcome: done
+worker: tasks-20261218133035 · openai-codex/gpt-6.1-terra
+
+## Done
+- Updated govkit/bin/lib/config.mjs to validate and accept planning.read_limit as a fallback, with read_budget_lines taking precedence and no duplicated policy default.
+- Inspected the existing effective budget, framework wiring, visual flow, decision table and tests; these were already present before this unit.
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs
+- Expected: passes with 0 failures.
+
+Initially 11 passed and one failed on rejection of planning.read_limit. After the fix, all 12 passed with zero failures.
+
+## Differs from the task
+The visual flow, decision table, non-default override and their tests were already present at the start, so their individual tests could not be observed red before their implementation in this unit. The existing fallback test was observed red before the fix.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 47
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: dd1480be9
+summary: Verified Gate 5 admission in gates-core.mjs, hand-core.mjs, hand.mjs, loop.mjs, and all 60 tests in the pinned test command pass
+task: 6
+outcome: done
+worker: tasks-20261218133129 · gemini-4-hydrogen
+
+## Done
+- Verified `evaluateTaskExecution` in `govkit/bin/lib/gates-core.mjs` implements Gate 5 admission (`effectivePending >= loopMinTasks` -> `loop`; `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; valid `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` -> `in-context`; else `worker`, with no pre-execution file-count cutoff when `where` is present).
+- Verified `admitTaskExecution`, `tasksPacket`, and `loopInputsOf` in `govkit/bin/lib/hand-core.mjs` require `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` directly via `assertAdmissionInputs`, admitting reopened/forced-worker tasks while refusing fresh warm `here` tasks as `planner-only`.
+- Verified `admissionInputs`, `tasksInputs`, and `loopInputs` in `govkit/bin/lib/hand.mjs` pass `{gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}` to `tasksPacket` and `loopInputsOf`.
+- Verified `queueAdmissionContext`, `isInContextAt`, `loopTasks`, and `executionPolicy().yield` in `govkit/bin/lib/loop.mjs` use `admitTaskExecution` for serial worker loop queueing and `Where: here` yield across initial and repair tasks.
+- Verified `tests/govkit/gates-core.test.mjs`, `tests/govkit/loop.test.mjs`, and `tests/govkit/loop-integration.test.mjs` cover the Gate 5 admission and loop yield behaviors.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 60 tests ran, 60 passed, 0 failed, 0 skipped.
+
+## Differs from the task
+- All items 6.1–6.6 were already present in the worktree at base `dd1480be9` and passed the pinned test command, so no file edits were needed.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: dd1480be9
+summary: Verified kit-text rules, AGENTS.md static block, and text-limits.txt with zero limit raises.
+task: 12
+outcome: done
+worker: tasks-20261218133241 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/rules/always.md` (4390 bytes, limit 4390) retains the named-gates (`Intent`..`Completion`, Gates 0–7) and single-session ownership replacements.
+- Verified `AGENTS.md` managed static block matches `node govkit/bin/render.mjs --static`.
+- Verified `govkit/rules/research.md` (1055 bytes, limit 1055, <= 1058) retains the tightened replacement (`hand broad sweeps, unknown surfaces, large reads or external sources to a worker; put planner-only judgment in a note.`).
+- Verified `govkit/rules/ratings.md` (2537 bytes, limit 2537) retains the warm-context `Where: here: <boundary>` replacement.
+- Ran `node govkit/bin/text-limits.mjs --lower` (`text-limits.txt: 0 limit(s) lowered, 0 line(s) removed.`) and `node govkit/bin/text-limits.mjs --check` (exited 0).
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs
+- Expected: passes with 0 limit raises.
+
+Observed: exited with code 0; all 42 entries in `govkit/text-limits.txt` matched their exact byte limits with 0 raises (`rules/always.md: 4390 bytes, limit 4390`, `rules/ratings.md: 2537 bytes, limit 2537`, `rules/research.md: 1055 bytes, limit 1055`), and `node govkit/bin/text-limits.mjs --check` exited with code 0.
+
+## Differs from the task
+no (all 5 target files were already in the required state on base `dd1480be9`; no file edits were needed).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 49
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: dd1480be9
+summary: Verified Task 13 card updates, text limits, and render tests are already in place at base dd1480be9 with all 21 tests passing and zero text-limit raises.
+task: 13
+outcome: done
+worker: tasks-20261218133317 · gemini-4-hydrogen
+
+## Done
+- 13.1 `govkit/cards/planning.md` (7,818 bytes, limit 7,818): verified at base `dd1480be9` (from commit `c0d248ec8`) that step 4 (`conduct-research`) and step 14 (`advance-plan`) contain the exact `Kit text proof` replacements (`govkit research <name> "<q>" --where "<paths>"` and ultra-light `# Plan` / `govkit advance` runs `Planning` through `Execution`).
+- 13.2 `govkit/cards/execute.md` (1,730 bytes, limit 1,730): verified at base `dd1480be9` (from commit `c0d248ec8`) that step 2 (`hand-tasks`) contains the exact `Kit text proof` replacement (`Run Execution identically for initial and repair tasks: run loop/worker when forced, or fresh warm Where: here.`).
+- 13.3 `govkit/text-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower` (`text-limits.txt: 0 limit(s) lowered, 0 line(s) removed.`, 0 over, 0 missing) and `node govkit/bin/text-limits.mjs --check` (exit 0).
+- 13.4 `tests/govkit/render.test.mjs`: verified at base `dd1480be9` that `atomic execution guidance` asserts `stepLabels(card).includes('hand-tasks')`, `- Invokes: \`worker\``, and `` `Where: here` `` without brittle cross-module prose pins.
+
+## Proof observed
+- Command: node --test tests/govkit/render.test.mjs
+- Expected: passes with 0 failures and zero text-limit raises.
+
+Observed: 21/21 tests passed, 0 failed, 0 skipped; `node govkit/bin/text-limits.mjs --lower` reported 0 lowered, 0 removed, 0 over, and 0 missing.
+
+## Differs from the task
+no (all Task 13 edits were already present at base `dd1480be9` from commit `c0d248ec8`; verified without additional file edits)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
