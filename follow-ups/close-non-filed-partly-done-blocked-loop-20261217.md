@@ -30,5 +30,5 @@ none
 - seen-in: mechanical-gates-and-advance
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: loop-hygiene-and-lean-packets (the owner said: yes)
