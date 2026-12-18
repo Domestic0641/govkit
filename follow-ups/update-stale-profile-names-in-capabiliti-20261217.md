@@ -30,5 +30,5 @@ none
 - seen-in: normal-architect-ladder
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: loop-correctness-and-recovery (the owner said: yes)
