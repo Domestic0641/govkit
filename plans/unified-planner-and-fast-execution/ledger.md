@@ -1327,4 +1327,4 @@ none
 none
 
 ## Findings
-- [open] The project configuration still maps legacy planning.read_limit to readBudgetLines, outside this task's write scope. · evidence: govkit/bin/lib/config.mjs lines 80–88; effectiveReadBudget consumes readBudgetLines. · touches: delivery
+- [corrected] The project configuration still maps legacy planning.read_limit to readBudgetLines, outside this task's write scope. · evidence: govkit/bin/lib/config.mjs lines 80–88; effectiveReadBudget consumes readBudgetLines. · touches: tasks (the reviewer said delivery) · why: Added step 17.5 to remove legacy planning.read_limit mapping from govkit/bin/lib/config.mjs per owner's no-backwards-compatibility preference

@@ -458,7 +458,7 @@ Actions: none
 - 12.4 `govkit/rules/ratings.md`: apply exact `Kit text proof` replacement for warm-context `Where: here` judgment within the existing byte limit.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 limit raises.
 Where: a worker
-Profile: high.planner: final wording for kit rules within exact zero-headroom byte limits
+Profile: strong-executor: applies exact planner-authored Kit text proof wording for rules within exact zero-headroom byte limits
 
 ### 13. Update planning and execute cards within byte limits
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record; A session that plans reads little of the repository itself
@@ -472,7 +472,7 @@ Actions: none
 - 13.4 `tests/govkit/render.test.mjs`: update contract assertions for `planning` and `execute` card rendering without brittle cross-module prose pins.
 Proof: `node --test tests/govkit/render.test.mjs` passes with 0 failures and zero text-limit raises.
 Where: a worker
-Profile: high.planner: final wording for planning and execute cards within exact zero-headroom byte limits
+Profile: strong-executor: applies exact planner-authored Kit text proof wording for planning and execute cards within exact zero-headroom byte limits
 
 ### 14. Update review and completion cards within byte limits
 Realizes: The ratings decide which steps are done
@@ -486,7 +486,7 @@ Actions: none
 - 14.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 failures and 0 limit raises.
 Where: a worker
-Profile: high.planner: final wording for review and completion cards within exact zero-headroom byte limits
+Profile: strong-executor: applies exact planner-authored Kit text proof wording for review and completion cards within exact zero-headroom byte limits
 
 ### 15. Update kit-text record templates within byte limits
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record
@@ -500,7 +500,7 @@ Actions: none
 - 15.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
 Proof: `node --test tests/govkit/record.test.mjs` passes with 0 failures and zero text-limit raises.
 Where: a worker
-Profile: high.planner: final wording for kit record templates within exact zero-headroom byte limits
+Profile: strong-executor: applies exact planner-authored Kit text proof wording for record templates within exact zero-headroom byte limits
 
 ### 16. Update policy and user documentation with one maintained home per instruction
 Realizes: The ratings decide which steps are done; A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; Research is kept in one growing record; A session that plans reads little of the repository itself
@@ -514,11 +514,11 @@ Actions: none
 - 16.4 `govkit/docs/install-and-update.md`: update lines 157–161 to document `planning.read_budget_lines` (replacing 3-file / `read_limit: 5`).
 Proof: All four documents match implemented `gates.yaml`, `framework-core.mjs`, `research.mjs`, and `hand.mjs` with one home per instruction and no stale `localized` or 3-file cap claims.
 Where: a worker
-Profile: high.planner: final wording for policy and user documentation
+Profile: strong-executor: updates policy and user documentation against implemented code (verified by high.planner delivery review)
 
-### 17. Align remaining fast test fixtures with structured `Where: here` and retired `localized`
-Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small
-Write: `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`
+### 17. Align remaining fast test fixtures and remove legacy `planning.read_limit` mapping
+Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; A session that plans reads little of the repository itself
+Write: `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `govkit/bin/lib/config.mjs`
 Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
@@ -526,5 +526,6 @@ Actions: none
 - 17.2 `tests/govkit/loop-cli.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
 - 17.3 `tests/govkit/complete-times.test.mjs`: align simple-work fixture with all-low unprotected rule.
 - 17.4 `tests/govkit/delivery-results.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
-Proof: `node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs` passes with 0 failures.
+- 17.5 `govkit/bin/lib/config.mjs`: remove legacy `planning.read_limit` mapping so only `planning.read_budget_lines` is supported (settling finding 31.1).
+Proof: `node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit/models.test.mjs` passes with 0 failures.
 Where: a worker
