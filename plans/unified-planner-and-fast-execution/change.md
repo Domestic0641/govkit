@@ -179,6 +179,7 @@ Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=hig
 - `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table from `describeGates` · used by: `framework.mjs`
 - `govkit/bin/lib/framework.mjs`: pass live policy, project read-budget override, and descriptors into `framework-core.mjs` · used by: `govkit.mjs`
 - `govkit/bin/lib/plan.mjs`: parse/validate structured warm-context `Where: here: <boundary>`, invalidate stale anchors on reopened findings, and validate ultra-light `# Plan` minimum sections · used by: `action.mjs`, `advance.mjs`, `deliver.mjs`, `loop.mjs`, `hand.mjs`, `hand-core.mjs`
+- `govkit/bin/lib/ask-composer.mjs`: align `follows()` `planReview` projection with `isAllLowUnprotected` (all three ratings `low`, unprotected) · used by: `action-core.mjs`, `action.mjs`
 - `govkit/bin/lib/action-core.mjs`: align `nextUnit` and `followsOf` with `evaluateTaskExecution` and `isAllLowUnprotected` · used by: `action.mjs`
 - `govkit/bin/lib/advance.mjs`: use `gate-snapshot.mjs`, `isAllLowUnprotected`, unchanged Intent-hash approval binding, `evaluateTaskExecution`, and idempotent isolated Verification reviewer dispatch · used by: `govkit.mjs`
 - `govkit/bin/lib/complete.mjs`: use `gate-snapshot.mjs`, `isAllLowUnprotected`, and independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, current proof, HEAD equality) · used by: `govkit.mjs`
@@ -319,15 +320,16 @@ Actions: none
 Proof: `node --test tests/govkit/framework.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 3. Add structured warm-context `Where: here` and ultra-light `# Plan` validation in `plan.mjs` and `action-core.mjs`
+### 3. Add structured warm-context `Where: here` and ultra-light `# Plan` validation in `plan.mjs`, `ask-composer.mjs`, and `action-core.mjs`
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `tests/govkit/plan.test.mjs`
+Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/ask-composer.mjs`, `govkit/bin/lib/action-core.mjs`, `tests/govkit/plan.test.mjs`
 Read: `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/lib/plan.mjs`: add `parseWarmAnchor(whereText)` (requiring `Where: here: <boundary>` with non-empty boundary, rejecting bare `Where: here` or `<...>` placeholders) and include the parsed boundary in `assignmentOf` and task fingerprints; extend `checkPlan(plan, ctx = {})` with optional `ctx.gatesConfig`, `ctx.reopenedTasks`, and `ctx.freshWarmTasks` (backward-compatible when omitted by callers: when `ctx.reopenedTasks` includes a task not in `ctx.freshWarmTasks`, reject its stale anchor; when `ctx.gatesConfig` is provided, call `evaluateTaskExecution` / `isAllLowUnprotected`; allow valid `Where: here: <boundary>` on fast-path tasks and validate ultra-light `# Plan` minimum sections `# Intent` hash, `Executive summary`, `How each scenario is shown`, `Parts affected`, `Tasks`).
-- 3.2 `govkit/bin/lib/action-core.mjs`: extend `nextUnit(pendingTasks, ctx = {})` with optional `ctx` (`{ gatesConfig, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks }`) delegating to `evaluateTaskExecution` when `ctx.gatesConfig` is supplied and falling back cleanly when omitted (so existing `action.mjs` callers keep working until Task 8 wires `ctx`), and align `followsOf` with `isAllLowUnprotected`.
-- 3.3 `tests/govkit/plan.test.mjs`: test `parseWarmAnchor`, structured warm-context `Where: here`, stale/bare anchor rejection via `ctx.reopenedTasks`/`ctx.freshWarmTasks`, `nextUnit` with and without `ctx.gatesConfig`, ultra-light `# Plan` minimum sections, and mechanical floor rejection.
+- 3.1 `govkit/bin/lib/plan.mjs`: add `parseWarmAnchor(whereText)` (requiring `Where: here: <boundary>` with non-empty boundary, rejecting bare `Where: here` or `<...>` placeholders) and include the parsed boundary in `assignmentOf` and task fingerprints; extend `checkPlan(plan, ctx = {})` with optional `ctx.gatesConfig`, `ctx.reopenedTasks`, and `ctx.freshWarmTasks`; allow valid progressive `# Plan` (without `: <name>`) in `parseChangePlan`/`checkPlan` without reporting missing plan name; validate ultra-light `# Plan` minimum sections (`# Intent` hash, `Executive summary`, `How each scenario is shown`, `Parts affected`, `Tasks`) on all-low unprotected changes.
+- 3.2 `govkit/bin/lib/ask-composer.mjs`: align `follows()` so `planReview` requires all three ratings `low` and unprotected (`isAllLowUnprotected`) rather than the legacy `reach !== 'high'` simple predicate.
+- 3.3 `govkit/bin/lib/action-core.mjs`: extend `nextUnit(pendingTasks, ctx = {})` with optional `ctx` (`{ gatesConfig, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks }`) delegating to `evaluateTaskExecution` when `ctx.gatesConfig` is supplied and falling back cleanly when omitted, and align `followsOf` with `isAllLowUnprotected`.
+- 3.4 `tests/govkit/plan.test.mjs`: test `parseWarmAnchor`, structured warm-context `Where: here`, stale/bare anchor rejection, `nextUnit` with and without `ctx.gatesConfig`, `followsOf`/`follows` requiring `reach === 'low'` to skip plan review, complete ultra-light progressive `# Plan` passing `checkPlan` without error filtering, and mechanical floor rejection.
 Proof: `node --test tests/govkit/plan.test.mjs` passes with 0 failures.
 Where: a worker
 
