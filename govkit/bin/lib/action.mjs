@@ -40,7 +40,7 @@ import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateGates, workspaceDecision, isAllLowUnprotected} from './gates-core.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems, effectiveItemRecords} from './record-cmd.mjs';
-import {heldLine} from './level.mjs';
+import {heldLine, branchRatchetFloor, appendPhaseOneSeedEntries} from './level.mjs';
 import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
 import {confirmRows} from './complete-core.mjs';
 import {hashSections} from './section-hash.mjs';
@@ -647,6 +647,8 @@ export function checkRatingsHeld(repo, t, tail) {
     const m = /^Govkit-Level: (.*?) · set by the owner: \S/.exec(l);
     if (m) for (const w of m[1].toLowerCase().split(/[\s,]+/)) owned.add(w);
   }
+  const seededFloor = branchRatchetFloor(repo, t, trackedRel);
+  if (then.present) for (const f of FACTORS) if (RATINGS.indexOf(seededFloor[f]) > RATINGS.indexOf(then[f].rating)) then[f] = {rating: seededFloor[f], reason: ''};
   const bad = [], badModels = [];
   for (const [where, text] of [['the plan', planAtRef(repo, 'HEAD', t.name)], ['the plan in the worktree', planText(repo, t.name)]]) {
     if (text === null || text === undefined) continue;

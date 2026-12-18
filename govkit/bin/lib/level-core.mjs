@@ -58,13 +58,35 @@ export function ratingsRange(lines, text) {
   return i => end < 0 || i < end;
 }
 
+// Extract persisted Phase 1 seed ratings from plan-ledger entries (`route: phase1-seed`).
+export function phaseOneSeedFromLedger(ledgerEntries = []) {
+  const seed = {};
+  for (const e of ledgerEntries ?? []) {
+    if (hv(e, 'kind') !== 'owner-answer' || hv(e, 'action') !== 'level' || hv(e, 'route') !== 'phase1-seed') continue;
+    for (const f of FACTORS) {
+      const m = new RegExp(`^- ${f}:\\s*(low|middle|high)\\b`, 'mi').exec(e.body ?? '');
+      if (m) seed[f] = m[1].toLowerCase();
+    }
+  }
+  return seed;
+}
+
 // Compute the monotonic post-Gate-0 ratchet floor for each factor from branch commits and ledger entries (never trusting trailers alone).
-export function ratchetFloorFromHistory(commits = [], ledgerEntries = []) {
+export function ratchetFloorFromHistory(commits = [], ledgerEntries = [], seedFloor = null) {
   const ownerOverrides = (ledgerEntries ?? []).filter(e =>
     hv(e, 'kind') === 'owner-answer' && hv(e, 'action') === 'level' && hv(e, 'route') === 'owner-override'
     && hv(e, 'authority') && !/^(none|none needed|agent)\b/i.test(hv(e, 'authority').trim())
   ).map(e => ({authority: hv(e, 'authority').trim(), body: e.body ?? ''}));
   const floor = {};
+  const applySeed = src => {
+    if (!src) return;
+    for (const f of FACTORS) {
+      const raw = typeof src[f] === 'string' ? src[f] : src[f]?.rating;
+      if (RATINGS.includes(raw) && (!floor[f] || RATINGS.indexOf(raw) > RATINGS.indexOf(floor[f]))) floor[f] = raw;
+    }
+  };
+  applySeed(phaseOneSeedFromLedger(ledgerEntries));
+  applySeed(seedFloor);
   for (const c of commits) {
     for (const f of FACTORS) {
       const r = c.ratings?.[f]?.rating;

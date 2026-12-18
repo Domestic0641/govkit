@@ -147,3 +147,119 @@ Passed. Verified all 4 findings from entry 2 are addressed in `plans/plan-review
 
 ## Findings
 none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: 95dd285c2
+summary: Level-aware and post-review-approval plan-review freshness wired across action-core, plan-state, plan, action, and advance; 52/52 proof tests pass
+task: 1
+outcome: done
+worker: tasks-20261218181117 · openai-codex/gpt-6.1-terra
+
+## Done
+Implemented ordered review-level comparison (`review` < `challenge`, legacy absent level conservative) and post-review first Meaning approval handling in `govkit/bin/lib/action-core.mjs` and `govkit/bin/lib/plan-state.mjs`, added `re-check` rendering in `govkit/bin/lib/plan.mjs`, wired `checkIndependent` and `planApprovedRun` in `govkit/bin/lib/action.mjs`, wired Gate 3 freshness in `govkit/bin/lib/advance.mjs`, and added focused tests in `tests/govkit/plan-review-freshness.test.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit/plan-review-freshness.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit-slow/action-corrections.test.mjs
+- Expected: passes (0 failures).
+
+Observed: 52 passed, 0 failed, in 120 seconds.
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: 95dd285c2
+summary: Guarded isolated plan-review hand-overs and added the owner fresh-review flag.
+task: 2
+outcome: done
+worker: tasks-20261218181552 · openai-codex/gpt-6.1-terra
+
+## Done
+- Added the freshness guard, in-context guidance, one-line owner-words validation and fresh-review packet handling in govkit/bin/lib/hand.mjs.
+- Added value flag parsing and dispatch in govkit/bin/govkit.mjs; added regression tests in tests/govkit/hand-plan-review-guard.test.mjs.
+- Accepted small growth in hand.mjs because the existing hand and review-input boundaries own this decision and extracting them is outside this task.
+
+## Proof observed
+- Command: node --test tests/govkit/hand-plan-review-guard.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs
+- Expected: passes (0 failures).
+
+Observed 75 passed, 0 failed. Before code edits the new test file failed on the missing refusal and unknown CLI flag.
+
+## Differs from the task
+No. Invalid owner-words validation uses the existing oneLine boundary; no separate test was added for its established validation behavior.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: c8692bd99
+summary: Phase 1 ratings seed and meaning-stage lowering guard implemented across level-core, level, and action; all 105 proof tests pass
+task: 3
+outcome: done
+worker: planner (completed after tasks-20261218182423)
+
+## Done
+Added `phaseOneSeedFromLedger` and `seedFloor` support to `ratchetFloorFromHistory` in `govkit/bin/lib/level-core.mjs`, enforced Phase 1 start-record floor during `meaning` stage (both draft and pre-draft `setPhaseOneRatings`) and exported `branchRatchetFloor` and `appendPhaseOneSeedEntries` in `govkit/bin/lib/level.mjs`, unified `checkRatingsHeld` in `govkit/bin/lib/action.mjs` onto `branchRatchetFloor`, and verified focused tests in `tests/govkit/ratchet-phase1-seed.test.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs
+- Expected: passes (0 failures).
+
+Observed: 105 passed, 0 failed (`ratchet-phase1-seed.test.mjs` 3/3 passed; `advance.test.mjs`, `action-intent.test.mjs`, `open.test.mjs` 102/102 passed).
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
