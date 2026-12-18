@@ -563,3 +563,16 @@ Actions: none
 Proof: `node --test tests/govkit/framework.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: aligns framework-core Gate 5/6 descriptions, framework.test.mjs, and policy/user docs with live evaluator
+
+### 20. Fix 2-task in-context `where` propagation and trim `advance.test.mjs` below 30 s (findings 58.1, 58.2)
+Realizes: Tasks go to a fresh worker unless the work is small
+Write: `govkit/bin/lib/gate-snapshot.mjs`, `govkit/bin/lib/deliver-core.mjs`, `tests/govkit/advance.test.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`
+Verify: command
+Actions: none
+- 20.1 `govkit/bin/lib/gate-snapshot.mjs`: update lines 62–64 so when `taskList.length > 0 && taskList.length < 3` and every task has a valid `Where: here: <boundary>`, `where` is preserved (not cleared to `''` when `taskList.length === 2`), so 2-task in-context plans compute `executionMode: 'in-context'` and trigger Gate 6 isolated diff/risk escalation and `none` review eligibility accurately.
+- 20.2 `govkit/bin/lib/deliver-core.mjs`: apply the same 2-task in-context `where` preservation at lines 343–345.
+- 20.3 `tests/govkit/advance.test.mjs`: add a focused unit test verifying 2-task in-context plans trigger Gate 6 `isolated` escalation (on `risk: middle` or 51–150L/3–5F/4–12H) and `none` eligibility (on clean small low-risk edits), and trim redundant repo setup overhead so `node --test tests/govkit/advance.test.mjs` finishes cleanly under 25 s without weakening any assertions.
+Proof: `node --test tests/govkit/advance.test.mjs` passes with 0 failures in under 25 s.
+Where: a worker
+Profile: strong-executor: fixes 2-task in-context where propagation and trims advance.test.mjs below 30 s

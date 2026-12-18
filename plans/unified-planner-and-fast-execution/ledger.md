@@ -2971,5 +2971,25 @@ Verdict: findings.
 - **Scenarios:** Unchanged scenarios remain covered by the earlier review at `266c97d97` (entry 44) and the passing task/project proofs at `8774e2686`, except `Post-execution diff or risk escalates verification` for 2-task in-context plans, blocked by the finding above.
 
 ## Findings
-- [open] the test file `tests/govkit/advance.test.mjs` is changed and took 35.1 s in the run, over its 30 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
-- [open] 2-task in-context plans bypass Gate 6 isolated diff/risk escalation and lose `none` review eligibility because `gate-snapshot.mjs:64` and `deliver-core.mjs:343` set `where` to `''` whenever `taskList.length !== 1`, causing `evaluateGates` to compute `executionMode: 'worker'` instead of `'in-context'` and skip `ratchet.isolated` in `gates-core.mjs:386–388` (so 2-task `risk: middle` or 51–150L/3–5F/4–12H in-context edits get `same-context` instead of `isolated`, and clean small 2-task in-context edits get `same-context` instead of `none`) · evidence: `govkit/bin/lib/gate-snapshot.mjs:62–64`, `govkit/bin/lib/deliver-core.mjs:343–345`, `govkit/bin/lib/gates-core.mjs:260–268,385–389` · touches: delivery
+- [corrected] the test file `tests/govkit/advance.test.mjs` is changed and took 35.1 s in the run, over its 30 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: tasks (the reviewer said delivery) · why: Added Task 20 to trim tests/govkit/advance.test.mjs runtime below 30s without weakening any assertions
+- [corrected] 2-task in-context plans bypass Gate 6 isolated diff/risk escalation and lose `none` review eligibility because `gate-snapshot.mjs:64` and `deliver-core.mjs:343` set `where` to `''` whenever `taskList.length !== 1`, causing `evaluateGates` to compute `executionMode: 'worker'` instead of `'in-context'` and skip `ratchet.isolated` in `gates-core.mjs:386–388` (so 2-task `risk: middle` or 51–150L/3–5F/4–12H in-context edits get `same-context` instead of `isolated`, and clean small 2-task in-context edits get `same-context` instead of `none`) · evidence: `govkit/bin/lib/gate-snapshot.mjs:62–64`, `govkit/bin/lib/deliver-core.mjs:343–345`, `govkit/bin/lib/gates-core.mjs:260–268,385–389` · touches: tasks (the reviewer said delivery) · why: Added Task 20 to fix gate-snapshot.mjs:62-64 and deliver-core.mjs:343-345 so 2-task in-context plans preserve where and trigger Gate 6 isolated escalation / none eligibility
+
+---
+
+entry: 59
+kind: owner-answer
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: planning
+route: corrected
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: 1
+base: a7f7a4145
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 44
+- entry 58
