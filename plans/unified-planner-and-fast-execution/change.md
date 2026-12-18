@@ -361,19 +361,21 @@ Proof: `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/deliver
 Where: a worker
 Profile: strong-executor: finishes deliverCheck no-review evidence recording, repairTasks Gate 5 annotation, and 4 slow-lane regression tests
 
-### 6. Unify Gate 5 admission in `hand-core.mjs`, `hand.mjs`, and serial loop queueing/yield in `loop.mjs`
+### 6. Unify Gate 5 admission in `gates-core.mjs`, `hand-core.mjs`, `hand.mjs`, and serial loop queueing/yield in `loop.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`
+Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/loop.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/loop-integration.test.mjs`
 Verify: command
 Actions: none
-- 6.1 `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection in `tasksPacket` and `loopInputsOf` (lines 115/225) with unified `evaluateTaskExecution` admission requiring `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` directly (no backwards-compatibility fallback), admitting reopened/forced-worker tasks even when original `Where:` said `here` while yielding valid fresh warm `here` tasks.
-- 6.2 `govkit/bin/lib/hand.mjs`: update the `tasksPacket` and `loopInputsOf` call sites to pass `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }`.
-- 6.3 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` (passing trusted `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` into `loopInputsOf`) for serial worker loop queueing (preserving `execution` R7) and `Where: here` yield across initial and repair tasks.
-- 6.4 `tests/govkit/loop.test.mjs`: test both directions (`here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor), 3 pending dropping to 2, stale/bare anchors, and manual `tasksPacket` admission.
-- 6.5 `tests/govkit/loop-integration.test.mjs`: update loop integration fixture for structured `Where: here: <boundary>`.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` passes with 0 failures.
+- 6.1 `govkit/bin/lib/gates-core.mjs`: make `evaluateTaskExecution(task, config)` the single pure owner of Gate 5 admission — accept `{ where, verify, files, capabilityDeltas, ratings, pendingCount, taskCount, reopened, freshWarmAnchor, ... }`: `effectivePending >= loopMinTasks` (`3`) forces `loop`; else `verify !== 'command'`, protected surface, or `risk === 'high'` forces `worker`; else valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` allows `in-context`; else `worker` (remove legacy file-count cutoff from pre-execution Gate 5).
+- 6.2 `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection in `tasksPacket` and `loopInputsOf` with unified `evaluateTaskExecution` admission requiring `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` directly (no backwards-compatibility fallback), admitting reopened/forced-worker tasks even when original `Where:` said `here` while yielding valid fresh warm `here` tasks.
+- 6.3 `govkit/bin/lib/hand.mjs`: update the `tasksPacket` and `loopInputsOf` call sites to pass `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }`.
+- 6.4 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` (passing trusted `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` into `loopInputsOf`) for serial worker loop queueing (preserving `execution` R7) and `Where: here` yield across initial and repair tasks.
+- 6.5 `tests/govkit/gates-core.test.mjs`: test `evaluateTaskExecution` admission rules (`<3` vs `>=3` pending, protected, `risk=high`, non-command verify, valid/stale/bare warm anchor).
+- 6.6 `tests/govkit/loop.test.mjs`: test both directions (`here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor), 3 pending dropping to 2, stale/bare anchors, and manual `tasksPacket` admission.
+Proof: `node --test tests/govkit/gates-core.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: unifies Gate 5 admission across gates-core, hand-core, hand, and loop in one consistent pass
 
 ### 7. Implement isolated-worktree `in-session` place state, `removePlace` primary-checkout guard, and offline-repo tests
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
