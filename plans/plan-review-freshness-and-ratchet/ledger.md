@@ -263,3 +263,95 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: 37e93483e
+summary: Tasks 1 and 2 are complete and verified; Task 3 left appendPhaseOneSeedEntries uncalled in action.mjs so Phase 1 ratings are never persisted to the change branch ledger.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/plan-review-freshness.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 0 · 61.9 s
+    # Subtest: above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+    ok 52 - above-the-line vs below-the-line: intent, plan, revised, and completion asks enforce the boundary
+      ---
+      duration_ms: 6.009673
+      type: 'test'
+      ...
+    1..52
+    # tests 52
+    # suites 0
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 61802.623751
+- task 2 · `node --test tests/govkit/hand-plan-review-guard.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 60.4 s
+    # Subtest: fresh-review is parsed as a value by the CLI
+    ok 75 - fresh-review is parsed as a value by the CLI
+      ---
+      duration_ms: 166.187701
+      type: 'test'
+      ...
+    1..75
+    # tests 75
+    # suites 0
+    # pass 75
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 60308.457431
+- task 3 · `node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs` · exit 0 · 57.3 s
+    # Subtest: meaning stage refuses lowering the initial rating without owner words
+    ok 105 - meaning stage refuses lowering the initial rating without owner words
+      ---
+      duration_ms: 617.58347
+      type: 'test'
+      ...
+    1..105
+    # tests 105
+    # suites 0
+    # pass 105
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57290.745931
+
+## Mechanical check
+- Size: 12 files changed, +231 -40 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): none, task 2 (entry 5): No. Invalid owner-words validation uses the existing oneLine boundary; no separate test was added for its established validation behavior., task 3 (entry 6): none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 78.6 s
+    Time: 78.6 s in the run, against 90 s at growing; 776 tests
+    Test files over 30 s: none
+- Proof lines: task 1 73ad1dd47fe6; task 2 2d34dc4bf61b; task 3 81c6538552b6
+- Inputs: version 1 · project 9eb598fac18445cd60f9b8f79361cfd28602a0e455190498354a01e9acface76 · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 7e41bf91b7e5833ec865673dbbaea7815b8ad73ba466eaae08dbb0fd2c12d0a6 · proof 2 13baa6e5c9735ceda42ba01ad2b9196d70d1b87fa0512c4daef2db4efac6a117 · proof 3 4cc57fa71258d6cbb18babb74ceaa3bc412a6068f032cfb33c5fd0662e33eab2
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed
+- Checked on: code cec039b0f4af8f20af52e15c75cb00ae532b7731 · default branch cf07866460eb964ec8e81c1add89c2b440eed141 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## Checked
+- Commit `37e93483e` (diff `95dd285c2..37e93483e`), mechanical check and proof results, evidence entries 4–6, plan `plan-review-freshness-and-ratchet`, item `plan-review-freshness-and-ratchet`, and `capabilities/review.md` and `capabilities/proportion.md`.
+
+## Judgment
+Verdict: findings (cannot pass until Task 3 persists Phase 1 ratings to the ledger).
+- Scope, approvals, and actions: all 12 changed files stay within task write scopes; no actions needed a yes; no unplanned changes; project check passed (776 tests, 78.6 s against 90 s, no test file over 30 s).
+- Task 1 (level-aware and post-review-approval plan-review freshness) and Task 2 (refuse unnecessary isolated plan-review hand-overs with `--fresh-review`) meet their planned specs, standards, and scenarios (review R2 scenarios 7–9); unchanged review R2 scenarios 1–6 remain covered by the passing project check and task proofs (`reviewed-approval-form.test.mjs`, `action-corrections.test.mjs`, `hand-rereview.test.mjs`, `hand-packets.test.mjs`).
+- Task 3 (Phase 1 rating seed) is incomplete: `appendPhaseOneSeedEntries` is exported from `govkit/bin/lib/level.mjs` and imported in `govkit/bin/lib/action.mjs` (line 43), but is never called anywhere on the first change-branch commit (`plan written` / `plan approved`). As a result, Phase 1 ratings and `meaning`-stage `--owner` overrides are never persisted into `plans/plan-review-freshness-and-ratchet/ledger.md`, leaving proportion R2 scenario 9 ("Phase 1 ratings seed the monotonic ratchet") unproven after `.start.json` is removed. Unchanged proportion R2 scenarios 1–8 remain covered by the passing project check and task 3 proof (`advance.test.mjs`, `action-intent.test.mjs`, `open.test.mjs`).
+
+## Findings
+- [open] Task 3 never calls `appendPhaseOneSeedEntries` on the first change-branch commit (`plan written` / `plan approved`), so Phase 1 ratings and `meaning`-stage `--owner` overrides are never persisted to `plans/plan-review-freshness-and-ratchet/ledger.md` and no test verifies durable persistence across `.start.json` removal · evidence: `govkit/bin/lib/action.mjs:43` imports `appendPhaseOneSeedEntries` with zero call sites in `govkit/`, and `tests/govkit/ratchet-phase1-seed.test.mjs` only tests a hand-constructed `phase1-seed` ledger string · touches: delivery
