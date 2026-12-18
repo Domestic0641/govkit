@@ -1,0 +1,82 @@
+# Plan ledger: loop-hygiene-and-lean-packets
+phase1-ratings: risk=middle openness=middle reach=middle
+
+---
+
+entry: 1
+kind: approval
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: Yes
+base: 0215bc59c
+summary: Close terminal non-filed loop worker sessions (failed, retried, escalated, partly done, or blocked) and prior ended loop terminals automatically while keeping l
+approved: meaning
+checked: 2026-12-18T23:04:32.211Z
+recorded: 2026-12-18T23:06:13.464Z
+
+
+## Approved
+artifact: plans/loop-hygiene-and-lean-packets/change.md
+intent: sha256:a1bf002d6feb5f3d17c4854a44c59ada2f63444c539ac253b4d08ac438d8110e
+ratings: sha256:74b291943523eeaeb0b4131d23667202a1cf315dac2af47732157a8b7225af4f
+plan.meaning: sha256:ec1c96c703452951feaef1e1f2c811de40febb56f50808a57a27cf72dcf9f668
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+### How it will be built
+
+- Close terminal non-filed loop worker sessions (failed, retried, escalated, partly done, or blocked) and prior ended loop terminals automatically while keeping logs readable and preserving active/uncertain-worker and ordinary failed-hand safeguards, plus clear dead-loop idle hand fences on `loop stop` / `hand stop` (`clear-idle-loop-owned-hand-fence-when-lo-20261218`).
+- Run the execution loop as a detached background process by default instead of opening a blank terminal tab, streaming live per-task progress to a durable status log and persisting permission-prompt pause markers (`workercheck-waits-a-whole-wait-budget-pe-20261214`) readable via `govkit loop status` and `govkit status`.
+- Slim task-worker packets in code (`hand.mjs`, `hand-core.mjs`, `inputs.mjs`, `render.mjs`) to only the task, pinned terms, task-relevant rules/standards, and result contract—stripping planner-only rules, non-task routes, and irrelevant standards—while ensuring both ordinary and loop task workers receive `kit-text` requirements when a plan touches kit text (`give-task-workers-the-kit-text-requireme-20261212`).
+- Left out: `a-loop-record-is-only-as-safe-as-every-p-20261214` (already implemented on `main` via `store.exclusive` in `loop-core.mjs:48-100`), task immutability/recovery (`loop-correctness-and-recovery`), visual explorer UI, and verification hardening.
+
+### Simpler alternatives considered
+
+- Polling the loop state JSON alone for `govkit loop status`: simpler, but the atomic state file holds only the current snapshot, not chronological per-task progress, retries, or escalations.
+- Relying on `govkit/cards/worker.md` edits alone to slim packets: cannot filter plan-wide standards or per-unit routes/rules dynamically without code changes in `render.mjs` and `hand.mjs`.
+
+### Not included
+
+- `a-loop-record-is-only-as-safe-as-every-p-20261214`: already implemented on `main` (`loop-core.mjs:48-100`).
+- Task immutability, in-code stale proof refresh, grouped post-review remediation, 2-round counter resets, or Write-list recovery (`loop-correctness-and-recovery`).
+- Visual explorer UI, compact owner-ask stops, verification hardening, or `govkit/text-limits.txt` raises.
+
+### Risks and assumptions
+
+- Assumes: `loop-core.mjs:48-100` already enforces locked ended-record re-read on every save (checked: research report 1 verified `store.exclusive` and foreign-end adoption at `0215bc59c`).
+- Risk: Closing a loop worker whose turn is still running or whose state is unknown → guarded by terminal-only checks; active, timeout, unknown, and uncertain workers are never closed.
+- Risk: Slimming task-worker packets accidentally strips a rule or standard needed by a task worker (e.g. `kit-text` R4 or retry/correction context) → guarded by unit-specific filtering that preserves task steps, pinned terms, retry/correction context, result contract, and explicit `kit-text` delivery tests on both ordinary and loop paths.
+- Risk: Appending to the live status log fails or interferes with loop state locking → log writes are best-effort and isolated from `store.exclusive` state saves.
+
+Workers: 4 executor, 0 strong-executor
+
+### The ratings
+
+- Risk: middle: Changes loop session/terminal cleanup safeguards, detached loop execution, and task-worker packet composition (kit-text R4, execution R7)
+- Openness: middle: Clear outcomes with bounded implementation choices for detached loop status log, terminal/hand-fence cleanup, pause marker, and packet trimming
+- Reach: middle: Touches sessions, execution, and kit-text across loop, loop-core, loop-host, action, hand, hand-core, inputs, render, and hand-over docs
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+first approval
