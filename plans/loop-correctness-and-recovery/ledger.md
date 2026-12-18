@@ -929,7 +929,7 @@ none
 none
 
 ## Findings
-- [open] Follow-on coverage for remaining Task 12 sub-items (12.3 planner-side `refreshStaleProofs`/`resumePausedScopeMiss` wiring in `action.mjs`, 12.5 production `resumePausedScopeMiss` wiring in `loop start`/`loop run`, 12.7/12.9/12.10/12.11 new tests, and 12.8 asserting actual `Where: here` refusal at `hand-rereview.test.mjs:636-649`) was not added in this pass · evidence: diff of touched files and 206/206 passing pinned run · touches: delivery
+- [corrected] Follow-on coverage for remaining Task 12 sub-items (12.3 planner-side `refreshStaleProofs`/`resumePausedScopeMiss` wiring in `action.mjs`, 12.5 production `resumePausedScopeMiss` wiring in `loop start`/`loop run`, 12.7/12.9/12.10/12.11 new tests, and 12.8 asserting actual `Where: here` refusal at `hand-rereview.test.mjs:636-649`) was not added in this pass · evidence: diff of touched files and 206/206 passing pinned run · touches: delivery · why: Split the remaining 2 wiring calls (action.mjs refreshStaleProofs, loop.mjs resumePausedScopeMiss) and 4 test blocks into a focused Task 13 so the worker finishes them cleanly before delivery review
 
 ---
 
@@ -973,3 +973,23 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 21
+kind: owner-answer
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: planning
+route: corrected
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: 1
+base: 233a82a76
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 19
+- entry 20

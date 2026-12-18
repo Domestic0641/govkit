@@ -362,3 +362,19 @@ Actions: none
 Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs` — all pass
 Where: a worker
 Profile: strong-executor: grouped remediation of all 7 delivery-review findings (18.1–18.7) across loop, action, plan-state, and affected fast/slow tests
+
+### 13. Finish remaining Task 12 wiring (`refreshStaleProofs`, `resumePausedScopeMiss`) and regression tests
+Realizes: Worker tasks run through a serial, code-owned execution loop; A correction goes only as far back as it must
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/deliver.test.mjs`
+Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action-core.mjs`
+Verify: command
+Actions: none
+- 13.1 `govkit/bin/lib/action.mjs`: invoke `refreshStaleProofs` before `execute: delivered` / `evidence-stale` verification when planner-side `Where: here` edits touched shared files after loop exit (keeping `action.mjs` thin).
+- 13.2 `govkit/bin/lib/loop.mjs`: call `resumePausedScopeMiss` in production `loop start` / `loop run` when resuming a paused `write-scope-miss` run.
+- 13.3 `tests/govkit-slow/hand-rereview.test.mjs`: update lines 636–649 to assert actual `Where: here` refusal as the test title claims.
+- 13.4 `tests/govkit-slow/loop-hand.test.mjs`: add end-to-end production wiring tests for `settleThroughHand` -> `loopOutside`, `executionPolicy.file` -> `acceptedExtraFiles` -> `fileLoopEvidence` -> `authorizedPaths`, conservative `verifiedPaths` in `executionPolicy.proof`, and production `resumePausedScopeMiss`.
+- 13.5 `tests/govkit-slow/action-corrections.test.mjs`: add tests proving `delivery corrected` rejects mutations to `# Intent`, protected `plan.meaning`, and `## Execution exceptions` even when `## Tasks` is append-only.
+- 13.6 `tests/govkit-slow/deliver.test.mjs`: add test proving `action.mjs` invokes `refreshStaleProofs` after planner-side `Where: here` edits.
+Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` — all pass
+Where: a worker
+Profile: strong-executor: focused completion of remaining 2 production wiring calls and 4 slow-lane regression test blocks
