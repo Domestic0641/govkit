@@ -1547,3 +1547,120 @@ Passed. Adding `govkit/start-limits.txt` to `Parts affected` and Tasks 13–15 `
 
 ## Findings
 none
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: a58f59a83
+summary: task 4: Extract gate-snapshot.mjs and wire unified Gate 5/6/7 and isolated Verification dispatch into advance.mjs and complete.mjs
+task: 4
+outcome: done
+worker: tasks-20261218130510 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/gate-snapshot.mjs` (`collectGateSnapshot`) extracts shared git diff lines, `countDiffHunks`, changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), and `usedWarmAnchor` for `advance`, `deliver`, and `complete`.
+- Verified `govkit/bin/lib/advance.mjs` consumes `gate-snapshot.mjs`, passes `readDefaultConfig(repo)` (`projectConfig`) into `evaluateGates`, uses committed `# Plan` baseline + `deliver-check` evidence + unchanged `# Intent`-hash Gate 4 binding, routes Gate 5 via `evaluateTaskExecution`, and dispatches isolated `delivery-review` idempotently when Gate 6 escalates.
+- Verified `govkit/bin/lib/complete.mjs` consumes `gate-snapshot.mjs` and enforces `isAllLowUnprotected` and all Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- Verified `tests/govkit/advance.test.mjs` covers the no-review path end-to-end, Gate 5 dispatch, idempotent isolated delivery-review dispatch, and Gate 7 vetoes, and passes all 10 tests.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 38
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: a58f59a83
+summary: Verified workspaceDecision, lazy workspace creation, ownership refusal, automatic review dispatch, and slow hand tests already in place and passing
+task: 9
+outcome: done
+worker: tasks-20261218130643 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/hand.mjs`: `handPlannerFor` applies `workspaceDecision`, `handRun` lazily creates the Paseo workspace for non-primary-research hands outside `intent`, `refuseWhilePlanner` / `plannerHolds` preserve explicit `--unit planning` write refusal, and `ensureWorkspace` preserves host-without-workspaces fallbacks.
+- Verified `govkit/bin/lib/action.mjs`: `startReviewer` defines `kitRoot` from `ctx` and passes `kitRoot: ctx.kitRoot` to `needsFresh` for automatic `delivery-review` dispatch.
+- Verified `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, and `tests/govkit-slow/hand-rereview.test.mjs` already cover `gatesConfig` in pure packet tests, lazy workspace creation, `--unit planning` write refusal (`planner-holds`), Phase 1 research in primary checkout, non-archival of shared primary workspaces on terminal routes, and repair task routing / isolated re-review dispatch under unified Gate 5/6; all 86 tests pass with 0 failures.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+- no (all items 9.1–9.5 were already implemented on base commit a58f59a83; no worktree edits were required)
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: a58f59a83
+summary: Verified planning and execute card updates, lowered text-limits with zero raises, and passing render.test.mjs (21/21).
+task: 13
+outcome: done
+worker: tasks-20261218130915 · gemini-4-hydrogen
+
+## Done
+- `govkit/cards/planning.md`: verified `conduct-research` (`govkit research <name> "<q>" --where "<paths>"`) and `advance-plan` (ultra-light `# Plan` on all-low unprotected work) steps are in place at 7818 bytes (down from 7841 bytes on `main`).
+- `govkit/cards/execute.md`: verified `hand-tasks` (`Run Execution identically for initial and repair tasks: run loop/worker when forced, or fresh warm Where: here.`) is in place at 1730 bytes (down from 1853 bytes on `main`).
+- `govkit/text-limits.txt`: verified via `node govkit/bin/text-limits.mjs --check` (exit 0) that all limits match current sizes with zero raises.
+- `tests/govkit/render.test.mjs`: verified contract assertions for `planning` and `execute` card rendering pass without brittle prose pins.
+
+## Proof observed
+- Command: node --test tests/govkit/render.test.mjs
+- Expected: passes with 0 failures and zero text-limit raises.
+- Observed: `node --test tests/govkit/render.test.mjs` passed 21/21 tests (0 failures); `node govkit/bin/text-limits.mjs --check` exited 0 with all limits matching current byte sizes and zero raises vs `main`.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
