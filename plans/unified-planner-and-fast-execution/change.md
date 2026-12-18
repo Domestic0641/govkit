@@ -353,7 +353,7 @@ Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `tests/g
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gate-snapshot.mjs`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/deliver.mjs`: consume `gate-snapshot.mjs`, record actual `deliver-check` evidence even when Gate 6 has no reviewer, and route reopened `repairTasks` through `evaluateTaskExecution` (invalidating stale initial-plan warm anchors).
+- 5.1 `govkit/bin/lib/deliver.mjs`: consume `gate-snapshot.mjs` for diff lines/hunks/files/authorship/warm-anchor; in `deliverCheck` unconditionally record/publish actual check evidence even when Gate 6 `reviewerMode === 'none'` (the no-review route itself is already handled in `advance.mjs`); in `repairTasks`/repair selection annotate reopened tasks with `evaluateTaskExecution` and mark initial-plan warm anchors stale unless refreshed after the finding (dispatch itself stays in `advance.mjs`/`loop.mjs`/`action.mjs`).
 - 5.2 `govkit/bin/lib/deliver-core.mjs`: remove early `same-context` return in `freshDecision` so post-hoc Gate 6 escalation always runs.
 - 5.3 `tests/govkit-slow/deliver.test.mjs`: test post-hoc diff hunk and warm-anchor escalation and no-review `deliver-check` evidence recording.
 - 5.4 `tests/govkit-slow/delivery-gates.test.mjs`: test Gate 6 escalation without `freshDecision` bypass and missing/stale proof refusal.
