@@ -1521,3 +1521,29 @@ Workers: 0 executor, 13 strong-executor
 Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included, Execution exceptions.
 ## What changed
 - Added `govkit/start-limits.txt` to `Parts affected` and Tasks 13–15 `Write:` because `node govkit/bin/text-limits.mjs --lower` updates both `govkit/text-limits.txt` and `govkit/start-limits.txt`.
+
+---
+
+entry: 36
+kind: plan-review
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 743347107
+summary: Re-check passed: govkit/start-limits.txt added to Parts affected and Tasks 13-15
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 743347107: plans/unified-planner-and-fast-execution/change.md (`Parts affected` and Tasks 13–15), plans/unified-planner-and-fast-execution/ledger.md (owner approval "Yes").
+
+## Judgment
+Passed. Adding `govkit/start-limits.txt` to `Parts affected` and Tasks 13–15 `Write:` accurately reflects `node govkit/bin/text-limits.mjs --lower` updating both limit files with zero raises.
+
+## Findings
+none
