@@ -913,6 +913,19 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null, pauseRevie
   return {output: out.join('\n') + '\n', filed: true, closed: closed.closed};
 }
 
+// Close only loop-owned hands whose own record proves the worker settled. Keep the
+// hand and its logs in place; a refused close can be retried on recovery.
+export function closeLoopTerminal(ctx, {id} = {}) {
+  let found;
+  try { found = locateHand(ctx, id); } catch { return {closed: false}; }
+  return withHandLock(found.folder, () => {
+    const h = readJson(found.file);
+    if (!isLoopHand(h) || h.filed || !['returned', 'failed'].includes(h.state) ||
+        !['idle', 'failed'].includes(h.workerState)) return {closed: false};
+    return closeWorker({style: 'worker', launcher: ctx.launcher, file: found.file, h});
+  });
+}
+
 // The one thin close adapter: it runs closeSession once when the pure decision asks, and writes `closed: true` on success through `save`. A file or
 // hand record supplies its id, ref and closed flag; a file is rewritten by default. It never throws or fails a filing: {state, ok, closed, did, pid, line}.
 export function closeWorker({style = 'worker', launcher = null, file = null, h = null, id = null, unit = null, closed = false, ref = null, save = null} = {}) {

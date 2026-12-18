@@ -110,3 +110,42 @@ Needs task revision, not a different owner outcome. The middle ratings are defen
 - [corrected] Split the first three worker assignments by independently provable outcome, or justify why each fits a cold executor. · evidence: cleanup spans 8 steps/8 files, detached execution 9/9, and packet composition 8/8; each crosses multiple seams and both readiness prompts, with no packet/context estimate or dependency rationale beyond “bounded.” · touches: tasks · why: Split the first three large tasks into six focused, independently provable tasks (Tasks 1-6), each 4-5 files and 4-5 steps
 - [corrected] Tie packet slimming to the minimal single-task packet and kit-text delivery requirements and prove retained content on both dispatch paths. · evidence: the packet task's Realizes line names only session cleanup and loop wakes; its two assembled-packet checks emphasize size and kit-text inclusion, which still pass if retry context or pinned authority is lost. · touches: tasks · why: Tasks 5 and 6 tie packet slimming to execution R7 and kit-text R4 and explicitly test retention of task steps, pinned terms, retry/correction context, and result contract on both paths
 - [corrected] Assign operator wording to a reasoned difficulty-tier profile and verify it against the implemented commands. · evidence: the docs task assigns final wording to executor; the text-limits proof cannot distinguish accurate status/cleanup instructions from inaccurate ones of equal length. · touches: tasks · why: Assigned Task 7 (hand-over.md operator wording) to low.planner and added command/output alignment verification against govkit.mjs and hand.mjs
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: f27f54a4f
+summary: Close settled non-filed loop workers and retry closure during recovery.
+task: 1
+outcome: done
+worker: tasks-20261218231510 · openai-codex/gpt-6.1-terra
+
+## Done
+- Added terminal-only loop hand closure in govkit/bin/lib/hand.mjs and wired it through govkit/bin/lib/loop.mjs and govkit/bin/lib/loop-core.mjs, including recovery and non-filed failure paths.
+- Added loop and hand tests in tests/govkit/loop.test.mjs and tests/govkit-slow/loop-hand.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes with all new assertions green.
+
+Passed: 81 tests, 0 failures. The edits and tests existed on handover; a red run against the old code was not observed in this attempt.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] Test-first red evidence was not observed in this attempt; the tests were already present on handover.

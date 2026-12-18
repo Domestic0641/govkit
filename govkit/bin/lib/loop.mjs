@@ -13,7 +13,7 @@ import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {admitTaskExecution} from './hand-core.mjs';
-import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand} from './hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeWorker, closeLoopTerminal, isLoopHand} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, repairTasks, draftEvidence, refreshStaleProofs} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
@@ -146,6 +146,7 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     // The launcher is kept here for the one thing recovery must reach outside the run: closing a filed pass's worker session through the same path the
     // filing uses. It starts nothing by itself.
     launcher: l,
+    closeTerminal: (loop, hand) => closeLoopTerminal(ctx, {id: hand}),
     tasks,
     authorized,
     profileFor: rec => rec?.profile ?? null,

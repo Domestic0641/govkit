@@ -12,7 +12,7 @@ import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorized
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand-core.mjs';
 import {pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
-import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeLoopTerminal} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
@@ -766,3 +766,24 @@ test('task 15: executionPolicy.proof strictly parses single-file node --test com
     }
   });
 });
+
+
+test('terminal loop close retries a refusal, keeps logs and does not close an ordinary failed hand', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l, calls, set} = fake({archive: {code: 1, err: 'refused'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
+  const dir = join(wt, '.govkit', 'hand', r.id), log = join(dir, 'kept.log');
+  writeFileSync(log, 'worker log remains readable');
+  writeFileSync(join(dir, 'result.md'), doneResult(wt, r.id, 'TERMINAL'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, false);
+  set({archive: {out: {}}});
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, true);
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, true);
+  assert.equal(readFileSync(log, 'utf8'), 'worker log remains readable');
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 2);
+  const path = join(dir, 'hand.json'), h = JSON.parse(readFileSync(path, 'utf8'));
+  writeFileSync(path, JSON.stringify({...h, owner: 'ordinary', state: 'failed', closed: false}));
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, false);
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 2);
+}));

@@ -1308,3 +1308,36 @@ test('refreshCompletedProofs runs before marking loop finished and stops cleanly
   assert.equal(failCalls, 1);
   assert.equal(failLoop.state.state, 'blocked', 'must stop cleanly instead of finishing');
 });
+
+
+test('non-filed terminal outcomes close, while waiting, timeout and unknown do not', () => {
+  for (const [got, proof, file, expected] of [
+    [returned(1), failedProof('failure'), null, true],
+    [returned(1, {outcome: 'blocked'}), null, null, true],
+    [returned(1, {outcome: 'partly done'}), null, null, true],
+    [{state: 'returned', text: 'bad'}, null, null, true],
+    [returned(1), null, () => ({ok: false}), true],
+    [{state: 'timeout'}, null, null, false],
+    [{state: 'unknown'}, null, null, false],
+    [{state: 'waiting'}, null, null, false],
+  ]) {
+    const closed = [], {p} = policyOf({tasks: [1], retries: 0, escalate: false, proof: proof ? () => proof : null, file});
+    const {host} = hostOf({result: results({'1:1': got})});
+    const loop = make({policy: {...p, closeTerminal: (l, hand) => closed.push(hand)}, host});
+    runLoop(loop, {maxSteps: 3});
+    assert.equal(closed.includes('hand-1-1'), expected, JSON.stringify(got));
+  }
+});
+
+test('recovery retries terminal close without closing a worker still out or unknown', () => {
+  const closed = [], store = memoryStore();
+  const saved = emptyLoop({plan: 'demo', run: 'r1', tasks: [{n: 1, write: ['f1.txt']}], now: 1000});
+  saved.started = true; saved.state = 'running'; store.save(saved);
+  const {host} = hostOf(), {p} = policyOf({tasks: [1]});
+  const loop = engine({plan: 'demo', run: 'r1', policy: {...p, closeTerminal: (l, id) => closed.push(id)}, host, store, clock: () => 2000});
+  const hand = state => ({id: 'h1', owner: 'loop', state, loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
+  recover(loop, [hand('running'), hand('unknown')]);
+  assert.deepEqual(closed, []);
+  recover(loop, [hand('failed')]);
+  assert.deepEqual(closed, ['h1']);
+});
