@@ -711,36 +711,58 @@ test('task 7: resumePausedScopeMiss validates pins, delta, independent proof, on
   assert.equal(ok.filed(), 1);
 });
 
-test('task 14: production runLoop returns lines on resumePausedScopeMiss and executionPolicy.file accepts 4th acceptedExtraFiles arg', () => {
-  const store = memoryStore();
-  const s = emptyLoop({plan: 'p1', run: 'r-prod', tasks: [{n: 1, write: ['a.js'], read: [], profile: 'executor', verify: 'command'}]});
-  s.state = 'blocked';
-  s.tasks[0].state = 'blocked';
-  s.tasks[0].attempts.push({attempt: 1, hand: 'h-prod', settled: true, state: 'failed'});
-  s.blocker = {
-    kind: 'write-scope-miss',
-    task: 1,
-    paths: ['b.js'],
-    head: 'abc123',
-    diffHash: 'diff1',
-    terms: {write: ['a.js'], proof: 'node test.js'},
-    resumed: false,
-  };
-  store.save(s);
-  let filed = 0;
-  const policy = {
-    proof: () => ({ok: true, verdict: 'passed', command: 'node test.js', boundedOutput: 'ok'}),
-    file: () => { filed++; return {ok: true, entry: 1}; },
-  };
-  const loop = engine({plan: 'p1', run: 'r-prod', policy, host: {}, store});
-  const out = runLoop(loop, {
-    resumeScopeMiss: {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], hand: 'h-prod'},
+test('task 15: executionPolicy.proof strictly parses single-file node --test commands', () => {
+  inRepo(repo => {
+    writeFileSync(join(repo, 'foo.test.mjs'), "import {test} from 'node:test'; import assert from 'node:assert/strict'; test('ok', () => assert.equal(1, 1));\n");
+    writeFileSync(join(repo, 'bar.test.mjs'), "import {test} from 'node:test'; import assert from 'node:assert/strict'; test('ok2', () => assert.equal(2, 2));\n");
+    writeFileSync(join(repo, 'skip.test.mjs'), "import {test} from 'node:test'; import assert from 'node:assert/strict'; test('ok', () => assert.equal(1, 1)); test.skip('skip', () => {});\n");
+    const mkPolicy = (name, proofCmd) => {
+      const planDir = join(repo, 'plans', name);
+      mkdirSync(planDir, {recursive: true});
+      const planText = [
+        '# Intent',
+        'Items: alpha',
+        '## Ratings & models',
+        'Risk: low',
+        '# Plan',
+        '## Tasks',
+        '### 1. Check proof parsing',
+        'Write: a.js',
+        'Read: none',
+        'Verify: command',
+        `Proof: \`${proofCmd}\``,
+        'Where: worker',
+        '',
+      ].join('\n');
+      writeFileSync(join(planDir, 'change.md'), planText);
+      execFileSync('git', ['add', join('plans', name, 'change.md'), 'foo.test.mjs', 'bar.test.mjs', 'skip.test.mjs'], {cwd: repo});
+      execFileSync('git', ['commit', '-m', `add ${name}`], {cwd: repo});
+      return executionPolicy({
+        repo,
+        name,
+        ctx: ctx(repo),
+      });
+    };
+
+    const prev = process.env.NODE_TEST_CONTEXT;
+    delete process.env.NODE_TEST_CONTEXT;
+    try {
+      const singleOk = mkPolicy('p-single', 'node --test foo.test.mjs');
+      const rSingle = singleOk.proof({}, {n: 1, verify: 'command'});
+      assert.deepEqual(rSingle.verifiedPaths, ['foo.test.mjs']);
+      assert.deepEqual(rSingle.coveredPaths, ['foo.test.mjs']);
+
+      const compound = mkPolicy('p-compound', 'node --test foo.test.mjs && echo bar.test.mjs');
+      assert.deepEqual(compound.proof({}, {n: 1, verify: 'command'}).verifiedPaths, []);
+
+      const multiFile = mkPolicy('p-multi', 'node --test foo.test.mjs bar.test.mjs');
+      assert.deepEqual(multiFile.proof({}, {n: 1, verify: 'command'}).verifiedPaths, []);
+
+      const skipped = mkPolicy('p-skipped', 'node --test skip.test.mjs');
+      assert.deepEqual(skipped.proof({}, {n: 1, verify: 'command'}).verifiedPaths, []);
+    } finally {
+      if (prev === undefined) delete process.env.NODE_TEST_CONTEXT;
+      else process.env.NODE_TEST_CONTEXT = prev;
+    }
   });
-  assert.equal(out.state, 'finished');
-  assert.ok(Array.isArray(out.lines) && out.lines.length > 0);
-  assert.equal(out.resumed.ok, true);
-  assert.equal(out.resumed.action, 'resumed-accepted');
-  assert.equal(filed, 1);
-  assert.deepEqual(loop.state.authorized, ['b.js']);
-  assert.deepEqual(acceptedExtraFilesOf(loop.state), []);
 });

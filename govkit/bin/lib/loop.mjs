@@ -162,13 +162,28 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
         return touched && existsSync(join(repo, 'govkit', 'bin', 'text-limits.mjs')) ? worktreeProof(repo, {name, proof: {command: 'node govkit/bin/text-limits.mjs --check', expected: ''}, limit, clock}) : {ok: true, verdict: 'structural', boundedOutput: '', command: null};
       }
       const res = worktreeProof(repo, {name, proof: task.proof, assignment: a, verify, limit, clock});
-      if (res?.ok && !res.verifiedPaths && /\bnode\s+--test\b/.test(command)) {
+      if (res?.ok && !res.verifiedPaths) {
         const out = String(res.boundedOutput ?? '');
-        const files = command.split(/\s+/).filter(tok => /\.test\.[cm]?js$/.test(tok));
-        const hasSkipped = /\b(?:skipped|todo)\s+[1-9]\d*/i.test(out) || /^# skipped [1-9]\d*/m.test(out);
-        const passMatch = out.match(/^# pass (\d+)/m) || out.match(/\bpass\s+(\d+)/i);
-        const passedCount = passMatch ? Number(passMatch[1]) : 0;
-        if (files.length && passedCount > 0 && !hasSkipped) return {...res, verifiedPaths: files, coveredPaths: files};
+        let files = [];
+        if (command && !/&&|\|\||[;|`<>]|\$\(|[\r\n]/.test(command)) {
+          const tokens = command.split(/\s+/);
+          if (tokens[0] === 'node' && tokens[1] === '--test') {
+            const positional = [];
+            let valid = true;
+            for (const tok of tokens.slice(2)) {
+              if (tok.startsWith('--')) continue;
+              if (/\.test\.[cm]?js$/.test(tok)) positional.push(tok);
+              else { valid = false; break; }
+            }
+            if (valid && positional.length === 1) {
+              const passMatch = out.match(/^# pass (\d+)/m) || out.match(/\bpass\s+(\d+)/i);
+              const passedCount = passMatch ? Number(passMatch[1]) : 0;
+              const hasBad = /\b(?:fail|skipped|cancelled|todo)\s+[1-9]\d*/i.test(out) || /^# (?:fail|skipped|cancelled|todo) [1-9]\d*/m.test(out);
+              if (passedCount > 0 && !hasBad) files = positional;
+            }
+          }
+        }
+        return {...res, verifiedPaths: files, coveredPaths: files};
       }
       return res;
     },

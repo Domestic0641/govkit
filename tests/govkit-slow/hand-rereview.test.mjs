@@ -564,10 +564,11 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
     '- Where: worker',
     '',
     '### 3. In-context remediation',
-    '- Write: c.txt',
-    '- Read: none',
-    '- Proof: `echo here`',
-    'Where: here',
+    'Write: c.txt',
+    'Read: none',
+    'Verify: command',
+    'Proof: `echo here`',
+    'Where: here: c.txt',
     '',
   ].join('\n');
   const plan = parsePlan(planText);
@@ -634,7 +635,7 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
   assert.match(lp.inputs[0].body, /Second issue/);
   assert.doesNotMatch(lp.inputs[0].body, /Unrelated issue/);
 
-  const pkt3 = tasksPacket({
+  assert.throws(() => tasksPacket({
     text: planText,
     plan,
     tasks: [3],
@@ -645,9 +646,20 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
     gatesConfig,
     pendingCount: 1,
     reopenedTasks: [],
-    freshWarmTasks: [],
-  }, {sha1});
-  assert.deepEqual(pkt3.numbers, [3]);
-  assert.equal(plan.tasks.find(t => t.n === 3).where, 'here');
+    freshWarmTasks: [3],
+  }, {sha1}), /planner-only/);
+  assert.equal(plan.tasks.find(t => t.n === 3).where, 'here: c.txt');
+  assert.throws(() => loopInputsOf({
+    text: planText,
+    plan,
+    loop: {run: 'r1', task: 3, attempt: 1, profile: 'executor', failure: null, diff: null},
+    commit: 'abc1234',
+    ledgerText,
+    pinned,
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [],
+    freshWarmTasks: [3],
+  }, {sha1}), /planner-only/);
   });
 });

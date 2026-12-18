@@ -23,7 +23,7 @@ import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryRevie
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
-import {nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, withoutRouteLines, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
+import {appendOnlyDiff, nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, withoutRouteLines, changedDraftKeys, routeCheckGate} from '../../govkit/bin/lib/action-core.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {PLAN} from '../govkit/fixtures.mjs';
 import {plan, take, records, findingsOnDelivery, started} from '../govkit/action-shared.mjs';
@@ -1049,8 +1049,8 @@ test('execution rounds reset on passing task evidence and phase advance', () => 
   assert.deepEqual(roundsSince(ledger(entryText(1, 'plan-review', 'findings'), ev(2, '1', 'blocked', 'blocked'), ev(3, '1', 'pending', 'done'), entryText(4, 'delivery-review', 'findings'), entryText(5, 'plan-review', 'findings'))), {count: 2, entries: [1, 5]});
 });
 
-test('delivery corrected guard: checkReviewedPlan and verifyApprovalHashes reject mutations to Intent, protected plan.meaning, and Execution exceptions even with append-only Tasks', () => {
-  const base = '# Intent\n\nItems: alpha\n\n## Ratings & models\nRisk: low\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Execution exceptions\nnone\n\n## Tasks\n\n### Task 1. Do it\n';
+test('delivery corrected guard: appendOnlyDiff and verifyApprovalHashes reject mutations to Intent, protected plan.meaning, and Execution exceptions even with append-only Tasks', () => {
+  const base = '# Intent\n\nItems: alpha\n\n## Ratings & models\nRisk: low\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Execution exceptions\nnone\n\n## Tasks\n\n### 1. Do it\n';
   const h = hashSections(base);
   const approval = [
     'entry: 1',
@@ -1064,9 +1064,22 @@ test('delivery corrected guard: checkReviewedPlan and verifyApprovalHashes rejec
     `plan.tasks: ${h.plan.tasks}`,
     '',
   ].join('\n');
-  const appended = base + '\n### Task 2. Remediation\n';
+  const appended = base + '\n### 2. Remediation\n';
+  const intentMut = appended.replace('Items: alpha', 'Items: alpha, beta');
+  const meaningMut = appended.replace('Keep notes.', 'Change scope.');
+  const excMut = appended.replace('## Execution exceptions\nnone', '## Execution exceptions\n- waive check');
+
+  assert.equal(appendOnlyDiff(base, appended).ok, true);
+  assert.deepEqual(appendOnlyDiff(base, appended).appended, [2]);
+  assert.equal(appendOnlyDiff(base, intentMut).ok, false);
+  assert.match(appendOnlyDiff(base, intentMut).reason, /# Intent/);
+  assert.equal(appendOnlyDiff(base, meaningMut).ok, false);
+  assert.match(appendOnlyDiff(base, meaningMut).reason, /meaning/);
+  assert.equal(appendOnlyDiff(base, excMut).ok, false);
+  assert.match(appendOnlyDiff(base, excMut).reason, /Execution exceptions/);
+
   assert.deepEqual(verifyApprovalHashes(approval, appended, base).changed, ['plan.tasks']);
-  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('Items: alpha', 'Items: alpha, beta'), base).changed, ['intent', 'plan.tasks']);
-  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('Keep notes.', 'Change scope.'), base).changed, ['plan.meaning', 'plan.tasks']);
-  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('## Execution exceptions\nnone', '## Execution exceptions\n- waive check'), base).changed, ['plan.exceptions', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, intentMut, base).changed, ['intent', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, meaningMut, base).changed, ['plan.meaning', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, excMut, base).changed, ['plan.exceptions', 'plan.tasks']);
 });
