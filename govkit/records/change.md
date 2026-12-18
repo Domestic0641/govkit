@@ -84,7 +84,7 @@ Models: <resolved slots for this path>
 | <item id> | <requirement> | <scenario> | <what the owner sees> | <owner or proof> |
 
 ## Execution exceptions
-> Optional. Worker mix, exceptional model/effort, task scope, reason, retry bounds, changed exposure; or `- none`.
+> Optional. Worker mix, model/effort exception, scope, reason, retry bounds; or `- none`.
 - none
 
 ## Actions that need a yes
@@ -143,7 +143,7 @@ Models: <resolved slots for this path>
 > Verify: `command`, `structural`, or `observation`.
 > Actions: approved actions or `none`.
 > Proof: one named test or short check (<2m, never a suite) and expected result.
-> Where: `a worker`, or `here: <reason>`.
+> Where: `a worker`, or `here: <spots & transform>`.
 > Profile: slot: reason (default executor; strong-executor or low.planner..high.reviewer).
 Realizes: <requirement names, separated by semicolons>
 Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>

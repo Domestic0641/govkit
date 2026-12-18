@@ -154,11 +154,12 @@ project's check".
 ## How much a planning session reads itself
 
 A session that takes in a request or plans a change hands fact-finding to a
-research worker. Before it does, it reads by itself at most three files. A
-project sets another number in its `govkit.yaml`:
+research worker when planned reading exceeds the inline read budget (default
+400 lines in `govkit/config/gates.yaml`). A project sets another line budget in
+its `govkit.yaml`:
 
     planning:
-      read_limit: 5
+      read_budget_lines: 400
 
 The number is a whole number, 0 or more; 0 means every fact goes to
 research. `govkit start planning` prints the number in its Profile section,

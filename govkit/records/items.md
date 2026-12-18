@@ -24,7 +24,7 @@
 > "none", or `- <id>: <reason>` for each item that must be delivered first.
 
 ## Priority
-> Optional. Owner priority or ordering note for Gate 0.
+> Optional. Owner priority or order note for `Intent`.
 
 ## Capability: <name>
 > One section per touched capability; omit unused groups below. If no

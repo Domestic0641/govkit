@@ -1664,3 +1664,173 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: cb0eb58f2
+summary: Updated purpose lines in plan-review, delivery-review, and completion cards and lowered text-limits.txt with zero raises.
+task: 14
+outcome: done
+worker: tasks-20261218131144 · gemini-4-hydrogen
+
+## Done
+- Updated purpose text in `govkit/cards/plan-review.md` (`Plan Review` (Gate 3), 2744 bytes, down from 2770).
+- Updated purpose text in `govkit/cards/delivery-review.md` (`Verification` (Gate 6), 2735 bytes, down from 2738).
+- Updated purpose text in `govkit/cards/completion.md` (`Completion` (Gate 7), 1886 bytes, down from 1892).
+- Ran `node govkit/bin/text-limits.mjs --lower`, lowering 11 limits in `govkit/text-limits.txt` with 0 raises and 0 removals.
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs
+- Expected: passes with 0 failures and 0 limit raises.
+- Observed: Command exited with code 0; all 48 entries matched their lowered byte limits with 0 failures and 0 raises.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 41
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: cb0eb58f2
+summary: Updated kit-text record templates and lowered text-limits with zero raises
+task: 15
+outcome: done
+worker: tasks-20261218131211 · gemini-4-hydrogen
+
+## Done
+- `govkit/records/change.md`: updated `Where:` instruction to ``Where: `a worker`, or `here: <spots & transform>`.`` and `## Execution exceptions` instruction to `Optional. Worker mix, model/effort exception, scope, reason, retry bounds; or \`- none\`.` (5420 -> 5406 bytes).
+- `govkit/records/items.md`: updated `## Priority` instruction to `Optional. Owner priority or order note for \`Intent\`.` (1902 -> 1901 bytes).
+- `govkit/records/research.md`: updated `## Where to look` instruction to `Surfaces, evidence, and outside sources needed (rule \`research\`), or run \`govkit research <name> "<q>" --where "<paths>"\`.` (2153 -> 2137 bytes).
+- `govkit/text-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower`, lowering the 3 limits above with zero raises and zero removals.
+
+## Proof observed
+- Command: node --test tests/govkit/record.test.mjs
+- Expected: passes with 0 failures and zero text-limit raises.
+
+Observed:
+- `node --test tests/govkit/record.test.mjs` exited with code 0 (38 tests, 38 passed, 0 failed).
+- `node govkit/bin/text-limits.mjs --lower` exited with code 0 (3 limits lowered, 0 removed, 0 raises).
+- `node govkit/bin/text-limits.mjs --check` exited with code 0.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 42
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: cb0eb58f2
+summary: Updated policy and user documentation across ratings-policy.md, action-command.md, hand-over.md, and install-and-update.md to match gates.yaml, framework-core.mjs, research.mjs, and hand.mjs.
+task: 16
+outcome: done
+worker: tasks-20261218131302 · gemini-4-hydrogen
+
+## Done
+- `govkit/docs/ratings-policy.md` (for the owner and whoever changes the ratings scheme): updated Gates 0–7 table to plain-English gate names (`Intent` through `Completion`), aligned Gate 3 skip and Gate 7 `auto-merge` on `reach = low`, documented unified Execution/Verification escalation (`diff_isolation`, `exceedsWorkerBounds`, `ratchet.monotonic`), and added the rationale for retiring `thresholds.localized`.
+- `govkit/docs/action-command.md` (for users and agents running `govkit` commands): documented `govkit research <name> "<question>" --where "<paths>"` (`list` and `show`), updated `govkit framework gates` to describe its plain-English overview, removed stale `localized` and `planning.read_limit` references, and linked to `hand-over.md` for single-session ownership on all-low unprotected changes.
+- `govkit/docs/hand-over.md` (for maintainers and agents handing work): documented single-session ownership on all-low unprotected changes (isolated worktree, no second Paseo workspace/planner) and lazy workspace creation, updated Gate 3/6 and `planning.read_budget_lines` references, and linked to `action-command.md` for `govkit research` CLI.
+- `govkit/docs/install-and-update.md` (for the owner and project installers): updated lines 156–162 to document `planning.read_budget_lines` (default 400 lines in `govkit/config/gates.yaml`), replacing the 3-file / `read_limit: 5` claim.
+
+## Proof observed
+- Command: gates.yaml
+- Expected: All four documents match implemented , `framework-core.mjs`, `research.mjs`, and `hand.mjs` with one home per instruction and no stale `localized` or 3-file cap claims.
+
+Checked `govkit/config/gates.yaml`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/gates-core.mjs`, and `govkit/bin/lib/place-state.mjs` against all four updated docs; `rg` across the four docs confirms no stale `localized`, 3-file cap, or `read_limit` claims remain (only the retirement rationale in `ratings-policy.md`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: cb0eb58f2
+summary: Aligned fast fixtures and removed the legacy planning read limit mapping.
+task: 17
+outcome: done
+worker: tasks-20261218131425 · openai-codex/gpt-6.1-terra
+
+## Done
+
+- Aligned structured warm-context boundaries and named gate output in the three affected route, loop and delivery fixtures.
+- Made the simple-work timing fixture all-low and unprotected, linking its task to the unchanged item.
+- Removed support for planning.read_limit in govkit/bin/lib/config.mjs and added a regression assertion that it is rejected.
+
+## Proof observed
+- Command: node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit/models.test.mjs
+- Expected: passes with 0 failures.
+
+Passed: 95 tests, 0 failures. The first run failed on the simple fixture's obsolete requirement link; corrected the fixture before the passing run.
+
+## Differs from the task
+
+no
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none

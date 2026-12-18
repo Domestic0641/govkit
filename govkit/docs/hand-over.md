@@ -121,15 +121,20 @@ own settings and is never written into the kit.
 ## Workspaces
 
 Targets are plans now, so a workspace is one per plan (decision 2 above
-spoke of items and capabilities); the title is the plan's name. `govkit
-start` makes none. The plan's one workspace is made with the change's place
-(its branch and its folder), on that folder, found by its folder and title
-before any is made, and every later `govkit hand` starts its session there.
-The place is made at Gate 0 approval, so that the planner can be started in it
-with `Expanded View` ("The planner of a change"). Where the place could not be
-made then, `govkit open` (compatibility adapter) makes it at plan approval.
-Look for Gate 1 research in the primary checkout, even when the request comes
-from a finished change's workspace.
+spoke of items and capabilities); the title is the plan's name. Workspace
+creation is lazy: `govkit start` makes none, and all-low unprotected changes
+(`risk`, `openness`, and `reach` all `low`, known non-empty paths, no protected
+surface or capability delta, no mixed authorship or non-low warm anchor) stay in
+the calling session in an isolated worktree without creating a second Paseo
+workspace or starting a second planner. Beyond all-low unprotected work, the
+plan's one workspace is made with the change's place (its branch and its
+folder), on that folder, found by its folder and title before any is made, and
+every later `govkit hand` starts its session there. The place is made at Gate 0
+approval, so that the planner can be started in it with `Expanded View` ("The
+planner of a change"). Where the place could not be made then, `govkit open`
+(compatibility adapter) makes it at plan approval. Look for Gate 1 research in
+the primary checkout, even when the request comes from a finished change's
+workspace.
 
 A running session cannot be moved to another workspace (tried live and
 read from Paseo's source, research entry 48). That is why the planner is
@@ -187,9 +192,10 @@ delivery-review [--questions <n,…> | --tasks <n,…>]`, where `<name>` is the
 plan's.
 
 It is called inside a started action, and the unit must suit the action:
-research in `planning`, at either stage, tasks in `execute`, each review
-in its own action. A fifth unit, `planning`, hands no work to a worker: it
-hands the planning itself on to a new session, from inside any action or
+research in `planning`, at either stage (for one-command Gate 1 research
+dispatch and `list`/`show`, see `action-command.md`), tasks in `execute`, each
+review in its own action. A fifth unit, `planning`, hands no work to a worker:
+it hands the planning itself on to a new session, from inside any action or
 none ("Handing planning on", below).
 
 - **The packet** is the worker card, the result skeleton (the unit's
@@ -238,15 +244,16 @@ none ("Handing planning on", below).
   model the host does not offer on the chosen provider is refused.
 - **Roles and Gate 3 / Gate 6 isolated review dispatch.** Research runs on
   `researcher` and tasks run on `executor` (or the task's `Profile:` slot).
-  Gate 3 (`plan-review`) dispatches an `isolated` plan reviewer on
-  `<tier>.reviewer` whenever risk or openness is above `low`, the change is
-  not localized (`> 5` files or `> 3` tasks), or any protected surface or
-  declared capability delta is touched (`govkit/config/gates.yaml`). Gate 6
-  (`delivery-and-evidence`) always runs `deliver-check` first and dispatches
-  an `isolated` delivery reviewer on `<tier>.planner` whenever risk is high,
-  `deliver-check` flags issues, a protected surface is touched, or diff
-  isolation thresholds trigger (`> 50` lines or `> 2` files in-context, mixed
-  authorship, or middle-risk in-context). Planning handed on runs on
+  Gate 3 (`Plan Review`) dispatches an `isolated` plan reviewer on
+  `<tier>.reviewer` whenever risk, openness, or reach is above `low`, or any
+  protected surface or declared capability delta is touched
+  (`govkit/config/gates.yaml`). Gate 6 (`Verification`) always runs
+  `deliver-check` first and dispatches an `isolated` delivery reviewer on
+  `<tier>.planner` whenever risk is high, `deliver-check` flags issues, a
+  protected surface is touched, or diff isolation thresholds trigger (`> 50`
+  lines or `> 2` files in-context, mixed authorship, or middle-risk
+  in-context; or `> 150` lines, `> 5` files, or `> 12` hunks for worker
+  bounds). Planning handed on runs on
   `<tier>.planner` with `Expanded View` after Gate 0 (delta block in the same
   session, full once in a fresh session). No hand-over runs on the
   `live-check` role; it can be chosen like the others, and the choice is
@@ -870,8 +877,8 @@ models or providers:
   and is not stopped.
 
 At unrated or intent `govkit start planning`, no `intake` setting exists or is
-compared: the `## Profile` section prints only the planning reading limit
-(`planning.read_limit`), and stops nothing. What follows holds for the session
+compared: the `## Profile` section prints only the planning reading budget
+(`planning.read_budget_lines`), and stops nothing. What follows holds for the session
 that writes the plan: a change's planner, and a main session when it does the
 work in place or no planner can be started. After the Phase 1 ratings, and after
 every rating set with `govkit level`, the output names the `<tier>.planner` slot
@@ -914,10 +921,13 @@ stands.
 For whoever changes how a change starts or ends. `rules/always.md`, 6, says
 who owns what; this section says why it is built so.
 
-The owner's yes to what is wanted moves the work from the main session to
-one planner, for simple work as for work beyond it. Only work done in place
-stays ("Work done in place has no planner", below). The route `intent
-approved and planning` does it, in this order:
+The owner's yes to what is wanted moves work beyond all-low unprotected
+changes from the main session to one planner. All-low unprotected changes
+(and work done in place) stay in the calling session: `intent approved and
+planning` creates the isolated worktree without creating a second Paseo
+workspace or starting a second planner ("Work done in place has no planner",
+below). Beyond all-low unprotected work, `intent approved and planning` does
+it in this order:
 
 1. **It commits the intent on the records branch.** The yes is the owner's
    and is kept whatever the host then does. Starting the planner first was

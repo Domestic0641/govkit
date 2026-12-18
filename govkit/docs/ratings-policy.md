@@ -59,14 +59,25 @@ a branch edit cannot weaken its own gates.
 
 | Gate | Name | What it decides |
 |---|---|---|
-| Gate 0 | `intake-and-localization` | New or scope-hash-changed `# Intent` stops for owner approval with ratings and a 1-line gate projection; unchanged scope hash passes. Requires `intent` and `changeArtifact`. |
-| Gate 1 | `research-mode` | Runs `inline` when bounded (`<= 3` files and `min(risk, openness) <= low`) or dispatches a `worker` for broad audits or outside sources. |
-| Gate 2 | `planning-and-ratings` | Stops for owner design decisions when `Ask:` tradeoffs, unapproved always-ask actions, or middle/high openness apply; otherwise skips. Requires `intent`, `plan.meaning`, `plan.tasks`, `ratings`, and `tasks`. |
-| Gate 3 | `plan-review` | Returns `none` only when risk is low, openness is low, the change is localized (`<= 5` files, `<= 3` tasks), and no protected surface or declared capability delta is touched; otherwise dispatches an `isolated` plan review. |
-| Gate 4 | `pre-build-floor` | Stops before build when Gate 2 was skipped and Gate 3 ran `isolated`, or when Gate 3 altered meaning/scope; otherwise auto-proceeds once `planApproval` and `policyDigest` are satisfied. |
-| Gate 5 | `execution-mode` | Blocks build before Gate 4 passes. Routes to `in-context` (`<= 1` task, `<= 2` files, `risk: low`, `verify: command`, unprotected), `worker` (`<= 2` tasks), or `loop` (`>= 3` tasks). |
-| Gate 6 | `delivery-and-evidence` | Always runs `deliver-check` first. Returns `isolated`, `same-context`, or `none` per risk, flags, protected-surface floor, diff thresholds (`> 50` lines or `> 2` files in-context, mixed authorship, middle-risk in-context), and affirmative proof + intent-fit verification. |
-| Gate 7 | `completion-and-merge` | Returns `auto-merge` when `risk: low`, `reach: low`, all prior gates pass, no protected surface is touched, no manual scenarios or waivers/limit raises exist, and affirmative proof + scope fit hold; otherwise `owner-accept`. |
+| Gate 0 | `Intent` | New or scope-hash-changed `# Intent` stops for owner approval with ratings and a 1-line gate projection; unchanged scope hash passes. Requires `intent` and `changeArtifact`. |
+| Gate 1 | `Research` | Runs `inline` when planned reading is known and at most `400` lines (or `planning.read_budget_lines`), `min(risk, openness) <= low`, and there is no unknown surface, broad sweep, or external source; otherwise dispatches a `worker`. |
+| Gate 2 | `Planning` | Stops for owner design decisions when `Ask:` tradeoffs, unapproved always-ask actions, or middle/high openness apply; otherwise skips. Requires `intent`, `plan.meaning`, `plan.tasks`, `ratings`, and `tasks`. |
+| Gate 3 | `Plan Review` | Skipped (`none`) only when all three ratcheted ratings are `low` (`risk: low`, `openness: low`, `reach: low`) and no protected surface or declared capability delta is touched; otherwise dispatches an `isolated` plan review. |
+| Gate 4 | `Build Approval` | Stops before build when Gate 2 was skipped and Gate 3 ran `isolated`, or when Gate 3 altered meaning/scope; otherwise auto-proceeds once `planApproval` and `policyDigest` are satisfied (plus `planReview` and `ownerApprovalForProtected` on protected surfaces). |
+| Gate 5 | `Execution` | Blocks build before Gate 4 passes. Routes to `in-context` (`<= 1` task, `<= 2` files, `risk: low`, `verify: command`, unprotected; or concrete `Where: here: <boundary>` warm anchor), `worker` (`<= 2` tasks), or `loop` (`>= 3` tasks). Diff isolation (`> 50` lines, `> 2` files, `> 3` hunks, mixed authorship, middle risk, non-low warm anchor, or protected surface) and the monotonic ratchet escalate mode/isolation without downgrading. |
+| Gate 6 | `Verification` | Always runs `deliver-check` first. Requires passing scenario proofs (or fallback task proofs and `projectCheck` when no scenarios exist), no stale policy digest, no waivers/limit raises, and no excluded edits. Unified Execution/Verification escalation sets reviewer isolation to `none` (in-context without worker, unless `risk: high`, protected surface, failure/flag, mixed authorship, or `ratchet.isolated` triggers `isolated`) or `same-context` (`worker`/`loop`, unless those triggers or `exceedsWorkerBounds` `> 150` lines / `> 5` files / `> 12` hunks trigger `isolated`). |
+| Gate 7 | `Completion` | Returns `auto-merge` when `risk: low`, `reach: low`, all prior gates pass, no protected surface is touched, and no vetoes (manual scenarios, waivers, limit raises, open findings, stale proofs, or head drift) exist; otherwise `owner-accept`. |
+
+**Why `localized` was retired and fast-path gates align on `reach = low`.**
+`thresholds.localized` (`<= 5` files, `<= 3` tasks) duplicated `reach` with a separate
+size-and-task-count rule. Retiring `localized` aligns Gate 3 (`Plan Review` skip),
+single-session ownership, and Gate 7 (`Completion` `auto-merge`) on `reach = low`
+alongside `risk = low` and an unprotected surface (with `openness = low` also
+required for Gate 3 skip and single-session ownership). Gate names use plain
+English (`Intent` through `Completion`), and Execution and Verification share one
+monotonic escalation model (`diff_isolation` thresholds, `exceedsWorkerBounds`,
+and `ratchet.monotonic`) so a shrink in diff size never downgrades an escalated
+gate.
 
 **Protected-surface floors.** Touching any protected prefix (`govkit/`,
 `bin/govkit`, `.github/`, `capabilities/`, `AGENTS.md`, `govkit.yaml`,

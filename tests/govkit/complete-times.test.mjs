@@ -25,8 +25,8 @@ test('the acceptance text shows the check time against the level, the tests and 
 }));
 
 test('the simple-work report shows the same, and says there is no baseline when no earlier change recorded its times', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {items: {alpha: {noChange: false}}});
-  const plan = PLAN().replace(/^Proof: .*/m, 'Proof: `test -f search.txt` shows the file').replace(/^Review: .*\nWhy: .*/m, 'Risk: low: R\nOpenness: low: one clear way\nReach: low: one file')
+  seed(repo); approveIntent(repo, {items: {alpha: {noChange: true}}});
+  const plan = PLAN().replace('Realizes: Notes can be searched', 'Realizes: alpha').replace(/^Proof: .*/m, 'Proof: `test -f search.txt` shows the file').replace(/^Review: .*\nWhy: .*/m, 'Risk: low: R\nOpenness: low: one clear way\nReach: low: one file')
     .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')
     .replace(/## Executive summary\n\n- A sample\.\n\n/, '');
   const wt = openAndPlan(repo, {plan});

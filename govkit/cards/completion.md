@@ -1,7 +1,7 @@
 ## completion · Accept and integrate the change
 
 **Purpose:**
-Complete Gate 7: obtain owner acceptance when `owner-accept` is due, then
+Complete `Completion` (Gate 7): get owner acceptance when due, then
 apply delivered requirement changes and integrate the branch.
 
 **Context:**
