@@ -448,14 +448,15 @@ Where: a worker
 
 ### 12. Update kit-text rules and regenerate `AGENTS.md` static block within byte limits
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; A session that plans reads little of the repository itself
-Write: `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/ratings.md`, `AGENTS.md`
-Read: `govkit/docs/placement.md`, `govkit/bin/render.mjs`
+Write: `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/ratings.md`, `AGENTS.md`, `govkit/text-limits.txt`
+Read: `govkit/docs/placement.md`, `govkit/bin/render.mjs`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
-- 12.1 `govkit/rules/always.md`: apply exact `Kit text proof` replacements for named gates and single-session ownership within the existing byte limit.
-- 12.2 `AGENTS.md`: regenerate only the managed static block using `node govkit/bin/render.mjs --static`.
-- 12.3 `govkit/rules/research.md`: apply exact `Kit text proof` replacement for bounded read-volume judgment within the existing byte limit.
-- 12.4 `govkit/rules/ratings.md`: apply exact `Kit text proof` replacement for warm-context `Where: here` judgment within the existing byte limit.
+- 12.1 `govkit/rules/always.md`: keep `Kit text proof` replacements for named gates and single-session ownership within the existing byte limit.
+- 12.2 `AGENTS.md`: keep regenerated managed static block matching `node govkit/bin/render.mjs --static`.
+- 12.3 `govkit/rules/research.md`: tighten the `Kit text proof` replacement by at least 11 bytes (e.g. `hand broad sweeps, unknown surfaces, large reads or external sources to a worker; put planner-only judgment in a note.`) so `rules/research.md` stays at or under 1058 bytes.
+- 12.4 `govkit/rules/ratings.md`: keep `Kit text proof` replacement for warm-context `Where: here` judgment within the existing byte limit.
+- 12.5 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` so every lowered rule/card matches its exact byte size with zero raises.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 limit raises.
 Where: a worker
 Profile: strong-executor: applies exact planner-authored Kit text proof wording for rules within exact zero-headroom byte limits
@@ -481,7 +482,7 @@ Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
 - 14.1 `govkit/cards/plan-review.md`: apply exact `Kit text proof` replacement for `Plan Review` gate name within the existing byte limit.
-- 14.2 `govkit/cards/delivery-review.md`: apply exact `Kit text proof` replacement for `Verification` gate name within the existing byte limit.
+- 14.2 `govkit/cards/delivery-review.md`: apply `Kit text proof` replacement for `Verification` gate name, trimming at least 6 bytes (e.g. `and proofs.` instead of `and proof evidence.`) so `delivery-review.md` stays at or under 2738 bytes.
 - 14.3 `govkit/cards/completion.md`: apply exact `Kit text proof` replacement for `Completion` gate name within the existing byte limit.
 - 14.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 failures and 0 limit raises.
