@@ -29941,3 +29941,1070 @@ Focused source pass only: not an exhaustive caller-by-caller or test assertion i
 
 ## Supersedes
 None.
+
+---
+
+entry: 390
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Map exact code seams for plain-English named gates, retiring localized, unified Gate 5 execution, post-hoc Gate 6 verification, and govkit framework gates
+concerns: unified-planner-and-fast-execution, proportion, execution
+status: open
+
+
+## Question
+Which exact files, functions, schemas, and call sites implement Gates 0–7, `localized`, Gate 5 (`Where: here` / `worker` / `loop`), Gate 6 post-hoc diff verification, and `govkit framework gates`? Specifically:
+1. Where `localized` is defined and referenced across `gates.yaml`, `gates-config.mjs`, `gates-core.mjs`, `advance.mjs`, `deliver*.mjs`, `complete*.mjs`, `plan.mjs`, and how retiring it in favor of `risk=low & openness=low & reach=low & unprotected` affects ultra-light `# Plan`, skipping Plan Review, and Intent approval satisfying Build Approval.
+2. How Gate 5 currently evaluates `Where: here` vs `worker` vs `loop` for initial tasks and post-review fixes, what schema/fields `plan.mjs` and `gates-core.mjs` need for the structured warm-context `Where: here` declaration and pre-execution worker-forcing rules (`>=3` pending tasks -> `loop`; `verify != command`, protected policy/spec files `capabilities/`, `AGENTS.md`, `govkit/config/gates.yaml`, or `risk = high` -> `worker`).
+3. How Gate 6 currently measures `git diff` (lines, hunks, files, unplanned files, protected surfaces) and proof commands, and what changes are needed for automatic escalation when thresholds are exceeded, protected surface is touched, `risk >= middle`, or warm-context anchor is used on non-low-risk work.
+4. How `govkit framework gates` currently renders output and how to generate the plain-English overview (name, criteria/logic, decision, consequences) directly from `gates.yaml` / evaluator, plus check owner follow-ups `unify-the-in-context-vs-fresh-worker-exe-20261217` and `render-a-visual-gate-flow-and-plain-engl-20261217`.
+Decision served: task breakdown, exact file write lists, and schema/evaluator design for gates, execution, verification, and `framework gates`.
+
+## Where to look
+`govkit/config/gates.yaml`, `govkit/bin/lib/gates-config.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/framework.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/complete-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/loop.mjs`, and `records:follow-ups/unify-the-in-context-vs-fresh-worker-exe-20261217.md`, `records:follow-ups/render-a-visual-gate-flow-and-plain-engl-20261217.md`.
+
+## Budget and stop
+Focused repository audit (no external sources needed). Stop once every code seam, schema field, call site, and edge case for gates/execution/verification/`framework gates` is mapped with exact file paths and function names.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand --unit research` per Gate 1 (`G1=pass(worker)`) and the planning read limit.
+
+---
+
+entry: 391
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Map exact code seams for single Intent-phase workspace decision, single-session ownership, lazy worker workspace creation, and write refusal
+concerns: unified-planner-and-fast-execution, sessions
+status: open
+
+
+## Question
+Which exact files, functions, state files, and CLI routes implement Intent-phase workspace creation, planner session hand-over, session ownership, and write refusal? Specifically:
+1. Where Intent approval (`intent approved and planning`, `govkit advance`, `govkit open`, `govkit hand --unit planning`, `govkit route`) decides whether to create a worktree/workspace and spawn a second planner session.
+2. What git branch / worktree / `place-state` / `plan-state` / `hand.json` state changes are needed so an all-low unprotected change (`risk=low`, `openness=low`, `reach=low`, no protected surface) stays in the initial session on the change's branch without spawning a second planner or separate workspace, while anything `middle`/`high` or protected creates a dedicated workspace with the planner living there.
+3. How lazy workspace creation should work if an in-context change later needs a worker or isolated review, and how `govkit integrate` / completion / cleanup handles a change that ran in the initial session vs a dedicated workspace.
+4. How ownership & write refusal (R8, R9) and host-without-workspaces / cannot-start-session fallbacks currently work and what must change.
+Decision served: exact implementation design and file write list for single-session planner and Intent-phase workspace decision.
+
+## Where to look
+`govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/open.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/route.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/sessions.mjs` (and any sibling session/worktree/workspace modules under `govkit/bin/lib/`).
+
+## Budget and stop
+Focused repository audit (no external sources needed). Stop once every workspace, worktree, session-ownership, write-refusal, and integration seam is mapped with exact file paths, function names, and edge cases.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand --unit research` per Gate 1 (`G1=pass(worker)`) and the planning read limit.
+
+---
+
+entry: 392
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Map exact code seams for one-command govkit research dispatch, bounded read-volume budget, and the six taken-up follow-ups
+concerns: unified-planner-and-fast-execution, research
+status: open
+
+
+## Question
+Which exact files, CLI parsers, record helpers, and config fields implement `govkit research`, `research.question` drafting/submission/dispatch, and `inline_max_files: 3`? Specifically:
+1. How `govkit/bin/govkit.mjs` and `govkit/bin/lib/research.mjs` currently parse `govkit research` subcommands (`list`, `show`, etc.), and how to add `govkit research <name> "<question>" --where "<paths>"` (plus any flags like `--concerns`, `--budget`, `--wait`) so it records the question, target paths, and concerns in the research record and dispatches the research worker directly without a hand-drafted `research.question` entry, while preserving existing subcommands and draft submission.
+2. Every place `inline_max_files` or the 3-file cap is configured, validated, printed in `start planning`, or measured (e.g. `measure.mjs`, `gates.yaml`, `gates-config.mjs`, `action.mjs`, `render.mjs`), and how to replace it with a bounded read-volume budget (`rg`, `git log`, `wc -l`, targeted line-range reads).
+3. Inspect the 6 taken-up follow-ups in `records:follow-ups/` (`for-simple-work-of-a-few-lines-with-a-co-20261207`, `the-limit-on-what-a-planning-session-rea-20261208`, `ensure-planners-use-govkit-hand-unit-res-20261215`, `optimize-whole-delivery-cost-with-warm-c-20261217`, `grep-downstream-test-fixtures-before-wri-20261213`, `open-ended-exploration-needs-its-own-way-20261208`) to report any concrete requirements or edge cases they carry.
+4. Briefly check if any established practice applies to bounded read-volume guardrails or CLI syntax (per `min(risk, openness) = middle`), or confirm purely repository-specific scope.
+Decision served: exact CLI contract, config schema, and file write list for one-command research and bounded read-volume budget.
+
+## Where to look
+`govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/record.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/measure.mjs`, `govkit/config/gates.yaml`, `govkit/bin/lib/gates-config.mjs`, and the 6 follow-up files on `records:follow-ups/`.
+
+## Budget and stop
+Focused repository audit plus at most a brief established-practice check if relevant. Stop once the CLI dispatch path, read-volume config/printing seams, and all 6 follow-up details are completely mapped.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand --unit research` per Gate 1 (`G1=pass(worker)`) and the planning read limit.
+
+---
+
+entry: 393
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Inventory affected capabilities, kit-text files, text-limits budgets, static rules, and fast/slow test pins for unified-planner-and-fast-execution
+concerns: unified-planner-and-fast-execution, kit-text, sessions, proportion, execution, research
+status: open
+
+
+## Question
+Which exact capability files, kit-text files (cards, rules, templates, static rules), `govkit/text-limits.txt` entries, and fast/slow tests are affected by `unified-planner-and-fast-execution`? Specifically:
+1. Exact current text and requirement numbering in `capabilities/sessions.md` (R8, R9), `capabilities/proportion.md` (R3), `capabilities/execution.md` (R1), `capabilities/research.md` (R2, R4), and any cross-references/conflicts in `capabilities/planning.md`, `capabilities/review.md`, `capabilities/completion.md`, `capabilities/kit-text.md`.
+2. Every file under `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/bin/render.mjs`, and `AGENTS.md` that mentions numeric-only `Gate 0`–`Gate 7`, `localized`, `inline_max_files` / 3-file limit, mandatory second planner session, file-count `Where: here` cutoffs, or manual `research.question` drafting.
+3. Current `govkit/text-limits.txt` byte limits vs actual sizes (headroom) for all affected files and rendered stage cards, and whether edits can stay within limits or risk a raise.
+4. Complete list of affected test files under `tests/govkit/` and `tests/govkit-slow/` (with exact test names/line ranges pinning old gate names, `localized`, `inline_max_files`, `framework gates`, session hand-over on Intent approval, `Where: here` rules, or `govkit research`).
+Decision served: exact kit-text/capability/test task list, text-limits strategy, and slow-lane proof list.
+
+## Where to look
+`capabilities/*.md`, `govkit/cards/*.md`, `govkit/rules/*.md`, `govkit/records/*.md`, `govkit/preamble/*.md`, `govkit/bin/render.mjs`, `govkit/text-limits.txt`, `AGENTS.md`, `tests/govkit/*.test.mjs`, and `tests/govkit-slow/*.test.mjs`.
+
+## Budget and stop
+Complete repository grep and inventory across capabilities, kit-text, text-limits, and tests (no test execution, no external sources). Stop once every affected file, byte budget, and pinning test is listed.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand --unit research` per Gate 1 (`G1=pass(worker)`) and the planning read limit.
+
+---
+
+entry: 394
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Mapped gate evaluation, dispatch, delivery verification, rendering, and follow-up seams; identified divergent paths and required policy decisions
+concerns: unified-planner-and-fast-execution, proportion, execution
+answers: 1
+outcome: answered
+
+## Answer
+Observations (high confidence from code inspection; proposed changes are inference, not existing behavior):
+
+1. `govkit/config/gates.yaml` defines localized as at most 5 files and 3 tasks. `govkit/bin/lib/gates-core.mjs` `parseGatesConfig` requires it, `effectiveRatchet` makes false sticky, `evaluateGates` calculates it and exposes it on gate 0, and `formatGateTrace` prints it. Gate 3 skips review only for ratcheted low risk, low openness, reach other than high, localized, and unprotected. The requested replacement is stricter for middle reach but removes size dependence. `gates-config.mjs` only loads/parses/digests; advance, deliver, and complete consume evaluator results rather than mentioning localized directly. `framework-core.mjs` renders it separately. `capabilities/proportion.md` and `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/hand-over.md` still describe it. Removing the field requires updating the parser, ratchet/history/trace, evaluator, renderer, fixtures and tests, and policy/spec text where owner-authorized. Ratchet trailer history in `advance.mjs` currently reconstructs only mode/isolation, not ratings or localized: sticky localization is not fully persisted by that path.
+
+`advance.mjs` `buildAdvanceSnapshot` defines simple using low risk/openness and reach != high, fabricates meaning/delivery sections and planReview for simple, and calls `hasApproval`; `complete.mjs` `evaluateCompletionGates` has a parallel simple shortcut and uses any ledger approval. `action.mjs` routes simple item-yes through plan writing without another approval (around lines 883–901, 1086, 1116); `action-core.mjs` `nextDecision` and `followsOf`, `plan.mjs` `checkPlan`/`follows`, and planning records/templates govern actual short-plan and routing behavior. Therefore changing gate 3 alone does not implement the replacement: align simple-path eligibility, ultra-light plan validation/template, fake review flags, and the recorded intent-to-build approval binding, retaining protected floor and changed-intent checks. Exact coverage of intent approval versus changed meaning needs explicit design; do not treat any approval as universally sufficient.
+
+2. Gate 5 `evaluateGates` ignores task `Where`: exactly one task, <=2 files, low risk, command verification, unprotected selects in-context; otherwise <=2 total tasks worker, >2 loop. `loop_min_tasks` is validated but raw selection uses worker maximum. `advance.mjs` evaluates all planned tasks and planned+changed files before calling `pendingQueue`; it then dispatches loop, one worker, or says in-context ready regardless of `Where`. In contrast `action-core.mjs` `nextUnit`, `action.mjs` loop routing and `loop.mjs` `pendingWorkerTasks`/`executionPolicy.yield` use `^here\b` and yield at a here task; `govkit/cards/execute.md` directs this too. `deliver.mjs` `repairTasks`, `pendingTaskList`, `repairFreshness` feed the same pending queue for review fixes, but their execution through existing action/loop paths is not unified with advance's evaluator. `plan.mjs` `parseTask` stores `where` as free text, `TASK_LABEL` has no structured anchor fields, `assignmentOf` omits where while `action-core.mjs` taskTermsOf and `deliver-core.mjs` termsOf include raw where; `checkPlan` rejects here for simple work and eligible mechanical tasks. `Verify` accepts command/structural/observation and legacy can infer a mode.
+
+Inference: define and validate explicit structured warm-context anchor fields (their names/content are a design decision, not present today), pin them in assignment, task identity, hand packets, correction and evidence fingerprints; one pure Gate 5 decision needs the actual pending task list, each verification mode and write paths, risk and declared anchor. Apply it in advance, action routing, direct hands, loop queue/yield and repair selection, not just initial execution. Specify precedence: >=3 pending tasks -> loop, otherwise non-command verify, named protected files, or high risk -> worker; decide how forced-worker tasks inside a loop interact with per-task here anchors, and distinguish declared scope from actual files. Existing configured protected prefixes are broader than the three named examples (`govkit/`, `.github/`, `govkit.yaml`, etc.); narrowing them needs an explicit decision. Do not silently override safety via manual `hand`/`loop` entrypoints.
+
+3. `advance.mjs` `buildAdvanceSnapshot` uses merge-base-to-tip `git diff --name-only` plus porcelain dirty paths and adds declared task write paths to files; sums committed and tracked worktree `--numstat` additions+deletions (binary `-` becomes zero, untracked content not counted; staged/worktree differences and double counting deserve tests). It flags changed paths outside declared write grants via `pathIn` only when grants exist. `complete.mjs` `evaluateCompletionGates` uses committed diff only, changed files rather than planned union, and `pathsIn(taskList)` rather than advance's assignment write set; no history supplied. `deliver.mjs` `changedLines`, `deliverCheck`, `needsFresh`, `filesSince` use their own snapshot/review base and `--numstat`, changed files, task scope, flags and proof records. No hunk count in these gate snapshots or `gates-core.mjs`; a requested hunk threshold requires a new deterministic patch parser/metric and binary/rename/untracked treatment, as well as a configured threshold. Some changed files are filtered by own-files logic in deliver. Verify actual scope differences before consolidating.
+
+Gate 6 currently checks sections, policy digest on reused proofs, waiver/limit veto, unplanned or excluded edits, and scenario proof statuses or fallback project+task proofs. `deliverCheck` runs project and task proof commands and publishes currentness-bound results; `worktreeProof` handles task proof separately. Current isolation: in-context >50 lines or >2 files, mixed authorship, protected, or middle risk under the in-context bounds; worker >150 lines or >5 files, high risk, protected, failed gate, mixed authorship or mechanical flags => isolated review. `deliver-core.mjs` `freshDecision` calls evaluator but returns early for prior fresh review: <=half changed => same-context recheck even before new gate checks, >half => fresh. Middle-risk worker can currently remain same-context. `advanceRun` hard-stops on hard veto/failed proof; for other gate 6 failures it reuses an existing hand or refuses retry-safe, not automatic dispatch; a passing gate 6 does not itself dispatch based on reviewerMode. Implement requested post-hoc escalation in the shared snapshot/evaluator and all consumers including early-recheck path and completion, with separate decisions for fail/stop versus additional isolated review, current proof identity, and middle-or-higher risk and non-low-risk warm anchor. Ratings and actual authorship/history must be supplied consistently (advance currently omits hasWorker/mixedAuthorship).
+
+4. `govkit/bin/govkit.mjs` exposes framework slice; `framework.mjs` `inspectFramework`/`assemble` loads trusted config via `loadGatesFor`, and `framework-core.mjs` `gateSections` prints a policy bullet block plus each name, modes, sections, records and merge rule. It is not a flow or decision/consequence table; execution text says <=task maximum while evaluator requires equality and research text says <= while evaluator uses equality with min tier. `parseGatesConfig` retains metadata but evaluator hardcodes most logic and ignores some configured required lists; rendering from YAML alone would misrepresent live decisions. Infer a shared declarative rule/description model or evaluator-exported descriptors and configured parameters, then use it for flow and plain-English per-gate name, criteria, decision, consequence and owner stops; test rendering against actual evaluator boundaries and orchestrator behavior. Gate 0–7 respectively check intent/artifact; choose research mode; plan/ratings/tasks; plan-review skip/record; approval/digest/protected floor; execution mode; delivery evidence/reviewer; merge/owner acceptance. Dispatcher and action routes have additional conditions, so do not describe evaluator alone as complete CLI behavior.
+
+Both requested follow-ups exist on `records` and are open: `follow-ups/unify-the-in-context-vs-fresh-worker-exe-20261217.md` quotes the owner's one-rule-for-in-context-or-worker demand including remediation; `follow-ups/render-a-visual-gate-flow-and-plain-engl-20261217.md` asks for a visual flow and plain-English decision table. The latter's recorded owner authority is only “approve.”
+
+## Repository surfaces
+- `govkit/config/gates.yaml`, `govkit/bin/lib/gates-config.mjs`, `govkit/bin/lib/gates-core.mjs`: exists; trusted policy schema, loader and pure decisions.
+- `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/complete-core.mjs`: exists; orchestration, duplicate completion snapshot, reporting; complete-core has no localization logic.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`: exists; proof, review decisions, correction queue, worker dispatch and route seams.
+- `govkit/bin/lib/plan.mjs`, `govkit/records/items.md`, `govkit/cards/execute.md`, `govkit/bin/lib/framework.mjs`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/govkit.mjs`: exists; task format/validation, planning and execution prose, gate display/CLI.
+- `capabilities/proportion.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`: exists; current binding capability and explanatory policy descriptions must be checked for alignment, with requirement changes owner-controlled.
+- `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: exists; relevant evaluator, route, verification, review, loop, and packet coverage. Name affected slow files in task proof per repository rule.
+- `records:follow-ups/unify-the-in-context-vs-fresh-worker-exe-20261217.md` and `records:follow-ups/render-a-visual-gate-flow-and-plain-engl-20261217.md`: exists on records branch; owner follow-ups, open.
+
+## External sources
+None needed: bounded repository audit.
+
+## What this changes
+Plan separate but coordinated tasks for policy/evaluator and snapshot parity; structured task/dispatch and remediation; proof/diff and isolated review; framework rendering and focused tests/docs. Reusing a single predicate without consolidating its callers does not deliver unified behavior. Existing capability text and owner approvals constrain any requirement change. Explicitly resolve anchor schema, loop precedence, threshold definitions and metric edge cases in planning.
+
+## Not checked
+No tests run: research-only unit. This is a focused static audit, not an exhaustive read of every action, test, hand packet, schema, template, or capability; direct-hand bypass and precise ultra-light template/validation paths need implementation-time tracing. No runtime behavior or binary/untracked diff behavior was experimentally verified. `git show` read the two records from the records branch; no changes committed.
+
+## Supersedes
+None.
+
+---
+
+entry: 395
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Mapped place creation, handover, ownership, lazy workspace and integration seams; identified primary-checkout cleanup hazard
+concerns: unified-planner-and-fast-execution, sessions
+answers: 2
+outcome: answered
+
+## Answer
+Observation (high confidence): `govkit/bin/lib/action.mjs` route processing, especially the `carryOn` block around lines 1563–1612, calls `makePlace` on `intent approved and planning` at intent. Normal work then calls `startPlanner` regardless of simple ratings; done-in-place calls `bindContinuation` instead. Plain `intent approved` for held done-in-place records the yes and opens nothing. The separate `open` implementation in the same file around lines 1820–1925 calls `makePlace` when there is no place, or reuses the meaning-stage place; `openInPlace` also binds continuation. A failure to make the place is caught after the route's records work and leaves drafts for later open. `govkit/bin/lib/advance.mjs` orchestrates routes: the decision must be centralized below both advance and direct route/open, not added only to advance. `govkit hand --unit planning --items` reaches `handPlannerFor` in `govkit/bin/lib/hand.mjs`, which can make a place and start a planner independently; ordinary `--unit planning` reaches `handPlanningOn`. Both are bypass seams for a single decision.
+
+`makePlace` in `govkit/bin/lib/place-state.mjs` creates `change/<name>` from default using `git worktree add`, copies the intent drafts into that worktree, updates `.govkit/drafts/plan-<name>/.start.json` with `stage: meaning`, new HEAD, item selection, relocated draft paths and no `approved`, deletes the original drafts, and calls `workspaceLine`/`ensureWorkspace`. It rolls back only the branch/worktree it created. The workspace is a Paseo object, separate from a Git worktree: `govkit/bin/lib/launch.mjs` `ensureWorkspace` finds or creates by project, cwd and title and can return no ID without throwing. `startPlanner` makes a `planning-*` folder under `.govkit/hand/`, calls ensureWorkspace again, starts a session at the change worktree, and records `hand.json` with `handedBy`, `ref`, workspace, plan and `handed-on`; uncertain launch is recorded as `unknown`. No session is spawned for a host unable to start a talkable planner; the route binds the existing session. Workspace creation can fail independently of session launch, so a dedicated workspace is not currently guaranteed.
+
+Inference (design, not existing behavior): a single explicit, persisted Intent decision should consume validated first-look risk/openness/reach plus protected-surface information, defaulting unknown or protected to dedicated, and be reused by route, advance, open and planner-hand paths. Do not equate `lookFollows(...).path === simple` or done-in-place eligibility with the requested all-three-low and no-protected predicate without proving equivalence. For the in-context option create and check out `change/<name>` in the initial checkout only after verifying clean/safe checkout and default-branch ownership; retain `.start.json` and draft paths in place instead of copying/removing the same directory. Bind a fresh place token and the initial session's continuation; no planner `hand.json` or new workspace is needed until an actual hand. Existing `stageOf`, `changeFolder`, `planCheckout`, `checkout`, `draftDir` in `govkit/bin/lib/target.mjs` mostly use the branch's registered worktree, but intent-stage assumptions, primary checkout identification, and all path consumers require audit for primary checkout on a change branch. Protect against concurrent owners and interrupted switching; do not silently overwrite dirty files. A dedicated option keeps the existing separate worktree and planner hand, but must define what happens if workspace creation fails, host cannot start a session, or launch is uncertain rather than falsely claim the dedicated invariant.
+
+Lazy workspace: `handRun` in `hand.mjs` currently calls `ensureWorkspace` for open-stage workers, launches them with `cwd: repo`, and stores `workspace`, `session` (handing owner), `ref`, state and optional wakeups in `hand.json`; pre-open research may instead use the primary research workspace. It does not create a new Git worktree for a worker. A workspace can share the initial checkout, but that does not isolate writes; an isolated review requiring a distinct checkout needs an explicit design for branch exclusivity, committed snapshot, draft/result location and return, while keeping planner ownership and hand discovery intact. `checkouts`, `handDirs`, draft lookup and `currentPlannerHands` assume discoverable registered worktrees. Avoid moving an active planner or switching a branch that is checked out elsewhere; define when escalation to a dedicated place is safe and how to migrate state atomically.
+
+Integration: `govkit/bin/lib/integrate.mjs` `buildMerge` uses the named branch and a detached scratch worktree, `advance` fast-forwards a checked-out default worktree or updates its ref, and `cleanup` finds the worktree holding the change branch and attempts `git worktree remove --force`, then deletes the branch. For an initial primary checkout holding the change branch, removing the primary worktree fails and the checked-out branch cannot be deleted; force removal must never target the primary checkout. Add an explicit clean/safe switch back to the integrated default, then delete the merged change branch, preserving unrelated untracked/ignored data; if unsafe, keep it and report. Preserve existing merge/check/receipt and publication safety and crash recovery. Dedicated cleanup remains as today. `complete.mjs` calls integration and cleanup; `action.mjs` also archives workspaces and closes workers on terminal routes, with worktree-path assumptions; distinguish a shared initial workspace from a workspace owned by this change so cleanup never archives the user's existing workspace.
+
+Ownership/refusal: `place-state.mjs` `bindContinuation` writes a random `.govkit/continuation` token and `session.mjs` remembers token/base by session; `ownershipFor` and `checkIntakeCaller` validate actual caller origin, continuation, accepted/withdrawn receipts and live planner hands before allowing named work or unrelated intake. `currentPlannerHands` scans change-branch registered worktrees and checks hand ID, target, state, ref and matching place token. `govkit/bin/govkit.mjs` computes a named-write list and checks actual origin before `planCheckout` redirection, then calls `refuseWhilePlanner`. `hand.mjs` `plannerHolds`/`refuseWhilePlanner` refuse the handing session while its handed-on planner exists; they do not universally refuse all other sessions. `refuseUncertainPlanner` blocks an unresolved launch; reconciliation attaches a ref or records not-started. Hand results have separate owner/takeover checks. An in-context owner must remain provable after draft renewal, later worker creation and completion, and direct route/open/hand and every mutating CLI surface need consistent enforcement; do not treat a target name, workspace title or absent session identity as proof. The current no-ID fallback uses the actual worktree as evidence, which needs deliberate preservation or a safe refusal. These are code observations, not a claim that the existing checks implement every desired ownership requirement.
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs` — exists; intent routes, open, place creation, fallback and terminal archive.
+- `govkit/bin/lib/advance.mjs` — exists; gate and route orchestration, integration completion.
+- `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/target.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/plan-state.mjs` — exist; place, stage/drafts, continuation and plan/receipt state. `plan-state.mjs` reads committed plan/approval and integration state rather than being a standalone state file.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/launch-core.mjs`, `govkit/bin/govkit.mjs` — exist; hand routes and records, host workspace/session operations and pre-dispatch refusals.
+- `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/complete.mjs` — exist; merge, advancement, publication, cleanup.
+- `govkit/bin/lib/open.mjs`, `govkit/bin/lib/route.mjs`, `govkit/bin/lib/sessions.mjs` — missing; equivalent seams are in action, hand and singular session modules.
+- `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/git-store.test.mjs` — exist; affected test candidates located by workspace/worktree/session search, not individually audited.
+
+## External sources
+none needed: repository audit.
+
+## What this changes
+A branch in the initial checkout is feasible only with explicit ownership and primary-checkout-safe cleanup; merely suppressing workspace creation or planner launch leaves the existing dedicated worktree behavior and does not implement the requested route. The design must resolve protected-surface availability at Intent, the escalation/isolated-review mechanism, and host failure policy before claiming a single invariant. Implementation likely touches the named action, place, target, hand, launcher, CLI guard, integration/completion and focused tests; exact test scope depends on chosen design.
+
+## Not checked
+No tests or host actions were run. This focused audit did not exhaustively read every route, capability, existing test or all protected-surface definitions; the candidate test list is not proof of behavior. No claim is made that escalation can safely relocate an already active planner without further design.
+
+## Supersedes
+none.
+
+---
+
+entry: 396
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Inventory of capability text, kit references, zero-headroom budgets and candidate test pins
+concerns: unified-planner-and-fast-execution, kit-text, sessions, proportion, execution, research
+answers: 4
+outcome: stopped at the budget
+
+## Answer
+Observation, high confidence: the exact existing requirement blocks are reproduced below. The wording “Seven stateless mechanical gates” in proportion (R3) lists eight gates, numbered zero through seven. A new single-planner approach would need owner-approved changes to the workspace and ownership scenarios (sessions R8–R9), not just card text. The delivery loop and wake rules also appear in sessions (R13) and execution (R7). The execution exception (R1) is cost/risk-based, not itself a numerical file cutoff. Research (R2) currently says each question is held, not how it is drafted; research (R4) makes the planner's read limit an explicit requirement. Exact text follows.
+
+#### `capabilities/sessions.md`
+
+### Requirement: A change's sessions sit in the change's own workspace (R8)
+The planner of a change and every worker of that change are started in one workspace named for the change.
+
+#### Scenario: The planner of a change
+- WHEN the kit starts a change's planner
+- THEN the planner runs in a workspace named for the change, in the change's own folder
+
+#### Scenario: A worker of a change
+- WHEN work is handed to a worker for a change that has a workspace
+- THEN the worker's session is started in that workspace
+
+#### Scenario: Research before the change exists
+- WHEN a session running Phase 1 (a main session or a finished change's session) hands research on a request before the owner has directed work on a change
+- THEN the research worker's session runs in the project's primary checkout, and no workspace is made for the change yet
+
+#### Scenario: A host without workspaces
+- WHEN the host has no workspaces
+- THEN sessions are started as they are today, and the command says no workspace was made
+
+(plan `completed-session-starts-planning`)
+### Requirement: One session owns a piece of work at a time (R9)
+The session that takes in a request owns Phase 1 until the owner directs work on a change; from then on one session owns the change to its end.
+
+#### Scenario: The owner approves what is wanted and says to plan now
+- WHEN the owner approves what is wanted and says to go on, from a main session or from a finished change's session
+- THEN the kit starts the change's planner in the new change's own workspace at that yes, the planner works from the approved records, and the Phase 1 session says where the planner is and writes nothing more for that change
+
+#### Scenario: The owner approves and stops
+- WHEN the owner approves what is wanted and says to stop there
+- THEN no planner is started and the items stay wanted
+
+#### Scenario: An item that is already wanted
+- WHEN the owner tells a main session or a finished change's session to work on an item that is already wanted
+- THEN the planner for it is started at once in its own workspace, as at a yes to what is wanted
+
+#### Scenario: Simple work
+- WHEN the ratings put the work on the simple path
+- THEN its planner is started at the owner's yes to what is wanted, as for other work, and owns it to its end
+
+#### Scenario: Work done in place
+- WHEN simple work is small enough to do in place
+- THEN no planner is started: the session that took in the request does it and owns it to its end
+
+#### Scenario: The session that handed the change on
+- WHEN the session that took in the request tries to write for a change whose planner it handed it to
+- THEN the kit refuses it and names the planner, while the planner's session is there; once that session is closed, gone or never came up, the refusal lifts
+
+#### Scenario: A host that cannot start a session
+- WHEN the host cannot start a session
+- THEN the session that took in the request carries on as the planner, as today
+
+(plan `completed-session-starts-planning`)
+
+#### `capabilities/proportion.md`
+
+### Requirement: The ratings decide which steps are done (R3)
+Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) evaluate committed `change.md` section hashes, observed repository state, and recorded ratings to decide each step, with mechanical floors that cannot be bypassed by self-ratings.
+
+#### Scenario: Gate 0 — Intent
+- WHEN `# Intent` is new or its hash changed since the last approved commit
+- THEN Gate 0 stops for owner approval and prints the one-line projected gates; if `# Intent` is unchanged, Gate 0 is satisfied
+
+#### Scenario: Gate 1 — Research
+- WHEN research is needed
+- THEN Gate 1 runs inline for bounded checks or dispatches a research worker for broad cross-module audits or external sources (with outside sources proportional to the lower of openness and risk)
+
+#### Scenario: Gate 2 — Design Stop
+- WHEN `# Plan` contains `Ask:` design tradeoffs or unapproved always-ask actions, or openness is middle or high
+- THEN Gate 2 stops for owner approval; otherwise Gate 2 skips
+
+#### Scenario: Gate 3 — Plan Review
+- WHEN risk and openness are low, the change is localized, and no protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`) is touched
+- THEN Gate 3 returns `none`; otherwise Gate 3 dispatches an isolated plan reviewer (no same-context plan review)
+
+#### Scenario: Gate 4 — Pre-Build Stop
+- WHEN Gate 2 was skipped and Gate 3 ran `isolated`, or Gate 3 altered approved meaning or scope
+- THEN Gate 4 stops for owner approval before building; otherwise Gate 4 auto-proceeds (mutually exclusive with Gate 2 on the happy path)
+
+#### Scenario: Gate 5 — Execution
+- WHEN tasks are ready to build
+- THEN nothing is built before the required pre-build gate passes, and Gate 5 routes execution to in-context, worker, or `loop.mjs` based on task count, file count, verification kind, and complexity
+
+#### Scenario: Gate 6 — Delivery Review
+- WHEN delivery is checked
+- THEN `deliver-check` always runs first; Gate 6 returns `isolated` when risk is high, `deliver-check` raises flags, a protected spec/policy surface is touched, or the diff exceeds threshold (tighter when executed in-context), `same-context` only when an isolated worker/loop wrote the code, and `none` only for small, low-risk, clean in-context edits
+
+#### Scenario: Gate 7 — Completion
+- WHEN delivery passes Gate 6
+- THEN Gate 7 returns `owner-accept` when risk or reach is middle or high, manual `owner`-confirmed scenarios exist, or waivers or text-limit raises are present; otherwise Gate 7 returns `auto-merge`
+
+#### Scenario: Mechanical floors cannot be bypassed
+- WHEN a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeds diff thresholds
+- THEN Gates 3 and 6 force `isolated` review regardless of low agent self-ratings
+
+#### Scenario: Declarative gate config and human inspection
+- WHEN the owner inspects or updates gate rules, thresholds, protected surfaces, or recordkeeping requirements
+- THEN those rules live in `govkit/config/gates.yaml` (validated fail-closed on load, not hardcoded in JS) and `govkit framework [gates|cards|rules|records|profiles]` prints them readably alongside cards, rules, records, and profiles
+
+(plan `mechanical-gates-and-advance`)
+
+#### `capabilities/execution.md`
+
+### Requirement: Tasks go to a fresh worker unless the work is small (R1)
+A task goes to a fresh worker, unless it is a small, bounded, low-risk edit that is cheaper to do in the planning session; the test is what it costs in money and in the planning session's context.
+
+#### Scenario: The tasks of a change
+- WHEN a change has tasks to carry out
+- THEN they are handed to a fresh worker, and each task's Where line says so
+
+#### Scenario: One small piece of work
+- WHEN a task is a small, bounded, low-risk edit, such as a single correction after a review, and starting a separate worker would cost more than the work
+- THEN the planning session may do it in its own context, and its Where line says why it is small enough
+
+(plan `model-selection`)
+
+#### `capabilities/research.md`
+
+### Requirement: Research is kept in one growing record (R2)
+The project has one record of research, which holds each question and the reports that answer it.
+
+#### Scenario: A question is asked
+- WHEN a research question is recorded
+- THEN it says which decision it serves and which capabilities, items or plan it concerns
+
+#### Scenario: A question already answered
+- WHEN a question the record already answers comes up again
+- THEN the earlier entry is cited, and the question is not researched again
+
+(plan `direct-20261205`)
+### Requirement: A session that plans reads little of the repository itself (R4)
+A session that takes in a request or plans a change hands fact-finding to a research worker and works from the report, and reads by itself only a small, set amount.
+
+#### Scenario: Facts are needed
+- WHEN a session that plans needs facts from the repository beyond the limit
+- THEN it hands the questions to a research worker and works from the report
+
+#### Scenario: The limit
+- WHEN a session that plans reads the repository itself before it hands research on
+- THEN it reads only what the request and the records name, up to three files unless the project sets another number
+
+#### Scenario: Research that needs judgment
+- WHEN a question can only be answered with the judgment of the session that plans
+- THEN that session answers it itself and says why in its note
+
+#### Scenario: Too small to hand on
+- WHEN the reading is within the limit and a hand-over would cost more than the reading
+- THEN the session reads it itself and no worker is started
+
+(plan `planning-redesign`)
+
+Cross-references: `capabilities/planning.md:240-260` locks the two views to intent approval; `capabilities/review.md:6-22,102-103` binds review to gates and thresholds; `capabilities/completion.md:6-47` binds merge authority to gate decisions. `capabilities/owner-approvals.md:142-154` independently specifies gate stops. `capabilities/execution.md` R5 and `capabilities/sessions.md` R13 and `capabilities/execution.md` R7 also cross-reference planner/workspace/loop. `capabilities/kit-text.md` needs semantic review for any budget/placement proposal, not a presumed requirement change. Confidence: high for references; whether they must change depends on the approved solution.
+
+Kit-text matching inventory (lines are direct observations, not a claim each must be edited):
+```
+govkit/cards/worker.md:4:Do one bounded unit that another action handed over (research questions,
+govkit/cards/worker.md:19:   - Ref: rules `findings`, `follow-ups`, `research`
+govkit/cards/worker.md:30:    - drafts `research` › report: the answer to the questions handed over
+govkit/cards/plan-review.md:4:Check the whole plan at Gate 3 before anything is built: capabilities,
+govkit/cards/plan-review.md:5:items, research, meaning and tasks, read together, before or after owner
+govkit/cards/plan-review.md:12:planner
+govkit/cards/plan-review.md:32:   - Against: `research` › report; `research` › note; `plan` › meaning
+govkit/cards/plan-review.md:33:   - Ref: rules `research`
+govkit/cards/plan-review.md:40:6. review `challenge-research` · Challenge the research.
+govkit/cards/plan-review.md:43:   - Against: `research` › question; `research` › report; `research` › note; `plan` › meaning
+govkit/cards/plan-review.md:44:   - Ref: rules `research`
+govkit/cards/plan-review.md:51:8. review `level-right` · Confirm the three ratings and provisional task-readiness signals (`>5` steps, `>4` files, `~60k` tokens as review prompts); an under-rated dimension is a finding.
+govkit/cards/plan-review.md:58:- `plan-ledger` › plan-review — `read-plan`, `check-tasks`, `check-documents`, `review-risks`, `review-meaning`, `challenge-research`, `challenge-alternatives`, `level-right`
+govkit/rules/capabilities.md:11:   everywhere: a concern. "Run the build before release" is one stage.*
+govkit/cards/completion.md:4:Complete Gate 7: obtain owner acceptance when `owner-accept` is due, then
+govkit/cards/completion.md:11:planner
+govkit/cards/completion.md:18:   - Stop: only if Gate 7 requires `owner-accept`
+govkit/cards/completion.md:28:4. act `apply-delivered` · Run `govkit advance <name>` at Gate 7 (or route `accepted`). The command applies delivered requirement changes, merges and publishes; nothing is applied by hand.
+govkit/records/plan-ledger.md:36:> risk, ratings and any research or alternatives due. If needed, use
+govkit/records/plan-ledger.md:80:> `- <action> · where: <target>`, or "none". Never take an unlisted action:
+govkit/cards/execute.md:17:   that no "Actions:" line names) is a blocker for the planner: take
+govkit/cards/execute.md:20:2. delegate `hand-tasks` · Run the loop for worker tasks; do a `Where: here`
+govkit/cards/execute.md:21:   task here. On re-entry by `delivery corrected`, the planner makes a fix
+govkit/cards/delivery-review.md:4:Check what was built at Gate 6 against `change.md` and the evidence, task by task.
+govkit/cards/delivery-review.md:10:planner
+govkit/cards/delivery-review.md:32:5. review `stays-within-plan` · When Gate 3 returned `none`, judge whether the delivery stays within `# Intent` and clear of `Not included` in `change.md`. A result outside `# Intent` is a finding, even if a task asked for it.
+govkit/records/header.md:3:record: <governance-ledger | research | items | capability | follow-ups | plan-ledger>
+govkit/rules/research.md:1:# Research
+govkit/rules/research.md:4:Summary: Research starts from the decision it serves, always covers the repository and the project's own evidence completely, goes beyond them only as far as the work's ratings call for, and stops when the decision is settled.
+govkit/rules/research.md:6:Research only questions that could change a decision. Cite a current answer rather than asking again. Find all affected surfaces and the project's own evidence first; vary depth, not coverage. Look outside only as far as the lower of risk and openness calls for: none at low, briefly for established practice at middle, compare alternatives or gather evidence at high.
+govkit/rules/research.md:8:The intake session or planner hands fact-finding to a worker. Before handing on, read only sources named by the request or records, within the limit printed at planning. Read within that limit yourself when it is cheaper to do so; answer a question only the planner can judge in a note that says why.
+govkit/cards/planning.md:4:Work out with the owner what is wanted (Intent View before Gate 0), then plan
+govkit/cards/planning.md:5:and advance the chosen item (Expanded View after Gate 0, with `# Intent`
+govkit/cards/planning.md:12:planner
+govkit/cards/planning.md:19:   its planner (`govkit hand <name> --unit planning --items <id>[,<id>]`), or
+govkit/cards/planning.md:22:3. judge `plan-research` · Write the questions that the intent or the plan
+govkit/cards/planning.md:23:   depends on, whenever research is needed.
+govkit/cards/planning.md:25:   - Ref: rules `research`
+govkit/cards/planning.md:26:   - Produces: `research` › question
+govkit/cards/planning.md:27:4. delegate `conduct-research` · When Gate 1 requires a research worker, hand
+govkit/cards/planning.md:28:   each question to a fresh worker (`govkit hand <name> --unit research`);
+govkit/cards/planning.md:35:   - Expects: `research` › report
+govkit/cards/planning.md:36:   - Produces: `research` › report; `research` › note
+govkit/cards/planning.md:40:   - Ref: rules `research`, `capabilities`
+govkit/cards/planning.md:46:   - Ref: rules `research`, `follow-ups`
+govkit/cards/planning.md:69:11. judge `approve-intent` · Approve the intent (Gate 0)?
+govkit/cards/planning.md:75:     unchanged with the 1-line gate trace, and ask; show the full text only
+govkit/cards/planning.md:87:   invalidates Gate 0 and triggers targeted re-approval on the next `govkit
+govkit/cards/planning.md:93:   - Ref: rules `research`, `ratings`
+govkit/cards/planning.md:96:   (or compatibility routes `plan written` / `done in place`). Gates 2–5
+govkit/cards/planning.md:97:   evaluate mechanically from `govkit/config/gates.yaml`, auto-skipping
+govkit/cards/planning.md:98:   `none`/`skip` gates and dispatching review or execution when due.
+govkit/cards/planning.md:102:15. judge `approve-plan` · When Gate 4 requires owner approval (design choice,
+govkit/cards/planning.md:106:   - Stop: only if Gate 4 requires owner approval
+govkit/cards/planning.md:114:- `research` › question — `plan-research` · when: a question is asked of a worker
+govkit/cards/planning.md:115:- `research` › report — `conduct-research` · when: a question was asked of a worker
+govkit/cards/planning.md:116:- `research` › note — `conduct-research` · when: the planner answers a question itself
+govkit/cards/planning.md:161:How intent is worked out: it is a conversation, approved once at Gate 0.
+govkit/rules/always.md:31:All changes to requirements, behaviour, architecture, policy or workflow, and the code, tests and documents that carry them, start in planning with ratings for risk, openness and reach (`govkit rule ratings`). Urgency, size and cost don't lower a rating. Gates 0–7 in `govkit/config/gates.yaml` govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with `govkit advance <name>`. Build nothing before Gate 0 approval (and any due pre-build gate):
+govkit/rules/always.md:34:- **Governed change:** start in planning (Gate 0), then advance through Gates 1–7 with `govkit advance <name>`. Do not edit outside approved `# Intent` or make an unnamed requirement untrue without the owner's yes.
+govkit/rules/always.md:46:A main session or a planner whose change was accepted owns new intake until the owner directs work on a change (`govkit name <keyword>` for a new topic).
+govkit/rules/always.md:48:One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
+govkit/rules/always.md:50:Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start `planning` first if none is open), never through a host's native subagent tool. They commit nothing and return to the session that handed them the work, which directs blocked workers.
+govkit/records/change.md:14:> Rule `ratings`; pre-Gate-0 ratings stay `(first guess)` until firm from Parts affected.
+govkit/records/change.md:119:## Research relied on
+govkit/records/change.md:121:> Research entries (`#n` and what it settled), or "none needed" with reason.
+govkit/records/change.md:146:> Where: `a worker`, or `here: <reason>`.
+govkit/records/change.md:147:> Profile: slot: reason (default executor; strong-executor or low.planner..high.reviewer).
+govkit/records/change.md:155:Where: <a worker, or here: why>
+govkit/rules/ratings.md:21:- Rate risk middle or high when changing agent-facing instructions, review/approval sequencing, or core gates, or when weakening a check or guard.
+govkit/rules/ratings.md:34:Rate what starts before Gate 0; make it firm in `# Plan` from Parts affected and approach. A worker or reviewer flags a rating that is too low. Only the owner lowers a rating or overrides a gate. Use `govkit level` to record ratings or overrides.
+govkit/rules/ratings.md:40:A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
+govkit/rules/findings.md:8:A worker fixes only its unit and returns other findings open. The planner settles the rest with `govkit finding settle`, stating what each touches and why (including disagreements). Diagnose together; settle each on its evidence.
+govkit/rules/findings.md:12:- **Tasks:** amend in planning; editing approved `# Intent` stops at Gate 0.
+govkit/records/research.md:1:# Research
+govkit/records/research.md:17:> this question (rule `research`). Prefer current primary sources.
+govkit/records/README.md:9:| `research` | ledger, one for the project | the records branch | question, report, note | `research.md` |
+govkit/records/items.md:27:> Optional. Owner priority or ordering note for Gate 0.
+```
+The static block in `AGENTS.md` duplicates `govkit/rules/always.md` (regenerate, do not edit the managed block); project-specific instructions above it independently refer to planning and gates. No literal targeted match was found in `govkit/preamble/` or `govkit/bin/render.mjs`; absence of a literal match is not proof that rendering is unaffected. `govkit/records/research.md` defines the question template; `govkit/records/change.md:146-155` defines Where syntax; `govkit/records/items.md:11` says localized. The task-readiness prompts in `govkit/cards/plan-review.md:51` are prompts, not necessarily execution cutoffs.
+
+All measured text-limit entries, including rendered card and start variants, follow. Each actual is exactly equal to its limit: headroom 0 bytes throughout. Any increase in any affected file or dependent rendered variant risks an owner-approved raise; offsetting cuts can avoid one, but feasibility cannot be established without the proposed wording. Starts are measured too, although not in the committed limit list.
+
+```
+card always block: 4876 bytes, limit 4876
+card completion whole: 2400 bytes, limit 2400
+card delivery-review whole: 3856 bytes, limit 3856
+card execute whole: 2954 bytes, limit 2954
+card plan-review challenge: 4456 bytes, limit 4456
+card plan-review check: 2921 bytes, limit 2921
+card plan-review review: 4029 bytes, limit 4029
+card planning expanded: 8930 bytes, limit 8930
+card planning intent: 6388 bytes, limit 6388
+card worker research: 4024 bytes, limit 4024
+card worker review: 15537 bytes, limit 15537
+file cards/completion.md: 1892 bytes, limit 1892
+file cards/delivery-review.md: 2738 bytes, limit 2738
+file cards/execute.md: 1853 bytes, limit 1853
+file cards/plan-review.md: 2770 bytes, limit 2770
+file cards/planning.md: 7841 bytes, limit 7841
+file cards/worker.md: 1354 bytes, limit 1354
+file preamble/blocked-route.md: 347 bytes, limit 347
+file preamble/findings-route.md: 165 bytes, limit 165
+file records/README.md: 973 bytes, limit 973
+file records/capability.md: 805 bytes, limit 805
+file records/change.md: 5420 bytes, limit 5420
+file records/follow-ups.md: 868 bytes, limit 868
+file records/governance-ledger.md: 511 bytes, limit 511
+file records/header.md: 630 bytes, limit 630
+file records/items.md: 1902 bytes, limit 1902
+file records/plan-ledger.md: 4573 bytes, limit 4573
+file records/research.md: 2153 bytes, limit 2153
+file records/testing-guide.md: 2027 bytes, limit 2027
+file rules/always.md: 4435 bytes, limit 4435
+file rules/capabilities.md: 2390 bytes, limit 2390
+file rules/findings.md: 1194 bytes, limit 1194
+file rules/follow-ups.md: 767 bytes, limit 767
+file rules/ratings.md: 2666 bytes, limit 2666
+file rules/research.md: 1058 bytes, limit 1058
+file rules/workers.md: 1147 bytes, limit 1147
+file standards/code-design.md: 2105 bytes, limit 2105
+file standards/documentation.md: 1547 bytes, limit 1547
+file standards/live-check.md: 835 bytes, limit 835
+file standards/refactoring.md: 1842 bytes, limit 1842
+file standards/test-operations.md: 3677 bytes, limit 3677
+file standards/testing.md: 4167 bytes, limit 4167
+start completion whole: 3175 bytes, limit 3175
+start delivery-review whole: 4924 bytes, limit 4924
+start execute whole: 3642 bytes, limit 3642
+start plan-review whole: 5607 bytes, limit 5607
+start planning expanded: 11128 bytes, limit 11128
+start planning intent: 8466 bytes, limit 8466
+```
+
+Candidate pins: for every literal focused match, the matching line and the nearest preceding `test(...)` line are included. A fixture/helper match or nearest preceding test is not necessarily a pin; review each before changing it. This is an inventory of search hits, not proof of a complete semantic test audit.
+
+
+#### `tests/govkit-slow/action-corrections.test.mjs`
+
+- 216–230: `test('a route out of planning that starts planning itself at the open stage makes no intent-approval draft', () => inRepo(repo => {`:
+  - line 220: `// the drafts folder belongs to plan-review's route; a later planning start of the planner's own makes the approval draft only when asked for`
+
+- 308–350: `test('Phase 1 omits unrelated project, direct, open and finished plan offers', () => inRepo(repo => {`:
+  - line 322: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')`
+
+#### `tests/govkit-slow/action-intent.test.mjs`
+
+- 53–78: `test('start planning at the intent stage: the three drafts in the primary checkout, .govkit/ hidden, the inputs, the hint', () => inRepo(repo => {`:
+  - line 68: `assert.match(o, /## Research entries\n\nnone\nOther research entries: 0 — list them: govkit research list; show one: govkit research show <n>\nThe next research entry will be number 1\./);`
+  - line 72: `assert.ok(!o.includes('research.question.md') && o.includes('- research question: govkit record new p1 question'), 'a research question waits on the planner: its line is named, no draft is made');`
+
+- 204–239: `test('intent approved: purposes, items, the approval and research in one records commit, with the owner\'s words and base', () => inRepo(repo => {`:
+  - line 217: `assert.match(msg, /^planning: intent approved \(plan p1\)\n\nGovkit-Action: planning\nGovkit-Route: intent approved\nGovkit-Target: plan p1\nGovkit-To: intent recorded\nGovkit-Session: s1\n/);`
+
+- 451–464: `test('start planning labels an owner-raised open follow-up [owner] and ranks owner-raised first', () => inRepo(repo => {`:
+  - line 461: `assert.match(o, /Other research entries: 0 — list them: govkit research list; show one: govkit research show <n>/);`
+
+- 465–498: `test('a concurrent change to an item or a purpose between the check and the commit is refused changed; a ledger is retried', () => inRepo(repo => {`:
+  - line 491: `const entry = 'entry: 1\nkind: approval\nrecord: governance-ledger\naction: planning\nroute: intent approved\ndate: 2026-01-01\nsession: s9\nauthority: theirs\nbase: none\nsummary: theirs\n\n## Approved\nx\n';`
+
+- 588–624: `test('govkit level: an agent may raise it with a reason, only the owner lowers it, and the approval of the Meaning stands', () => inRepo(repo => {`:
+  - line 621: `const ratedPlan = () => PLAN().replace(/^Review: .*\nWhy: .*/m, RATED_LINES).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 636–654: `test('Phase 1 starts intake with no profile warning while printing readingLimitLine, and names the tier and planner slot', () => inRepo(repo => {`:
+  - line 647: `const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}), dir = intentDir(repo);`
+
+- 764–776: `test('work done in place: govkit open with the owner\'s words, for an item already wanted, keeps the mark and names the edit and its closing route', () => inRepo(repo => {`:
+  - line 767: `rmSync(intentDir(repo), {recursive: true, force: true});   // a session that kept nothing of the yes`
+
+- 988–1022: `test('unified execute dispatch: Where: here yields to the planner instead of starting the loop or handing a worker', () => inRepo(repo => {`:
+  - line 988: `test('unified execute dispatch: Where: here yields to the planner instead of starting the loop or handing a worker', () => inRepo(repo => {`
+  - line 992: `assert.doesNotMatch(shown, /govkit loop start p1/, 'Where: here is not dispatched to the loop');`
+  - line 993: `assert.doesNotMatch(shown, /govkit hand p1 --unit tasks/, 'Where: here is not handed to a worker');`
+
+#### `tests/govkit-slow/complete-merge.test.mjs`
+
+- 102–141: `test('an item no longer wanted (dropped on the records branch) is refused; nothing changes', () => inRepo(repo => {`:
+  - line 122: `.replaceAll('Where: here', 'Where: a worker')`
+
+- 239–278: `test('the policy always: a route pushes the branches it committed to; balanced does not', () => {`:
+  - line 258: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 301–324: `test('simple work by the yes to its item: the merge reads that yes and says so in its entry and report, with the firm ratings; no yes recorded is refused', () => inRepo(repo => {`:
+  - line 309: `assert.match(rep, /The ratings, as its planner set them firm, and any raise since the approval:\n- Risk: low: REASON-OF-RISK/);`
+
+- 602–679: `test('completion keeps unchanged and removed scenarios', () => {`:
+  - line 676: `assert.throws(() => merge(wt), /gate-failed.*Gate 7 blocked auto-merge/);`
+
+- 731–741: `test('Gate 7 auto-merge: succeeds on gates-core verdict (low risk + low reach + affirmative current proof + scope fit + HEAD equality) and prints diff, proof report, and cost', () => inRepo(repo => {`:
+  - line 731: `test('Gate 7 auto-merge: succeeds on gates-core verdict (low risk + low reach + affirmative current proof + scope fit + HEAD equality) and prints diff, proof report, and cost', () => inRepo(repo => {`
+  - line 737: `assert.match(rep, /Gate 7: auto-merge/);`
+
+- 742–806: `test('Gate 7 auto-merge fails closed on human-only, missing, or stale scenarios, excluded edit in allowed file, zero-scenario missing proof, changed merge candidate, or open findings', () => {`:
+  - line 742: `test('Gate 7 auto-merge fails closed on human-only, missing, or stale scenarios, excluded edit in allowed file, zero-scenario missing proof, changed merge candidate, or open findings', () => {`
+
+#### `tests/govkit-slow/deliver-times.test.mjs`
+
+- 113–136: `test('three runs over the figure in a row offer one follow-up to move up a level, and a second run none', () => inRepo(repo => {`:
+  - line 136: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+#### `tests/govkit-slow/deliver.test.mjs`
+
+- 320–338: `test('a changed Proof line runs that task\'s proof again, alone; the other proofs are reused and no stale flag comes back', () => inRepo(repo => {`:
+  - line 321: `const wt = delivered(repo, {proof: ''echo one' shows it'}), planPath = join(wt, 'plans/p1/plan.md'), task2 = proof => '\n### 2. More\n\nRealizes: Notes can be searched\nRead: \'README.md\'\n- 2.1 \'README.md\': it is described\nProof: ${proof}\nWhere: here\n';`
+
+- 431–458: `test('check lock: a second check waits for the holder and says so once; a holder that is gone loses the lock', () => inRepo(repo => {`:
+  - line 447: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 635–648: `test('Gate 6 reviewer choice follows trusted gates.yaml (protected low -> isolated, clean small in-context -> none, worker within 150L/5F -> same-context)', () => {`:
+  - line 635: `test('Gate 6 reviewer choice follows trusted gates.yaml (protected low -> isolated, clean small in-context -> none, worker within 150L/5F -> same-context)', () => {`
+
+- 684–708: `test('deliver, hand, place-state, and record agree on gate verdicts while preserving hold, planner ownership, and pre-approval guards', () => inRepo(repo => {`:
+  - line 684: `test('deliver, hand, place-state, and record agree on gate verdicts while preserving hold, planner ownership, and pre-approval guards', () => inRepo(repo => {`
+  - line 694: `assert.match(drafted, /^Where: a worker$/m, 'Gate 5 protected capability delta selects Where: a worker in drafted plan');`
+
+#### `tests/govkit-slow/delivery-gates.test.mjs`
+
+- 273–321: `test('verdict: evidence read against an older base, or asserted without provenance, stops the pass', () => {`:
+  - line 286: `.replaceAll('Where: here', 'Where: a worker');`
+
+- 573–611: `test('Gate 6/7 affirmative proof and mechanical floors from trusted gates config', () => inRepo(repo => {`:
+  - line 573: `test('Gate 6/7 affirmative proof and mechanical floors from trusted gates config', () => inRepo(repo => {`
+
+#### `tests/govkit-slow/delivery-run.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 43: `Where: here`
+
+#### `tests/govkit-slow/hand-end.test.mjs`
+
+- 144–214: `test('end: an acceptance from a main session that is not the change\'s planner leaves its name alone', () => {`:
+  - line 208: `const wt = wtOf(repo, 'p1'), {planner} = read(join(intentDir(wt), '.start.json'));`
+
+- 260–351: `test('completed session intake: accept, research in the primary checkout and hand off to one fresh planner', () => withIntakeFixture((repo, host, cli) => {`:
+  - line 292: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Check where tags are kept'));`
+
+#### `tests/govkit-slow/hand-packets.test.mjs`
+
+- 44–70: `test('Phase 1 research uses verified primary placement', () => inRepo(repo => {`:
+  - line 46: `writeFileSync(join(dir, 'research.question.md'), question(1, 'QUESTION-ONE') .replace(/\n$/, '') + SEP + question(2, 'QUESTION-TWO'));`
+
+- 87–101: `test('B refusals: not-started, wrong-unit, no-launcher, no-such-model; nothing written', () => inRepo(repo => {`:
+  - line 94: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 138–151: `test('B launch-failed leaves no hand folder; worker-out blocks a second hand, a stale one is marked failed', () => inRepo(repo => {`:
+  - line 140: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 152–175: `test('wait: running at the timeout changes nothing; failed with no result and with a wrong entry, with the last words', () => inRepo(repo => {`:
+  - line 155: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 176–189: `test('wait: returned and taken for research; a second wait changes nothing', () => inRepo(repo => {`:
+  - line 178: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 272–289: `test('govkit.mjs: hand and status verbs, with GOVKIT_LAUNCHER=none', () => inRepo(repo => {`:
+  - line 280: `writeFileSync(join(intentDir(repo, 'p1'), 'research.question.md'), question(1, 'Q1'));`
+
+- 319–334: `test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-uncertain, blocks a new hand until waited', () => inRepo(repo => {`:
+  - line 321: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 335–348: `test('fix 5: an unknown worker state counts as out; wait polls through it and changes nothing at the timeout; status shows it', () => inRepo(repo => {`:
+  - line 337: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 349–357: `test('fix 6: an ended worker whose result is waiting blocks a new hand; it is not marked failed', () => inRepo(repo => {`:
+  - line 351: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 358–369: `test('fix 7: a result taken twice (a wait cut short) is not appended twice', () => inRepo(repo => {`:
+  - line 360: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 370–389: `test('research handed at the intent stage is taken in the primary checkout; once the plan is opened meanwhile, in its worktree', () => inRepo(repo => {`:
+  - line 370: `test('research handed at the intent stage is taken in the primary checkout; once the plan is opened meanwhile, in its worktree', () => inRepo(repo => {`
+  - line 372: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+  - line 378: `// A second question handed at the intent stage; the change is opened before the worker returns.`
+  - line 379: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q2'));`
+
+- 390–421: `test('hand starts the action itself when this session started it before; the wait prints findings and what was done; the report header answers the questions handed', () => inRepo(repo => {`:
+  - line 395: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+  - line 408: `.replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 422–447: `test('hand starts the next action itself though this session never started it, and prints no card; when it is not the next, the refusal names the command', () => inRepo(repo => {`:
+  - line 433: `// Work beyond simple taken to the yes to the item with 'intent approved and planning', the route run with 'c' (a launcher, a session).`
+
+- 471–496: `test('planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing', () => inRepo(repo => {`:
+  - line 471: `test('planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing', () => inRepo(repo => {`
+
+- 554–592: `test('planner: every command that writes for the change is refused from the session that handed it on, naming the planner; commands that only read are not', () => inRepo(repo => {`:
+  - line 579: `const threeQuestions = dir => writeFileSync(join(dir, 'research.question.md'), [1, 2, 3].map(n => question(n, 'Q${n}').replace(/\n$/, '')).join(SEP) + '\n');`
+
+- 755–778: `test('atomic launch intent guard: a saved launch is visible, fences a second hand, and a stop with no worker keeps the pin and the fence', () => inRepo(repo => {`:
+  - line 755: `test('atomic launch intent guard: a saved launch is visible, fences a second hand, and a stop with no worker keeps the pin and the fence', () => inRepo(repo => {`
+  - line 762: `for (const k of ['ref', 'session', 'notice', 'noticeWhy', 'wakeups', 'firstCheck', 'wakeupWhy']) delete intent[k];`
+
+- 799–815: `test('pure research packet: selected questions are fenced, and missing, unfilled, unparsable or out-of-range questions are refused', () => {`:
+  - line 810: `assert.throws(() => researchPacket({dir, text, drafts: {'research.question.md': {sha1: sha1(text)}}, questions: undefined}, {sha1}), e => /not filled in/.test(e.message));`
+
+- 816–857: `test('pure tasks packet: task scope, pinned eligible terms, related meaning and plan-review notes over plain plan and ledger data', () => {`:
+  - line 854: `const localText = text.replace('Where: a worker', 'Where: here: small local edit');`
+
+- 858–920: `test('pure loop packet and inputs: minimal eligible packet, bounded previous attempt, and delivery correction lines over plain data', () => {`:
+  - line 878: `assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('planner-only ('));`
+
+#### `tests/govkit-slow/hand-rereview.test.mjs`
+
+- 134–148: `test('wait: when the launcher reports no cost, the worker\'s session log gives it, and says so; with no log, not reported', () => inRepo(repo => {`:
+  - line 136: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));`
+
+- 164–193: `test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', async () => { const svc = await service(); inRepo(repo => {`:
+  - line 170: `writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));`
+
+- 352–397: `test('atomic task lifecycle: Where: here yields to the planner at the first pending task', () => {`:
+  - line 352: `test('atomic task lifecycle: Where: here yields to the planner at the first pending task', () => {`
+  - line 389: `// ---- correction evidence guard: each repair hand gets its own linked lines and its approved assignment, and no planner-only task.`
+  - line 396: `.replace(/Where: a worker(\n?)$/, 'Where: here$1')`
+
+#### `tests/govkit-slow/hand-return.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 21: `const asked = repo => writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));`
+
+- 472–489: `test('a removal of the old timer that fails leaves the old id in the record and sets no second timer', async () => {`:
+  - line 487: `const askedThree = repo => writeFileSync(join(drafts(repo), 'research.question.md'), [1, 2, 3].map(n => question(n, 'Q${n}').replace(/\n$/, '')).join(SEP) + '\n');`
+
+- 534–563: `test('research returned at meaning is filed in the started change workspace, and a mismatched action is refused', () => inRepo(repo => {`:
+  - line 553: `// A planner hand made at the intent stage, then left as a start that may have happened: the record an uncertain launch writes.`
+
+#### `tests/govkit-slow/open.test.mjs`
+
+- 75–102: `test('open one wanted item: the branch, the worktree, the plan with its Items line, the drafts moved, the items recorded', () => inRepo(repo => {`:
+  - line 79: `edit(join(dir, 'research.question.md'), 'summary:', 'summary: touched');`
+  - line 93: `assert.deepEqual(readdirSync(nd).sort(), ['.start.json', 'governance-ledger.approval.md', 'plan-ledger.approval.md', 'research.note.md', 'research.question.md', 'research.report.md']);`
+  - line 95: `assert.notEqual(s.drafts['research.question.md'].sha1, sha1(read(join(nd, 'research.question.md'))), 'touched stays touched');`
+
+- 199–227: `test('review-first checks a revised item and commits its approval without moving reviewed items', () => inRepo(repo => {`:
+  - line 207: `const plan = RAW_CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\nRisk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file\n\nA sample intent.').replace(/^Review: .*\nWhy: .*/m, '').replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': described · used by: readers\n- 'new: search.txt': search file · used by: readers\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 469–481: `test('plan written: a task of more than eight steps is a note in the output, not a refusal; the approval entry is filled from the plan', () => inRepo(repo => {`:
+  - line 479: `assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: checked here, by the planner, that it is complete and consistent. Why: a fixture plan') && e.body.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && e.body.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.\n- Only the actions listed above are taken') && e.body.includes('### Actions that need your yes') && e.body.includes('### Your choice') && e.body.includes('Say yes to approve and begin.') && !e.body.includes('Executive summary'));`
+
+- 711–739: `test('Gate 7 auto-merge vs owner-accept routing and hold preservation', () => inRepo(repo => {`:
+  - line 711: `test('Gate 7 auto-merge vs owner-accept routing and hold preservation', () => inRepo(repo => {`
+
+#### `tests/govkit/advance.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 57: `.replaceAll('Where: here', 'Where: a worker');`
+
+- 212–260: `test('advance: real non-mocked CLI smoke run in temp git repo (git commit, interpret-trailers, merge, cleanup)', () => {`:
+  - line 235: `.replaceAll('Where: here', 'Where: a worker')`
+
+#### `tests/govkit/check-route.test.mjs`
+
+- 155–177: `test('start: the hint for the owner route at each stage, and the number of the next research entry', () => inRepo(repo => {`:
+  - line 159: `assert.match(out, /## Research entries\n\nnone\nOther research entries: 0 — list them: govkit research list; show one: govkit research show <n>\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);`
+
+- 228–275: `test('the summary may hold a ### line; the route writes recorded beside checked, approved and the sections it knows; a revised meaning prints its re-check line', () => inRepo(repo => {`:
+  - line 262: `let p = PLAN().replace(/^Review: .*\nWhy: .*/m, FIRM).replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');`
+
+- 410–449: `test('compatibility routes: gate-backed routing, trusted policy change invalidation, and rating/model tampering refusal', () => inRepo(repo => {`:
+  - line 424: `.replaceAll('Where: here', 'Where: a worker');`
+
+#### `tests/govkit/complete-times.test.mjs`
+
+- 27–40: `test('the simple-work report shows the same, and says there is no baseline when no earlier change recorded its times', () => inRepo(repo => {`:
+  - line 30: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')`
+
+#### `tests/govkit/delivery-results.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 32: `Where: here`
+
+#### `tests/govkit/execution-exceptions.test.mjs`
+
+- 162–225: `test('validateExceptionLaunch rejects wrong scope (task, provider, model, effort, unit) and single-hand replay', () => {`:
+  - line 222: `entry: singleHand, approvalCommit: 'commit-123', apTaskHash: taskHash, headPlanText,`
+
+#### `tests/govkit/framework.test.mjs`
+
+- 20–36: `test('the kit loads whole and passes the schema checks', () => {`:
+  - line 25: `// Expanded View steps follow Intent View: findings settlement (when findings), plan development, gate advance, and conditional Gate 4 approval.`
+
+- 119–134: `test('framework assemble and CLI inspect render # Gates with policy source and support slices', () => {`:
+  - line 123: `assert.match(full, /## gate-0 · Gate 0:/);`
+  - line 124: `assert.match(full, /## gate-7 · Gate 7:/);`
+  - line 133: `assert.match(cliOut, /Gate 7: completion-and-merge/);`
+
+#### `tests/govkit/gates-core.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 30: `localized:`
+  - line 34: `inline_max_files: 3`
+
+- 122–140: `test('parseGatesConfig validates schema and fails closed on invalid config', () => {`:
+  - line 130: `assert.equal(cfg.thresholds.localized.maxFiles, 5);`
+  - line 131: `assert.equal(cfg.thresholds.localized.maxTasks, 3);`
+
+- 141–172: `test('loadGatesConfig reads trusted default revision with SHA-256 digest and ignores weaker branch edits', () => {`:
+  - line 160: `assert.equal(loaded.config.thresholds.localized.maxFiles, 5);`
+
+- 185–196: `test('Gate 0 localized boundary: <=5 files and <=3 tasks', () => {`:
+  - line 185: `test('Gate 0 localized boundary: <=5 files and <=3 tasks', () => {`
+  - line 188: `assert.equal(ok.byGate[0].localized, true);`
+  - line 191: `assert.equal(tooManyFiles.byGate[0].localized, false);`
+  - line 194: `assert.equal(tooManyTasks.byGate[0].localized, false);`
+
+- 197–203: `test('Gate 1 research mode: inline when <=3 files and min(risk, openness)===low, else worker', () => {`:
+  - line 197: `test('Gate 1 research mode: inline when <=3 files and min(risk, openness)===low, else worker', () => {`
+
+- 204–228: `test('Gate 5 execution mode and diff isolation rules', () => {`:
+  - line 204: `test('Gate 5 execution mode and diff isolation rules', () => {`
+
+- 229–280: `test('protectedSurfaceTouched and Gate 3/4 protected floors (including gates.yaml and capability deltas)', () => {`:
+  - line 229: `test('protectedSurfaceTouched and Gate 3/4 protected floors (including gates.yaml and capability deltas)', () => {`
+  - line 239: `// Unapproved protected surface fails Gate 4 and cannot skip Gate 3 on simple`
+  - line 256: `// Non-localized or ratcheted risk > low cannot skip Gate 3 even if caller passes simple: true`
+  - line 257: `const nonLocalized = evaluateGates(baseSnapshot({`
+  - line 262: `assert.equal(nonLocalized.byGate[3].mode, 'required');`
+  - line 263: `assert.equal(nonLocalized.byGate[3].status, 'fail');`
+  - line 273: `// Gate 6 reviewerMode uses worker_max_lines / worker_max_files from config`
+
+- 281–311: `test('Gate 6 attributable scenario-to-proof, vetoes, scope exclusion, and zero-scenario fallback', () => {`:
+  - line 281: `test('Gate 6 attributable scenario-to-proof, vetoes, scope exclusion, and zero-scenario fallback', () => {`
+
+- 312–331: `test('Gate 7 auto-merge (risk low + reach low) vs owner-accept', () => {`:
+  - line 312: `test('Gate 7 auto-merge (risk low + reach low) vs owner-accept', () => {`
+
+- 332–359: `test('monotonic ratchet prevents downgrade on post-escalation shrink', () => {`:
+  - line 335: `[{risk: 'high', openness: 'middle', reach: 'middle', executionMode: 'loop', isolated: true, localized: false}],`
+  - line 336: `{risk: 'low', openness: 'low', reach: 'low', executionMode: 'in-context', isolated: false, localized: true},`
+  - line 345: `assert.equal(escalated.localized, false);`
+  - line 352: `history: [{risk: 'middle', openness: 'low', reach: 'low', executionMode: 'worker', isolated: true, localized: false}],`
+  - line 354: `assert.equal(res.byGate[0].localized, false);`
+
+#### `tests/govkit/launch.test.mjs`
+
+- 138–160: `test('research hand uses its configured profile and enforces its own ceiling', t => inRepo(repo => {`:
+  - line 146: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));`
+
+- 161–178: `test('research ceiling permits a single-hand owner exception', t => inRepo(repo => {`:
+  - line 169: `writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));`
+  - line 173: `const result = hand(ctx, {...options, owner: 'approve this hand'});`
+
+- 649–744: `test('hand refuses launches exceeding strong-executor unless verified against structured approval ledger or --owner, and rejects prose-only, replay, post-approval edits, or cross-task transfer', () => inRepo(dir => {`:
+  - line 649: `test('hand refuses launches exceeding strong-executor unless verified against structured approval ledger or --owner, and rejects prose-only, replay, post-approval edits, or cross-task transfer', () => inRepo(dir => {`
+  - line 689: `const resOwner = hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', owner: 'approved for task 1', autoStart});`
+  - line 718: `writeFileSync(ledgerPath, '${existing}\n\n---\n\nentry: 99\nkind: approval\nrecord: plan-ledger\nplan: p1\napproved: meaning\ndate: 2026-12-17\nauthority: yes, approved\n\n## Approved\nartifact: ${changeFile('p1')}\nintent: ${hashes.intent}\nplan.meaning: ${hashes.plan.meaning}\nplan.exceptions: ${hashes.plan.exceptions}\nplan.tasks: ${hashes.plan.tasks}\n\n## Shown to the owner\n- Exception: task 1 on medium.planner (pi, claude-bridge/claude-opus-5-5, high) — needs extra reasoning\n');`
+
+#### `tests/govkit/loop-cli.test.mjs`
+
+- 123–128: `test('`loop start` refuses a plan whose remaining tasks are all done here, naming the hand path instead', () => inRepo(repo => {`:
+  - line 124: `const wt = reviewed(repo, HPLAN().replaceAll('Where: a worker', 'Where: here'));`
+
+#### `tests/govkit/loop-integration.test.mjs`
+
+- 54–146: `test('the real execution loop runs a retried task and a following task over subdirectory Write targets, with routine worker checks interleaved', () => inRepo(repo => {`:
+  - line 132: `Where: here`
+
+- 147–169: `test('the real execution loop runs one non-cheap worker task, then yields at Where: here with one planner wake', () => inRepo(repo => {`:
+  - line 147: `test('the real execution loop runs one non-cheap worker task, then yields at Where: here with one planner wake', () => inRepo(repo => {`
+
+#### `tests/govkit/loop-prerequisites.test.mjs`
+
+- 41–63: `test('a failed hand-over whose result is repaired is taken in as it stands, and one left unrepaired keeps its failed state', () => {`:
+  - line 43: `begin(repo); writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));`
+
+#### `tests/govkit/loop.test.mjs`
+
+- 487–496: `test('executionPolicy().tasks() queues every pending worker task and stops at Where: here', () => {`:
+  - line 487: `test('executionPolicy().tasks() queues every pending worker task and stops at Where: here', () => {`
+
+- 545–563: `test('Where: here stops the unified queue at the yield point, and routine retries do not wake the planner before that boundary', () => inRepo(repo => {`:
+  - line 545: `test('Where: here stops the unified queue at the yield point, and routine retries do not wake the planner before that boundary', () => inRepo(repo => {`
+
+#### `tests/govkit/migrate.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 12: `const HEAD = (kind, record, extra = '') => 'entry: 1\nkind: ${kind}\nrecord: ${record}\naction: planning\nroute: intent approved\ndate: 2026-01-01\nsession: s0\nauthority: yes\nbase: none\nsummary: Notes are searched\n${extra}';`
+
+#### `tests/govkit/plan.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 224: `Where: here`
+  - line 232: `Where: here`
+
+- 554–608: `test('checkPlan returns [] for the sound example', () => {`:
+  - line 570: `['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why>\n\n### 2.'], /task 1 still holds the placeholder/],`
+  - line 601: `['an empty Where', ['Where: here\n\n### 2.', 'Where:\n\n### 2.'], /task 1: Where is empty/],`
+
+- 685–690: `test('planNotes: a task done here is one note; tasks handed to a worker give none', () => {`:
+  - line 686: `assert.deepEqual(planNotes(parsePlan(PLAN.replace('Where: here\n\n### 2.', 'Where: a worker\n\n### 2.'))), [HERE]);`
+  - line 687: `assert.deepEqual(planNotes(parsePlan(PLAN.replaceAll('Where: here', 'Where: a worker'))), []);`
+
+- 710–751: `test('meaningDraft: the Items line and one row for each scenario, the last two cells left as the template has them', () => {`:
+  - line 747: `Where: here`
+
+- 767–774: `test('checkPlanRefs: a path a step marks new: is known to the whole task and to later tasks, so a Proof may name it plainly', () => {`:
+  - line 772: `const two = REF_PLAN({step: ''new: tests/govkit/other.test.mjs''}) + '\n### 2. U\n\nRealizes: Notes can be searched\nRead: 'README.md'\n- 2.1 'README.md': it changes\nProof: 'node --test tests/govkit/other.test.mjs' passes\nWhere: here\n';`
+
+- 851–867: `test('renumberSteps puts the steps of each task in order and says which', () => {`:
+  - line 867: `const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + ACTIONS + '## What changes where').replaceAll('Where: here', 'Where: a worker');`
+
+- 907–914: `test('checkPlan: a plan on the simple path refuses a task whose Where line is here; a plan beyond it, a raised plan and a Review line do not', () => {`:
+  - line 908: `const here = text => text.replace('Where: a worker\n\n### 2.', 'Where: here\n\n### 2.'), say = out => out.filter(m => /Where is "here"/.test(m));`
+
+- 1122–1136: `test('checkPlan: a task\'s Profile line names a known slot and gives its reason; a task without one is untouched', () => {`:
+  - line 1123: `const withLine = line => PLAN.replace('Where: here\n\n### 2.', 'Where: here\n${line}\n\n### 2.');`
+
+- 1137–1143: `test('task profiles exclude researcher while retaining worker and tier slots', () => {`:
+  - line 1138: `const check = profile => checkPlan(parsePlan(PLAN.replace('Where: here\n\n### 2.', 'Where: here\nProfile: ${profile}: a reason\n\n### 2.')), planCtx());`
+
+- 1707–1809: `test('parsePlan: progressive change.md parses # Intent, # Plan, ## Execution exceptions, # Delivery, and task fields', () => {`:
+  - line 1797: `assert.equal(p.intent.models, 'planner=medium.planner, executor=executor');`
+
+#### `tests/govkit/record.test.mjs`
+
+- 94–116: `test('record submit: a receipt per section, instructions stripped, answered by section on standard input, then complete', () => inRepo(repo => {`:
+  - line 97: `const file = join(intentDir(repo), 'research.question.md');`
+  - line 110: `const rec = startOf(intentDir(repo)).receipts['research.question.md'];`
+
+- 229–249: `test('the command writes authority; a section not used is answered "not applicable"', () => inRepo(repo => {`:
+  - line 245: `const qFile = join(intentDir(repo), 'research.question.md');`
+
+- 322–341: `test('the approval draft drops governance essay and duplicate manual field checks', () => inRepo(repo => {`:
+  - line 330: `assert.ok(/^\d+\. \w+ 'approve-intent'/m.test(again) && !/^\d+\. \w+ 'approve-plan'/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the Intent View holds Gate 0 approve-intent and no post-Gate-0 plan ask');`
+
+- 493–512: `test('an item draft overwritten without its foot is restored by submit, and the follow-up too', () => inRepo(repo => {`:
+  - line 510: `.replaceAll('Where: here', 'Where: a worker');`
+
+- 604–628: `test('pure record kinds: fileOf, kindOfFile and submitLine map each kind and draft file', () => {`:
+  - line 607: `['plan-ledger.approval.md', 'plan-ledger.plan-review.md', 'research.question.md', 'governance-ledger.approval.md', 'plan-ledger.delivery-review.md']);`
+
+#### `tests/govkit/render.test.mjs`
+
+- 46–56: `test('the records lines say where each draft is; a notice stands in for the card', () => {`:
+  - line 56: `// Additive-reveal planning views: Intent View before Gate 0, Expanded View after Gate 0 (same-session delta and fresh-session combined).`
+
+- 57–66: `test('Intent View renders only Intent and shared research steps before Gate 0', () => {`:
+  - line 57: `test('Intent View renders only Intent and shared research steps before Gate 0', () => {`
+
+- 67–78: `test('Expanded View same-session delta prints only newly unlocked Plan steps with Intent locked by default', () => {`:
+  - line 67: `test('Expanded View same-session delta prints only newly unlocked Plan steps with Intent locked by default', () => {`
+
+- 79–86: `test('Expanded View fresh-session combined view includes Intent reference and unlocked Plan steps', () => {`:
+  - line 79: `test('Expanded View fresh-session combined view includes Intent reference and unlocked Plan steps', () => {`
+
+- 256–268: `test('atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone', () => {`:
+  - line 258: `assert.match(card, /Run the loop for worker tasks; do a 'Where: here'\s+task here\./i,`
+
+#### `tests/govkit/research.test.mjs`
+
+- 71–91: `test('CLI research list and show dispatch to the research commands', () => inRepo(repo => {`:
+  - line 90: `assert.match(bad.stderr, /usage: govkit research list/);`
+
+#### `tests/govkit/reviewed-approval-form.test.mjs`
+
+- fixture/helper or before first named test:
+  - line 13: `.replace('## Simpler alternatives considered', '## Parts affected\n\n- 'README.md': the find command is described · used by: readers\n- 'new: search.txt': the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')`
+
+#### `tests/govkit/section-hash.test.mjs`
+
+- 64–96: `test('duplicate special plan sections fail closed', () => {`:
+  - line 69: `const ratedChange = ({risk = 'low', openness = 'low', reach = 'low', models = 'planner=low.planner', scope = 'Add feature A', pathLine = ''} = {}) => '# Intent`
+
+#### `tests/govkit/start-inputs.test.mjs`
+
+- 84–109: `test('planning intent keeps its sections and scopes follow-ups and research to touched capabilities', () => {`:
+  - line 106: `assert.match(re, /Other research entries: 1 — list them: govkit research list; show one: govkit research show <n>/);`
+
+#### `tests/govkit/usage.test.mjs`
+
+- 139–157: `test('a taken hand adds Govkit-Worker-Usage to the route', () => {`:
+  - line 144: `writeFileSync(join(dir, 'research.question.md'), q);`
+
+- 158–169: `test('a failed hand keeps its usage, and the route writes Govkit-Worker-Usage', () => {`:
+  - line 162: `writeFileSync(join(dir, 'research.question.md'), fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'})));`
+
+## Repository surfaces
+All paths in the answer and test inventory exist in this checkout. `govkit/text-limits.txt` exists and is used by `govkit/bin/text-limits.mjs`; `AGENTS.md` exists and its managed static block is generated from source rules. `govkit/config/gates.yaml` exists as named by the requirements and cards; its thresholds are also exposed by the test matches. The inventory includes matching fast and slow files; a task should pin the specific affected slow files after implementation scope is settled, not assume every fixture mention requires a test run.
+
+## External sources
+None needed: the assignment expressly excluded external sources.
+
+## What this changes
+Plan for requirement alignment as well as code, card, static-block, template, text-budget and focused fast/slow proofs. A wording expansion cannot assume spare bytes. The list of literal test matches is a useful starting point, not a complete approved proof list.
+
+## Not checked
+No tests executed, per budget. This report stopped at the budget rather than asserting completeness: broad semantic review of every test and full dependency mapping of every rendered variant against every changed rule was not completed. Search terms may miss renamed or indirect assertions; nearest-test association is mechanical and can misattribute helpers. No external sources or implementation changes checked. No proposed final wording was available, so no raise can be predicted with certainty.
+
+## Supersedes
+none
+
+---
+
+entry: 397
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 1c60b9765
+summary: Research dispatch reuses draft and hand machinery; two distinct file-count policies need coordinated replacement
+concerns: unified-planner-and-fast-execution, research
+answers: 3
+outcome: answered
+
+## Answer
+
+1. Observed: `govkit/bin/govkit.mjs` rejects research forms other than `list` and `show` before dispatch, uses global VALUE/SWITCH parsing, per-form `allowed` and positional arity, then routes to `listResearch` or `showResearch` in `govkit/bin/lib/research.mjs`, which read committed records only. `named` selects the plan checkout and triggers worker checking; `writes`, intake checking and `refuseWhilePlanner` guard mutations. New dispatch must be included in all three without changing list/show semantics; reserve those words or introduce a nonambiguous explicit dispatch verb for names that collide. Update help, option parsing, arity and validation; `--wait`/`--timeout` should mirror hand behavior and launch uncertainty must not cause a second launch.
+
+Observed: `recordNew` in `govkit/bin/lib/record-cmd.mjs` creates a template via `newEntry`, tracks untouched draft hash in `.start.json`; `recordSubmit` validates and stores a hash receipt, not a records-branch commit. Planning `action.mjs` keeps research drafts and later route validates and commits them; question entries use `govkit/records/research.md` sections Question, Where to look, Budget and stop, Handed to, plus summary/concerns/status. `hand.mjs` `researchInputs` reads `research.question.md`; `hand-core.mjs` `researchPacket` parses separated entries, selects 1-based positions, checks unchanged default template, and sends those exact draft entries. Handoff locks per change, allows parallel research only on disjoint positions, pins state and handles failed/uncertain launch; return is filed through the ordinary hand machinery. Draft position is not necessarily the eventual committed research ledger entry number. `research list/show` reads committed entries, so a generated, submitted draft is not immediately visible there. Inference: implement an append-safe helper which generates a complete question using existing template and validation, preserves existing nonempty drafts/receipts, appends with a stable position, submits/revalidates the whole draft, and invokes existing `hand` for exactly that position. Do not bypass hand locks, caller ownership, model ceilings, reporting or record validation. A failure after creating a question needs explicit recoverable output and no duplicate retries; concurrency/numbering, multiline input and list/show-name collisions need tests. Whether to commit the question immediately is a separate contract decision: existing flow commits at route, and claiming immediate committed visibility would be false. Proposed flags `--where`, `--concerns`, `--budget` need specified required/default behavior, formatting and validation; no current contract establishes their semantics.
+
+2. Observed: two independent three-file policies exist. `govkit/config/gates.yaml` `thresholds.research.inline_max_files: 3` is validated in `govkit/bin/lib/gates-core.mjs` as a nonnegative integer and mapped to `inlineMaxFiles`; Gate 1 tests snapshot `fileCount` and exact equality of min risk/openness to configured low tier. `gates-config.mjs` loads trusted-revision policy, hashes it, and `planGateSnapshot` defaults files to task write paths: this is planned changed-file count, not observed research reads. `advance.mjs` and `complete.mjs` supply changed-file counts in other snapshots. `framework-core.mjs` prints this threshold. Separately `govkit/bin/lib/config.mjs` validates `planning.read_limit` and defaults to 3; `models.mjs` and `models-core.mjs` print it via `action.mjs` start planning. `govkit/trace.md` explicitly says nothing counts what a session read. `measure.mjs` measures session cost after the fact, not file/read volume; `render.mjs` was not found to implement this cap. `capabilities/research.md` binds three named files unless project sets another number; `govkit/rules/research.md`, `govkit/cards/planning.md`, `govkit/docs/install-and-update.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/design.md`, and `govkit/trace.md` are related policy/text surfaces. Do not silently replace an owner-controlled requirement: owner must approve requirement changes.
+
+Inference: define an explicit budget unit and scope, including whether output bytes/lines are cumulative across commands and stages, whether metadata searches and repeated content count, what is excluded, and how overflow delegates; `rg`, bounded `git log`, `wc -l`, and range reads can support bounded exploration but are not enforcement by themselves. Decide how a gate without actual reading telemetry judges volume: replacing fileCount with planned write files would retain a false proxy. Choose explicit unknown/worker fallback or label it guidance, and preserve other uses of fileCount for execution/review. Migration/compatibility of both schemas and trusted digest changes, existing project config, and framework/help/start output need explicit decisions and tests. No measured budget threshold follows from this audit.
+
+3. Six taken-up records, observed (possible approaches are proposals, not already-binding requirements):
+- `records:follow-ups/for-simple-work-of-a-few-lines-with-a-co-20261207.md`: low-size simple edits with command proof could be done and delivery self-reviewed by planner without another owner ask; define strict size/proof eligibility and its interaction with independent review.
+- `records:follow-ups/the-limit-on-what-a-planning-session-rea-20261208.md`: owner wants the read constraint at any point, not only before first hand; notes unresolved tension with writing tasks from code and also flags superficial/incomplete research. Owner's words say delegate to a planner; do not silently rewrite that as a specific worker type.
+- `records:follow-ups/ensure-planners-use-govkit-hand-unit-res-20261215.md`: native subagents bypass ledger/hand; merged intake audit case also bypassed planning. Preserve read-only classification distinction while ensuring governed research goes through the kit.
+- `records:follow-ups/optimize-whole-delivery-cost-with-warm-c-20261217.md`: evidence of 7.3 million output characters over failed attempts; compare total accepted-result cost including cold starts, retries, review and owner time; bounded assignments, share discovery, keep context when permitted, independent review, re-slice rather than blind repeat; distinguish billing from measured use.
+- `records:follow-ups/grep-downstream-test-fixtures-before-wri-20261213.md`: shared-contract tightening broke downstream fixtures over three rounds; inventory downstream fixture consumers before correction tasks, including shared helpers and slow tests.
+- `records:follow-ups/open-ended-exploration-needs-its-own-way-20261208.md`: first question should express need and survey host/code options beyond current mechanisms; do not assert impossible without a trial or explicit untried mark. A separate exploration step is only a possible approach; research scope/worker strength untested.
+
+4. Brief external practice check supports consistent named flags, clear help and subcommand grouping, and distinguishes per-file from global result bounds. Neither establishes a universal agent read-volume number; exact budget, cumulative tracking, and lifecycle are repository-specific choices. Confidence high for inspected code and records, moderate for proposed design, not implementation proof.
+
+## Repository surfaces
+
+- `govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/research-core.mjs` — exists; CLI and committed-ledger display.
+- `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/records.mjs`, `govkit/records/research.md`, `govkit/bin/lib/action.mjs` — exists; generation, validation, receipt, route and question template. The requested `govkit/bin/lib/record.mjs` is missing; actual command helper is `record-cmd.mjs`.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs` — exists; packet selection, worker dispatch/return and concurrency guard.
+- `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gates-config.mjs`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/complete.mjs` — exists; gate policy, snapshots and printing.
+- `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/action.mjs` — exists; separate planner limit and start display.
+- `govkit/bin/lib/measure.mjs`, `govkit/bin/lib/render.mjs` — exists but not used for the read cap, based on targeted search; measure is cost reporting.
+- `capabilities/research.md`, `govkit/rules/research.md`, `govkit/cards/planning.md`, `govkit/records/research.md`, `govkit/docs/install-and-update.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/design.md`, `govkit/trace.md` — exists; requirement, instructions, design and documentation.
+- `tests/govkit/research.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs` — exists; affected behavior/fixtures; use targeted downstream inventory before setting final proof.
+- The six `records:follow-ups/` paths named above — exists on records branch and marked taken by this change. These are Git branch paths, not change-worktree files.
+
+## External sources
+
+- Command Line Interface Guidelines, https://clig.dev/ (accessed 2026-12-17): group related subcommands, use clear long flags consistently and actionable help; flags versus obvious positional arguments are options, not a mandate for this syntax.
+- ripgrep manual, https://man.archlinux.org/man/rg.1.en (accessed 2026-12-17): `--max-count` is per file, and context adds output; an overall cap needs a different measure. No universal research budget claimed.
+
+## What this changes
+
+Rules in a one-command adapter around existing record and hand workflows, not a separate unguarded launcher. Rules out treating changed-file count or session cost as observed read volume. Preserve both existing list/show and manual drafts. Coordinate requirement, two configurations, documentation, gate semantics and tests; explicitly decide collisions, draft visibility, failure recovery, tracking and lifecycle before setting a contract.
+
+## Not checked
+
+No tests run or implementation attempted. Only focused searches and code ranges were read; full downstream fixture inventory, all route commit/renumber internals, exact config migration compatibility and every help rendering path need task-stage verification. External check was brief, not a comparative study or evidence for a numerical bound.
+
+## Supersedes
+
+none
