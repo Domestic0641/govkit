@@ -305,15 +305,17 @@ Proof: `node --test tests/govkit/gates-core.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: owns core gate policy schema, pure evaluator, hunk parser, and descriptors
 
-### 2. Generate visual gate flow and plain-English decision table in `govkit framework gates`
-Realizes: The ratings decide which steps are done
-Write: `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/framework.mjs`, `tests/govkit/framework.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
+### 2. Wire `planning.read_budget_lines` override and generate visual gate flow and plain-English decision table in `govkit framework gates`
+Realizes: The ratings decide which steps are done; A session that plans reads little of the repository itself
+Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/framework.mjs`, `tests/govkit/framework.test.mjs`
+Read: `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table (name, criteria & logic from live config + `effectiveReadBudget`, decision, consequences) directly from `describeGates`.
-- 2.2 `govkit/bin/lib/framework.mjs`: load project config override and pass live policy + descriptors into `framework-core.mjs`.
-- 2.3 `tests/govkit/framework.test.mjs`: verify red first, then test visual gate flow, plain-English overview, and non-default read-budget agreement in `govkit framework gates`.
+- 2.1 `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override (accepting legacy `planning.read_limit` fallback without duplicating the 400-line default).
+- 2.2 `govkit/bin/lib/gates-core.mjs`: accept `projectConfig?.planning?.read_budget_lines ?? projectConfig?.planning?.readBudgetLines` in `effectiveReadBudget(gatesConfig, projectConfig)` alongside `research.inlineReadBudget`.
+- 2.3 `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table (name, criteria & logic from live config + `effectiveReadBudget`, decision, consequences) directly from `describeGates`.
+- 2.4 `govkit/bin/lib/framework.mjs`: load project config override via `config.mjs` and pass live policy + descriptors into `framework-core.mjs`.
+- 2.5 `tests/govkit/framework.test.mjs`: verify red first, then test visual gate flow, plain-English overview, and non-default `planning.read_budget_lines` read-budget agreement in `govkit framework gates`.
 Proof: `node --test tests/govkit/framework.test.mjs` passes with 0 failures.
 Where: a worker
 
@@ -336,7 +338,7 @@ Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`
 Verify: command
 Actions: none
 - 4.1 `new: govkit/bin/lib/gate-snapshot.mjs`: extract single shared collector computing git diff lines, `countDiffHunks`, changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), and `usedWarmAnchor` for `advance`, `deliver`, and `complete`.
-- 4.2 `govkit/bin/lib/advance.mjs`: consume `gate-snapshot.mjs`, replace fabricated `planReview`/inferred delivery with committed `# Plan` baseline + actual `deliver-check` evidence + unchanged Intent-hash Gate 4 binding, route Gate 5 via `evaluateTaskExecution`, and dispatch an isolated `delivery-review` worker exactly once (idempotent on restart, blocking merge, distinct from hard proof failure) when Gate 6 escalates.
+- 4.2 `govkit/bin/lib/advance.mjs`: consume `gate-snapshot.mjs`, pass loaded `projectConfig` from `config.mjs` into `evaluateGates`, replace fabricated `planReview`/inferred delivery with committed `# Plan` baseline + actual `deliver-check` evidence + unchanged Intent-hash Gate 4 binding, route Gate 5 via `evaluateTaskExecution`, and dispatch an isolated `delivery-review` worker exactly once (idempotent on restart, blocking merge, distinct from hard proof failure) when Gate 6 escalates.
 - 4.3 `govkit/bin/lib/complete.mjs`: consume `gate-snapshot.mjs` and enforce `isAllLowUnprotected` plus all independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
 - 4.4 `tests/govkit/advance.test.mjs`: test no-review path end-to-end (missing/stale/failed proof, changed Intent), Gate 5 dispatch, idempotent isolated Verification dispatch blocking merge on oversized/unplanned low-risk edit, and Gate 7 vetoes.
 Proof: `node --test tests/govkit/advance.test.mjs` passes with 0 failures.
@@ -421,16 +423,15 @@ Actions: none
 Proof: `node --test tests/govkit/research.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 11. Wire single `effectiveReadBudget` into `config.mjs`, `models.mjs`, and `models-core.mjs`
+### 11. Wire single `effectiveReadBudget` into `models.mjs` and `models-core.mjs`
 Realizes: A session that plans reads little of the repository itself
-Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `tests/govkit/models.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
+Write: `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `tests/govkit/models.test.mjs`
+Read: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 11.1 `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override (accepting legacy `planning.read_limit` fallback without duplicating the 400-line default).
-- 11.2 `govkit/bin/lib/models.mjs`: resolve effective read budget via `effectiveReadBudget(gatesConfig, projectConfig)` and pass to `models-core.mjs`.
-- 11.3 `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line from the resolved budget.
-- 11.4 `tests/govkit/models.test.mjs`: test default from `gates.yaml`, non-default `planning.read_budget_lines` override, legacy `planning.read_limit` compatibility, and agreement with `effectiveReadBudget` (testing numeric/contract values, not cross-module prose).
+- 11.1 `govkit/bin/lib/models.mjs`: resolve effective read budget via `effectiveReadBudget(gatesConfig, projectConfig)` and pass to `models-core.mjs`.
+- 11.2 `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line from the resolved budget.
+- 11.3 `tests/govkit/models.test.mjs`: test default from `gates.yaml`, non-default `planning.read_budget_lines` override, legacy `planning.read_limit` compatibility, and agreement with `effectiveReadBudget` (testing numeric/contract values, not cross-module prose).
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/start-inputs.test.mjs` passes with 0 failures.
 Where: a worker
 
