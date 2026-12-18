@@ -1,7 +1,7 @@
 // Pure action decisions and text composition from action.mjs. No I/O imports.
 import {join} from 'node:path';
 import {ACTIONS, NAME, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, changeFile, planLedger} from './paths.mjs';
-import {FACTORS, RATINGS, isDue, follows, holdsOf, parsePlan, phaseOneRatingsOf, assignmentOf, revisedShown, intentShown, placeholderIn, tasksPartProblem} from './plan.mjs';
+import {FACTORS, RATINGS, isDue, follows, holdsOf, parsePlan, phaseOneRatingsOf, assignmentOf, revisedShown, intentShown, placeholderIn, tasksPartProblem, parseWarmAnchor} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {SEP, parseLedger, listEntries, answerOf} from './records-core.mjs';
 import {hv, collapse, setHeader} from './target-core.mjs';
@@ -10,7 +10,7 @@ import {heldLine} from './level-core.mjs';
 import {standingLine} from './models-core.mjs';
 import {BLOCKED_TARGET, FINDINGS_TARGET} from './framework-core.mjs';
 import {didYouMean} from './suggest.mjs';
-import {evaluateGates} from './gates-core.mjs';
+import {evaluateGates, evaluateTaskExecution} from './gates-core.mjs';
 
 // One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
 export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;
@@ -212,10 +212,30 @@ export function cheaperPlannerPrompt(called, call, name) {
 
 export const isHere = t => /^here\b/i.test(String(t?.where ?? '').trim());
 // The next unit of pending work: a task with Where: here yields to the planner, any other task is one worker unit; never a batch.
-export function nextUnit(tasks) {
+export function nextUnit(tasks, ctx = {}) {
   const list = (tasks ?? []).filter(Boolean), first = list[0] ?? null;
   if (!first) return {kind: 'none', task: null, remaining: false};
-  return {kind: isHere(first) ? 'planner' : 'worker', task: first, remaining: list.length > 1};
+  let planner = isHere(first);
+  if (ctx.gatesConfig) {
+    const has = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
+    const fresh = !has(ctx.reopenedTasks, first.n) || has(ctx.freshWarmTasks, first.n);
+    const reopened = has(ctx.reopenedTasks, first.n);
+    const freshWarmAnchor = has(ctx.freshWarmTasks, first.n);
+    const files = (first.write ?? []).map(x => typeof x === 'string' ? x : x.path);
+    const verdict = evaluateTaskExecution({
+      files,
+      taskCount: list.length,
+      pendingCount: list.length,
+      where: first.where ?? '',
+      reopened,
+      freshWarmAnchor,
+      ratings: ctx.ratings,
+      capabilityDeltas: ctx.capabilityDeltas,
+      verify: first.verify,
+    }, ctx.gatesConfig);
+    planner = Boolean(parseWarmAnchor(first.where) && fresh && verdict.mode === 'in-context');
+  }
+  return {kind: planner ? 'planner' : 'worker', task: first, remaining: list.length > 1};
 }
 
 // What follows from a plan's ratings, for the card and the routes: null for a plan with none (a Review line, or no plan yet), so every step is due.
@@ -226,8 +246,8 @@ export const followsOf = (text, requirementText = false, kitText = false, gatesC
   if (!p.ratings?.present) return null;
   const r = p.ratings;
   const gateSnapshot = {
-    files: [...new Set((p.tasks ?? []).flatMap(t => t.write ?? []).filter(Boolean))],
-    capabilityDeltas: Boolean(p.items?.length && requirementText),
+    files: [...new Set((p.tasks ?? []).flatMap(t => (t.write ?? []).map(x => typeof x === 'string' ? x : x.path)).filter(Boolean))],
+    capabilityDeltas: p.items?.length && requirementText ? [true] : [],
     taskCount: (p.tasks ?? []).filter(t => t.n !== null).length,
     ratings: {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'},
   };

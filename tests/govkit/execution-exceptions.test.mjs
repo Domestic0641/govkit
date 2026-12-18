@@ -1,11 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {assembleChange} from '../../govkit/bin/lib/change-artifact.mjs';
 import {hashSections, hashExecutionExceptions} from '../../govkit/bin/lib/section-hash.mjs';
 import {validateExceptionLaunch, tasksPacket, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
+
+const gatesConfig = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
 
 const sha1 = s => createHash('sha1').update(String(s)).digest('hex');
 
@@ -261,7 +265,16 @@ test('validateExceptionLaunch invalidates on task or exception edits without inv
     entry, approvalCommit: 'commit-123', apTaskHash: taskHash, headPlanText: withDelivery,
   }).ok, true);
 
-  const pkt = tasksPacket({text: original, plan: parsePlan(original), tasks: [1], commit: 'c1'}, {sha1});
+  const pkt = tasksPacket({
+    text: original,
+    plan: parsePlan(original),
+    tasks: [1],
+    commit: 'c1',
+    gatesConfig,
+    pendingCount: 1,
+    reopenedTasks: [],
+    freshWarmTasks: [],
+  }, {sha1});
   const emptySnap = {index: {}, worktree: {}};
   const resultText = [
     'entry: 1',

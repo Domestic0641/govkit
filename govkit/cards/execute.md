@@ -17,10 +17,8 @@ executor
    that no "Actions:" line names) is a blocker for the planner: take
    `findings`; the executor never approves it.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Run the loop for worker tasks; do a `Where: here`
-   task here. On re-entry by `delivery corrected`, the planner makes a fix
-   itself when it is a small, bounded, low-risk edit; otherwise it runs the
-   loop with the lines to fix in the packet.
+2. delegate `hand-tasks` · Run `Execution` identically for initial and repair
+   tasks: run `loop`/`worker` when forced, or fresh warm `Where: here`.
    - Ref: rules `workers`
    - Invokes: worker
    - Passes: one task with the Meaning lines it realizes, and nothing else from this context

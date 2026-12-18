@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, readdirSync, cpSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, next, draftPlan as openPlan, open} from '../../govkit/bin/lib/action.mjs';
 import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
 import {simpleReport, preflightBlockers, requirementChanges, completionScenarios, completionReviewLines, deliveredLines, ratingLinesFrom, appliedText, confirmRows, confirmLines} from '../../govkit/bin/lib/complete-core.mjs';
 import {parseItem, parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -801,6 +801,74 @@ test('Gate 7 auto-merge fails closed on human-only, missing, or stale scenarios,
     git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'open finding');
     const main = tipOf(repo, 'main');
     assert.throws(() => acceptedRoute(ctx(wt), {t: {kind: 'plan', name: 'p1', label: 'plan p1'}, entries: [], message: 'completion: accepted (plan p1)'}), /open-findings/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+});
+
+test('in-session end-to-end merge: all-low known-unprotected change opens in-session, executes, and auto-merges', () => inRepo(repo => {
+  seededIntent(repo, {items: {alpha: {noChange: true}}});
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'});
+  firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  const draft = openPlan(c, {name: 'p1', items: 'alpha'}).path;
+  const simpleBody = RATED('low')
+    .replace(/^Realizes: .*/m, 'Realizes: alpha')
+    .replace(/## How each scenario is shown[\s\S]*?(?=## )/, '## How each scenario is shown\n\n- none: no requirement scenarios\n\n');
+  writeFileSync(draft, CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: small\nOpenness: low: clear\nReach: low: one file\n', simpleBody));
+  route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  const wt = open(c, {name: 'p1', items: 'alpha', approved: 'yes'}).worktree;
+  const st = JSON.parse(read(join(draftsIn(wt), '.start.json')));
+  assert.equal(st.inSession, true);
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
+  execute(wt, 'p1', undefined, 'no', 'w1 · test');
+  passDeliveryReview(wt);
+  const out = merge(wt).output;
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.match(reportOf(out), /Gate 7: auto-merge/);
+}));
+
+test('Gate 7 negative auto-merge veto tests when all ratings are low: manual scenario, waiver, text-limit raise, stale proof', () => {
+  // 1. Manual scenario with all ratings low fails closed without --owner
+  inRepo(repo => {
+    seededIntent(repo, {items: {alpha: {noChange: false}}});
+    const wt = openAndPlan(repo, {plan: SIMPLE(false).replace('| proof |', '| owner |')});
+    execute(wt, 'p1', undefined, 'no', 'w1 · test');
+    passDeliveryReview(wt);
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|human-only|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 2. Waiver with all ratings low fails closed without --owner
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+    const entry = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence').at(-1);
+    writeFileSync(ledger, appendEntry(text, entry.raw.replace(/^entry:.*$/m, 'entry: ?').replace(/^kind: evidence$/m, 'kind: waiver') + '\nWaived: check\n'));
+    git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'waiver');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|waiver-veto|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 3. Text-limit raise with all ratings low fails closed without --owner
+  inRepo(repo => {
+    commitOnMain(repo, {'govkit/text-limits.txt': '10 a.md\n'}, 'seed text limits');
+    seededIntent(repo, {items: {alpha: {noChange: false}}});
+    const wt = openAndPlan(repo, {plan: SIMPLE(false).replace('## Tasks', '## Kit text proof\n\n- `node govkit/bin/text-limits.mjs --lower`: 0 raises\n\n## Tasks')});
+    execute(wt, 'p1', undefined, 'no', 'w1 · test');
+    passDeliveryReview(wt);
+    mkdirSync(join(wt, 'govkit'), {recursive: true});
+    writeFileSync(join(wt, 'govkit/text-limits.txt'), '12 a.md\n');
+    git(wt, 'add', 'govkit/text-limits.txt'); git(wt, 'commit', '-q', '-m', 'raise limit');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|limit-raise|owner-accept/);
+    assert.equal(tipOf(repo, 'main'), main);
+  });
+  // 4. Stale proof with all ratings low fails closed without --owner
+  inRepo(repo => {
+    const wt = simpleToCompletion(repo);
+    commitOnMain(repo, {'other.txt': 'main moved\n'}, 'move main');
+    const main = tipOf(repo, 'main');
+    assert.throws(() => merge(wt), /gate-failed|stale|owner-accept/);
     assert.equal(tipOf(repo, 'main'), main);
   });
 });

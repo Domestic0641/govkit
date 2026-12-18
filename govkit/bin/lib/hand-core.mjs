@@ -8,6 +8,48 @@ import {findingsOf as coreFindingsOf, idOf} from './finding-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {usableSnapshot, changedPaths, currentDeliveryReview, deliveryCorrections} from './deliver-core.mjs';
+import {evaluateTaskExecution} from './gates-core.mjs';
+
+const hasTask = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
+export function planCapabilityDeltas(plan) {
+  const raw = plan?.intent?.capabilityDeltas;
+  return raw && !/^none\b/i.test(String(raw).trim()) ? [raw] : [];
+}
+export function planRatingsOf(plan) {
+  const r = plan?.ratings ?? {};
+  if (r.present) {
+    return {
+      risk: r.risk?.rating || 'high',
+      openness: r.openness?.rating || 'high',
+      reach: r.reach?.rating || 'high',
+    };
+  }
+  const lvl = plan?.review?.level ?? '';
+  if (lvl === 'challenge') return {risk: 'high', openness: 'high', reach: 'high'};
+  if (lvl === 'review') return {risk: 'middle', openness: 'middle', reach: 'low'};
+  return {risk: 'low', openness: 'low', reach: 'low'};
+}
+function assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  if (!gatesConfig || typeof gatesConfig !== 'object') throw new Error('Gate 5 admission requires gatesConfig');
+  if (!Number.isInteger(pendingCount) || pendingCount < 0) throw new Error('Gate 5 admission requires a non-negative integer pendingCount');
+  if (reopenedTasks === undefined || reopenedTasks === null) throw new Error('Gate 5 admission requires reopenedTasks');
+  if (freshWarmTasks === undefined || freshWarmTasks === null) throw new Error('Gate 5 admission requires freshWarmTasks');
+}
+export function admitTaskExecution(task, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
+  const a = assignmentOf(task, {actions: task.actions});
+  return evaluateTaskExecution({
+    where: task.where ?? '',
+    verify: a.verify || 'command',
+    files: a.write,
+    capabilityDeltas: planCapabilityDeltas(plan),
+    ratings: planRatingsOf(plan),
+    pendingCount,
+    taskCount: pendingCount,
+    reopened: hasTask(reopenedTasks, task.n),
+    freshWarmAnchor: hasTask(freshWarmTasks, task.n),
+  }, gatesConfig);
+}
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 export const TEMPLATE = {research: {id: 'research', entry: 'report'}, tasks: {id: 'plan-ledger', entry: 'evidence'},
@@ -105,14 +147,15 @@ export function researchPacket({dir, text, drafts = {}, questions, file = 'resea
   return {numbers: picks, inputs: picks.map(n => ({heading: `Question ${n}`, body: fence(entries[n - 1].raw).join('\n')}))};
 }
 // Pure packet composition for tasks over plain plan text, parsed plan, ledger and pre-read item/kit facts.
-export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [], kt = null, ledgerText = '', pinned = null}, {sha1} = {}) {
+export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [], kt = null, ledgerText = '', pinned = null, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}, {sha1} = {}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
   const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
   if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
   for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
-  // A task the plan puts in the planner's own hands stays there: no hand, ordinary or from the loop, may take it over the Where line the owner approved.
-  const mine = [...new Set(tasks)].filter(n => /^here\b/i.test(String(plan.tasks.find(x => x.n === n).where ?? '').trim()));
+  // Gate 5 admission: a task admitted as in-context stays with the planner; reopened or forced-worker tasks are admitted for workers.
+  const mine = [...new Set(tasks)].filter(n => admitTaskExecution(plan.tasks.find(x => x.n === n), {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context');
   if (mine.length) throw refuse('planner-only', 'retry-safe', `task ${mine.join(', ')} names ${mine.length === 1 ? 'its' : 'their'} Where line as here: the planner does ${mine.length === 1 ? 'it' : 'them'}, and a hand cannot take that over; hand only the tasks a worker owns, and do ${mine.length === 1 ? 'this one' : 'these'} yourself.`, NOTHING_WRITTEN);
   // Tasks that call for different profiles are not handed in one call: the refusal says which go together.
   const profileOf = n => plan.tasks.find(x => x.n === n).profile, nameOf = n => profileOf(n)?.name ?? 'executor';
@@ -217,12 +260,13 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
 // The inputs of a loop-dispatched eligible task: its minimal packet, its pinned assignment and the state before it started, read exactly as an
 // ordinary task hand pins them, so that its return is checked against the same terms.
 // Pure packet composition for a loop-dispatched eligible task over plain plan text, ledger and pinned map facts.
-export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned = null}, {sha1} = {}) {
+export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned = null, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}, {sha1} = {}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
   const no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
   const task = (plan.tasks ?? []).find(x => x.n === loop.task);
   if (!task) throw no(`the plan has no task ${loop.task}.`);
-  // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
-  if (/^here\b/i.test(String(task.where ?? '').trim())) throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
+  // Gate 5 admission: an in-context task stays with the planner; reopened or forced-worker tasks are admitted for the loop.
+  if (admitTaskExecution(task, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
   const block = taskBlockOf(text, loop.task);
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
   const assignment = {...assignmentOf(task, {actions: task.actions}), commit, taskSha1: sha1(block.text)};

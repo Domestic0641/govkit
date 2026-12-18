@@ -1,9 +1,16 @@
-// Committed research entries on the records branch: capability matching, listing and showing by number.
+// Committed research entries on the records branch: capability matching, listing, showing by number, and one-command dispatch.
+import {readFileSync, writeFileSync} from 'node:fs';
+import {dirname} from 'node:path';
 import {readRecord} from './store.mjs';
-import {parseLedger} from './records.mjs';
+import {parseLedger, newEntry, isInstruction} from './records.mjs';
 import {RESEARCH_FILE} from './paths.mjs';
-import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {matchCapabilities, collapse, asList} from './research-core.mjs';
+import {recordNew, recordSubmit} from './record-cmd.mjs';
+import {hand} from './action.mjs';
+import {handWait} from './hand.mjs';
+import {readStart, sha1} from './target.mjs';
+import {today, sessionOf, defaultOrHead, shortRef} from './inputs.mjs';
 export {matchCapabilities};
 
 const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
@@ -38,4 +45,66 @@ export function showResearch(repo, ids) {
     picked.push(found.raw);
   }
   return {output: picked.join('\n\n---\n\n') + '\n'};
+}
+
+function fillSections(text, values) {
+  const lines = text.split('\n'), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    out.push(l);
+    if (/^## /.test(l) && values[l] !== undefined) {
+      while (i + 1 < lines.length && isInstruction(lines[i + 1])) i++;
+      out.push(values[l]);
+    }
+  }
+  return out.join('\n');
+}
+
+// Record one question in research.question.md, validate/submit its receipt, and hand it to a research worker.
+export function dispatchResearch(ctx, {name, question, where, concerns, budget, wait = false, timeout} = {}) {
+  const q = String(question ?? '').trim();
+  if (!q) throw refuse('bad-question', 'retry-safe', 'give a question to research.', NOTHING_WRITTEN);
+  const {repo, kitRoot, env} = ctx;
+  const {path} = recordNew(ctx, {name, kind: 'question'});
+  const dir = dirname(path), started = readStart(dir), existing = readFileSync(path, 'utf8');
+  const untouched = Boolean(started?.drafts?.['research.question.md'] && sha1(existing) === started.drafts['research.question.md'].sha1) || existing.trim() === '';
+  const raw = newEntry(kitRoot, 'research', 'question', {
+    action: started.action,
+    route: 'pending',
+    date: today(),
+    session: sessionOf(env),
+    base: shortRef(repo, defaultOrHead(repo)),
+    summary: collapse(q),
+    concerns: collapse(concerns ?? '') || name,
+  });
+  const entryText = fillSections(raw, {
+    '## Question': q,
+    '## Where to look': String(where ?? '').trim() || 'repository surfaces related to this work',
+    '## Budget and stop': String(budget ?? '').trim() || 'bounded single-question research; stop when the decision is settled',
+    '## Handed to': 'handed to a research worker via govkit research',
+  });
+  const nextText = untouched ? entryText : `${existing.replace(/\n*$/, '\n')}\n---\n\n${entryText}`;
+  writeFileSync(path, nextText);
+  let pos;
+  try {
+    pos = parseLedger(nextText).entries.length;
+    const sub = recordSubmit(ctx, {name, kind: 'question'});
+    if (!sub.complete) throw refuse('incomplete-record', 'retry-safe', sub.output.trim(), NOTHING_WRITTEN);
+  } catch (e) {
+    writeFileSync(path, existing);
+    throw e;
+  }
+  let res;
+  try {
+    res = hand(ctx, {name, unit: 'research', questions: String(pos), wait});
+  } catch (e) {
+    const retry = `question ${pos} recorded in research.question.md; retry with: govkit hand ${name} --unit research --questions ${pos}`;
+    if (e instanceof Refusal) throw new Refusal(`${e.message} ${retry}`, e.exit);
+    throw refuse('launch-failed', 'stop', `${String(e?.message ?? e).split('\n')[0]}.`, retry);
+  }
+  if (wait && res.id) {
+    const w = handWait(ctx, {id: res.id, ...(timeout !== undefined ? {timeout} : {})});
+    return {...res, output: res.output + w.output, pos};
+  }
+  return {...res, pos};
 }

@@ -179,58 +179,50 @@ Every session the kit starts or runs in carries a name that begins with its role
 (plan `completed-session-starts-planning`)
 
 ### Requirement: A change's sessions sit in the change's own workspace (R8)
-The planner of a change and every worker of that change are started in one workspace named for the change.
+At Intent approval, a single mechanical check decides workspace creation: when `risk = low`, `openness = low`, `reach = low`, and no protected surface is touched, the initial session continues as active planner/executor without spawning a separate workspace or second planner; otherwise, the kit creates a dedicated workspace named for the change with the planner, workers, and reviewers living there.
 
-#### Scenario: The planner of a change
-- WHEN the kit starts a change's planner
-- THEN the planner runs in a workspace named for the change, in the change's own folder
+#### Scenario: Low-low-low unprotected change stays in initial session
+- WHEN Intent is approved with `risk = low`, `openness = low`, `reach = low`, and no protected surface
+- THEN the initial session stays the active planner/executor on the change's branch without spawning a second planner session or separate workspace
 
-#### Scenario: A worker of a change
-- WHEN work is handed to a worker for a change that has a workspace
-- THEN the worker's session is started in that workspace
+#### Scenario: Higher-rated or protected change gets its own workspace
+- WHEN Intent is approved with any rating `middle` or `high`, or touching a protected surface
+- THEN the kit creates a dedicated workspace for the change with the planner living there, and any worker or reviewer started for the change runs in that workspace
 
 #### Scenario: Research before the change exists
-- WHEN a session running Phase 1 (a main session or a finished change's session) hands research on a request before the owner has directed work on a change
+- WHEN a session running Phase 1 hands research on a request before the owner has directed work on a change
 - THEN the research worker's session runs in the project's primary checkout, and no workspace is made for the change yet
 
 #### Scenario: A host without workspaces
 - WHEN the host has no workspaces
 - THEN sessions are started as they are today, and the command says no workspace was made
 
-(plan `completed-session-starts-planning`)
+(plan `unified-planner-and-fast-execution`)
 
 ### Requirement: One session owns a piece of work at a time (R9)
-The session that takes in a request owns Phase 1 until the owner directs work on a change; from then on one session owns the change to its end.
+The initial session owns an all-low unprotected change from intake through completion by default; ownership passes to a fresh planner in the change's workspace when Intent's mechanical check calls for a workspace or on explicit hand-over (`govkit hand <name> --unit planning`), and while a handed-over planner is alive the prior session writes nothing more for that change.
 
-#### Scenario: The owner approves what is wanted and says to plan now
-- WHEN the owner approves what is wanted and says to go on, from a main session or from a finished change's session
-- THEN the kit starts the change's planner in the new change's own workspace at that yes, the planner works from the approved records, and the Phase 1 session says where the planner is and writes nothing more for that change
+#### Scenario: The owner approves what is wanted and says to go on
+- WHEN the owner approves Intent and says to go on for an all-low unprotected change
+- THEN the initial session stays the active planner/executor and continues directly from the approved records without spawning a second planner session
 
 #### Scenario: The owner approves and stops
-- WHEN the owner approves what is wanted and says to stop there
-- THEN no planner is started and the items stay wanted
+- WHEN the owner approves Intent and says to stop there
+- THEN no change worktree is opened and the items stay wanted
 
 #### Scenario: An item that is already wanted
 - WHEN the owner tells a main session or a finished change's session to work on an item that is already wanted
-- THEN the planner for it is started at once in its own workspace, as at a yes to what is wanted
+- THEN that session stays active for an all-low unprotected change or opens the change's workspace and planner when any rating is `middle`/`high` or a protected surface is touched
 
-#### Scenario: Simple work
-- WHEN the ratings put the work on the simple path
-- THEN its planner is started at the owner's yes to what is wanted, as for other work, and owns it to its end
-
-#### Scenario: Work done in place
-- WHEN simple work is small enough to do in place
-- THEN no planner is started: the session that took in the request does it and owns it to its end
-
-#### Scenario: The session that handed the change on
-- WHEN the session that took in the request tries to write for a change whose planner it handed it to
-- THEN the kit refuses it and names the planner, while the planner's session is there; once that session is closed, gone or never came up, the refusal lifts
+#### Scenario: Explicit hand-over to a fresh planner
+- WHEN a session hands a change to a fresh planner with `govkit hand <name> --unit planning`
+- THEN the new planner owns the change in its workspace and the kit refuses writes from the prior session while the new planner is alive; once that session is closed, gone or never came up, the refusal lifts
 
 #### Scenario: A host that cannot start a session
-- WHEN the host cannot start a session
-- THEN the session that took in the request carries on as the planner, as today
+- WHEN the host cannot start a session for a planner hand-over
+- THEN the current session carries on as the planner
 
-(plan `completed-session-starts-planning`)
+(plan `unified-planner-and-fast-execution`)
 
 ### Requirement: A start the host refuses is reported with the host's reason (R10)
 When the host refuses to start a session, the kit reports the host's own reason for it, not a warning or note the host printed first.

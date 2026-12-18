@@ -11,7 +11,8 @@ comes from its card, so adding or changing a card needs no code.
 |---|---|
 | `govkit next [<name>] [--timed]` | Says which action is next for the plan, and why; with no name, the project view. With a name it is also the one command a session runs when the host tells it that a worker has ended, or wakes it at a set time: it checks the change's workers first ("What a command prints first", below). `--timed` is the form a timed wake-up's message names; it changes only what is recorded of how the result came back. It writes nothing else. |
 | `govkit advance <name> [--owner "<words>"] [--check]` | Single happy-path transition command. Validates open findings, ratings, and section hashes, evaluates Gates 0–7 against the trusted governing `govkit/config/gates.yaml`, commits with `Govkit-Gate:` trailers, auto-skips non-due gates, dispatches workers/reviewers idempotently, and prints a deterministic 1-line gate trace (`Gates [sha256:...]: G0=... G1=... ... G7=...`). `--check` previews the gate verdict and any owner ask without committing; `--owner` supplies the owner's words at due owner stops (Gates 0, 2, 4, or 7). |
-| `govkit framework [gates\|cards\|rules\|records\|profiles]` | Human-readable CLI inspector for the governing framework. With no slice, prints all sections; with a slice, prints `# Gates` (rendered from trusted `govkit/config/gates.yaml` with its policy source and SHA-256 digest), `# Cards`, `# Rules`, `# Records`, or `# Profiles`. |
+| `govkit framework [gates\|cards\|rules\|records\|profiles]` | Human-readable CLI inspector for the governing framework. With no slice, prints all sections; with `gates`, prints `# Gates` rendered in plain English from trusted `govkit/config/gates.yaml`: policy source and SHA-256 digest, the gate flow (`Gate 0: Intent` → … → `Gate 7: Completion`), a decision overview table (criteria, decision, consequences), and per-gate details. Other slices print `# Cards`, `# Rules`, `# Records`, or `# Profiles`. |
+| `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]`, `govkit research list [--for <capability>]`, and `govkit research show <n> [<n> ...]` | One-command Gate 1 research dispatch and inspection. Records the question in `research.question.md`, validates and submits its receipt, and hands it to a research worker via `govkit hand <name> --unit research --questions <pos>` (defaulting `--where` to related repository surfaces and `--concerns` to `<name>`). `list` lists committed research entries (optionally filtered by `--for`); `show` prints full entries by number. |
 | `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. When the work will be handed (the first review of a plan with ratings, or of a plan whose `Review:` line says `review` or `challenge`; an `execute` whose tasks all name a worker in Where, a delivery review that needs a fresh session), the start is short: the target and its state, the open findings, what will be handed and the exact `govkit hand …` line (or, when a route already started the reviewer for this commit, that it was handed and returns by itself), what the planner does on the return (judge it by its entry, submit, route) and the routes; it leaves out the plan, the items, the requirements, the standards and the records' instructions, and `--full` prints everything. The drafts are still made. `hand` with no earlier `start` stays allowed: it starts the action itself. |
 | `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
 | `govkit route <action> <name> <route>` | Compatibility adapter over the gate evaluator. Checks the drafts and the route; `completion … accepted` reuses the project's check only when its verified inputs still cover the merge it builds — the code it checked, the settings trusted at the default branch, the base and the requirement edits it applies before comparing — and runs the check again otherwise, naming the check it stands on; makes the route's one commit on each branch it touches; says what is next. When this session has started the action for the plan before and it is the next action, the route starts it again first and says so in one line. **What a route starts:** `plan written` starts the plan's fresh reviewer when Gate 3 requires one, and `delivered` starts the mechanical check and hands off to the delivery's fresh reviewer once the check has a completed result for the current code and Gate 6 requires an isolated reviewer (for a background check, `govkit next <name> --timed` starts the reviewer after the check ends); the output is the hand-over's, followed by what the session does when the review is back and how to print the review's card. Held work still has its plan reviewed. `intent approved and planning` makes the change's place and starts its planner. `plan approved` is taken by name when the owner approves a reviewed plan at Gate 4. No route starts tasks: the output names the command (or `govkit advance <name>` dispatches them). With no launcher, outside any session, or when the start fails, the route stands and names the command to run by hand; a route taken again starts no second reviewer for the same commit. **When a route is refused for a worker:** while a worker handed for the route's action is out (`worker-out`, naming the worker, the check and the stop). `blocked`, `findings` and `withdrawn` are taken all the same: they stop that worker first, record its hand-over as failed, remove its wake-ups and say so. A route that commits a filed result records the worker's kind, its minutes and how the result came back (`Govkit-Worker-Result`). `completion … accepted` and `withdrawn` close every worker session of the change and remove its wake-ups, and list what could not be closed. |
@@ -278,7 +279,7 @@ what to fix, and nothing is committed.
    unless a corrected finding in that review touches tasks or Meaning, in
    which case it goes to `execute`.
 
-   `plan written` needs no new owner words when Gate 0 already covers a localized low-risk, low-openness unprotected plan (Gate 3 skipped), or when Gate 2 has no design stop and the plan goes to Gate 3 review before the Gate 4 owner ask.
+   `plan written` needs no new owner words when Gate 0 already covers an all-low (`risk`, `openness`, `reach` all `low`) unprotected plan (Gate 3 skipped), or when Gate 2 has no design stop and the plan goes to Gate 3 review before the Gate 4 owner ask.
 6. The action's own checks (7e for planning, 7g for completion) pass.
 
 Then it fills the `route` and `date` lines (`session` and `base` are
@@ -345,7 +346,7 @@ policy and `docs/ratings-policy.md` its reasons.
 - **The profile.** `start planning` prints a `## Profile` section and stops
   nothing. When taking in a new request (the `intent` stage, or before ratings
   exist), there is no `intake` profile setting, warning or comparison:
-  `## Profile` prints only the planning reading limit (`planning.read_limit`).
+  `## Profile` prints only the planning reading budget (`planning.read_budget_lines`, default 400 lines).
   Once the change has its place and ratings, the session that starts planning
   there is its planner, and it is measured directly against the difficulty
   tier's planner slot (`<tier>.planner`) picked by `max(openness, reach)`:
@@ -387,7 +388,7 @@ policy and `docs/ratings-policy.md` its reasons.
   holds both ratings and a `Review:` line, and one whose Parts affected is
   missing, lists no existing path, or leaves out the file of a task's step.
   It then prints the text to put to the owner.
-- **Gate 3 skip (low risk, low openness, localized, unprotected).** When ratcheted risk and openness are both low, the change is localized (`<= 5` files and `<= 3` tasks), and no protected surface is touched, the Gate 0 ask about `# Intent` is the only pre-build ask (legacy `simple` plans are handled through the same gate rule). It shows the item whole (what is wanted, why it is
+- **Gate 3 skip (all-low, unprotected).** When ratcheted risk, openness, and reach are all `low` and no protected surface or capability delta is touched, the Gate 0 ask about `# Intent` is the only pre-build ask (legacy `simple` plans are handled through the same gate rule). It shows the item whole (what is wanted, why it is
   the least, what is not included, any requirement text), the Phase 1 ratings with their reasons and each action needing the owner's yes that is known, with no
   parts, no tasks and no file or section names. The route `intent approved
   and planning` makes the change's place, keeps the owner's words and the
@@ -581,12 +582,16 @@ moments:
 
 - **At the owner's yes to what is wanted**, by the route `intent approved
   and planning`, or by `govkit hand <name> --unit planning --items …` for
-  an item already wanted. The planner is started in it, for simple work as
-  for work beyond it (`hand-over.md`, "The planner of a change"). For
-  simple work and for work done in place the place keeps the owner's words
-  and the ask as shown: the yes under which the plan of simple work, or the
-  edit done in place, is later recorded. For work done in place no planner
-  is started, and the calling session makes its edit in the folder.
+  an item already wanted. For all-low unprotected changes, the command
+  creates the isolated worktree and branch without creating a second Paseo
+  workspace or starting a second planner; the calling session continues in
+  that worktree (`hand-over.md`, "Workspaces" and "The planner of a change",
+  for session and workspace ownership). Beyond all-low unprotected work, the
+  workspace is created and the planner is started there. For simple work and
+  for work done in place the place keeps the owner's words and the ask as
+  shown: the yes under which the plan of simple work, or the edit done in
+  place, is later recorded. For work done in place no planner is started, and
+  the calling session makes its edit in the folder.
 - **Otherwise at the owner's yes to the plan**, by `govkit open`: where the
   place could not be made earlier.
 

@@ -11,7 +11,7 @@
 //   workers: {<cheap-executor|executor>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; changes a worker slot's provider, model and/or effort)
 //   profile_sets: {<set>: {tiers: ..., workers: ...}}      (block form; named sets of tier and worker overrides)
 //   active_set: <set>      (which set in profile_sets is active; top-level tiers/workers layer on top)
-//   planning: {read_limit: <whole number, at least 0, default 3>}      (how many files a planning session reads itself before research)
+//   planning: {read_budget_lines: <whole number, at least 0>}      (planning inline research line budget)
 //   in_place: [<a pattern of files safe to edit in place, one line each>]      (default IN_PLACE_DEFAULT: the read-me, this file and the text documents in docs/)
 import {readAt, defaultResolution} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
@@ -32,7 +32,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -77,11 +77,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('planning' in doc) {
     const p = doc.planning;
     if (!isMap(p)) throw bad('planning is not a mapping');
-    for (const k of Object.keys(p)) if (k !== 'read_limit') throw bad(`planning.${k} is not a setting; planning has read_limit`);
-    if ('read_limit' in p) {
-      if (!Number.isInteger(p.read_limit) || p.read_limit < 0) throw bad('planning.read_limit is not a whole number, at least 0');
-      out.planning = {readLimit: p.read_limit, from: 'govkit.yaml'};
-    }
+    for (const k of Object.keys(p)) if (k !== 'read_budget_lines') throw bad(`planning.${k} is not a setting; planning has read_budget_lines`);
+    if ('read_budget_lines' in p && (!Number.isInteger(p.read_budget_lines) || p.read_budget_lines < 0)) throw bad('planning.read_budget_lines is not a whole number, at least 0');
+    const budget = p.read_budget_lines;
+    if (budget !== undefined) out.planning.readBudgetLines = budget;
   }
   if ('in_place' in doc) {
     if (!lines(doc.in_place)) throw bad('in_place is not a list of one-line patterns (one file pattern to a line, such as "docs/**/*.md")');

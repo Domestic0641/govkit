@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds, followsOf, routeDue} from '../../govkit/bin/lib/action.mjs';
+import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
@@ -12,7 +13,7 @@ import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow, NO_ACTIONS, NO_ACTIONS_KNOWN, ACTIONS_ONLY, WAY_SAID} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {firstLook, draftChecked, git, inRepo, ctx, kitRoot, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, CHANGE_PLAN as RAW_CHANGE_PLAN, CHANGE_DELIVERY, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
-const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`);
+const CHANGE_PLAN = (name = 'p1', items = ['alpha']) => RAW_CHANGE_PLAN(name, items, `Items: ${items.join(', ')}\n\nA sample intent.`).replaceAll('Where: here', 'Where: here: search fixture');
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
@@ -421,7 +422,7 @@ test('compatibility routes: gate-backed routing, trusted policy change invalidat
     .replace(/^Review:.*\nWhy:.*\n?/m, '')
     .replace('# Plan', '## Ratings & models\n\nRisk: middle: test\nOpenness: low: test\nReach: low: test\n\n# Plan')
     .replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered')
-    .replaceAll('Where: here', 'Where: a worker');
+    .replaceAll('Where: here: search fixture', 'Where: a worker');
   writeFileSync(plan, ratedText);
   fill(join(d, 'plan-ledger.approval.md'));
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
@@ -430,6 +431,7 @@ test('compatibility routes: gate-backed routing, trusted policy change invalidat
   const loaded = loadGatesConfig(repo, {kitRoot});
   const fol = followsOf(ratedText, false, false, loaded.config);
   assert.ok(fol.gates && fol.gates.byGate[3].mode === 'required');
+  assert.match(fol.gates.trace, /G3 [^:]+: (?:pass|fail)/);
   assert.equal(routeDue({id: 'plan-review', steps: []}, {name: 'passed', decided: []}, fol, loaded.config), true);
 
   // Valid trusted policy change on main invalidates prior --check
@@ -447,3 +449,7 @@ test('compatibility routes: gate-backed routing, trusted policy change invalidat
   writeFileSync(plan, read(plan).replace(/^Risk:.*$/m, 'Risk: low: tampered'));
   refused('rating-lowered', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
 }));
+
+test('planning rejects the retired read limit rather than treating it as a line budget', () => {
+  assert.throws(() => parseConfig('planning:\n  read_limit: 3\n'), /planning\.read_limit is not a setting/);
+});

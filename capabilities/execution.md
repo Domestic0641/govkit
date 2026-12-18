@@ -3,17 +3,21 @@
 ## Requirements
 
 ### Requirement: Tasks go to a fresh worker unless the work is small (R1)
-A task goes to a fresh worker, unless it is a small, bounded, low-risk edit that is cheaper to do in the planning session; the test is what it costs in money and in the planning session's context.
+One consistent per-task rule in `gates.yaml` and `gates-core.mjs` decides Execution (`Where: here`, `worker`, or `loop`) identically for initial tasks and post-review fixes without file-count cutoffs or pre-execution diff-line guesses: mechanical pre-execution rules force `worker`/`loop` when required, warm-context `Where: here` is declared primarily at the end of planning (especially when Plan Review is skipped) or right after reading a targeted finding, and post-execution Verification mechanically checks the actual `git diff` (lines, hunks, files) and escalates when thresholds are exceeded.
 
-#### Scenario: The tasks of a change
-- WHEN a change has tasks to carry out
-- THEN they are handed to a fresh worker, and each task's Where line says so
+#### Scenario: Task runs in-context via warm-context declaration
+- WHEN a task (initial or post-review fix) passes all mechanical worker-forcing checks (fewer than 3 pending tasks, `verify = command`, no protected policy/spec files, `risk != high`) and declares a warm-context `Where: here` boundary (exact known edit spots, 1–3 localized hunks or one uniform mechanical transform) right after planning or reading a targeted finding
+- THEN Execution allows the active session to carry it out in-context (`Where: here`)
 
-#### Scenario: One small piece of work
-- WHEN a task is a small, bounded, low-risk edit, such as a single correction after a review, and starting a separate worker would cost more than the work
-- THEN the planning session may do it in its own context, and its Where line says why it is small enough
+#### Scenario: Task mechanically forced to fresh worker or loop
+- WHEN a change has 3 or more pending tasks, or a task lacks a fast automated command proof (`verify != command`), touches protected policy/spec files, is `risk = high`, or is not warm in the planner's context
+- THEN Execution dispatches it to a fresh worker or `loop.mjs`, and its `Where` line says so
 
-(plan `model-selection`)
+#### Scenario: Post-execution diff or risk escalates verification
+- WHEN an in-context edit's actual `git diff` exceeds the post-hoc line or hunk threshold in `gates.yaml`, touches an unplanned or protected file, is `risk >= middle`, or used the warm-context anchor on non-low-risk work
+- THEN Verification automatically escalates delivery review to an isolated fresh reviewer
+
+(plan `unified-planner-and-fast-execution`)
 
 ### Requirement: A correction goes only as far back as it must (R2) (removed)
 Moved to `review`, "A correction goes only as far back as it must".

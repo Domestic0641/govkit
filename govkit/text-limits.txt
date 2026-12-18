@@ -1,38 +1,38 @@
-card always block 4876
-card completion whole 2400
-card delivery-review whole 3856
-card execute whole 2954
-card plan-review challenge 4456
-card plan-review check 2921
-card plan-review review 4029
-card planning expanded 8930
-card planning intent 6388
-card worker research 4024
-card worker review 15537
-file cards/completion.md 1892
-file cards/delivery-review.md 2738
-file cards/execute.md 1853
-file cards/plan-review.md 2770
-file cards/planning.md 7841
+card always block 4831
+card completion whole 2394
+card delivery-review whole 3853
+card execute whole 2831
+card plan-review challenge 4430
+card plan-review check 2895
+card plan-review review 4003
+card planning expanded 8907
+card planning intent 6370
+card worker research 4021
+card worker review 15534
+file cards/completion.md 1886
+file cards/delivery-review.md 2735
+file cards/execute.md 1730
+file cards/plan-review.md 2744
+file cards/planning.md 7818
 file cards/worker.md 1354
 file preamble/blocked-route.md 347
 file preamble/findings-route.md 165
 file records/README.md 973
 file records/capability.md 805
-file records/change.md 5420
+file records/change.md 5406
 file records/follow-ups.md 868
 file records/governance-ledger.md 511
 file records/header.md 630
-file records/items.md 1902
+file records/items.md 1901
 file records/plan-ledger.md 4573
-file records/research.md 2153
+file records/research.md 2137
 file records/testing-guide.md 2027
-file rules/always.md 4435
+file rules/always.md 4390
 file rules/capabilities.md 2390
 file rules/findings.md 1194
 file rules/follow-ups.md 767
-file rules/ratings.md 2666
-file rules/research.md 1058
+file rules/ratings.md 2537
+file rules/research.md 1055
 file rules/workers.md 1147
 file standards/code-design.md 2105
 file standards/documentation.md 1547

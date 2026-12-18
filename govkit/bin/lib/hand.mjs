@@ -3,6 +3,7 @@
 // and returns {output, ...} or throws Refusal. Every check comes before the first write.
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync} from 'node:fs';
 import {basename, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, serializeLedger, appendEntry, validateEntry, SEP} from './records.mjs';
@@ -10,8 +11,8 @@ import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {resolveArtifactAt, artifactPathFor} from './change-artifact.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
-import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, pathsIn} from './plan.mjs';
+import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines, resolveDraftIn} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
 import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
@@ -19,8 +20,9 @@ import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWo
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase} from './deliver.mjs';
+import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase, pendingTaskList, repairTasks, draftEvidence} from './deliver.mjs';
 import {loadGatesConfig, planGateSnapshot} from './gates-config.mjs';
+import {workspaceDecision} from './gates-core.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {canStartPlanner} from './launch-core.mjs';
@@ -120,16 +122,29 @@ function researchInputs(dir, started, questions) {
   return researchPacket({dir, text, drafts: started?.drafts, questions, file});
 }
 
-function tasksInputs(repo, t, tasks) {
+const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+function admissionInputs(repo, name, planText, ledgerText, kitRoot = DEFAULT_KIT_ROOT) {
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const pending = pendingTaskList(repo, name, ledgerText, {extra: draftEvidence(repo, name), plan: planText});
+  const reopened = repairTasks(repo, name, ledgerText, {detailed: true});
+  return {
+    gatesConfig,
+    pendingCount: pending.length,
+    reopenedTasks: reopened.map(d => d.n),
+    freshWarmTasks: reopened.filter(d => d.warmAnchorFresh).map(d => d.n),
+  };
+}
+
+function tasksInputs(repo, t, tasks, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name), plan = parsePlan(text ?? '');
   const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
+  return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text ?? '', ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
-function loopInputs(repo, t, loop) {
+function loopInputs(repo, t, loop, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
+  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
@@ -396,7 +411,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     started = {...started, deliverCheck: admitted.dc};
   }
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks))) : reviewInputs(repo, t, unit, doc, started, ctx);
+    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped, ctx) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks), ctx)) : reviewInputs(repo, t, unit, doc, started, ctx);
   // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
   // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
   if (got.assignment) {
@@ -503,7 +518,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     expected: {minutes: expected.minutes, source: expected.source, n: expected.n}};
   let ws = {id: null}, ref, started0;
   try {
-    if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
+    if (!primaryResearch && stage !== 'intent') ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
     // The launch intent: complete, and written before the prompt can start a worker.
     writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
@@ -1332,14 +1347,16 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? phaseOneRatingsOf(started) : null;
   if (!look || !FACTORS.every(f => look[f]?.rating && look[f]?.reason)) throw no('no-first-look', `the Phase 1 ratings and their reasons are needed to choose the planner: run govkit start planning ${t.name}, then rate the starting items with a separate --why for each factor, and hand again.`);
   const view = stage === 'intent' ? projectItems(repo, defaultOrHead(repo), {except: t.name}) : null;
-  const capabilityDeltas = wanted.flatMap(id => {
-    const raw = view?.wanted?.[id] ?? readRecord(repo, itemFile(id));
-    const parsed = raw ? readItem(raw) : null;
-    return (parsed?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name);
+  const itemRecords = wanted.map(id => {
+    if (view?.wanted?.[id]) return view.wanted[id];
+    const raw = readRecord(repo, itemFile(id));
+    return raw ? readItem(raw) : null;
   });
+  const capabilityDeltas = itemRecords.flatMap(it => (it?.parsed?.capabilities ?? it?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+  const gatesConfig = loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config;
   const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating,
     gateSnapshot: {files: [], capabilityDeltas, taskCount: Math.max(1, wanted.length), verify: 'command',
-      ratings: {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}}}, loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config).path === 'simple';
+      ratings: {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}}}, gatesConfig).path === 'simple';
   if (stage === 'intent') {
     for (const id of wanted) {
       if (!(id in view.wanted)) throw no('no-such-item', `"${id}" is not a wanted item; the wanted items are ${Object.keys(view.wanted).sort().join(', ') || 'none'}.`);
@@ -1355,16 +1372,32 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
       if (h.state === 'handed-on' && l && ['open', 'unknown'].includes(sessionOpen(l, h.ref).state)) throw no('planner-exists', `the planner of ${t.name} (session ${h.ref}) is there; talk to it in the workspace ${t.name}.`, 'stop');
     }
   }
-  if (!canStartPlanner(l)) throw no('no-launcher', `${!l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to'}, so no planner can be started; plan it in this session: govkit start planning ${t.name}.`, 'stop');
+  let planDraftFiles = [];
+  try {
+    const pf = resolveDraftIn(dir, t.name);
+    if (pf) {
+      const pp = parsePlan(readFileSync(pf, 'utf8'));
+      planDraftFiles = [...new Set([...(pp.tasks ?? []).flatMap(tk => (tk.write ?? []).map(x => typeof x === 'string' ? x : x.path)), ...(pp.affected?.parts ?? []).map(p => p.path)].filter(Boolean))];
+    }
+  } catch { /* none */ }
+  const itemFiles = itemRecords.filter(Boolean).flatMap(it => pathsIn(it?.parsed?.whatChanges ?? it?.whatChanges ?? '', false).map(p => p.path));
+  const wsFiles = planDraftFiles.length ? planDraftFiles : [...new Set(itemFiles)];
+  const wsRatings = {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating};
+  const wsDecision = workspaceDecision({files: wsFiles, ratings: wsRatings, capabilityDeltas}, gatesConfig);
+  const inSession = !wsDecision.isolated;
+  if (!inSession && !canStartPlanner(l)) throw no('no-launcher', `${!l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to'}, so no planner can be started; plan it in this session: govkit start planning ${t.name}.`, 'stop');
   let text = null;
   if (brief !== undefined) { try { text = readFileSync(brief, 'utf8'); } catch (e) { throw no('no-brief', `the brief ${brief} cannot be read: ${firstLine(e)}.`); } if (!text.trim()) throw no('no-brief', `the brief ${brief} is empty.`); }
   const out = [];
   let wt;
   if (stage === 'intent') {
-    const place = makePlace(ctx, t, {dir, started, items: wanted});
+    const place = makePlace(ctx, t, {dir, started, items: wanted, inSession});
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
+  if (inSession) {
+    return {output: [...out, `workspace: in-session (isolated worktree ${wt}; no second planner)`, `Go on in the change's folder: cd ${wt}`].join('\n') + '\n', id: null};
+  }
   const p = startPlanner(ctx, {t, wt, items: wanted, firstLook: look, brief: text, provider, model, thinking, simple});
   if (!p.ok) {
     if (p.state === 'unknown') bindContinuation(ctx, t, wt);

@@ -1,9 +1,7 @@
 ## plan-review · Review the plan
 
 **Purpose:**
-Check the whole plan at Gate 3 before anything is built: capabilities,
-items, research, meaning and tasks, read together, before or after owner
-approval.
+Check the whole plan at `Plan Review` (Gate 3) before building: capabilities, items, research, meaning and tasks read together.
 
 **Context:**
 same

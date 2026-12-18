@@ -272,20 +272,20 @@ test('route starts nothing, and names the command, with no launcher, outside a s
 
 // The plan written and passed on the fixture plan (its proof is real), the work done in the worktree and the execute action started with its evidence filled in;
 // `worker` is the evidence's worker ("this session" makes a fresh delivery review due).
-function buildDeliverable(repo, worker, plan) {
+function buildDeliverable(repo, worker, plan, extraLines = 1) {
   seededIntent(repo);
   const wt = openAndPlan(repo, plan ? {plan} : undefined); passPlanReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
-  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n'.repeat(extraLines));
   const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
   fillFile(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker}});
   writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
   return wt;
 }
-const deliverable = (repo, worker, plan) => built(repo, buildDeliverable, worker, plan);
+const deliverable = (repo, worker, plan, extraLines) => built(repo, buildDeliverable, worker, plan, extraLines);
 test('route starts the delivery review, after its mechanical check, when a fresh session is due, and otherwise prints the next command', () => {
   inRepo(repo => {
-    const wt = deliverable(repo, 'this session'), {l, calls} = fake();
+    const wt = deliverable(repo, 'this session', undefined, 200), {l, calls} = fake();
     const out = route(ctx(wt, {launcher: l, env: ME}), {action: 'execute', ...P, route: 'delivered'}).output;
     assert.equal(runs(calls).length, 1);
     const [id] = handDirs(wt), h = handJson(wt, id);
@@ -301,7 +301,7 @@ test('route starts the delivery review, after its mechanical check, when a fresh
     assert.match(out, /govkit start delivery-review p1/);
   });
   inRepo(repo => {
-    const wt = deliverable(repo, 'this session');
+    const wt = deliverable(repo, 'this session', undefined, 200);
     const out = route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output;
     assert.match(out, /^commit: /m); assert.match(out, /a fresh reviewer, if one is due, is not started from here \(this call has no launcher\)/);
     assert.deepEqual(handDirs(wt), []);
@@ -426,9 +426,18 @@ test('correction evidence guard: an ordinary and a loop repair hand carry only t
   const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 1, attempt: 1, profile: 'executor'}}).id, lp = packetOf(wt, looped);
   assert.match(lp, /REPAIR-ONE-MARK/); assert.doesNotMatch(lp, /REPAIR-TWO-MARK/, 'the loop packet carries only its own repair line');
   failHand(wt, looped);
-  // Task 2 is the planner's own work: neither hand may take it.
-  assert.throws(() => hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
-  assert.throws(() => hand(x, {...P, unit: 'tasks', tasks: '2'}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the ordinary hand cannot take a planner-only task');
+  // Task 2 was reopened without a fresh warm anchor, so unified Gate 5 routes its repair hand to a worker with only its own repair line.
+  const repairTwo = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'executor'}}).id, r2p = packetOf(wt, repairTwo);
+  assert.match(r2p, /REPAIR-TWO-MARK/); assert.doesNotMatch(r2p, /REPAIR-ONE-MARK/, 'task 2 repair packet carries only its own repair line');
+  failHand(wt, repairTwo);
+  // A non-reopened planner-only (Where: here: small local edit, Verify: command) task is refused by both the loop hand and the ordinary hand.
+  inRepo(r2 => {
+    const wt2 = reviewed(r2, REPAIR_MIXED.replace('Proof: passes', 'Proof: `test -f README.md` shows it').replace(/Where: here(\n?)$/, 'Where: here: small local edit$1'));
+    start(ctx(wt2), {action: 'execute', ...P});
+    const x2 = ctx(wt2, {launcher: fake().l});
+    assert.throws(() => hand(x2, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
+    assert.throws(() => hand(x2, {...P, unit: 'tasks', tasks: '2'}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the ordinary hand cannot take a planner-only task');
+  });
 }));
 
 // ---- hold and release (plan delivery-check-coordination, task 5): the completed check and the passing review stand while

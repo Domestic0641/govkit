@@ -25,7 +25,7 @@ function reqBool(v, where) {
   return v;
 }
 
-/** Parse and validate gates.yaml text or object; fails closed on any invalid field. */
+/** Parse and validate gates.yaml text or object; fails closed on any invalid or retired field. */
 export function parseGatesConfig(doc) {
   let raw = doc;
   if (typeof doc === 'string') {
@@ -41,17 +41,23 @@ export function parseGatesConfig(doc) {
   const capProtected = reqBool(ps.capability_deltas_always_protected, 'protected_surfaces.capability_deltas_always_protected');
 
   const th = raw.thresholds;
-  if (!isMap(th) || !isMap(th.localized) || !isMap(th.research) || !isMap(th.execution) || !isMap(th.diff_isolation)) {
-    failCfg('thresholds must define localized, research, execution, and diff_isolation');
+  if (!isMap(th)) failCfg('thresholds must be a mapping');
+  if ('localized' in th) failCfg('thresholds.localized has been retired');
+  if (!isMap(th.research) || !isMap(th.execution) || !isMap(th.diff_isolation)) {
+    failCfg('thresholds must define research, execution, and diff_isolation');
   }
-  const localized = {
-    maxFiles: reqInt(th.localized.max_files, 1, 'thresholds.localized.max_files'),
-    maxTasks: reqInt(th.localized.max_tasks, 1, 'thresholds.localized.max_tasks'),
-  };
+  if ('inline_max_files' in th.research) failCfg('thresholds.research.inline_max_files has been replaced by inline_read_budget');
+  const rb = th.research.inline_read_budget;
+  if (!isMap(rb)) failCfg('thresholds.research.inline_read_budget must be a mapping');
+  if (!isStrList(rb.tools, 1)) failCfg('thresholds.research.inline_read_budget.tools must be a non-empty string list');
   const research = {
-    inlineMaxFiles: reqInt(th.research.inline_max_files, 0, 'thresholds.research.inline_max_files'),
+    inlineReadBudget: {
+      maxLines: reqInt(rb.max_lines, 0, 'thresholds.research.inline_read_budget.max_lines'),
+      tools: rb.tools.map(t => t.trim()),
+    },
     inlineMaxMinRiskOpenness: reqTier(th.research.inline_max_min_risk_openness, 'thresholds.research.inline_max_min_risk_openness'),
   };
+
   const ex = th.execution;
   const execution = {
     inContextMaxTasks: reqInt(ex.in_context_max_tasks, 1, 'thresholds.execution.in_context_max_tasks'),
@@ -65,14 +71,22 @@ export function parseGatesConfig(doc) {
   if (execution.loopMinTasks <= execution.workerMaxTasks) {
     failCfg('thresholds.execution.loop_min_tasks must be > worker_max_tasks');
   }
+
   const di = th.diff_isolation;
+  const isolateOnMiddleRisk = reqBool(di.isolate_on_middle_risk, 'thresholds.diff_isolation.isolate_on_middle_risk');
   const diffIsolation = {
     inContextMaxLines: reqInt(di.in_context_max_lines, 0, 'thresholds.diff_isolation.in_context_max_lines'),
     inContextMaxFiles: reqInt(di.in_context_max_files, 0, 'thresholds.diff_isolation.in_context_max_files'),
+    inContextMaxHunks: reqInt(di.in_context_max_hunks, 0, 'thresholds.diff_isolation.in_context_max_hunks'),
     workerMaxLines: reqInt(di.worker_max_lines, 0, 'thresholds.diff_isolation.worker_max_lines'),
     workerMaxFiles: reqInt(di.worker_max_files, 0, 'thresholds.diff_isolation.worker_max_files'),
+    workerMaxHunks: reqInt(di.worker_max_hunks, 0, 'thresholds.diff_isolation.worker_max_hunks'),
     isolateOnMixedAuthorship: reqBool(di.isolate_on_mixed_authorship, 'thresholds.diff_isolation.isolate_on_mixed_authorship'),
-    isolateOnMiddleRiskInContext: reqBool(di.isolate_on_middle_risk_in_context, 'thresholds.diff_isolation.isolate_on_middle_risk_in_context'),
+    isolateOnMiddleRisk,
+    isolateOnMiddleRiskInContext: di.isolate_on_middle_risk_in_context !== undefined
+      ? reqBool(di.isolate_on_middle_risk_in_context, 'thresholds.diff_isolation.isolate_on_middle_risk_in_context')
+      : isolateOnMiddleRisk,
+    isolateOnNonLowWarmAnchor: reqBool(di.isolate_on_non_low_warm_anchor, 'thresholds.diff_isolation.isolate_on_non_low_warm_anchor'),
     isolateOnProtected: reqBool(di.isolate_on_protected, 'thresholds.diff_isolation.isolate_on_protected'),
   };
 
@@ -112,7 +126,7 @@ export function parseGatesConfig(doc) {
   return {
     version: 1,
     protectedSurfaces: {prefixes: ps.prefixes.map(p => p.trim()), capabilityDeltasAlwaysProtected: capProtected},
-    thresholds: {localized, research, execution, diffIsolation},
+    thresholds: {research, execution, diffIsolation},
     ratchet,
     gates,
   };
@@ -132,6 +146,67 @@ export function protectedSurfaceTouched(paths = [], capabilityDeltas = [], confi
   return {protected: matchedPaths.length > 0 || hasCapabilityDeltas, reasons, matchedPaths, hasCapabilityDeltas};
 }
 
+/** Return true iff all three ratings are low and no protected surface or capability delta is touched. */
+export function isAllLowUnprotected(input = {}, config) {
+  const r = input?.ratings ?? {};
+  if (r.risk !== 'low' || r.openness !== 'low' || r.reach !== 'low') return false;
+  const files = Array.isArray(input.files) ? input.files : (Array.isArray(input.paths) ? input.paths : []);
+  return !protectedSurfaceTouched(files, input.capabilityDeltas, config).protected;
+}
+
+/** Fail-closed workspace isolation decision: only known, non-empty, unprotected, all-low work runs in-context. */
+export function workspaceDecision(input = {}, config) {
+  const rawPaths = Array.isArray(input?.files) ? input.files : input?.paths;
+  const reasons = [];
+  const hasValidPaths = Array.isArray(rawPaths) && rawPaths.length > 0 && rawPaths.every(p => isStr(p) && normPath(p) !== '');
+  if (!hasValidPaths) reasons.push('unknown-or-empty-paths');
+
+  const safePaths = hasValidPaths ? rawPaths : [];
+  const surface = protectedSurfaceTouched(safePaths, input?.capabilityDeltas, config);
+  if (surface.protected) reasons.push(...surface.reasons);
+
+  const r = input?.ratings ?? {};
+  const risk = TIERS.includes(r.risk) ? r.risk : 'high';
+  const openness = TIERS.includes(r.openness) ? r.openness : 'high';
+  const reach = TIERS.includes(r.reach) ? r.reach : 'high';
+  if (risk !== 'low' || openness !== 'low' || reach !== 'low') reasons.push('rating-above-low');
+
+  const di = config?.thresholds?.diffIsolation;
+  if (di?.isolateOnMixedAuthorship && input?.mixedAuthorship) reasons.push('mixed-authorship');
+  if (di?.isolateOnNonLowWarmAnchor && input?.warmAnchor && input.warmAnchor !== 'low') reasons.push('non-low-warm-anchor');
+
+  const isolated = reasons.length > 0;
+  return {
+    isolated,
+    workspace: isolated ? 'isolated' : 'in-context',
+    protected: surface.protected,
+    reasons,
+  };
+}
+
+/** Compute effective Gate 1 inline read budget, applying any valid projectConfig override. */
+export function effectiveReadBudget(gatesConfig, projectConfig = {}) {
+  const base = gatesConfig?.thresholds?.research?.inlineReadBudget ?? {maxLines: 0, tools: []};
+  const pr = (projectConfig && (projectConfig.research?.inlineReadBudget ?? projectConfig.research?.inline_read_budget)) ?? {};
+  const maxLinesOverride = projectConfig?.planning?.read_budget_lines ?? projectConfig?.planning?.readBudgetLines ?? pr.maxLines ?? pr.max_lines;
+  const toolsOverride = pr.tools;
+  const hasMaxLines = isInt(maxLinesOverride, 0);
+  const hasTools = isStrList(toolsOverride, 1);
+  return {
+    maxLines: hasMaxLines ? maxLinesOverride : base.maxLines,
+    tools: hasTools ? toolsOverride.map(t => t.trim()) : [...base.tools],
+    overridden: hasMaxLines || hasTools,
+    from: (hasMaxLines || hasTools) ? 'project' : 'gates',
+  };
+}
+
+/** Count unified diff hunks (@@ ... @@ headers) in diff text. */
+export function countDiffHunks(diffText) {
+  if (typeof diffText !== 'string' || diffText.trim() === '') return 0;
+  const matches = diffText.match(/^@@\s+-\d+(?:,\d+)?\s+\+\d+(?:,\d+)?\s+@@/gm);
+  return matches ? matches.length : 0;
+}
+
 const maxByOrder = (vals, order, fallback) => {
   let best = order.indexOf(fallback);
   for (const v of vals) { const idx = order.indexOf(v); if (idx > best) best = idx; }
@@ -146,15 +221,79 @@ export function effectiveRatchet(history = [], current = {}) {
   const reach = maxByOrder(all.map(x => x?.reach), TIERS, current.reach ?? 'low');
   const executionMode = maxByOrder(all.map(x => x?.executionMode), EXEC_MODES, current.executionMode ?? 'in-context');
   const isolated = all.some(x => x?.isolated === true);
-  const localized = all.some(x => x?.localized === false) ? false : (current.localized !== false);
   const reasons = [];
   if (risk !== current.risk) reasons.push(`risk ratcheted from ${current.risk} to ${risk}`);
   if (openness !== current.openness) reasons.push(`openness ratcheted from ${current.openness} to ${openness}`);
   if (reach !== current.reach) reasons.push(`reach ratcheted from ${current.reach} to ${reach}`);
   if (executionMode !== current.executionMode) reasons.push(`executionMode ratcheted from ${current.executionMode} to ${executionMode}`);
   if (isolated !== Boolean(current.isolated)) reasons.push('isolated ratcheted to true');
-  if (localized !== (current.localized !== false)) reasons.push('localized ratcheted to false');
-  return {risk, openness, reach, executionMode, isolated, localized, ratcheted: reasons.length > 0, reasons};
+  return {risk, openness, reach, executionMode, isolated, ratcheted: reasons.length > 0, reasons};
+}
+
+const PLACEHOLDER_RE = /<[^<>\n]+>/;
+
+/** Extract a concrete warm-anchor boundary from `Where: here: <boundary>`, or null. */
+export function parseWarmAnchor(whereText) {
+  const m = /^here:\s*(.+)$/i.exec(String(whereText ?? '').trim());
+  const boundary = m?.[1]?.trim() ?? '';
+  return boundary && !PLACEHOLDER_RE.test(boundary) ? boundary : null;
+}
+
+/** Evaluate execution mode and diff isolation for a single task or snapshot. */
+export function evaluateTaskExecution(task = {}, config) {
+  const files = Array.isArray(task.files) ? task.files : [];
+  const fileCount = isInt(task.fileCount, 0) ? task.fileCount : files.length;
+  const taskCount = isInt(task.taskCount, 0) ? task.taskCount : 1;
+  const effectivePending = isInt(task.pendingCount, 0) ? task.pendingCount : taskCount;
+  const diffLines = isInt(task.diffLines, 0) ? task.diffLines : 0;
+  const diffHunks = isInt(task.diffHunks, 0) ? task.diffHunks : countDiffHunks(task.diffText);
+  const r = task.ratings ?? {};
+  const risk = TIERS.includes(r.risk) ? r.risk : 'high';
+  const openness = TIERS.includes(r.openness) ? r.openness : 'high';
+  const reach = TIERS.includes(r.reach) ? r.reach : 'high';
+  const surface = protectedSurfaceTouched(files, task.capabilityDeltas, config);
+
+  const exCfg = config.thresholds.execution;
+  const diCfg = config.thresholds.diffIsolation;
+  const reopened = Boolean(task.reopened);
+  const freshWarmAnchor = Boolean(task.freshWarmAnchor);
+  const warmAnchor = parseWarmAnchor(task.where);
+  let rawMode;
+  if (effectivePending >= exCfg.loopMinTasks) {
+    rawMode = 'loop';
+  } else if (task.verify !== exCfg.inContextVerify || (exCfg.inContextRequireUnprotected && surface.protected) || risk === 'high') {
+    rawMode = 'worker';
+  } else {
+    rawMode = warmAnchor && (!reopened || freshWarmAnchor) ? 'in-context' : 'worker';
+  }
+
+  const isolationReasons = [];
+  if (diffLines > diCfg.inContextMaxLines) isolationReasons.push('diff-lines-exceeds-in-context');
+  if (fileCount > diCfg.inContextMaxFiles) isolationReasons.push('file-count-exceeds-in-context');
+  if (diffHunks > diCfg.inContextMaxHunks) isolationReasons.push('diff-hunks-exceeds-in-context');
+  if (diCfg.isolateOnMixedAuthorship && Boolean(task.mixedAuthorship)) isolationReasons.push('mixed-authorship');
+  if ((diCfg.isolateOnMiddleRisk || diCfg.isolateOnMiddleRiskInContext) && risk === 'middle') isolationReasons.push('middle-risk');
+  if (diCfg.isolateOnNonLowWarmAnchor && task.warmAnchor && task.warmAnchor !== 'low') isolationReasons.push('non-low-warm-anchor');
+  if (diCfg.isolateOnProtected && surface.protected) isolationReasons.push('protected-surface');
+
+  const rawIsolated = isolationReasons.length > 0;
+  const exceedsWorkerBounds = diffLines > diCfg.workerMaxLines
+    || fileCount > diCfg.workerMaxFiles
+    || diffHunks > diCfg.workerMaxHunks;
+
+  const ratchet = config.ratchet.monotonic
+    ? effectiveRatchet(task.history, {risk, openness, reach, executionMode: rawMode, isolated: rawIsolated})
+    : {risk, openness, reach, executionMode: rawMode, isolated: rawIsolated, ratcheted: false, reasons: []};
+
+  return {
+    mode: ratchet.executionMode,
+    isolated: ratchet.isolated,
+    exceedsWorkerBounds,
+    protected: surface.protected,
+    diffHunks,
+    ratchet,
+    reasons: [...isolationReasons, ...ratchet.reasons],
+  };
 }
 
 const minTier = (a, b) => TIERS[Math.min(TIERS.indexOf(a), TIERS.indexOf(b))];
@@ -163,44 +302,38 @@ const minTier = (a, b) => TIERS[Math.min(TIERS.indexOf(a), TIERS.indexOf(b))];
 export function evaluateGates(snapshot, config) {
   const s = snapshot ?? {};
   const files = Array.isArray(s.files) ? s.files : [];
-  const fileCount = Number.isInteger(s.fileCount) ? s.fileCount : files.length;
-  const taskCount = Number.isInteger(s.taskCount) ? s.taskCount : 0;
-  const diffLines = Number.isInteger(s.diffLines) ? s.diffLines : 0;
+  const fileCount = isInt(s.fileCount, 0) ? s.fileCount : files.length;
+  const taskCount = isInt(s.taskCount, 0) ? s.taskCount : 0;
+  const diffLines = isInt(s.diffLines, 0) ? s.diffLines : 0;
+  const diffHunks = isInt(s.diffHunks, 0) ? s.diffHunks : countDiffHunks(s.diffText);
   const ratings = s.ratings ?? {};
-  const risk = TIERS.includes(ratings.risk) ? ratings.risk : 'high';
-  const openness = TIERS.includes(ratings.openness) ? ratings.openness : 'high';
-  const reach = TIERS.includes(ratings.reach) ? ratings.reach : 'high';
   const sections = new Set(Array.isArray(s.sections) ? s.sections : []);
   const rec = s.records ?? {};
   const surface = protectedSurfaceTouched(files, s.capabilityDeltas, config);
 
-  const rawLocalized = fileCount <= config.thresholds.localized.maxFiles && taskCount <= config.thresholds.localized.maxTasks;
-  const exCfg = config.thresholds.execution;
-  const diCfg = config.thresholds.diffIsolation;
-  const canInContext = taskCount === exCfg.inContextMaxTasks
-    && fileCount <= exCfg.inContextMaxFiles
-    && risk === exCfg.inContextRisk
-    && s.verify === exCfg.inContextVerify
-    && (!exCfg.inContextRequireUnprotected || !surface.protected);
-  const rawMode = canInContext ? 'in-context' : (taskCount <= exCfg.workerMaxTasks ? 'worker' : 'loop');
-  const rawIsolated = diffLines > diCfg.inContextMaxLines
-    || fileCount > diCfg.inContextMaxFiles
-    || (diCfg.isolateOnMixedAuthorship && Boolean(s.mixedAuthorship))
-    || (diCfg.isolateOnMiddleRiskInContext && risk === 'middle' && diffLines <= diCfg.inContextMaxLines && fileCount <= diCfg.inContextMaxFiles)
-    || (diCfg.isolateOnProtected && surface.protected);
-
-  const ratchet = config.ratchet.monotonic
-    ? effectiveRatchet(s.history, {risk, openness, reach, executionMode: rawMode, isolated: rawIsolated, localized: rawLocalized})
-    : {risk, openness, reach, executionMode: rawMode, isolated: rawIsolated, localized: rawLocalized, ratcheted: false, reasons: []};
+  const taskExec = evaluateTaskExecution({...s, files, fileCount, taskCount, diffLines, diffHunks}, config);
+  const ratchet = taskExec.ratchet;
 
   const g0Reasons = [];
   if (!sections.has('intent')) g0Reasons.push('missing-section:intent');
   if (!rec.changeArtifact) g0Reasons.push('missing-record:changeArtifact');
-  const g0 = {gate: 0, name: config.gates[0].name, status: g0Reasons.length ? 'fail' : 'pass', localized: ratchet.localized, reasons: g0Reasons};
+  const g0 = {gate: 0, name: config.gates[0].name, status: g0Reasons.length ? 'fail' : 'pass', reasons: g0Reasons};
 
-  const researchMode = (fileCount <= config.thresholds.research.inlineMaxFiles
-    && minTier(ratchet.risk, ratchet.openness) === config.thresholds.research.inlineMaxMinRiskOpenness) ? 'inline' : 'worker';
-  const g1 = {gate: 1, name: config.gates[1].name, status: 'pass', mode: researchMode, reasons: []};
+  const rp = s.research ?? s;
+  const budget = effectiveReadBudget(config, s.projectConfig);
+  const g1Reasons = [];
+  if (TIERS.indexOf(minTier(ratchet.risk, ratchet.openness)) > TIERS.indexOf(config.thresholds.research.inlineMaxMinRiskOpenness)) {
+    g1Reasons.push('min-risk-openness-above-inline-threshold');
+  }
+  if (!isInt(rp.readLinesPlanned, 0)) {
+    g1Reasons.push('unknown-read-lines-planned');
+  } else if (rp.readLinesPlanned > budget.maxLines) {
+    g1Reasons.push(`read-lines-exceeds-budget:${rp.readLinesPlanned}>${budget.maxLines}`);
+  }
+  if (rp.unknownSurface) g1Reasons.push('unknown-surface');
+  if (rp.broadSweep) g1Reasons.push('broad-sweep');
+  if (rp.externalSources) g1Reasons.push('external-sources');
+  const g1 = {gate: 1, name: config.gates[1].name, status: 'pass', mode: g1Reasons.length === 0 ? 'inline' : 'worker', budget, reasons: g1Reasons};
 
   const g2Reasons = [];
   for (const sec of ['intent', 'plan.meaning', 'plan.tasks']) if (!sections.has(sec)) g2Reasons.push(`missing-section:${sec}`);
@@ -208,10 +341,9 @@ export function evaluateGates(snapshot, config) {
   if (taskCount < 1) g2Reasons.push('missing-tasks');
   const g2 = {gate: 2, name: config.gates[2].name, status: g2Reasons.length ? 'fail' : 'pass', reasons: g2Reasons};
 
-  const lowAndLocalized = ratchet.risk === 'low' && ratchet.openness === 'low' && ratchet.reach !== 'high' && ratchet.localized;
-  const canSkipReview = lowAndLocalized && !surface.protected;
+  const canSkipReview = isAllLowUnprotected({ratings: ratchet, files, capabilityDeltas: s.capabilityDeltas}, config);
   const g3Reasons = [];
-  if (!canSkipReview && !rec.planReview) g3Reasons.push(surface.protected && (lowAndLocalized || s.simple) ? 'protected-surface-cannot-skip-plan-review' : 'missing-record:planReview');
+  if (!canSkipReview && !rec.planReview) g3Reasons.push(surface.protected && s.simple ? 'protected-surface-cannot-skip-plan-review' : 'missing-record:planReview');
   const g3 = {gate: 3, name: config.gates[3].name, status: g3Reasons.length ? 'fail' : 'pass', mode: canSkipReview ? 'skipped' : 'required', reasons: g3Reasons};
 
   const g4Reasons = [];
@@ -227,11 +359,10 @@ export function evaluateGates(snapshot, config) {
 
   const g6Reasons = [];
   for (const sec of ['intent', 'plan.meaning', 'plan.tasks', 'delivery']) if (!sections.has(sec)) g6Reasons.push(`missing-section:${sec}`);
-  if (isStr(s.priorPolicyDigest) && isStr(s.policyDigest) && s.priorPolicyDigest !== s.policyDigest && s.reusedProofs !== false) {
-    g6Reasons.push('policy-digest-mismatch:prior-results-invalidated');
-  }
-  if (rec.waiverRequested) g6Reasons.push('waiver-veto');
-  if (rec.limitRaiseRequested) g6Reasons.push('limit-raise-veto');
+  const policyDigestMismatch = isStr(s.priorPolicyDigest) && isStr(s.policyDigest) && s.priorPolicyDigest !== s.policyDigest && s.reusedProofs !== false;
+  if (policyDigestMismatch) g6Reasons.push('policy-digest-mismatch:prior-results-invalidated');
+  if (rec.waiverRequested || s.waiverRequested) g6Reasons.push('waiver-veto');
+  if (rec.limitRaiseRequested || rec.textLimitRaiseRequested || s.textLimitRaiseRequested) g6Reasons.push('limit-raise-veto');
   for (const ed of (Array.isArray(s.allowedEdits) ? s.allowedEdits : [])) {
     if (ed?.excludedEdit || ed?.withinScope === false) g6Reasons.push(`excluded-edit-in-allowed-file:${ed.file ?? 'unknown'}`);
   }
@@ -251,22 +382,41 @@ export function evaluateGates(snapshot, config) {
   if (s.projectCheck && s.projectCheck.status !== 'passed' && scenarios.length > 0) {
     g6Reasons.push(`project-check:${s.projectCheck.status}`);
   }
-  const exceedsWorkerBounds = diffLines > diCfg.workerMaxLines || fileCount > diCfg.workerMaxFiles;
   const isolateCommon = ratchet.risk === 'high' || surface.protected || g6Reasons.length > 0 || Boolean(s.mixedAuthorship) || Boolean(s.mechanicalFlagged);
   const reviewerMode = (ratchet.executionMode === 'in-context' && !s.hasWorker)
     ? ((isolateCommon || ratchet.isolated) ? 'isolated' : 'none')
-    : ((isolateCommon || exceedsWorkerBounds) ? 'isolated' : 'same-context');
-  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reviewerMode, exceedsWorkerBounds, reasons: g6Reasons};
+    : ((isolateCommon || taskExec.exceedsWorkerBounds) ? 'isolated' : 'same-context');
+  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reviewerMode, exceedsWorkerBounds: taskExec.exceedsWorkerBounds, reasons: g6Reasons};
 
   const prior = [g0, g1, g2, g3, g4, g5, g6];
   const allPriorPass = prior.every(g => g.status === 'pass');
+
+  const g7Vetoes = [];
+  if (rec.manualScenariosPresent || scenarios.some(sc => sc?.manual === true || sc?.kind === 'manual' || sc?.proofStatus === 'human-only' || sc?.proofStatus === 'manual')) {
+    g7Vetoes.push('manual-scenario-veto');
+  }
+  if (rec.waiverRequested || s.waiverRequested) g7Vetoes.push('waiver-veto');
+  if (rec.limitRaiseRequested || rec.textLimitRaiseRequested || s.textLimitRaiseRequested) g7Vetoes.push('text-limit-raise-veto');
+  if ((Array.isArray(s.openFindings) && s.openFindings.length > 0) || (Number(s.openFindingsCount) > 0) || rec.openFindings) {
+    g7Vetoes.push('open-findings-veto');
+  }
+  const hasStaleProof = Boolean(s.staleProof || rec.staleProof || policyDigestMismatch
+    || scenarios.some(sc => sc?.proofStatus === 'stale')
+    || taskProofs.some(tp => tp?.status === 'stale')
+    || s.projectCheck?.status === 'stale');
+  if (hasStaleProof) g7Vetoes.push('stale-proof-veto');
+  if (s.headDrift === true || (isStr(s.expectedHead) && isStr(s.actualHead) && s.expectedHead !== s.actualHead)) {
+    g7Vetoes.push('head-drift-veto');
+  }
+
   const am = config.gates[7].autoMergeRequires;
-  const autoMerge = (!am.requireAllPriorGatesPass || allPriorPass)
+  const autoMerge = g7Vetoes.length === 0
+    && (!am.requireAllPriorGatesPass || allPriorPass)
     && (!am.requireNoProtectedSurface || !surface.protected)
     && TIERS.indexOf(ratchet.risk) <= TIERS.indexOf(am.risk)
     && TIERS.indexOf(ratchet.reach) <= TIERS.indexOf(am.reach);
   const g7Mode = autoMerge ? 'auto-merge' : 'owner-accept';
-  const g7Reasons = [];
+  const g7Reasons = [...g7Vetoes];
   if (!allPriorPass) g7Reasons.push('prior-gates-failed');
   if (g7Mode === 'owner-accept' && !rec.ownerAccepted) g7Reasons.push('owner-accept-required');
   const g7 = {gate: 7, name: config.gates[7].name, status: g7Reasons.length ? 'fail' : 'pass', mode: g7Mode, reasons: g7Reasons};
@@ -284,12 +434,41 @@ export function evaluateGates(snapshot, config) {
   };
 }
 
+/** Describe validated gate policy and effective research read budget for inspection. */
+export function describeGates(config, projectConfig = {}) {
+  const gates = [];
+  for (let i = 0; i <= 7; i += 1) {
+    const g = config.gates[i];
+    gates.push({
+      gate: i,
+      name: g.name,
+      ...(g.requiredSections ? {requiredSections: [...g.requiredSections]} : {}),
+      ...(g.requiredRecords ? {requiredRecords: [...g.requiredRecords]} : {}),
+      ...(g.modes ? {modes: [...g.modes]} : {}),
+      ...(g.autoMergeRequires ? {autoMergeRequires: {...g.autoMergeRequires}} : {}),
+    });
+  }
+  return {
+    version: config.version,
+    protectedSurfaces: {
+      prefixes: [...config.protectedSurfaces.prefixes],
+      capabilityDeltasAlwaysProtected: config.protectedSurfaces.capabilityDeltasAlwaysProtected,
+    },
+    researchReadBudget: effectiveReadBudget(config, projectConfig),
+    thresholds: {
+      research: config.thresholds.research,
+      execution: config.thresholds.execution,
+      diffIsolation: config.thresholds.diffIsolation,
+    },
+    gates,
+  };
+}
+
 /** Format gate verdicts into a concise deterministic multi-line trace. */
 export function formatGateTrace(verdicts) {
   const list = Array.isArray(verdicts) ? verdicts : verdicts?.gates ?? [];
   return list.map(v => {
     const meta = [];
-    if (v.localized !== undefined) meta.push(`localized=${v.localized}`);
     if (v.mode !== undefined) meta.push(`mode=${v.mode}`);
     if (v.isolated !== undefined) meta.push(`isolated=${v.isolated}`);
     if (v.protected !== undefined) meta.push(`protected=${v.protected}`);

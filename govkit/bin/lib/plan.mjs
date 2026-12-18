@@ -1,7 +1,9 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
 import {TASK_SLOTS, TASK_WORKERS, tierRank} from './profiles.mjs';
-import {parseChangeSections} from './section-hash.mjs';
+import {parseChangeSections, hashSections} from './section-hash.mjs';
+import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor} from './gates-core.mjs';
+export {parseWarmAnchor} from './gates-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {
   growthShown, PLAN_YES, SIMPLE_YES, yesOf, reviewedAfterYes, planHow, NO_ACTIONS, ACTIONS_ONLY, REVIEWED_YES,
@@ -677,6 +679,7 @@ export function assignmentOf(task, {actions = []} = {}) {
   const m = t.mechanical, v = t.verify || (m ? (m.eligible || t.proofCommand ? 'command' : 'observation') : null);
   return {
     task: t.n,
+    warmAnchor: parseWarmAnchor(t.where),
     title: t.title ?? '',
     write: paths(t.write),
     read: paths(t.readPaths ?? t.read),
@@ -842,6 +845,8 @@ function parseChangePlan(text) {
   const executionExceptions = parseExecutionExceptions(sections.plan.exceptions);
   return {
     format: 'change',
+    barePlanHeading: /^# Plan[ \t]*$/m.test(sections.plan.meaning),
+    intentHash: sections.intent.trim() ? hashSections(text).intent : null,
     name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(sections.plan.meaning)?.[1] ?? '',
     items,
     intent,
@@ -1023,11 +1028,11 @@ export function planWarnings(plan) {
 // Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
 // `kit`: for a project that keeps a size list for its kit text, `{isText(path), isFolder(path), sizes}` (text-size.mjs `isKitText`, `isKitTextFolder` and `proofSizes` of the plan's rows),
 // given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
-export function checkPlan(plan, {items = {}, baseline = undefined, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined} = {}) {
+export function checkPlan(plan, {items = {}, baseline = undefined, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined, gatesConfig = null, reopenedTasks = [], freshWarmTasks = []} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   // The format a plan's tasks are held to: the one its start recorded (`format`), else the label its tasks carry. Pre-format plans keep old checks.
   const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify) ? PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh) ? 'atomic-1' : null) : null;
-  if (!p.name) out.push('the plan has no name in its title');
+  if (!p.name && !p.barePlanHeading) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
   hasPlaceholder("the plan's name", p.name, out, placeholders);
   ids.forEach(id => hasPlaceholder('the plan\'s Items line', id, out, placeholders));
@@ -1035,9 +1040,14 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
   for (const id of new Set(ids)) if (!items?.[id]) out.push(`the item "${id}" is not found; the items are ${Object.keys(items ?? {}).join(', ') || 'none'}`);
 
   const meaning = p.meaning ?? {}, M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
+  const files = (p.tasks ?? []).flatMap(t => (t.write ?? []).map(x => typeof x === 'string' ? x : x.path));
+  const ratings = Object.fromEntries(FACTORS.map(f => [f, p.ratings?.[f]?.rating]));
+  const capabilityDeltas = p.intent?.capabilityDeltas && !/^none\b/i.test(p.intent.capabilityDeltas.trim()) ? [p.intent.capabilityDeltas] : [];
+  const ultraLight = gatesConfig && p.format === 'change' && isAllLowUnprotected({files, ratings, capabilityDeltas}, gatesConfig);
+  if (ultraLight && !p.intentHash) out.push('Plan: # Intent hash is missing');
   const present = new Set();
   // The section of the actions that need a yes is required only for the ask (a plan opened before it was added is read as "none" and not refused).
-  for (const label of (rated ? (due ? due : [...MEANING_LABELS.filter(l => l !== 'Review'), 'Parts affected']) : MEANING_LABELS).filter(l => l !== ACTIONS_LABEL).concat(rated && forAsk ? [ACTIONS_LABEL] : [])) {
+  for (const label of (ultraLight ? ['Executive summary', 'How each scenario is shown', 'Parts affected'] : rated ? (due ? due : [...MEANING_LABELS.filter(l => l !== 'Review'), 'Parts affected']) : MEANING_LABELS).filter(l => l !== ACTIONS_LABEL).concat(rated && forAsk ? [ACTIONS_LABEL] : [])) {
     if (!M(label).trim()) out.push(`Meaning: "${label}" is missing or empty`); else present.add(label);
   }
   for (const [label, v] of Object.entries(meaning)) hasPlaceholder(`Meaning: "${label}"`, v, out, placeholders);
@@ -1114,7 +1124,7 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
   }
   // The blocks of the tasks part that the template makes due are required; a block it leaves out is not.
   const simplePath = rated && follows(p).path === 'simple';
-  for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]].filter(([l]) => !blocks || blocks.includes(l))) {
+  for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]].filter(([l]) => !ultraLight && (!blocks || blocks.includes(l)))) {
     if (!s || !s.filled) out.push(`${label}: not filled (the section holds no bullet)`);
     else if (s.none && !s.reason) out.push(`${label}: "none" has no reason`);
   }
@@ -1143,8 +1153,24 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
       if (!s.file && !s.noFile) out.push(`${at} names no file; give the file's path, or write "(no file)" when the step has none`);
       if (!s.text) out.push(`${at} does not say what becomes true`);
     });
+    const here = /^here\b/i.test(String(t.where ?? '').trim()), anchor = parseWarmAnchor(t.where);
+    const hasTask = (list, n) => list instanceof Set ? list.has(n) : Array.isArray(list) && list.includes(n);
+    if (gatesConfig && here && !anchor) out.push(`${who}: Where: here needs a non-placeholder boundary`);
+    if (anchor && hasTask(reopenedTasks, t.n) && !hasTask(freshWarmTasks, t.n)) out.push(`${who}: warm anchor is stale for a reopened task`);
+    const execution = gatesConfig ? evaluateTaskExecution({
+      files: (t.write ?? []).map(x => typeof x === 'string' ? x : x.path),
+      taskCount: tasks.length,
+      pendingCount: tasks.length,
+      where: t.where ?? '',
+      reopened: hasTask(reopenedTasks, t.n),
+      freshWarmAnchor: hasTask(freshWarmTasks, t.n),
+      ratings,
+      capabilityDeltas,
+      verify: t.verify,
+    }, gatesConfig) : null;
+    if (execution && here && anchor && execution.mode !== 'in-context') out.push(`${who}: warm anchor cannot bypass the execution floor`);
     // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
-    if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
+    if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim()) && !(gatesConfig && anchor && execution.mode === 'in-context')) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
     if (fmt && (format !== undefined || t.fresh)) out.push(...(fmt === PLAN_FORMAT && (t.hasVerify || !t.mechanical) ? unifiedTaskProblems(t, who) : atomicTaskProblems(t, who)));
     hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
   }

@@ -121,7 +121,7 @@ test('`loop status` on a plan with no record says so and writes nothing', () => 
 }));
 
 test('`loop start` refuses a plan whose remaining tasks are all done here, naming the hand path instead', () => inRepo(repo => {
-  const wt = reviewed(repo, HPLAN().replaceAll('Where: a worker', 'Where: here'));
+  const wt = reviewed(repo, HPLAN().replaceAll('Where: a worker', 'Where: here: search fixture'));
   assert.deepEqual(loopTasks(wt, 'p1'), []);
   refused('no-loop-tasks', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1'}));
 }));

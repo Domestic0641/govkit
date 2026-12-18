@@ -135,7 +135,7 @@ export function standingLine(st) {
 
 export const coversChoice = (c, called) => !!c?.profile && tierRank(c.profile) >= 0 && tierRank(c.profile) >= tierRank(called);
 
-export const readingLimitText = ({readLimit, from}) => `A planning session reads at most ${readLimit} ${readLimit === 1 ? 'file' : 'files'} itself before research (${from === 'default' ? 'the default' : 'set in govkit.yaml, planning.read_limit'}).`;
+export const readingLimitText = ({maxLines, tools, from}) => `A planning session reads at most ${maxLines} lines itself before research using ${tools.join(', ')} (${from === 'gates' ? 'the gate default' : 'set by the project'}).`;
 
 export function standingAdvice(st, covered, plan) {
   const m = st.calledModel, call = modelAt(m.model, m.thinking, m.provider);

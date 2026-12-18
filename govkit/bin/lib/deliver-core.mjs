@@ -319,12 +319,8 @@ export function correctedTasks(es) {
 // carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
 // The delivery reviewer choice from plain facts and Gate 5/6 verdicts against trusted gates.yaml:
 // {missing} when no check is current, else {fresh, mode, ...} where mode is 'isolated', 'same-context', or 'none'.
-export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null} = {}) {
+export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null, diffHunks = 0, warmAnchor = null, where = null} = {}) {
   if (!current) return {missing: true, ...(wait ? {wait} : {})};
-  if (since) {
-    const how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
-    return moved * 2 > lines ? {fresh: true, mode: 'isolated', why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, mode: 'same-context', recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
-  }
   if (!gatesConfig) throw new Error(`freshDecision(${name || 'unknown'}): gatesConfig is required`);
   const tasks = (plan?.tasks ?? []).filter(t => t.n !== null);
   const planFiles = [...new Set(tasks.flatMap(t => assignmentOf(t, {actions: t.actions}).write ?? []).filter(Boolean))];
@@ -338,14 +334,15 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   const verify = tasks.length === 1 ? assignmentOf(tasks[0], {actions: tasks[0].actions}).verify : (tasks.some(t => assignmentOf(t, {actions: t.actions}).verify !== 'command') ? 'observation' : 'command');
   const verdicts = dc?.verdicts;
   const projStatus = verdicts ? (['passed', 'none declared'].includes(verdicts.project) ? 'passed' : verdicts.project ?? 'missing') : (dc?.state && dc.state !== 'passed' ? dc.state : 'passed');
-  const taskProofs = verdicts ? Object.entries(verdicts.tasks ?? {}).map(([task, status]) => ({task: Number(task), status})) : (tasks.length ? tasks : [{n: 1}]).map(t => ({task: t.n, status: projStatus}));
+  const taskProofs = verdicts ? tasks.map(t => ({task: t.n, status: verdicts.tasks?.[t.n] ?? 'missing'})) : (tasks.length ? tasks : [{n: 1}]).map(t => ({task: t.n, status: projStatus}));
   const evidence = es.filter(e => hv(e, 'kind') === 'evidence');
   const workers = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].map(n => hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')).filter(Boolean);
   const hasThisSession = workers.some(w => /^this session\b|^in-context\b/i.test(w));
   const hasWorker = workers.some(w => !/^this session\b|^in-context\b/i.test(w));
   const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
+  const taskWhere = where ?? ((tasks.length === 1 || (tasks.length > 0 && tasks.length < 3 && tasks.every(t => assignmentOf(t, {actions: t.actions}).warmAnchor))) ? (tasks[0].where ?? '') : '');
   const gates = evaluateGates({
-    files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, ratings, verify, mixedAuthorship: mixed,
+    files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, diffHunks, warmAnchor, where: taskWhere, ratings, verify, mixedAuthorship: mixed,
     hasWorker,
     mechanicalFlagged: Boolean(dc?.flags?.length),
     capabilityDeltas: Array.isArray(capabilityDeltas) ? capabilityDeltas : [],
@@ -365,6 +362,10 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   if (g6.status === 'fail') asks.push(`Gate 6 failed (${g6.reasons.join('; ')})`);
   if (dc?.flags?.length) asks.push(`the mechanical check flagged: ${dc.flags.join('; ')}`);
   if (mixed) asks.push('mixed authorship across in-context and worker execution');
+  if (since && g6.reviewerMode !== 'isolated') {
+    const how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
+    return moved * 2 > lines ? {fresh: true, mode: 'isolated', why: `${how}: more than half, so it is reviewed as for the first time`, gates} : {fresh: false, mode: 'same-context', recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`, gates};
+  }
   if (g6.reviewerMode === 'none') {
     return {fresh: false, none: true, mode: 'none', why: 'clean small in-context change passes Gate 6: no delivery review is needed', gates};
   }

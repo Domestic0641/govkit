@@ -13,8 +13,8 @@ status: open (written by the command)
 > (separate multiple entries with `---` and blank lines).
 
 ## Where to look
-> Repository surfaces, project evidence, and any outside sources needed for
-> this question (rule `research`). Prefer current primary sources.
+> Surfaces, evidence, and outside sources needed (rule `research`), or run
+> `govkit research <name> "<q>" --where "<paths>"`.
 
 ## Budget and stop
 > Effort cap and stop condition (decision settled, budget spent, or more

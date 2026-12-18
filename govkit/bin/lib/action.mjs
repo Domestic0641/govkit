@@ -12,13 +12,13 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, revParse, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, changeFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords, resolveProfiles} from './models.mjs';
-import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, planWarnings, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
+import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, planWarnings, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown, pathsIn} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
 import {readLedger} from './ledger-state.mjs';
 import {roundsSince as coreRoundsSince} from './finding-core.mjs';
 const roundsSince = (text, cycle = 'latest') => coreRoundsSince(parseLedger, text, cycle);
 import {set as setFollowUp, openFor, followUpsOf, followUpIds} from './follow-up.mjs';
-import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
+import {isKitText, isKitTextFolder, proofSizes, wordsOf, changesBetween, changed as limitsChanged} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, resolveDraftIn, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
 import {capabilitiesFromRequest} from './start-inputs.mjs';
 import {didYouMean} from './suggest.mjs';
@@ -29,14 +29,15 @@ import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy,
 import {fileStore, stopLoopHost} from './loop-host.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence} from './deliver.mjs';
+import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {projectInputs} from './verification-inputs.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {evaluateGates} from './gates-core.mjs';
+import {evaluateGates, workspaceDecision, isAllLowUnprotected} from './gates-core.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems, effectiveItemRecords} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
@@ -77,6 +78,30 @@ const cleanOwnerWords = words => collapse(words).replace(/\s*\[to:[^\]]*\]/gi, '
 export const printOf = (file, text, shown) => sha1(/\.approval\.md$/.test(file) ? withoutRouteLines(text) + (file.startsWith('plan-ledger.') ? `\n${shown()}` : '') : text);
 
 
+function gateDispatchCtx(ctx, t, text = null) {
+  const {repo, kitRoot} = ctx;
+  const src = text ?? planText(repo, t.name) ?? '';
+  const parsed = parsePlan(src);
+  const r = parsed.ratings ?? {};
+  const gatesConfig = r.present ? loadGatesConfig(repo, {kitRoot}).config : null;
+  const ratings = r.present
+    ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'}
+    : {risk: 'high', openness: 'high', reach: 'high'};
+  const hasDelta = Boolean(
+    (parsed.intent?.capabilityDeltas && !/^none\b/i.test(parsed.intent.capabilityDeltas.trim()))
+    || (parsed.items?.length && itemsHoldText(repo, parsed))
+  );
+  const capabilityDeltas = hasDelta ? ['capability-delta'] : [];
+  const reopened = stageOf(repo, t) === 'open' ? repairTasks(repo, t.name, null, {detailed: true}) : [];
+  return {
+    gatesConfig,
+    ratings,
+    capabilityDeltas,
+    reopenedTasks: reopened.map(d => d.n),
+    freshWarmTasks: reopened.filter(d => d.warmAnchorFresh).map(d => d.n),
+  };
+}
+
 export const next = (...a) => inCommand(() => nextRun(...a));
 function nextRun(ctx, {name} = {}) {
   const doc = load(ctx.kitRoot);
@@ -95,7 +120,7 @@ function nextRun(ctx, {name} = {}) {
   const loops = loopLines(ctx, {name: t.name});
   lines.push(...loops);
   if (!loops.length && n.action === 'execute') {
-    const unit = nextUnit(pendingQueue(ctx.repo, t.name)), tasks = loopQueue(ctx.repo, t.name);
+    const unit = nextUnit(pendingQueue(ctx.repo, t.name), gateDispatchCtx(ctx, t)), tasks = loopQueue(ctx.repo, t.name);
     if (unit.kind === 'worker' && tasks.length) lines.push(`The remaining ${tasks.length === 1 ? `task ${tasks[0].n} runs` : `tasks ${tasks.map(x => x.n).join(', ')} run`} in the mechanical loop: govkit loop start ${t.name}`,
       'It runs in a visible background task, checks each task in code and wakes this session once when it finishes or stops.');
   }
@@ -136,7 +161,7 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const blockingWorker = (current?.run ? readLoopHands(repo, current.run) : []).find(h => h && (h.state === 'out' || h.state === 'launching' || h.unresolved));
       if (blockingWorker)
         throw refuse('worker-unresolved', 'stop', `cannot start loop for ${t.label}: worker ${blockingWorker.id} (${blockingWorker.ref ?? 'no ref'}) is ${blockingWorker.unresolved ? 'unresolved' : blockingWorker.state}; settle or stop it before starting a new loop.`, NOTHING_WRITTEN);
-      const pending = pendingQueue(repo, t.name), unit = nextUnit(pending), tasks = loopTasks(repo, t.name);
+      const pending = pendingQueue(repo, t.name), unit = nextUnit(pending, gateDispatchCtx(ctx, t)), tasks = loopTasks(repo, t.name);
       if (!tasks.length)
         throw refuse('no-loop-tasks', 'retry-safe', `the loop runs the plan's pending Where: a worker tasks, and ${t.label} has ${unit.kind === 'planner' ? `task ${unit.task.n} done Where: here first, so the planner does it in this session` : 'no pending worker tasks left'}`, NOTHING_WRITTEN);
       const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
@@ -247,7 +272,7 @@ export function nameCommand(ctx, {keyword}) {
 }
 
 
-function handedWork(repo, t, action, stage, dc, done = new Map()) {
+function handedWork(repo, t, action, stage, dc, done = new Map(), kitRoot = null) {
   if (stage !== 'open') return null;
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   if (action === 'plan-review') {
@@ -259,7 +284,7 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
     return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review`} : null;
   }
   if (action === 'execute') {
-    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), pending = done ? all.filter(x => !done.has(x.n)) : pendingQueue(repo, t.name), unit = nextUnit(pending);
+    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), pending = done ? all.filter(x => !done.has(x.n)) : pendingQueue(repo, t.name), unit = nextUnit(pending, gateDispatchCtx({repo, kitRoot}, t));
     if (all.length && !pending.length) return {what: 'nothing: every task is already delivered', none: true};
     // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
     return unit.kind === 'worker' ? {what: `task ${unit.task.n}, handed to its own worker by the mechanical loop`, cmd: `govkit loop start ${t.name}`, loop: true, short: !pending.some(isHere)} : null;
@@ -392,7 +417,7 @@ function startRun(ctx, opts) {
     // any other host checks here in the foreground, visibly. A run still going is stated, never read as a pass, and never replaced.
     const started = initiateCheck(repo, t, {ctx, fresh: opts.fresh, held: prior?.deliverCheck, stored: true});
     dc = started.dc;
-    need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)});
+    need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t), kitRoot});
     inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${started.reuse ? `${started.reuse}\n\n` : ''}${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.
     if (need.recheck) inputs += `\n## Changed since the fresh review (${need.recheck.since.slice(0, 9)})\n\n${filesSince(repo, t.name, need.recheck.since).join('\n') || 'no file'}\n`;
@@ -487,7 +512,7 @@ function startRun(ctx, opts) {
   const given = Object.entries(heldBy(ctx).starts ?? {}).filter(([k, v]) => k.startsWith(`${t.name}:`) && v.sections).map(([, v]) => v.sections);
   const parts = splitInputs(inputs), hashes = Object.fromEntries(parts.sections.map(x => [x.title, sha1(x.text)]));
   // Work that will be handed gets a short start: the target, the findings, what is handed and how, what to do on its return, the routes. `--full` prints everything.
-  let handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done);
+  let handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done, kitRoot);
   // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
   if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
@@ -808,12 +833,12 @@ export function autoStart(ctx, t, actions, {any = false} = {}) {
 function startReviewer(ctx, doc, t, {action, name, to}) {
   const unit = action === 'planning' && name === 'plan written' && to === 'plan-review' ? 'plan-review' : action === 'execute' && name === 'delivered' && to === 'delivery-review' ? 'delivery-review' : null;
   if (!unit) return null;
-  const {repo} = ctx, l = ctx.launcher, by = `govkit hand ${t.name} --unit ${unit}`;
+  const {repo, kitRoot} = ctx, l = ctx.launcher, by = `govkit hand ${t.name} --unit ${unit}`;
   const what = unit === 'plan-review' ? 'the plan review, by a fresh reviewer' : 'the delivery review, by a fresh reviewer';
   try {
     let cmd = by;
     if (unit === 'plan-review') {
-      const due = handedWork(repo, t, 'plan-review', 'open', null);
+      const due = handedWork(repo, t, 'plan-review', 'open', null, new Map(), ctx.kitRoot);
       if (!due) return null;
       cmd = due.cmd;
     }
@@ -826,7 +851,7 @@ function startReviewer(ctx, doc, t, {action, name, to}) {
       const auto = autoStart(ctx, t, ['delivery-review'], {any: true});
       if (!auto) return null;
       let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-      const need = needsFresh(repo, {name: t.name, es, dc: auto[0].deliverCheck, base: reviewBase(repo, t)});
+      const need = needsFresh(repo, {name: t.name, es, dc: auto[0].deliverCheck, base: reviewBase(repo, t), kitRoot: ctx.kitRoot});
       if (!need.fresh) return null;
     }
     const made = hand(ctx, {name: t.name, unit});
@@ -1110,7 +1135,42 @@ function routeRun(ctx, opts) {
   }
   const deferredItems = !askFirstNow && (reviewFirst || preYes && (onWritten || corrects));
   const ownerless = !!free || wording !== null || corrects || (!askFirstNow && preYes && onWritten);
-  const folHere = followsOf(planNow(), false, false, gatesConfig), simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple';
+  const folHere = followsOf(planNow(), false, false, gatesConfig);
+  const hasGate7Veto = action === 'completion' && name === 'accepted' && (() => {
+    try {
+      const text = planNow(), parsed = parsePlan(text);
+      if ((parsed.shown?.rows ?? []).some(row => row.confirmedBy === 'owner')) return true;
+      let ledgerEntries = [];
+      try { ledgerEntries = parseLedger(readLedger(repo, t.name)).entries; } catch { /* none */ }
+      if (ledgerEntries.some(e => hv(e, 'kind') === 'waiver' || /^waived:\s*(?!none\b)\S/im.test(e.raw ?? ''))) return true;
+      if (findingsOf(readLedger(repo, t.name)).some(f => f.status === 'open')) return true;
+      const rev = [...ledgerEntries].reverse().find(e => hv(e, 'kind') === 'delivery-review');
+      const revCheck = rev ? recordedCheck(rev) : null;
+      const reviewed = reviewedPlan(repo, t), written = writtenPlan(repo, t);
+      const checkBase = (reviewed || written) ? reviewBase(repo, t) : defaultOrHead(repo);
+      const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`) ?? commitOf(repo, 'HEAD');
+      const readiness = tip && checkBase ? reviewReadiness(repo, t, {base: checkBase, held: started?.deliverCheck ?? null, kitRoot}) : {ready: false};
+      const recRun = readRun(repo, t.name);
+      if (!readiness.ready && recRun && !['starting', 'running', 'waiting', 'queued'].includes(recRun.state)) return true;
+      if (revCheck && !readiness.ready) {
+        const expected = projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)});
+        if (!projectCoverage({...revCheck, code: undefined, onto: undefined}, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true})) return true;
+      }
+      const baseTip = defaultOrHead(repo);
+      const preLimits = (() => { try { return changesBetween((ref, p) => readAt(repo, ref, p), baseTip, tip); } catch { return null; } })();
+      if (preLimits && limitsChanged(preLimits)) return true;
+    } catch { return true; }
+    return false;
+  })();
+  const onlyLimitSimple = action === 'completion' && name === 'accepted' && folHere?.path === 'simple' && Boolean(opts.owner) && !opts.check && (() => {
+    try {
+      const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`) ?? commitOf(repo, 'HEAD');
+      const pre = changesBetween((ref, p) => readAt(repo, ref, p), defaultOrHead(repo), tip);
+      return Boolean(pre && limitsChanged(pre));
+    } catch { return false; }
+  })();
+  const simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple' && (!hasGate7Veto || onlyLimitSimple);
+  const deferGate7ToComplete = action === 'completion' && name === 'accepted' && folHere?.path === 'simple' && !opts.owner && !opts.check;
   const stopped = ownerRoutes(a, folHere).includes(name) && !ownerless && !simpleEnd, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
   // The owner's yes given at `open` stands for the first `plan written`, while the Meaning is as it was when they said it (the rest is held by the check's fingerprints).
@@ -1121,7 +1181,7 @@ function routeRun(ctx, opts) {
   const yes = byItem ? collapse(started.yesItem.words) : onWritten && stopped && opts.owner === undefined && started.approved && !hasApproval(repo, t)
     && (started.yesFor === sha1(approvedOf(planNow()) ?? '') || (isChangeFormat(planNow()) && (started.yesFor === hashSections(planNow()).plan.meaning || started.yesFor === hashSections(withoutLevel(planNow())).plan.meaning))) ? collapse(started.approved) : '';
   const owner = cleanOwnerWords(opts.owner) || yes;
-  if (stopped && !owner && !opts.check) {
+  if (stopped && !owner && !opts.check && !deferGate7ToComplete) {
     const was = action === 'planning' && name === 'plan written' ? approvalCommit(repo, t) : null;
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
   }
@@ -1136,7 +1196,7 @@ function routeRun(ctx, opts) {
     for (const n of repairTasks(repo, t.name)) done.delete(n);
     return all.length > 0 && all.every(x => done.has(x.n));
   };
-  for (const d of draftsOf(doc, action, stage === 'open' || meaning).filter(x => !draftNotDue(a, x, folHere) && !(simpleEnd && x.entry === 'completion'))) {
+  for (const d of draftsOf(doc, action, stage === 'open' || meaning).filter(x => !draftNotDue(a, x, folHere) && !(action === 'completion' && name === 'accepted' && folHere?.path === 'simple' && x.entry === 'completion'))) {
     const need = needOf(d, name), path = join(dir, d.file);
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
     const untouched = text === null || sha1(text) === started.drafts?.[d.file]?.sha1;
@@ -1297,7 +1357,7 @@ function routeRun(ctx, opts) {
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'corrected', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {
     const open = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].find(f => f.status === 'open');
-    if (open) throw refuse('open-findings', 'retry-safe', `${openLine(open, t.name)}.${simpleEnd ? ' Nothing was merged: the work is simple, which merges on the owner\'s yes given at the plan, and it cannot with a finding open; the owner is to be asked what to do with it (a finding that cannot be settled within what they approved stops the work for them).' : ''}`);
+    if (open) throw refuse('open-findings', 'retry-safe', `${openLine(open, t.name)}.${(simpleEnd || deferGate7ToComplete) ? ' Nothing was merged: the work is simple, which merges on the owner\'s yes given at the plan, and it cannot with a finding open; the owner is to be asked what to do with it (a finding that cannot be settled within what they approved stops the work for them).' : ''}`);
   }
   // Open findings.
   if (entries.some(x => x.body.split('\n').some(l => OPEN.test(l))) && name !== 'findings' && name !== 'blocked' && name !== 'not accepted')   // the owner's reasons are the open lines; planning settles them
@@ -1383,7 +1443,7 @@ function routeRun(ctx, opts) {
     return {sections, drafts};
   };
   const storeCheck = () => { const got = checkInputs(); if (got) updateStart(dir, cur => ({...(cur ?? started), check: {group: checkGroup(name), at: checkedAt, policyDigest: gatesLoaded.digest, ...(got.sections ? {sections: got.sections} : {}), drafts: got.drafts}})); };
-  if (!opts.check && !earlier && CHECKED_ROUTES.includes(name) && stopped && !byItem) {
+  if (!opts.check && !earlier && CHECKED_ROUTES.includes(name) && stopped && !byItem && !deferGate7ToComplete) {
     const got = checkInputs();
     routeCheckGate({action, name, t, stopped, byItem, sections: got?.sections, drafts: got?.drafts, policyDigest: gatesLoaded.digest, was: started.check});
   }
@@ -1598,16 +1658,35 @@ function routeRun(ctx, opts) {
   if (carryOn && stage === 'intent' && !inPlaceOf(started)) {
     const ids = selected, gov = entries.find(x => x.d.id === 'governance-ledger' && x.d.entry === 'approval');
     const itemYes = simpleYes && owner ? {words: owner, shown: gov ? shownBlock(gov.raw) : ''} : null;
+    const itemRecords = ids.map(id => intent.overlay[id]?.parsed ?? intent.view?.all?.[id]?.parsed).filter(Boolean);
+    const capabilityDeltas = itemRecords.flatMap(it => (it.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+    let planDraftFiles = [];
     try {
-      place = makePlace(ctx, t, {dir, started: readStart(dir), items: ids, ...(itemYes ? {record: {itemYes}} : {})});
+      const pt = planNow();
+      if (pt) {
+        const pp = parsePlan(pt);
+        planDraftFiles = [...new Set([...(pp.tasks ?? []).flatMap(tk => (tk.write ?? []).map(x => typeof x === 'string' ? x : x.path)), ...(pp.affected?.parts ?? []).map(p => p.path)].filter(Boolean))];
+      }
+    } catch { /* none */ }
+    const itemFiles = itemRecords.flatMap(it => pathsIn(it.whatChanges ?? '', false).map(p => p.path));
+    const wsFiles = planDraftFiles.length ? planDraftFiles : [...new Set(itemFiles)];
+    const wsRatings = look ? {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating} : {};
+    const wsDecision = workspaceDecision({files: wsFiles, ratings: wsRatings, capabilityDeltas}, gatesConfig);
+    const inSession = !wsDecision.isolated;
+    try {
+      place = makePlace(ctx, t, {dir, started: readStart(dir), items: ids, inSession, ...(itemYes ? {record: {itemYes}} : {})});
       spaces.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until ${simpleYes ? "its plan is recorded, under the owner's yes to what is wanted" : "the owner's yes to the plan"})`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
     } catch (e) { spaces.push(`place: not made (${firstLine(e.message ?? e)}); the drafts stay in ${dir}, and govkit open makes it at the plan's yes`); }
     if (place) {
-      planner = startPlanner(ctx, {t, wt: place.wt, items: ids, firstLook: look, owner, simple: simpleYes});
-      if (!planner.ok) bindContinuation(ctx, t, place.wt);
-      if (planner.ok) spaces.push(...planner.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, and the owner talks to it in the workspace ${t.name}.`);
-      else if (planner.state === 'cannot') spaces.push(`planner: not started (${planner.why}); this session carries on as the planner`, `Go on in the change's folder: cd ${place.wt}`);
-      else spaces.push(...plannerNotStarted(t, place.wt, ids, planner));
+      if (inSession) {
+        spaces.push(`workspace: in-session (isolated worktree ${place.wt}; no second planner)`, `Go on in the change's folder: cd ${place.wt}`);
+      } else {
+        planner = startPlanner(ctx, {t, wt: place.wt, items: ids, firstLook: look, owner, simple: simpleYes});
+        if (!planner.ok) bindContinuation(ctx, t, place.wt);
+        if (planner.ok) spaces.push(...planner.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, and the owner talks to it in the workspace ${t.name}.`);
+        else if (planner.state === 'cannot') spaces.push(`planner: not started (${planner.why}); this session carries on as the planner`, `Go on in the change's folder: cd ${place.wt}`);
+        else spaces.push(...plannerNotStarted(t, place.wt, ids, planner));
+      }
     }
   }
   const handedOn = !!planner && planner.state !== 'cannot';
@@ -1769,11 +1848,19 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   const view = intent.view ?? projectItems(repo, ref, {except: t.name});
   const records = effectiveItemRecords(repo, t, stageOf(repo, t), draftDir(repo, t), plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
   const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
-  // A plan written on the simple path and raised since is still the short plan: it is not refused for the sections it lacks.
-  const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && (w => !!w && followsOf(planAtRef(repo, w.commit, t.name))?.path === 'simple')(writtenPlan(repo, t));
-  const asShort0 = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
-  const asShort = asShort0.format === 'change' && !asShort0.name ? {...asShort0, name: t.name} : asShort0;
-  const kit = kitProofOf(repo, plan), bad = checkPlan(asShort, {items, baseline, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort, kitTextOf(repo)), blocks: dueBlocksOf(kitRoot, asShort, kitTextOf(repo)), kit, format: started?.planFormat});
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const planWithName = plan.format === 'change' && !plan.name ? {...plan, name: t.name} : plan;
+  const r = plan.ratings ?? {};
+  const ratings = r.present ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'} : null;
+  const capabilityDeltas = Object.values(items).flatMap(it => (it?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+  const reopened = stageOf(repo, t) === 'open' ? repairTasks(repo, t.name, null, {detailed: true}) : [];
+  const reopenedTasks = reopened.map(d => d.n), freshWarmTasks = reopened.filter(d => d.warmAnchorFresh).map(d => d.n);
+  const taskFiles = (plan.tasks ?? []).flatMap(tk => (tk.write ?? []).map(x => typeof x === 'string' ? x : x.path)).filter(Boolean);
+  const partFiles = (plan.affected?.parts ?? []).map(p => p.path).filter(Boolean);
+  const passGatesToCheck = Boolean(r.present && ((plan.intentHash && Boolean(plan.intent?.capabilityDeltas)) || taskFiles.some(f => gatesConfig.protectedSurfaces.prefixes.some(p => f.startsWith(p))) || partFiles.some(f => gatesConfig.protectedSurfaces.prefixes.some(p => f.startsWith(p)))));
+  const allLowUnprot = isAllLowUnprotected({files: [...taskFiles, ...partFiles], ratings: ratings ?? {}, capabilityDeltas}, gatesConfig);
+  const dueArg = (passGatesToCheck && !allLowUnprot) ? null : dueOf(kitRoot, planWithName, kitTextOf(repo));
+  const kit = kitProofOf(repo, plan), bad = checkPlan(planWithName, {items, baseline, researchCount, placeholders, forAsk, raised: false, due: dueArg, blocks: dueBlocksOf(kitRoot, planWithName, kitTextOf(repo)), kit, format: started?.planFormat, gatesConfig: passGatesToCheck ? gatesConfig : null, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
@@ -1787,7 +1874,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
     wasThere: path => gone.has(path),
     isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'});
   // A simple plan stays inside the item it was written for: items match, every requirement is named, every Write is in Parts affected.
-  const coverage = !partly && plan.ratings?.present && follows(plan).path === 'simple' ? itemCoverageProblems({startedItems: expected, plan, items}) : [];
+  const coverage = !partly && plan.ratings?.present && followsOf(text, false, kitTextOf(repo), gatesConfig)?.path === 'simple' ? itemCoverageProblems({startedItems: expected, plan, items}) : [];
   const mechanical = [...new Set([...refs, ...coverage])];
   const taken = plan.items.filter(id => view.inProgress[id]).map(id => ({id, plan: view.inProgress[id]})), stale = [];
   for (const id of plan.items) {
@@ -1860,7 +1947,20 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
   openCheckGate({t, itemYes, reviewFirst, startedCheck: was, changed});
   // At the meaning stage the place exists: its branch has no commits of its own, so it is brought up to the default branch and the plan is written there.
   // At the intent stage the place is made now, as at a yes that comes before the plan.
-  const made = stage === 'meaning' ? null : makePlace(ctx, t, {dir, started, items: wanted, record: {check: was}});
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const look = phaseOneRatingsOf(started);
+  const r = parsedPlan.ratings ?? {};
+  const wsRatings = r.present
+    ? {risk: r.risk?.rating, openness: r.openness?.rating, reach: r.reach?.rating}
+    : (look ? {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating} : {});
+  const taskFiles = (parsedPlan.tasks ?? []).flatMap(tk => (tk.write ?? []).map(x => typeof x === 'string' ? x : x.path)).filter(Boolean);
+  const partFiles = (parsedPlan.affected?.parts ?? []).map(p => p.path).filter(Boolean);
+  const wsFiles = [...new Set([...taskFiles, ...partFiles])];
+  const itemRecs = effectiveItemRecords(repo, t, stage, dir, wanted);
+  const capabilityDeltas = Object.values(itemRecs).flatMap(it => (it?.parsed?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+  const wsDecision = workspaceDecision({files: wsFiles, ratings: wsRatings, capabilityDeltas}, gatesConfig);
+  const inSession = !wsDecision.isolated;
+  const made = stage === 'meaning' ? null : makePlace(ctx, t, {dir, started, items: wanted, inSession, record: {check: was}});
   const where = made ?? {wt, newDir: dir, record: readStart(dir)};
   try {
     if (!made) {
@@ -1882,6 +1982,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
       : {...where.record, ...(was ? {check: was} : {}), approved: words, yesFor, stage: 'open', head: commitOf(where.wt, 'HEAD'), items: wanted, drafts};
     if (reviewFirst) { delete record.approved; delete record.yesFor; delete record.check; }
     if (itemYes) record.yesItem = itemYes; else delete record.yesItem;
+    if (!inSession) delete record.inSession;
     delete record.itemYes;
     updateStart(where.newDir, () => record);
   } catch (e) {
@@ -1889,11 +1990,12 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
     if (e instanceof Refusal) throw e;
     throw refuse('open-failed', 'stop', `${firstLine(e)}; ${made ? 'the branch and the worktree were removed' : 'the place is as it was'}.`);
   }
-  if (made && !canStartPlanner(ctx.launcher)) bindContinuation(ctx, t, where.wt);
+  if (made && !inSession && !canStartPlanner(ctx.launcher)) bindContinuation(ctx, t, where.wt);
   const destRel = artifactPathFor(t.name, {isChange: draftFile === 'change.md' || isChange});
-  const planPath = join(where.wt, destRel), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path), ws = made ? made.ws : null, named = renameLine(ctx, t);
+  const planPath = join(where.wt, destRel), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path);
+  const ws = made ? made.ws : (!inSession && where.record?.inSession ? workspaceLine(ctx, {path: where.wt, title: t.name}) : null), named = renameLine(ctx, t);
   return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${where.wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
-    ...(made && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
+    ...(made && !inSession && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
     `Go on in the worktree: cd ${where.wt}`, `Then: write the tasks (the step write-tasks), then govkit route planning ${t.name} "plan written"`, YES_RECORDED].join('\n') + '\n', worktree: where.wt, branch, drafts: paths};
 }
 

@@ -12,11 +12,13 @@ protected_surfaces:
     - govkit/config/gates.yaml
   capability_deltas_always_protected: true
 thresholds:
-  localized:
-    max_files: 5
-    max_tasks: 3
   research:
-    inline_max_files: 3
+    inline_read_budget:
+      max_lines: 400
+      tools:
+        - rg
+        - read_file
+        - git
     inline_max_min_risk_openness: low
   execution:
     in_context_max_tasks: 1
@@ -29,10 +31,13 @@ thresholds:
   diff_isolation:
     in_context_max_lines: 50
     in_context_max_files: 2
+    in_context_max_hunks: 3
     worker_max_lines: 150
     worker_max_files: 5
+    worker_max_hunks: 12
     isolate_on_mixed_authorship: true
-    isolate_on_middle_risk_in_context: true
+    isolate_on_middle_risk: true
+    isolate_on_non_low_warm_anchor: true
     isolate_on_protected: true
 ratchet:
   monotonic: true
@@ -48,18 +53,18 @@ ratchet:
     - isolated
 gates:
   0:
-    name: intake-and-localization
+    name: Intent
     required_sections:
       - intent
     required_records:
       - changeArtifact
   1:
-    name: research-mode
+    name: Research
     modes:
       - inline
       - worker
   2:
-    name: planning-and-ratings
+    name: Planning
     required_sections:
       - intent
       - plan.meaning
@@ -68,7 +73,7 @@ gates:
       - ratings
       - tasks
   3:
-    name: plan-review
+    name: Plan Review
     required_sections:
       - intent
       - plan.meaning
@@ -76,18 +81,18 @@ gates:
     required_records:
       - planReview
   4:
-    name: pre-build-floor
+    name: Build Approval
     required_records:
       - planApproval
       - policyDigest
   5:
-    name: execution-mode
+    name: Execution
     modes:
       - in-context
       - worker
       - loop
   6:
-    name: delivery-and-evidence
+    name: Verification
     required_sections:
       - intent
       - plan.meaning
@@ -98,7 +103,7 @@ gates:
       - scenarioProofs
       - projectCheck
   7:
-    name: completion-and-merge
+    name: Completion
     modes:
       - auto-merge
       - owner-accept

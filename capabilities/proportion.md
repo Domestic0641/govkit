@@ -73,49 +73,21 @@ The ratings for what is starting now are given before Gate 0 approval, made firm
 (plan `mechanical-gates-and-advance`)
 
 ### Requirement: The ratings decide which steps are done (R3)
-Seven stateless mechanical gates (0. Intent, 1. Research, 2. Design Stop, 3. Plan Review, 4. Pre-Build Stop, 5. Execution, 6. Delivery Review, 7. Completion) evaluate committed `change.md` section hashes, observed repository state, and recorded ratings to decide each step, with mechanical floors that cannot be bypassed by self-ratings.
+Which steps a piece of work goes through—workspace creation, planning depth, plan review, build approval, research mode, execution mode, verification review, and completion—follow from its ratings (`risk`, `openness`, `reach`), protected surfaces, and mechanical gate criteria in `gates.yaml` without arbitrary file-count cutoffs; every gate has a plain-English name (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`), and `govkit framework gates` generates a plain-English overview of each gate's criteria, logic, decision, and consequences directly from the live policy.
 
-#### Scenario: Gate 0 — Intent
-- WHEN `# Intent` is new or its hash changed since the last approved commit
-- THEN Gate 0 stops for owner approval and prints the one-line projected gates; if `# Intent` is unchanged, Gate 0 is satisfied
+#### Scenario: Ultra-light in-context planning
+- WHEN `risk = low`, `openness = low`, `reach = low`, and no protected surface is touched
+- THEN the initial session stays active, Planning uses an ultra-light `# Plan` (brief task and proof), Plan Review is skipped, and Intent approval satisfies Build Approval with no second owner stop before execution
 
-#### Scenario: Gate 1 — Research
-- WHEN research is needed
-- THEN Gate 1 runs inline for bounded checks or dispatches a research worker for broad cross-module audits or external sources (with outside sources proportional to the lower of openness and risk)
+#### Scenario: Full planning and review
+- WHEN `risk >= middle`, `openness >= middle`, `reach >= middle`, or a protected surface is touched
+- THEN a dedicated workspace is opened, Planning writes a full plan, Plan Review is required, and Build Approval stops for the owner's yes before execution
 
-#### Scenario: Gate 2 — Design Stop
-- WHEN `# Plan` contains `Ask:` design tradeoffs or unapproved always-ask actions, or openness is middle or high
-- THEN Gate 2 stops for owner approval; otherwise Gate 2 skips
+#### Scenario: Plain-English gate overview generated from framework
+- WHEN the owner or an agent runs `govkit framework gates`
+- THEN the command outputs each named gate in plain English—its name, the criteria and logic it uses, the decision it makes, and its consequences—generated directly from the active gate policy and evaluator
 
-#### Scenario: Gate 3 — Plan Review
-- WHEN risk and openness are low, the change is localized, and no protected spec/policy surface (`capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`) is touched
-- THEN Gate 3 returns `none`; otherwise Gate 3 dispatches an isolated plan reviewer (no same-context plan review)
-
-#### Scenario: Gate 4 — Pre-Build Stop
-- WHEN Gate 2 was skipped and Gate 3 ran `isolated`, or Gate 3 altered approved meaning or scope
-- THEN Gate 4 stops for owner approval before building; otherwise Gate 4 auto-proceeds (mutually exclusive with Gate 2 on the happy path)
-
-#### Scenario: Gate 5 — Execution
-- WHEN tasks are ready to build
-- THEN nothing is built before the required pre-build gate passes, and Gate 5 routes execution to in-context, worker, or `loop.mjs` based on task count, file count, verification kind, and complexity
-
-#### Scenario: Gate 6 — Delivery Review
-- WHEN delivery is checked
-- THEN `deliver-check` always runs first; Gate 6 returns `isolated` when risk is high, `deliver-check` raises flags, a protected spec/policy surface is touched, or the diff exceeds threshold (tighter when executed in-context), `same-context` only when an isolated worker/loop wrote the code, and `none` only for small, low-risk, clean in-context edits
-
-#### Scenario: Gate 7 — Completion
-- WHEN delivery passes Gate 6
-- THEN Gate 7 returns `owner-accept` when risk or reach is middle or high, manual `owner`-confirmed scenarios exist, or waivers or text-limit raises are present; otherwise Gate 7 returns `auto-merge`
-
-#### Scenario: Mechanical floors cannot be bypassed
-- WHEN a change touches `capabilities/`, `govkit/cards/`, `govkit/rules/`, `govkit/config/gates.yaml`, `govkit.yaml`, or exceeds diff thresholds
-- THEN Gates 3 and 6 force `isolated` review regardless of low agent self-ratings
-
-#### Scenario: Declarative gate config and human inspection
-- WHEN the owner inspects or updates gate rules, thresholds, protected surfaces, or recordkeeping requirements
-- THEN those rules live in `govkit/config/gates.yaml` (validated fail-closed on load, not hardcoded in JS) and `govkit framework [gates|cards|rules|records|profiles]` prints them readably alongside cards, rules, records, and profiles
-
-(plan `mechanical-gates-and-advance`)
+(plan `unified-planner-and-fast-execution`)
 
 ### Requirement: Every path leaves the same trace (R4)
 Every change leaves the same core trace in `change.md`, its records, and compact `Govkit-Gate:` commit trailers, without creating new per-gate prose templates or sections for skipped gates.

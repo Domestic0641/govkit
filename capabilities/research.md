@@ -20,17 +20,17 @@ A purpose, a wanted item and a plan's meaning are each recommended only after re
 (plan `direct-20261205`)
 
 ### Requirement: Research is kept in one growing record (R2)
-The project has one record of research, which holds each question and the reports that answer it.
+The project has one record of research, which holds each question and the reports that answer it, and a one-command dispatch (`govkit research <name> "<question>"`) records and hands off a question without a hand-drafted `research.question` entry.
 
 #### Scenario: A question is asked
-- WHEN a research question is recorded
-- THEN it says which decision it serves and which capabilities, items or plan it concerns
+- WHEN a research question is recorded (either via draft or via `govkit research <name> "<question>" --where "<paths>"`)
+- THEN it records the question, target paths, and concerns in the research record and, for the one-command form, dispatches the research worker directly
 
 #### Scenario: A question already answered
 - WHEN a question the record already answers comes up again
 - THEN the earlier entry is cited, and the question is not researched again
 
-(plan `direct-20261205`)
+(plan `unified-planner-and-fast-execution`)
 
 ### Requirement: Research is in proportion to the task (R3)
 The repository and the evidence the project already holds are always covered in full; research goes beyond them only as far as the work's ratings call for.
@@ -54,22 +54,18 @@ The repository and the evidence the project already holds are always covered in 
 (plan `levels`)
 
 ### Requirement: A session that plans reads little of the repository itself (R4)
-A session that takes in a request or plans a change hands fact-finding to a research worker and works from the report, and reads by itself only a small, set amount.
+After drafting its research plan, a planning session decides inline vs. worker using a bounded read-volume budget (`rg`, `git log`, `wc -l`, targeted line-range reads) rather than an arbitrary file-count cap, and hands broad cross-module sweeps, unknown-surface discovery, large reads, or external sources (`min(risk, openness) >= middle`) to a research worker via `govkit research`.
 
-#### Scenario: Facts are needed
-- WHEN a session that plans needs facts from the repository beyond the limit
-- THEN it hands the questions to a research worker and works from the report
+#### Scenario: Quick read-only checks inline
+- WHEN a planning session's research plan calls for targeted repository facts within the read-volume budget
+- THEN it checks them inline without hitting an arbitrary 3-file cap or spawning a worker
 
-#### Scenario: The limit
-- WHEN a session that plans reads the repository itself before it hands research on
-- THEN it reads only what the request and the records name, up to three files unless the project sets another number
+#### Scenario: Broad audit or external sources
+- WHEN a planning session's research plan requires a broad cross-module sweep, unknown-surface discovery, large reads beyond the inline budget, or external sources
+- THEN it hands the question to a research worker via `govkit research` and works from the report
 
 #### Scenario: Research that needs judgment
 - WHEN a question can only be answered with the judgment of the session that plans
 - THEN that session answers it itself and says why in its note
 
-#### Scenario: Too small to hand on
-- WHEN the reading is within the limit and a hand-over would cost more than the reading
-- THEN the session reads it itself and no worker is started
-
-(plan `planning-redesign`)
+(plan `unified-planner-and-fast-execution`)

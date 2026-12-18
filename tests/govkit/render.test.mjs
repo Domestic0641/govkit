@@ -255,8 +255,8 @@ test('Expanded View projection supports delta, combined, findings settlement, an
 // ---- atomic execution guidance: the card and the command's own grouping say the same thing (plan atomic-task-slicing)
 test('atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone', () => {
   const card = renderCard(doc, 'execute', kit, {standards: ['testing']});
-  assert.match(card, /Run the loop for worker tasks; do a `Where: here`\s+task here\./i,
-    'the execution card tells the session to run the loop for worker tasks');
+  assert.ok(stepLabels(card).includes('hand-tasks') && card.includes('- Invokes: `worker`') && card.includes('`Where: here`'),
+    'the execution card renders the hand-tasks step with worker invocation and Where: here');
   assert.ok(!card.includes('Use the fewest workers.'), 'the old grouping advice is gone');
   // The instruction matches what the command really groups: one eligible mechanical task on its own.
   const plan = parsePlan(`# Plan: p1\n\nItems: alpha\n\n## Tasks\n\n### 1. Small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 1.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: executor: one mechanical edit\n\n### 2. Another small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 2.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: executor: one mechanical edit\n`);

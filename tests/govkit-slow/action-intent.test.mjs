@@ -636,7 +636,7 @@ test('Phase 1 ratings are recorded with distinct reasons, not requested upfront'
 test('Phase 1 starts intake with no profile warning while printing readingLimitLine, and names the tier and planner slot', () => inRepo(repo => {
   seeded(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
   const startedOut = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.match(startedOut, /## Profile\n\nA planning session reads at most \d+ files? itself before research/);
+  assert.match(startedOut, /## Profile\n\nA planning session reads at most \d+ lines itself before research/);
   assert.doesNotMatch(startedOut, /weaker|stronger|matching|cannot be read|takes requests in on/);
   const out = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: ['safe', 'open choice', 'wide']}).output;
   assert.match(out, /The planner starts on the high tier's high\.planner/);
@@ -1126,3 +1126,101 @@ test('pure: freshPlanDecision chooses a fresh or in-context plan review from pla
   const inContext = freshPlanDecision({es: [entry6({kind: 'plan-review'}), entry6({kind: 'approval', approved: 'revised meaning', 're-check': 'in context: one word'}, 2)], replaced: false, first: false});
   assert.deepEqual([inContext.fresh, inContext.why, inContext.revised, inContext.inContext, inContext.rc], [false, null, true, true, 'in context: one word']);
 });
+
+test('workspaceDecision at intent approved and planning: all-low known-unprotected stays in-session vs unknown, protected, or middle opens dedicated workspace + planner', () => {
+  const dirs = [];
+  try {
+    // 1. All-low known-unprotected stays in-session (isolated worktree, no Paseo workspace, no second planner)
+    inRepo(repo => {
+      seeded(repo);
+      const host = fake({'agent detach': {out: {}}});
+      dirs.push(dirname(host.l.cli));
+      const c = {...ctx(repo, {GOVKIT_SESSION: 'main-sess', PASEO_AGENT_ID: 'main-sess'}), launcher: host.l};
+      start(c, {action: 'planning', name: 'p1'});
+      firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+      draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+      writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}).replace('- It works.', '- Update `README.md`.'));
+      fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+      const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, go'}).output;
+      assert.match(out, /workspace: in-session/);
+      assert.doesNotMatch(out, /its planner owns it/);
+      const st = JSON.parse(read(join(repo, worktreeDir('p1'), '.govkit', 'drafts', 'plan-p1', '.start.json')));
+      assert.equal(st.inSession, true);
+      assert.equal(host.calls().some(a => a[0] === 'workspace' || (a[0] === 'agent' && a[1] === 'detach')), false);
+    });
+    // 2. Unknown paths (no backticked paths), protected (capability delta), and middle risk each open a dedicated workspace + planner
+    for (const cfg of [
+      {label: 'unknown paths', noChange: true, what: '- It works.', risk: 'low'},
+      {label: 'protected capability delta', noChange: false, what: '- Update `README.md`.', risk: 'low'},
+      {label: 'middle risk', noChange: true, what: '- Update `README.md`.', risk: 'middle'},
+    ]) {
+      inRepo(repo => {
+        seeded(repo);
+        const host = fake({'agent detach': {out: {}}});
+        dirs.push(dirname(host.l.cli));
+        const c = {...ctx(repo, {GOVKIT_SESSION: 'main-sess', PASEO_AGENT_ID: 'main-sess'}), launcher: host.l};
+        start(c, {action: 'planning', name: 'p1'});
+        firstLook(c, 'p1', ['risk', cfg.risk, 'openness', 'low', 'reach', 'low']);
+        draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+        writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: cfg.noChange}).replace('- It works.', cfg.what));
+        fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+        const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, go'}).output;
+        assert.match(out, /its planner owns it/, cfg.label);
+        assert.ok(host.calls().length > 0, `${cfg.label} should launch dedicated workspace/planner`);
+      });
+    }
+  } finally {
+    for (const d of dirs) rmSync(d, {recursive: true, force: true});
+  }
+});
+
+test('monotonic late escalation: raised short plan is not preserved on late protected path with no capability delta', () => inRepo(repo => {
+  seeded(repo);
+  mkdirSync(join(repo, 'govkit/bin/lib'), {recursive: true});
+  writeFileSync(join(repo, 'govkit/bin/lib/action.mjs'), '// fixture\n');
+  git(repo, 'add', 'govkit/bin/lib/action.mjs');
+  git(repo, 'commit', '-q', '-m', 'add protected path');
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'});
+  firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}).replace('- It works.', '- Update `README.md`.'));
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'});
+  start(c, {action: 'planning', name: 'p1'});
+  firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  draftPlan(c, {name: 'p1', items: 'alpha'});
+  const dir = intentDir(repo);
+  const simpleTasks = [
+    '## Executive summary', '', '- Update notes.', '',
+    '## How each scenario is shown', '', '- none: no requirement scenarios', '',
+    '## Parts affected', '', '- `README.md`: notes · used by: readers', '- Evidence read: none bears on this work', '',
+    '## Actions that need a yes', '', '- none, because nothing here needs one.', '',
+    '## Tasks', '',
+    '### 1. Update notes', '',
+    'Realizes: alpha', '',
+    'Steps:',
+    '- 1.1 `README.md`: notes updated', '',
+    'Proof: `test -f README.md` shows the file', '',
+    'Read: none', '',
+    'Write: `README.md`', '',
+    'Where: a worker', '',
+    'Verify: command', '',
+    'Profile: executor: simple file update', '',
+  ].join('\n');
+  const shortSimple = RAW_CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: small change\nOpenness: low: one way\nReach: low: local\nPath: simple: yes\n', simpleTasks);
+  writeFileSync(join(dir, 'change.md'), shortSimple);
+  route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  const wt = open(c, {name: 'p1', items: 'alpha', approved: 'yes'}).worktree;
+  // Now escalate by adding a protected path (govkit/bin/lib/action.mjs) with no capability delta
+  const escalated = read(join(wt, 'plans/p1/change.md'))
+    .replace('- `README.md`: notes · used by: readers', '- `govkit/bin/lib/action.mjs`: action logic · used by: cli')
+    .replace('- 1.1 `README.md`: notes updated', '- 1.1 `govkit/bin/lib/action.mjs`: action updated')
+    .replace('- Write: `README.md`', 'Write: `govkit/bin/lib/action.mjs`')
+    .replace(/^Write: `README\.md`$/m, 'Write: `govkit/bin/lib/action.mjs`');
+  writeFileSync(join(wt, 'plans/p1/change.md'), escalated);
+  assert.throws(
+    () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}),
+    e => e instanceof Refusal && /Meaning: "(?:Simpler alternatives|Risks|Decisions)/.test(e.message),
+  );
+}));

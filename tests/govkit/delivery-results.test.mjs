@@ -29,7 +29,7 @@ Write: \`README.md\`
 Mechanical: ineligible: fixture runs in this session
 - 2.1 \`README.md\`: it stays described
 Proof: ${second}
-Where: here
+Where: here: second outcome fixture
 ` : '');
   const wt = openAndPlan(repo, {plan});
   passPlanReview(wt);

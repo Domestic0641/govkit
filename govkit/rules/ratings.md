@@ -37,7 +37,7 @@ A fresh reviewer receives the work and its evidence, without the author's summar
 
 An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
 
-A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
+Keep a task in-context (`Where: here: <boundary>`) only when the exact edit spots and bounded transform (1–3 localized hunks or one uniform transform) are warm in context.
 
 ## Who runs on what
 

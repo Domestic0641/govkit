@@ -1,7 +1,7 @@
 ## delivery-review · Review the delivery
 
 **Purpose:**
-Check what was built at Gate 6 against `change.md` and the evidence, task by task.
+Check what was built at `Verification` (Gate 6) against `change.md` and proofs.
 
 **Context:**
 same
