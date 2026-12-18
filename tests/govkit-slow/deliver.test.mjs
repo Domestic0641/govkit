@@ -633,10 +633,10 @@ test('worktreeProof reads the assignment Verify mode: observation and command-fr
 test('Gate 6 reviewer choice follows trusted gates.yaml (protected low -> isolated, clean small in-context -> none, worker within 150L/5F -> same-context)', () => {
   const gatesCfg = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
   const ev = worker => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: worker}]}];
-  const planWith = ({risk = 'low', write = '`README.md`'} = {}) => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: ${write}\nRead: \`README.md\`\nVerify: command\n- 1.1 ${write}: change\nProof: \`test -f README.md\` passes\nWhere: a worker\n`);
+  const planWith = ({risk = 'low', write = '`README.md`', where = 'a worker'} = {}) => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: ${write}\nRead: \`README.md\`\nVerify: command\n- 1.1 ${write}: change\nProof: \`test -f README.md\` passes\nWhere: ${where}\n`);
   const prot = freshDecision({name: 'p1', plan: planWith({risk: 'low', write: '`govkit/bin/x.mjs`'}), es: ev('w1'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['govkit/bin/x.mjs'], gatesConfig: gatesCfg});
   assert.equal(prot.fresh, true); assert.equal(prot.mode, 'isolated');
-  const inCtx = freshDecision({name: 'p1', plan: planWith({risk: 'low', write: '`README.md`'}), es: ev('this session'), dc: {flags: []}, current: true, lines: 12, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
+  const inCtx = freshDecision({name: 'p1', plan: planWith({risk: 'low', write: '`README.md`', where: 'here: README.md'}), es: ev('this session'), dc: {flags: []}, current: true, lines: 12, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
   assert.equal(inCtx.fresh, false); assert.equal(inCtx.none, true); assert.equal(inCtx.mode, 'none');
   const workerOk = freshDecision({name: 'p1', plan: planWith({risk: 'middle', write: '`src/a.js`'}), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 120, fileCount: 4, files: ['src/a.js', 'src/b.js', 'src/c.js', 'src/d.js'], gatesConfig: gatesCfg});
   assert.equal(workerOk.fresh, false); assert.equal(workerOk.mode, 'same-context');

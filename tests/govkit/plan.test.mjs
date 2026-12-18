@@ -1860,7 +1860,9 @@ test('gate-aware dispatch and reopened anchors respect the execution floor', asy
   const p = parsePlan(unifiedPlan({where: 'here: parser'}));
   assert.ok(checkPlan(p, {...planCtx(), reopenedTasks: [1]}).some(x => /warm anchor is stale/.test(x)));
   assert.ok(!checkPlan(p, {...planCtx(), reopenedTasks: [1], freshWarmTasks: [1]}).some(x => /warm anchor is stale/.test(x)));
-  assert.ok(checkPlan(parsePlan(unifiedPlan({where: 'here'})), {...planCtx(), gatesConfig: config}).some(x => /non-placeholder boundary/.test(x)));
+  for (const where of ['here', 'here: <boundary>']) {
+    assert.ok(checkPlan(parsePlan(unifiedPlan({where})), {...planCtx(), gatesConfig: config}).some(x => /non-placeholder boundary/.test(x)));
+  }
 });
 
 

@@ -2353,3 +2353,279 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 37
 - entry 46
+
+---
+
+entry: 51
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Task 1 verified and fixed warm-anchor test fixture in gates-core.test.mjs; all 13 tests pass.
+task: 1
+outcome: done
+worker: tasks-20261218133916 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, and `govkit/bin/lib/gates-config.mjs` already implement Task 1.1–1.3 requirements.
+- Updated `tests/govkit/gates-core.test.mjs` (`evaluateTaskExecution and countDiffHunks enforce hunk, risk, and warm-anchor bounds`) to supply `where: 'here: small boundary'` on the `inCtx` test input so it satisfies the warm-anchor requirement for `in-context` mode.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 13 tests, 13 passed, 0 failed (`duration_ms 188.504103`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 52
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: task 3: verify warm-context and ultra-light plan validation
+task: 3
+outcome: done
+worker: tasks-20261218133946 · openai-codex/gpt-6.1-terra
+
+## Done
+The baseline already contained the requested warm-anchor assignment and fingerprint, progressive plan validation, gate-aware dispatch, review routing, and their focused tests. Reused the gates-core warm-anchor parser in govkit/bin/lib/plan.mjs instead of maintaining a duplicate, and extended tests/govkit/plan.test.mjs to check placeholder anchors in plan validation.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 219 passed, 0 failed.
+
+## Differs from the task
+Most requested implementation and tests were already present at the task base; no changes were needed in ask-composer.mjs or action-core.mjs. The existing planned behavior tests could not be observed red before their original implementation in this task.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 53
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Passed task `where` through `gate-snapshot.mjs` into `advance.mjs` and `complete.mjs` and updated in-context test fixtures in `tests/govkit/advance.test.mjs`; all 10 tests pass.
+task: 4
+outcome: done
+worker: tasks-20261218134044 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/gate-snapshot.mjs`: added `where` (from single-task `taskList[0].where`) to the collected snapshot.
+- `govkit/bin/lib/advance.mjs` & `govkit/bin/lib/complete.mjs`: forwarded `where` from `collectGateSnapshot` into the `evaluateGates` snapshot so `evaluateTaskExecution` evaluates concrete warm anchors (`Where: here: <boundary>`) accurately for Gate 5/6 routing.
+- `tests/govkit/advance.test.mjs`: updated `setupOpenPlan` and the in-context no-review and isolated-escalation tests to declare `Capability deltas: none`, `Verify: command`, and `Where: here: search.txt` so Gate 5 routes in-context and Gate 6 escalates oversized/unplanned edits to isolated `delivery-review`.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 10 passed, 0 failed (`exit 0`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 54
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Passed `where` into `evaluateGates` from `freshDecision` and `needsFresh`, aligned the `inCtx` test plan's `Where:` anchor, and verified all 63 slow tests pass on top of the existing `deliver.mjs` / `deliver-core.mjs` wiring.
+task: 5
+outcome: done
+worker: tasks-20261218134547 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/deliver-core.mjs`: updated `freshDecision` to accept `where = null` (defaulting from a single-task plan's `tasks[0].where ?? ''`) and pass `where` into `evaluateGates`, keeping the early `same-context` bypass removed so post-hoc Gate 6 escalation runs on `in-context` warm-anchor plans as well.
+- `govkit/bin/lib/deliver.mjs`: updated `needsFresh` to forward `where: snapshot.where` to `freshDecision`, alongside the existing unconditional `deliverCheck` run recording and `repairTasks`/`pendingTaskList` `executionDecision` and `warmAnchorFresh` annotations.
+- `tests/govkit-slow/deliver.test.mjs`: updated `planWith` in the Gate 6 reviewer choice test so `inCtx` specifies `Where: here: README.md` matching `gates.yaml` in-context warm-anchor requirements; verified the post-hoc diff hunk escalation, warm-anchor escalation, no-review `deliverCheck` evidence recording, and `repairTasks` stale-anchor annotation tests.
+- `tests/govkit-slow/delivery-gates.test.mjs`: verified the missing/stale proof refusal and `freshDecision` escalation tests pass without modification.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 63 passed, 0 failed (duration 63206.717001ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 55
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Removed legacy planning.read_limit mapping; verified existing aligned fixtures and the scoped proof.
+task: 17
+outcome: done
+worker: tasks-20261218134949 · openai-codex/gpt-6.1-terra
+
+## Done
+Removed legacy planning.read_limit acceptance and mapping in govkit/bin/lib/config.mjs. The four named test fixtures already contained the requested alignment; the existing check-route test asserts rejection of the retired setting.
+
+## Proof observed
+- Command: node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit/models.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 95 passed, 0 failed; exit 0.
+
+## Differs from the task
+The fixture changes were already present, so no further edits to those files were necessary.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 56
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Verified unified Gate 5 execution routing across all callers and added missing-where worker assertion in gates-core.test.mjs; all 247 pinned tests pass.
+task: 18
+outcome: done
+worker: tasks-20261218135137 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/gates-core.mjs` (`evaluateTaskExecution`) has no legacy `fileCount <= 2 && risk === 'low'` fallback and routes via the unified Gate 5 warm-anchor rule (`loop` on `effectivePending >= loopMinTasks`, `worker` on non-command verify / protected surface / `risk === 'high'`, `in-context` only with valid `Where: here: <boundary>` and `(!reopened || freshWarmAnchor)`, else `worker`).
+- Verified `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/advance.mjs`, and `govkit/bin/lib/deliver.mjs` all pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` to `evaluateTaskExecution`.
+- Verified `tests/govkit/execution-exceptions.test.mjs` passes required Gate 5 admission inputs (`gatesConfig`, `pendingCount`, `reopenedTasks`, `freshWarmTasks`) to `tasksPacket`.
+- Verified `tests/govkit/advance.test.mjs` uses structured `Where: here: search.txt` for `in-context` assertions.
+- Updated `tests/govkit/gates-core.test.mjs` (line 322) to assert `hunkIso.mode === 'worker'` when `where` is missing alongside `where: 'here: small boundary'` for `inCtx`.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs tests/govkit/plan.test.mjs tests/govkit/advance.test.mjs tests/govkit/execution-exceptions.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 247 tests passed, 0 failed (28.89s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 57
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 12ce601e0
+summary: Align framework-core.mjs, framework.test.mjs, ratings-policy.md, and hand-over.md with live Gate 5/6 evaluator and config rules
+task: 19
+outcome: done
+worker: tasks-20261218135344 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/framework-core.mjs` (`gateSections`, lines 478, 495–496): updated Gate 5 overview and Execution rule line to describe `<3` pending tasks, `verify = command`, unprotected, `risk != high`, and fresh warm-context `Where: here: <boundary>`, and updated Gate 6 Diff isolation rule line to include `inContextMaxHunks`, `workerMaxLines`/`workerMaxFiles`/`workerMaxHunks`, and `isolateOnNonLowWarmAnchor`.
+- `tests/govkit/framework.test.mjs` (lines 156–178): updated the planning read budget test to verify `planning.read_budget_lines` overrides and that removed `planning.read_limit` is rejected as an unknown setting, and added a test asserting the updated Gate 5 and Gate 6 summary details in `inspectFramework(kit, {slice: 'gates'})`.
+- `govkit/docs/ratings-policy.md` (line 67, Gate 5 row): for kit maintainers and planners, updated the Gate 5 policy table entry to match the live unified execution rule (`< 3` pending tasks, `verify: command`, unprotected, `risk != high`, fresh warm-context `Where: here: <boundary>`).
+- `govkit/docs/hand-over.md` (lines 253–255): for kit maintainers and planners, updated the Gate 6 in-context diff-isolation criteria to include `> 3 hunks` and `non-low warm anchor`.
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs
+- Expected: passes with 0 failures.
+- Observed: ran `node --test tests/govkit/framework.test.mjs` after all edits; 13 tests passed, 0 failed, 0 skipped.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

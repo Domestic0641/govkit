@@ -251,8 +251,8 @@ none ("Handing planning on", below).
   `deliver-check` first and dispatches an `isolated` delivery reviewer on
   `<tier>.planner` whenever risk is high, `deliver-check` flags issues, a
   protected surface is touched, or diff isolation thresholds trigger (`> 50`
-  lines or `> 2` files in-context, mixed authorship, or middle-risk
-  in-context; or `> 150` lines, `> 5` files, or `> 12` hunks for worker
+  lines, `> 2` files, or `> 3` hunks in-context, mixed authorship, middle-risk
+  in-context, or non-low warm anchor; or `> 150` lines, `> 5` files, or `> 12` hunks for worker
   bounds). Planning handed on runs on
   `<tier>.planner` with `Expanded View` after Gate 0 (delta block in the same
   session, full once in a fresh session). No hand-over runs on the

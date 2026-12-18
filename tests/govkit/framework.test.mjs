@@ -153,14 +153,26 @@ test('gate overview uses the configured planning read budget', () => {
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
-test('planning read budget overrides and legacy fallback use the effective policy budget', () => {
+test('planning read budget overrides use the effective policy budget and reject removed read_limit', () => {
   const config = readGatesConfigFromText(readFileSync(join(kit, 'config/gates.yaml'), 'utf8')).config;
   const budget = text => effectiveReadBudget(config, parseConfig(text)).maxLines;
   assert.equal(budget('planning:\n  read_budget_lines: 73\n'), 73);
-  assert.equal(budget('planning:\n  read_limit: 19\n'), 19);
-  assert.equal(budget('planning:\n  read_limit: 19\n  read_budget_lines: 73\n'), 73);
+  assert.throws(() => parseConfig('planning:\n  read_limit: 19\n'), /planning\.read_limit is not a setting/);
   assert.equal(budget('planning:\n  read_budget_lines: 0\n'), 0);
   assert.throws(() => parseConfig('planning:\n  read_budget_lines: -1\n'));
   assert.equal(effectiveReadBudget(config, {planning: {read_budget_lines: 31}}).maxLines, 31);
   assert.equal(effectiveReadBudget(config, {research: {inlineReadBudget: {maxLines: 29}}}).maxLines, 29);
+});
+
+test('Gate 5 and Gate 6 summaries reflect live evaluator thresholds and diff-isolation criteria', () => {
+  const gatesOut = inspectFramework(kit, {slice: 'gates'});
+  assert.match(gatesOut, /<3 pending tasks/);
+  assert.match(gatesOut, /verify = command/);
+  assert.match(gatesOut, /risk != high/);
+  assert.match(gatesOut, /Where: here: <boundary>/);
+  assert.doesNotMatch(gatesOut, /at most 1 tasks/);
+  assert.doesNotMatch(gatesOut, /in-context <=1 task/);
+  assert.match(gatesOut, /in-context <=50 lines \/ <=2 files \/ <=3 hunks/);
+  assert.match(gatesOut, /worker <=150 lines \/ <=5 files \/ <=12 hunks/);
+  assert.match(gatesOut, /non-low warm anchor isolated: yes/);
 });

@@ -32,7 +32,7 @@ function seedTrustedGates(repo, transform = x => x) {
   return file;
 }
 
-function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', reach = 'low', simple = false, files = ['src/a.js'], modelsLine = 'planner=middle.planner, worker=executor'} = {}) {
+function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', reach = 'low', simple = false, files = ['src/a.js'], modelsLine = 'planner=middle.planner, worker=executor', where = 'a worker'} = {}) {
   seed(repo);
   seedTrustedGates(repo);
   approveIntent(repo, {name: 'p0'});
@@ -42,6 +42,9 @@ function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', re
   const wt = openChange(c, {name, items: 'alpha', format: 'change.md'}).worktree;
   const planPath = join(wt, 'plans', name, 'change.md');
   let plan = CHANGE_PLAN(name, ['alpha']);
+  if (/^here:/i.test(where)) {
+    plan = plan.replace('# Plan', '## Capability deltas\n\nnone\n\n# Plan');
+  }
   const ratingBlock = [
     '## Ratings & models',
     '',
@@ -57,7 +60,7 @@ function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', re
   plan = plan.replace(/^Review:.*\nWhy:.*\n?/m, '')
     .replace('# Plan', `${ratingBlock}# Plan`)
     .replace('## Simpler alternatives considered', parts + '## Simpler alternatives considered')
-    .replaceAll('Where: here', 'Where: a worker');
+    .replaceAll('Where: here', /^here:/i.test(where) ? `Verify: command\nWhere: ${where}` : `Where: ${where}`);
   if (extra.length) {
     plan = plan.replace(/^Write:.*$/m, `Write: \`README.md\` \`new: search.txt\` ${extra.map(f => `\`new: ${f}\``).join(' ')}`);
   }
@@ -263,7 +266,7 @@ test('advance: real non-mocked CLI smoke run in temp git repo (git commit, inter
 });
 
 test('advance: no-review path end-to-end (missing/failed/stale proof, changed Intent, then clean auto-merge)', () => inRepo(repo => {
-  const {wt, planPath} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+  const {wt, planPath} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: [], where: 'here: search.txt'});
   let plan = read(planPath)
     .replace(/^Proof:.*$/m, 'Proof: `test "$(cat search.txt)" = "pass"` passes when search.txt is pass.');
   writeFileSync(planPath, plan);
@@ -287,7 +290,7 @@ test('advance: no-review path end-to-end (missing/failed/stale proof, changed In
 
   // 3. Passing proof made stale by policy change, changed # Intent, then fresh deliver-check -> no-review auto-merge
   inRepo(repo2 => {
-    const {wt: wt2, planPath: planPath2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+    const {wt: wt2, planPath: planPath2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: [], where: 'here: search.txt'});
     writeFileSync(planPath2, read(planPath2).replace(/^Proof:.*$/m, 'Proof: `test "$(cat search.txt)" = "pass"` passes when search.txt is pass.'));
     route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', check: true});
     route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
@@ -350,8 +353,8 @@ test('advance: Gate 5 worker dispatch and idempotent reuse via evaluateTaskExecu
 }));
 
 test('advance: idempotent isolated delivery-review dispatch blocking merge on oversized and unplanned low-risk edits', () => inRepo(repo => {
-  // Case A: oversized low-risk edit (>40 diffLines) escalates Gate 6 to isolated delivery-review
-  const {wt} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+  // Case A: oversized low-risk edit (>50 diffLines) escalates Gate 6 to isolated delivery-review
+  const {wt} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: [], where: 'here: search.txt'});
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
   const bigBody = Array.from({length: 55}, (_, i) => `line ${i}`).join('\n') + '\n';
@@ -383,7 +386,7 @@ test('advance: idempotent isolated delivery-review dispatch blocking merge on ov
 
   // Case B: unplanned low-risk edit also escalates to isolated delivery-review (not hard proof failure)
   inRepo(repo2 => {
-    const {wt: wt2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+    const {wt: wt2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: [], where: 'here: search.txt'});
     route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', check: true});
     route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
     execute(wt2, 'p1', {'search.txt': 'ok\n', 'unplanned.txt': 'surprise\n'}, 'no', 'this session');

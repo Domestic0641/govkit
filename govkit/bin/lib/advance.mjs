@@ -98,7 +98,7 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
   const {repo} = ctx;
   const projectConfig = readDefaultConfig(repo);
   const snap = collectGateSnapshot(repo, {name: t.name, plan, ledgerEntries, includeDirty: true, extra: ctx.gateSnapshot});
-  const {tip, defRef, baseTip, taskList, files, diffLines, diffHunks, hasWorker, mixedAuthorship, warmAnchor, usedWarmAnchor, capabilityDeltas, allowedEdits} = snap;
+  const {tip, defRef, baseTip, taskList, files, diffLines, diffHunks, hasWorker, mixedAuthorship, warmAnchor, usedWarmAnchor, where, capabilityDeltas, allowedEdits} = snap;
   const committedText = tip ? planAtRef(repo, tip, t.name) : null;
   const basePlan = committedText ? parsePlan(committedText) : plan;
   const baseTaskList = (basePlan.tasks ?? []).filter(x => x.n !== null);
@@ -169,6 +169,7 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
     mixedAuthorship,
     warmAnchor,
     usedWarmAnchor,
+    where,
     mechanicalFlagged: Boolean(recCheck?.flags?.length),
     staleProof: Boolean(hasStaleRun || (recCheck && !checkCurrent)),
     ratings,

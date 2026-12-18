@@ -765,7 +765,7 @@ export function needsFresh(repo, {name, es, dc, base, kitRoot = DEFAULT_KIT_ROOT
     since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
     if (since) { const now = changedLines(repo, name, since); moved = now.add + now.del; }
   }
-  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, diffHunks: snapshot.diffHunks, warmAnchor: snapshot.warmAnchor, mixedAuthorship: snapshot.mixedAuthorship, capabilityDeltas: snapshot.capabilityDeltas, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
+  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, diffHunks: snapshot.diffHunks, warmAnchor: snapshot.warmAnchor, where: snapshot.where, mixedAuthorship: snapshot.mixedAuthorship, capabilityDeltas: snapshot.capabilityDeltas, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {

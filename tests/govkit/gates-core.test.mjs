@@ -301,6 +301,7 @@ test('evaluateTaskExecution and countDiffHunks enforce hunk, risk, and warm-anch
   assert.equal(countDiffHunks(''), 0);
 
   const inCtx = evaluateTaskExecution({
+    where: 'here: small boundary',
     files: ['src/a.js', 'src/b.js'],
     diffLines: 20,
     diffHunks: 3,
@@ -318,6 +319,7 @@ test('evaluateTaskExecution and countDiffHunks enforce hunk, risk, and warm-anch
     ratings: {risk: 'low', openness: 'low', reach: 'low'},
   }, cfg);
   assert.equal(hunkIso.isolated, true);
+  assert.equal(hunkIso.mode, 'worker');
 
   const warmIso = evaluateTaskExecution({
     files: ['src/a.js'],

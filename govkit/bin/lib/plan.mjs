@@ -2,7 +2,8 @@
 import {NAME} from './paths.mjs';
 import {TASK_SLOTS, TASK_WORKERS, tierRank} from './profiles.mjs';
 import {parseChangeSections, hashSections} from './section-hash.mjs';
-import {evaluateTaskExecution, isAllLowUnprotected} from './gates-core.mjs';
+import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor} from './gates-core.mjs';
+export {parseWarmAnchor} from './gates-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {
   growthShown, PLAN_YES, SIMPLE_YES, yesOf, reviewedAfterYes, planHow, NO_ACTIONS, ACTIONS_ONLY, REVIEWED_YES,
@@ -671,12 +672,6 @@ function parseProof(text) {
   if (!spans.length) return {command: '', expected: collapse(t), spans: 0};
   const first = spans[0];
   return {command: first[1].trim(), expected: collapse(`${t.slice(0, first.index)} ${t.slice(first.index + first[0].length)}`), spans: spans.length};
-}
-// A warm anchor is a concrete boundary, not an unfilled template.
-export function parseWarmAnchor(whereText) {
-  const m = /^here:\s*(.+)$/i.exec(String(whereText ?? '').trim());
-  const boundary = m?.[1]?.trim() ?? '';
-  return boundary && !PLACEHOLDER.test(boundary) ? boundary : null;
 }
 // The fixed fields of a task's assignment: pinned and compared as one projection. `actions` are its approved actions that need a yes.
 export function assignmentOf(task, {actions = []} = {}) {

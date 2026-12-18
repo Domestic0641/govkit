@@ -319,7 +319,7 @@ export function correctedTasks(es) {
 // carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
 // The delivery reviewer choice from plain facts and Gate 5/6 verdicts against trusted gates.yaml:
 // {missing} when no check is current, else {fresh, mode, ...} where mode is 'isolated', 'same-context', or 'none'.
-export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null, diffHunks = 0, warmAnchor = null} = {}) {
+export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null, diffHunks = 0, warmAnchor = null, where = null} = {}) {
   if (!current) return {missing: true, ...(wait ? {wait} : {})};
   if (!gatesConfig) throw new Error(`freshDecision(${name || 'unknown'}): gatesConfig is required`);
   const tasks = (plan?.tasks ?? []).filter(t => t.n !== null);
@@ -340,8 +340,9 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   const hasThisSession = workers.some(w => /^this session\b|^in-context\b/i.test(w));
   const hasWorker = workers.some(w => !/^this session\b|^in-context\b/i.test(w));
   const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
+  const taskWhere = where ?? (tasks.length === 1 ? (tasks[0].where ?? '') : '');
   const gates = evaluateGates({
-    files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, diffHunks, warmAnchor, ratings, verify, mixedAuthorship: mixed,
+    files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, diffHunks, warmAnchor, where: taskWhere, ratings, verify, mixedAuthorship: mixed,
     hasWorker,
     mechanicalFlagged: Boolean(dc?.flags?.length),
     capabilityDeltas: Array.isArray(capabilityDeltas) ? capabilityDeltas : [],

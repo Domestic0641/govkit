@@ -53,7 +53,7 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
   const gatesLoaded = loadGatesConfig(repo, {kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT});
   const projectConfig = readConfig(repo, defRef);
   const snap = collectGateSnapshot(repo, {name: t.name, plan, tip, defRef, ledgerEntries: ledger, includeDirty: false, extra: ctx.gateSnapshot});
-  const {baseTip, changedFiles, files, taskList, diffLines, diffHunks, hasWorker, mixedAuthorship, warmAnchor, usedWarmAnchor, capabilityDeltas, allowedEdits} = snap;
+  const {baseTip, changedFiles, files, taskList, diffLines, diffHunks, hasWorker, mixedAuthorship, warmAnchor, usedWarmAnchor, where, capabilityDeltas, allowedEdits} = snap;
   const rev = [...ledger].reverse().find(e => hv(e, 'kind') === 'delivery-review');
   const revCheck = rev ? recordedCheck(rev) : null;
   const reviewed = reviewedPlan(repo, t);
@@ -139,6 +139,7 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
     mixedAuthorship,
     warmAnchor,
     usedWarmAnchor,
+    where,
     mechanicalFlagged: Boolean(recCheck?.flags?.length),
     staleProof,
     expectedHead,
