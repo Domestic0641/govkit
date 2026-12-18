@@ -210,6 +210,7 @@ Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=hig
 - `govkit/records/items.md`: use `Intent` gate name and remove `localized` · used by: `record new item`
 - `govkit/records/research.md`: note `govkit research` one-command form in template · used by: `record new question`
 - `govkit/text-limits.txt`: lower shrunk limits via `node govkit/bin/text-limits.mjs --lower` (zero raises) · used by: `text-limits.mjs`
+- `govkit/start-limits.txt`: lower shrunk start-card limits via `node govkit/bin/text-limits.mjs --lower` (zero raises) · used by: `text-limits.mjs`
 - `govkit/docs/ratings-policy.md`: policy rationale for retiring `localized`, `reach = low` alignment, named gates, and unified Execution/Verification · used by: project maintainers
 - `govkit/docs/action-command.md`: CLI reference for `govkit research` and `govkit framework gates` (linking to `hand-over.md` for session ownership) · used by: users and agents
 - `govkit/docs/hand-over.md`: single-session ownership on all-low unprotected changes and lazy workspace creation (linking to `action-command.md` for `govkit research` CLI) · used by: users and agents
@@ -463,7 +464,7 @@ Profile: strong-executor: applies exact planner-authored Kit text proof wording 
 
 ### 13. Update planning and execute cards within byte limits
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record; A session that plans reads little of the repository itself
-Write: `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/text-limits.txt`, `tests/govkit/render.test.mjs`
+Write: `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `tests/govkit/render.test.mjs`
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
@@ -477,7 +478,7 @@ Profile: strong-executor: applies exact planner-authored Kit text proof wording 
 
 ### 14. Update review and completion cards within byte limits
 Realizes: The ratings decide which steps are done
-Write: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/text-limits.txt`
+Write: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
@@ -491,7 +492,7 @@ Profile: strong-executor: applies exact planner-authored Kit text proof wording 
 
 ### 15. Update kit-text record templates within byte limits
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record
-Write: `govkit/records/change.md`, `govkit/records/items.md`, `govkit/records/research.md`, `govkit/text-limits.txt`
+Write: `govkit/records/change.md`, `govkit/records/items.md`, `govkit/records/research.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none

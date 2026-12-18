@@ -1445,3 +1445,79 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 35
+kind: approval
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: Yes
+base: c0d248ec8
+summary: Retires `localized` file/task-count cutoffs and aligns workspace creation, ultra-light `# Plan`, Plan Review skip, Build Approval satisfaction from Intent, and 
+approved: revised meaning
+re-check: in context: adds govkit/start-limits.txt to Parts affected and Tasks 13-15 per owner approval
+checked: 2026-12-18T13:04:25.218Z
+recorded: 2026-12-18T13:04:34.962Z
+
+
+## Approved
+artifact: plans/unified-planner-and-fast-execution/change.md
+intent: sha256:fb9ea45f9d7d16a10217a4c99ddac939834084de393d94f59d2d30c314c42fca
+ratings: sha256:e421ad42bdaa02ca902dabb03f9bec26d49f67ec09fed3444343edd4076aeace
+plan.meaning: sha256:0345c9e5a977f2a18bc6560c6d465c87b7dbfa91703c4ec803d3004754337d28
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+### What this does to the size of kit text
+
+- All kit text: 10704 words now, 10636 words planned (−68 words, −0.6%)
+- govkit/rules/always.md: 736 words now, 721 words planned (−15 words, −2.0%)
+- govkit/rules/research.md: 181 words now, 175 words planned (−6 words, −3.3%)
+- govkit/rules/ratings.md: 480 words now, 449 words planned (−31 words, −6.5%)
+- govkit/cards/planning.md: 1212 words now, 1212 words planned (0 words, 0.0%)
+- govkit/cards/execute.md: 282 words now, 277 words planned (−5 words, −1.8%)
+- govkit/cards/plan-review.md: 372 words now, 368 words planned (−4 words, −1.1%)
+- govkit/cards/delivery-review.md: 376 words now, 374 words planned (−2 words, −0.5%)
+- govkit/cards/completion.md: 279 words now, 278 words planned (−1 words, −0.4%)
+- govkit/records/change.md: 903 words now, 902 words planned (−1 words, −0.1%)
+- govkit/records/items.md: 327 words now, 326 words planned (−1 words, −0.3%)
+- govkit/records/research.md: 359 words now, 357 words planned (−2 words, −0.6%)
+
+Removed to pay for it:
+- govkit/rules/always.md: "Gates 0–7 in govkit/config/gates.yaml govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with govkit advance <name>." (24 words)
+- govkit/rules/always.md: "One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner." (32 words)
+- govkit/rules/research.md: "Before handing on, read only sources named by the request or records, within the limit printed at planning. Read within that limit yourself when it is cheaper to do so; answer a question only the planner can judge in a note that says why." (44 words)
+- govkit/rules/ratings.md: "A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line." (58 words)
+- govkit/cards/planning.md: "When Gate 1 requires a research worker, hand each question to a fresh worker (govkit hand <name> --unit research); otherwise answer inline." (22 words)
+- govkit/cards/planning.md: "Gates 2–5 evaluate mechanically from govkit/config/gates.yaml, auto-skipping none/skip gates and dispatching review or execution when due." (16 words)
+- govkit/cards/execute.md: "Run the loop for worker tasks; do a Where: here task here. On re-entry by delivery corrected, the planner makes a fix" (22 words)
+- govkit/cards/plan-review.md: "Check the whole plan at Gate 3 before anything is built: capabilities, items, research, meaning and tasks, read together, before or after owner" (23 words)
+- govkit/cards/delivery-review.md: "Check what was built at Gate 6 against change.md and the evidence, task by task." (15 words)
+- govkit/cards/completion.md: "Complete Gate 7: obtain owner acceptance when owner-accept is due, then" (11 words)
+- govkit/records/change.md: "Where: a worker, or here: <reason>." (6 words)
+- govkit/records/change.md: "Optional. Worker mix, exceptional model/effort, task scope, reason, retry bounds, changed exposure; or - none." (15 words)
+- govkit/records/items.md: "Optional. Owner priority or ordering note for Gate 0." (9 words)
+- govkit/records/research.md: "Repository surfaces, project evidence, and any outside sources needed for this question (rule research). Prefer current primary sources." (18 words)
+
+Workers: 0 executor, 13 strong-executor
+- task 1: strong-executor — owns core gate policy schema, pure evaluator, hunk parser, and descriptors
+- task 4: strong-executor — extracts shared gate-snapshot boundary and wires approval, isolated dispatch, and completion vetoes
+- task 5: strong-executor — finishes deliverCheck no-review evidence recording, repairTasks Gate 5 annotation, and 4 slow-lane regression tests
+- task 6: strong-executor — unifies Gate 5 admission across gates-core, hand-core, hand, and loop in one consistent pass
+- task 7: strong-executor — guards destructive removePlace boundary and verifies offline git-store safety
+- task 8: strong-executor — wires action.mjs workspace/escalation/vetoes, fixes complete.mjs regressions, and verifies 3 slow-lane suites
+- task 9: strong-executor — wires workspaceDecision in handPlannerFor, fixes kitRoot auto-dispatch bug, and updates 3 slow hand test suites
+- task 10: strong-executor — integrates research CLI parsing, draft append/submit receipts, and hand-over recovery cleanly
+- task 12: strong-executor — applies exact planner-authored Kit text proof wording for rules within exact zero-headroom byte limits
+- task 13: strong-executor — applies exact planner-authored Kit text proof wording for planning and execute cards within exact zero-headroom byte limits
+- task 14: strong-executor — applies exact planner-authored Kit text proof wording for review and completion cards within exact zero-headroom byte limits
+- task 15: strong-executor — applies exact planner-authored Kit text proof wording for record templates within exact zero-headroom byte limits
+- task 16: strong-executor — updates policy and user documentation against implemented code (verified by high.planner delivery review)
+
+Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included, Execution exceptions.
+## What changed
+- Added `govkit/start-limits.txt` to `Parts affected` and Tasks 13–15 `Write:` because `node govkit/bin/text-limits.mjs --lower` updates both `govkit/text-limits.txt` and `govkit/start-limits.txt`.
