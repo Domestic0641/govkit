@@ -521,5 +521,25 @@ Verdict: findings. Finding 7.1's missing call site was wired (`govkit/bin/lib/ac
 Unchanged tasks and scenarios remain as reviewed in entry 7.
 
 ## Findings
-- [open] `appendPhaseOneSeedEntries` crashes with `TypeError: Cannot read properties of undefined (reading 'risk')` at `govkit/bin/lib/level.mjs:137` when `phaseOneRatingsOf(started)` returns `null`/`undefined` · evidence: mechanical check project check fails `tests/govkit/record.test.mjs:140` at `level.mjs:137:30` · touches: delivery
-- [open] Prepending a `route: phase1-seed` entry in `plans/<name>/ledger.md` on first change-branch commit shifts subsequent ledger entry numbers by +1 and breaks existing tests · evidence: mechanical check reports project check failed (`tests/govkit/check-route.test.mjs:229`, `tests/govkit/loop-prerequisites.test.mjs:64`), task 1 proof failed (9 tests in `tests/govkit-slow/action-corrections.test.mjs`), and task 3 proof failed (4 tests in `tests/govkit-slow/open.test.mjs`) · touches: delivery
+- [corrected] `appendPhaseOneSeedEntries` crashes with `TypeError: Cannot read properties of undefined (reading 'risk')` at `govkit/bin/lib/level.mjs:137` when `phaseOneRatingsOf(started)` returns `null`/`undefined` · evidence: mechanical check project check fails `tests/govkit/record.test.mjs:140` at `level.mjs:137:30` · touches: delivery · why: Add null guard on phaseOneRatingsOf(started) in appendPhaseOneSeedEntries
+- [corrected] Prepending a `route: phase1-seed` entry in `plans/<name>/ledger.md` on first change-branch commit shifts subsequent ledger entry numbers by +1 and breaks existing tests · evidence: mechanical check reports project check failed (`tests/govkit/check-route.test.mjs:229`, `tests/govkit/loop-prerequisites.test.mjs:64`), task 1 proof failed (9 tests in `tests/govkit-slow/action-corrections.test.mjs`), and task 3 proof failed (4 tests in `tests/govkit-slow/open.test.mjs`) · touches: delivery · why: Store Phase 1 ratings as a header line under # Plan ledger instead of a numbered entry so entry numbers never shift
+
+---
+
+entry: 10
+kind: owner-answer
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: planning
+route: delivery corrected
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: 1
+base: d92356cee
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 7
+- entry 9
