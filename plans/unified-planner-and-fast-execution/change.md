@@ -391,18 +391,20 @@ Proof: `node --test tests/govkit/integrate.test.mjs tests/govkit/git-store.test.
 Where: a worker
 Profile: strong-executor: guards destructive removePlace boundary and verifies offline git-store safety
 
-### 8. Wire Intent workspace decision, monotonic late escalation, and Gate 7 vetoes into `action.mjs`
+### 8. Wire Intent workspace decision, monotonic late escalation, and Gate 7 vetoes into `action.mjs` and `complete.mjs`
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; The ratings decide which steps are done
-Write: `govkit/bin/lib/action.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`
 Verify: command
 Actions: none
 - 8.1 `govkit/bin/lib/action.mjs`: call `workspaceDecision` at `intent approved and planning` and `open` (isolated worktree + no Paseo workspace/second planner on all-low known-unprotected; dedicated workspace + planner on unknown/protected/`middle`/`high`), pass `{ gatesConfig, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks }` into `checkPlan` and `nextUnit`, enforce monotonic late escalation (never preserving a raised short plan on late protected path or rating rise), enforce independent Gate 7 vetoes at `:1113`, and wire escalated isolated delivery-review dispatch at `:809`.
-- 8.2 `tests/govkit-slow/action-intent.test.mjs`: test all-low known-unprotected staying in initial session vs unknown/protected/higher-rated opening dedicated workspace, plus late escalation on a protected path with no capability delta.
-- 8.3 `tests/govkit-slow/open.test.mjs`: test opening a wanted item with all-low known-unprotected vs unknown/protected/higher-rated ratings.
-- 8.4 `tests/govkit-slow/complete-merge.test.mjs`: test end-to-end in-session merge AND negative auto-merge veto tests (manual scenario, waiver, text-limit raise, stale proof) even when all ratings are low.
+- 8.2 `govkit/bin/lib/complete.mjs`: fix the two baseline regressions — do not fire `stale-proof-veto` on an owner-accepted merge when `main` moved before `integrate` checks `default-moved`, and fail closed on auto-merge for a zero-scenario item whose task proof verdict is `missing`.
+- 8.3 `tests/govkit-slow/action-intent.test.mjs`: test all-low known-unprotected staying in initial session vs unknown/protected/higher-rated opening dedicated workspace, plus late escalation on a protected path with no capability delta.
+- 8.4 `tests/govkit-slow/open.test.mjs`: test opening a wanted item with all-low known-unprotected vs unknown/protected/higher-rated ratings.
+- 8.5 `tests/govkit-slow/complete-merge.test.mjs`: test end-to-end in-session merge AND negative auto-merge veto tests (manual scenario, waiver, text-limit raise, stale proof) even when all ratings are low, keeping both `default-moved` and zero-scenario fail-closed tests green.
 Proof: `node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: wires action.mjs workspace/escalation/vetoes, fixes complete.mjs regressions, and verifies 3 slow-lane suites
 
 ### 9. Wire lazy workspace creation and ownership refusal into `hand.mjs`
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
