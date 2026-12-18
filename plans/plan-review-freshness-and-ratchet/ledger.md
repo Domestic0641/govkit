@@ -668,3 +668,38 @@ Verdict: findings. Findings 9.1 and 9.2 are resolved: `appendPhaseOneSeedEntries
 
 ## Findings
 - [corrected] `appendPhaseOneSeedEntries` in `govkit/bin/lib/level.mjs` dropped persistence of `started?.phaseOneOverrides` when switching to the `phase1-ratings:` header line, so a `meaning`-stage `--owner` lowering is lost on the first change-branch commit and `branchRatchetFloor` enforces the un-overridden Phase 1 floor · evidence: `govkit/bin/lib/level.mjs:87-93` writes `phaseOneOverrides` to `.start.json`, but `govkit/bin/lib/level.mjs:138-147` writes raw `look[f].rating` into `phase1-ratings:` and ignores `started?.phaseOneOverrides`; no test in `tests/govkit/ratchet-phase1-seed.test.mjs` covers a `meaning`-stage `--owner` lowering surviving the first commit · touches: delivery · why: Apply started.phaseOneOverrides when writing phase1-ratings in appendPhaseOneSeedEntries and add a regression test in ratchet-phase1-seed.test.mjs
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: a8770556e
+summary: task 3: Record initial ratings on the change branch and block lowering without the owner
+task: 3
+outcome: done
+worker: this session
+
+## Done
+Applied `started?.phaseOneOverrides` when writing `phase1-ratings:` in `appendPhaseOneSeedEntries` (`govkit/bin/lib/level.mjs`) and added a regression test in `tests/govkit/ratchet-phase1-seed.test.mjs` proving a `meaning`-stage `--owner` lowering survives the first change-branch commit and `.start.json` removal (fixing delivery-review finding 12.1).
+
+## Proof observed
+`node --test tests/govkit/ratchet-phase1-seed.test.mjs`: 5/5 passed (0 failures, 3.8s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

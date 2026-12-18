@@ -38,3 +38,18 @@ test('first change-branch commit persists phase1-seed into ledger.md and enforce
   rmSync(join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), {force: true});
   refused('lower-needs-owner', () => level(c, {name: 'p1', words: ['risk', 'low'], why: 'less'}), 'stop');
 }));
+
+test('meaning-stage --owner lowering survives first change-branch commit in phase1-ratings', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'high', 'openness', 'low', 'reach', 'low']});
+  const c = ctx(wt);
+  level(c, {name: 'p1', words: ['risk', 'middle'], owner: 'lower risk to middle'});
+  const plan = PLAN('p1', ['alpha'])
+    .replace(/Review:.*\n/, 'Risk: middle: lower risk to middle\nOpenness: low: clear\nReach: low: small\n')
+    .replace('## Tasks', '## Parts affected\n- `README.md`: note · used by: docs\n- `new: search.txt`: search · used by: notes\n- Evidence read: none bears on this work\n\n## Tasks');
+  openChange(c, {name: 'p1', items: 'alpha', plan});
+  route(c, {action: 'planning', name: 'p1', route: 'plan written'});
+  const ledger = readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
+  assert.match(ledger, /^phase1-ratings:.*risk=middle/m);
+  rmSync(join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), {force: true});
+  refused('lower-needs-owner', () => level(c, {name: 'p1', words: ['risk', 'low'], why: 'less'}), 'stop');
+}));

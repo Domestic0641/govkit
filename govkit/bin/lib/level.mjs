@@ -137,10 +137,12 @@ export function branchRatchetFloor(repo, t, rel) {
 // Persist Phase 1 ratings as a header line under `# Plan ledger: <name>` on the first change-branch commit so entry numbers never shift.
 export function appendPhaseOneSeedEntries(ctx, t, ledgerText, started) {
   const look = started ? phaseOneRatingsOf(started) : null;
-  if (!look || !FACTORS.some(f => look[f]?.rating)) return ledgerText;
+  const overrides = started?.phaseOneOverrides ?? {};
+  const effective = f => overrides[f]?.rating ?? look?.[f]?.rating;
+  if (!FACTORS.some(f => effective(f))) return ledgerText;
   const base = ledgerText || `# Plan ledger: ${t.name}\n`;
   if (/^phase1-ratings:/m.test(base)) return base;
-  const pairs = FACTORS.filter(f => look[f]?.rating).map(f => `${f}=${look[f].rating}`).join(' ');
+  const pairs = FACTORS.filter(f => effective(f)).map(f => `${f}=${effective(f)}`).join(' ');
   const line = `phase1-ratings: ${pairs}\n`;
   if (/^# Plan ledger:[^\n]*\n/.test(base)) return base.replace(/^(# Plan ledger:[^\n]*\n)/, `$1${line}`);
   return `${line}${base}`;
