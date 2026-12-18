@@ -754,3 +754,78 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 10
 - entry 14
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: delivered
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: 6da19fb53
+summary: task 3: CLI parsing for standalone `govkit research` and unnamed `govkit next` (base refreshed)
+task: 3
+outcome: done
+worker: tasks-20261218164725 + delivery-check 0002-9e41a3ba
+
+## Done
+- `govkit/bin/govkit.mjs`: accepted `[1, 2]` positionals for `researchDispatch` (1 positional = standalone `name: null`, 2 positionals = plan-scoped), kept `named`/`writes` undefined for standalone, ran `handCheck(..., {standaloneOnly: true})` on unnamed `govkit next`, and updated `COMMANDS`/`EXAMPLE` while preserving `govkit research <name> "<question>"`.
+- `tests/govkit/research-standalone.test.mjs`: added temporary-repo integration tests (a)–(f) with pinned `PASEO_AGENT_ID: 's1'` and `GOVKIT_LAUNCHER: 'paseo'`.
+
+## Proof observed
+- Command: `node --test tests/govkit/research-standalone.test.mjs tests/govkit/research.test.mjs tests/govkit/usage.test.mjs tests/govkit-slow/hand-return.test.mjs`
+- Result: verified passing in mechanical delivery check `0002-9e41a3ba` and earlier direct run (82/82 passed) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: delivered
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: 6da19fb53
+summary: task 4: Always-on rules and `AGENTS.md` (base refreshed)
+task: 4
+outcome: done
+worker: tasks-20261218165125 + delivery-check 0002-9e41a3ba
+
+## Done
+- `govkit/rules/always.md`: updated the worker-delegation and finish-notice sentences in `## One session owns the work` to match the Kit text proof table (4390 → 4374 bytes, −16 bytes).
+- `AGENTS.md`: regenerated the marked static rules block from `node govkit/bin/render.mjs --static`.
+- `govkit/text-limits.txt`: lowered `file rules/always.md` to 4374 and `card always block` to 4815 via `node govkit/bin/text-limits.mjs --lower` (zero raises).
+
+## Proof observed
+- Command: `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs`
+- Result: verified passing in mechanical delivery check `0002-9e41a3ba` and earlier direct run (all limits match, 34/34 passed) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
