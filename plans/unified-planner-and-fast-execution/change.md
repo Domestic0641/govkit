@@ -406,18 +406,20 @@ Proof: `node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/o
 Where: a worker
 Profile: strong-executor: wires action.mjs workspace/escalation/vetoes, fixes complete.mjs regressions, and verifies 3 slow-lane suites
 
-### 9. Wire lazy workspace creation and ownership refusal into `hand.mjs`
+### 9. Wire lazy workspace creation, `workspaceDecision`, and ownership refusal into `hand.mjs`
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
-Write: `govkit/bin/lib/hand.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`
+Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`
 Verify: command
 Actions: none
 - 9.1 `govkit/bin/lib/hand.mjs`: apply `workspaceDecision` in `handPlannerFor`, create a Paseo workspace lazily when an `in-session` change later hands off a worker or isolated reviewer, preserve explicit `--unit planning` write refusal and host-without-workspaces fallbacks, and never archive a shared workspace on terminal routes.
-- 9.2 `tests/govkit-slow/hand-packets.test.mjs`: test lazy workspace creation, explicit `--unit planning` write refusal, and Phase 1 research in primary checkout.
-- 9.3 `tests/govkit-slow/hand-end.test.mjs`: test terminal cleanup does not archive shared primary workspace.
-- 9.4 `tests/govkit-slow/hand-rereview.test.mjs`: verify repair task routing and isolated re-review dispatch under unified Gate 5/6.
+- 9.2 `govkit/bin/lib/action.mjs`: fix `kitRoot is not defined` during automatic review dispatch (and ensure automatic delivery-review dispatch launches when due).
+- 9.3 `tests/govkit-slow/hand-packets.test.mjs`: pass `gatesConfig` in the 3 pure packet tests now required by `hand-core.mjs`, and test lazy workspace creation, explicit `--unit planning` write refusal, and Phase 1 research in primary checkout.
+- 9.4 `tests/govkit-slow/hand-end.test.mjs`: test terminal cleanup does not archive shared primary workspace.
+- 9.5 `tests/govkit-slow/hand-rereview.test.mjs`: verify repair task routing (including refusing planner-only loop tasks) and isolated re-review dispatch under unified Gate 5/6.
 Proof: `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: wires workspaceDecision in handPlannerFor, fixes kitRoot auto-dispatch bug, and updates 3 slow hand test suites
 
 ### 10. Add one-command `govkit research <name> "<question>" --where "<paths>"` dispatch
 Realizes: Research is kept in one growing record
