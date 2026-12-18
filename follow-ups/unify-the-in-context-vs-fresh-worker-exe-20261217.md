@@ -30,5 +30,5 @@ none
 - seen-in: mechanical-gates-and-advance
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: done
+- note: done: approve ALL (delivered in unified-planner-and-fast-execution)
