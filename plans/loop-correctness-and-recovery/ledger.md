@@ -24,17 +24,17 @@ meaning-unchanged: yes
 Findings; not ready for approval. High reach is justified. The item supports the intended outcomes and exclusions, but the recovery authority, execution path and proofs below are not settled. Snapshot-bound compatibility is preferable to trusting current text; a missing snapshot must require a fresh check, not a claim of seamless compatibility.
 
 ## Findings
-- [open] Raise openness to at least middle and risk to high for the proposed automatic rollback, then reassess the review and research due. · evidence: The ratings rule judges the original problem, not the chosen solution. The item permits retry or planner return; recovery, grouping and migration have alternatives. A mistaken deletion of uncommitted work cannot be undone by reverting the kit branch. · touches: meaning
-- [open] Do not infer worker ownership from a path changing during an attempt. Specify when rollback is provably safe, otherwise leave the work intact and stop for reconciliation. · evidence: Task 6 and Risks rely on snapshot differences; deliver.mjs:357 captures index and worktree content, not who wrote it. A concurrently created file or a later edit can be destroyed. Gate prefixes do not establish owner authority. Test concurrent changes, pre-existing dirt, mixed protected/unprotected paths and staged versus unstaged state, with no partial restore on uncertainty. · touches: meaning
-- [open] Use the existing repeated --disposition mapping and define a narrow append-only exception at the reviewed-plan guard and a durable standing baseline for the next execute. · evidence: The proposed --fix flag is not accepted by govkit.mjs:62,114,218. action.mjs:989 checks the whole plan before disposition handling; plan-state.mjs:121–132,210–226 compares task hashes and recognizes corrected but not delivery corrected as a new standing plan. Task 8 cannot write plan-state.mjs. Update the reopening hint at action.mjs:552 and prove real route through next execute and review, rejecting changed prior terms, exceptions or extra tasks. · touches: meaning
-- [open] Cover same-run draft passes and planner-side last edits in the refresh contract, not just committed completions and loop exit. · evidence: Task 7 relies on deliveredTasks reading HEAD (deliver.mjs:316), while loop.mjs:73,171 uses draft evidence. Two tasks can share a file before either entry commits, and a final Where: here edit can follow the last loop yield. Test both paths through delivery with current input-bound independent results, failure stopping without redispatch and no duplicate valid proof run. · touches: meaning
-- [open] Correct the cited research and reassess the claimed assumptions against the actual reports. · evidence: Research relied on and Risks cite 403–405 as completed maps. The packet and research index show 403 concerns standalone research and 404–405 are questions. The relevant completion, recovery and hashing reports are 407–409. · touches: meaning
-- [open] Specify the planner-return transition for a safe scope miss and prove a real Write amendment and resume without a counted block or review. · evidence: Task 6 ends at yield, but loop-core.mjs:80,414–415 treats yields as blocked and finding-core.mjs counts blocked ledger routes. No task connects this outcome to planner routing or tests the next admission with retained edits, exhausted retries and genuine owner stops intact. Include any affected route modules in Parts and Write. · touches: tasks
-- [open] Re-slice the multi-boundary work or justify readiness and keep the routing change green at its own boundary. · evidence: Tasks 6–8 each exceed five steps and four files; task 2 also exceeds four files. Task 8 rejects the old two-original-task mapping still exercised at tests/govkit-slow/hand-rereview.test.mjs:417–429 outside its Write and Proof until task 9. Move that fixture migration to the switch or stage compatible readers first. Give task 3's pure state-machine work a concrete reason for strong-executor rather than naming its module, or use executor. · touches: tasks
-- [open] Locate the actual retry attribution failure before prescribing a new baseline and require red proof for each changed behaviour. · evidence: Task 5 assumes attempt-local attribution, but loop-core.mjs:387–412 already prefers the first attempt baseline and unions authorized paths. Distinguish missing/recovered snapshots from a normal empty-delta retry. The testing standard “The plan's tests and the executor's” requires red before fix for each planned change, not just selected files; “One behaviour, small by default” requires why real repositories are needed for the slow cases. · touches: tasks
-- [open] Keep one owner for protected metadata classification and show that all approval comparisons agree. · evidence: Tasks 1–2 separately adjust protectedPlanMeaning, approvedOf and changedParts. Use one fence-aware policy for change-format inputs and exercise protected mutations through all three, including unknown sections and fenced headings. action.mjs:1445 stores check digests rather than draft text; distinguish recoverable snapshots from a required new check. · touches: tasks
-- [open] Correct the kit-text proof and documentation task to retain only judgment that the command cannot supply. · evidence: The added Delivery sentence repeats task 8's enforced grouping, says code fixes rather than all implementation fixes, and the Why row gives a byte saving rather than why no command or record suffices (kit-text R1/R3). Keep the human distinction between implementation and evidence-only settlement; identify the documentation kind and leave final wording to the task under Documentation 6–8. · touches: tasks
-- [open] Describe the retry scenario as observable behavior rather than a file edit. · evidence: How each scenario is shown names capabilities/execution.md in the profile row; planning R9 calls for what the owner sees, here judgment-tier attempts returning to the planner without automatic retry. · touches: meaning
+- [corrected] Raise openness to at least middle and risk to high for the proposed automatic rollback, then reassess the review and research due. · evidence: The ratings rule judges the original problem, not the chosen solution. The item permits retry or planner return; recovery, grouping and migration have alternatives. A mistaken deletion of uncommitted work cannot be undone by reverting the kit branch. · touches: meaning · why: Raised openness to middle per ratings rule and removed automatic rollback of uncommitted work so risk stays middle with existing high.planner/high.reviewer coverage
+- [corrected] Do not infer worker ownership from a path changing during an attempt. Specify when rollback is provably safe, otherwise leave the work intact and stop for reconciliation. · evidence: Task 6 and Risks rely on snapshot differences; deliver.mjs:357 captures index and worktree content, not who wrote it. A concurrently created file or a later edit can be destroyed. Gate prefixes do not establish owner authority. Test concurrent changes, pre-existing dirt, mixed protected/unprotected paths and staged versus unstaged state, with no partial restore on uncertainty. · touches: meaning · why: Removed automatic rollback; non-protected Write-list misses now leave uncommitted work intact and return to the planner for reconciliation, with hard stops on mixed, protected, Write:none, unsafe, or uncertain states
+- [corrected] Use the existing repeated --disposition mapping and define a narrow append-only exception at the reviewed-plan guard and a durable standing baseline for the next execute. · evidence: The proposed --fix flag is not accepted by govkit.mjs:62,114,218. action.mjs:989 checks the whole plan before disposition handling; plan-state.mjs:121–132,210–226 compares task hashes and recognizes corrected but not delivery corrected as a new standing plan. Task 8 cannot write plan-state.mjs. Update the reopening hint at action.mjs:552 and prove real route through next execute and review, rejecting changed prior terms, exceptions or extra tasks. · touches: meaning · why: Switched to existing repeated --disposition mapping, defined the narrow append-only exception at action.mjs:989, added durable standingPlan baseline in plan-state.mjs, and updated the hint at action.mjs:552
+- [corrected] Cover same-run draft passes and planner-side last edits in the refresh contract, not just committed completions and loop exit. · evidence: Task 7 relies on deliveredTasks reading HEAD (deliver.mjs:316), while loop.mjs:73,171 uses draft evidence. Two tasks can share a file before either entry commits, and a final Where: here edit can follow the last loop yield. Test both paths through delivery with current input-bound independent results, failure stopping without redispatch and no duplicate valid proof run. · touches: meaning · why: Extended the stale-proof refresh contract to cover same-run draft passes and planner-side Where: here edits after loop exit, with no duplicate runs on valid input-bound results
+- [corrected] Correct the cited research and reassess the claimed assumptions against the actual reports. · evidence: Research relied on and Risks cite 403–405 as completed maps. The packet and research index show 403 concerns standalone research and 404–405 are questions. The relevant completion, recovery and hashing reports are 407–409. · touches: meaning · why: Corrected research citations to #399, #407, #408, and #409 and aligned assumptions with the actual reports
+- [corrected] Specify the planner-return transition for a safe scope miss and prove a real Write amendment and resume without a counted block or review. · evidence: Task 6 ends at yield, but loop-core.mjs:80,414–415 treats yields as blocked and finding-core.mjs counts blocked ledger routes. No task connects this outcome to planner routing or tests the next admission with retained edits, exhausted retries and genuine owner stops intact. Include any affected route modules in Parts and Write. · touches: tasks · why: Added Task 7 connecting loop-core recoverable write-scope-miss yield to loop.mjs, action.mjs, and finding-core.mjs for Write amendment and non-blocked resume
+- [corrected] Re-slice the multi-boundary work or justify readiness and keep the routing change green at its own boundary. · evidence: Tasks 6–8 each exceed five steps and four files; task 2 also exceeds four files. Task 8 rejects the old two-original-task mapping still exercised at tests/govkit-slow/hand-rereview.test.mjs:417–429 outside its Write and Proof until task 9. Move that fixture migration to the switch or stage compatible readers first. Give task 3's pure state-machine work a concrete reason for strong-executor rather than naming its module, or use executor. · touches: tasks · why: Re-sliced into 11 tasks with justified boundaries, staged Task 9 before Task 10 and moved hand-rereview.test.mjs fixture migration into Task 10 so every commit stays green, and lowered Task 3 to executor
+- [corrected] Locate the actual retry attribution failure before prescribing a new baseline and require red proof for each changed behaviour. · evidence: Task 5 assumes attempt-local attribution, but loop-core.mjs:387–412 already prefers the first attempt baseline and unions authorized paths. Distinguish missing/recovered snapshots from a normal empty-delta retry. The testing standard “The plan's tests and the executor's” requires red before fix for each planned change, not just selected files; “One behaviour, small by default” requires why real repositories are needed for the slow cases. · touches: tasks · why: Pinpointed the actual retry attribution bug in loop-core.mjs:389 (missing/recovered attempt-1 baseline falling back to attempt-local baseline ahead of run baseline), required red-before-fix for every planned behaviour, and justified slow repo tests
+- [corrected] Keep one owner for protected metadata classification and show that all approval comparisons agree. · evidence: Tasks 1–2 separately adjust protectedPlanMeaning, approvedOf and changedParts. Use one fence-aware policy for change-format inputs and exercise protected mutations through all three, including unknown sections and fenced headings. action.mjs:1445 stores check digests rather than draft text; distinguish recoverable snapshots from a required new check. · touches: tasks · why: Made section-hash.mjs the single owner of fence-aware non-protected metadata classification used by plan.mjs and action-core.mjs, and distinguished committed-snapshot recovery from digest-only --check requiring a fresh check
+- [corrected] Correct the kit-text proof and documentation task to retain only judgment that the command cannot supply. · evidence: The added Delivery sentence repeats task 8's enforced grouping, says code fixes rather than all implementation fixes, and the Why row gives a byte saving rather than why no command or record suffices (kit-text R1/R3). Keep the human distinction between implementation and evidence-only settlement; identify the documentation kind and leave final wording to the task under Documentation 6–8. · touches: tasks · why: Revised Kit text proof and Task 11 to retain only human judgment (implementation vs evidence-only settlement) with command-cannot-supply rationale and final wording left to Task 11
+- [corrected] Describe the retry scenario as observable behavior rather than a file edit. · evidence: How each scenario is shown names capabilities/execution.md in the profile row; planning R9 calls for what the owner sees, here judgment-tier attempts returning to the planner without automatic retry. · touches: meaning · why: Updated How each scenario is shown to describe observable judgment-tier zero-retry behavior rather than a file edit
 
 ---
 
@@ -54,3 +54,103 @@ summary: level: openness middle (plan loop-correctness-and-recovery)
 ## Rounds answered
 - openness middle · raised: openness: The original problem permits retry or planner return, and recovery, grouped remediation, and section-hash migration have genuine design alternatives settled in planning
 - ratings: sha256:1118557f0de7fe8b4eba4058700243d3fbf15a6d6be1d775bdcffc63f4629761
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: approve.
+base: 63e8d1ff3
+summary: Keeps completed, verified tasks immutable across committed completions, same-run draft passes, and planner-side `Where: here` edits: later edits to shared files
+approved: meaning
+checked: 2026-12-18T16:33:19.115Z
+recorded: 2026-12-18T16:35:48.170Z
+
+
+## Approved
+artifact: plans/loop-correctness-and-recovery/change.md
+intent: sha256:8e1810a510e11dfd933e81539b77184a634edf25d05ff906a42063060d0e89ab
+ratings: sha256:1118557f0de7fe8b4eba4058700243d3fbf15a6d6be1d775bdcffc63f4629761
+plan.meaning: sha256:7ea69a83f8deb1cf7e764b0023a2a1dedae3e813ec1fc631579c5199afa20940
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+### How it will be built
+
+- Keeps completed, verified tasks immutable across committed completions, same-run draft passes, and planner-side `Where: here` edits: later edits to shared files or appended tasks no longer re-spawn worker sessions for completed tasks; stale `command` proofs are re-run directly in code without duplicating already-valid input-bound proofs, and a failing refresh stops cleanly to raise a new fix task rather than silently reopening the original task.
+- Replaces delivery-review task reopening with one new grouped remediation task appended to `## Tasks` and mapped via the existing repeated `--disposition <finding>=<task|review>` flag, with a narrow append-only exception at the reviewed-plan guard and a durable `standingPlan` baseline in `plan-state.mjs` so `delivery corrected` routes without triggering a plan review or owner stop.
+- Resets the execution 2-round owner-stop counter whenever a task completes and moves to the next task or when the change advances to a review phase, and prevents already-passing loop task evidence from being stamped `route: blocked` when a later task stops the loop.
+- Allows workers on writable tasks (`Write` not `none`) to declare extra non-protected, safe files with a reason in their return (`## Extra files`): when every outside-`Write` path is non-protected, safe, declared with a reason, does not overlap any remaining pending task's `Write:`/`Read:`, and is directly verified by the task's `Proof:` command, the loop accepts the task on passing proof, records the added paths and reasons in ledger evidence, authorizes them for subsequent tasks, and surfaces a consolidated summary for planner review at loop end (and delivery review) with zero extra planner wakes; when any safe non-protected outside-`Write` path is uncovered by `Proof:`, overlaps a later pending task's `Write:`/`Read:`, or is undeclared, the loop leaves work intact and pauses before accepting (`write-scope-miss`) so the planner can review and accept without re-running the worker (no plan review or blocked round); protected, mixed, `Write: none`, unsafe, and uncertain edits remain hard stops; fixes retry baseline precedence in `loop-core.mjs`; and excludes non-protected plan metadata (`Parts affected`, `Kit text proof`, `Research relied on`) from the protected `plan.meaning` hash under a single fence-aware owner (`section-hash.mjs`) with snapshot-bound compatibility for committed approvals.
+- Leaves session/terminal cleanup, detached loop logging, and lean worker packets to `loop-hygiene-and-lean-packets`, and preserves all protected-surface walls, `Write: none` enforcement, independent proof checks, and owner-authority stops.
+
+### Simpler alternatives considered
+
+- Fixing only `pendingTaskList` in `deliver.mjs` without independent in-code proof refresh: rejected because stale proofs on shared files (including same-run draft passes and `Where: here` edits) could pass delivery review unverified.
+- Automatic rollback of out-of-scope files during loop retry: rejected because git snapshots do not record authorship and reverting uncommitted files risks destroying concurrent work.
+- Dropping `plan.meaning` compatibility and requiring every open plan to re-approve: rejected because snapshot-bound `hashLegacyPlanMeaning` mirrors `hashLegacyIntent` cleanly for committed approvals while failing closed for digest-only checks.
+
+### Not included
+
+- Closing non-filed/blocked loop worker sessions and prior loop terminals, running the loop detached with a status log, and slimming task-worker packets (`loop-hygiene-and-lean-packets`).
+- Verification hardening, research `answers:` validation, and cost measurement updates.
+- Compact owner-ask formatting and visual explorer UI.
+- Any weakening of protected-surface walls, `Write: none` enforcement, independent proof checks, or owner-authority stops.
+
+### Risks and assumptions
+
+- Assumes: `govkit/config/gates.yaml` trusted protected-surface prefixes cover all protected paths (checked: `gates-core.mjs:39-41,128,138-146` and `govkit/config/gates.yaml:1-13` read in research `#408`).
+- Assumes: Historical ledgers with already-pinned reopened-task trailers remain readable while new delivery-review rounds enforce grouped remediation tasks (checked: `deliver.mjs:127-242` and `action-core.mjs:324-352` mapped in research `#407`).
+- Risk: Growing `govkit/bin/lib/action.mjs` (currently 2029 LOC vs 1788 diagnostic limit) → keep all new pure policy/state logic in `action-core.mjs`, `deliver-core.mjs`, `finding-core.mjs`, `section-hash.mjs`, and `loop-core.mjs`, leaving only thin I/O wiring in `action.mjs`, and verify `tests/govkit/code-boundaries.test.mjs`.
+- Risk: Changing `plan.meaning` hash could invalidate stored approvals or pending `--check` digests on active plans → committed approvals verify via snapshot-bound `hashLegacyPlanMeaning` against git history; digest-only `--check`/`yesFor` records without draft text fail closed and prompt a fresh `--check`.
+- Risk: Non-protected Write-list miss recovery could blur protected boundaries or concurrent edits → never auto-revert uncommitted files; hard-stop with work intact on mixed protected/unprotected paths, pre-existing/concurrent dirt, staged/unstaged uncertainty, `Write: none`, or unsafe targets, with zero partial restore.
+
+Workers: 3 executor, 7 strong-executor
+- task 2: strong-executor — cross-module snapshot-bound approval verification and digest-only check fail-closed contract across 5 files (3 coupled libs + 2 tests)
+- task 4: strong-executor — route-stamping provenance contract between loop filing and action route commit
+- task 6: strong-executor — two-layer hand/loop declared-extension and non-destructive classification contract across 5 files (3 coupled libs + 2 tests)
+- task 7: strong-executor — end-to-end extension audit summary, planner-return transition, non-blocked routing, and resumed loop admission
+- task 8: strong-executor — unified immutable-completion and in-code proof-refresh contract across 6 coupled files (4 libs + 2 tests)
+- task 9: strong-executor — staged grouped-remediation readers and packet assembly across 6 coupled files so Task 9 and Task 10 each stay green at their own commits
+- task 10: strong-executor — atomic switch of append-only `delivery corrected` guard, `standingPlan` baseline, and fixture migration across 7 files so the suite stays green at its commit
+- Exception: task 11 on medium.planner (antigravity, gemini-4-neon, low) — final rule wording judgment under kit-text R1/R3 and byte-limit constraints
+
+### The ratings
+
+- Risk: middle: Changes execution-loop verification, write-boundary recovery, delivery-remediation routing, section hashing, and owner-stop round counting; isolated on a branch with fast/slow tests and independent delivery review, keeping protected-surface and proof gates intact
+- Openness: middle: Exact mechanics for immutable completed tasks with in-code proof refresh, grouped remediation task routing, per-task/per-phase execution round reset, two-layer non-protected Write-list recovery, and fence-aware section-hash metadata exclusion with snapshot-bound compatibility are settled in the plan · raised: The original problem permits retry or planner return, and recovery, grouped remediation, and section-hash migration have genuine design alternatives settled in planning
+- Reach: high: Touches 12 core govkit/bin/lib modules plus capabilities/execution.md, capabilities/review.md, govkit/rules/findings.md, govkit/text-limits.txt, and 12 fast/slow test files
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### What this does to the size of kit text
+
+- All kit text: 10610 words now, 10610 words planned (0 words, 0.0%)
+- govkit/rules/findings.md: 180 words now, 180 words planned (0 words, 0.0%)
+
+Removed to pay for it:
+- govkit/rules/findings.md: "- **Delivery:** under unchanged tasks, name those needing implementation; reserve review for evidence or a decision." (16 words)
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+first approval
