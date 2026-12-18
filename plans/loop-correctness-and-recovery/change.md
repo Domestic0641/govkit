@@ -6,7 +6,7 @@ Items: loop-correctness-and-recovery
 
 ## Ratings & models
 Risk: middle: Changes execution-loop verification, write-boundary recovery, delivery-remediation routing, section hashing, and owner-stop round counting; isolated on a branch with fast/slow tests and independent delivery review, keeping protected-surface and proof gates intact
-Openness: low: Exact mechanics for immutable completed tasks with in-code proof refresh, grouped remediation task routing, per-task/per-phase execution round reset, two-layer non-protected Write-list recovery, and fence-aware section-hash metadata exclusion with snapshot-bound compatibility are settled in the plan
+Openness: middle: Exact mechanics for immutable completed tasks with in-code proof refresh, grouped remediation task routing, per-task/per-phase execution round reset, two-layer non-protected Write-list recovery, and fence-aware section-hash metadata exclusion with snapshot-bound compatibility are settled in the plan · raised: The original problem permits retry or planner return, and recovery, grouped remediation, and section-hash migration have genuine design alternatives settled in planning
 Reach: high: Touches 12 core govkit/bin/lib modules plus capabilities/execution.md, capabilities/review.md, govkit/rules/findings.md, govkit/text-limits.txt, and 12 fast/slow test files
 Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=high.planner, worker=executor, live-check=deepseek/deepseek-flash
 

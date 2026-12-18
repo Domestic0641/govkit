@@ -35,3 +35,22 @@ Findings; not ready for approval. High reach is justified. The item supports the
 - [open] Keep one owner for protected metadata classification and show that all approval comparisons agree. · evidence: Tasks 1–2 separately adjust protectedPlanMeaning, approvedOf and changedParts. Use one fence-aware policy for change-format inputs and exercise protected mutations through all three, including unknown sections and fenced headings. action.mjs:1445 stores check digests rather than draft text; distinguish recoverable snapshots from a required new check. · touches: tasks
 - [open] Correct the kit-text proof and documentation task to retain only judgment that the command cannot supply. · evidence: The added Delivery sentence repeats task 8's enforced grouping, says code fixes rather than all implementation fixes, and the Why row gives a byte saving rather than why no command or record suffices (kit-text R1/R3). Keep the human distinction between implementation and evidence-only settlement; identify the documentation kind and leave final wording to the task under Documentation 6–8. · touches: tasks
 - [open] Describe the retry scenario as observable behavior rather than a file edit. · evidence: How each scenario is shown names capabilities/execution.md in the profile row; planning R9 calls for what the owner sees, here judgment-tier attempts returning to the planner without automatic retry. · touches: meaning
+
+---
+
+entry: 2
+kind: owner-answer
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: level
+route: raised
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 63e8d1ff3
+summary: level: openness middle (plan loop-correctness-and-recovery)
+
+
+## Rounds answered
+- openness middle · raised: openness: The original problem permits retry or planner return, and recovery, grouped remediation, and section-hash migration have genuine design alternatives settled in planning
+- ratings: sha256:1118557f0de7fe8b4eba4058700243d3fbf15a6d6be1d775bdcffc63f4629761
