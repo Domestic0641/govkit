@@ -10976,3 +10976,64 @@ Unchanged sections omitted: Why, Not included.
 ### If you say yes
 
 - The wanted item is recorded: item 1, Make the execution loop recover cleanly without reopening completed tasks (loop-correctness-and-recovery).
+
+---
+
+entry: 99
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: 52ada0b9-de70-4d4e-8b59-af3bf1ce0172
+authority: yes
+base: cf0786646
+summary: Enforce level-aware and post-review-approval plan-review freshness, refuse unnecessary isolated plan-review hand-overs, and seed Phase 1 ratings into the monotonic ratchet.
+concerns: plan-review-freshness-and-ratchet (review, proportion)
+checked: 2026-12-18T17:41:06.442Z
+recorded: 2026-12-18T17:43:54.414Z
+
+## Approved
+- item plan-review-freshness-and-ratchet
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes review/approval sequencing (freshPlanDecision, plan-review hand-over guard) and core rating ratchet; isolated on a branch with tests and independent review
+- Openness: middle: Plan-review freshness and hand-over guard have clear behavior, while exact persistence format for seeding Phase 1 ratings onto the change branch has a few design alternatives to settle in planning
+- Reach: middle: Touches several coupled core govkit/bin/lib modules (action-core, plan-state, action, hand, level, level-core), two capability files (review, proportion), and focused tests
+
+### Item 1 of 1: Enforce plan-review freshness and Phase 1 rating ratchet
+
+- Capability: review (existing), proportion (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, raising a plan's openness after a pre-approval review or approving a changed Meaning after a pre-approval review fails to trigger a fresh challenge review, while a planner can still hand out unnecessary isolated plan reviews when an in-context re-check is due. In addition, Phase 1 ratings live only in the intake session's start record, allowing a new planner worktree to lower a Phase 1 rating without owner approval.
+
+**What changes**
+
+- A fresh independent plan review is required whenever the review level rises above prior independent reviews (for example, from `review` to `challenge`), or when a plan receives its first Meaning approval after a pre-approval review changed the Meaning without an approved in-context re-check.
+- Handing a plan review to an isolated reviewer is refused when no fresh review is due, directing the planner to re-review in context unless the owner explicitly requested a fresh review.
+- Phase 1 ratings are persisted onto the change branch when planning starts in a change worktree and seed the monotonic rating ratchet, so no Phase 1 rating can be lowered without the owner's words.
+
+**You will see**
+
+- Raising `openness` from `low` to `middle` after a `review`-level plan review triggers a full fresh `challenge` plan review automatically, matching the approval text.
+- Attempting to hand out an isolated plan review when only an in-context re-check is due fails cleanly with guidance to re-review in context.
+- Attempting to lower a Phase 1 rating in a newly opened planner worktree without `--owner` is refused by the ratchet.
+
+**Not included**
+
+- Changes to delivery-review freshness rules or task execution loop behavior.
+- Changes to card, rule, or template prose (enforced purely in kit commands and evaluators).
+- Retroactive migration of already-open or completed change branches.
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Enforce plan-review freshness and Phase 1 rating ratchet (plan-review-freshness-and-ratchet).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
