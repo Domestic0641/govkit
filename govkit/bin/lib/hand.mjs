@@ -517,7 +517,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     expected: {minutes: expected.minutes, source: expected.source, n: expected.n}};
   let ws = {id: null}, ref, started0;
   try {
-    if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
+    if (!primaryResearch && stage !== 'intent') ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
     // The launch intent: complete, and written before the prompt can start a worker.
     writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,

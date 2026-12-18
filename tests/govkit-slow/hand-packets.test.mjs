@@ -68,6 +68,16 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
+test('meaning-stage research lazily creates the change workspace', () => inRepo(repo => {
+  yesToPlan(repo, ctx(repo, {launcher: {kind: 'cli', cli: 'pi-not-called'}}));
+  const wt = join(repo, '.govkit', 'worktrees', 'p1'), dir = drafts(wt), {l, calls} = fake();
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
+  hand(ctx(wt, {launcher: l}), {...P, unit: 'research', questions: '1'});
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
+  const run = calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--workspace') + 1], 'w1');
+}));
+
 test('B tasks hand: the packet reaches the launcher with its title and workspace, one task per hand', () => inRepo(repo => {
   const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});

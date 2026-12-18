@@ -1009,3 +1009,43 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 62ad01a11
+summary: Wired workspaceDecision, monotonic late escalation, Gate 7 vetoes, and isolated delivery-review dispatch into action.mjs, fixed both baseline completion regressions in complete.mjs, and added slow tests across action-intent, open, and complete-merge.
+task: 8
+outcome: done
+worker: tasks-20261218044658 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/action.mjs`: wired `workspaceDecision` at `intent approved and planning` and `open` (isolated worktree with `inSession: true` and no Paseo workspace or second planner on all-low known-unprotected; dedicated workspace and planner on unknown/protected/middle/high), added `gateDispatchCtx` to pass `{gatesConfig, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks}` into `nextUnit` and `checkPlan`, removed raised short-plan preservation on late protected paths or rating rises, enforced independent Gate 7 vetoes at `:1113` while preserving simple-path `open-findings`/`limit-raised` routing, and passed `kitRoot` to `needsFresh` in `startReviewer` for escalated isolated delivery-review dispatch.
+- `govkit/bin/lib/complete.mjs`: skipped `stale-proof-veto` on owner-accepted merges so `integrate` checks `default-moved` when `main` moves, used `reviewBase` and ignored short `code`/`onto` mismatch on `revCheck` so committed `delivery-review` task verdicts are authoritative, failing closed on auto-merge when a zero-scenario item has a `missing` task proof verdict.
+- `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`: added tests for `workspaceDecision` at `intent approved and planning` and `open`, monotonic late escalation on a protected path with no capability delta, end-to-end in-session merge, and negative Gate 7 auto-merge vetoes (manual scenario, waiver, text-limit raise, stale proof) with all ratings low.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs
+- Expected: passes with 0 failures.
+
+127 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

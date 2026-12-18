@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, chmodSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {Refusal, next, start, open} from '../../govkit/bin/lib/action.mjs';
 import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
@@ -23,6 +23,7 @@ import {level, hold} from '../../govkit/bin/lib/level.mjs';
 import {recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
+import {fake} from '../govkit/hand-shared.mjs';
 import {follows} from '../../govkit/bin/lib/plan.mjs';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 
@@ -737,3 +738,73 @@ test('Gate 7 auto-merge vs owner-accept routing and hold preservation', () => in
   hold(ctx(wt), {name: 'p1', go: true, owner: 'resume work'});
   assert.equal(next(ctx(wt), {name: 'p1'}).action, 'execute');
 }));
+
+test('open workspaceDecision: wanted item with all-low known-unprotected stays in-session vs unknown, protected, or higher-rated opens dedicated workspace', () => {
+  const dirs = [];
+  try {
+    // 1. All-low known-unprotected stays in-session (isolated worktree, no Paseo workspace)
+    inRepo(repo => {
+      seededIntent(repo, {items: {alpha: {noChange: true}}});
+      const host = fake({'agent detach': {out: {}}});
+      dirs.push(dirname(host.l.cli));
+      const c = {...ctx(repo, {GOVKIT_SESSION: 'main-sess', PASEO_AGENT_ID: 'main-sess'}), launcher: host.l};
+      start(c, {action: 'planning', name: 'p1'});
+      firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+      const draft = draftPlan(c, {name: 'p1', items: 'alpha'}).path;
+      const simpleTasks = [
+        '## Executive summary', '', '- Update notes.', '',
+        '## How each scenario is shown', '', '- none: no requirement scenarios', '',
+        '## Parts affected', '', '- `README.md`: notes · used by: readers', '- Evidence read: none bears on this work', '',
+        '## Actions that need a yes', '', '- none, because nothing here needs one.', '',
+        '## Tasks', '',
+        '### 1. Update notes', '',
+        'Realizes: alpha', '',
+        'Steps:',
+        '- 1.1 `README.md`: notes updated', '',
+        'Proof: `test -f README.md` shows the file', '',
+        'Read: none', '',
+        'Write: `README.md`', '',
+        'Where: a worker', '',
+        'Verify: command', '',
+        'Profile: executor: simple file update', '',
+      ].join('\n');
+      const simplePlan = RAW_CHANGE_PLAN('p1', ['alpha'], 'Items: alpha\n\n## Ratings & models\nRisk: low: small\nOpenness: low: clear\nReach: low: one file\nPath: simple: yes\n', simpleTasks);
+      writeFileSync(draft, simplePlan);
+      route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+      const opened = open(c, {name: 'p1', items: 'alpha', approved: 'yes'});
+      assert.doesNotMatch(opened.output, /workspace: p1 \(/);
+      const st = JSON.parse(read(join(opened.worktree, '.govkit', 'drafts', 'plan-p1', '.start.json')));
+      assert.equal(st.inSession, true);
+      assert.equal(host.calls().some(a => a[0] === 'workspace' || (a[0] === 'agent' && a[1] === 'detach')), false);
+    });
+    // 2. Protected (capability delta) and higher-rated (middle risk) open dedicated Paseo workspace
+    for (const cfg of [
+      {label: 'protected capability delta', noChange: false, risk: 'low'},
+      {label: 'middle risk', noChange: true, risk: 'middle'},
+    ]) {
+      inRepo(repo => {
+        seededIntent(repo, {items: {alpha: {noChange: cfg.noChange}}});
+        const host = fake({'agent detach': {out: {}}});
+        dirs.push(dirname(host.l.cli));
+        const c = {...ctx(repo, {GOVKIT_SESSION: 'main-sess', PASEO_AGENT_ID: 'main-sess'}), launcher: host.l};
+        start(c, {action: 'planning', name: 'p1'});
+        firstLook(c, 'p1', ['risk', cfg.risk, 'openness', 'low', 'reach', 'low']);
+        const draft = draftPlan(c, {name: 'p1', items: 'alpha'}).path;
+        const fullTasks = PLAN('p1', ['alpha'])
+          .replace(/^Review: .*\nWhy: .*\n\n/m, '')
+          .replaceAll('Where: here', 'Where: a worker')
+          .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: notes · used by: readers\n- `new: search.txt`: search · used by: find\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered')
+          .replace(...(cfg.noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']))
+          .replace(...(cfg.noChange ? [/## How each scenario is shown[\s\S]*?(?=## )/, '## How each scenario is shown\n\n- none: no requirement scenarios\n\n'] : ['', '']));
+        const fullPlan = RAW_CHANGE_PLAN('p1', ['alpha'], `Items: alpha\n\n## Ratings & models\nRisk: ${cfg.risk}: reason\nOpenness: low: clear\nReach: low: one file\n`, fullTasks);
+        writeFileSync(draft, fullPlan);
+        route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true});
+        const opened = open(c, {name: 'p1', items: 'alpha', approved: 'yes'});
+        assert.match(opened.output, /workspace: p1 \(/, cfg.label);
+        assert.ok(host.calls().length > 0, `${cfg.label} should create Paseo workspace`);
+      });
+    }
+  } finally {
+    for (const d of dirs) rmSync(d, {recursive: true, force: true});
+  }
+});

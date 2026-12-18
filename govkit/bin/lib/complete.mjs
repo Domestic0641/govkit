@@ -33,7 +33,7 @@ import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, ite
 import {checkIntakeCaller} from './place-state.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup, projectCoverage, reviewReadiness, reviewBase} from './deliver.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, permissionOf, named as namesFile} from './test-times.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
@@ -58,22 +58,23 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
   const revCheck = rev ? recordedCheck(rev) : null;
   const reviewed = reviewedPlan(repo, t);
   const written = writtenPlan(repo, t);
-  const checkBase = reviewed?.commit ?? written?.commit ?? baseTip;
+  const checkBase = (reviewed || written) ? reviewBase(repo, t) : baseTip;
   const held = readStart(draftDir(repo, t, 'open'))?.deliverCheck ?? null;
   const readiness = tip && checkBase
     ? reviewReadiness(repo, t, {base: checkBase, held, kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT})
     : {ready: false, state: 'none'};
   const recRun = readRun(repo, t.name);
   const expected = tip ? projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)}) : null;
-  const revCurrent = Boolean(revCheck && expected && projectCoverage(revCheck, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
+  const revCurrent = Boolean(revCheck && expected && projectCoverage({...revCheck, code: undefined, onto: undefined}, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
   const recCheck = revCurrent ? revCheck : (readiness.ready && readiness.dc) ? readiness.dc : revCheck;
   const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc);
   const hasStaleRun = Boolean(!readiness.ready && recRun && !WAITING.includes(recRun.state));
   const projVerdict = recCheck?.verdicts?.project;
   const projectStatus = !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : ['passed', 'none declared'].includes(projVerdict) ? 'passed' : (projVerdict || 'failed');
+  const taskSource = revCheck?.verdicts ? revCheck : recCheck;
   const taskProofs = taskList.map(tk => ({
     task: tk.n,
-    status: !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (recCheck.verdicts?.tasks?.[tk.n] ?? 'missing'),
+    status: !taskSource ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (taskSource.verdicts?.tasks?.[tk.n] ?? 'missing'),
   }));
   const allTasksPassed = taskProofs.length > 0 && taskProofs.every(tp => tp.status === 'passed');
   const rows = confirmRows(got.items, plan, baselineOfItems(repo, got.items));
@@ -344,7 +345,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     g7 = gateEval.verdict.byGate[7];
     const preLimits = gateEval.preLimits;
     const onlyLimit = preLimits && limitsChanged(preLimits) && !collapseWords(owner) && !report;
-    if (!report && (g7.reasons.includes('stale-proof-veto') || g7.reasons.includes('head-drift-veto'))) {
+    if (!report && ((!owner && g7.reasons.includes('stale-proof-veto')) || g7.reasons.includes('head-drift-veto'))) {
       throw refuse('gate-failed', 'retry-safe', `Gate 7 blocked completion: ${g7.reasons.join(', ')}. Nothing was changed.`, 'Nothing was changed.');
     }
     if (!report && !owner && !onlyLimit && (g7.mode !== 'auto-merge' || g7.status !== 'pass')) {
