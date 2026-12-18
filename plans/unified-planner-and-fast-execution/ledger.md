@@ -443,3 +443,40 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 3c82aaf3f
+summary: Verified Task 1 policy schema, pure gate evaluator, config loader, and unit tests are already in place at base and pass with 0 failures.
+task: 1
+outcome: done
+worker: tasks-20261218033542 · gemini-4-hydrogen
+
+## Done
+- Verified [gates.yaml](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/govkit/config/gates.yaml), [gates-core.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/govkit/bin/lib/gates-core.mjs), [gates-config.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/govkit/bin/lib/gates-config.mjs), and [gates-core.test.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/tests/govkit/gates-core.test.mjs) already implement all requirements of Task 1 (1.1–1.4) at base `3c82aaf3f` with a clean working tree and all 12 tests passing.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 12 tests, 12 passed, 0 failed (exit code 0).
+
+## Differs from the task
+- No edits were needed because all Task 1 changes and tests were already present at base `3c82aaf3f`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

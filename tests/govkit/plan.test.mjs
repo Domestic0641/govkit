@@ -11,7 +11,7 @@ import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {composePhaseOneOrdering} from '../../govkit/bin/lib/items.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planWarnings, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, scenarioDiff, requirementDelta, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planWarnings, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, parseWarmAnchor, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -1838,4 +1838,69 @@ test('gate projection agrees between follows and intent for protected and unprot
     assert.equal(result.planReview.due, mode !== 'auto-merge');
     assert.ok(shown.includes(result.gates.trace));
   }
+});
+
+
+test('warm anchors are concrete and pinned in assignments', () => {
+  assert.equal(parseWarmAnchor('here: parser boundary'), 'parser boundary');
+  for (const value of ['here', 'here: ', 'here: <boundary>', 'a worker']) assert.equal(parseWarmAnchor(value), null);
+  assert.notDeepEqual(assignmentOf({n: 1, where: 'here: first'}), assignmentOf({n: 1, where: 'here: second'}));
+});
+
+test('gate-aware dispatch and reopened anchors respect the execution floor', async () => {
+  const {nextUnit} = await import('../../govkit/bin/lib/action-core.mjs');
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  const ratings = {risk: 'low', openness: 'low', reach: 'low'};
+  const task = {n: 1, where: 'here: parser', write: [{path: 'src/a.mjs'}], verify: 'command'};
+  assert.equal(nextUnit([task]).kind, 'planner');
+  assert.equal(nextUnit([task], {gatesConfig: config, ratings}).kind, 'planner');
+  assert.equal(nextUnit([task], {gatesConfig: config, ratings, reopenedTasks: [1]}).kind, 'worker');
+  assert.equal(nextUnit([task], {gatesConfig: config, ratings, reopenedTasks: [1], freshWarmTasks: [1]}).kind, 'planner');
+  assert.equal(nextUnit([{...task, write: [{path: 'govkit/bin/lib/plan.mjs'}]}], {gatesConfig: config, ratings}).kind, 'worker');
+  const p = parsePlan(unifiedPlan({where: 'here: parser'}));
+  assert.ok(checkPlan(p, {...planCtx(), reopenedTasks: [1]}).some(x => /warm anchor is stale/.test(x)));
+  assert.ok(!checkPlan(p, {...planCtx(), reopenedTasks: [1], freshWarmTasks: [1]}).some(x => /warm anchor is stale/.test(x)));
+  assert.ok(checkPlan(parsePlan(unifiedPlan({where: 'here'})), {...planCtx(), gatesConfig: config}).some(x => /non-placeholder boundary/.test(x)));
+});
+
+
+test('ultra-light change plans require their minimum sections and keep the execution floor', () => {
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  const text = `# Intent
+Items: item-a
+## Ratings & models
+Risk: low: bounded
+Openness: low: known
+Reach: low: local
+## Capability deltas
+none
+# Plan
+## Executive summary
+- A small change.
+## How each scenario is shown
+No changed scenarios.
+## Parts affected
+- \`src/a.mjs\`: code
+- Evidence: none
+## Tasks
+### 1. Change
+Realizes: Executive summary
+Write: \`src/a.mjs\`
+Read: none
+Verify: command
+- 1.1 \`src/a.mjs\`: changed
+Proof: \`node test.mjs\` passes
+Where: here: parser boundary
+`;
+  const opts = {items: {'item-a': {capabilities: []}}, gatesConfig: config};
+  const problems = source => checkPlan(parsePlan(source), opts);
+  const base = problems(text);
+  assert.ok(!base.some(x => /missing or empty|not filled|execution floor|Where is/.test(x)), base.join('\n'));
+  for (const heading of ['Executive summary', 'How each scenario is shown', 'Parts affected']) {
+    assert.ok(problems(text.replace(`## ${heading}`, `## Removed ${heading}`)).some(x => x.includes(`"${heading}" is missing`)), heading);
+  }
+  assert.ok(problems(text.replace('## Tasks', '## Removed tasks')).some(x => /no task/.test(x)));
+  const protectedText = text.replaceAll('src/a.mjs', 'govkit/bin/lib/plan.mjs');
+  assert.ok(problems(protectedText).some(x => /execution floor/.test(x)));
+  assert.ok(problems(text.replace('Verify: command', 'Verify: observation')).some(x => /execution floor/.test(x)));
 });
