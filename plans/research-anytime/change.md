@@ -102,22 +102,26 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 
 ## Parts affected
 - `govkit/bin/govkit.mjs`: accept 1-positional standalone `govkit research "<question>"` (in addition to 2-positional plan-scoped form), run standalone `handCheck` on unnamed `govkit next`, and update usage/examples · used by: CLI entrypoint
-- `govkit/bin/lib/research-core.mjs`: add pure `remapReportAnswers` and standalone entry-formatting helpers · used by: `research.mjs`, tests
-- `govkit/bin/lib/research.mjs`: add `dispatchStandaloneResearch` and `commitStandaloneResearch` (atomic question+report commit with conflict retry and `answers:` remapping), route `dispatchResearch` when `name` is null · used by: `govkit.mjs`, `hand.mjs`
-- `govkit/bin/lib/hand.mjs`: support standalone research hand launch (primary checkout, no `.start.json`, `govkit next --timed` wakeup), `standaloneOnly` filtering in `handCheck`, and direct commit + idempotent return in `takeIn` · used by: `govkit.mjs`, `research.mjs`
-- `govkit/rules/always.md` and `AGENTS.md`: update always-on worker delegation and finish-notice lines for standalone `govkit research` and `govkit next`, staying within `govkit/text-limits.txt` · used by: all sessions
-- `new: tests/govkit/research-standalone.test.mjs`: unit and integration tests for standalone dispatch, return commit, concurrent-append `answers:` remapping, timeout/failure without partial commit, and non-interference with active plans · used by: fast test suite
+- `govkit/bin/lib/research-core.mjs`: add pure `remapReportAnswers` and `prepareStandaloneCommitEntries` helpers (setting `action: standalone`, `route: standalone`, `authority: none needed`, default `concerns: research`) · used by: `research-store.mjs`, `research.mjs`, tests
+- `new: govkit/bin/lib/research-store.mjs`: leaf module owning `commitStandaloneResearch` (atomic question+report commit to `records:research.md` with up to 3 optimistic conflict retries and `answers:` remapping) so `hand-standalone.mjs` and `research.mjs` stay acyclic · used by: `hand-standalone.mjs`
+- `govkit/bin/lib/research.mjs`: add `dispatchStandaloneResearch` and route `dispatchResearch` when `name` is null, delegating launch to `hand-standalone.mjs` · used by: `govkit.mjs`
+- `new: govkit/bin/lib/hand-standalone.mjs`: dedicated module owning `handStandaloneResearch` (primary checkout, no `.start.json`, `question.md` in `.govkit/hand/<id>/`, `govkit next --timed` wakeup) and `takeInStandalone` (full `validateEntry` check before permanent commit, `commitStandaloneResearch`, idempotent return, worker close) · used by: `research.mjs`, `hand.mjs`
+- `govkit/bin/lib/hand.mjs`: thin delegation hooks only (`standaloneOnly` filter in `handCheck`, `h.standalone` branch in `takeIn` bypassing `draftsOf` and calling `takeInStandalone`, and `h.plan ?? 'standalone'` safety in `timerName`, `wakePrompt`/`rewake`, `retryLine`, and `status`) · used by: `govkit.mjs`, `research.mjs`
+- `govkit/rules/always.md`, `AGENTS.md`, and `govkit/text-limits.txt`: update always-on worker delegation and finish-notice lines for standalone `govkit research` and `govkit next`, regenerate `AGENTS.md` static rules, and lower `govkit/text-limits.txt` if bytes decrease · used by: all sessions
+- `new: tests/govkit/research-standalone.test.mjs`: unit and integration tests for standalone dispatch, return commit, concurrent-append `answers:` remapping, `validateEntry` rejection, `status`/`rewake`/`--timed`, and non-interference with active plans · used by: fast test suite
 - Evidence read: `#402`, `#403`, `records:items/research-anytime.md`, `govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `govkit/rules/always.md`, `govkit/text-limits.txt`.
 
 ## What changes where
 
 | Part | Where | What changes |
 |---|---|---|
-| `govkit/bin/govkit.mjs` | `research` arity, `named`/`writes`, `doCheck`, `COMMANDS`/`EXAMPLE` | Accept `[1, 2]` positionals for `researchDispatch`; treat 1-positional as standalone (`name: null`); run `handCheck(..., {standaloneOnly: true})` on unnamed `next` |
-| `govkit/bin/lib/research-core.mjs` | pure helpers | Add `remapReportAnswers(reportRaw, questionEntryNumber)` and `prepareStandaloneCommitEntries(existingLedgerText, questionRaw, reportRaw, meta)` |
-| `govkit/bin/lib/research.mjs` | `dispatchResearch`, `commitStandaloneResearch` | Branch on `!name` to dispatch standalone without `recordNew`/`recordSubmit`; commit question+report atomically to `records:research.md` with up to 3 conflict retries |
-| `govkit/bin/lib/hand.mjs` | `handStandaloneResearch`, `takeIn`, `handCheck` | Launch standalone research worker in primary checkout without `.start.json`; filter `standaloneOnly` in `handCheck`; validate report and call `commitStandaloneResearch` in `takeIn` |
-| `govkit/rules/always.md` | `## One session owns the work` | Direct broad sweeps/audits/multi-file investigations to `govkit research "<question>"` even without an open plan, and `govkit next` on finish/timed wake |
+| `govkit/bin/govkit.mjs` | `research` arity, `named`/`writes`, `doCheck`, `COMMANDS`/`EXAMPLE` | Accept `[1, 2]` positionals for `researchDispatch`; treat 1-positional as standalone (`name: null`); run `handCheck(..., {standaloneOnly: true})` on unnamed `next`; keep `govkit research <name> "<question>"` in usage |
+| `govkit/bin/lib/research-core.mjs` | pure helpers | Add `remapReportAnswers(reportRaw, questionEntryNumber)` and `prepareStandaloneCommitEntries(existingLedgerText, questionRaw, reportRaw, meta)` with `action: standalone`, `route: standalone`, `authority: none needed`, default `concerns: research` |
+| `new: govkit/bin/lib/research-store.mjs` | `commitStandaloneResearch` | Leaf module committing question+report atomically to `records:research.md` with up to 3 conflict retries |
+| `govkit/bin/lib/research.mjs` | `dispatchResearch`, `dispatchStandaloneResearch` | Branch on `!name` to dispatch standalone via `hand-standalone.mjs` without `recordNew`/`recordSubmit` |
+| `new: govkit/bin/lib/hand-standalone.mjs` | `handStandaloneResearch`, `takeInStandalone` | Launch standalone research worker in primary checkout without `.start.json`; validate report with `validateEntry` and commit via `research-store.mjs` |
+| `govkit/bin/lib/hand.mjs` | `handCheck`, `takeIn`, `timerName`, `wakePrompt`, `rewake`, `retryLine`, `status` | Thin delegation for `standaloneOnly` and `h.standalone` (skipping `draftsOf`), plus safe `plan: null` handling |
+| `govkit/rules/always.md`, `AGENTS.md`, `govkit/text-limits.txt` | `## One session owns the work` | Direct broad sweeps/audits/multi-file investigations to `govkit research "<question>"` even without an open plan, `govkit next [name]` on finish/timed wake, regenerate `AGENTS.md`, lower `text-limits.txt` |
 
 ## Kit text proof
 
@@ -136,8 +140,8 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 
 ### Tests
 - Standalone `answers:` remapping and atomic numbering · wrong `answers:` link after concurrent append · pure unit test in `tests/govkit/research-standalone.test.mjs` · Task 1
-- Standalone dispatch without planning draft, return commit via unnamed `govkit next`, list/show visibility, timeout/failure without partial commit, and non-interference with active planning hand · end-to-end standalone lifecycle regression · isolated temporary-repo integration test in `tests/govkit/research-standalone.test.mjs` (needs real git `records` branch and `.govkit/hands/` lifecycle) · Task 3
-- Always-on rules rendering and byte-limit compliance · exceeding `govkit/text-limits.txt` or stale `AGENTS.md` · `node govkit/bin/text-limits.mjs` and `tests/govkit/render.test.mjs` · Task 4
+- Standalone dispatch without planning draft, return commit via unnamed `govkit next`, list/show visibility, `validateEntry` rejection, `status`/`rewake`/`--timed` without partial commit, and non-interference with active planning hand · end-to-end standalone lifecycle regression · isolated temporary-repo integration test in `tests/govkit/research-standalone.test.mjs` (needs real git `records` branch and `.govkit/hand/` lifecycle) · Task 3
+- Always-on rules rendering and byte-limit compliance · exceeding `govkit/text-limits.txt` or stale `AGENTS.md` · `node govkit/bin/text-limits.mjs --check` and `tests/govkit/render.test.mjs` · Task 4
 
 ### Documentation
 - none: `capabilities/research.md` is updated by the kit at acceptance from the approved item; always-on rules and CLI help are updated in Tasks 3 and 4.
@@ -148,20 +152,22 @@ Write: `govkit/bin/lib/research-core.mjs`, `new: tests/govkit/research-standalon
 Read: `govkit/bin/lib/records-core.mjs`, `govkit/records/research.md`
 Verify: command
 Actions: none
-- 1.1 `govkit/bin/lib/research-core.mjs`: add pure `remapReportAnswers(reportRaw, questionNum)` and `prepareStandaloneCommitEntries(existingLedgerText, questionRaw, reportRaw, {date, session})` that compute `qNum = max + 1` and `rNum = max + 2`, set `entry:` headers, remap `answers:` to `qNum`, and return the formatted question and report entries.
-- 1.2 `new: tests/govkit/research-standalone.test.mjs`: add fast pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries`, including non-empty ledgers and simulated concurrent-append retries where `max` advances between attempts.
+- 1.1 `govkit/bin/lib/research-core.mjs`: add pure `remapReportAnswers(reportRaw, questionNum)` and `prepareStandaloneCommitEntries(existingLedgerText, questionRaw, reportRaw, {date, session, concerns})` that compute `qNum = max + 1` and `rNum = max + 2`, set `entry:` headers plus `action: standalone`, `route: standalone`, `authority: none needed`, default `concerns: research` when omitted, remap `answers:` to `qNum`, and return the formatted question and report entries.
+- 1.2 `new: tests/govkit/research-standalone.test.mjs`: add fast pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries`, including header defaults, non-empty ledgers, and simulated concurrent-append retries where `max` advances between attempts.
 Proof: `node --test tests/govkit/research-standalone.test.mjs` passes with all pure remapping tests green
 Where: a worker
 
-### 2. Standalone research hand-over, return commit, and `handCheck` filtering
+### 2. Standalone research store, hand-over, return commit, and `handCheck` filtering
 Realizes: Research is kept in one growing record
-Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/research.mjs`
-Read: `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/records.mjs`, `govkit/bin/lib/paths.mjs`, `govkit/bin/lib/launch.mjs`
+Write: `new: govkit/bin/lib/research-store.mjs`, `new: govkit/bin/lib/hand-standalone.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/hand.mjs`
+Read: `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/records.mjs`, `govkit/bin/lib/paths.mjs`, `govkit/bin/lib/launch.mjs`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/research.mjs`: add `commitStandaloneResearch(repo, {questionRaw, reportRaw, date, session})` using `prepareStandaloneCommitEntries` and `commitRecords` with up to 3 optimistic conflict retries; add `dispatchStandaloneResearch` and route `dispatchResearch` to it when `name` is null/empty without calling `recordNew` or `recordSubmit`.
-- 2.2 `govkit/bin/lib/hand.mjs`: add `handStandaloneResearch(ctx, {questionRaw, summary, wait, timeout})` launching a fresh research worker in the primary checkout with `standalone: true`, `plan: null`, `unit: 'research'`, storing `question.md` in the hand folder, and setting the wakeup prompt to `govkit next --timed`; update `handCheck` to accept `standaloneOnly: true`; update `takeIn` to validate standalone reports, call `commitStandaloneResearch`, mark the hand returned idempotently with committed entry numbers, close the worker, and print the committed entry numbers (and on invalid/missing report or timeout, report failure without committing).
-Proof: `node --test tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs` passes
+- 2.1 `new: govkit/bin/lib/research-store.mjs`: add leaf module exporting `commitStandaloneResearch(repo, {questionRaw, reportRaw, date, session, concerns})` using `prepareStandaloneCommitEntries` and `commitRecords` with up to 3 optimistic conflict retries (no imports from `hand.mjs` or `research.mjs`).
+- 2.2 `new: govkit/bin/lib/hand-standalone.mjs`: add `handStandaloneResearch(ctx, {questionRaw, summary, wait, timeout})` launching a fresh research worker in the primary checkout with `standalone: true`, `plan: null`, `unit: 'research'`, storing `question.md` in `.govkit/hand/<id>/`, and setting the wakeup prompt to `govkit next --timed`; add `takeInStandalone(ctx, {repo, folder, file, id, s, came})` that runs full `validateEntry` (required sections, `outcome` enum, placeholders) on the returned report before calling `commitStandaloneResearch`, marks the hand returned idempotently with committed entry numbers, closes the worker, and prints the committed entry numbers (reporting failure without committing on invalid/missing report).
+- 2.3 `govkit/bin/lib/research.mjs`: add `dispatchStandaloneResearch` delegating to `handStandaloneResearch` and route `dispatchResearch` to it when `name` is null/empty without calling `recordNew` or `recordSubmit`.
+- 2.4 `govkit/bin/lib/hand.mjs`: add minimal thin delegation hooks: `standaloneOnly` filter in `handCheck`, `h.standalone` branch in `takeIn` (skipping `draftsOf` and delegating to `takeInStandalone`), and safe `h.plan == null` handling (`'standalone'` label and `govkit next --timed`) in `timerName`, `wakePrompt`/`rewake`, `retryLine`, and `status`.
+Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs` passes
 Where: a worker
 
 ### 3. CLI parsing for standalone `govkit research` and unnamed `govkit next`
@@ -170,8 +176,8 @@ Write: `govkit/bin/govkit.mjs`, `new: tests/govkit/research-standalone.test.mjs`
 Read: `govkit/bin/lib/research.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/usage.test.mjs`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/govkit.mjs`: allow `researchDispatch` to take `[1, 2]` positionals (1 positional = standalone `name: null, question: pos[0]`; 2 positionals = plan-scoped `name: pos[0], question: pos[1]`), keep `named` and `writes` undefined for standalone dispatch, run `handCheck(ctx, {name: undefined, standaloneOnly: true, verb, timed: flags.timed === true})` in `doCheck` when `verb === 'next' && named === undefined`, and update `COMMANDS`/`EXAMPLE` help text.
-- 3.2 `new: tests/govkit/research-standalone.test.mjs`: add temporary-repo integration tests covering (a) `govkit research "<question>"` with no open plan creates no `.govkit/drafts/` folder and prints worker name + expected time, (b) `govkit next` validates and commits question+report to `records:research.md` with matching `answers:`, prints entry numbers, closes worker, and makes them visible to `govkit research list`/`show`, (c) concurrent append to `records:research.md` before `govkit next` still maps `answers:` to the committed question number, (d) failed/invalid report and `govkit next --timed` report status without committing partial entries or disturbing an active plan's hand, and (e) existing 2-positional plan-scoped `govkit research <name> "<question>"` still works unchanged.
+- 3.1 `govkit/bin/govkit.mjs`: allow `researchDispatch` to take `[1, 2]` positionals (1 positional = standalone `name: null, question: pos[0]`; 2 positionals = plan-scoped `name: pos[0], question: pos[1]`), keep `named` and `writes` undefined for standalone dispatch, run `handCheck(ctx, {name: undefined, standaloneOnly: true, verb, timed: flags.timed === true})` in `doCheck` when `verb === 'next' && named === undefined`, and update `COMMANDS`/`EXAMPLE` help text while keeping the literal substring `govkit research <name> "<question>"`.
+- 3.2 `new: tests/govkit/research-standalone.test.mjs`: add temporary-repo integration tests covering (a) `govkit research "<question>"` with no open plan creates no `.govkit/drafts/` folder and prints worker name + expected time, (b) `govkit next` validates and commits question+report to `records:research.md` with matching `answers:`, prints entry numbers, closes worker, and makes them visible to `govkit research list`/`show`, (c) concurrent append to `records:research.md` before `govkit next` still maps `answers:` to the committed question number, (d) `validateEntry` rejection (missing section, invalid `outcome`, or placeholder) fails without committing, (e) `govkit status` and `govkit next --timed` / `rewake` handle standalone hands cleanly without `null` interpolation, without committing partial entries, and without disturbing an active plan's hand, and (f) existing 2-positional plan-scoped `govkit research <name> "<question>"` still works unchanged.
 Proof: `node --test tests/govkit/research-standalone.test.mjs tests/govkit/research.test.mjs tests/govkit/usage.test.mjs tests/govkit-slow/hand-return.test.mjs` passes
 Where: a worker
 
@@ -184,6 +190,6 @@ Actions: none
 - 4.1 `govkit/rules/always.md`: update the worker-delegation and finish-notice sentences in `## One session owns the work` to match the Kit text proof table while staying at or below the existing byte ceilings in `govkit/text-limits.txt`.
 - 4.2 `AGENTS.md`: regenerate the marked static rules block from `node govkit/bin/render.mjs --static`.
 - 4.3 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` if bytes decreased (zero raises).
-Proof: `node govkit/bin/text-limits.mjs && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` passes with zero text-limit raises
+Proof: `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` passes with zero text-limit raises
 Where: a worker
 Profile: medium.planner: edits always-on rules wording

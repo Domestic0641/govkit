@@ -119,8 +119,47 @@ Verdict: findings (4 open findings, all touching `tasks`; approved `# Intent` an
 - **Boundaries, standards and tests:** Task 2 introduces a hard import cycle (`hand.mjs` and `research.mjs`) that breaks `tests/govkit/code-boundaries.test.mjs`, grows already-overgrown `hand.mjs` (1,451 lines vs 1,379 limit) without seam extraction or recorded acceptance, and leaves `validateEntry` and `plan: null` helpers (`draftsOf`, `timerName`, `wakePrompt`/`rewake`, `retryLine`, `status`) unaddressed on the standalone path. `Parts affected` omits `govkit/text-limits.txt` (in Task 4's `Write:`), and Task 4's Proof omits `--check` on `text-limits.mjs`. Task 2 also reads 5 files including 1,451-line `hand.mjs`; extracting the standalone commit/lifecycle helper into a dedicated module keeps both acyclicity and task size clean.
 
 ## Findings
-- [open] Task 2 creates a circular import between `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/research.mjs` (`research.mjs:10-11` already imports `hand` via `action.mjs` and `handWait` from `hand.mjs`, while Task 2 puts `commitStandaloneResearch` in `research.mjs` and calls it from `hand.mjs`), which fails `tests/govkit/code-boundaries.test.mjs` ("library acyclicity") and violates Code Design Standard rule 5; extract `commitStandaloneResearch` into a leaf module (e.g. `govkit/bin/lib/research-store.mjs`) and include `tests/govkit/code-boundaries.test.mjs` in Task 2's Proof · evidence: `govkit/bin/lib/research.mjs:10-11`, `tests/govkit/code-boundaries.test.mjs:103-118`, Task 2.1–2.2 · touches: tasks
-- [open] Task 2 grows already-overgrown `govkit/bin/lib/hand.mjs` (1,451 lines, already over its 1,379-line limit in `tests/govkit/code-limits.txt`) with `handStandaloneResearch`, `standaloneOnly` filtering, and standalone `takeIn` commit logic without extracting the standalone seam or recording why growing a mixed module is accepted, violating Code Design Standard rules 4 and 6 · evidence: `tests/govkit/code-limits.txt:20`, `govkit/bin/lib/hand.mjs` (1,451 lines), Task 2.2 · touches: tasks
-- [open] Standalone return (`plan: null`) lacks full entry validation before permanent append-only commit and leaves `hand.mjs` `plan: null` assumptions unhandled: `resultProblem` (`hand-core.mjs:361-378`) does not run `validateEntry` (required sections, `outcome` enum, placeholders), `takeIn` calls `draftsOf` (`hand.mjs:769`) which throws on `plan: null`, and `timerName`, `wakePrompt`/`rewake` (`hand.mjs:104,108,1077`), `retryLine` (`hand.mjs:628`), and `status` (`hand.mjs:1275-1286`) interpolate `h.plan` as `null`; Task 1–2 also do not specify committed header values (`action`, `route`, `authority`, default `concerns`) or test `validateEntry` rejection and `status`/`rewake` on standalone hands · evidence: `govkit/bin/lib/hand-core.mjs:361-378`, `govkit/bin/lib/hand.mjs:104,108,628,632,769,1077,1275-1286`, Tasks 1–3 · touches: tasks
-- [open] `Parts affected` and `What changes where` omit `govkit/text-limits.txt` (in Task 4's `Write:`), and Task 4's Proof runs `node govkit/bin/text-limits.mjs` without `--check` (without `--check`, `text-limits.mjs:25` exits 0 even when limits are exceeded) · evidence: `govkit/bin/text-limits.mjs:25`, plan `Parts affected`, Task 4 `Write:` and `Proof:` · touches: tasks
+- [corrected] Task 2 creates a circular import between `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/research.mjs` (`research.mjs:10-11` already imports `hand` via `action.mjs` and `handWait` from `hand.mjs`, while Task 2 puts `commitStandaloneResearch` in `research.mjs` and calls it from `hand.mjs`), which fails `tests/govkit/code-boundaries.test.mjs` ("library acyclicity") and violates Code Design Standard rule 5; extract `commitStandaloneResearch` into a leaf module (e.g. `govkit/bin/lib/research-store.mjs`) and include `tests/govkit/code-boundaries.test.mjs` in Task 2's Proof · evidence: `govkit/bin/lib/research.mjs:10-11`, `tests/govkit/code-boundaries.test.mjs:103-118`, Task 2.1–2.2 · touches: tasks · why: Extracted research-store.mjs and hand-standalone.mjs to stay acyclic and avoid growing hand.mjs, added full validateEntry and plan:null safety with exact headers and tests, added text-limits.txt to Parts affected/What changes where and --check to Task 4 Proof
+- [corrected] Task 2 grows already-overgrown `govkit/bin/lib/hand.mjs` (1,451 lines, already over its 1,379-line limit in `tests/govkit/code-limits.txt`) with `handStandaloneResearch`, `standaloneOnly` filtering, and standalone `takeIn` commit logic without extracting the standalone seam or recording why growing a mixed module is accepted, violating Code Design Standard rules 4 and 6 · evidence: `tests/govkit/code-limits.txt:20`, `govkit/bin/lib/hand.mjs` (1,451 lines), Task 2.2 · touches: tasks · why: Extracted research-store.mjs and hand-standalone.mjs to stay acyclic and avoid growing hand.mjs, added full validateEntry and plan:null safety with exact headers and tests, added text-limits.txt to Parts affected/What changes where and --check to Task 4 Proof
+- [corrected] Standalone return (`plan: null`) lacks full entry validation before permanent append-only commit and leaves `hand.mjs` `plan: null` assumptions unhandled: `resultProblem` (`hand-core.mjs:361-378`) does not run `validateEntry` (required sections, `outcome` enum, placeholders), `takeIn` calls `draftsOf` (`hand.mjs:769`) which throws on `plan: null`, and `timerName`, `wakePrompt`/`rewake` (`hand.mjs:104,108,1077`), `retryLine` (`hand.mjs:628`), and `status` (`hand.mjs:1275-1286`) interpolate `h.plan` as `null`; Task 1–2 also do not specify committed header values (`action`, `route`, `authority`, default `concerns`) or test `validateEntry` rejection and `status`/`rewake` on standalone hands · evidence: `govkit/bin/lib/hand-core.mjs:361-378`, `govkit/bin/lib/hand.mjs:104,108,628,632,769,1077,1275-1286`, Tasks 1–3 · touches: tasks · why: Extracted research-store.mjs and hand-standalone.mjs to stay acyclic and avoid growing hand.mjs, added full validateEntry and plan:null safety with exact headers and tests, added text-limits.txt to Parts affected/What changes where and --check to Task 4 Proof
+- [corrected] `Parts affected` and `What changes where` omit `govkit/text-limits.txt` (in Task 4's `Write:`), and Task 4's Proof runs `node govkit/bin/text-limits.mjs` without `--check` (without `--check`, `text-limits.mjs:25` exits 0 even when limits are exceeded) · evidence: `govkit/bin/text-limits.mjs:25`, plan `Parts affected`, Task 4 `Write:` and `Proof:` · touches: tasks · why: Extracted research-store.mjs and hand-standalone.mjs to stay acyclic and avoid growing hand.mjs, added full validateEntry and plan:null safety with exact headers and tests, added text-limits.txt to Parts affected/What changes where and --check to Task 4 Proof
 - [note] Plan text (`Decisions` and `Tests`) refers to `.govkit/hands/` (plural), whereas `govkit/bin/lib/paths.mjs:6` defines `HAND = '.govkit/hand'` (singular); Task 3 lists `new: tests/govkit/research-standalone.test.mjs` though Task 1 already creates it; and Task 3's `USAGE` update should keep the literal substring `govkit research <name> "<question>"` so `tests/govkit/research.test.mjs:175` continues to pass.
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: research-anytime
+action: planning
+route: plan written
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: yes
+base: 200169a52
+summary: Allow any session to run `govkit research "question"` without an open planning session, dispatching a research worker in the primary checkout with no planning d
+approved: revised meaning
+re-check: in context: 2.1, 2.2, 2.3, 2.4
+checked: 2026-12-18T16:19:57.145Z
+recorded: 2026-12-18T16:23:53.711Z
+
+
+## Approved
+artifact: plans/research-anytime/change.md
+intent: sha256:e7aba0b39920a1881bf8ca452f73a2e993903150f0526246d2991c032f999489
+ratings: sha256:8bb4e97e65014796238ee836f6fa7fee4ab98c9ff387ca0446d72aabff939f33
+plan.meaning: sha256:4b7a2efdfc96a6f4d2262d2690f2c9a7435401a35861c1203252eabc36916336
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+### What this does to the size of kit text
+
+- All kit text: 10610 words now, 10606 words planned (−4 words, 0.0%)
+- govkit/rules/always.md: 721 words now, 717 words planned (−4 words, −0.6%)
+
+Removed to pay for it:
+- govkit/rules/always.md: "Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start planning first if none is open), never through a host's native subagent tool." (32 words)
+- govkit/rules/always.md: "At a finish notice or timed wake, run govkit next <name> before anything else, using the notice's form if given, after finishing any running turn." (25 words)
+
+Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included, Execution exceptions.
+## What changed
+Parts affected and What changes where updated to extract `govkit/bin/lib/research-store.mjs` and `govkit/bin/lib/hand-standalone.mjs` (resolving circular-import and `hand.mjs` growth findings 2.1–2.2), specify full `validateEntry` and `plan: null` safety (2.3), and include `govkit/text-limits.txt` (2.4).
