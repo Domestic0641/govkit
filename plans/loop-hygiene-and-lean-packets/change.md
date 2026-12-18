@@ -205,7 +205,7 @@ Actions: none
 - 4.5 `tests/govkit/loop-integration.test.mjs`: verify incremental live progress log output before completion and boundary-only planner wakes.
 Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: focused 5-file live status log and CLI rendering seam with command-run proof
+Profile: strong-executor: spans action.mjs, large hand.mjs, govkit.mjs, and loop CLI/integration tests for live status log and pause rendering
 
 ### 5. Filter task-worker card routes/rules and fix task-scoped standards and kit-text block
 Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
