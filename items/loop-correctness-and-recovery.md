@@ -7,12 +7,12 @@ Today the execution loop re-dispatches fresh worker sessions for already-complet
 - Completed, verified tasks stay immutable: when a later task touches a shared file or appends new tasks, stale proofs on unchanged earlier tasks are re-run directly in code instead of spawning a new worker session; only a failing proof triggers a new fix task.
 - Post-review delivery findings are dispatched as one new grouped remediation task with per-finding traceability rather than reopening completed original tasks.
 - The two-round owner-stop counter for execution resets whenever a task completes and moves to the next task or when the change advances to a new phase, and already-passing task evidence is never stamped as blocked when a later task stops the loop.
-- Non-protected write-list misses recover safely without tripping an owner stop or an unnecessary plan review, successful edits from an earlier retry carry into the next task's authorized paths, and non-protected plan metadata edits stay outside the protected meaning hash.
+- Workers may declare extra non-protected files with a reason in their return: if the extra files do not overlap any remaining task's `Write:`/`Read:` and are directly verified by the task's `Proof:`, the loop accepts them on passing proof and surfaces them once for consolidated planner review at loop end (and delivery review); if an extra non-protected file is uncovered production code, overlaps a later task, or is undeclared, the loop leaves work intact and pauses before accepting so the planner can review and accept without re-running the worker (no plan review or blocked round); protected/unsafe/`Write: none` edits remain hard stops, successful retry edits carry into the next task's authorized paths, and non-protected plan metadata edits stay outside the protected meaning hash.
 
 ## You will see
 - A multi-task loop run where later tasks touch shared files finishes without re-spawning worker sessions for already-completed tasks; stale proofs are refreshed directly in code.
 - After a delivery review with findings, one new remediation task fixes the findings while earlier task history stays intact.
-- Blocking once on task 1 and succeeding on retry resets the execution stop counter going into task 2, and a non-protected write-list or metadata adjustment recovers without an extra plan review or owner interruption.
+- Blocking once on task 1 and succeeding on retry resets the execution stop counter going into task 2; safe non-overlapping `Proof:`-verified write-list extensions continue without pausing and are reviewed at loop end, while uncovered, overlapping, or undeclared non-protected misses pause cleanly before accepting (work intact, no worker re-run if approved, no plan review or blocked round).
 
 ## Not included
 - Closing non-filed/blocked loop worker sessions and prior loop terminals, running the loop detached with a status log, and slimming task-worker packets (planned next as `loop-hygiene-and-lean-packets`).
@@ -49,8 +49,9 @@ All worker tasks (`Where: a worker`) are dispatched serially as isolated single-
 - THEN if the proof passes, the task stays completed with refreshed evidence; if the proof fails, a new fix task or finding is raised rather than silently reopening the original task
 
 ##### Scenario: Recoverable non-protected write-list miss and retry continuity
-- WHEN a worker attempt edits a file outside the task's pinned `Write` list that is not on a protected surface and does not cross owner-authority boundaries
-- THEN the loop does not silently accept the out-of-scope edit; it recovers safely (reverting the stray edit for a bounded retry or returning to the planner for a non-protected task `Write` update without triggering a plan review or owner-stop round), while protected-surface or owner-only edits remain hard stops
+- WHEN a worker attempt on a writable task (`Write` is not `none`) edits non-protected, safe files outside the task's pinned `Write` list
+- THEN if every extra non-protected path is explicitly declared with a reason in the return, does not overlap any remaining pending task's `Write:` or `Read:` list, is directly verified by the task's `Proof:` command, and the independent proof passes, the loop accepts the task, records the added paths and reasons in ledger evidence, authorizes them for subsequent tasks, and surfaces a consolidated list for planner review at the end of the loop (and delivery review) without pausing mid-loop
+- THEN if any non-protected outside-`Write` path is uncovered by `Proof:`, overlaps a remaining pending task's `Write:` or `Read:` list, or is undeclared, the loop leaves uncommitted work intact and pauses before accepting so the planner can review the extra file(s) and reason, run any needed check, and accept or amend `Write:` without re-running the worker, triggering a plan review, or counting an owner-stop round; protected-surface, owner-only, `Write: none`, mixed, unsafe, or uncertain edits remain hard stops
 - THEN passing in-bound edits produced across a retry remain authorized for the next task in the run so the loop does not falsely block on its own work
 
 ##### Scenario: Profile-bounded cold retries and escalation
@@ -158,10 +159,10 @@ No requirement changes: `planning` R9 (*Implementation listings stay outside mea
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-18
-- session: d6e4c587-db82-4ce4-905b-22fde8428f7b
-- authority: yes
+- session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+- authority: approve.
 - base: 7420b9fa7d71f9ecec705630117fa5386be53448
 - summary: Make the execution loop recover cleanly without reopening completed tasks
 - status: wanted

@@ -10930,3 +10930,49 @@ Planner: when you say yes, it starts on the medium tier's medium.planner (antigr
 - The wanted item is recorded: item 1, Dispatch research workers at any time without opening a plan (research-anytime).
 
 How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 98
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: approve.
+base: 63e8d1ff3
+summary: Updated loop-correctness-and-recovery item so safe non-overlapping Proof-verified write-list extensions auto-continue (reviewed at loop end) while uncovered, overlapping, or undeclared non-protected misses pause before accepting without a plan review or blocked round
+concerns: loop-correctness-and-recovery (execution, review, planning)
+checked: 2026-12-18T16:33:19.115Z
+recorded: 2026-12-18T16:35:44.692Z
+
+
+## Approved
+- item loop-correctness-and-recovery
+
+## Shown to the owner
+### Item 1 of 1: Make the execution loop recover cleanly without reopening completed tasks (updated)
+
+**What changes (updated)**
+
+- Completed, verified tasks stay immutable: when a later task touches a shared file or appends new tasks, stale proofs on unchanged earlier tasks are re-run directly in code instead of spawning a new worker session; only a failing proof triggers a new fix task.
+- Post-review delivery findings are dispatched as one new grouped remediation task with per-finding traceability rather than reopening completed original tasks.
+- The two-round owner-stop counter for execution resets whenever a task completes and moves to the next task or when the change advances to a new phase, and already-passing task evidence is never stamped as blocked when a later task stops the loop.
+- Workers may declare extra non-protected files with a reason in their return: if the extra files do not overlap any remaining task's `Write:`/`Read:` and are directly verified by the task's `Proof:`, the loop accepts them on passing proof and surfaces them once for consolidated planner review at loop end (and delivery review); if an extra non-protected file is uncovered production code, overlaps a later task, or is undeclared, the loop leaves work intact and pauses before accepting so the planner can review and accept without re-running the worker (no plan review or blocked round); protected/unsafe/`Write: none` edits remain hard stops, successful retry edits carry into the next task's authorized paths, and non-protected plan metadata edits stay outside the protected meaning hash.
+
+**You will see (updated)**
+
+- A multi-task loop run where later tasks touch shared files finishes without re-spawning worker sessions for already-completed tasks; stale proofs are refreshed directly in code.
+- After a delivery review with findings, one new remediation task fixes the findings while earlier task history stays intact.
+- Blocking once on task 1 and succeeding on retry resets the execution stop counter going into task 2; safe non-overlapping `Proof:`-verified write-list extensions continue without pausing and are reviewed at loop end, while uncovered, overlapping, or undeclared non-protected misses pause cleanly before accepting (work intact, no worker re-run if approved, no plan review or blocked round).
+
+**Requirements (updated)**
+
+Updated requirements in execution, review.
+
+Unchanged sections omitted: Why, Not included.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Make the execution loop recover cleanly without reopening completed tasks (loop-correctness-and-recovery).
