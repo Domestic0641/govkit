@@ -30,5 +30,5 @@ not checked across non-Paseo launchers
 - seen-in: research-anytime
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: yes
