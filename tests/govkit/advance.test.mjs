@@ -6,6 +6,9 @@ import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync}
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {advance, oneLineGateTrace} from '../../govkit/bin/lib/advance.mjs';
+import {accepted} from '../../govkit/bin/lib/complete.mjs';
+import {targetOf} from '../../govkit/bin/lib/target.mjs';
+import {draftDir} from '../../govkit/bin/lib/action.mjs';
 import {next, start, open, route as realRoute, followsOf} from '../../govkit/bin/lib/action.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
@@ -258,3 +261,176 @@ test('advance: real non-mocked CLI smoke run in temp git repo (git commit, inter
     assert.equal(existsSync(repo), false, 'temp repo must be removed on exit');
   }
 });
+
+test('advance: no-review path end-to-end (missing/failed/stale proof, changed Intent, then clean auto-merge)', () => inRepo(repo => {
+  const {wt, planPath} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+  let plan = read(planPath)
+    .replace(/^Proof:.*$/m, 'Proof: `test "$(cat search.txt)" = "pass"` passes when search.txt is pass.');
+  writeFileSync(planPath, plan);
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+
+  // Before execution: in-context mode ready
+  const readyExec = advance(ctx(wt), 'p1');
+  assert.equal(readyExec.mode, 'in-context');
+
+  // Execute in-context (this session) with failing content
+  execute(wt, 'p1', {'search.txt': 'fail\n'}, 'no', 'this session');
+
+  // 1. Missing proof -> refused (retry-safe), no delivery-review dispatched
+  refused('gate-failed', () => advance(ctx(wt), 'p1'), 'retry-safe');
+
+  // 2. Failed proof -> refused (stop), distinct from escalation
+  const failRun = deliverCheckCommand(ctx(wt), {name: 'p1'});
+  assert.equal(failRun.dc.verdicts.tasks[1], 'failed');
+  refused('gate-failed', () => advance(ctx(wt), 'p1'), 'stop');
+
+  // 3. Passing proof made stale by policy change, changed # Intent, then fresh deliver-check -> no-review auto-merge
+  inRepo(repo2 => {
+    const {wt: wt2, planPath: planPath2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+    writeFileSync(planPath2, read(planPath2).replace(/^Proof:.*$/m, 'Proof: `test "$(cat search.txt)" = "pass"` passes when search.txt is pass.'));
+    route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+    route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+    execute(wt2, 'p1', {'search.txt': 'pass\n'}, 'no', 'this session');
+    const passRun = deliverCheckCommand(ctx(wt2), {name: 'p1'});
+    assert.equal(passRun.dc.verdicts.tasks[1], 'passed');
+
+    // Stale proof after trusted policy digest changes -> refused (retry-safe)
+    seedTrustedGates(repo2, t => t.replace(/in_context_max_lines:\s*\d+/, 'in_context_max_lines: 45'));
+    refused('gate-failed', () => advance(ctx(wt2), 'p1'), 'retry-safe');
+
+    // Changed # Intent -> refused (owner-action)
+    const currentPlan = read(planPath2);
+    writeFileSync(planPath2, currentPlan.replace(/^Items:.*$/m, 'Items: alpha, beta'));
+    refused('intent-scope-changed', () => advance(ctx(wt2), 'p1'), 'owner-action');
+    writeFileSync(planPath2, currentPlan);
+
+    // Fresh passing deliver-check -> no-review auto-merge succeeds
+    const freshRun = deliverCheckCommand(ctx(wt2), {name: 'p1'});
+    assert.equal(freshRun.dc.verdicts.tasks[1], 'passed');
+    const done = advance(ctx(wt2), 'p1');
+    assert.equal(done.completed, true);
+    assert.equal(done.verdict.byGate[6].reviewerMode, 'none');
+    assert.equal(done.verdict.byGate[7].mode, 'auto-merge');
+  });
+}));
+
+test('advance: Gate 5 worker dispatch and idempotent reuse via evaluateTaskExecution', () => inRepo(repo => {
+  const {wt} = setupOpenPlan(repo, {risk: 'middle', openness: 'low', reach: 'low'});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+  // Commit a passed plan-review trailer + ledger entry
+  const revDir = draftsIn(wt, 'p1');
+  start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  fill(join(revDir, 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK', reviewer: 'independent · test'}});
+  git(wt, 'add', '-A');
+  git(wt, 'commit', '--allow-empty', '-q', '-m', 'plan-review: passed (plan p1)\n\nGovkit-Action: plan-review\nGovkit-Route: passed\nGovkit-Target: plan p1\nGovkit-To: execute\n');
+
+  const check = advance(ctx(wt), 'p1', {check: true});
+  assert.equal(check.verdict.byGate[5].mode, 'worker');
+
+  // First dispatch attempts hand() for unit=tasks (throws no-launcher after writing dispatching state)
+  assert.throws(() => advance(ctx(wt), 'p1'), /no launcher|launcher|hand/i);
+  const statePath = join(wt, '.govkit', 'hand', 'advance-p1.json');
+  const st = JSON.parse(readFileSync(statePath, 'utf8'));
+  assert.equal(st.gate, 5);
+  assert.equal(st.action, 'execute');
+  assert.equal(st.phase, 'dispatching');
+
+  // Existing execute hand is reused idempotently
+  const handId = 'tasks-20261218000001';
+  mkdirSync(join(wt, '.govkit', 'hand', handId), {recursive: true});
+  writeFileSync(join(wt, '.govkit', 'hand', handId, 'hand.json'), JSON.stringify({
+    id: handId, plan: 'p1', target: 'plan p1', action: 'execute', unit: 'tasks', state: 'running', started: new Date().toISOString(),
+  }));
+  writeFileSync(statePath, JSON.stringify({...st, phase: 'dispatched', handId}));
+  const reused = advance(ctx(wt), 'p1');
+  assert.equal(reused.reused, true);
+  assert.equal(reused.handId, handId);
+}));
+
+test('advance: idempotent isolated delivery-review dispatch blocking merge on oversized and unplanned low-risk edits', () => inRepo(repo => {
+  // Case A: oversized low-risk edit (>40 diffLines) escalates Gate 6 to isolated delivery-review
+  const {wt} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+  const bigBody = Array.from({length: 55}, (_, i) => `line ${i}`).join('\n') + '\n';
+  execute(wt, 'p1', {'search.txt': bigBody}, 'no', 'this session');
+  deliverCheckCommand(ctx(wt), {name: 'p1'});
+
+  const check = advance(ctx(wt), 'p1', {check: true});
+  assert.equal(check.verdict.byGate[5].isolated, true);
+  assert.equal(check.verdict.byGate[6].reviewerMode, 'isolated');
+
+  // Attempts isolated delivery-review dispatch (blocks merge)
+  assert.throws(() => advance(ctx(wt), 'p1'), /no launcher|launcher|hand/i);
+  const statePath = join(wt, '.govkit', 'hand', 'advance-p1.json');
+  const st = JSON.parse(readFileSync(statePath, 'utf8'));
+  assert.equal(st.gate, 6);
+  assert.equal(st.action, 'delivery-review');
+
+  // Idempotent reuse on restart, still blocking merge
+  const handId = 'delivery-review-20261218000001';
+  mkdirSync(join(wt, '.govkit', 'hand', handId), {recursive: true});
+  writeFileSync(join(wt, '.govkit', 'hand', handId, 'hand.json'), JSON.stringify({
+    id: handId, plan: 'p1', target: 'plan p1', action: 'delivery-review', unit: 'delivery-review', state: 'running', started: new Date().toISOString(),
+  }));
+  writeFileSync(statePath, JSON.stringify({...st, phase: 'dispatched', handId}));
+  const reused = advance(ctx(wt), 'p1');
+  assert.equal(reused.reused, true);
+  assert.equal(reused.escalated, true);
+  assert.equal(reused.completed, undefined);
+
+  // Case B: unplanned low-risk edit also escalates to isolated delivery-review (not hard proof failure)
+  inRepo(repo2 => {
+    const {wt: wt2} = setupOpenPlan(repo2, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: []});
+    route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+    route(ctx(wt2), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+    execute(wt2, 'p1', {'search.txt': 'ok\n', 'unplanned.txt': 'surprise\n'}, 'no', 'this session');
+    deliverCheckCommand(ctx(wt2), {name: 'p1'});
+    const checkUnplanned = advance(ctx(wt2), 'p1', {check: true});
+    assert.ok(checkUnplanned.verdict.byGate[6].reasons.some(r => r.startsWith('excluded-edit-in-allowed-file:unplanned.txt')));
+    assert.throws(() => advance(ctx(wt2), 'p1'), /no launcher|launcher|hand/i);
+    const st2 = JSON.parse(readFileSync(join(wt2, '.govkit', 'hand', 'advance-p1.json'), 'utf8'));
+    assert.equal(st2.gate, 6);
+    assert.equal(st2.action, 'delivery-review');
+    const handId2 = 'delivery-review-20261218000002';
+    mkdirSync(join(wt2, '.govkit', 'hand', handId2), {recursive: true});
+    writeFileSync(join(wt2, '.govkit', 'hand', handId2, 'hand.json'), JSON.stringify({
+      id: handId2, plan: 'p1', target: 'plan p1', action: 'delivery-review', unit: 'delivery-review', state: 'running', started: new Date().toISOString(),
+    }));
+    writeFileSync(join(wt2, '.govkit', 'hand', 'advance-p1.json'), JSON.stringify({...st2, phase: 'dispatched', handId: handId2}));
+    const reusedUnplanned = advance(ctx(wt2), 'p1');
+    assert.equal(reusedUnplanned.reused, true);
+    assert.equal(reusedUnplanned.escalated, true);
+    assert.equal(reusedUnplanned.completed, undefined);
+  });
+}));
+
+test('advance: Gate 7 vetoes in complete.mjs block auto-merge and stale/head-drift block even with owner', () => inRepo(repo => {
+  const {wt} = setupOpenPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
+  execute(wt, 'p1', {'search.txt': 'ok\n'}, 'no', 'this session');
+  passDeliveryReview(wt, 'p1');
+
+  const t = targetOf('p1');
+  const dir = draftDir(wt, t, 'open');
+  const msg = 'completion: accepted (plan p1)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p1\nGovkit-To: integrated\n';
+
+  // Manual scenario, waiver, and text-limit raise vetoes block auto-merge (owner-action)
+  refused('gate-failed', () => accepted({...ctx(wt), gateSnapshot: {records: {manualScenariosPresent: true}}}, {t, entries: [], dir, started: null, message: msg}), 'owner-action');
+  refused('gate-failed', () => accepted({...ctx(wt), gateSnapshot: {records: {waiverRequested: true}}}, {t, entries: [], dir, started: null, message: msg}), 'owner-action');
+  refused('gate-failed', () => accepted({...ctx(wt), gateSnapshot: {records: {limitRaiseRequested: true}}}, {t, entries: [], dir, started: null, message: msg}), 'owner-action');
+
+  // Stale proof and HEAD drift veto even with --owner
+  refused('gate-failed', () => accepted({...ctx(wt), gateSnapshot: {staleProof: true}}, {t, entries: [], dir, started: null, message: msg, owner: 'yes merge it'}), 'retry-safe');
+  refused('gate-failed', () => accepted({...ctx(wt), gateSnapshot: {expectedHead: '0000000000000000000000000000000000000000'}}, {t, entries: [], dir, started: null, message: msg, owner: 'yes merge it'}), 'retry-safe');
+
+  // Open finding in ledger blocks completion
+  const ledgerPath = join(wt, 'plans', 'p1', 'ledger.md');
+  writeFileSync(ledgerPath, read(ledgerPath) + '\n- [open] unresolved issue · evidence: test · touches: delivery\n');
+  git(wt, 'add', 'plans/p1/ledger.md');
+  git(wt, 'commit', '-q', '-m', 'add open finding');
+  refused('open-findings', () => accepted(ctx(wt), {t, entries: [], dir, started: null, message: msg}), 'retry-safe');
+}));

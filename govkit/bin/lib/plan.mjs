@@ -850,6 +850,7 @@ function parseChangePlan(text) {
   const executionExceptions = parseExecutionExceptions(sections.plan.exceptions);
   return {
     format: 'change',
+    barePlanHeading: /^# Plan[ \t]*$/m.test(sections.plan.meaning),
     intentHash: sections.intent.trim() ? hashSections(text).intent : null,
     name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(sections.plan.meaning)?.[1] ?? '',
     items,
@@ -1036,7 +1037,7 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   // The format a plan's tasks are held to: the one its start recorded (`format`), else the label its tasks carry. Pre-format plans keep old checks.
   const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify) ? PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh) ? 'atomic-1' : null) : null;
-  if (!p.name) out.push('the plan has no name in its title');
+  if (!p.name && !p.barePlanHeading) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
   hasPlaceholder("the plan's name", p.name, out, placeholders);
   ids.forEach(id => hasPlaceholder('the plan\'s Items line', id, out, placeholders));

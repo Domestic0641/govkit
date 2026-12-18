@@ -928,7 +928,7 @@ test('follows: the path, the plan review and its level, research, the delivery c
   for (const risk of R) for (const openness of R) for (const reach of R) {
     const f = follows({risk, openness, reach}), say = `${risk}/${openness}/${reach}`, simple = risk === 'low' && openness === 'low' && reach !== 'high', open = openness !== 'low';
     assert.deepEqual([f.rated, f.path], [true, simple ? 'simple' : 'beyond'], say);
-    assert.deepEqual(f.planReview, simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, say);
+    assert.deepEqual(f.planReview, risk === 'low' && openness === 'low' && reach === 'low' ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, say);
     assert.equal(f.research, ['repository', 'practice', 'alternatives'][Math.min(order[openness], order[risk])], say);
     assert.equal(f.freshDelivery, risk === 'high', say);
     assert.deepEqual(f.holds, {simple, beyond: !simple, open, 'requirement-text': false, 'kit-text': false, 'in-place': false, 'ask-first': !simple && open, 'review-first': !simple && !open}, say);
@@ -941,13 +941,13 @@ test('follows: the path, the plan review and its level, research, the delivery c
 });
 test('follows: the owner\'s Path line makes any ratings simple; a missing or odd rating reads as high; requirement text is passed through', () => {
   const f = follows({risk: 'high', openness: 'high', reach: 'high', path: 'simple'});
-  assert.deepEqual([f.path, f.planReview.due, f.holds.simple, f.holds.beyond, f.freshDelivery, f.research], ['simple', false, true, false, true, 'alternatives']);
+  assert.deepEqual([f.path, f.planReview.due, f.holds.simple, f.holds.beyond, f.freshDelivery, f.research], ['simple', true, true, false, true, 'alternatives']);
   const odd = follows({risk: 'low', openness: 'low', reach: 'tiny'});
   assert.deepEqual([odd.path, odd.planReview.due], ['beyond', true]);
   assert.equal(follows({risk: 'low', openness: 'low'}).path, 'beyond');
   assert.equal(follows({risk: 'low', openness: 'low', reach: 'middle', requirementText: true}).holds['requirement-text'], true);
   const p = follows(parsePlan(rated(RATED + '\nPath: simple: ok').replace('Risk: low', 'Risk: high')));
-  assert.deepEqual([p.path, p.planReview.due, p.freshDelivery], ['simple', false, true], 'a parsed plan is read the same way');
+  assert.deepEqual([p.path, p.planReview.due, p.freshDelivery], ['simple', true, true], 'a parsed plan is read the same way');
 });
 test('follows: the four ways, each with what follows a yes; done in place only when marked, all three low and no requirement text', () => {
   const low = {risk: 'low', openness: 'low', reach: 'low'};
@@ -1895,7 +1895,7 @@ Where: here: parser boundary
   const opts = {items: {'item-a': {capabilities: []}}, gatesConfig: config};
   const problems = source => checkPlan(parsePlan(source), opts);
   const base = problems(text);
-  assert.ok(!base.some(x => /missing or empty|not filled|execution floor|Where is/.test(x)), base.join('\n'));
+  assert.deepEqual(base, []);
   for (const heading of ['Executive summary', 'How each scenario is shown', 'Parts affected']) {
     assert.ok(problems(text.replace(`## ${heading}`, `## Removed ${heading}`)).some(x => x.includes(`"${heading}" is missing`)), heading);
   }
@@ -1903,4 +1903,15 @@ Where: here: parser boundary
   const protectedText = text.replaceAll('src/a.mjs', 'govkit/bin/lib/plan.mjs');
   assert.ok(problems(protectedText).some(x => /execution floor/.test(x)));
   assert.ok(problems(text.replace('Verify: command', 'Verify: observation')).some(x => /execution floor/.test(x)));
+});
+
+test('plan review is skipped only for all-low unprotected ratings', async () => {
+  const {followsOf} = await import('../../govkit/bin/lib/action-core.mjs');
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  for (const reach of ['low', 'middle', 'high']) {
+    const ratings = {risk: 'low', openness: 'low', reach};
+    assert.equal(follows(ratings).planReview.due, reach !== 'low');
+    assert.equal(followsOf(rated(`Risk: low: x\nOpenness: low: x\nReach: ${reach}: x`)).planReview.due, reach !== 'low');
+    assert.equal(follows({...ratings, gateSnapshot: {ratings, files: ['capabilities/a.md']}}, config).planReview.due, true);
+  }
 });

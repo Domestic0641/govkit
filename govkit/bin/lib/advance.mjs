@@ -4,32 +4,35 @@ import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:f
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {CHANGE_PREFIX, HAND, planLedger} from './paths.mjs';
-import {git, inCommand, readAt, commitOf, codeId} from './git-store.mjs';
-import {evaluateGates, formatGateTrailer, parseGateTrailers} from './gates-core.mjs';
+import {git, inCommand, commitOf, codeId} from './git-store.mjs';
+import {evaluateGates, evaluateTaskExecution, formatGateTrailer, parseGateTrailers} from './gates-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
+import {readDefaultConfig} from './config.mjs';
+import {collectGateSnapshot} from './gate-snapshot.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv} from './target-core.mjs';
 import {targetOf, hasBranch} from './target.mjs';
-import {planText, defaultOrHead, baselineOfItems} from './inputs.mjs';
+import {planText, baselineOfItems} from './inputs.mjs';
 import {readLedger} from './ledger-state.mjs';
 import {findingsOf, draftFindings} from './finding.mjs';
-import {defaultName, reviewedPlan, hasApproval, approvalCommit, holdOf, planAtRef, planItems, hasAcceptedCompletion} from './plan-state.mjs';
+import {reviewedPlan, writtenPlan, hasApproval, approvalCommit, verifyApprovalHashes, holdOf, planAtRef, planItems, hasAcceptedCompletion} from './plan-state.mjs';
 import {checkRatingsHeld, route, loopCommand, draftDir} from './action.mjs';
 import {PLAN_APPROVED} from './action-core.mjs';
 import {hand, outFor, activeLoopFor} from './hand.mjs';
-import {pendingQueue, pathIn} from './loop.mjs';
+import {pendingQueue} from './loop.mjs';
 import {accepted} from './complete.mjs';
 import {confirmRows} from './complete-core.mjs';
-import {recordedCheck, projectCoverage} from './deliver.mjs';
+import {recordedCheck, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {readRun} from './verification-run.mjs';
+const WAITING = ['starting', 'running', 'uncertain'];
+import {readStart} from './target.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {hashSections} from './section-hash.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
 const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const REQ_FILE = /^capabilities\/[^/]+\.md$/;
-const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
 const advanceStatePath = (repo, name) => join(repo, HAND, `advance-${name}.json`);
 
 function readAdvanceState(repo, name) {
@@ -93,74 +96,84 @@ function commitWithGateTrailers(repo, t, subject, verdict, digest) {
 
 function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, owner}) {
   const {repo} = ctx;
-  const branch = `${CHANGE_PREFIX}${t.name}`;
-  const tip = commitOf(repo, `refs/heads/${branch}`) || commitOf(repo, 'HEAD');
-  const def = defaultName(repo);
-  const defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
-  const baseTip = (git(repo, ['merge-base', defRef, tip], {soft: true}) ?? '').trim() || defRef;
-  const diffFiles = (git(repo, ['diff', '--name-only', '--no-renames', baseTip, tip, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean);
-  const dirtyFiles = (git(repo, ['status', '--porcelain', '-z', '-uall', '--no-renames'], {soft: true}) ?? '').split('\0').filter(Boolean)
-    .filter(x => !/^\?\? \.govkit\//.test(x)).map(x => x.slice(3)).filter(p => !p.startsWith(`plans/${t.name}/`));
-  const taskList = (plan.tasks ?? []).filter(x => x.n !== null);
-  const taskWriteFiles = [...new Set(taskList.flatMap(tk => assignmentOf(tk, {actions: tk.actions}).write ?? []).filter(Boolean))];
-  const changedFiles = [...new Set([...diffFiles, ...dirtyFiles])];
-  const files = [...new Set([...changedFiles, ...taskWriteFiles])];
-  const numstat = (git(repo, ['diff', '--numstat', '--no-renames', baseTip, tip, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean);
-  const wtNumstat = (git(repo, ['diff', '--numstat', '--no-renames', tip, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean);
-  const sumLines = rows => rows.reduce((s, l) => { const [a, d] = l.split('\t'); return s + (Number(a) || 0) + (Number(d) || 0); }, 0);
-  const diffLines = sumLines(numstat) + sumLines(wtNumstat);
-  const named = taskWriteFiles;
-  const unplanned = named.length ? changedFiles.filter(f => !pathIn(f, named)) : [];
-  const allowedEdits = [...unplanned.map(file => ({file, withinScope: false, excludedEdit: false})), ...(ctx.gateSnapshot?.allowedEdits ?? [])];
+  const projectConfig = readDefaultConfig(repo);
+  const snap = collectGateSnapshot(repo, {name: t.name, plan, ledgerEntries, includeDirty: true, extra: ctx.gateSnapshot});
+  const {tip, defRef, baseTip, taskList, files, diffLines, diffHunks, hasWorker, mixedAuthorship, warmAnchor, usedWarmAnchor, capabilityDeltas, allowedEdits} = snap;
+  const committedText = tip ? planAtRef(repo, tip, t.name) : null;
+  const basePlan = committedText ? parsePlan(committedText) : plan;
+  const baseTaskList = (basePlan.tasks ?? []).filter(x => x.n !== null);
+
   const rev = [...ledgerEntries].reverse().find(e => hv(e, 'kind') === 'delivery-review');
-  const recCheck = rev ? recordedCheck(rev) : null;
+  const revCheck = rev ? recordedCheck(rev) : null;
   const reviewed = reviewedPlan(repo, t);
-  const expected = tip ? projectInputs(repo, {name: t.name, base: reviewed?.commit ?? null, snapshot: codeId(repo, t.name, tip)}) : null;
-  const checkCurrent = Boolean(recCheck && expected && projectCoverage(recCheck, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
+  const written = writtenPlan(repo, t);
+  const checkBase = reviewed?.commit ?? written?.commit ?? baseTip;
+  const held = readStart(draftDir(repo, t, 'open'))?.deliverCheck ?? null;
+  const readiness = tip && checkBase
+    ? reviewReadiness(repo, t, {base: checkBase, held, kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT})
+    : {ready: false, state: 'none'};
+  const recRun = readRun(repo, t.name);
+  const expected = tip ? projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)}) : null;
+  const revCurrent = Boolean(revCheck && expected && projectCoverage(revCheck, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
+  const recCheck = revCurrent ? revCheck : (readiness.ready && readiness.dc) ? readiness.dc : revCheck;
+  const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc);
+  const hasStaleRun = Boolean(!readiness.ready && recRun && !WAITING.includes(recRun.state));
   const projVerdict = recCheck?.verdicts?.project;
-  const projectStatus = !recCheck ? 'missing' : !checkCurrent ? 'stale' : ['passed', 'none declared'].includes(projVerdict) ? 'passed' : (projVerdict || 'failed');
+  const projectStatus = !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : ['passed', 'none declared'].includes(projVerdict) ? 'passed' : (projVerdict || 'failed');
   const taskProofs = taskList.map(tk => ({
     task: tk.n,
-    status: !recCheck ? 'missing' : !checkCurrent ? 'stale' : (recCheck.verdicts?.tasks?.[tk.n] ?? 'missing'),
+    status: !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (recCheck.verdicts?.tasks?.[tk.n] ?? 'missing'),
   }));
+  const hasCurrentDeliveryReview = Boolean(rev && revCheck && checkCurrent && (hv(rev, 'route') === 'passed' || hv(rev, 'outcome') === 'passed'));
+
   const got = planItems(repo, plan.items, defRef);
   const rows = confirmRows(got.items, plan, baselineOfItems(repo, got.items));
   const allTasksPassed = taskProofs.length > 0 && taskProofs.every(tp => tp.status === 'passed');
   const scenarios = rows.map(r => {
     if (r.by === 'owner') return {id: r.key, proofStatus: 'human-only', task: 1};
-    if (r.by !== 'proof' || !recCheck) return {id: r.key, proofStatus: 'missing', task: 1};
+    if (r.by !== 'proof' || !recCheck) return {id: r.key, proofStatus: hasStaleRun ? 'stale' : 'missing', task: 1};
     if (!checkCurrent) return {id: r.key, proofStatus: 'stale', task: 1};
     return {id: r.key, proofStatus: allTasksPassed ? 'passed' : (taskProofs.some(tp => tp.status === 'stale') ? 'stale' : 'failed'), task: 1};
   });
-  const r = plan.ratings ?? {};
+  const r = basePlan.ratings ?? {};
   const ratings = r.present
     ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'}
     : {risk: 'high', openness: 'high', reach: 'high'};
   const isChange = isChangeFormat(text);
   const simple = r.present && r.risk?.rating === 'low' && r.openness?.rating === 'low' && r.reach?.rating !== 'high';
   const sections = [
-    ...(plan.items.length || plan.intent ? ['intent'] : []),
-    ...(simple || Object.keys(plan.meaning ?? {}).length ? ['plan.meaning'] : []),
-    ...(taskList.length ? ['plan.tasks'] : []),
-    ...(simple || plan.delivery || !isChange ? ['delivery'] : []),
+    ...(basePlan.items.length || basePlan.intent ? ['intent'] : []),
+    ...(Object.keys(basePlan.meaning ?? {}).length ? ['plan.meaning'] : []),
+    ...(baseTaskList.length ? ['plan.tasks'] : []),
+    ...(basePlan.delivery || !isChange || Boolean(recCheck) || hasStaleRun ? ['delivery'] : []),
   ];
+  const ap = [...ledgerEntries].reverse().find(e => hv(e, 'kind') === 'approval');
+  const intentBound = !isChange || !ap || !verifyApprovalHashes(ap, text).changed.includes('intent');
   const records = {
     changeArtifact: Boolean(text),
-    planReview: Boolean(simple || reviewed),
-    planApproval: hasApproval(repo, t),
+    planReview: Boolean(reviewed),
+    planApproval: Boolean(hasApproval(repo, t) && intentBound),
     ownerApprovalForProtected: Boolean(owner || ledgerEntries.some(e => hv(e, 'kind') === 'approval' && hv(e, 'authority'))),
     ownerAccepted: Boolean(owner || hasAcceptedCompletion(repo, t, defRef)),
     waiverRequested: Boolean(ctx.gateSnapshot?.records?.waiverRequested),
     limitRaiseRequested: Boolean(ctx.gateSnapshot?.records?.limitRaiseRequested),
   };
   const snapshot = {
+    projectConfig,
     files,
     fileCount: files.length,
     taskCount: taskList.length,
     diffLines,
+    diffHunks,
+    hasWorker,
+    mixedAuthorship,
+    warmAnchor,
+    usedWarmAnchor,
+    mechanicalFlagged: Boolean(recCheck?.flags?.length),
+    staleProof: Boolean(hasStaleRun || (recCheck && !checkCurrent)),
     ratings,
     verify: taskList.length === 1 ? (assignmentOf(taskList[0], {actions: taskList[0].actions}).verify || 'command') : 'command',
-    capabilityDeltas: [...editsRequirements(repo, baseTip, tip), ...(ctx.gateSnapshot?.capabilityDeltas ?? [])],
+    capabilityDeltas,
     sections,
     records,
     history: readTrailerHistory(repo, baseTip, tip),
@@ -174,7 +187,7 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
     simple,
     ...(ctx.gateSnapshot ?? {}),
   };
-  return {snapshot, tip, defRef, baseTip, recCheck};
+  return {snapshot, tip, defRef, baseTip, recCheck, hasCurrentDeliveryReview};
 }
 
 function checkIntentScope(repo, t, text, ledgerEntries) {
@@ -220,7 +233,7 @@ function advanceRun(ctx, opts) {
   if (held?.state === 'held') throw refuse('held', 'stop', `${t.label} is held by the owner (${held.words}); release it with \`govkit hold ${t.name} go --owner "<their words>"\`.`, NOTHING_WRITTEN);
   checkIntentScope(repo, t, text, ledgerEntries);
 
-  const {snapshot} = buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, owner: opts.owner});
+  const {snapshot, hasCurrentDeliveryReview} = buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, owner: opts.owner});
   const verdict = evaluateGates(snapshot, gatesLoaded.config);
   const trace = oneLineGateTrace(verdict, gatesLoaded.digest);
   const intentHash = isChangeFormat(text) ? hashSections(text).intent : null;
@@ -265,10 +278,26 @@ function advanceRun(ctx, opts) {
     return {output: `${trace}\n${r.output}`, verdict, digest: gatesLoaded.digest};
   }
 
-  // Gate 5: execution
+  // Gate 5: execution routed via evaluateTaskExecution
   const pending = pendingQueue(repo, t.name);
   if (pending.length > 0) {
-    const mode = verdict.byGate[5].mode;
+    const nextTask = pending[0];
+    const nextAssign = assignmentOf(nextTask, {actions: nextTask.actions});
+    const nextFiles = nextAssign.write ?? [];
+    const taskExec = evaluateTaskExecution({
+      files: nextFiles.length ? nextFiles : snapshot.files,
+      fileCount: nextFiles.length || snapshot.fileCount,
+      taskCount: pending.length,
+      diffLines: snapshot.diffLines,
+      diffHunks: snapshot.diffHunks,
+      ratings: snapshot.ratings,
+      verify: nextAssign.verify || 'command',
+      capabilityDeltas: snapshot.capabilityDeltas,
+      mixedAuthorship: snapshot.mixedAuthorship,
+      warmAnchor: nextAssign.warmAnchor ? (snapshot.ratings.risk === 'low' ? 'low' : snapshot.ratings.risk) : null,
+      history: snapshot.history,
+    }, gatesLoaded.config);
+    const mode = taskExec.mode;
     if (mode === 'loop') {
       const active = activeLoopFor(repo, {target: t.label});
       if (active) {
@@ -289,26 +318,47 @@ function advanceRun(ctx, opts) {
         return {output: `${trace}\nreused existing execute hand ${existingId}\n`, verdict, digest: gatesLoaded.digest, handId: existingId, reused: true};
       }
       writeAdvanceState(repo, t.name, {plan: t.name, policyDigest: gatesLoaded.digest, intentHash, phase: 'dispatching', gate: 5, action: 'execute', handId: null});
-      const h = hand(ctx, {name: t.name, unit: 'tasks', tasks: String(pending[0].n)});
+      const h = hand(ctx, {name: t.name, unit: 'tasks', tasks: String(nextTask.n)});
       writeAdvanceState(repo, t.name, {plan: t.name, policyDigest: gatesLoaded.digest, intentHash, phase: 'dispatched', gate: 5, action: 'execute', handId: h.id});
-      commitWithGateTrailers(repo, t, `advance: dispatch task ${pending[0].n} (${t.label})`, verdict, gatesLoaded.digest);
+      commitWithGateTrailers(repo, t, `advance: dispatch task ${nextTask.n} (${t.label})`, verdict, gatesLoaded.digest);
       return {output: `${trace}\n${h.output}`, verdict, digest: gatesLoaded.digest, handId: h.id};
     }
-    return {output: `${trace}\nready for in-context execution (task ${pending[0].n})\n`, verdict, digest: gatesLoaded.digest};
+    return {output: `${trace}\nready for in-context execution (task ${nextTask.n})\n`, verdict, digest: gatesLoaded.digest, mode: 'in-context', isolated: taskExec.isolated};
   }
 
-  // Gate 6: delivery verification / review
-  if (verdict.byGate[6].status === 'fail') {
-    const reasons = verdict.byGate[6].reasons;
-    const hardVeto = reasons.some(r => r.startsWith('waiver-veto') || r.startsWith('limit-raise-veto') || r.startsWith('excluded-edit-in-allowed-file') || r.endsWith(':failed') || r.endsWith(':failed-proof'));
-    if (hardVeto) throw refuse('gate-failed', 'stop', `${trace}\nGate 6 (${verdict.byGate[6].name}) failed: ${reasons.join(', ')}.`);
+  // Gate 6: delivery verification / isolated review escalation
+  const g6 = verdict.byGate[6];
+  const g6Reasons = g6.reasons ?? [];
+  const isHardProofFailure = r => r.startsWith('waiver-veto')
+    || r.startsWith('limit-raise-veto')
+    || r.startsWith('policy-digest-mismatch')
+    || r.startsWith('missing-section:')
+    || r.endsWith(':failed')
+    || r.endsWith(':failed-proof')
+    || r.endsWith(':missing')
+    || r.endsWith(':missing-proof')
+    || r.endsWith(':stale')
+    || r.endsWith(':stale-proof');
+  if (g6.status === 'fail' && g6Reasons.some(isHardProofFailure)) {
+    const retryable = g6Reasons.every(r => r.endsWith(':missing') || r.endsWith(':missing-proof') || r.endsWith(':stale') || r.endsWith(':stale-proof') || r.startsWith('missing-section:'));
+    throw refuse('gate-failed', retryable ? 'retry-safe' : 'stop', `${trace}\nGate 6 (${g6.name}) failed: ${g6Reasons.join(', ')}.`);
+  }
+  const escalatesToIsolated = (g6.reviewerMode === 'isolated' || g6Reasons.some(r => r.startsWith('excluded-edit-in-allowed-file'))) && !hasCurrentDeliveryReview;
+  if (escalatesToIsolated) {
     const out = outFor(ctx, {target: t.label, action: 'delivery-review'});
     const existingId = out[0]?.id ?? (validPrior?.action === 'delivery-review' && validPrior?.handId && existsSync(join(repo, HAND, validPrior.handId, 'hand.json')) ? validPrior.handId : null);
     if (existingId) {
       writeAdvanceState(repo, t.name, {plan: t.name, policyDigest: gatesLoaded.digest, intentHash, phase: 'dispatched', gate: 6, action: 'delivery-review', handId: existingId});
-      return {output: `${trace}\nreused existing delivery-review hand ${existingId}\n`, verdict, digest: gatesLoaded.digest, handId: existingId, reused: true};
+      return {output: `${trace}\nreused existing delivery-review hand ${existingId}\n`, verdict, digest: gatesLoaded.digest, handId: existingId, reused: true, escalated: true};
     }
-    throw refuse('gate-failed', 'retry-safe', `${trace}\nGate 6 (${verdict.byGate[6].name}) failed: ${reasons.join(', ')}.`);
+    writeAdvanceState(repo, t.name, {plan: t.name, policyDigest: gatesLoaded.digest, intentHash, phase: 'dispatching', gate: 6, action: 'delivery-review', handId: null});
+    const h = hand(ctx, {name: t.name, unit: 'delivery-review'});
+    writeAdvanceState(repo, t.name, {plan: t.name, policyDigest: gatesLoaded.digest, intentHash, phase: 'dispatched', gate: 6, action: 'delivery-review', handId: h.id});
+    commitWithGateTrailers(repo, t, `advance: dispatch delivery-review (${t.label})`, verdict, gatesLoaded.digest);
+    return {output: `${trace}\n${h.output}`, verdict, digest: gatesLoaded.digest, handId: h.id, escalated: true};
+  }
+  if (g6.reviewerMode === 'same-context' && !hasCurrentDeliveryReview) {
+    throw refuse('gate-failed', 'retry-safe', `${trace}\nGate 6 (${g6.name}) requires delivery-review before completion.`);
   }
 
   // Gate 7: completion (auto-merge or owner-accept)

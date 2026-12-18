@@ -1,7 +1,7 @@
 // Pure (no-I/O) owner-ask composer for intent, plan, reviewed, revised, and completion stops.
 // Enforces the tight above-the-line vs. below-the-line boundary.
 import {tierRank} from './profiles.mjs';
-import {evaluateGates} from './gates-core.mjs';
+import {evaluateGates, isAllLowUnprotected} from './gates-core.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const normLines = list => (list ?? []).map(collapse);
@@ -41,6 +41,8 @@ export function follows(input, gatesConfig) {
   const [risk, openness, reach] = FACTORS.map(rate);
   const gateBlocksSimple = Boolean(gates && (gates.protectedSurface?.protected || gates.byGate?.[3]?.mode === 'isolated' || (gates.byGate?.[7]?.mode === 'owner-accept' && (risk !== 'low' || reach !== 'low'))));
   const simple = !gateBlocksSimple && (said || (risk === 'low' && openness === 'low' && reach !== 'high')), open = openness !== 'low';
+  const snapshot = x.gateSnapshot ?? x;
+  const skipPlanReview = isAllLowUnprotected({...snapshot, ratings: {risk, openness, reach}}, gatesConfig);
   const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)];
   const freshDelivery = risk === 'high' || Boolean(gates && gates.byGate?.[6]?.mode === 'isolated');
   const inPlace = marked && simple && [risk, openness, reach].every(r => r === 'low') && !requirementText, way = inPlace ? 'in-place' : simple ? 'simple' : open ? 'ask-first' : 'review-first';
@@ -50,7 +52,7 @@ export function follows(input, gatesConfig) {
     'ask-first': `After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
     'review-first': `After your yes: the plan is written and a fresh reviewer reviews it; then you are asked once, on the reviewed plan, with what the review found. Nothing is built before that yes; then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
   }[way];
-  return {...(gates ? {gates} : {}), rated: true, path: simple ? 'simple' : 'beyond', way, inPlace, askFirst: simple ? null : open, planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
+  return {...(gates ? {gates} : {}), rated: true, path: simple ? 'simple' : 'beyond', way, inPlace, askFirst: simple ? null : open, planReview: skipPlanReview ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
     holds: {simple, beyond: !simple, open, 'requirement-text': requirementText, 'kit-text': kitText, 'in-place': inPlace, 'ask-first': !simple && open, 'review-first': !simple && !open}};
 }
 export const yesOf = plan => plan?.ratings?.present && follows(plan).path === 'simple' ? SIMPLE_YES : PLAN_YES;

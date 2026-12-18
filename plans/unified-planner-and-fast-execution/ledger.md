@@ -567,3 +567,84 @@ Passed. Adding `govkit/bin/lib/ask-composer.mjs` to `Parts affected` and Task 3 
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 74ce7f668
+summary: Structured warm anchors, gate-aware execution and ultra-light plan validation are in place and pass the focused test.
+task: 3
+outcome: done
+worker: tasks-20261218034401 · openai-codex/gpt-6.1-terra
+
+## Done
+- `govkit/bin/lib/plan.mjs` parses and pins warm boundaries, checks freshness and execution floors, and validates progressive ultra-light plans.
+- `govkit/bin/lib/ask-composer.mjs` and `govkit/bin/lib/action-core.mjs` align plan review and gate-aware dispatch with the shared gate decisions.
+- `tests/govkit/plan.test.mjs` covers anchors, dispatch, review eligibility, minimum sections and execution floors.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 219 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 74ce7f668
+summary: Extracted shared gate-snapshot.mjs collector and wired unified Gate 5/6/7, isolated delivery-review dispatch, and Gate 7 vetoes into advance.mjs, complete.mjs, and advance.test.mjs.
+task: 4
+outcome: done
+worker: tasks-20261218034438 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/gate-snapshot.mjs`: created shared `collectGateSnapshot` collector computing git diff lines, `countDiffHunks`, changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), `usedWarmAnchor`, capability deltas, and `allowedEdits`.
+- `govkit/bin/lib/advance.mjs`: consumed `collectGateSnapshot`, passed loaded `projectConfig` (`readDefaultConfig`) into `evaluateGates`, replaced fabricated `planReview`/inferred `delivery` with committed `# Plan` baseline + actual `deliver-check` evidence (`reviewReadiness`/`readRun`) + unchanged `# Intent` hash Gate 4 binding, routed Gate 5 via `evaluateTaskExecution`, and dispatched isolated `delivery-review` worker idempotently (blocking merge, distinct from hard proof failure) when Gate 6 escalates.
+- `govkit/bin/lib/complete.mjs`: consumed `collectGateSnapshot`, enforced `isAllLowUnprotected` (allowing no-review completion when Gate 6 passes with `reviewerMode === 'none'`) and all independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- `tests/govkit/advance.test.mjs`: added tests for the no-review path end-to-end (missing/failed/stale proof, changed `# Intent`, clean auto-merge), Gate 5 worker dispatch via `evaluateTaskExecution`, idempotent isolated `delivery-review` dispatch blocking merge on oversized/unplanned low-risk edits, and Gate 7 vetoes in `complete.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+
+Observed 10/10 tests passing with 0 failures in `tests/govkit/advance.test.mjs`.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Wire `collectGateSnapshot` in `govkit/bin/lib/deliver.mjs` as a follow-up (excluded from Task 4 `Write:` scope).
+
+## Findings
+none
