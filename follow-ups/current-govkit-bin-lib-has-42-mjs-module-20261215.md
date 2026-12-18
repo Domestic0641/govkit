@@ -30,5 +30,5 @@ none
 - seen-in: govkit-pure-cores
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: dropped
+- note: dropped: Yeah (proceed with dropping the 6 obsolete/superseded follow-ups)

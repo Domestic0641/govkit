@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: atomic-task-slicing
 - project: none
-- status: open
-- note: open: Accept merge
+- status: dropped
+- note: dropped: Yeah (proceed with dropping the 6 obsolete/superseded follow-ups)

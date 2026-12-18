@@ -28,5 +28,5 @@ none
 - summary: git-store.mjs and install.mjs now import each other
 - for: distribution
 - seen-in: projects-stay-current
-- status: open
-- note: open: Yes to all
+- status: dropped
+- note: dropped: Yeah (proceed with dropping the 6 obsolete/superseded follow-ups)

@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: capture-priority-documents
-- status: open
-- note: open: yes
+- status: dropped
+- note: dropped: Yeah (proceed with dropping the 6 obsolete/superseded follow-ups)
