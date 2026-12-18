@@ -315,3 +315,54 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: cbeccd012
+summary: Updated govkit/docs/hand-over.md for detached loop default, live progress log, permission pause marker, and terminal cleanup.
+task: 6
+outcome: done
+worker: tasks-20261218233935 · gemini-helium
+
+## Done
+- Updated `govkit/docs/hand-over.md` (reader: maintainers and operators; point: document the current execution loop host, live status log, permission pause marker, and terminal cleanup behavior):
+  - `### The loop host: detached background process and Paseo terminal`: documented `detached` as the default background process host, Paseo `terminal` launch when `hostKind === 'terminal'`, and `cleanupPriorLoopTerminal` for prior ended terminal output preservation and cleanup before a new run.
+  - `### Loop-owned hand-over identity`: documented `closeLoopTerminal` (`closeWorker`) cleanup for terminal non-filed loop workers.
+  - `### The .govkit/hand/loop-<plan>.json state contract`: documented the `pause` marker (`paused: task <n> · attempt <a> · <why>`) on permission waits and the live progress log tail (`progress:` lines, up to 10 lines from the last 16 KB) in `govkit loop status` and `govkit status`.
+  - `## govkit status`: updated the summary to mention active `paused:` markers and recent `progress:` lines.
+
+## Proof observed
+- Command: rg -n -e "loop status" -e "detached" -e "pause" -e "terminal" govkit/docs/hand-over.md
+- Expected: outputs matching sections for all four topics aligned with the implemented commands and status output in govkit/bin/govkit.mjs and govkit/bin/lib/hand.mjs.
+
+Command exited with code 0. Matching lines in `govkit/docs/hand-over.md` include:
+- 522: `### The loop host: detached background process and Paseo terminal`
+- 524: `By default, the loop starts as a detached background process (\`detached\`),`
+- 530: `- **Detached default.** On start, the loop spawns a detached background`
+- 551: `- **Prior ended terminal cleanup.** Before starting a new run over an earlier,`
+- 572: `terminal state without being filed (for example, on recovery or a failed`
+- 631: `permission answer, the loop sets a \`pause\` marker (\`paused: true\` in the wait`
+- 632: `result) which \`govkit loop status\` and \`govkit status\` display as`
+- 633: `\`paused: task <n> · attempt <a> · <why>\`. Both commands also tail the last`
+- 1149: `loop for a plan, with its state, host, active \`paused:\` marker if any, and`
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

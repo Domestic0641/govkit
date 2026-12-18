@@ -519,18 +519,25 @@ constraints and contracts that shaped the code (`bin/lib/loop.mjs`,
   command during the planner's turn. That would keep the planner's turn open
   while execution runs instead of letting the planner sleep until a boundary.
 
-### The loop host: Paseo terminal and detached fallback
+### The loop host: detached background process and Paseo terminal
 
-On Paseo, the loop runs in a visible workspace terminal titled `loop · <plan>`,
-so the owner can watch or stop it directly.
+By default, the loop starts as a detached background process (`detached`),
+tracked by pid and stopped with `SIGTERM`, and writes live progress to a
+durable log file per run. On Paseo, a host may also run the loop in a visible
+workspace terminal titled `loop · <plan>` (`hostKind = 'terminal'`) so the
+owner can watch or stop it directly.
 
-- **Two-call launch and no exit code.** Paseo creates a terminal and types the
+- **Detached default.** On start, the loop spawns a detached background
+  process (`detached`), writes its started marker when the process enters, and
+  records its pid for liveness checks and `SIGTERM` stop.
+- **Two-call terminal launch and no exit code.** When `hostKind === 'terminal'`
+  and the launcher supports `terminal`, Paseo creates a terminal and types the
   command into it in separate calls (`terminal create`, then
   `terminal send-keys --literal`, then `Enter`). Because the command arrives as
   keystrokes, the terminal yields no exit code, and an unready shell prompt or
   special characters could drop or mis-quote a complex line. The loop therefore
   sends one short, shell-quoted invocation typed literally so paths with spaces,
-  quotes or `$` need no second escaping, and writes a started marker to its
+  quotes or `$` need no second escaping, and writes the started marker to its
   state file as soon as the loop process enters. That marker is the only proof
   that the loop actually started: a terminal whose state stayed at `launching`
   without the marker is recovered as `unknown`, never silently started a second
@@ -541,10 +548,9 @@ so the owner can watch or stop it directly.
 - **Liveness and stop.** A Paseo terminal is listed while alive and absent once
   killed, so liveness is checked from `terminal ls --all` and stopping kills
   the terminal.
-- **Detached fallback.** On a host without the `terminal` operation, or when
-  starting the terminal fails without uncertainty, the loop starts as a
-  detached background process (`detached`), tracked by pid and stopped with
-  `SIGTERM`.
+- **Prior ended terminal cleanup.** Before starting a new run over an earlier,
+  ended terminal record, the kit captures and preserves that terminal's output
+  and closes the prior terminal (`cleanupPriorLoopTerminal`).
 
 ### Loop-owned hand-over identity
 
@@ -562,6 +568,10 @@ A worker dispatched by the loop carries the loop's own identity (`owner:
 - **Ownership guards stay intact for other hands.** The loop's own commands may
   act on a loop-owned hand from wherever the loop runs; outside-session and
   other-session guards remain unchanged for every non-loop hand-over.
+- **Terminal non-filed worker cleanup.** When a loop-owned worker reaches a
+  terminal state without being filed (for example, on recovery or a failed
+  attempt), the loop closes that worker session through `closeLoopTerminal`
+  (`closeWorker`).
 - **Verification in code before filing.** Taking in a loop-owned hand validates
   the return and hands it back to the loop (`awaitingFiling`) without appending
   it to the change's evidence draft. For every worker task the loop checks the
@@ -617,6 +627,12 @@ exclusive pid-bearing lock and replaced atomically.
   status|stop`), route guards, change-end cleanup, and future tools (such as a
   GUI control panel) read this one file. A state file that cannot be read is
   never treated as empty or idle.
+- **Pause marker and live progress log.** When a worker is waiting on a
+  permission answer, the loop sets a `pause` marker (`paused: true` in the wait
+  result) which `govkit loop status` and `govkit status` display as
+  `paused: task <n> · attempt <a> · <why>`. Both commands also tail the last
+  ten non-empty lines (from up to 16 KB) of the run's durable live progress log
+  and print them as `progress:` lines.
 - **Six states.** `launching`, `running`, `waiting`, `finished`, `blocked` and
   `unknown`. Only `finished` and `blocked` are terminal. `launching` is saved
   before invoking the loop host or dispatching a worker so an interrupted start
@@ -1130,8 +1146,9 @@ written on every route, whatever the plan says. A reviewer line that says
 One screen: each capability with its number of live requirements; the
 wanted items, with their state; each open plan, its items, what is next and
 its cost; each worker handed out, its unit and state; and any execution
-loop for a plan, with its state and host. It runs the check
-first, for every change.
+loop for a plan, with its state, host, active `paused:` marker if any, and
+recent `progress:` lines from its live log. It runs the check first, for every
+change.
 
 ## Not carried
 
