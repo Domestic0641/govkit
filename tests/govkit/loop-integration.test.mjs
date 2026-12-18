@@ -129,7 +129,7 @@ Mechanical: ineligible: it needs judgment about the wording
 
 - 2.1 \`new: notes/b.md\`: the planner checks the wording
 Proof: \`test -f notes/b.md\` shows the file is there
-Where: here
+Where: here: check the notes wording
 `;
 const YIELD_PLAN = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
