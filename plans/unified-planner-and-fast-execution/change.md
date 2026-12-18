@@ -58,99 +58,105 @@ Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=hig
 # Plan
 
 ## Executive summary
-- Retires `localized` file/task-count cutoffs and aligns workspace creation, ultra-light `# Plan`, Plan Review skip, Build Approval satisfaction from Intent, and Completion auto-merge on one predicate (`risk = low`, `openness = low`, `reach = low`, unprotected) in `govkit/config/gates.yaml` and `govkit/bin/lib/gates-core.mjs`.
-- Names all eight gates in plain English (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`) and makes `govkit framework gates` generate a visual flow and plain-English decision table (criteria, logic, decision, consequences) directly from live policy and evaluator descriptors.
-- Keeps the initial session as active planner/executor on `change/<name>` in the primary checkout for all-low unprotected changes (with primary-checkout-safe cleanup in `integrate.mjs` and lazy workspace creation on later hand-over), while opening a dedicated worktree/workspace and planner for any `middle`/`high` or protected change.
-- Unifies Gate 5 (`Execution`) into one per-task rule across initial tasks and post-review fixes (`>= 3` pending tasks -> `loop`; `verify != command`, protected surface, or `risk = high` -> `worker`; valid warm-context `Where: here` anchor -> `in-context`) and adds deterministic post-hoc `git diff` hunk/line/file escalation in Gate 6 (`Verification`).
-- Adds one-command `govkit research <name> "<question>" --where "<paths>"` wrapping existing draft/submit/hand machinery, replaces `inline_max_files: 3` / `planning.read_limit: 3` with a bounded read-volume budget, and updates kit-text cards/rules/templates (within existing `govkit/text-limits.txt` byte limits) and docs.
+- Retires `localized` file/task-count cutoffs and aligns workspace creation, ultra-light `# Plan`, Plan Review skip, Build Approval satisfaction from Intent, and Completion auto-merge eligibility on one predicate (`risk = low`, `openness = low`, `reach = low`, known unprotected scope) in `govkit/config/gates.yaml` and `govkit/bin/lib/gates-core.mjs`, while keeping manual confirmation, waivers, text-limit raises, open findings, current proof, and HEAD equality as independent Gate 7 vetoes.
+- Names all eight gates in plain English (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`) and makes `govkit framework gates` generate a visual flow and plain-English decision table directly from live policy and evaluator descriptors.
+- Keeps the initial session as active planner/executor without spawning a second planner session or Paseo workspace for all-low unprotected changes while isolating the Git branch in `.govkit/worktrees/<name>` (and defensively guarding `place-state.mjs` `removePlace` so it never deletes the primary checkout), eliminating primary-checkout data-loss and offline default-branch hazards while still creating a Paseo workspace lazily if a worker or isolated review is later needed.
+- Unifies Gate 5 (`Execution`) into one per-task rule across `advance`, `hand-core`, `loop`, `deliver`, and `action-core` (for initial and reopened repair tasks, invalidating stale warm anchors on reopening), extracts one shared `gate-snapshot.mjs` diff/hunk/evidence collector for `advance`, `deliver`, and `complete`, and wires Gate 6 (`Verification`) post-hoc diff hunk/line/file escalation to actual idempotent isolated reviewer dispatch and merge blocking.
+- Adds one-command `govkit research <name> "<question>" --where "<paths>"` wrapping existing draft/submit/hand machinery, unifies the bounded read-volume budget under one `effectiveReadBudget` source (`gates.yaml` default + optional `govkit.yaml` override) fed into `start planning`, Gate 1, and `framework gates`, and updates kit-text cards/rules/templates (zero limit raises) and docs (including `install-and-update.md`).
 - Leaves out ripping `# Plan` out of `change.md`/`deliver`/`complete`, grouping post-review findings into a single correction task, removing the owner's `direct` override, and unrelated queued items (`general-hand-over`, `scratch-runs-leave-nothing`, `research-completeness`).
 
 ## Decisions
 
-### Single fast-path predicate and protected-surface floor
-- **Choice:** Define one pure helper `isAllLowUnprotected(snapshot, config)` in `govkit/bin/lib/gates-core.mjs` (`risk === 'low' && openness === 'low' && reach === 'low' && !protectedSurface`) and use it for Intent workspace creation (`workspaceDecision`), ultra-light `# Plan`, Plan Review skip (`Gate 3 = none`), Intent-satisfied Build Approval (`Gate 4`), and Completion auto-merge (`Gate 7`), while preserving the full `protected_surfaces.prefixes` list in `govkit/config/gates.yaml` (`govkit/`, `bin/govkit`, `.github/`, `capabilities/`, `AGENTS.md`, `govkit.yaml`, `govkit/config/gates.yaml`, plus `capability_deltas_always_protected: true`).
-- **Why:** Eliminates divergent `simple` / `localized` / `reach !== 'high'` checks across `advance.mjs`, `complete.mjs`, `action.mjs`, and `gates-core.mjs`, and ensures protected policy/spec surfaces cannot be weakened by narrowing the prefix list.
-- **Rejected:** Keeping `localized` (`<= 5` files, `<= 3` tasks) or narrowing `protected_surfaces.prefixes` to three paths; file-count proxies misclassify risk and narrowing prefixes would weaken existing mechanical floors.
+### Isolated Git worktree without a second host workspace for `in-session` changes (revises primary-checkout choice)
+- **Choice:** For all-low unprotected changes (`workspaceDecision === 'in-session'`), create the isolated Git worktree `.govkit/worktrees/<name>` on `change/<name>` while keeping the **initial session** as the active planner/executor with **no second Paseo workspace and no second planner session** (`inSession: true` in `.start.json`, continuation bound to the initial session). Defensively guard `place-state.mjs` `removePlace` so it refuses to `rmSync` or remove the primary checkout (`path === primaryRepo`) under any failure, withdrawal, or dirty-cleanup path. If a worker or isolated review is later required, `hand.mjs` ensures a Paseo workspace lazily for that worktree.
+- **Why:** Eliminates both the primary-checkout recursive-deletion hazard (`place-state.mjs:267–270`) and offline default-branch resolution failure (`git-store.mjs:317–330` rejecting `change/*` in primary checkout without `origin/HEAD`), while still delivering zero cold-start planner/workspace overhead for all-low unprotected work.
+- **Rejected:** Checking out `change/<name>` directly in the primary checkout (which risks unrelated primary-checkout files on rollback/withdrawal and breaks offline default-branch resolution).
 
-### Structured warm-context `Where: here` anchor and unified Gate 5 precedence
-- **Choice:** Extend `plan.mjs` task parsing and assignment fingerprints to validate a structured warm-context declaration on `Where: here: <boundary>` (requiring an explicit known edit spot / bounded transform such as 1–3 localized hunks or one uniform mechanical transform; rejecting bare `Where: here` without a boundary or when any pre-execution mechanical floor fires). Route `advance.mjs`, `action-core.mjs` (`nextUnit`), `loop.mjs` (`executionPolicy`), and `deliver.mjs` (`repairTasks`) through one pure `evaluateTaskExecution` in `gates-core.mjs`: `>= 3` pending tasks -> `loop`; else `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; else valid warm-context `Where: here` -> `in-context`; else `worker`.
-- **Why:** Enforces the exact same rule for initial tasks and post-review fixes without file-count cutoffs or pre-execution diff-line guesses, and prevents manual `hand`/`loop` entrypoints from bypassing safety floors.
-- **Rejected:** Checking `^here\b` separately in `action-core.mjs`/`loop.mjs` while `gates-core.mjs` ignores `Where`, which caused contradictory routing between `advance` and `loop`.
+### Explicit unprotected-Intent proof and monotonic late escalation
+- **Choice:** `workspaceDecision(snapshot, config)` in `gates-core.mjs` fails closed to `dedicated` unless `declaredPaths` is explicitly provided and non-empty, every declared path is outside `protected_surfaces.prefixes` (`govkit/`, `bin/govkit`, `.github/`, `capabilities/`, `AGENTS.md`, `govkit.yaml`, `govkit/config/gates.yaml`), `capabilityDeltas` is empty, and all three ratings are `low`. If a late protected write (even with no capability delta) or rating rise occurs after Intent, the monotonic ratchet flips `isAllLowUnprotected` to `false`: `action.mjs` and `advance.mjs` MUST NOT preserve a raised short plan—full `# Plan`, isolated Plan Review (Gate 3), explicit Build Approval (Gate 4), and a dedicated workspace/planner are required before further execution.
+- **Why:** Prevents unknown scope at intake or mid-flight scope/rating growth from slipping through the fast path without required planning, review, and owner approval.
+- **Rejected:** Treating absent paths at Intent as unprotected or allowing a raised short plan to skip full planning/review.
 
-### Deterministic post-hoc diff hunk metric and Gate 6 escalation
-- **Choice:** Add a pure `countDiffHunks(diffText)` parser in `gates-core.mjs` (counting unified diff `@@` hunks across committed + tracked changes, counting binary/new untracked files conservatively as 1 hunk each) and configure `thresholds.diff_isolation` in `gates.yaml` with `in_context_max_lines: 50`, `in_context_max_hunks: 3`, `in_context_max_files: 2`, `worker_max_lines: 150`, `worker_max_hunks: 12`, `worker_max_files: 5`, `isolate_on_mixed_authorship: true`, `isolate_on_middle_risk: true`, `isolate_on_protected: true`, `isolate_on_non_low_warm_anchor: true`. Consolidate snapshot building so `advance.mjs`, `deliver.mjs`, `deliver-core.mjs` (`freshDecision`), and `complete.mjs` all supply `diffLines`, `diffHunks`, `diffFiles`, `hasWorker`, `mixedAuthorship`, and `usedWarmAnchor`, removing the early `same-context` bypass in `freshDecision`.
-- **Why:** Post-hoc escalation catches edits that grow beyond their declared warm-context boundary or touch unplanned/protected files, without requiring fragile pre-execution diff guesses.
-- **Rejected:** Line-count-only checks or allowing `freshDecision` to short-circuit before running `evaluateGates`.
+### Independent Gate 7 auto-merge vetoes and no-review minimum evidence
+- **Choice:** `isAllLowUnprotected` is necessary but never sufficient for Gate 7 `auto-merge`: manual `owner`-confirmed scenarios, waivers, text-limit raises, open findings, missing/stale/failed proof, or HEAD drift remain independent hard vetoes forcing `owner-accept` (fixing `action.mjs:1113` so simple path never suppresses the acceptance stop). On the Gate 3 `none` (no plan-review) path, ultra-light `# Plan` MUST include approved `# Intent` hash, `## Executive summary`, `## How each scenario is shown`, `## Parts affected`, and `## Tasks` (`Realizes`, `Write`, `Verify: command`, `Actions`, `Proof`, `Where`); committed `# Plan` at opening/approval commit serves as baseline (no fabricated `planReview` or inferred delivery), and `deliver-check` MUST record an actual ledger entry with current task proofs, project check, scenario confirmation, and intent-fit check against `# Intent` hash.
+- **Why:** Preserves `capabilities/completion.md` vetoes and `capabilities/review.md` R1 evidence guarantees on the fast path without fake review records.
+- **Rejected:** Inferring delivery/review from low ratings or letting `simple` bypass manual-scenario/waiver/limit-raise acceptance stops.
 
-### Primary-checkout-safe in-session branch and lazy workspace creation
-- **Choice:** When `workspaceDecision` returns `in-session`, verify the primary checkout is clean and on the default branch (refuse clearly if dirty or on another branch), create and check out `change/<name>` in place, retain `.govkit/drafts/plan-<name>/` with `inSession: true` in `.start.json`, and bind continuation + place token (`bindContinuation`) for the initial session. If an in-session change later hands off a worker or isolated reviewer, `hand.mjs` creates a dedicated workspace lazily (never archiving the user's shared workspace on completion). In `integrate.mjs` `cleanup`, detect when the change branch is checked out in the primary worktree: verify clean tree, switch back to fast-forwarded default branch, and delete `change/<name>` instead of running `git worktree remove --force`.
-- **Why:** Prevents catastrophic `git worktree remove --force` failure or workspace archival on the primary checkout while keeping all-low unprotected changes in one session with provable ownership.
-- **Rejected:** Suppressing workspace creation while still creating a separate worktree, or attempting `git worktree remove` on the primary checkout.
+### Unified Gate 5 admission across `hand-core`, `loop`, `advance`, and reopened-finding warm-anchor invalidation
+- **Choice:** Route `advance.mjs`, `hand-core.mjs` (task admission), `loop.mjs` (serial worker loop per `execution` R7 + `Where: here` yield), `deliver.mjs` (`repairTasks`), and `action-core.mjs` (`nextUnit`) through ONE pure `evaluateTaskExecution(snapshot, config)` in `gates-core.mjs`: `>= 3` pending tasks -> `loop`; else `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; else valid structured warm-context `Where: here: <boundary>` -> `in-context`; else `worker`. An initial-plan `Where: here` anchor is bound to that plan commit and is NOT valid warmth after a finding reopens the task: reopened tasks default to `worker` unless a fresh warm-context boundary is recorded after reading the finding, and `hand-core.mjs` admits any task whose effective Gate 5 decision is `worker`/`loop` even if its original plan line said `Where: here`.
+- **Why:** Prevents `hand-core.mjs:115,225` from rejecting reopened tasks forced to a worker and prevents stale initial-plan anchors from masquerading as current warmth.
+- **Rejected:** Checking `^here\b` separately in `hand-core.mjs`/`loop.mjs` or reusing stale initial-plan warm anchors on reopened findings.
 
-### One-command `govkit research` adapter and bounded read-volume budget
-- **Choice:** Implement `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]` in `govkit/bin/lib/research.mjs` as a thin adapter over `record-cmd.mjs` and `hand.mjs` (reserving `list` and `show` subcommands, registering in `named`, `writes`, `checkIntakeCaller`, and `refuseWhilePlanner` in `govkit.mjs`). It appends a validated question entry to `research.question.md`, submits/validates the draft, and dispatches `hand --unit research --questions <pos>` for that exact position. Replace `thresholds.research.inline_max_files: 3` in `gates.yaml` with `thresholds.research.inline_read_budget` (`max_lines: 400`, `tools: [rg, git log, wc -l, range-read]`, `inline_max_min_risk_openness: low`), and update `config.mjs` to support `planning.read_budget_lines` (default `400`, accepting legacy `planning.read_limit` cleanly).
-- **Why:** Reuses existing hand locks, ownership checks, model ceilings, and draft validation without creating a parallel unguarded launcher, and stops Gate 1 from misusing planned write-file count as a research read count.
-- **Rejected:** Bypassing `record-cmd.mjs`/`hand.mjs` with a separate launcher, or keeping `inline_max_files: 3` as a file-count proxy.
+### Shared `gate-snapshot.mjs` diff/hunk collector and wired Gate 6 isolated dispatch
+- **Choice:** Extract ONE shared collector `new: govkit/bin/lib/gate-snapshot.mjs` (Code Design rules 1, 4, 6) owning git diff lines, deterministic hunk counts (`countDiffHunks` in `gates-core.mjs`), changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), and `usedWarmAnchor`, consumed by `advance.mjs`, `deliver.mjs`, and `complete.mjs` (so those overgrown modules shrink rather than grow). Remove the early `same-context` bypass in `deliver-core.mjs` `freshDecision`. Wire `advance.mjs:300–311` and `action.mjs:809` so when Gate 6 returns `reviewerMode: 'isolated'` without a current isolated review for HEAD, a fresh isolated `delivery-review` worker is dispatched exactly once (idempotent across restarts) and blocks Gate 7 merge until it passes, distinct from hard proof failures.
+- **Why:** Eliminates duplicated diff/snapshot collection across `advance`, `deliver`, and `complete` and ensures Gate 6 escalation actually launches an isolated reviewer and blocks merge rather than only setting a status string.
+- **Rejected:** Duplicating hunk/diff collection across three modules or leaving `advance.mjs` unable to dispatch an escalated isolated reviewer.
 
-### Evaluator-driven `govkit framework gates` and zero-raise kit-text budget
-- **Choice:** Export `describeGates(config)` from `gates-core.mjs` alongside `evaluateGates` so `framework-core.mjs` renders both a compact visual gate flow and a plain-English table (name, criteria & logic from live config, decision, consequences) with zero drift from evaluator logic. Keep all kit-text edits in Task 5 at or below their exact current byte limits in `govkit/text-limits.txt` by tightening wording as sentences are replaced, running `node govkit/bin/text-limits.mjs --lower` for any net reduction.
-- **Why:** Guarantees `govkit framework gates` never disagrees with `evaluateGates` and avoids requiring an owner text-limit raise.
-- **Rejected:** Hardcoding prose descriptions in `framework-core.mjs` or expanding kit-text beyond `govkit/text-limits.txt`.
+### Single effective read-volume budget source and Gate 1 research-plan inputs
+- **Choice:** `govkit/config/gates.yaml` defines default `thresholds.research.inline_read_budget` (`max_lines: 400`, `tools: [rg, git log, wc -l, range-read]`, `inline_max_min_risk_openness: low`), and `govkit.yaml` (`planning.read_budget_lines`, fallback `planning.read_limit`) is an optional project override resolved by ONE helper `effectiveReadBudget(gatesConfig, projectConfig)` in `gates-core.mjs`. `start planning` (`models.mjs`/`models-core.mjs`), Gate 1 (`evaluateGates`), and `govkit framework gates` all read this single resolved value. Gate 1 consumes explicit research-plan inputs `{ readLinesPlanned, unknownSurface, broadSweep, externalSources }` (failing closed to `worker` when scope is unknown, broad, external, cumulative `readLinesPlanned > effectiveMaxLines`, or `min(risk, openness) >= middle`).
+- **Why:** Prevents conflicting 400-line defaults between `gates.yaml` and `config.mjs` and ensures Gate 1 reflects actual research scope rather than planned write-file count.
+- **Rejected:** Independent hardcoded defaults in `gates.yaml` and `config.mjs` or keeping `fileCount <= 3` as a research proxy.
+
+### Surgical edits in large modules (`action.mjs`, `hand.mjs`, `plan.mjs`) and zero-raise kit-text
+- **Choice:** Per Code Design rules 4 & 6, extract `gate-snapshot.mjs` as the new shared boundary while keeping edits to `action.mjs`, `hand.mjs`, and `plan.mjs` strictly surgical (delegating policy decisions to `gates-core.mjs` and `place-state.mjs`), and keep every task bounded to `<= 4` write files and `<= 5` steps so worker packets stay well under the ~60k token threshold. Keep all kit-text edits at or below `govkit/text-limits.txt` with one home per judgment (no duplicated policy/commands).
+- **Why:** Avoids risky broad refactors of `action.mjs`/`hand.mjs`/`plan.mjs` in the same change as gate/session semantics while still keeping worker packets small and clean.
+- **Rejected:** Full module rewrites of `action.mjs`/`hand.mjs` inside this change or bundling 7+ files into large worker packets.
 
 ## Simpler alternatives considered
-- Keeping `localized` alongside `reach = low` and only renaming gates in display text: rejected because the divergent file-count cutoffs and duplicate `simple` checks across `advance`, `complete`, and `action` are the root cause of inconsistent fast-path behavior.
-- Ripping `# Plan` out of `change.md` for all-low changes instead of using an ultra-light `# Plan`: rejected because `# Plan` anchors task proofs, scenario confirmation, and `deliver`/`complete` verification with far lower risk (also excluded by `# Intent`).
-- Adding a standalone `govkit research-ask` command instead of extending `govkit research`: rejected because the approved item specifies `govkit research <name> "<question>" --where "<paths>"` and reserving `list`/`show` keeps parsing unambiguous.
+- Checking out `change/<name>` directly in the primary checkout for `in-session` changes: rejected after Plan Review identified recursive `rmSync` data-loss risk in `place-state.mjs` and offline default-branch failure in `git-store.mjs`; an isolated Git worktree with no second Paseo workspace/planner achieves the same zero-cold-start single-session flow safely.
+- Keeping `localized` alongside `reach = low` and only renaming gates in display text: rejected because divergent file-count cutoffs and duplicate `simple` checks across `advance`, `complete`, and `action` cause inconsistent fast-path behavior.
+- Ripping `# Plan` out of `change.md` for all-low changes instead of using an ultra-light `# Plan`: rejected because `# Plan` anchors task proofs, scenario confirmation, and `deliver`/`complete` verification (also excluded by `# Intent`).
 
 ## Risks and assumptions
-- Assumes: `govkit/text-limits.txt` has 0 bytes of headroom on all affected files and rendered cards, so Tasks 12–14 must tighten existing prose to stay at or under every limit (checked: Research #4 measured every limit at 0 headroom)
-- Assumes: Research #4 stopped at its inventory budget before a full semantic audit of every test file, so Task 16 explicitly verifies the fast suite and all affected slow test files (checked: noted in Research #4)
-- Risk: Checking out `change/<name>` in the primary checkout on `in-session` could collide with dirty files or fail during `integrate.mjs` cleanup → mitigated by clean-tree + default-branch pre-checks before checkout, primary-worktree detection in `cleanup` (switch to default + delete branch instead of `worktree remove`), and dedicated unit + slow tests.
-- Risk: Tightening `Where: here` validation and retiring `localized` breaks existing test fixtures across `tests/govkit/` and `tests/govkit-slow/` → mitigated by Tasks 1–11 updating core tests and Task 16 aligning downstream fixtures and verifying `npm test` + affected slow-lane files.
-- Risk: Changing `gates.yaml` schema invalidates cached policy digests on in-flight changes → mitigated by trusted-revision loading (`loadGatesConfig`) and explicit migration tests in `gates-core.test.mjs`.
+- Assumes: `govkit/text-limits.txt` has 0 bytes of headroom on all affected files and rendered cards, so Tasks 12–15 must tighten existing prose to stay at or under every limit (checked: Research #396 measured every limit at 0 headroom)
+- Assumes: Research #396 stopped at its inventory budget and Research #389 stopped at its budget (disclosed per rule `research`); each task's `Proof:` runs targeted unit and slow-lane integration tests for its own contract so no unverified gap remains (checked: Research #396 and #389)
+- Risk: A failed open, forced withdrawal, or dirty cleanup could trigger `place-state.mjs` `removePlace` on a primary checkout if misrouted → mitigated by keeping `in-session` in `.govkit/worktrees/<name>`, adding an explicit primary-checkout refusal guard in `removePlace`, and testing failed creation, withdrawal, and dirty cleanup in Task 7.
+- Risk: Changing `gates.yaml` schema invalidates cached policy digests on in-flight changes → mitigated by trusted-revision loading (`loadGatesConfig`) and an explicit migration/digest-invalidation test in Task 1.
+- Risk: Tightening `Where: here` validation and retiring `localized` breaks downstream test fixtures → mitigated by updating owning tests in Tasks 1–15 and aligning the 4 remaining fast fixture files in Task 17.
 
 ## How each scenario is shown
 
 | Item | Requirement | Scenario | What the owner will see | Confirmed by |
 |---|---|---|---|---|
-| unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | Low-low-low unprotected change stays in initial session | Intent approval with all-low unprotected ratings stays in the initial session on `change/<name>` without spawning a second planner or separate workspace | proof |
-| unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | Higher-rated or protected change gets its own workspace | Intent approval with any `middle`/`high` rating or protected surface creates a dedicated workspace and starts the planner, workers, and reviewers there | proof |
+| unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | Low-low-low unprotected change stays in initial session | Intent approval with all-low known-unprotected ratings stays in the initial session on `change/<name>` (in isolated git worktree) without spawning a second planner session or separate Paseo workspace | proof |
+| unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | Higher-rated or protected change gets its own workspace | Intent approval with any `middle`/`high` rating, unknown scope, or protected surface creates a dedicated workspace and starts the planner, workers, and reviewers there | proof |
 | unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | Research before the change exists | Phase 1 research before change creation runs in the primary checkout without creating a change workspace | proof |
 | unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | The planner of a change | Dedicated-workspace changes run their planner in the change's named workspace and folder (replaced by higher-rated/all-low split) | proof |
 | unified-planner-and-fast-execution | A change's sessions sit in the change's own workspace | A worker of a change | Workers of a change run in the change's workspace (created lazily if an in-session change later needs one) | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | The owner approves what is wanted and says to go on | All-low unprotected approval continues in the initial session from approved records without spawning a second planner | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | The owner approves and stops | Approving Intent and stopping opens no change worktree and leaves items wanted | proof |
-| unified-planner-and-fast-execution | One session owns a piece of work at a time | An item that is already wanted | Starting a wanted item stays in the active session for all-low unprotected work or opens a dedicated workspace/planner for higher-rated/protected work | proof |
+| unified-planner-and-fast-execution | One session owns a piece of work at a time | An item that is already wanted | Starting a wanted item stays in the active session for all-low known-unprotected work or opens a dedicated workspace/planner for higher-rated/unknown/protected work | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | Explicit hand-over to a fresh planner | `govkit hand <name> --unit planning` transfers ownership to a fresh planner in its workspace and refuses writes from the prior session while alive | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | A host that cannot start a session | When the host cannot start a planner session, the current session carries on as planner | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | The owner approves what is wanted and says to plan now | Replaced by all-low in-session vs higher-rated dedicated workspace scenarios verified in action-intent and hand-packets tests | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | Simple work | Replaced by unified all-low unprotected rule verified in action-intent and hand-packets tests | proof |
-| unified-planner-and-fast-execution | One session owns a piece of work at a time | Work done in place | Subsumed by all-low unprotected in-session flow with clean primary-checkout integration | proof |
+| unified-planner-and-fast-execution | One session owns a piece of work at a time | Work done in place | Subsumed by all-low unprotected in-session flow with clean isolated-worktree integration | proof |
 | unified-planner-and-fast-execution | One session owns a piece of work at a time | The session that handed the change on | Refusal of writes from handing session while handed planner is alive remains enforced and lifts when closed/gone | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Ultra-light in-context planning | All-low unprotected changes use ultra-light `# Plan`, skip Plan Review, and satisfy Build Approval from Intent approval with no second stop | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Full planning and review | Any `middle`/`high` rating or protected surface opens a dedicated workspace, writes a full plan, requires Plan Review, and stops at Build Approval | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Plain-English gate overview generated from framework | `govkit framework gates` prints a visual flow and plain-English table of all 8 named gates, criteria/logic, decisions, and consequences from live policy | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Ultra-light in-context planning | All-low unprotected changes use ultra-light `# Plan` (with minimum evidence sections), skip Plan Review, and satisfy Build Approval from unchanged Intent approval; late protected write or rating rise escalates to full planning, Plan Review, and Build Approval | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Full planning and review | Any `middle`/`high` rating, unknown scope, or protected surface opens a dedicated workspace, writes a full plan, requires Plan Review, and stops at Build Approval | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Plain-English gate overview generated from framework | `govkit framework gates` prints a visual flow and plain-English table of all 8 named gates, criteria/logic (from live policy and effective read budget), decisions, and consequences | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 0 — Intent | Named `Intent` gate checks `# Intent` hash and approval state; covered by unified gate overview and evaluator tests | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 1 — Research | Named `Research` gate uses bounded read-volume budget and `min(risk, openness)` without `inline_max_files` | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 1 — Research | Named `Research` gate uses single `effectiveReadBudget` and research-plan inputs (`readLinesPlanned`, `unknownSurface`, `broadSweep`, `externalSources`, `min(risk, openness)`) | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 2 — Design Stop | Named `Planning` gate validates ultra-light vs full `# Plan`, ratings, and design asks | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 3 — Plan Review | Named `Plan Review` gate skips only for all-low unprotected (`reach = low`, no `localized` cutoff) and requires isolated review otherwise | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 4 — Pre-Build Stop | Named `Build Approval` gate accepts unchanged Intent approval on fast-path and requires owner sign-off otherwise | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 5 — Execution | Named `Execution` gate applies unified per-task mechanical checks + warm-context `Where: here` rule | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 6 — Delivery Review | Named `Verification` gate runs `deliver-check` and escalates on actual diff lines/hunks/files, protected surface, or risk | proof |
-| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 7 — Completion | Named `Completion` gate returns `auto-merge` on all-low unprotected passing delivery and `owner-accept` otherwise | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 5 — Execution | Named `Execution` gate applies unified per-task mechanical checks + fresh warm-context `Where: here` rule across `advance`, `hand-core`, `loop`, and `deliver` | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 6 — Delivery Review | Named `Verification` gate runs `deliver-check`, records evidence even with no reviewer, and dispatches an isolated reviewer exactly once (blocking merge) when diff lines/hunks/files, unplanned/protected files, or risk escalate | proof |
+| unified-planner-and-fast-execution | The ratings decide which steps are done | Gate 7 — Completion | Named `Completion` gate returns `auto-merge` only when all-low unprotected AND all prior gates pass AND no manual `owner` scenario, waiver, text-limit raise, open finding, stale proof, or HEAD drift veto applies; `owner-accept` otherwise | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Mechanical floors cannot be bypassed | Protected prefixes and diff/hunk thresholds force isolated review regardless of low self-ratings | proof |
 | unified-planner-and-fast-execution | The ratings decide which steps are done | Declarative gate config and human inspection | Gate policy lives in `govkit/config/gates.yaml` (fail-closed validation) and `govkit framework gates` renders live policy | proof |
-| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Task runs in-context via warm-context declaration | Task passing mechanical checks (`<3` pending, `verify=command`, unprotected, `risk!=high`) with warm-context `Where: here` runs in-context | proof |
-| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Task mechanically forced to fresh worker or loop | `>=3` pending tasks forces `loop`; non-command verify, protected files, `risk=high`, or non-warm task forces `worker` | proof |
-| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Post-execution diff or risk escalates verification | Actual `git diff` exceeding line/hunk/file thresholds, unplanned/protected file, `risk>=middle`, or non-low warm anchor escalates Verification to isolated reviewer | proof |
-| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | The tasks of a change | Replaced by unified mechanical worker/loop forcing scenario verified in gates-core, plan, and loop tests | proof |
+| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Task runs in-context via warm-context declaration | Task passing mechanical checks (`<3` pending, `verify=command`, unprotected, `risk!=high`) with fresh warm-context `Where: here: <boundary>` runs in-context | proof |
+| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Task mechanically forced to fresh worker or loop | `>=3` pending tasks forces serial `loop`; non-command verify, protected files, `risk=high`, or stale/non-warm anchor forces `worker` and is admitted by `hand-core` | proof |
+| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | Post-execution diff or risk escalates verification | Actual `git diff` exceeding line/hunk/file thresholds, unplanned/protected file, `risk>=middle`, or non-low warm anchor dispatches an isolated fresh reviewer and blocks merge until it passes | proof |
+| unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | The tasks of a change | Replaced by unified mechanical worker/loop forcing scenario verified in gates-core, plan, hand-core, and loop tests | proof |
 | unified-planner-and-fast-execution | Tasks go to a fresh worker unless the work is small | One small piece of work | Replaced by warm-context `Where: here` declaration scenario verified in gates-core, plan, and deliver tests | proof |
 | unified-planner-and-fast-execution | Research is kept in one growing record | A question is asked | `govkit research <name> "<question>" --where "<paths>"` records the question, target paths, and concerns and dispatches a research worker directly | proof |
-| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Quick read-only checks inline | Planning session runs targeted lookups within the bounded read-volume budget without hitting a 3-file cap | proof |
-| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Broad audit or external sources | Broad sweeps, unknown-surface discovery, large reads, or external sources dispatch a research worker via `govkit research` | proof |
-| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Facts are needed | Replaced by broad audit / external sources scenario using bounded read-volume budget | proof |
-| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | The limit | Replaced by bounded read-volume budget (`planning.read_budget_lines` / `inline_read_budget`) without 3-file cap | proof |
-| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Too small to hand on | Replaced by quick read-only checks inline within the read-volume budget | proof |
+| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Quick read-only checks inline | Planning session runs targeted lookups within the single effective read-volume budget without hitting a 3-file cap | proof |
+| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Broad audit or external sources | Broad sweeps, unknown-surface discovery, cumulative reads over budget, or external sources dispatch a research worker via `govkit research` | proof |
+| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Facts are needed | Replaced by broad audit / external sources scenario using single effective read-volume budget | proof |
+| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | The limit | Replaced by single effective read-volume budget (`gates.yaml` default + optional `govkit.yaml` `planning.read_budget_lines` override) | proof |
+| unified-planner-and-fast-execution | A session that plans reads little of the repository itself | Too small to hand on | Replaced by quick read-only checks inline within the effective read-volume budget | proof |
+> Complete criteria: the item texts and the requirements at each recorded base (unified-planner-and-fast-execution at 1c60b9765); only added, changed and removed scenarios are listed above, and the inputs list every criterion.
 
 ## Execution exceptions
 - none
@@ -163,131 +169,138 @@ Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=hig
 - Grouping post-review finding corrections into a single correction task instead of reopening multiple original tasks (filed as follow-up `group-post-review-finding-corrections-in-20261217`).
 - Removing the owner's explicit `direct` change override.
 - External non-plan worker hand-over (`general-hand-over`), scratch-run cleanup (`scratch-runs-leave-nothing`), or research completeness rules (`research-completeness`).
-- Raising any byte limit in `govkit/text-limits.txt` (all kit-text edits will stay at or under existing limits).
+- Raising any byte limit in `govkit/text-limits.txt` (all kit-text edits stay at or under existing limits).
 
 ## Parts affected
 - `govkit/config/gates.yaml`: plain-English gate names, retire `localized`, add `inline_read_budget`, unified Execution checks, and Verification hunk/warm-anchor thresholds · used by: `gates-config.mjs`, `gates-core.mjs`, `framework-core.mjs`
-- `govkit/bin/lib/gates-core.mjs`: own `isAllLowUnprotected`, `workspaceDecision`, `evaluateTaskExecution`, `countDiffHunks`, `evaluateGates`, `describeGates`, `formatGateTrace` · used by: `advance.mjs`, `action.mjs`, `action-core.mjs`, `deliver.mjs`, `deliver-core.mjs`, `complete.mjs`, `loop.mjs`, `framework-core.mjs`, `plan.mjs`
+- `govkit/bin/lib/gates-core.mjs`: own `isAllLowUnprotected`, `workspaceDecision`, `effectiveReadBudget`, `evaluateTaskExecution`, `countDiffHunks`, `evaluateGates`, `describeGates`, `formatGateTrace` · used by: `gate-snapshot.mjs`, `advance.mjs`, `action.mjs`, `action-core.mjs`, `deliver.mjs`, `deliver-core.mjs`, `complete.mjs`, `loop.mjs`, `hand-core.mjs`, `framework-core.mjs`, `plan.mjs`, `models.mjs`
 - `govkit/bin/lib/gates-config.mjs`: validate updated `gates.yaml` schema fail-closed · used by: `advance.mjs`, `complete.mjs`, `deliver.mjs`, `framework.mjs`
+- `new: govkit/bin/lib/gate-snapshot.mjs`: single shared git-diff/hunk/file/authorship/warm-anchor snapshot collector · used by: `advance.mjs`, `deliver.mjs`, `complete.mjs`
 - `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table from `describeGates` · used by: `framework.mjs`
-- `govkit/bin/lib/framework.mjs`: pass live policy/descriptors into `framework-core.mjs` · used by: `govkit.mjs`
-- `govkit/bin/lib/plan.mjs`: parse and validate structured warm-context `Where: here` anchor and ultra-light `# Plan` on all-low unprotected changes · used by: `action.mjs`, `advance.mjs`, `deliver.mjs`, `loop.mjs`, `hand.mjs`
-- `govkit/bin/lib/advance.mjs`: use unified `isAllLowUnprotected`, `evaluateTaskExecution`, shared diff/hunk snapshot, and Intent-to-Build approval binding · used by: `govkit.mjs`
-- `govkit/bin/lib/deliver.mjs`: compute diff hunks and warm-anchor flags in delivery snapshots and route `repairTasks` through unified Gate 5 · used by: `govkit.mjs`, `advance.mjs`
+- `govkit/bin/lib/framework.mjs`: pass live policy, project read-budget override, and descriptors into `framework-core.mjs` · used by: `govkit.mjs`
+- `govkit/bin/lib/plan.mjs`: parse/validate structured warm-context `Where: here: <boundary>`, invalidate stale anchors on reopened findings, and validate ultra-light `# Plan` minimum sections · used by: `action.mjs`, `advance.mjs`, `deliver.mjs`, `loop.mjs`, `hand.mjs`, `hand-core.mjs`
+- `govkit/bin/lib/action-core.mjs`: align `nextUnit` and `followsOf` with `evaluateTaskExecution` and `isAllLowUnprotected` · used by: `action.mjs`
+- `govkit/bin/lib/advance.mjs`: use `gate-snapshot.mjs`, `isAllLowUnprotected`, unchanged Intent-hash approval binding, `evaluateTaskExecution`, and idempotent isolated Verification reviewer dispatch · used by: `govkit.mjs`
+- `govkit/bin/lib/complete.mjs`: use `gate-snapshot.mjs`, `isAllLowUnprotected`, and independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, current proof, HEAD equality) · used by: `govkit.mjs`
+- `govkit/bin/lib/deliver.mjs`: use `gate-snapshot.mjs`, record actual `deliver-check` evidence on no-review path, and route reopened `repairTasks` through `evaluateTaskExecution` · used by: `govkit.mjs`, `advance.mjs`
 - `govkit/bin/lib/deliver-core.mjs`: remove early `same-context` bypass in `freshDecision` before Gate 6 escalation · used by: `deliver.mjs`
-- `govkit/bin/lib/loop.mjs`: consume unified `evaluateTaskExecution` for worker/loop queueing and `Where: here` yield · used by: `govkit.mjs`, `advance.mjs`, `action.mjs`
-- `govkit/bin/lib/complete.mjs`: share unified snapshot/fast-path evaluation with `advance.mjs` · used by: `govkit.mjs`
-- `govkit/bin/lib/action-core.mjs`: align `nextUnit` and `followsOf` with unified Gate 5 and fast-path rules · used by: `action.mjs`
-- `govkit/bin/lib/action.mjs`: use `workspaceDecision` at Intent approval and `open`, support `in-session` branch/draft flow, print bounded read-volume budget, and avoid archiving shared primary workspace · used by: `govkit.mjs`, `advance.mjs`
-- `govkit/bin/lib/place-state.mjs`: support `in-session` primary-checkout branch creation with clean/default-branch guard and continuation binding · used by: `action.mjs`, `hand.mjs`
-- `govkit/bin/lib/target.mjs`: resolve drafts, stage, and checkout safely when `change/<name>` is checked out in the primary worktree · used by: `action.mjs`, `hand.mjs`, `advance.mjs`, `govkit.mjs`
-- `govkit/bin/lib/hand.mjs`: support lazy workspace creation when an `in-session` change later needs a worker/reviewer and expose single-position research hand-over · used by: `govkit.mjs`, `research.mjs`, `action.mjs`, `advance.mjs`
-- `govkit/bin/lib/integrate.mjs`: make `cleanup` primary-checkout-safe (switch back to default branch and delete merged branch instead of `worktree remove --force`) · used by: `complete.mjs`, `govkit.mjs`
-- `govkit/bin/govkit.mjs`: parse `govkit research <name> "<question>" --where "<paths>"` (reserving `list`/`show`), register in `named`/`writes`/`refuseWhilePlanner`, and update help text · used by: `bin/govkit`
+- `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` for serial worker loop queueing and `Where: here` yield · used by: `govkit.mjs`, `advance.mjs`, `action.mjs`
+- `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection with unified `evaluateTaskExecution` admission (admitting reopened tasks forced to worker) · used by: `hand.mjs`
+- `govkit/bin/lib/place-state.mjs`: support `in-session` isolated git worktree (no Paseo workspace) and add defensive primary-checkout refusal guard in `removePlace` · used by: `action.mjs`, `hand.mjs`
+- `govkit/bin/lib/git-store.mjs`: verify offline default-branch resolution stays reliable across approval, restart, merge, and withdrawal · used by: `place-state.mjs`, `integrate.mjs`, `action.mjs`
+- `govkit/bin/lib/integrate.mjs`: verify worktree/branch cleanup preserves unrelated primary-checkout files on merge and withdrawal · used by: `complete.mjs`, `govkit.mjs`
+- `govkit/bin/lib/action.mjs`: use `workspaceDecision` at Intent approval and `open`, enforce monotonic late escalation (never preserving a raised short plan), enforce Gate 7 vetoes at `:1113`, and wire escalated isolated delivery-review dispatch at `:809` · used by: `govkit.mjs`, `advance.mjs`
+- `govkit/bin/lib/hand.mjs`: apply `workspaceDecision` in `handPlannerFor`, create Paseo workspace lazily when an `in-session` change later hands off a worker/reviewer, preserve `--unit planning` write refusal, and avoid archiving shared workspaces · used by: `govkit.mjs`, `research.mjs`, `action.mjs`, `advance.mjs`
+- `govkit/bin/govkit.mjs`: parse `govkit research <name> "<question>" --where "<paths>"` (reserving `list`/`show`), register in `named`/`writes`/`checkIntakeCaller`/`refuseWhilePlanner`, update help text · used by: `bin/govkit`
 - `govkit/bin/lib/research.mjs`: implement append-safe one-command research question creation, submission, and `hand --unit research` dispatch · used by: `govkit.mjs`
-- `govkit/bin/lib/config.mjs`: add `planning.read_budget_lines` (default 400, legacy `read_limit` fallback) · used by: `models.mjs`, `action.mjs`
-- `govkit/bin/lib/models.mjs`: pass bounded read-volume budget to `models-core.mjs` · used by: `action.mjs`
-- `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line instead of 3-file cap · used by: `models.mjs`
-- `govkit/rules/always.md`: update static rules for named gates, single-session ownership on all-low unprotected, and one-command research · used by: `render.mjs`, `AGENTS.md`
+- `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override (accepting legacy `planning.read_limit` fallback) · used by: `models.mjs`, `framework.mjs`, `action.mjs`
+- `govkit/bin/lib/models.mjs`: resolve effective read budget via `effectiveReadBudget` and pass to `models-core.mjs` · used by: `action.mjs`
+- `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line from `effectiveReadBudget` · used by: `models.mjs`
+- `govkit/rules/always.md`: update static rules for named gates and single-session ownership · used by: `render.mjs`, `AGENTS.md`
 - `AGENTS.md`: regenerate managed static block from `govkit/rules/always.md` · used by: all sessions in this repository
-- `govkit/rules/research.md`: replace 3-file cap wording with bounded read-volume budget and `govkit research` dispatch · used by: `planning.md`, `plan-review.md`, `worker.md`
-- `govkit/rules/ratings.md`: align `Where: here` warm-context guidance and named gates · used by: `planning.md`, `plan-review.md`
-- `govkit/cards/planning.md`: update named gates, ultra-light `# Plan`, single-session Intent flow, and `govkit research` · used by: `start planning`
-- `govkit/cards/execute.md`: reference unified Gate 5 Execution rule and warm-context `Where: here` · used by: `start execute`
-- `govkit/cards/plan-review.md`: use plain-English `Plan Review` gate name · used by: `start plan-review`
-- `govkit/cards/delivery-review.md`: use plain-English `Verification` gate name and post-hoc diff escalation · used by: `start delivery-review`
-- `govkit/cards/completion.md`: use plain-English `Completion` gate name · used by: `start completion`
-- `govkit/records/change.md`: document structured warm-context `Where: here: <boundary>` and ultra-light `# Plan` guidance · used by: `record new plan`
-- `govkit/records/items.md`: remove `localized` wording and use `Intent` gate name · used by: `record new item`
-- `govkit/records/research.md`: note one-command `govkit research` dispatch alongside draft template · used by: `record new question`
-- `govkit/text-limits.txt`: lower any shrunk limits via `node govkit/bin/text-limits.mjs --lower` (zero raises) · used by: `text-limits.mjs`, `npm test`
-- `govkit/docs/ratings-policy.md`: update policy rationale for retiring `localized`, aligning on `reach = low`, named gates, and unified Execution/Verification · used by: project maintainers
-- `govkit/docs/action-command.md`: document `govkit research <name> "<question>" --where "<paths>"`, `govkit framework gates` overview, and single-session Intent flow · used by: users and agents
-- `govkit/docs/hand-over.md`: document single-session ownership on all-low unprotected, lazy workspace creation, and one-command research dispatch · used by: users and agents
-- `tests/govkit/gates-core.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/reviewed-approval-form.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`: focused unit and integration proofs for all changed behaviours and downstream fixtures · used by: `npm test` and slow-lane proofs
-- Evidence read: research reports `#389`, `#390`, `#391`, `#392`, `#393` (drafts 1–4) and live `govkit/config/gates.yaml` and `govkit/docs/placement.md`.
+- `govkit/rules/research.md`: single home for bounded read-volume budget vs `govkit research` dispatch judgment · used by: `planning.md`, `plan-review.md`, `worker.md`
+- `govkit/rules/ratings.md`: single home for warm-context `Where: here` judgment criteria · used by: `planning.md`, `plan-review.md`
+- `govkit/cards/planning.md`: reference `govkit research` command in step 4 and ultra-light `# Plan` on all-low unprotected work in step 12 without duplicating rule `research` or command mechanics · used by: `start planning`
+- `govkit/cards/execute.md`: use `Execution` gate name and reference unified initial/repair task execution · used by: `start execute`
+- `govkit/cards/plan-review.md`: use `Plan Review` gate name · used by: `start plan-review`
+- `govkit/cards/delivery-review.md`: use `Verification` gate name · used by: `start delivery-review`
+- `govkit/cards/completion.md`: use `Completion` gate name · used by: `start completion`
+- `govkit/records/change.md`: template field instruction for structured warm-context `Where: here: <spots & transform>` · used by: `record new plan`
+- `govkit/records/items.md`: use `Intent` gate name and remove `localized` · used by: `record new item`
+- `govkit/records/research.md`: note `govkit research` one-command form in template · used by: `record new question`
+- `govkit/text-limits.txt`: lower shrunk limits via `node govkit/bin/text-limits.mjs --lower` (zero raises) · used by: `text-limits.mjs`
+- `govkit/docs/ratings-policy.md`: policy rationale for retiring `localized`, `reach = low` alignment, named gates, and unified Execution/Verification · used by: project maintainers
+- `govkit/docs/action-command.md`: CLI reference for `govkit research` and `govkit framework gates` (linking to `hand-over.md` for session ownership) · used by: users and agents
+- `govkit/docs/hand-over.md`: single-session ownership on all-low unprotected changes and lazy workspace creation (linking to `action-command.md` for `govkit research` CLI) · used by: users and agents
+- `govkit/docs/install-and-update.md`: update `planning.read_budget_lines` config guidance (replacing 3-file / `read_limit: 5`) · used by: users installing/configuring govkit
+- `tests/govkit/gates-core.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`: bounded unit and integration tests for each contract · used by: task proofs
+- Evidence read: research reports `#394`, `#395`, `#396` (stopped at budget), `#397`, `#389` (stopped at budget), plan-review findings entry 2, `govkit/config/gates.yaml`, and `govkit/docs/placement.md`.
 
 ## What changes where
 
 | Part | Where | What changes |
 |---|---|---|
-| Gate policy & evaluator | `govkit/config/gates.yaml`, `gates-core.mjs`, `gates-config.mjs` | Plain-English gate names (`Intent`..`Completion`), retire `localized`, add `isAllLowUnprotected`, `workspaceDecision`, `evaluateTaskExecution`, `countDiffHunks`, `inline_read_budget`, `describeGates` |
-| Gate overview CLI | `framework-core.mjs`, `framework.mjs` | Generate visual gate flow and plain-English criteria/decision/consequences table directly from `describeGates(config)` |
-| Plan, advance, deliver, loop, complete | `plan.mjs`, `advance.mjs`, `deliver.mjs`, `deliver-core.mjs`, `loop.mjs`, `complete.mjs`, `action-core.mjs` | Structured `Where: here: <boundary>` validation, ultra-light `# Plan`, unified Gate 5 across initial and repair tasks, Gate 6 hunk/line/file escalation without early `freshDecision` bypass |
-| Single-session workspace & cleanup | `action.mjs`, `place-state.mjs`, `target.mjs`, `hand.mjs`, `integrate.mjs` | Mechanical Intent workspace decision (`in-session` vs `dedicated`), primary-checkout clean branch flow, lazy workspace on hand-over, primary-checkout-safe cleanup |
-| Research CLI & budget | `govkit.mjs`, `research.mjs`, `config.mjs`, `models.mjs`, `models-core.mjs` | One-command `govkit research <name> "<question>" --where "<paths>"` via draft+submit+hand; replace 3-file cap with `planning.read_budget_lines` |
-| Kit text & docs | `govkit/rules/*`, `govkit/cards/*`, `govkit/records/*`, `AGENTS.md`, `govkit/docs/*` | Plain-English gate names, single-session ownership, unified Execution/Research rules within `text-limits.txt` budgets; updated policy/user docs |
+| Gate policy & evaluator | `gates.yaml`, `gates-core.mjs`, `gates-config.mjs` | Plain-English gate names, retire `localized`, `isAllLowUnprotected`, `workspaceDecision`, `effectiveReadBudget`, `evaluateTaskExecution`, `countDiffHunks`, `describeGates` |
+| Shared diff/evidence snapshot | `new: gate-snapshot.mjs` | Single git-diff/hunk/file/authorship/warm-anchor collector shared by `advance`, `deliver`, and `complete` |
+| Gate overview CLI | `framework-core.mjs`, `framework.mjs` | Visual gate flow + plain-English criteria/decision/consequences table from `describeGates` + `effectiveReadBudget` |
+| Plan, hand-core, advance, deliver, loop, complete | `plan.mjs`, `action-core.mjs`, `advance.mjs`, `complete.mjs`, `deliver.mjs`, `deliver-core.mjs`, `loop.mjs`, `hand-core.mjs` | Structured `Where: here` + reopened anchor invalidation, ultra-light `# Plan` minimum evidence, unified Gate 5 admission/loop, Gate 6 isolated dispatch + Gate 7 independent vetoes |
+| Single-session worktree & guards | `place-state.mjs`, `git-store.mjs`, `integrate.mjs`, `action.mjs`, `hand.mjs` | Isolated git worktree without second Paseo workspace/planner on all-low unprotected, `removePlace` primary-checkout refusal guard, lazy workspace on hand-over, monotonic late escalation |
+| Research CLI & unified read budget | `govkit.mjs`, `research.mjs`, `config.mjs`, `models.mjs`, `models-core.mjs` | One-command `govkit research` via draft+submit+hand; single `effectiveReadBudget` across `gates.yaml`, `config.mjs`, `start planning`, Gate 1, and `framework gates` |
+| Kit text & docs | `govkit/rules/*`, `govkit/cards/*`, `govkit/records/*`, `AGENTS.md`, `govkit/docs/*` | One home per judgment within `text-limits.txt` budgets; 4 docs with one home per user instruction |
 
 ## Kit text proof
 
 | File | Change | Sentence | Place | Why |
 |---|---|---|---|---|
-| `govkit/rules/always.md` | remove | Gates 0–7 in `govkit/config/gates.yaml` govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with `govkit advance <name>`. | always-on | Replaced with plain-English gate names (`Intent`, `Planning`, `Build Approval`, `Completion`) |
-| `govkit/rules/always.md` | add | Named gates (`Intent`..`Completion`) in `gates.yaml` govern stops; advance with `govkit advance <name>`. | always-on | States always-on gate stop rule using plain-English gate names within byte budget |
-| `govkit/rules/always.md` | remove | One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner. | always-on | Superseded by single-session ownership for all-low unprotected changes |
-| `govkit/rules/always.md` | add | One session owns a change: all-low unprotected work stays in the initial session; other work opens a workspace planner, and the handing session writes no more while it lives. | always-on | States always-on ownership rule matching updated `sessions` R8/R9 |
-| `govkit/rules/research.md` | remove | Before handing on, read only sources named by the request or records, within the limit printed at planning. Read within that limit yourself when it is cheaper to do so; answer a question only the planner can judge in a note that says why. | rule | Replaces arbitrary file-count cap wording with bounded read-volume budget |
-| `govkit/rules/research.md` | add | After planning scope, run targeted lookups inline within the read-volume budget (`rg`, `git log`, `wc -l`, line ranges); hand broad sweeps, large reads, or external sources to `govkit research`; put planner-only judgment in a note. | rule | Shared policy across planning and review for bounded read-volume research (R4) |
-| `govkit/rules/ratings.md` | remove | A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line. | rule | Superseded by unified Gate 5 Execution rule and warm-context `Where: here` anchor |
-| `govkit/rules/ratings.md` | add | Keep a task in-context (`Where: here: <boundary>`) only when Execution checks pass (`<3` pending, command proof, unprotected, non-high risk) and the exact edit boundary is warm in context. | rule | Shared judgment criteria across planning and review matching `execution` R1 |
-| `govkit/cards/planning.md` | remove | When Gate 1 requires a research worker, hand each question to a fresh worker (`govkit hand <name> --unit research`); otherwise answer inline. | card step | Replaced with one-command `govkit research` and bounded read-volume rule |
-| `govkit/cards/planning.md` | add | For broad sweeps, large reads, or external sources, run `govkit research <name> "<q>" --where "<paths>"`; keep targeted lookups inline. | card step | Single-action step instruction on planning card matching `research` R2/R4 |
-| `govkit/cards/planning.md` | remove | Gates 2–5 evaluate mechanically from `govkit/config/gates.yaml`, auto-skipping `none`/`skip` gates and dispatching review or execution when due. | card step | Uses numeric-only gate references instead of plain-English names |
-| `govkit/cards/planning.md` | add | `Planning`, `Plan Review`, `Build Approval`, and `Execution` evaluate from `gates.yaml`, skipping review on all-low unprotected work. | card step | Single-action step wording with plain-English gate names |
-| `govkit/cards/execute.md` | remove | Run the loop for worker tasks; do a `Where: here` task here. On re-entry by `delivery corrected`, the planner makes a fix | card step | Did not reflect unified Gate 5 rule for initial and post-review tasks |
-| `govkit/cards/execute.md` | add | Follow `Execution` (`gates.yaml`) for initial and repair tasks: run `loop`/`worker` when forced, or warm `Where: here`. | card step | Single-action execution step aligned with unified Gate 5 rule |
+| `govkit/rules/always.md` | remove | Gates 0–7 in `govkit/config/gates.yaml` govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with `govkit advance <name>`. | always-on | Replaced with plain-English gate names (must hold before any action starts; code cannot tell an agent before its first command) |
+| `govkit/rules/always.md` | add | Named gates (`Intent`..`Completion`) in `gates.yaml` govern stops; advance with `govkit advance <name>`. | always-on | Always-on gate stop rule using plain-English gate names within byte budget |
+| `govkit/rules/always.md` | remove | One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner. | always-on | Superseded by single-session ownership for all-low unprotected changes (`sessions` R8/R9) |
+| `govkit/rules/always.md` | add | One session owns a change: all-low unprotected work stays in the initial session; other work opens a workspace planner, and the handing session writes no more while it lives. | always-on | Always-on ownership rule before any action starts (cannot live in one card or template) |
+| `govkit/rules/research.md` | remove | Before handing on, read only sources named by the request or records, within the limit printed at planning. Read within that limit yourself when it is cheaper to do so; answer a question only the planner can judge in a note that says why. | rule | Replaces arbitrary file-count cap with bounded read-volume judgment (`research` R4) |
+| `govkit/rules/research.md` | add | After planning scope, run targeted lookups inline within the read-volume budget (`rg`, `git log`, `wc -l`, line ranges); hand broad sweeps, unknown surfaces, large reads, or external sources to a research worker; put planner-only judgment in a note. | rule | Single home for shared research-mode judgment across planning and review (not repeated on `planning.md`; code cannot judge whether a lookup is a broad sweep) |
+| `govkit/rules/ratings.md` | remove | A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line. | rule | Superseded by warm-context `Where: here` judgment criteria (`execution` R1; mechanical floors are enforced by code, not repeated here) |
+| `govkit/rules/ratings.md` | add | Keep a task in-context (`Where: here: <boundary>`) only when the exact edit spots and bounded transform (1–3 localized hunks or one uniform transform) are warm in context. | rule | Single home for warm-context judgment across planning and review (code checks mechanical floors; only the planner/reviewer can judge context warmth) |
+| `govkit/cards/planning.md` | remove | When Gate 1 requires a research worker, hand each question to a fresh worker (`govkit hand <name> --unit research`); otherwise answer inline. | card step | Updated to name one-command `govkit research` without repeating `research` rule judgment |
+| `govkit/cards/planning.md` | add | Dispatch due research workers with `govkit research <name> "<q>" --where "<paths>"` (or answer inline per rule `research`). | card step | Single-action command step on planning card (delegates judgment to `research` rule) |
+| `govkit/cards/planning.md` | remove | Gates 2–5 evaluate mechanically from `govkit/config/gates.yaml`, auto-skipping `none`/`skip` gates and dispatching review or execution when due. | card step | Described command mechanics and numeric-only gates; replaced with plain-English names and ultra-light `# Plan` scope |
+| `govkit/cards/planning.md` | add | Write an ultra-light `# Plan` on all-low unprotected work or a full `# Plan` otherwise; `govkit advance` runs `Planning` through `Execution`. | card step | Single-action planning step naming ultra-light vs full `# Plan` (without repeating command mechanics) |
+| `govkit/cards/execute.md` | remove | Run the loop for worker tasks; do a `Where: here` task here. On re-entry by `delivery corrected`, the planner makes a fix | card step | Did not reflect unified `Execution` rule for initial and reopened repair tasks |
+| `govkit/cards/execute.md` | add | Run `Execution` identically for initial and repair tasks: run `loop`/`worker` when forced, or fresh warm `Where: here`. | card step | Single-action execute step matching `execution` R1 |
 | `govkit/cards/plan-review.md` | remove | Check the whole plan at Gate 3 before anything is built: capabilities, items, research, meaning and tasks, read together, before or after owner | card purpose | Uses numeric-only `Gate 3` |
-| `govkit/cards/plan-review.md` | add | Check the whole plan at `Plan Review` (Gate 3) before building: capabilities, items, research, meaning and tasks read together. | card purpose | Uses plain-English gate name within byte budget |
+| `govkit/cards/plan-review.md` | add | Check the whole plan at `Plan Review` (Gate 3) before building: capabilities, items, research, meaning and tasks read together. | card purpose | Plain-English gate name on single card purpose within byte budget |
 | `govkit/cards/delivery-review.md` | remove | Check what was built at Gate 6 against `change.md` and the evidence, task by task. | card purpose | Uses numeric-only `Gate 6` |
-| `govkit/cards/delivery-review.md` | add | Check what was built at `Verification` (Gate 6) against `change.md`, diff limits, and proofs. | card purpose | Uses plain-English gate name and post-hoc diff escalation |
+| `govkit/cards/delivery-review.md` | add | Check what was built at `Verification` (Gate 6) against `change.md` and proof evidence. | card purpose | Plain-English gate name on single card purpose within byte budget (<= original bytes) |
 | `govkit/cards/completion.md` | remove | Complete Gate 7: obtain owner acceptance when `owner-accept` is due, then | card purpose | Uses numeric-only `Gate 7` |
-| `govkit/cards/completion.md` | add | Complete `Completion` (Gate 7): get owner acceptance when due, then | card purpose | Uses plain-English gate name |
+| `govkit/cards/completion.md` | add | Complete `Completion` (Gate 7): get owner acceptance when due, then | card purpose | Plain-English gate name on single card purpose within byte budget |
 | `govkit/records/change.md` | remove | Where: `a worker`, or `here: <reason>`. | template | Free-text reason lacks structured warm-context boundary |
-| `govkit/records/change.md` | add | Where: `a worker`, or `here: <spots & transform>`. | template | Template field instruction for structured warm-context `Where: here` anchor |
+| `govkit/records/change.md` | add | Where: `a worker`, or `here: <spots & transform>`. | template | Template field shape for structured warm-context `Where: here` |
+| `govkit/records/change.md` | remove | Optional. Worker mix, exceptional model/effort, task scope, reason, retry bounds, changed exposure; or `- none`. | template | Compensating cut in template instruction so `change.md` stays <= current byte limit |
+| `govkit/records/change.md` | add | Optional. Worker mix, model/effort exception, scope, reason, retry bounds; or `- none`. | template | Tightened template hint preserving all fields within byte budget |
 | `govkit/records/items.md` | remove | Optional. Owner priority or ordering note for Gate 0. | template | Uses numeric-only `Gate 0` |
-| `govkit/records/items.md` | add | Optional. Owner priority or ordering note for `Intent`. | template | Uses plain-English gate name in template |
+| `govkit/records/items.md` | add | Optional. Owner priority or order note for `Intent`. | template | Plain-English gate name in template within byte budget (<= original bytes) |
 | `govkit/records/research.md` | remove | Repository surfaces, project evidence, and any outside sources needed for this question (rule `research`). Prefer current primary sources. | template | Tightened to include one-command `govkit research` dispatch within byte budget |
-| `govkit/records/research.md` | add | Surfaces, evidence, and outside sources needed (rule `research`), or dispatch directly via `govkit research <name> "<q>" --where "<paths>"`. | template | Template note pointing to one-command research dispatch |
+| `govkit/records/research.md` | add | Surfaces, evidence, and outside sources needed (rule `research`), or run `govkit research <name> "<q>" --where "<paths>"`. | template | Template hint pointing to one-command research dispatch (<= original bytes) |
 
 ## Research relied on
-- `#389`: Confirmed that keeping `# Plan` ultra-light (rather than removing `# Plan`) preserves existing verification/completion proof seams while gate policy and evaluator must be updated together.
-- `#390` (draft report 1): Mapped `localized`, `gates.yaml`, `gates-core.mjs`, `advance.mjs`, `deliver*.mjs`, `complete.mjs`, `loop.mjs`, `plan.mjs`, `framework-core.mjs`, and open follow-ups `unify-the-in-context-vs-fresh-worker-exe-20261217` and `render-a-visual-gate-flow-and-plain-engl-20261217`.
-- `#391` (draft report 2): Mapped `action.mjs`, `place-state.mjs`, `target.mjs`, `hand.mjs`, `integrate.mjs`, `govkit.mjs` ownership/refusal seams, and identified the primary-checkout `git worktree remove --force` cleanup hazard and shared-workspace archival risk.
-- `#392` (draft report 3): Mapped `govkit.mjs` research CLI parsing, `record-cmd.mjs`/`hand.mjs` reuse for one-command dispatch, dual 3-file caps (`gates.yaml` `inline_max_files` + `config.mjs` `planning.read_limit`), and all six taken-up follow-ups.
-- `#393` (draft report 4, stopped at budget): Inventoried current capability requirements, kit-text references, 0-byte headroom across `govkit/text-limits.txt`, and candidate fast/slow test pins.
+- `#394`: Mapped `localized`, `gates.yaml`, `gates-core.mjs`, `advance.mjs`, `deliver*.mjs`, `complete.mjs`, `loop.mjs`, `plan.mjs`, `framework-core.mjs`, and open follow-ups `unify-the-in-context-vs-fresh-worker-exe-20261217` and `render-a-visual-gate-flow-and-plain-engl-20261217`.
+- `#395`: Mapped `action.mjs`, `place-state.mjs`, `target.mjs`, `hand.mjs`, `integrate.mjs`, and `govkit.mjs` ownership/refusal seams.
+- `#396` (stopped at budget — disclosed per rule `research`): Inventoried capability requirements, kit-text references, 0-byte headroom across `govkit/text-limits.txt`, and candidate fast/slow test pins.
+- `#397`: Mapped `govkit.mjs` research CLI parsing, `record-cmd.mjs`/`hand.mjs` reuse for one-command dispatch, dual 3-file caps (`gates.yaml` `inline_max_files` + `config.mjs` `planning.read_limit`), and all six taken-up follow-ups.
+- `#389` (stopped at budget — disclosed per rule `research`): Analyzed gate-based plan omission vs. ultra-light `# Plan`; confirmed keeping `# Plan` avoids inferred delivery/review and preserves verification/completion contracts.
 
 ## Tasks
 
 ### Tests
-- Gate policy schema, plain-English names, retiring `localized`, `isAllLowUnprotected`, `workspaceDecision`, unified Gate 5 `evaluateTaskExecution`, `countDiffHunks`, Gate 6 post-hoc escalation, and `describeGates` · regression in core gate routing or safety floors · pure in-process unit tests in `tests/govkit/gates-core.test.mjs` · Task 1
-- Visual gate flow and plain-English decision table rendered from `describeGates` · regression in `govkit framework gates` output · unit tests in `tests/govkit/framework.test.mjs` · Task 2
-- Structured warm-context `Where: here` validation and ultra-light `# Plan` acceptance · regression in plan validation or task fingerprinting · unit tests in `tests/govkit/plan.test.mjs` · Task 3
-- Fast-path Intent-to-Build approval binding, Gate 5 dispatch, and Gate 6 hunk/warm-anchor escalation in `advance` and `complete` · regression in gate orchestration · unit tests in `tests/govkit/advance.test.mjs` · Task 4
-- Delivery post-hoc diff hunk and warm-anchor escalation without early `freshDecision` bypass · regression in delivery verification · real-repo tests in `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs` (needed for git diff/delivery lifecycle) · Task 5
-- Unified Gate 5 queueing/yield for initial and repair tasks in `loop.mjs` · regression in loop scheduling or repair routing · unit and integration tests in `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs` · Task 6
-- Primary-checkout-safe `in-session` branch creation and `integrate.mjs` cleanup · regression in worktree/primary-checkout safety · unit tests in `tests/govkit/integrate.test.mjs` · Task 7
-- Single Intent-phase workspace decision (`in-session` vs `dedicated`) and end-to-end in-session merge · regression in session ownership or completion · real-repo tests in `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs` · Task 8
-- Lazy workspace creation, explicit `--unit planning` write refusal, and non-archival of shared primary workspace · regression in hand-over/workspace isolation · real-repo tests in `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs` · Task 9
-- One-command `govkit research <name> "<question>" --where "<paths>"` dispatch, `list`/`show` collision safety, and ownership guards · regression in research CLI · unit tests in `tests/govkit/research.test.mjs` · Task 10
-- Bounded read-volume budget (`planning.read_budget_lines`) and legacy `read_limit` compatibility · regression in config/start output · unit tests in `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs` · Task 11
-- Rendered kit-text cards, static block regeneration, and exact `govkit/text-limits.txt` compliance (zero raises) · regression in card rendering or byte budgets · `node govkit/bin/text-limits.mjs` and `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs` · Tasks 12–14
-- Downstream test fixture alignment across fast and slow test suites · broken fixtures from tightened `Where: here`, retired `localized`, or renamed gates · `npm test` plus affected slow-lane files · Task 16
+- Gate policy schema, policy migration/digest invalidation, plain-English names, retiring `localized`, `isAllLowUnprotected`, `workspaceDecision` (unknown scope fails closed), `effectiveReadBudget`, Gate 1 research-plan inputs, `evaluateTaskExecution`, `countDiffHunks`, Gate 6 escalation, and `describeGates` · regression in core gate routing or safety floors · pure in-process unit tests in `tests/govkit/gates-core.test.mjs` · Task 1
+- Visual gate flow and plain-English decision table rendered from `describeGates` + `effectiveReadBudget` · regression in `govkit framework gates` output · unit tests in `tests/govkit/framework.test.mjs` · Task 2
+- Structured warm-context `Where: here` validation, stale anchor invalidation on reopened findings, and ultra-light `# Plan` minimum sections · regression in plan validation or fingerprinting · unit tests in `tests/govkit/plan.test.mjs` · Task 3
+- Shared `gate-snapshot.mjs` diff/hunk/warm-anchor collection, no-review path end-to-end evidence (missing/stale/failed proof, changed Intent), idempotent isolated Verification dispatch + merge blocking, and Gate 7 independent vetoes · regression in gate orchestration or verification · unit and real-repo tests in `tests/govkit/advance.test.mjs` · Task 4
+- Delivery post-hoc diff hunk and warm-anchor escalation without early `freshDecision` bypass, and actual `deliver-check` evidence on no-review path · regression in delivery verification · real-repo tests in `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs` (needed for git diff/delivery lifecycle) · Task 5
+- Unified Gate 5 admission in `hand-core.mjs` and serial loop queueing/yield in `loop.mjs` (including reopened `here` -> `worker`, `worker` -> `here` with fresh anchor, 3 pending dropping to 2, stale/bare anchors) · regression in worker admission or loop scheduling · unit and integration tests in `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs` · Task 6
+- Defensive `removePlace` primary-checkout refusal guard (failed creation/open, forced withdrawal, dirty cleanup preserving unrelated files) and offline repo without `origin/HEAD` through approval, restart, merge, and withdrawal · regression in worktree/primary-checkout safety or offline default-branch resolution · unit + real-repo tests in `tests/govkit/integrate.test.mjs`, `tests/govkit/git-store.test.mjs` · Task 7
+- Single Intent-phase workspace decision (`in-session` isolated worktree with no second Paseo workspace/planner vs `dedicated`), late protected-write/rating-rise escalation forcing full planning/review/approval, and negative Gate 7 auto-merge veto tests even when all ratings are low · regression in session ownership, late escalation, or auto-merge vetoes · real-repo tests in `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs` · Task 8
+- Lazy Paseo workspace creation on later hand-over, explicit `--unit planning` write refusal, and non-archival of shared workspaces · regression in hand-over/workspace isolation · real-repo tests in `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs` · Task 9
+- One-command `govkit research <name> "<question>" --where "<paths>"` dispatch, `list`/`show` collision safety, ownership guards, and launch-failure recovery · regression in research CLI · unit tests in `tests/govkit/research.test.mjs` · Task 10
+- Single `effectiveReadBudget` agreement across `config.mjs` override, `start planning`, Gate 1 evaluator, and `framework gates` (non-default override, cumulative reads crossing budget, small unknown-surface search) · regression in read-budget consistency · unit tests in `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs` · Task 11
+- Rendered kit-text cards, static block regeneration, and exact `govkit/text-limits.txt` compliance (zero raises, contract assertions without brittle cross-module prose pins) · regression in card rendering or byte budgets · `node govkit/bin/text-limits.mjs` and `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs` · Tasks 12–15
+- Remaining fast test fixture alignment for structured `Where: here` and retired `localized` · broken fixtures in `check-route`, `loop-cli`, `complete-times`, `delivery-results` · `node --test` on those 4 fast files · Task 17
 
 ### Documentation
-- `govkit/docs/ratings-policy.md` · project maintainers · policy/context · explain retiring `localized`, aligning fast-path gates on `reach = low`, plain-English gate names, and unified Execution/Verification escalation · Task 15
-- `govkit/docs/action-command.md` · users and agents · user doc · document `govkit research <name> "<question>" --where "<paths>"`, plain-English `govkit framework gates` overview, and single-session Intent flow · Task 15
-- `govkit/docs/hand-over.md` · users and agents · user doc · document single-session ownership on all-low unprotected changes, lazy workspace creation, and one-command research dispatch · Task 15
+- `govkit/docs/ratings-policy.md` · project maintainers · policy/context · explain retiring `localized`, aligning fast-path gates on `reach = low`, plain-English gate names, and unified Execution/Verification escalation · Task 16
+- `govkit/docs/action-command.md` · users and agents · user doc · document `govkit research <name> "<question>" --where "<paths>"` and plain-English `govkit framework gates` overview (link to `hand-over.md` for session/workspace ownership) · Task 16
+- `govkit/docs/hand-over.md` · users and agents · user doc · document single-session ownership on all-low unprotected changes (isolated worktree, no second Paseo workspace/planner) and lazy workspace creation (link to `action-command.md` for `govkit research` CLI) · Task 16
+- `govkit/docs/install-and-update.md` · users configuring govkit · user doc · update `planning.read_budget_lines` config guidance (replacing 3-file / `read_limit: 5`) · Task 16
 
 ### 1. Update `gates.yaml` policy schema and pure `gates-core.mjs` / `gates-config.mjs` evaluator
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; A session that plans reads little of the repository itself
 Write: `govkit/config/gates.yaml`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gates-config.mjs`, `tests/govkit/gates-core.test.mjs`
-Read: `govkit/bin/lib/advance.mjs`
+Read: none
 Verify: command
 Actions: none
-- 1.1 `govkit/config/gates.yaml`: rename Gates 0–7 with plain-English names (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`), remove `thresholds.localized`, replace `thresholds.research.inline_max_files` with `inline_read_budget` (`max_lines: 400`, `tools`, `inline_max_min_risk_openness: low`), update `thresholds.execution` (removing file-count cutoffs, keeping `loop_min_tasks: 3`, `in_context_verify: command`, `in_context_require_unprotected: true`), and add `in_context_max_hunks: 3`, `worker_max_hunks: 12`, `isolate_on_middle_risk: true`, `isolate_on_non_low_warm_anchor: true` under `thresholds.diff_isolation` while keeping all `protected_surfaces.prefixes`.
-- 1.2 `govkit/bin/lib/gates-core.mjs`: remove `localized` from parser, ratchet, evaluator, and trace; export `isAllLowUnprotected`, `workspaceDecision`, `evaluateTaskExecution`, `countDiffHunks`, and `describeGates(config)`; align Gate 3 skip, Gate 4 Intent-approval satisfaction, and Gate 7 auto-merge on `isAllLowUnprotected`; evaluate Gate 1 from `inline_read_budget` + `min(risk, openness)` and broad-sweep flag; evaluate Gate 5 per-task mechanically + warm-context anchor; evaluate Gate 6 with lines/hunks/files, unplanned/protected, `risk >= middle`, and non-low warm anchor.
-- 1.3 `govkit/bin/lib/gates-config.mjs`: validate the updated `gates.yaml` schema fail-closed.
-- 1.4 `tests/govkit/gates-core.test.mjs`: verify red first, then test retired `localized`, `isAllLowUnprotected`, `workspaceDecision`, `evaluateTaskExecution`, `countDiffHunks`, Gate 6 escalation, and Gate 1 read-volume budget.
+- 1.1 `govkit/config/gates.yaml`: rename Gates 0–7 (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`), remove `thresholds.localized`, replace `inline_max_files` with `inline_read_budget` (`max_lines: 400`, `tools`, `inline_max_min_risk_openness: low`), update `thresholds.execution` (`loop_min_tasks: 3`, `in_context_verify: command`, `in_context_require_unprotected: true`), and add `in_context_max_hunks: 3`, `worker_max_hunks: 12`, `isolate_on_middle_risk: true`, `isolate_on_non_low_warm_anchor: true` under `thresholds.diff_isolation` keeping all `protected_surfaces.prefixes`.
+- 1.2 `govkit/bin/lib/gates-core.mjs`: remove `localized`; export `isAllLowUnprotected`, `workspaceDecision` (fail-closed on unknown/empty paths, protected surface, capability deltas, or rating > low), `effectiveReadBudget(gatesConfig, projectConfig)`, `evaluateTaskExecution`, `countDiffHunks`, and `describeGates(config, projectConfig)`; evaluate Gate 1 from `effectiveReadBudget` + `{ readLinesPlanned, unknownSurface, broadSweep, externalSources }`; enforce independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- 1.3 `govkit/bin/lib/gates-config.mjs`: validate updated `gates.yaml` schema fail-closed.
+- 1.4 `tests/govkit/gates-core.test.mjs`: verify red first, then test schema validation, policy migration/digest invalidation, retired `localized`, `isAllLowUnprotected`, `workspaceDecision` (unknown scope), `effectiveReadBudget` override, Gate 1 research-plan inputs, `evaluateTaskExecution`, `countDiffHunks`, Gate 6 escalation, and Gate 7 vetoes.
 Proof: `node --test tests/govkit/gates-core.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: owns core gate policy schema, pure evaluator, hunk parser, and descriptors
@@ -298,201 +311,208 @@ Write: `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/framework.mjs`, `tes
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/framework-core.mjs`: render a visual gate flow and plain-English decision table (gate name, criteria & logic from live config, decision, consequences) directly from `describeGates(config)`.
-- 2.2 `govkit/bin/lib/framework.mjs`: pass trusted config and descriptors into `framework-core.mjs`.
-- 2.3 `tests/govkit/framework.test.mjs`: verify red first, then test visual gate flow and plain-English gate overview output from `govkit framework gates`.
+- 2.1 `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table (name, criteria & logic from live config + `effectiveReadBudget`, decision, consequences) directly from `describeGates`.
+- 2.2 `govkit/bin/lib/framework.mjs`: load project config override and pass live policy + descriptors into `framework-core.mjs`.
+- 2.3 `tests/govkit/framework.test.mjs`: verify red first, then test visual gate flow, plain-English overview, and non-default read-budget agreement in `govkit framework gates`.
 Proof: `node --test tests/govkit/framework.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 3. Add structured warm-context `Where: here` and ultra-light `# Plan` validation in `plan.mjs` and `action-core.mjs`
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small
 Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `tests/govkit/plan.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
+Read: `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/lib/plan.mjs`: parse and validate structured warm-context `Where: here: <boundary>` (including it in `assignmentOf` and task fingerprints), allow valid `Where: here` on fast-path tasks when mechanical checks pass, and accept ultra-light `# Plan` (brief meaning + task/proof) when `isAllLowUnprotected` holds.
+- 3.1 `govkit/bin/lib/plan.mjs`: parse/validate structured warm-context `Where: here: <boundary>` (in `assignmentOf` and task fingerprints), reject bare/stale anchors on reopened findings, allow valid `Where: here` when Gate 5 checks pass, and validate ultra-light `# Plan` minimum sections (`# Intent` hash, `Executive summary`, `How each scenario is shown`, `Parts affected`, `Tasks`) on all-low unprotected changes.
 - 3.2 `govkit/bin/lib/action-core.mjs`: align `nextUnit` and `followsOf` with `evaluateTaskExecution` and `isAllLowUnprotected`.
-- 3.3 `tests/govkit/plan.test.mjs`: test structured warm-context `Where: here` validation, ultra-light `# Plan` acceptance, and rejection of mechanical floor violations.
+- 3.3 `tests/govkit/plan.test.mjs`: test structured warm-context `Where: here`, stale/bare anchor rejection, ultra-light `# Plan` minimum sections, and mechanical floor rejection.
 Proof: `node --test tests/govkit/plan.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 4. Wire unified Gate 5/6, diff hunks, and Intent-to-Build binding into `advance.mjs` and `complete.mjs`
+### 4. Extract `gate-snapshot.mjs` and wire unified Gate 5/6/7 and isolated Verification dispatch into `advance.mjs` and `complete.mjs`
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/complete.mjs`, `tests/govkit/advance.test.mjs`
+Write: `new: govkit/bin/lib/gate-snapshot.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/complete.mjs`, `tests/govkit/advance.test.mjs`
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`
 Verify: command
 Actions: none
-- 4.1 `govkit/bin/lib/advance.mjs`: replace divergent `simple` / fabricated `planReview` logic with `isAllLowUnprotected` and unchanged Intent-hash approval binding for Gate 4; compute `diffHunks`, `hasWorker`, `mixedAuthorship`, and `usedWarmAnchor` in the shared snapshot; route Gate 5 through `evaluateTaskExecution`.
-- 4.2 `govkit/bin/lib/complete.mjs`: align `evaluateCompletionGates` with the shared `isAllLowUnprotected` and diff/hunk snapshot logic.
-- 4.3 `tests/govkit/advance.test.mjs`: test ultra-light fast-path Intent-to-Build approval binding, Gate 5 dispatch, and Gate 6 hunk/warm-anchor escalation.
+- 4.1 `new: govkit/bin/lib/gate-snapshot.mjs`: extract single shared collector computing git diff lines, `countDiffHunks`, changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), and `usedWarmAnchor` for `advance`, `deliver`, and `complete`.
+- 4.2 `govkit/bin/lib/advance.mjs`: consume `gate-snapshot.mjs`, replace fabricated `planReview`/inferred delivery with committed `# Plan` baseline + actual `deliver-check` evidence + unchanged Intent-hash Gate 4 binding, route Gate 5 via `evaluateTaskExecution`, and dispatch an isolated `delivery-review` worker exactly once (idempotent on restart, blocking merge, distinct from hard proof failure) when Gate 6 escalates.
+- 4.3 `govkit/bin/lib/complete.mjs`: consume `gate-snapshot.mjs` and enforce `isAllLowUnprotected` plus all independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- 4.4 `tests/govkit/advance.test.mjs`: test no-review path end-to-end (missing/stale/failed proof, changed Intent), Gate 5 dispatch, idempotent isolated Verification dispatch blocking merge on oversized/unplanned low-risk edit, and Gate 7 vetoes.
 Proof: `node --test tests/govkit/advance.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: aligns gate snapshots and approval binding across advance and completion
+Profile: strong-executor: extracts shared gate-snapshot boundary and wires approval, isolated dispatch, and completion vetoes
 
-### 5. Wire post-hoc diff hunk escalation and repair-task Gate 5 into `deliver.mjs` and `deliver-core.mjs`
+### 5. Wire `gate-snapshot.mjs`, post-hoc hunk escalation, and repair-task Gate 5 into `deliver.mjs` and `deliver-core.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
 Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/advance.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gate-snapshot.mjs`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/deliver.mjs`: compute `diffHunks` and `usedWarmAnchor` in delivery snapshots and route `repairTasks` through `evaluateTaskExecution`.
-- 5.2 `govkit/bin/lib/deliver-core.mjs`: remove the early `same-context` return in `freshDecision` so post-hoc Gate 6 escalation always runs.
-- 5.3 `tests/govkit-slow/deliver.test.mjs`: test post-hoc diff hunk and warm-anchor escalation in `deliverCheck`.
-- 5.4 `tests/govkit-slow/delivery-gates.test.mjs`: test Gate 6 escalation and `freshDecision` without early bypass.
+- 5.1 `govkit/bin/lib/deliver.mjs`: consume `gate-snapshot.mjs`, record actual `deliver-check` evidence even when Gate 6 has no reviewer, and route reopened `repairTasks` through `evaluateTaskExecution` (invalidating stale initial-plan warm anchors).
+- 5.2 `govkit/bin/lib/deliver-core.mjs`: remove early `same-context` return in `freshDecision` so post-hoc Gate 6 escalation always runs.
+- 5.3 `tests/govkit-slow/deliver.test.mjs`: test post-hoc diff hunk and warm-anchor escalation and no-review `deliver-check` evidence recording.
+- 5.4 `tests/govkit-slow/delivery-gates.test.mjs`: test Gate 6 escalation without `freshDecision` bypass and missing/stale proof refusal.
 Proof: `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 6. Wire unified Gate 5 queueing and yield into `loop.mjs`
+### 6. Unify Gate 5 admission in `hand-core.mjs` and serial loop queueing/yield in `loop.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`
+Write: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
-- 6.1 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` for worker/loop queueing and `Where: here` yield instead of raw `^here\b` regex checks.
-- 6.2 `tests/govkit/loop.test.mjs`: test unified Gate 5 queueing/yield for initial and repair tasks.
-- 6.3 `tests/govkit/loop-integration.test.mjs`: update loop integration fixture for structured `Where: here: <boundary>`.
-- 6.4 `tests/govkit-slow/hand-rereview.test.mjs`: verify repair task routing uses unified Gate 5.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit-slow/hand-rereview.test.mjs` passes with 0 failures.
+- 6.1 `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection at lines 115/225 with unified `evaluateTaskExecution` admission so reopened tasks forced to `worker` are admitted while valid warm `here` tasks yield.
+- 6.2 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` for serial worker loop queueing (preserving `execution` R7) and `Where: here` yield across initial and repair tasks.
+- 6.3 `tests/govkit/loop.test.mjs`: test both directions (`here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor), 3 pending dropping to 2, stale/bare anchors, and manual `hand` admission.
+- 6.4 `tests/govkit/loop-integration.test.mjs`: update loop integration fixture for structured `Where: here: <boundary>`.
+Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 7. Implement primary-checkout-safe `in-session` place state, target resolution, and integration cleanup
+### 7. Implement isolated-worktree `in-session` place state, `removePlace` primary-checkout guard, and offline-repo tests
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
-Write: `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/target.mjs`, `govkit/bin/lib/integrate.mjs`, `tests/govkit/integrate.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/session.mjs`
+Write: `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/git-store.test.mjs`
+Read: `govkit/bin/lib/integrate.mjs`
 Verify: command
 Actions: none
-- 7.1 `govkit/bin/lib/place-state.mjs`: add `makeInSessionPlace` that verifies clean primary checkout on default branch, creates and checks out `change/<name>` in place, updates `.govkit/drafts/plan-<name>/.start.json` (`stage: 'meaning'`, `inSession: true`) without copying/deleting the same directory, and binds place token + continuation (`bindContinuation`).
-- 7.2 `govkit/bin/lib/target.mjs`: ensure `stageOf`, `changeFolder`, `planCheckout`, and `draftDir` handle `change/<name>` checked out in the primary worktree cleanly.
-- 7.3 `govkit/bin/lib/integrate.mjs`: make `cleanup` detect primary-checkout `change/<name>` and safely switch back to fast-forwarded default branch + delete the merged change branch (never running `git worktree remove --force` on the primary checkout, and keeping + reporting if dirty).
-- 7.4 `tests/govkit/integrate.test.mjs`: test primary-checkout-safe cleanup (clean switch back to default + branch delete; dirty tree refusal without data loss).
-Proof: `node --test tests/govkit/integrate.test.mjs` passes with 0 failures.
+- 7.1 `govkit/bin/lib/place-state.mjs`: add `inSession` option to `makePlace` creating `.govkit/worktrees/<name>` without calling `ensureWorkspace` (setting `inSession: true` in `.start.json` and binding continuation), and guard `removePlace` so it refuses to `rmSync` or remove the primary checkout (`path === primaryRepo`) under any failure, withdrawal, or dirty-cleanup path.
+- 7.2 `govkit/bin/lib/git-store.mjs`: ensure default-branch resolution works reliably in offline repos (no `origin/HEAD`) across approval, restart, merge, and withdrawal.
+- 7.3 `tests/govkit/integrate.test.mjs`: test `removePlace` primary-checkout refusal, failed open/withdrawal/dirty cleanup preserving unrelated primary-checkout files, and clean worktree merge.
+- 7.4 `tests/govkit/git-store.test.mjs`: test offline repo (no `origin/HEAD`) default-branch resolution across approval, restart, merge, and withdrawal.
+Proof: `node --test tests/govkit/integrate.test.mjs tests/govkit/git-store.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: handles git worktree/primary-checkout safety and branch cleanup
+Profile: strong-executor: guards destructive removePlace boundary and verifies offline git-store safety
 
-### 8. Wire single Intent-phase workspace decision into `action.mjs` and verify Intent/open/merge flows
-Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
+### 8. Wire Intent workspace decision, monotonic late escalation, and Gate 7 vetoes into `action.mjs`
+Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; The ratings decide which steps are done
 Write: `govkit/bin/lib/action.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/integrate.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`
 Verify: command
 Actions: none
-- 8.1 `govkit/bin/lib/action.mjs`: call `workspaceDecision` at `intent approved and planning` and `open` so all-low unprotected changes use `makeInSessionPlace` (no second planner or workspace), while `middle`/`high` or protected changes use dedicated `makePlace` + `startPlanner`; ensure terminal cleanup never archives a shared primary workspace.
-- 8.2 `tests/govkit-slow/action-intent.test.mjs`: test all-low unprotected staying in initial session vs `middle`/`high`/protected opening dedicated workspace.
-- 8.3 `tests/govkit-slow/open.test.mjs`: test opening a wanted item with all-low unprotected vs higher-rated/protected ratings.
-- 8.4 `tests/govkit-slow/complete-merge.test.mjs`: test end-to-end completion/merge for an all-low unprotected in-session change.
+- 8.1 `govkit/bin/lib/action.mjs`: call `workspaceDecision` at `intent approved and planning` and `open` (isolated worktree + no Paseo workspace/second planner on all-low known-unprotected; dedicated workspace + planner on unknown/protected/`middle`/`high`), enforce monotonic late escalation (never preserving a raised short plan on late protected path or rating rise), enforce independent Gate 7 vetoes at `:1113`, and wire escalated isolated delivery-review dispatch at `:809`.
+- 8.2 `tests/govkit-slow/action-intent.test.mjs`: test all-low known-unprotected staying in initial session vs unknown/protected/higher-rated opening dedicated workspace, plus late escalation on a protected path with no capability delta.
+- 8.3 `tests/govkit-slow/open.test.mjs`: test opening a wanted item with all-low known-unprotected vs unknown/protected/higher-rated ratings.
+- 8.4 `tests/govkit-slow/complete-merge.test.mjs`: test end-to-end in-session merge AND negative auto-merge veto tests (manual scenario, waiver, text-limit raise, stale proof) even when all ratings are low.
 Proof: `node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 9. Wire lazy workspace creation and ownership refusal into `hand.mjs`
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
-Write: `govkit/bin/lib/hand.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/launch.mjs`
+Write: `govkit/bin/lib/hand.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/place-state.mjs`
 Verify: command
 Actions: none
-- 9.1 `govkit/bin/lib/hand.mjs`: apply `workspaceDecision` in `handPlannerFor`, create a workspace lazily when an `in-session` change later hands off a worker or isolated reviewer, and preserve explicit `--unit planning` hand-over + `refuseWhilePlanner` write refusal and host-without-workspaces fallbacks.
-- 9.2 `tests/govkit-slow/hand-packets.test.mjs`: test lazy workspace creation, explicit `--unit planning` hand-over write refusal, and Phase 1 research in primary checkout.
-- 9.3 `tests/govkit-slow/hand-end.test.mjs`: test terminal session cleanup does not archive shared primary workspace.
-Proof: `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs` passes with 0 failures.
+- 9.1 `govkit/bin/lib/hand.mjs`: apply `workspaceDecision` in `handPlannerFor`, create a Paseo workspace lazily when an `in-session` change later hands off a worker or isolated reviewer, preserve explicit `--unit planning` write refusal and host-without-workspaces fallbacks, and never archive a shared workspace on terminal routes.
+- 9.2 `tests/govkit-slow/hand-packets.test.mjs`: test lazy workspace creation, explicit `--unit planning` write refusal, and Phase 1 research in primary checkout.
+- 9.3 `tests/govkit-slow/hand-end.test.mjs`: test terminal cleanup does not archive shared primary workspace.
+- 9.4 `tests/govkit-slow/hand-rereview.test.mjs`: verify repair task routing and isolated re-review dispatch under unified Gate 5/6.
+Proof: `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 10. Add one-command `govkit research <name> "<question>" --where "<paths>"` dispatch
 Realizes: Research is kept in one growing record
 Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `tests/govkit/research.test.mjs`
-Read: `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/records/research.md`
+Read: `govkit/bin/lib/record-cmd.mjs`, `govkit/records/research.md`
 Verify: command
 Actions: none
-- 10.1 `govkit/bin/lib/research.mjs`: add `dispatchResearch(ctx, args)` that builds a valid `research.question` entry from `<name>`, `<question>`, `--where`, optional `--concerns`/`--budget`, appends safely to `research.question.md` preserving existing entries/receipts, validates/submits via `recordSubmit`, and invokes `hand` (`--unit research --questions <pos>`, forwarding `--wait`/`--timeout`) with clear recovery output if launch fails or is uncertain.
-- 10.2 `govkit/bin/govkit.mjs`: parse `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]` while keeping `list` and `show` reserved and unchanged; include research dispatch in `named`, `writes`, `checkIntakeCaller`, and `refuseWhilePlanner`; update CLI usage/help text.
-- 10.3 `tests/govkit/research.test.mjs`: verify red first, then test one-command dispatch (question appended, submitted, handed at exact position, `list`/`show` preserved, ownership/refusal enforced, failure recovery).
+- 10.1 `govkit/bin/lib/research.mjs`: add `dispatchResearch(ctx, args)` that builds a valid `research.question` entry from `<name>`, `<question>`, `--where`, optional `--concerns`/`--budget`, appends safely to `research.question.md` preserving existing entries/receipts, validates/submits via `recordSubmit`, and invokes `hand` (`--unit research --questions <pos>`, forwarding `--wait`/`--timeout`) with clear recovery output on launch failure or uncertainty.
+- 10.2 `govkit/bin/govkit.mjs`: parse `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]` while keeping `list` and `show` reserved and unchanged; register in `named`, `writes`, `checkIntakeCaller`, and `refuseWhilePlanner`; update CLI help.
+- 10.3 `tests/govkit/research.test.mjs`: verify red first, then test one-command dispatch (appended, submitted, handed at exact position, `list`/`show` preserved, ownership/refusal enforced, failure recovery).
 Proof: `node --test tests/govkit/research.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 11. Replace 3-file cap with bounded read-volume budget in config and planning start output
+### 11. Wire single `effectiveReadBudget` into `config.mjs`, `models.mjs`, and `models-core.mjs`
 Realizes: A session that plans reads little of the repository itself
-Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs`
-Read: `govkit/bin/lib/action.mjs`, `govkit/config/gates.yaml`
+Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/models-core.mjs`, `tests/govkit/models.test.mjs`
+Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 11.1 `govkit/bin/lib/config.mjs`: add `planning.read_budget_lines` (default `400`) and accept legacy `planning.read_limit` without error.
-- 11.2 `govkit/bin/lib/models.mjs`: pass `readBudgetLines` from config to `models-core.mjs`.
-- 11.3 `govkit/bin/lib/models-core.mjs`: replace the 3-file cap line with a bounded read-volume budget line naming `rg`, `git log`, `wc -l`, targeted line-range reads, and `govkit research <name> "<question>" --where "<paths>"`.
-- 11.4 `tests/govkit/models.test.mjs`: test bounded read-volume budget formatting and legacy `planning.read_limit` compatibility.
-- 11.5 `tests/govkit/start-inputs.test.mjs`: update planning start assertions for read-volume budget and research dispatch hint.
+- 11.1 `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override (accepting legacy `planning.read_limit` fallback without duplicating the 400-line default).
+- 11.2 `govkit/bin/lib/models.mjs`: resolve effective read budget via `effectiveReadBudget(gatesConfig, projectConfig)` and pass to `models-core.mjs`.
+- 11.3 `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line from the resolved budget.
+- 11.4 `tests/govkit/models.test.mjs`: test default from `gates.yaml`, non-default `planning.read_budget_lines` override, legacy `planning.read_limit` compatibility, and agreement with `effectiveReadBudget` (testing numeric/contract values, not cross-module prose).
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/start-inputs.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 12. Update kit-text rules and regenerate `AGENTS.md` static block within byte limits
 Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; A session that plans reads little of the repository itself
-Write: `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/ratings.md`, `AGENTS.md`, `govkit/text-limits.txt`
-Read: `govkit/docs/placement.md`, `govkit/bin/render.mjs`, `govkit/bin/text-limits.mjs`
+Write: `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/ratings.md`, `AGENTS.md`
+Read: `govkit/docs/placement.md`, `govkit/bin/render.mjs`
 Verify: command
 Actions: none
-- 12.1 `govkit/rules/always.md`: update named gates and single-session ownership rules within the existing byte limit.
+- 12.1 `govkit/rules/always.md`: apply exact `Kit text proof` replacements for named gates and single-session ownership within the existing byte limit.
 - 12.2 `AGENTS.md`: regenerate only the managed static block using `node govkit/bin/render.mjs --static`.
-- 12.3 `govkit/rules/research.md`: update to bounded read-volume budget and `govkit research` dispatch within the existing byte limit.
-- 12.4 `govkit/rules/ratings.md`: update `Where: here` warm-context guidance and named gates within the existing byte limit.
-- 12.5 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` so every rule and rendered block matches its exact byte size with zero raises.
+- 12.3 `govkit/rules/research.md`: apply exact `Kit text proof` replacement for bounded read-volume judgment within the existing byte limit.
+- 12.4 `govkit/rules/ratings.md`: apply exact `Kit text proof` replacement for warm-context `Where: here` judgment within the existing byte limit.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 limit raises.
 Where: a worker
 Profile: high.planner: final wording for kit rules within exact zero-headroom byte limits
 
-### 13. Update kit-text cards within byte limits
+### 13. Update planning and execute cards within byte limits
 Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record; A session that plans reads little of the repository itself
-Write: `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/text-limits.txt`, `tests/govkit/render.test.mjs`
+Write: `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/text-limits.txt`, `tests/govkit/render.test.mjs`
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
-- 13.1 `govkit/cards/planning.md`: update named gates, ultra-light `# Plan`, single-session Intent flow, and `govkit research` within the existing byte limit.
-- 13.2 `govkit/cards/execute.md`: update to unified Gate 5 Execution rule for initial and repair tasks within the existing byte limit.
-- 13.3 `govkit/cards/plan-review.md`: update to plain-English `Plan Review` gate name within the existing byte limit.
-- 13.4 `govkit/cards/delivery-review.md`: update to plain-English `Verification` gate name and post-hoc diff escalation within the existing byte limit.
-- 13.5 `govkit/cards/completion.md`: update to plain-English `Completion` gate name within the existing byte limit.
-- 13.6 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
-- 13.7 `tests/govkit/render.test.mjs`: update rendered card assertions for unified execute/planning wording.
-Proof: `node govkit/bin/text-limits.mjs && node --test tests/govkit/render.test.mjs` passes with 0 failures and 0 limit raises.
+- 13.1 `govkit/cards/planning.md`: apply exact `Kit text proof` replacements for `govkit research` step and ultra-light `# Plan` step within the existing byte limit.
+- 13.2 `govkit/cards/execute.md`: apply exact `Kit text proof` replacement for unified initial/repair `Execution` step within the existing byte limit.
+- 13.3 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
+- 13.4 `tests/govkit/render.test.mjs`: update contract assertions for `planning` and `execute` card rendering without brittle cross-module prose pins.
+Proof: `node --test tests/govkit/render.test.mjs` passes with 0 failures and zero text-limit raises.
 Where: a worker
-Profile: high.planner: final wording for kit cards within exact zero-headroom byte limits
+Profile: high.planner: final wording for planning and execute cards within exact zero-headroom byte limits
 
-### 14. Update kit-text record templates within byte limits
-Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record
-Write: `govkit/records/change.md`, `govkit/records/items.md`, `govkit/records/research.md`, `govkit/text-limits.txt`, `tests/govkit/record.test.mjs`
+### 14. Update review and completion cards within byte limits
+Realizes: The ratings decide which steps are done
+Write: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/text-limits.txt`
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
-- 14.1 `govkit/records/change.md`: update `Where:` instruction to structured warm-context boundary within the existing byte limit.
-- 14.2 `govkit/records/items.md`: update Gate 0 wording to `Intent` and remove `localized` within the existing byte limit.
-- 14.3 `govkit/records/research.md`: note `govkit research <name> "<question>" --where "<paths>"` within the existing byte limit.
+- 14.1 `govkit/cards/plan-review.md`: apply exact `Kit text proof` replacement for `Plan Review` gate name within the existing byte limit.
+- 14.2 `govkit/cards/delivery-review.md`: apply exact `Kit text proof` replacement for `Verification` gate name within the existing byte limit.
+- 14.3 `govkit/cards/completion.md`: apply exact `Kit text proof` replacement for `Completion` gate name within the existing byte limit.
 - 14.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
-- 14.5 `tests/govkit/record.test.mjs`: update record template assertions if affected by wording tightening.
-Proof: `node govkit/bin/text-limits.mjs && node --test tests/govkit/record.test.mjs` passes with 0 failures and 0 limit raises.
+Proof: `node govkit/bin/text-limits.mjs` passes with 0 failures and 0 limit raises.
+Where: a worker
+Profile: high.planner: final wording for review and completion cards within exact zero-headroom byte limits
+
+### 15. Update kit-text record templates within byte limits
+Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record
+Write: `govkit/records/change.md`, `govkit/records/items.md`, `govkit/records/research.md`, `govkit/text-limits.txt`
+Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
+Verify: command
+Actions: none
+- 15.1 `govkit/records/change.md`: apply exact `Kit text proof` replacements (structured `Where:` + compensating cut) within the existing byte limit.
+- 15.2 `govkit/records/items.md`: apply exact `Kit text proof` replacement for `Intent` gate name within the existing byte limit.
+- 15.3 `govkit/records/research.md`: apply exact `Kit text proof` replacement noting `govkit research` within the existing byte limit.
+- 15.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
+Proof: `node --test tests/govkit/record.test.mjs` passes with 0 failures and zero text-limit raises.
 Where: a worker
 Profile: high.planner: final wording for kit record templates within exact zero-headroom byte limits
 
-### 15. Update policy and user documentation
+### 16. Update policy and user documentation with one maintained home per instruction
 Realizes: The ratings decide which steps are done; A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; Research is kept in one growing record; A session that plans reads little of the repository itself
-Write: `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`
-Read: `govkit/config/gates.yaml`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/research.mjs`, `govkit/standards/documentation.md`
+Write: `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/install-and-update.md`
+Read: `govkit/config/gates.yaml`, `govkit/bin/lib/framework-core.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/hand.mjs`
 Verify: observation
 Actions: none
-- 15.1 `govkit/docs/ratings-policy.md`: update policy rationale for retiring `localized`, aligning fast-path gates on `reach = low`, plain-English gate names, and unified Execution/Verification escalation.
-- 15.2 `govkit/docs/action-command.md`: document `govkit research <name> "<question>" --where "<paths>"`, plain-English `govkit framework gates`, and single-session Intent flow.
-- 15.3 `govkit/docs/hand-over.md`: document single-session ownership on all-low unprotected changes, lazy workspace creation, and one-command research dispatch.
-Proof: All three documents match the implemented `gates.yaml`, `framework-core.mjs`, `research.mjs`, and `hand.mjs` contracts with no stale `localized` or 3-file cap claims.
+- 16.1 `govkit/docs/ratings-policy.md`: update policy rationale for retiring `localized`, aligning fast-path gates on `reach = low`, plain-English gate names, and unified Execution/Verification escalation.
+- 16.2 `govkit/docs/action-command.md`: document `govkit research <name> "<question>" --where "<paths>"` and plain-English `govkit framework gates` overview, linking to `hand-over.md` for session/workspace ownership.
+- 16.3 `govkit/docs/hand-over.md`: document single-session ownership on all-low unprotected changes (isolated worktree, no second Paseo workspace/planner) and lazy workspace creation, linking to `action-command.md` for `govkit research` CLI.
+- 16.4 `govkit/docs/install-and-update.md`: update lines 157–161 to document `planning.read_budget_lines` (replacing 3-file / `read_limit: 5`).
+Proof: All four documents match implemented `gates.yaml`, `framework-core.mjs`, `research.mjs`, and `hand.mjs` with one home per instruction and no stale `localized` or 3-file cap claims.
 Where: a worker
 Profile: high.planner: final wording for policy and user documentation
 
-### 16. Align downstream test fixtures and verify full fast suite and affected slow-lane tests
-Realizes: A change's sessions sit in the change's own workspace; One session owns a piece of work at a time; The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; Research is kept in one growing record; A session that plans reads little of the repository itself
-Write: `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/reviewed-approval-form.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`
-Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`
+### 17. Align remaining fast test fixtures with structured `Where: here` and retired `localized`
+Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small
+Write: `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
-- 16.1 `tests/govkit/check-route.test.mjs`: align fixtures with structured `Where: here` and named gate outputs.
-- 16.2 `tests/govkit/loop-cli.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
-- 16.3 `tests/govkit/complete-times.test.mjs`: align simple-work fixture with all-low unprotected rule.
-- 16.4 `tests/govkit/delivery-results.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
-- 16.5 `tests/govkit/reviewed-approval-form.test.mjs`: align fixture with updated gate/review form.
-- 16.6 `tests/govkit-slow/action-corrections.test.mjs`: align fixture with updated fast-path and `Where: here` rules.
-- 16.7 `tests/govkit-slow/hand-return.test.mjs`: align research/planner hand fixture with updated Intent workspace decision.
-Proof: `npm test && node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-return.test.mjs` passes with 0 failures.
+- 17.1 `tests/govkit/check-route.test.mjs`: align fixture with structured `Where: here: <boundary>` and named gate output.
+- 17.2 `tests/govkit/loop-cli.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
+- 17.3 `tests/govkit/complete-times.test.mjs`: align simple-work fixture with all-low unprotected rule.
+- 17.4 `tests/govkit/delivery-results.test.mjs`: align `Where: here` fixture with structured warm-context boundary.
+Proof: `node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: aligns downstream fixtures across fast and slow suites without weakening assertions
