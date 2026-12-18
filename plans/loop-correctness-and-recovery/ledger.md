@@ -184,3 +184,32 @@ Findings. The revised item supports declared extensions and non-destructive reco
 - [corrected] Carry accepted extensions across loop boundaries and recheck the complete diff before filing. · evidence: loop.mjs:128 and loop-core.mjs:127–133 reconstruct authorization from done tasks' original Write lists, not st.extensions. A Where: here yield followed by a fresh run loses an accepted extra path. At loop-core.mjs:402–412 filing precedes the post-proof ownership scan, which filters to Write and cannot reject a new protected edit during proof. Assign these checks to the loop state owner, test yield/restart with an accepted extension, unrelated dirt and proof-time drift, and assert the paths and reasons reach delivery review, not just the loop summary. · touches: tasks · why: Assigned accepted-extension persistence across Where:here/fresh-run authorizedPaths and pre-filing complete post-proof diff/protection scan to loop-core/loop in Tasks 6-7, asserting paths and reasons reach delivery-review inputs
 - [corrected] Separate recovered verified passes from unverifiable returns in the retry fix and prove which baseline exists on real recovery. · evidence: Task 5 changes precedence only. At loop-core.mjs:389–399 no comparable baseline still authorizes dirty Write paths; tests/govkit/loop.test.mjs:273,693 pin that behavior. The synthetic attempt at :479 has no baseline, not necessarily a usable run snapshot. Specify what durable verification permits replay versus a hard stop, and show a red production-reachable recovery case without fabricating a run snapshot or authorizing unrelated dirt. · touches: tasks · why: Updated Task 5 to separate durably filed verified passes (preserving existing recovery contract) from unverifiable no-baseline returns (hard stop), with a red production-reachable recovery test without fabricated snapshots
 - [corrected] Cover mixed task and delivery corrections at the grouping switch and avoid prescribing red tests for already-supported packet filtering. · evidence: action.mjs:1078–1105 sends mixed rounds through corrected, not delivery corrected, and requires a real task amendment. Prove the mixed route maps delivery fixes only to the new grouped task, preserves review-only lines and rejects original-task mappings. hand-core.mjs:198–205,273–275 already selects all lines mapped to a task; use existing behavior as regression coverage, reserving red tests for an actual missing behavior. Migrate the other reopening fixtures at action-corrections.test.mjs:673–752 and delivery-gates.test.mjs:430–487 at the switch, retaining round and provenance checks. · touches: tasks · why: Updated Task 9 to treat existing hand-core packet filtering as regression coverage (reserving red tests for missing grouped behavior) and Task 10 to cover mixed task+delivery corrected routing and migrate reopening fixtures at action-corrections.test.mjs:673-752 and delivery-gates.test.mjs:430-487 alongside hand-rereview.test.mjs:417-429
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: plan-review
+route: findings
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 449881504
+summary: Approved meaning holds. Correct the recovery fixture and distinguish existing grouped readers from new route behavior before execution.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: wording: Removed erroneous govkit/text-limits.txt example (protected under govkit/) and stated conservative positive proof-coverage rule without changing the owner-approved Meaning
+
+## Checked
+Reviewed changes from d2842cccd to 449881504 in change.md, approval entry 3 at d2842cccd and settlements of entry 4. Checked the records item, execution/review/planning purposes, relevant research (399, 407–409), main requirements and kit-text constraints, gate prefixes, ratings, code-design, testing and documentation standards, loop/hand and delivery/correction code and affected test fixtures. Static review only.
+
+## Judgment
+Tasks need correction. The owner approved direct verification, not mere naming, and excluded protected or uncertain edits. Removing the protected example, requiring positive coverage, binding resume to reviewed inputs and checking again before filing enforce that choice. The revised extension tasks address persistence, review visibility and drift; mixed routing and fixture migration are covered. No rollback or broader automatic acceptance is warranted. Research identifies seams, not proof that every claimed regression exists.
+
+Risk middle, openness middle and reach high still fit the reversible gate changes, bounded alternatives and coupled consumers. Parts affected covers the revised writes. The larger hand/loop and atomic routing tasks justify strong-executor by coupled contracts; no new context-size blocker evident. Documentation: unchanged since entry 4.
+
+## Findings
+- [open] Separate the unfiled restart fixture from filed recovery and identify an achievable failing retry case (task 5). · evidence: tests/govkit/loop.test.mjs:273–281 supplies state returned, awaitingFiling true with no baseline and expects completion and task 2 launch. Preserving that as a filed pass contradicts the new hard stop. Change it to assert no filing or next launch and retain :693–704 for filed recovery. loop-core.mjs:274–278,297–303 saves both baselines before launch; :479 reuses that attempt on restart. Show how a real recovery loses only the first baseline while retaining a usable run snapshot, or treat normal retry continuity as regression coverage and require red for the actual unverified return instead. Align Tests and the integration proof. · touches: tasks
+- [open] Identify a missing grouped-reader behavior before requiring red dispatch and freshness tests (task 9). · evidence: deliver-core.mjs:170–175,226 already deduplicates mapped tasks in both selection and repairNamedTasks; repairFreshness in deliver.mjs:281–309 checks one genuine entry per distinct task. Two lines naming one task therefore already clear together given a valid pinned map. The append-only route changes only in task 10. Name a concrete failing pre-switch reader or dispatch case, otherwise keep those checks as regressions and put red proof on the route switch. Update the Tests row too, which still labels the packet coverage red. · touches: tasks
