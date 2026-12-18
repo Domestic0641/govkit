@@ -26,19 +26,24 @@ export function parseDeclaration(text) {
 // `replaced` (over half of the protected Meaning replaced since the last plan review), `first` (first independent review due),
 // `beyond` (the revised Meaning's re-check line asks for a fresh reviewer), or `missing` (a revised Meaning without an in-context line).
 // A revision answering findings with at most half replaced is checked in context unless its re-check line asks for a fresh reviewer.
-export function freshPlanDecision({action = 'plan-review', es = null, yes = true, rc = undefined, replaced = false, first: firstIn = undefined, revised: revisedIn = undefined, sourced = false} = {}) {
+const REVIEW_LEVELS = ['review', 'challenge'];
+export function freshPlanDecision({level = undefined, meaningChanged = false, action = 'plan-review', es = null, yes = true, rc = undefined, replaced = false, first: firstIn = undefined, revised: revisedIn = undefined, sourced = false} = {}) {
   es = es ?? [];
   const last = f => es.findLastIndex(f), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
   const indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer') ?? ''));
   const approved = ap >= 0 ? hv(es[ap], 'approved') : '';
   const revised = revisedIn !== undefined ? revisedIn : (prior >= 0 && ap > prior && approved === 'revised meaning');
-  const rcText = rc !== undefined ? rc : (revised && ap >= 0 ? hv(es[ap], 're-check') : '');
+  const postApproval = prior >= 0 && ap > prior && approved === 'meaning' && meaningChanged;
+  const rcText = rc !== undefined ? rc : ((revised || postApproval) && ap >= 0 ? hv(es[ap], 're-check') : '');
   const freshLine = /^fresh reviewer(?:: \S.*)?$/.test(rcText ?? ''), inContext = /^in context: \S.*$/.test(rcText ?? '');
   const first = firstIn !== undefined ? firstIn : ((es.length || sourced) ? yes && indAt < 0 : false);
-  const why = replaced ? 'replaced' : first ? 'first' : revised ? (freshLine ? 'beyond' : !inContext ? 'missing' : null) : null;
+  const raised = level !== undefined && REVIEW_LEVELS.includes(level) && indAt >= 0 && REVIEW_LEVELS.indexOf(hv(es[indAt], 'level')) < REVIEW_LEVELS.indexOf(level);
+  const why = replaced ? 'replaced' : first ? 'first' : raised ? 'level' : postApproval && !inContext ? 'post-review-approval' : revised ? (freshLine ? 'beyond' : !inContext ? 'missing' : null) : null;
   const fresh = why !== null;
   const reason = why === 'replaced' ? 'over half of the protected Meaning was replaced since the last plan review'
     : why === 'first' ? 'this is the first independent plan review due'
+    : why === 'level' ? 'the required review level is higher than the prior independent review or its level is unknown'
+    : why === 'post-review-approval' ? 'Meaning changed after the review and its first approval has no in-context re-check line'
     : why === 'beyond' ? ((/^fresh reviewer:\s*(.*)$/.exec(rcText ?? '')?.[1] ?? '').trim() || 'the revision goes beyond the findings that caused it')
     : why === 'missing' ? 'the revised Meaning has no in-context re-check line' : '';
   return {fresh, why, reason, replaced, first, revised, rc: rcText ?? '', freshLine, inContext, prior};
