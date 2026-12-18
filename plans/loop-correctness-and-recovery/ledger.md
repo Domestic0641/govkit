@@ -1402,3 +1402,271 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 32
+kind: delivery-review
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 87bc97daa
+summary: Re-review findings: project check fails on two delivery-results regressions (including executing quoted non-command text), production loop wiring for acceptedExtraFiles/resumePausedScopeMiss/verifiedPaths remains incomplete, and four Task 12/13 regression tests do not verify the required runtime behaviors.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/section-hash.test.mjs tests/govkit/plan.test.mjs tests/govkit/change-artifact.test.mjs` · exit 0 · 2.4 s
+    # Subtest: protected meaning excludes only metadata outside fences and retains preamble and unknown sections
+    ok 237 - protected meaning excludes only metadata outside fences and retains preamble and unknown sections
+      ---
+      duration_ms: 5.202468
+      type: 'test'
+      ...
+    1..237
+    # tests 237
+    # suites 0
+    # pass 237
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2349.423664
+- task 2 · `node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 0 · 65.3 s
+    # Subtest: metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed
+    ok 65 - metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed
+      ---
+      duration_ms: 1.015406
+      type: 'test'
+      ...
+    1..65
+    # tests 65
+    # suites 0
+    # pass 65
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 65203.468969
+- task 3 · `node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 65.5 s
+    # Subtest: passing loop evidence clears earlier execution rounds before the next task
+    ok 90 - passing loop evidence clears earlier execution rounds before the next task
+      ---
+      duration_ms: 0.581643
+      type: 'test'
+      ...
+    1..90
+    # tests 90
+    # suites 0
+    # pass 90
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 65452.425964
+- task 4 · `node --test tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 15.9 s
+    # Subtest: task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run
+    ok 27 - task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run
+      ---
+      duration_ms: 0.413603
+      type: 'test'
+      ...
+    1..27
+    # tests 27
+    # suites 0
+    # pass 27
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15883.276168
+- task 5 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` · exit 0 · 8.8 s
+    # Subtest: refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+    ok 54 - refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+      ---
+      duration_ms: 0.875365
+      type: 'test'
+      ...
+    1..54
+    # tests 54
+    # suites 0
+    # pass 54
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8773.239137
+- task 6 · `node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 0 · 42.9 s
+    # Subtest: refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+    ok 111 - refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+      ---
+      duration_ms: 0.986565
+      type: 'test'
+      ...
+    1..111
+    # tests 111
+    # suites 0
+    # pass 111
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 42798.5981
+- task 7 · `node --test tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 15.9 s
+    # Subtest: task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run
+    ok 27 - task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run
+      ---
+      duration_ms: 0.489082
+      type: 'test'
+      ...
+    1..27
+    # tests 27
+    # suites 0
+    # pass 27
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15827.634173
+- task 8 · `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 67.8 s
+    # Subtest: execution stop counts anew after passing a task and still requires an answer after two retries
+    ok 68 - execution stop counts anew after passing a task and still requires an answer after two retries
+      ---
+      duration_ms: 0.688444
+      type: 'test'
+      ...
+    1..68
+    # tests 68
+    # suites 0
+    # pass 68
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 67779.340008
+- task 9 · `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/deliver.test.mjs` · exit 0 · 70.1 s
+    # Subtest: grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here
+    ok 63 - grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here
+      ---
+      duration_ms: 15.270322
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 70044.032353
+- task 10 · `node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/hand-rereview.test.mjs` · exit 0 · 92.7 s
+    # Subtest: grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here
+    ok 133 - grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here
+      ---
+      duration_ms: 14.213396
+      type: 'test'
+      ...
+    1..133
+    # tests 133
+    # suites 0
+    # pass 133
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 92598.660901
+- task 11 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    ok 4 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 30.818446
+      type: 'test'
+      ...
+    # code-limits warning:\ngovkit/bin/govkit.mjs: 224 lines, over its limit 217\ngovkit/bin/lib/action-core.mjs: 570 lines, over its limit 430\ngovkit/bin/lib/action.mjs: 2058 lines, over its limit 1788\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\ngovkit/bin/lib/complete.mjs: 734 lines, over its limit 558\ngovkit/bin/lib/deliver-core.mjs: 509 lines, over its limit 393\ngovkit/bin/lib/deliver.mjs: 1124 lines, over its limit 958\ngovkit/bin/lib/finding-core.mjs: 94 lines, over its limit 76\ngovkit/bin/lib/framework-core.mjs: 512 lines, over its limit 465\ngovkit/bin/lib/framework.mjs: 45 lines, over its limit 16\ngovkit/bin/lib/gates-core.mjs: 523 lines, unlisted and over the 400-line default cap\ngovkit/bin/lib/hand-core.mjs: 585 lines, over its limit 429\ngovkit/bin/lib/hand.mjs: 1474 lines, over its limit 1379\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\ngovkit/bin/lib/loop-core.mjs: 621 lines, over its limit 557\ngovkit/bin/lib/loop.mjs: 398 lines, over its limit 249\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\ngovkit/bin/lib/models.mjs: 280 lines, over its limit 277\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\ngovkit/bin/lib/plan-state.mjs: 480 lines, over its limit 409\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84\ngovkit/bin/lib/research.mjs: 110 lines, over its limit 41
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 150.684374
+- task 12 · `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs` · exit 0 · 69.2 s
+    # Subtest: refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+    ok 210 - refreshCompletedProofs runs before marking loop finished and stops cleanly on failure
+      ---
+      duration_ms: 0.767084
+      type: 'test'
+      ...
+    1..210
+    # tests 210
+    # suites 0
+    # pass 210
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 69203.214633
+- task 13 · `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 67.6 s
+    ok 139 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 31.50797
+      type: 'test'
+      ...
+    # code-limits warning:\ngovkit/bin/govkit.mjs: 224 lines, over its limit 217\ngovkit/bin/lib/action-core.mjs: 570 lines, over its limit 430\ngovkit/bin/lib/action.mjs: 2058 lines, over its limit 1788\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\ngovkit/bin/lib/complete.mjs: 734 lines, over its limit 558\ngovkit/bin/lib/deliver-core.mjs: 509 lines, over its limit 393\ngovkit/bin/lib/deliver.mjs: 1124 lines, over its limit 958\ngovkit/bin/lib/finding-core.mjs: 94 lines, over its limit 76\ngovkit/bin/lib/framework-core.mjs: 512 lines, over its limit 465\ngovkit/bin/lib/framework.mjs: 45 lines, over its limit 16\ngovkit/bin/lib/gates-core.mjs: 523 lines, unlisted and over the 400-line default cap\ngovkit/bin/lib/hand-core.mjs: 585 lines, over its limit 429\ngovkit/bin/lib/hand.mjs: 1474 lines, over its limit 1379\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\ngovkit/bin/lib/loop-core.mjs: 621 lines, over its limit 557\ngovkit/bin/lib/loop.mjs: 398 lines, over its limit 249\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\ngovkit/bin/lib/models.mjs: 280 lines, over its limit 277\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\ngovkit/bin/lib/plan-state.mjs: 480 lines, over its limit 409\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84\ngovkit/bin/lib/research.mjs: 110 lines, over its limit 41
+    1..139
+    # tests 139
+    # suites 0
+    # pass 139
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 67533.648543
+
+## Mechanical check
+- Size: 26 files changed, +1484 -141 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 7): The metadata body fixture tokens were corrected after implementation to fix the previous attempt's heading mutations; the prior red run established the missing interface, not each corrected assertion independently., task 2 (entry 22): no — the implementation and tests were already present at `578d2b957` and were verified against the pinned command., task 4 (entry 24): no — items 4.1, 4.2, and 4.3 were already present in the worktree at base `578d2b957`; verified with the pinned command without modifying files or committing., task 5 (entry 25): no — the required changes were already present in the worktree and verified by running the pinned proof command., task 7 (entry 27): no — verified the existing Task 7 implementation and tests already present at base `578d2b957` without modifying any files., task 8 (entry 28): no (Task 8 changes were already present at base 578d2b957; no additional edits were needed and all pinned tests pass.)
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 75.7 s
+    Exit: 1
+    Complete failure inventory (spec): 2 failing tests
+    - result: explicit nonzero expected exit, expected output and per-task failure attribution · tests/govkit/delivery-results.test.mjs:332
+      Refusal: evidence-stale (retry-safe): stale proof refresh failed for task 1: failed; nothing was committed. Nothing was committed.
+      at refuse (file:///tmp/govkit-snapshot-V0IKRg/govkit/bin/lib/refusal.mjs:6:70)
+      at routeRun (file:///tmp/govkit-snapshot-V0IKRg/govkit/bin/lib/action.mjs:1383:32)
+    - result: quoted non-command text is never executed · tests/govkit/delivery-results.test.mjs:395
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+      true !== false
+      at file:///tmp/govkit-snapshot-V0IKRg/tests/govkit/delivery-results.test.mjs:399:10
+- Proof lines: task 1 6517dc3faef2; task 2 dce24fdab84b; task 3 c7b5bc1ff1a1; task 4 5de4290c905a; task 5 96d80096e717; task 6 affbde37fe10; task 7 5de4290c905a; task 8 5cdf60cb7513; task 9 87a6c37043a4; task 10 584273498d2a; task 11 77abbabcc734; task 12 1f721892f778; task 13 d647271fbdb4
+- Inputs: version 1 · project e46223a2ad3439c6972d392913dc370c0ea574cbc0531bcd7b359c01106e14cd · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 65ecee4a611d783e16762084cb54b8eeaf1e07934944c5b7e6040f5b9dbd4be7 · proof 2 765feea67c55761938de9117d8c6d5a80119441a5b100096e51d8bd87e5ec1fa · proof 3 bd767351840997ae956c035ebcc03af9a69f9e3f4fc682577fd07d1ed776a059 · proof 4 df9e34f0955b0fc12e8808ebb27812322cd3380dbfde33e4691bfe97757282a3 · proof 5 561f9cb57e3f27becfe9d2d45dfef265c223acb35604f0d4ddb235605c915fb8 · proof 6 cda088d68af4781237f9842057a5fc9886b5c9f9b5ecae2791e32143acd5a807 · proof 7 df9e34f0955b0fc12e8808ebb27812322cd3380dbfde33e4691bfe97757282a3 · proof 8 705aa15cfd29138c4bd07ffaa843f82eb52483b15f5cd51aca84687246ba39f1 · proof 9 9e16b93952718d4dd2c14dda9a809950073929fcf96f93a674f6278d3b6f76be · proof 10 02b4c7400f5b63d1245e0ea92b99e568da6fbd1b236142bf4e65f78ace0174aa · proof 11 3a746016bbf0fcc598503d5ef2eb7756c6125be29cfa09649c239ca0b80f91d5 · proof 12 8d117cc67e754cb20c70870d90cc15a3a1eac7a5a9d9f6f999acf0c15d00613c · proof 13 0b2c3ee57e829d48997cfa651ce05770a5961428501b3f09a91e8d101c36dab2
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed; task 12 passed; task 13 passed
+- Checked on: code 41f5be7d1d63d23b6395424100b85a3bb938efe0 · default branch cf07866460eb964ec8e81c1add89c2b440eed141 · project check failed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; differs from the task, task 7; differs from the task, task 8; project check failed
+
+## Checked
+- Re-review at `87bc97daa` against earlier review entry 18 (`32afe4168`, recorded at `cc45a09cb`), diff `32afe4168..87bc97daa`, evidence entries 19, 20, 22–31, mechanical check at `87bc97daa`, and `plans/loop-correctness-and-recovery/change.md` (HEAD, including Meaning wording diff and Tasks 12–13).
+- Inspected changed and dependent files: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/action.mjs` (`:180-220,449-460,1060-1165,1374-1390`), `govkit/bin/lib/deliver.mjs` (`:95-120,405-476`), `govkit/bin/lib/deliver-core.mjs` (`:484-509`), `govkit/bin/lib/loop-core.mjs` (`:270-285,458-507`), `govkit/bin/lib/loop.mjs` (`:120-260,300-398`), `govkit/bin/lib/plan-state.mjs` (`:205-234`), `tests/govkit/delivery-results.test.mjs` (`:19-40,332-401`), `tests/govkit-slow/hand-rereview.test.mjs` (`:537-653`), `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, and `tests/govkit-slow/deliver.test.mjs`.
+
+## Judgment
+Verdict: **findings** (`delivery`).
+
+- **Meaning wording change:** The planner's reason holds. Removing the self-contradictory `govkit/text-limits.txt` example (protected under `govkit/`) and tightening the wording for conservative positive proof coverage, pre-filing post-proof diff checks, pinned paused-return acceptance, and durably-filed vs no-baseline separation are implementation/safety tightenings that stay within the owner-approved Meaning and `# Intent`.
+- **Actions & scope:** No unplanned file changes (`Changed outside all task write scopes: none`); all new evidence entries report `Actions that needed a yes: none`, matching the plan and task `Actions: none`.
+- **Resolved since entry 18:** All 13 task proofs pass in the mechanical check; `tests/govkit/loop-cli.test.mjs` (`route: delivered`), `loop.mjs` non-git `loadGatesConfig` guard, `hand-rereview.test.mjs:600` scratch-repo `loadGatesConfig`, `plan-state.mjs` `forDeliveryCorrected` section guard + `action-core.mjs` `appendOnlyDiff`, `settleThroughHand` `taken.loopOutside` forwarding, `loop-core.mjs` worker-only exit `refreshCompletedProofs` + regression test, and `action.mjs` deduplication (`acceptedExtraFilesOf` import and `appendOnlyDiff` extraction, reducing `action.mjs` from 2077 to 2058 lines with `code-boundaries.test.mjs` passing) are in place.
+- **Unresolved / newly introduced exceptions (3 open findings):**
+  1. **Project check fails with 2 regressions in `tests/govkit/delivery-results.test.mjs`:** `action.mjs:1380-1384` calls `refreshStaleProofs` on `execute delivered` whenever any task has `Where: here`, which runs `worktreeProof(repo, {assignment: a, verify: 'command'})` on the `Where: here` task's own drafted evidence (`deliver.mjs:430-455`). Because `worktreeProof` (`deliver.mjs:102`) wraps `assignment.proof.command` in bare backticks instead of parsing the full `task.proof` line via `commandsFor`, `exits 3 and prints \`ok\`` is stripped (`delivery-results.test.mjs:332` fails with `evidence-stale`) and quoted non-command prose `"The worker observed the text \`touch ${marker}\`."` is stripped and **executed** (`delivery-results.test.mjs:395` fails `true !== false`).
+  2. **Production loop wiring remains incomplete (`execution` R7 scenario 4):** `executionPolicy.file` (`loop.mjs:196-199`) still ignores the 4th `{acceptedExtraFiles}` parameter passed by `loop-core.mjs:485` (before `at.acceptedExtraFiles` is assigned at `:489`), so `acceptedExtraFiles` is always `null` in production; `action.mjs:200` calls `runLoop(loop)` without `resumeScopeMiss` (and `:201` expects `r.lines`, which `loop.mjs:376-377` omits), leaving `resumePausedScopeMiss` with no working production caller; and `executionPolicy.proof` (`loop.mjs:165-168`) extracts `*.test.*js` tokens by splitting any `/\bnode\s+--test\b/` command without verifying the file actually executed and was not skipped or an inert argument.
+  3. **Four Task 12/13 regression tests do not verify required runtime behavior:** `tests/govkit-slow/deliver.test.mjs:858-862` uses a source-text regex grep on `action.mjs` (violating `govkit standard testing`); `tests/govkit-slow/hand-rereview.test.mjs:650-651` still asserts `pkt3.numbers` equals `[3]` and `where === 'here'` rather than `Where: here` refusal; `tests/govkit-slow/action-corrections.test.mjs:1051-1070` only tests `verifyApprovalHashes` in isolation instead of `delivery corrected` / `checkReviewedPlan` / `appendOnlyDiff`; and `tests/govkit-slow/loop-hand.test.mjs:714-745` mocks `policy` and `host` instead of testing production `settleThroughHand`, `executionPolicy.file`, and `executionPolicy.proof` wiring.
+
+## Findings
+- [open] Project check fails with two regressions in `tests/govkit/delivery-results.test.mjs` (`:332` and `:395`), including executing quoted non-command prose (`touch ${marker}`), because `action.mjs:1380-1384` runs `refreshStaleProofs` on the `Where: here` task's own drafted evidence and `deliver.mjs:102,430-455` passes `assignment.proof.command` in bare backticks to `worktreeProof` instead of preserving the full `task.proof` line for `commandsFor` (which handles `exits N` and rejects quoted non-commands) · evidence: mechanical check (`tests/govkit/delivery-results.test.mjs:332,395`), `govkit/bin/lib/action.mjs:1380-1384`, and `govkit/bin/lib/deliver.mjs:102,430-455` · touches: delivery
+- [open] Production wiring of declared non-protected write-list extensions and paused `write-scope-miss` resume remains incomplete: (1) `executionPolicy.file` (`govkit/bin/lib/loop.mjs:196-199`) ignores the 4th `{acceptedExtraFiles}` argument passed by `loop-core.mjs:485` before `at.acceptedExtraFiles` is set at `:489`, so `fileLoopEvidence` never receives `acceptedExtraFiles` in production; (2) `govkit/bin/lib/action.mjs:200` calls `runLoop(loop)` without passing `resumeScopeMiss` (and `:201` spreads `...r.lines`, which `loop.mjs:376-377` does not return), leaving `resumePausedScopeMiss` unreachable in production; and (3) `executionPolicy.proof` (`govkit/bin/lib/loop.mjs:165-168`) populates `verifiedPaths`/`coveredPaths` by whitespace-splitting any `/\bnode\s+--test\b/` command without verifying the test file actually executed and was not skipped or an inert argument · evidence: `govkit/bin/lib/loop.mjs:165-168,196-199,373-380`, `govkit/bin/lib/loop-core.mjs:485-489`, and `govkit/bin/lib/action.mjs:200-201` · touches: delivery
+- [open] Four Task 12/13 regression tests do not test the required runtime behaviors: `tests/govkit-slow/deliver.test.mjs:858-862` greps `action.mjs` source text with regexes instead of testing runtime `refreshStaleProofs` execution (violating `govkit standard testing`); `tests/govkit-slow/hand-rereview.test.mjs:650-651` still asserts `pkt3.numbers` equals `[3]` instead of `Where: here` refusal; `tests/govkit-slow/action-corrections.test.mjs:1051-1070` only tests `verifyApprovalHashes` rather than `delivery corrected` / `checkReviewedPlan` / `appendOnlyDiff` rejecting protected-section mutations; and `tests/govkit-slow/loop-hand.test.mjs:714-745` mocks `policy` and `host` instead of covering production `settleThroughHand` -> `loopOutside`, `executionPolicy.file` -> `acceptedExtraFiles` -> `fileLoopEvidence` -> `authorizedPaths`, and `executionPolicy.proof` -> `verifiedPaths` wiring · evidence: `tests/govkit-slow/deliver.test.mjs:858-862`, `tests/govkit-slow/hand-rereview.test.mjs:637-652`, `tests/govkit-slow/action-corrections.test.mjs:1051-1070`, and `tests/govkit-slow/loop-hand.test.mjs:714-745` · touches: delivery
