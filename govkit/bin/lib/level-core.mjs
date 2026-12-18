@@ -58,9 +58,16 @@ export function ratingsRange(lines, text) {
   return i => end < 0 || i < end;
 }
 
-// Extract persisted Phase 1 seed ratings from plan-ledger entries (`route: phase1-seed`).
-export function phaseOneSeedFromLedger(ledgerEntries = []) {
+// Extract persisted Phase 1 seed ratings from plan-ledger header (`phase1-ratings: ...`) or `route: phase1-seed` entries.
+export function phaseOneSeedFromLedger(ledgerEntries = [], ledgerText = '') {
   const seed = {};
+  const hdr = /^phase1-ratings:\s*(.+)$/m.exec(String(ledgerText ?? ''));
+  if (hdr) {
+    for (const f of FACTORS) {
+      const m = new RegExp(`\\b${f}=(low|middle|high)\\b`, 'i').exec(hdr[1]);
+      if (m) seed[f] = m[1].toLowerCase();
+    }
+  }
   for (const e of ledgerEntries ?? []) {
     if (hv(e, 'kind') !== 'owner-answer' || hv(e, 'action') !== 'level' || hv(e, 'route') !== 'phase1-seed') continue;
     for (const f of FACTORS) {

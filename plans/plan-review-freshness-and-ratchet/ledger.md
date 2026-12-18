@@ -543,3 +543,38 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 7
 - entry 9
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: f5be4b324
+summary: task 3: Record initial ratings on the change branch and block lowering without the owner
+task: 3
+outcome: done
+worker: this session
+
+## Done
+Added null guard on `phaseOneRatingsOf(started)` in `appendPhaseOneSeedEntries` (`govkit/bin/lib/level.mjs`) and stored initial ratings as a `phase1-ratings: ...` header line under `# Plan ledger: <name>` (parsed by `phaseOneSeedFromLedger` in `govkit/bin/lib/level-core.mjs`) so ledger entry numbers never shift, fixing delivery-review findings 9.1 and 9.2.
+
+## Proof observed
+`node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/record.test.mjs tests/govkit/check-route.test.mjs tests/govkit/loop-prerequisites.test.mjs`: 65/65 passed (0 failures, 15.5s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

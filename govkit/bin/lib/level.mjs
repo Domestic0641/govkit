@@ -29,7 +29,7 @@ import {startPlanner, plannerNotStarted} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder, hv} from './target.mjs';
-import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText, ratchetFloorFromHistory} from './level-core.mjs';
+import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText, ratchetFloorFromHistory, phaseOneSeedFromLedger} from './level-core.mjs';
 import {holdOf} from './plan-state.mjs';
 export {ratingReasons, heldLine} from './level-core.mjs';
 
@@ -126,29 +126,24 @@ const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--a
 export function branchRatchetFloor(repo, t, rel) {
   const shas = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean);
   const commits = shas.map(c => ({commit: c, ratings: parsePlan(readAt(repo, c, rel) ?? '').ratings}));
-  let entries = []; try { entries = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  let ledgerText = '', entries = [];
+  try { ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? ''; entries = parseLedger(ledgerText).entries; } catch { /* none */ }
   const started = readStart(draftDir(repo, t, 'open')) ?? readStart(draftDir(repo, t, 'meaning'));
-  const seedFloor = started ? phaseOneRatingsOf(started) : null;
+  const startSeed = started ? phaseOneRatingsOf(started) : null;
+  const ledgerSeed = phaseOneSeedFromLedger(entries, ledgerText);
+  const seedFloor = Object.keys(ledgerSeed).length ? ledgerSeed : startSeed;
   return ratchetFloorFromHistory(commits, entries, seedFloor);
 }
-// Persist Phase 1 ratings (and any meaning-stage --owner overrides) into plans/<name>/ledger.md on the first change-branch commit.
+// Persist Phase 1 ratings as a header line under `# Plan ledger: <name>` on the first change-branch commit so entry numbers never shift.
 export function appendPhaseOneSeedEntries(ctx, t, ledgerText, started) {
-  const look = phaseOneRatingsOf(started);
-  if (!FACTORS.some(f => look[f]?.rating)) return ledgerText;
-  const existing = parseLedger(ledgerText ?? '').entries;
-  if (existing.some(e => hv(e, 'kind') === 'owner-answer' && hv(e, 'action') === 'level' && hv(e, 'route') === 'phase1-seed')) return ledgerText;
-  const {repo, kitRoot, env} = ctx;
-  const lines = FACTORS.filter(f => look[f]?.rating).map(f => `- ${f}: ${look[f].rating}${look[f].reason ? ` (${look[f].reason})` : ''}`).join('\n');
-  let raw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'level', route: 'phase1-seed', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority: 'none needed', summary: `phase 1 ratings seed (${t.label})`});
-  raw = withoutInstructions(raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (_a, h) => `${h}${lines}\n`));
-  let out = appendEntry(ledgerText || `# Plan ledger: ${t.name}\n`, raw);
-  for (const [f, ov] of Object.entries(started?.phaseOneOverrides ?? {})) {
-    if (!ov?.rating || !ov?.authority) continue;
-    let ovRaw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'level', route: 'owner-override', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority: ov.authority, summary: `level: ${f} ${ov.rating} (${t.label})`});
-    ovRaw = withoutInstructions(ovRaw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (_a, h) => `${h}- ${f} ${ov.rating}${OWNER_MARK}${ov.authority}\n`));
-    out = appendEntry(out, ovRaw);
-  }
-  return out;
+  const look = started ? phaseOneRatingsOf(started) : null;
+  if (!look || !FACTORS.some(f => look[f]?.rating)) return ledgerText;
+  const base = ledgerText || `# Plan ledger: ${t.name}\n`;
+  if (/^phase1-ratings:/m.test(base)) return base;
+  const pairs = FACTORS.filter(f => look[f]?.rating).map(f => `${f}=${look[f].rating}`).join(' ');
+  const line = `phase1-ratings: ${pairs}\n`;
+  if (/^# Plan ledger:[^\n]*\n/.test(base)) return base.replace(/^(# Plan ledger:[^\n]*\n)/, `$1${line}`);
+  return `${line}${base}`;
 }
 // Record an attributable raise or owner-word override in the plan's ledger alongside the plan file commit.
 function recordLevelLedger(ctx, t, head, note, out) {

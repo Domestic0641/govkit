@@ -33,8 +33,8 @@ test('first change-branch commit persists phase1-seed into ledger.md and enforce
   openChange(c, {name: 'p1', items: 'alpha', plan});
   route(c, {action: 'planning', name: 'p1', route: 'plan written'});
   const ledger = readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
-  assert.match(ledger, /route: phase1-seed/);
-  assert.match(ledger, /- risk: high/);
+  assert.match(ledger, /^phase1-ratings:.*risk=high/m);
+  assert.match(ledger, /^entry: 1$/m);
   rmSync(join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), {force: true});
   refused('lower-needs-owner', () => level(c, {name: 'p1', words: ['risk', 'low'], why: 'less'}), 'stop');
 }));
