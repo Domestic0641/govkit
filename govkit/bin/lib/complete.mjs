@@ -345,7 +345,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     g7 = gateEval.verdict.byGate[7];
     const preLimits = gateEval.preLimits;
     const onlyLimit = preLimits && limitsChanged(preLimits) && !collapseWords(owner) && !report;
-    if (!report && ((!owner && g7.reasons.includes('stale-proof-veto')) || g7.reasons.includes('head-drift-veto'))) {
+    if (!report && (g7.reasons.includes('stale-proof-veto') || g7.reasons.includes('head-drift-veto'))) {
       throw refuse('gate-failed', 'retry-safe', `Gate 7 blocked completion: ${g7.reasons.join(', ')}. Nothing was changed.`, 'Nothing was changed.');
     }
     if (!report && !owner && !onlyLimit && (g7.mode !== 'auto-merge' || g7.status !== 'pass')) {

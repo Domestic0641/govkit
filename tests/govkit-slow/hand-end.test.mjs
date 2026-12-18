@@ -400,3 +400,37 @@ test('hand end respects terminal confirmation and preserves unresolved state whe
     }
   });
 });
+
+test('terminal cleanup does not archive shared primary workspace on acceptance or withdrawal', () => {
+  inRepo(repo => {
+    const wt = readyForCompletion(repo);
+    const spaces = [
+      {workspaceId: 'wsShared', name: 'govkit · primary', cwd: repo},
+      {workspaceId: 'wsPrimary', name: 'primary', cwd: repo},
+      {workspaceId: 'wsMainPlan', name: 'p1', cwd: repo},
+      {workspaceId: 'wsWt', name: 'p1', cwd: wt},
+    ];
+    const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}, 'agent update': {out: {}}});
+    records(repo, wt, 'me1');
+    const c = ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}});
+    route(c, {action: 'completion', ...P, route: 'accepted', check: true});
+    route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER});
+    const archivedIds = calls().filter(x => x[0] === 'workspace' && x[1] === 'archive').map(x => x[2]);
+    assert.deepEqual(archivedIds, ['wsMainPlan']);
+    assert.ok(!archivedIds.includes('wsShared') && !archivedIds.includes('wsPrimary'), 'shared primary workspaces are never archived');
+  });
+  inRepo(repo => {
+    const wt = opened(repo);
+    const spaces = [
+      {workspaceId: 'wsShared', name: 'govkit · primary', cwd: repo},
+      {workspaceId: 'wsMainPlan', name: 'p1', cwd: repo},
+      {workspaceId: 'wsWt', name: 'p1', cwd: wt},
+    ];
+    const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}});
+    start(ctx(wt), {action: 'planning', ...P});
+    route(ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'});
+    const archivedIds = calls().filter(x => x[0] === 'workspace' && x[1] === 'archive').map(x => x[2]);
+    assert.deepEqual(archivedIds, ['wsMainPlan']);
+    assert.ok(!archivedIds.includes('wsShared'), 'shared primary workspace is never archived on withdrawal');
+  });
+});

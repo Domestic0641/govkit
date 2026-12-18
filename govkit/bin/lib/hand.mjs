@@ -11,8 +11,8 @@ import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {resolveArtifactAt, artifactPathFor} from './change-artifact.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
-import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, pathsIn} from './plan.mjs';
+import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, deliveryCriteriaBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines, resolveDraftIn} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
 import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
@@ -22,6 +22,7 @@ import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase, pendingTaskList, repairTasks, draftEvidence} from './deliver.mjs';
 import {loadGatesConfig, planGateSnapshot} from './gates-config.mjs';
+import {workspaceDecision} from './gates-core.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {canStartPlanner} from './launch-core.mjs';
@@ -1346,14 +1347,16 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? phaseOneRatingsOf(started) : null;
   if (!look || !FACTORS.every(f => look[f]?.rating && look[f]?.reason)) throw no('no-first-look', `the Phase 1 ratings and their reasons are needed to choose the planner: run govkit start planning ${t.name}, then rate the starting items with a separate --why for each factor, and hand again.`);
   const view = stage === 'intent' ? projectItems(repo, defaultOrHead(repo), {except: t.name}) : null;
-  const capabilityDeltas = wanted.flatMap(id => {
-    const raw = view?.wanted?.[id] ?? readRecord(repo, itemFile(id));
-    const parsed = raw ? readItem(raw) : null;
-    return (parsed?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name);
+  const itemRecords = wanted.map(id => {
+    if (view?.wanted?.[id]) return view.wanted[id];
+    const raw = readRecord(repo, itemFile(id));
+    return raw ? readItem(raw) : null;
   });
+  const capabilityDeltas = itemRecords.flatMap(it => (it?.parsed?.capabilities ?? it?.capabilities ?? []).filter(c => !c.noChange).map(c => c.name));
+  const gatesConfig = loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config;
   const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating,
     gateSnapshot: {files: [], capabilityDeltas, taskCount: Math.max(1, wanted.length), verify: 'command',
-      ratings: {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}}}, loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config).path === 'simple';
+      ratings: {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}}}, gatesConfig).path === 'simple';
   if (stage === 'intent') {
     for (const id of wanted) {
       if (!(id in view.wanted)) throw no('no-such-item', `"${id}" is not a wanted item; the wanted items are ${Object.keys(view.wanted).sort().join(', ') || 'none'}.`);
@@ -1369,16 +1372,32 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
       if (h.state === 'handed-on' && l && ['open', 'unknown'].includes(sessionOpen(l, h.ref).state)) throw no('planner-exists', `the planner of ${t.name} (session ${h.ref}) is there; talk to it in the workspace ${t.name}.`, 'stop');
     }
   }
-  if (!canStartPlanner(l)) throw no('no-launcher', `${!l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to'}, so no planner can be started; plan it in this session: govkit start planning ${t.name}.`, 'stop');
+  let planDraftFiles = [];
+  try {
+    const pf = resolveDraftIn(dir, t.name);
+    if (pf) {
+      const pp = parsePlan(readFileSync(pf, 'utf8'));
+      planDraftFiles = [...new Set([...(pp.tasks ?? []).flatMap(tk => (tk.write ?? []).map(x => typeof x === 'string' ? x : x.path)), ...(pp.affected?.parts ?? []).map(p => p.path)].filter(Boolean))];
+    }
+  } catch { /* none */ }
+  const itemFiles = itemRecords.filter(Boolean).flatMap(it => pathsIn(it?.parsed?.whatChanges ?? it?.whatChanges ?? '', false).map(p => p.path));
+  const wsFiles = planDraftFiles.length ? planDraftFiles : [...new Set(itemFiles)];
+  const wsRatings = {risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating};
+  const wsDecision = workspaceDecision({files: wsFiles, ratings: wsRatings, capabilityDeltas}, gatesConfig);
+  const inSession = !wsDecision.isolated;
+  if (!inSession && !canStartPlanner(l)) throw no('no-launcher', `${!l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to'}, so no planner can be started; plan it in this session: govkit start planning ${t.name}.`, 'stop');
   let text = null;
   if (brief !== undefined) { try { text = readFileSync(brief, 'utf8'); } catch (e) { throw no('no-brief', `the brief ${brief} cannot be read: ${firstLine(e)}.`); } if (!text.trim()) throw no('no-brief', `the brief ${brief} is empty.`); }
   const out = [];
   let wt;
   if (stage === 'intent') {
-    const place = makePlace(ctx, t, {dir, started, items: wanted});
+    const place = makePlace(ctx, t, {dir, started, items: wanted, inSession});
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
+  if (inSession) {
+    return {output: [...out, `workspace: in-session (isolated worktree ${wt}; no second planner)`, `Go on in the change's folder: cd ${wt}`].join('\n') + '\n', id: null};
+  }
   const p = startPlanner(ctx, {t, wt, items: wanted, firstLook: look, brief: text, provider, model, thinking, simple});
   if (!p.ok) {
     if (p.state === 'unknown') bindContinuation(ctx, t, wt);

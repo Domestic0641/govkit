@@ -417,7 +417,7 @@ function startRun(ctx, opts) {
     // any other host checks here in the foreground, visibly. A run still going is stated, never read as a pass, and never replaced.
     const started = initiateCheck(repo, t, {ctx, fresh: opts.fresh, held: prior?.deliverCheck, stored: true});
     dc = started.dc;
-    need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)});
+    need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t), kitRoot});
     inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${started.reuse ? `${started.reuse}\n\n` : ''}${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.
     if (need.recheck) inputs += `\n## Changed since the fresh review (${need.recheck.since.slice(0, 9)})\n\n${filesSince(repo, t.name, need.recheck.since).join('\n') || 'no file'}\n`;
@@ -833,7 +833,7 @@ export function autoStart(ctx, t, actions, {any = false} = {}) {
 function startReviewer(ctx, doc, t, {action, name, to}) {
   const unit = action === 'planning' && name === 'plan written' && to === 'plan-review' ? 'plan-review' : action === 'execute' && name === 'delivered' && to === 'delivery-review' ? 'delivery-review' : null;
   if (!unit) return null;
-  const {repo} = ctx, l = ctx.launcher, by = `govkit hand ${t.name} --unit ${unit}`;
+  const {repo, kitRoot} = ctx, l = ctx.launcher, by = `govkit hand ${t.name} --unit ${unit}`;
   const what = unit === 'plan-review' ? 'the plan review, by a fresh reviewer' : 'the delivery review, by a fresh reviewer';
   try {
     let cmd = by;

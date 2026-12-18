@@ -1068,3 +1068,126 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 84c7a87fc
+summary: task 4: extracted gate-snapshot.mjs, wired unified Gate 5/6/7 and isolated Verification dispatch in advance.mjs and complete.mjs, and verified advance.test.mjs
+task: 4
+outcome: done
+worker: tasks-20261218121049 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/gate-snapshot.mjs` and `govkit/bin/lib/advance.mjs` implement the shared snapshot collector, committed `# Plan` baseline, `deliver-check` evidence, unchanged `# Intent` Gate 4 binding, Gate 5 `evaluateTaskExecution` routing, and idempotent isolated `delivery-review` dispatch on Gate 6 escalation.
+- Fixed `govkit/bin/lib/complete.mjs` (`acceptedRun`) so `stale-proof-veto` blocks completion with `gate-failed` (`retry-safe`) even when `--owner` is provided, matching `head-drift-veto` and Gate 7 veto rules.
+- Verified `tests/govkit/advance.test.mjs` passes all 10 tests with 0 failures.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 10 passed, 0 failed (`tests/govkit/advance.test.mjs`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 84c7a87fc
+summary: Verified Gate 5 admission across gates-core, hand-core, hand, loop, and tests; all 60 tests pass.
+task: 6
+outcome: done
+worker: tasks-20261218121326 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/gates-core.mjs`: `evaluateTaskExecution` owns Gate 5 admission (`effectivePending >= loopMinTasks` forces `loop`, non-command `verify` / protected surface / `risk === 'high'` forces `worker`, valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` allows `in-context`, otherwise `worker`, with no legacy file-count cutoff when `where` is supplied).
+- Verified `govkit/bin/lib/hand-core.mjs`: `tasksPacket` and `loopInputsOf` require `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }` via `assertAdmissionInputs` and route admission through `admitTaskExecution` (`evaluateTaskExecution`).
+- Verified `govkit/bin/lib/hand.mjs`: `tasksInputs` and `loopInputs` pass `admissionInputs(...)` (`{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }`) to `tasksPacket` and `loopInputsOf`.
+- Verified `govkit/bin/lib/loop.mjs`: `queueAdmissionContext`, `isInContextAt`, `loopTasks`, and `executionPolicy.yield` use `admitTaskExecution` (`evaluateTaskExecution`) for serial loop queueing and `Where: here` yield.
+- Verified `tests/govkit/gates-core.test.mjs` and `tests/govkit/loop.test.mjs` cover all Gate 5 admission, escalation, reopening/fresh-anchor, 3->2 pending drop, stale/bare anchor, and manual `tasksPacket` cases.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs
+- Expected: passes with 0 failures.
+- Observed: exited 0 (`tests 60`, `pass 60`, `fail 0`, `cancelled 0`, `skipped 0`, `todo 0`).
+
+## Differs from the task
+no (all 6.1–6.6 changes were already present at base `84c7a87fc`; verified code and ran the pinned proof command with no extra edits needed)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 84c7a87fc
+summary: Wired workspaceDecision in handPlannerFor, fixed kitRoot in automatic review dispatch, and updated/added slow hand tests under unified Gate 5/6
+task: 9
+outcome: done
+worker: tasks-20261218121457 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/hand.mjs`: updated `handPlannerFor` to evaluate `workspaceDecision` from item/plan-draft files, Phase 1 ratings, and capability deltas; when `!wsDecision.isolated` (`inSession`), `makePlace` creates the worktree with `inSession: true` and no Paseo workspace or second planner is started upfront (with lazy workspace creation in `handRun` when an `in-session` change later hands off a worker or reviewer).
+- `govkit/bin/lib/action.mjs`: destructured `kitRoot` in `startReviewer` (fixing `ReferenceError: kitRoot is not defined` during automatic review dispatch) and passed `kitRoot` to `needsFresh` in `start`.
+- `tests/govkit-slow/hand-packets.test.mjs`: passed `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` in the 3 pure packet tests (`tasksPacket`, `loopInputsOf`, `tasksPacket` unified), updated `loopInputsOf` planner-only assertion to use a valid warm anchor (`Where: here: small local edit`), and added a test for `handPlannerFor` `in-session` placement plus lazy workspace creation on worker handoff.
+- `tests/govkit-slow/hand-end.test.mjs`: added a test verifying terminal cleanup (`accepted` and `withdrawn`) does not archive shared primary workspaces.
+- `tests/govkit-slow/hand-rereview.test.mjs`: updated `route starts the delivery review...` to trigger an isolated delivery review via diff size (`200` lines) under unified Gate 5/6, and updated `correction evidence guard...` to verify reopened repair task 2 routes to a worker while a non-reopened `Where: here: small local edit` task with `Verify: command` is refused as `planner-only` by both loop and ordinary hands.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 86 tests run, 86 passed, 0 failed (`Command exited with code 0`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

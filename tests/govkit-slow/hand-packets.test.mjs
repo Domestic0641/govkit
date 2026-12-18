@@ -19,10 +19,11 @@ import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
-import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from '../govkit/fixtures.mjs';
+import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody, itemRecord} from '../govkit/fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {draftsIn} from '../govkit/flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
+import {loadGatesConfig, readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, reviewed, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from '../govkit/hand-shared.mjs';
 
 after(cleanup);
@@ -824,9 +825,11 @@ test('pure research packet: selected questions are fenced, and missing, unfilled
 });
 
 test('pure tasks packet: task scope, pinned eligible terms, related meaning and plan-review notes over plain plan and ledger data', () => {
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const admit = {gatesConfig, pendingCount: 2, reopenedTasks: [], freshWarmTasks: []};
   const text = ATOMIC_PLAN().replace('Mechanical: ineligible: it needs judgment about the wording', 'Mechanical: ineligible: it needs judgment about the wording\nActions: ACTION-TWO-MARK'), plan = parsePlan(text);
   const note = `entry: 2\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: findings\ndate: 2026-12-14\nsession: s\nbase: a\nsummary: s\n\n- [note] NOTE-MARK · evidence: x\n`;
-  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null}, {sha1});
+  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null, ...admit}, {sha1});
   assert.deepEqual(r.numbers, [1]);
   assert.deepEqual(r.taskProfile, plan.tasks[0].profile);
   assert.equal(r.assignment.commit, 'abc123');
@@ -842,13 +845,13 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(heads.includes('Tests') && heads.includes('Documentation'));
   assert.ok(r.intro.includes('Actions:" line are approved'));
   assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
-  const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: ''}, {sha1});
+  const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: '', ...admit}, {sha1});
   assert.equal(two.assignment.task, 2);
   assert.equal(two.assignment.verify, 'command');
   assert.equal(two.assignment.mechanical, 'ineligible: it needs judgment about the wording');
   assert.deepEqual(two.assignment.actions, ['ACTION-TWO-MARK']);
   assert.deepEqual(two.assignment.write, ['README.md']);
-  assert.throws(() => tasksPacket({text, plan, tasks: [1, 2], commit: 'abc123', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task (') && /batch|one task/.test(e.message));
+  assert.throws(() => tasksPacket({text, plan, tasks: [1, 2], commit: 'abc123', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task (') && /batch|one task/.test(e.message));
   const body2 = two.inputs.find(x => x.heading === 'Task 2').body;
   assert.match(body2, /TASK-TWO-MARK/);
   assert.match(body2, /Actions: ACTION-TWO-MARK/);
@@ -857,15 +860,17 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(heads2.includes('Meaning: Executive summary') && heads2.includes('Meaning: Decisions'));
   assert.ok(!heads2.some(h => h.startsWith('Meaning: How each scenario is shown')), 'task 2 realizes Decisions: no scenario rows');
   assert.ok(heads2.includes('Tests') && heads2.includes('Documentation'));
-  assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
-  assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task ('));
   const noBlock = text.replace(/### 1\. [^\n]*/, '### One');
-  assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task ('));
   const localText = text.replace('Where: a worker', 'Where: here: small local edit');
-  assert.throws(() => tasksPacket({text: localText, plan: parsePlan(localText), tasks: [1], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('planner-only ('));
+  assert.throws(() => tasksPacket({text: localText, plan: parsePlan(localText), tasks: [1], commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('planner-only ('));
 });
 
 test('pure loop packet and inputs: minimal eligible packet, bounded previous attempt, and delivery correction lines over plain data', () => {
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const admit = {gatesConfig, pendingCount: 2, reopenedTasks: [], freshWarmTasks: []};
   const text = ATOMIC_PLAN(), plan = parsePlan(text);
   const packet = loopPacket({task: 1, title: 'Add search', proof: {command: 'test -f search.txt', expected: 'shows it'}, write: ['search.txt'], read: ['README.md'], actions: ['A']},
     {steps: 'do it', attempt: 2, failure: 'x'.repeat(4100), diff: '+line', corrections: ['- [corrected] fix it']});
@@ -876,16 +881,16 @@ test('pure loop packet and inputs: minimal eligible packet, bounded previous att
   assert.ok(packet.includes('… (cut after 4000 characters)'));
   assert.ok(!packet.includes('x'.repeat(4001)));
   assert.throws(() => loopPacket(null), /needs the task it dispatches/);
-  const r = loopInputsOf({text, plan, loop: {task: 1, attempt: 2, failure: 'boom', diff: '+x'}, commit: 'c1', ledgerText: '', pinned: null}, {sha1});
+  const r = loopInputsOf({text, plan, loop: {task: 1, attempt: 2, failure: 'boom', diff: '+x'}, commit: 'c1', ledgerText: '', pinned: null, ...admit}, {sha1});
   assert.deepEqual(r.numbers, [1]);
   assert.equal(r.assignment.commit, 'c1');
   assert.equal(r.inputs[0].heading, 'Task 1');
   assert.match(r.inputs[0].body, /## Task 1/);
   assert.match(r.inputs[0].body, /## The previous attempt \(attempt 2\)/);
-  const r2 = loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}, {sha1});
+  const r2 = loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1', ...admit}, {sha1});
   assert.equal(r2.assignment.task, 2); assert.equal(r2.assignment.mechanical, 'ineligible: it needs judgment about the wording');
   assert.equal(r2.assignment.verify, 'command');
-  assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('planner-only ('));
+  assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here: small local edit', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here: small local edit', 1)), loop: {task: 1, attempt: 1}, commit: 'c1', ...admit}, {sha1}), e => e.message.startsWith('planner-only ('));
 });
 
 // Unified task format: every worker task, whatever its profile or Verify mode, is pinned and enforced by the same hand rules.
@@ -959,12 +964,14 @@ test('uniform task pin: a clean Write: none observation return is accepted, and 
 }));
 
 test('pure unified tasks packet: Verify and Profile are read from the plan and the assignment pins verify uniformly', () => {
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const admit = {gatesConfig, pendingCount: 2, reopenedTasks: [], freshWarmTasks: []};
   const text = UNIFIED_PLAN(), plan = parsePlan(text);
-  const one = tasksPacket({text, plan, tasks: [1], commit: 'c1', planFormat: 'unified-1'}, {sha1});
+  const one = tasksPacket({text, plan, tasks: [1], commit: 'c1', planFormat: 'unified-1', ...admit}, {sha1});
   assert.equal(one.assignment.verify, 'command');
   assert.equal(one.assignment.proof.command, 'test -f search.txt');
   assert.equal(one.taskProfile.name, 'executor');
-  const two = tasksPacket({text, plan, tasks: [2], commit: 'c1', planFormat: 'unified-1'}, {sha1});
+  const two = tasksPacket({text, plan, tasks: [2], commit: 'c1', planFormat: 'unified-1', ...admit}, {sha1});
   assert.equal(two.assignment.verify, 'observation');
   assert.equal(two.assignment.proof.command, null);
   assert.equal(two.assignment.proof.expected, 'the notes are accurate');
@@ -1039,4 +1046,23 @@ test('review keeps evidence and offers once', () => inRepo(repo => {
   assert.equal(filed[0].summary, 'Cache the search index');
   assert.equal(filed[0].status, 'offered');
   assert.equal(filed[0].for, 'notes');
+}));
+
+test('handPlannerFor applies workspaceDecision: in-session skips workspace and planner, and lazily creates workspace on worker handoff', () => inRepo(repo => {
+  const base = seed(repo);
+  commitRecords({repo, files: [{path: 'items/beta.md', content: itemRecord('beta', {base, noChange: true}).replace('## What changes\n- It works.', '## What changes\n- `README.md`: add one note')}], message: 'add beta'});
+  const {l, calls} = fake(DETACH);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  firstLook(ctx(repo), 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  const r = hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'beta'});
+  const wt = join(repo, '.govkit', 'worktrees', 'p1');
+  assert.equal(r.id, null);
+  assert.match(r.output, /^workspace: in-session \(isolated worktree /m);
+  assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'in-session change creates no Paseo workspace upfront');
+  assert.ok(!calls().some(c => c[0] === 'run'), 'in-session change starts no second planner');
+  assert.equal(JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8')).inSession, true);
+  // Handing a worker (research at meaning stage) lazily creates the Paseo workspace.
+  writeFileSync(join(drafts(wt), 'research.question.md'), question(1, 'Q-LAZY'));
+  hand(ctx(wt, {launcher: l}), {...P, unit: 'research', questions: '1'});
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')), 'workspace created lazily on worker handoff');
 }));
