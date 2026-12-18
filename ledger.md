@@ -10662,3 +10662,78 @@ concerns: completion-item-blob
 
 ## What was withdrawn
 The plan completion-item-blob, for the items completion-item-blob. Nothing was committed on change/completion-item-blob, so the command removed the branch, its worktree, its drafts and its workspaces.
+
+---
+
+entry: 95
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: d6e4c587-db82-4ce4-905b-22fde8428f7b
+authority: yes
+base: 7420b9fa7
+summary: Approve intent for loop-correctness-and-recovery (immutable completed tasks with in-code proof refresh, grouped post-review remediation, per-task/per-phase 2-round reset, recoverable non-protected write-list misses, and R9 metadata hashing)
+concerns: loop-correctness-and-recovery (execution, review, planning)
+checked: 2026-12-18T15:40:06.987Z
+recorded: 2026-12-18T15:43:34.792Z
+
+## Approved
+- item loop-correctness-and-recovery
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes execution-loop verification, write-boundary recovery, delivery-remediation routing, and owner-stop round counting; isolated on a branch with tests and independent delivery review, keeping protected-surface and proof gates intact
+- Openness: middle: Core outcomes are agreed by the owner, while exact recovery mechanics for out-of-scope edits, grouped remediation structure, and section-hash migration are settled in planning
+- Reach: high: Touches core execution, delivery, finding-round, action-routing, and section-hash modules plus capability specs and fast/slow test suites
+
+### Item 1 of 1: Make the execution loop recover cleanly without reopening completed tasks
+
+- Capability: execution (existing), review (existing), planning (existing)
+- Depends on: nothing
+
+**Why**
+
+Today the execution loop re-dispatches fresh worker sessions for already-completed tasks whenever a later task edits a shared file, reopens multiple original tasks for delivery-review fixes, trips the two-round owner stop across unrelated tasks, and hard-blocks on small non-protected write-list or metadata omissions. This wastes tokens, multiplies worker sessions, and interrupts the owner for routine recoverable issues.
+
+**What changes**
+
+- Completed, verified tasks stay immutable: when a later task touches a shared file or appends new tasks, stale proofs on unchanged earlier tasks are re-run directly in code instead of spawning a new worker session; only a failing proof triggers a new fix task.
+- Post-review delivery findings are dispatched as one new grouped remediation task with per-finding traceability rather than reopening completed original tasks.
+- The two-round owner-stop counter for execution resets whenever a task completes and moves to the next task or when the change advances to a new phase, and already-passing task evidence is never stamped as blocked when a later task stops the loop.
+- Non-protected write-list misses recover safely without tripping an owner stop or an unnecessary plan review, successful edits from an earlier retry carry into the next task's authorized paths, and non-protected plan metadata edits stay outside the protected meaning hash.
+
+**You will see**
+
+- A multi-task loop run where later tasks touch shared files finishes without re-spawning worker sessions for already-completed tasks; stale proofs are refreshed directly in code.
+- After a delivery review with findings, one new remediation task fixes the findings while earlier task history stays intact.
+- Blocking once on task 1 and succeeding on retry resets the execution stop counter going into task 2, and a non-protected write-list or metadata adjustment recovers without an extra plan review or owner interruption.
+
+**Not included**
+
+- Closing non-filed/blocked loop worker sessions and prior loop terminals, running the loop detached with a status log, and slimming task-worker packets (planned next as `loop-hygiene-and-lean-packets`).
+- Verification hardening, research `answers:` validation, and cost measurement updates (planned separately after the parallel research-outside-planning change lands).
+- Compact owner-ask formatting and visual explorer UI (independent follow-up item).
+- Any weakening of protected-surface walls, independent proof checks, or owner-authority stops.
+
+### Follow-ups taken up
+
+- reset-the-2-round-owner-stop-counter-per-20261218 · for execution · Reset the 2-round owner-stop counter per task when a task completes and moves to the next · taken up by item loop-correctness-and-recovery
+- re-run-stale-task-proof-commands-directl-20261217 · for execution · Re-run stale task Proof commands directly in code before spawning a worker · taken up by item loop-correctness-and-recovery
+- do-not-mark-unchanged-earlier-tasks-evid-20261215 · for review · Do not mark unchanged earlier tasks evidence-stale when a plan revision appends new tasks · taken up by item loop-correctness-and-recovery
+- group-post-review-finding-corrections-in-20261217 · for review · Group post-review finding corrections into one correction task instead of reopening multiple original tasks · taken up by item loop-correctness-and-recovery
+- dispatch-delivery-review-remediation-as-20261217 · for execution · Dispatch delivery-review remediation as one combined worker unit instead of reopening individual tasks · taken up by item loop-correctness-and-recovery
+- make-loop-write-list-misses-recoverable-20261217 · for execution · Make loop Write-list misses recoverable without tripping the 2-block owner stop · taken up by item loop-correctness-and-recovery
+- exclude-non-protected-plan-metadata-part-20261217 · for planning · Exclude non-protected plan metadata (Parts affected, Kit text proof, Research relied on) from plan.meaning hash so task-only corrections do not trigger extra plan reviews · taken up by item loop-correctness-and-recovery
+- carry-successful-retry-edits-into-the-ne-20261216 · for execution · Carry successful retry edits into the next loop task’s authorized paths · taken up by item loop-correctness-and-recovery
+- update-stale-profile-names-in-capabiliti-20261217 · for new capability · **Update stale profile names in capabilities/execution.md (execution):** Requirement R7, Scenario Profile-bounded cold retries and escalation (capabilities/execution.md:88) still names (normal-planner, strong-architect) as examples of expensive judgment/architect profiles taking zero retries; update that requirement text in a small execution follow-up once difficulty-model-pairs lands. · taken up by item loop-correctness-and-recovery
+
+Planner: when you say yes, it starts on the high tier's high.planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Make the execution loop recover cleanly without reopening completed tasks (loop-correctness-and-recovery).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.

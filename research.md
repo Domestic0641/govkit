@@ -31008,3 +31008,82 @@ No tests run or implementation attempted. Only focused searches and code ranges 
 ## Supersedes
 
 none
+
+---
+
+entry: 398
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: d6e4c587-db82-4ce4-905b-22fde8428f7b
+authority: none needed
+base: 7420b9fa7
+summary: Map exact existing capability requirements, scenarios, and code seams for splitting execution-loop improvements into item 1a (loop-correctness-and-recovery: immutable completed tasks with in-code stale proof refresh, grouped post-review remediation task instead of reopening completed tasks, per-task/per-phase 2-round owner-stop reset and no route:blocked stamp on passing evidence, recoverable non-protected Write-list misses, excluding non-protected plan metadata from plan.meaning hash, carrying retry edits into authorized paths) and item 1b (loop-hygiene-and-lean-packets: closing non-filed/blocked loop worker sessions and prior terminals, detached loop with status log instead of blank terminal tab, lean task-worker packet). Identify exact requirement IDs, conflicting scenarios, and non-overlap boundary between 1a and 1b.
+concerns: execution, review, planning, sessions, kit-text
+status: open
+
+
+## Question
+Map exact existing capability requirements, scenarios, and code seams for splitting execution-loop improvements into item 1a (loop-correctness-and-recovery: immutable completed tasks with in-code stale proof refresh, grouped post-review remediation task instead of reopening completed tasks, per-task/per-phase 2-round owner-stop reset and no route:blocked stamp on passing evidence, recoverable non-protected Write-list misses, excluding non-protected plan metadata from plan.meaning hash, carrying retry edits into authorized paths) and item 1b (loop-hygiene-and-lean-packets: closing non-filed/blocked loop worker sessions and prior terminals, detached loop with status log instead of blank terminal tab, lean task-worker packet). Identify exact requirement IDs, conflicting scenarios, and non-overlap boundary between 1a and 1b.
+
+## Where to look
+capabilities/execution.md capabilities/review.md capabilities/planning.md capabilities/sessions.md capabilities/kit-text.md govkit/bin/lib/deliver.mjs govkit/bin/lib/deliver-core.mjs govkit/bin/lib/loop-core.mjs govkit/bin/lib/loop.mjs govkit/bin/lib/finding-core.mjs govkit/bin/lib/action.mjs govkit/bin/lib/section-hash.mjs govkit/bin/lib/hand.mjs
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 399
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: d6e4c587-db82-4ce4-905b-22fde8428f7b
+authority: none needed
+base: 7420b9fa7
+summary: Mapped correctness and recovery separately from session hygiene and packet size, including requirement conflicts and implementation seams.
+concerns: execution, review, planning, sessions, kit-text
+answers: 1
+outcome: answered
+
+## Answer
+Observation, high confidence: the correctness item owns task identity, evidence validity, correction routing, retry counting, boundary recovery, and protected-meaning classification. The hygiene item owns lifecycle cleanup, loop presentation and packet composition. They can share files without sharing behavior. The following IDs are scoped to their named capability files.
+
+- Immutable completed tasks and in-code stale proof refresh: execution requirement R7, scenarios “Verifying a worker task return” and “Yielding to the planner”; review requirement R4, scenarios “A correction is checked again” and “Trustworthy cumulative checks”; planning requirement R11, “A task's proof”. `deliver.mjs` `deliveredTasks` currently makes done depend on unchanged terms and code, and `pendingTaskList` queues tasks that no longer qualify; `repairTasks`, `repairFreshness`, and `deliver-core.mjs` `repairTasksFromPlan` deliberately reopen disposition-mapped tasks. `deliver.mjs` `worktreeProof` and `checkFor` are existing independent execution and reusable check seams. Immutable task completion must not mean stale evidence passes: refresh independently against current inputs and stop on failures, without redispatching a completed implementation task. This changes current implementation, not a scenario explicitly requiring stale tasks to reopen.
+- Grouped post-review remediation: review R7 “A delivery-only finding” and “Related symptoms appear”, R6 “An open finding”, and R4 “A reviewed delivery is corrected” and “Trustworthy cumulative checks” require settled findings, only necessary correction, and rechecking affected conclusions. The existing disposition mapping and `action.mjs` delivery-corrected/repair-outstanding gates assume named original tasks reopen and require new current-round task evidence. Replace this mechanism consistently with a new grouped remediation task, retaining per-finding disposition and traceability, original task history and current independent evidence; no requirement literally says an original task must reopen. Planning R16 “Self-consistent task boundary” still applies.
+- Two rounds: review R8 “A third round”, “Every unsupervised retry counts”, “Consecutive execution retries”, “No separate counter”, and “The owner answers” currently count execution cycles across tasks and reset on recorded owner answers, not on passing a task. Per-task execution resets therefore conflict with these explicit change-wide/same-stop scenarios; per-phase separation already exists in `finding-core.mjs` `roundsSince` via separate plan-review, delivery-review and execution arrays, with owner-answer cycle-specific handling. A requirement/scenario revision needs the owner's authority; preserve independently counted review phases, deduplication, ledger-derived history, owner-stop enforcement and no bypass through ordinary owner words. `hand.mjs` `fileLoopEvidence` normalizes returned entries to pending; `action.mjs` route processing stamps every pending draft entry with the chosen route. Thus a mixed blocked route can stamp a pass as blocked and `roundsSince` counts route, not outcome. Separate the passing entry's route from the actual blocked entry without losing the blocker or its round.
+- Recoverable non-protected Write-list misses and retry edits: execution R7 “Dispatching a worker task” and “Verifying a worker task return” require pinned assignment and boundary checking, including read-only `Write: none`; R6 “A worker is blocked” forbids bypassing authority, findings, limits or owner decisions. `loop-core.mjs` `collect` stops immediately at `writeBoundary` with `out-of-scope`; `startTask` snapshots each retry and bypasses dirty check on retry, while `ownedPaths`/`accept` attribute allowed writes using first/attempt/run baselines. Re-slicing or recovering a non-protected miss must not silently expand pinned authority, accept the out-of-bound change or overwrite unrelated work; the authorized path and disposition mechanism needs explicit design. Retain earlier in-bound retry edits across a later pass, and test restart and snapshot uncertainty. Protected/owner-only changes remain stops, not automatic recovery. R7 cold retry ceilings, repeated-failure and timeout stops remain binding.
+- Plan metadata: planning R9 “Implementation listings stay outside meaning” explicitly excludes file lists and kit-text proof rows when observable meaning is unchanged; R8 protects draft approval. `section-hash.mjs` `parseChangeSections` puts all Plan subsections except Execution exceptions and Tasks into `plan.meaning`; `hashSections` digests that. Restrict exclusion to identified non-protected metadata, never decisions, scenarios, exclusions, restricted actions or owner-observable meaning; account for old stored hashes and existing gate consumers before choosing a migration. Planning R9 is already the desired distinction; the current parser can conflict with it for implementation-only listings.
+- Hygiene: sessions R4 “A failed worker” explicitly keeps a failed hand-over session open until rehand or change end, conflicting with earlier closure of non-filed/blocked loop workers. R4 “A result is filed” requires retained readable logs and recoverability; sessions R14 requires confirming terminal state before treating a cancellation as stopped. Narrow any authorized requirement change to safely terminal loop attempts, retaining logs and unresolved/live-worker safeguards. Sessions R13 requires a visible background loop and one boundary wake; detached process plus status log is compatible only if the status is actually accessible and recovery/notification semantics remain intact. `loop.mjs` `startLoopHost` currently prefers a terminal then detached with ignored stdio; `action.mjs` loop start/status and host record, `loop.mjs` `executionHost` and recovery, and `hand.mjs` `fileLoopEvidence`/`closeWorker` are lifecycle seams. Prior terminal cleanup must not kill an active or uncertain run.
+- Lean packet: execution R7 “Dispatching a worker task” already requires a minimal single-task packet, pinned terms, and bounded cold-retry envelope; review R5 concerns reviewer packets, not a license to remove task authority. `hand-core.mjs` `loopPacket` and `loopInputsOf`, `hand.mjs` assembly, and worker card/template inputs are the seams. Keep the task's assignment, relevant authority, result contract, correction context and bounded failure/diff needed to work safely; remove duplicate or irrelevant context only. Kit-text R1–R4 govern any card/rule/template edits and owner approval of limit growth; R5 concerns stage inputs and is adjacent, not a blanket packet rule.
+
+Inference, medium-high confidence: these are separable wanted outcomes even where `loop.mjs`, `hand.mjs`, or tests overlap. Correctness must not depend on closing sessions, using detached launch, or slimming packets; hygiene must not change evidence acceptance, retry counting, task reopening or authorization. Agree a stable hand/loop interface or sequence shared-file edits; no substantive dependency is established by static reading alone.
+
+## Repository surfaces
+- `capabilities/execution.md`, `capabilities/review.md`, `capabilities/planning.md`, `capabilities/sessions.md`, `capabilities/kit-text.md` — exists; governing requirements and specific scenarios cited above.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs` — exists; task completion, repair freshness and proof/reuse seams.
+- `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs` — exists; retry, write boundaries, ownership, queue, launch and lifecycle.
+- `govkit/bin/lib/finding-core.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/section-hash.mjs` — exists; ledger-derived rounds, route stamping/gates and section hashes.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs` — exists; loop evidence filing, session closing, packet builder and retry checks.
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/section-hash.test.mjs`, `tests/govkit/change-artifact.test.mjs`, `tests/govkit/check-route.test.mjs` — exists; focused candidates for loop, lifecycle, hash and route changes.
+- `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs` — exists; affected slow-lane candidates, name exact affected files in task proof after implementation scope is established.
+- `.govkit/drafts/plan-loop-correctness-and-recovery/research.question.md` — exists; the handed question; no independent open-plan inventory was established.
+
+## External sources
+None needed: this is a bounded map of the repository's own current requirements and code, not an external-practice choice.
+
+## What this changes
+Keep the two outcomes distinct; plan the explicit owner-authorized requirement changes for execution-round resets and failed-loop-session retention rather than describing them as mere fixes. Retain all independent-proof, protected-boundary, finding and uncertain-worker stops. Reconcile old task repair and hash consumers with the new semantics rather than changing a single function in isolation. Exact remediation grouping, metadata taxonomy, safe miss recovery and hash compatibility remain design decisions.
+
+## Not checked
+No code was changed and no tests were run. The named modules were searched and relevant ranges inspected, not read exhaustively; test files were inventoried by targeted search, not individually evaluated. No runtime reproduction, complete open-plan inventory, downstream hash consumer audit, host behavior check, or historical research comparison was performed. Requirement changes and safety details need planner review.
+
+## Supersedes
+None identified.
