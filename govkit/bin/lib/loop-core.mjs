@@ -39,7 +39,7 @@ export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSes
     plannerSession,
     tasks: (tasks ?? []).map(t => typeof t === 'object' && t ? t : {n: t}).map(t => ({n: t.n, write: [...(t.write ?? [])], read: [...(t.read ?? [])],
       profile: t.profile ?? null, verify: t.verify ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
-    current: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
+    current: null, pause: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
     host: {kind: null, id: null, pid: null},
   };
 }
@@ -230,7 +230,7 @@ const notifyText = state => state.state === 'finished'
 export {notifyText};
 export function blockLoop(loop, blocker) {
   const st = loop.state, rec = blocker?.task === undefined ? null : taskRec(st, blocker.task);
-  st.state = 'blocked';
+  st.state = 'blocked'; st.pause = null;
   st.blocker = {...blocker, at: iso(loop.clock())};
   if (rec) rec.state = 'blocked';
   // A stop another process already recorded wins over this proposed blocker: the run reports that stop's own reason and keeps its wake state.
@@ -385,8 +385,15 @@ function collect(loop, rec) {
       try { got = loop.host?.result?.(loop, {task: rec.n, attempt: at.attempt, hand: at.hand, ref: at.ref, profile: at.profile}) ?? {state: 'waiting'}; }
       catch (e) { got = {state: 'failed', why: firstLine(e), hand: at.hand}; }
     }
-    if (!got || got.state === 'waiting') { st.state = 'waiting'; loop.save(); return {action: 'waiting', task: rec.n, attempt: at.attempt}; }
+    if (!got || got.state === 'waiting') {
+      const prior = st.pause;
+      st.pause = got?.paused === true ? {why: boundedText(got.why || 'the worker is waiting for a permission answer', LOOP_TEXT_MAX), task: rec.n, attempt: at.attempt} : null;
+      st.state = 'waiting';
+      if (loop.save().adopted) return stoppedStep(loop);
+      return {action: 'waiting', task: rec.n, attempt: at.attempt, pause: st.pause, pauseChanged: JSON.stringify(prior ?? null) !== JSON.stringify(st.pause)};
+    }
   }
+  st.pause = null;
   at.result = null;
   if (got.hand && !at.hand) at.hand = got.hand;
   // The wait is over: a stop that landed while the worker was out ends the run here, and what came back is not settled into it.
@@ -622,7 +629,7 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
   say(`loop ${loop.run} for ${loop.plan}: ${loop.state.tasks.length} task${loop.state.tasks.length === 1 ? '' : 's'}, ${loop.mode}`);
   for (let i = 0; i < maxSteps; i++) {
     const r = progress(loop);
-    if (r.action === 'waiting') { loop.host?.sleep?.(1000); continue; }
+    if (r.action === 'waiting') { if (r.pauseChanged) say(r.pause ? `task ${r.task}: paused: ${r.pause.why}` : `task ${r.task}: resumed waiting`); loop.host?.sleep?.(1000); continue; }
     if (r.action === 'dispatched') say(`task ${r.task}: attempt ${r.attempt} started on the ${r.profile} profile`);
     else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`);
     else if (r.action === 'retry') say(`task ${r.task}: failed; retrying once on the ${r.next?.profile} profile`);

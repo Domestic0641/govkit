@@ -149,3 +149,88 @@ none
 
 ## Findings
 - [note] Test-first red evidence was not observed in this attempt; the tests were already present on handover.
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 144ddb1b7
+summary: added safe prior ended loop terminal cleanup with durable output preservation and dead-loop idle hand fence clearing on confirmed close
+task: 2
+outcome: done
+worker: tasks-20261218231832 · gemini-helium
+
+## Done
+- `govkit/bin/lib/loop-host.mjs`: added `cleanupPriorLoopTerminal` to capture and preserve readable output to `.govkit/hand/loop-logs/<plan>-<run>.log` (and verify readability) before disposing of a confirmed-ended prior loop terminal, keeping it open if the loop is active/uncertain, the terminal state is uncertain, or preservation fails.
+- `govkit/bin/lib/hand.mjs`: updated `handStop` to clear a dead/stopped loop's idle loop-owned hand fence only when the loop record is inactive, the loop host state is `gone`, the worker state is `idle`, and `closeWorker` succeeds; otherwise the `unresolved` fence is retained.
+- `govkit/bin/lib/action.mjs`: wired `cleanupPriorLoopTerminal` into `loopCommand` `sub === 'start'` before launching a new run, and reconciled dead-loop idle hand fences in `sub === 'stop'` under the same confirmed-close rule.
+- `tests/govkit/loop-cli.test.mjs`: added tests for prior ended loop terminal cleanup (output preserved and readable after disposal; terminal kept open when capture fails) and `loop stop` dead-loop idle fence clearing (retained on failed close; cleared and new loop admitted on confirmed close).
+- `tests/govkit-slow/hand-return.test.mjs`: added tests for `hand stop` clearing a dead-loop idle hand fence on confirmed close while retaining it on refused close, active worker, or ordinary non-loop hand.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/hand-return.test.mjs
+- Expected: passes with all new assertions green.
+
+83/83 tests passed (exit 0, 45.3s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 144ddb1b7
+summary: Detached loop launch and durable permission pause state.
+task: 3
+outcome: done
+worker: tasks-20261218232309 · openai-codex/gpt-6.1-terra
+
+## Done
+
+Defaulted loop launch to a detached process, retaining an explicit terminal host option. Persisted bounded permission pause details and cleared them when waiting resumes or the worker returns; log pause transitions. Exposed the per-run log path helper and retained existing terminal and process host handling. Updated focused regressions.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs
+- Expected: passes with all new assertions green.
+
+Observed: 54 passed, 0 failed. The detached-default and pause-persistence assertions failed before implementation and passed afterwards.
+
+## Differs from the task
+
+no
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none

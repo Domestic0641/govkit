@@ -3,6 +3,7 @@ import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, wr
 import {join, dirname} from 'node:path';
 import {loopPath} from './loop-core.mjs';
 import {terminalState, stopTerminal, stopSession, confirmWorkerStopped} from './launch.mjs';
+import {run} from './session.mjs';
 
 const iso = ms => new Date(ms).toISOString();
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -89,4 +90,56 @@ export function stopLoopHost({launcher = null, host = null, workers = [], env = 
     };
   }
   return hostResult;
+}
+
+export const loopLogPath = (repo, plan, run) => join(repo, '.govkit', 'hand', 'loop-logs', `${String(plan).replace(/[^A-Za-z0-9._-]/g, '-')}-${String(run).replace(/[^A-Za-z0-9._-]/g, '-')}.log`);
+
+const ENDED_LOOP_STATES = new Set(['finished', 'blocked']);
+function extractCapturedText(raw) {
+  const s = String(raw ?? '');
+  try {
+    const j = JSON.parse(s);
+    if (typeof j === 'string') return j;
+    if (j && typeof j === 'object') {
+      const val = j.output ?? j.text ?? j.content ?? j.stdout;
+      if (typeof val === 'string') return val;
+    }
+  } catch { /* plain text output */ }
+  return s;
+}
+
+// Safely cleans a confirmed-ended prior loop terminal after preserving its readable output to a durable log file.
+// Keeps the terminal open if the loop is active/uncertain, the terminal state is uncertain, or output preservation cannot be confirmed.
+export function cleanupPriorLoopTerminal({repo, plan, launcher = null, host = null, state = null, env = process.env} = {}) {
+  const h = host ?? state?.host ?? {};
+  if (h.kind !== 'terminal' || !h.id) return {cleaned: false, kept: false, reason: 'not-terminal'};
+  if (!state || !ENDED_LOOP_STATES.has(state.state)) return {cleaned: false, kept: true, reason: 'loop-not-ended'};
+  if (!launcher) return {cleaned: false, kept: true, reason: 'no-launcher'};
+  const ts = terminalState(launcher, h.id, env);
+  if (ts.state === 'gone') return {cleaned: true, did: false, kept: false, state: 'gone'};
+  if (ts.state !== 'running') return {cleaned: false, kept: true, reason: 'terminal-state-uncertain', state: ts.state, detail: ts.detail};
+
+  let captured;
+  try {
+    const r = run(launcher, ['terminal', 'capture', String(h.id), '--json'], env);
+    if (!r.ok) return {cleaned: false, kept: true, reason: 'capture-failed', detail: r.why};
+    captured = extractCapturedText(r.out);
+  } catch (e) {
+    return {cleaned: false, kept: true, reason: 'capture-failed', detail: firstLine(e)};
+  }
+
+  const logFile = loopLogPath(repo, plan, state.run ?? h.id);
+  const logDir = dirname(logFile);
+  try {
+    mkdirSync(logDir, {recursive: true});
+    writeFileSync(logFile, captured, 'utf8');
+    // Confirm the preserved file is readable before disposing of the terminal.
+    readFileSync(logFile, 'utf8');
+  } catch (e) {
+    return {cleaned: false, kept: true, reason: 'preserve-failed', detail: firstLine(e)};
+  }
+
+  const stopped = stopTerminal(launcher, h.id, env);
+  if (stopped.ok !== true) return {cleaned: false, kept: true, reason: 'stop-failed', detail: stopped.why, logFile};
+  return {cleaned: true, did: stopped.did !== false, kept: false, logFile};
 }

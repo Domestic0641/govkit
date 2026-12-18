@@ -478,3 +478,112 @@ test('passing loop evidence clears earlier execution rounds before the next task
   const text = ['# Plan ledger: p1', e(1, 1, 'blocked', 'blocked', 'first'), e(2, 1, 'blocked', 'blocked', 'second'), e(3, 1, 'pending', 'done', 'passed'), e(4, 2, 'blocked', 'blocked', 'next')].join('\n\n---\n\n');
   assert.deepEqual(roundsSince(text), {count: 1, entries: [4]});
 });
+
+// ---- Task 2: prior ended loop terminal cleanup and dead-loop idle fence clearing
+function fakeTerminalCli(repo, {ls = [], capture = {status: 0, out: ''}, kill = {status: 0, out: '{}'}, inspect = {status: 0, out: JSON.stringify({Status: 'idle'})}, archive = {status: 0, out: '{}'}, stop = {status: 0, out: '{}'}} = {}) {
+  const log = join(repo, '.govkit', 'fake-cli.jsonl');
+  const script = join(repo, '.govkit', 'fake-paseo.mjs');
+  mkdirSync(join(repo, '.govkit'), {recursive: true});
+  writeFileSync(log, '');
+  const resp = {ls, capture, kill, inspect, archive, stop};
+  writeFileSync(script, `#!/usr/bin/env node
+import {appendFileSync} from 'node:fs';
+const args = process.argv.slice(2);
+appendFileSync(${JSON.stringify(log)}, JSON.stringify(args) + '\\n');
+const R = ${JSON.stringify(resp)};
+const send = r => { if (r.out) process.stdout.write(r.out); if (r.err) process.stderr.write(r.err); process.exit(r.status ?? 0); };
+if (args[0] === 'terminal' && args[1] === 'ls') send({status: 0, out: JSON.stringify(R.ls)});
+if (args[0] === 'terminal' && args[1] === 'capture') send(R.capture);
+if (args[0] === 'terminal' && args[1] === 'kill') send(R.kill);
+if (args[0] === 'inspect') send(R.inspect);
+if (args[0] === 'archive') send(R.archive);
+if (args[0] === 'stop') send(R.stop);
+process.exit(0);
+`, {mode: 0o755});
+  const calls = () => readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  return {launcher: {kind: 'paseo', cli: script}, calls};
+}
+
+test('prior ended loop terminal is cleaned after preserving readable output, and kept open when preservation fails', () => inRepo(repo => {
+  const wt = ready(repo);
+  store(wt, saved({state: 'finished', run: 'loop-old', host: {kind: 'terminal', id: 'term-old', pid: null, at: '2026-12-13T00:00:00.000Z', why: null}}));
+  const okCli = fakeTerminalCli(wt, {
+    ls: [{id: 'term-old', name: 'loop p1'}],
+    capture: {status: 0, out: JSON.stringify({output: 'PRIOR-LOOP-OUTPUT-123'})},
+    kill: {status: 0, out: '{}'},
+  });
+  loopCommand(ctx(wt, {launcher: okCli.launcher}), {sub: 'start', name: 'p1', policy: executionPolicy({repo: wt, name: 'p1'}), host: engineOf().host, startHost: () => ({kind: 'detached', pid: 4242})});
+  assert.ok(okCli.calls().some(a => a[0] === 'terminal' && a[1] === 'kill' && a[2] === 'term-old'), 'ended prior terminal is killed after preservation');
+  const logFile = join(wt, '.govkit', 'hand', 'loop-logs', 'p1-loop-old.log');
+  assert.equal(existsSync(logFile), true, 'preserved log file exists');
+  assert.equal(readFileSync(logFile, 'utf8'), 'PRIOR-LOOP-OUTPUT-123', 'preserved output is readable after disposal');
+
+  // When capture fails, the prior terminal is kept open (no kill).
+  store(wt, saved({state: 'blocked', run: 'loop-failcap', host: {kind: 'terminal', id: 'term-keep', pid: null, at: '2026-12-13T00:00:00.000Z', why: null}}));
+  const failCli = fakeTerminalCli(wt, {
+    ls: [{id: 'term-keep', name: 'loop p1'}],
+    capture: {status: 1, err: 'capture unavailable'},
+    kill: {status: 0, out: '{}'},
+  });
+  loopCommand(ctx(wt, {launcher: failCli.launcher}), {sub: 'start', name: 'p1', policy: executionPolicy({repo: wt, name: 'p1'}), host: engineOf().host, startHost: () => ({kind: 'detached', pid: 4243})});
+  assert.equal(failCli.calls().some(a => a[0] === 'terminal' && a[1] === 'kill' && a[2] === 'term-keep'), false, 'terminal is kept open when capture fails');
+}));
+
+test('`loop stop` clears a dead-loop idle hand fence on confirmed close and admits a new loop, while retaining it on failed close', () => inRepo(repo => {
+  const wt = ready(repo);
+  const runId = 'loop-20261213000000';
+  const handId = 'tasks-20261213000000';
+  const handDir = join(wt, '.govkit', 'hand', handId);
+  mkdirSync(handDir, {recursive: true});
+  writeFileSync(join(handDir, 'hand.json'), JSON.stringify({
+    id: handId, owner: 'loop', loop: {run: runId}, target: 'p1', unit: 'tasks 1', state: 'running', ref: 'sess-1', unresolved: true,
+  }, null, 2) + '\n');
+  store(wt, saved({run: runId, state: 'running', host: {kind: 'detached', pid: 99999999}}));
+
+  // Failed close retains the unresolved fence.
+  const refuseClose = fakeTerminalCli(wt, {
+    inspect: {status: 0, out: JSON.stringify({Status: 'idle'})},
+    archive: {status: 1, err: 'cannot archive'},
+    stop: {status: 0, out: '{}'},
+  });
+  const r1 = loopCommand(ctx(wt, {launcher: refuseClose.launcher}), {
+    sub: 'stop', name: 'p1',
+    stopHost: () => ({ok: false, hostStopped: true, unresolved: [{id: handId, ref: 'sess-1', state: 'idle', detail: 'idle'}], why: 'unresolved'}),
+  });
+  assert.equal(r1.state, 'unresolved', 'failed close retains unresolved state');
+  assert.equal(JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8')).unresolved, true, 'hand fence remains unresolved');
+
+  // Re-arm loop and succeed on close: fence clears and a new loop start is admitted.
+  store(wt, saved({run: runId, state: 'running', host: {kind: 'detached', pid: 99999999}}));
+  const okClose = fakeTerminalCli(wt, {
+    inspect: {status: 0, out: JSON.stringify({Status: 'idle'})},
+    archive: {status: 0, out: '{}'},
+    stop: {status: 0, out: '{}'},
+  });
+  const r2 = loopCommand(ctx(wt, {launcher: okClose.launcher}), {
+    sub: 'stop', name: 'p1',
+    stopHost: () => ({ok: false, hostStopped: true, unresolved: [{id: handId, ref: 'sess-1', state: 'idle', detail: 'idle'}], why: 'unresolved'}),
+  });
+  assert.equal(r2.state, 'blocked', 'confirmed close clears unresolved state');
+  const cleared = JSON.parse(readFileSync(join(handDir, 'hand.json'), 'utf8'));
+  assert.equal(cleared.unresolved, false, 'hand fence cleared');
+  assert.equal(cleared.closed, true, 'hand marked closed');
+  const started = loopCommand(ctx(wt, {launcher: okClose.launcher}), {
+    sub: 'start', name: 'p1', policy: executionPolicy({repo: wt, name: 'p1'}), host: engineOf().host, startHost: () => ({kind: 'detached', pid: 4244}),
+  });
+  assert.equal(started.state, 'running', 'new loop start is admitted after fence cleared');
+}));
+
+
+test('both status commands show recent progress and the active pause', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt), state = saved({pause: {task: 2, attempt: 1, why: 'permission needed'}});
+  store(wt, state);
+  const dir = join(wt, '.govkit', 'hand', 'loop-logs');
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, `p1-${state.run}.log`), Array.from({length: 30}, (_, i) => `progress ${i}`).join('\n') + '\n');
+  for (const output of [loopCommand(x, {sub: 'status', name: 'p1'}).output, status(x).output]) {
+    assert.match(output, /permission needed/);
+    assert.match(output, /progress 29/);
+    assert.doesNotMatch(output, /progress 0\b/);
+  }
+}));
