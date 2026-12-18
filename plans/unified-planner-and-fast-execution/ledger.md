@@ -338,3 +338,30 @@ Unchanged protected sections: Items, Actions that need a yes, Execution exceptio
 - Preserved manual scenarios, waivers, text-limit raises, open findings, stale proof, and HEAD drift as independent Gate 7 auto-merge vetoes.
 - Unified the read-volume budget under a single `effectiveReadBudget` source (`gates.yaml` default + optional `govkit.yaml` override) fed into `start planning`, Gate 1 research-plan inputs, and `govkit framework gates`.
 - Extracted shared `gate-snapshot.mjs` collector, wired Gate 5 admission in `hand-core.mjs` + reopened warm-anchor invalidation, wired Gate 6 isolated reviewer dispatch + merge blocking, corrected research citations (`#394`–`#397`, disclosing `#389`/`#396` stops), reworked `Kit text proof` (one home per judgment, zero raises), added `govkit/docs/install-and-update.md`, and bounded every task to at most 4 writes and 5 steps.
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 8349ad1c4
+summary: Re-check passed: all 13 findings from entry 2 are settled in commit 8349ad1c4 and approved by the owner
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+
+## Checked
+Commit 8349ad1c4: plans/unified-planner-and-fast-execution/change.md, plans/unified-planner-and-fast-execution/ledger.md (entries 1–3, owner approval "Yes" for revised Meaning and re-check in context), items unified-planner-and-fast-execution, and all 13 findings from plan review entry 2.
+
+## Judgment
+Passed. Every finding from entry 2 (2.1–2.13) is directly and completely addressed in commit 8349ad1c4: risk is raised to high; all-low unprotected `in-session` changes use an isolated Git worktree without a second Paseo workspace/planner plus a defensive `removePlace` primary-checkout refusal guard and offline `git-store.mjs` tests (Tasks 7–9); `workspaceDecision` fails closed on unknown scope and enforces monotonic late escalation (Tasks 1, 8); Gate 7 retains independent vetoes on manual scenarios, waivers, text-limit raises, open findings, stale proof, and HEAD drift (Tasks 1, 4, 8); ultra-light `# Plan` minimum evidence and no-review `deliver-check` recording are specified and tested (Tasks 3–5); `hand-core.mjs` admission and reopened-finding warm-anchor invalidation share `evaluateTaskExecution` with `loop.mjs` (Task 6); Gate 6 escalation wires idempotent isolated reviewer dispatch and merge blocking (Tasks 4, 8); `effectiveReadBudget` gives the read budget one source fed into `start planning`, Gate 1, and `framework gates` (Tasks 1, 2, 11); research citations `#394`–`#397` and budget stops `#389`/`#396` are accurately recorded; `Kit text proof` has one home per judgment and zero raises (Tasks 12–15); `install-and-update.md` is added with one maintained home per doc instruction (Task 16); `gate-snapshot.mjs` is extracted as the shared diff/hunk collector and every task is bounded to at most 4 writes and 5 steps with affected-only `node --test` proofs and cheapest capable profiles.
+
+## Findings
+none
