@@ -1211,3 +1211,120 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 16
 - entry 25
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: eb75aff65
+summary: Verified Intent workspaceDecision, monotonic late escalation, Gate 7 vetoes, and zero-scenario fail-closed handling, and fixed complete.mjs so owner-accepted merges do not fail with stale-proof-veto before integrate checks default-moved.
+task: 8
+outcome: done
+worker: tasks-20261218123212 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/complete.mjs` (line 348): gated the `stale-proof-veto` / `head-drift-veto` early refusal in `acceptedRun` with `!owner` so an owner-accepted merge proceeds to `integrate` for `default-moved` checking instead of failing with `gate-failed`.
+- Verified existing implementations in `govkit/bin/lib/action.mjs` (`workspaceDecision` at `intent approved and planning` and `open`, `{ gatesConfig, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks }` passed into `checkPlan` and `nextUnit`, monotonic late escalation in `checkPlanWritten`, `hasGate7Veto`, and `startReviewer`), `govkit/bin/lib/complete.mjs` (zero-scenario missing task proof fail-closed), and tests in `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, and `tests/govkit-slow/complete-merge.test.mjs`.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 127 tests ran, 127 passed, 0 failed (exit code 0, duration 99.6s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: eb75aff65
+summary: Add one-command govkit research dispatch and tests
+task: 10
+outcome: done
+worker: tasks-20261218123802 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/research.mjs`: added `dispatchResearch(ctx, args)` to initialize or read `research.question.md` via `recordNew`, build and fill a `question` entry via `newEntry`, replace the untouched placeholder template or append `\n---\n\n` + entry and compute its 1-based position, validate and update draft receipts via `recordSubmit`, and invoke `hand` (and `handWait` when `wait` is set) while wrapping launch failures/uncertainties with `question ${pos} recorded in research.question.md; retry with: govkit hand ${name} --unit research --questions ${pos}`.
+- `govkit/bin/govkit.mjs`: parsed `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]` while keeping `list` and `show` reserved and unchanged, registered dispatch in `named`, `writes`, `checkIntakeCaller`, and `refuseWhilePlanner`, and updated CLI usage and help examples.
+- `tests/govkit/research.test.mjs`: verified red first, then added tests covering empty/untouched and non-empty draft dispatch with preserved receipts, exact question position handoff, `list`/`show` preservation, option/ownership/refusal enforcement, and launch failure/uncertainty recovery messages.
+
+## Proof observed
+- Command: node --test tests/govkit/research.test.mjs
+- Expected: passes with 0 failures.
+
+Observed 9 tests run, 9 passed, 0 failed (`node --test tests/govkit/research.test.mjs` exited with code 0).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: eb75aff65
+summary: Wired the planning read line to the effective gate budget and verified the pinned proof.
+task: 11
+outcome: done
+worker: tasks-20261218124340 · openai-codex/gpt-6.1-terra
+
+## Done
+The existing changes in govkit/bin/lib/models.mjs resolve effectiveReadBudget from the gate and project configuration, and govkit/bin/lib/models-core.mjs formats the resulting line budget. tests/govkit/models.test.mjs checks the gate default, project override and agreement with effectiveReadBudget.
+
+## Proof observed
+- Command: node --test tests/govkit/models.test.mjs tests/govkit/start-inputs.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 37 tests passed, 0 failed.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The project configuration still maps legacy planning.read_limit to readBudgetLines, outside this task's write scope. · evidence: govkit/bin/lib/config.mjs lines 80–88; effectiveReadBudget consumes readBudgetLines. · touches: delivery

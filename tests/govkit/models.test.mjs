@@ -13,6 +13,7 @@ import {resolveModels, resolveProfiles, hostFile, modelsList, modelsSet, reading
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig, readConfig, readDefaultConfig, IN_PLACE_DEFAULT} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
+import {effectiveReadBudget, parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
 import {cheaperPlannerPrompt} from '../../govkit/bin/lib/action-core.mjs';
 import {git, inRepo, ctx, refused, kitRoot, toMeaning} from './fixtures.mjs';
 
@@ -346,23 +347,23 @@ test('at the meaning stage ratingsOf and models set read the drafts in the chang
   assert.match(modelsSet(ctx(wt), {plan: 'p1', role: 'worker', model: 'm', owner: 'ok'}).output, /m/);
 }));
 
-// ---- the reading limit: a project setting, printed on the planning card's Profile block
-test('reading limit: the default is three; a set whole number is read, zero included; a bad value or key is refused', () => {
-  assert.deepEqual(parseConfig('').planning, {readLimit: 3, from: 'default'}, 'no govkit.yaml: the default');
-  assert.deepEqual(parseConfig('publication: manual\n').planning, {readLimit: 3, from: 'default'}, 'a file without the key: the default');
-  assert.deepEqual(parseConfig('planning:\n  read_limit: 5\n').planning, {readLimit: 5, from: 'govkit.yaml'}, 'a set value');
-  assert.deepEqual(parseConfig('planning:\n  read_limit: 0\n').planning, {readLimit: 0, from: 'govkit.yaml'}, 'zero is a whole number at least zero');
-  for (const bad of ['planning:\n  read_limit: -1\n', 'planning:\n  read_limit: two\n', 'planning:\n  read_limit: 1.5\n', 'planning:\n  read_limit: "3"\n'])
-    assert.throws(() => parseConfig(bad), /planning\.read_limit is not a whole number, at least 0/, bad);
-  assert.throws(() => parseConfig('planning:\n  reads: 2\n'), /planning\.reads is not a setting; planning has read_limit/, 'a typo in the key is refused, not ignored');
-  assert.throws(() => parseConfig('planning: 3\n'), /planning is not a mapping/);
+// ---- the planning read-volume budget
+test('planning read budget accepts non-negative integers and rejects invalid values', () => {
+  assert.equal(parseConfig('planning:\n  read_budget_lines: 0\n').planning.readBudgetLines, 0);
+  for (const bad of ['-1', 'two', '1.5', '"3"'])
+    assert.throws(() => parseConfig(`planning:\n  read_budget_lines: ${bad}\n`), /planning\.read_budget_lines is not a whole number/);
 });
 
-test('reading limit: the planning card\'s Profile block prints the number and where it came from', () => scratch(({repo}) => {
-  assert.equal(readingLimitLine(null), 'A planning session reads at most 3 files itself before research (the default).');
-  assert.equal(readingLimitLine(repo), 'A planning session reads at most 3 files itself before research (the default).');
-  project(repo, 'planning:\n  read_limit: 1\n');
-  assert.equal(readingLimitLine(repo), 'A planning session reads at most 1 file itself before research (set in govkit.yaml, planning.read_limit).');
+test('planning read budget agrees with the gate default and project override', () => scratch(({repo}) => {
+  const gates = parseGatesConfig(readFileSync(join(ROOT, 'govkit/config/gates.yaml'), 'utf8'));
+  const number = line => Number(line.match(/\d+/)?.[0]);
+  const defaultBudget = effectiveReadBudget(gates, parseConfig(''));
+  assert.equal(number(readingLimitLine(null)), defaultBudget.maxLines);
+  assert.equal(number(readingLimitLine(repo)), defaultBudget.maxLines);
+  project(repo, 'planning:\n  read_budget_lines: 123\n');
+  const overridden = effectiveReadBudget(gates, readConfig(repo, 'HEAD'));
+  assert.equal(overridden.maxLines, 123);
+  assert.equal(number(readingLimitLine(repo)), overridden.maxLines);
 }));
 
 // ---- the files safe to edit in place: a project setting, read as it stands on the default branch

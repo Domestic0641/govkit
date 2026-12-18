@@ -7,6 +7,9 @@
 // is skipped or replaced. `govkit models` lists the result; `govkit models set` writes a change's choice.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {loadGatesConfig, readGatesConfigFromText} from './gates-config.mjs';
+import {effectiveReadBudget} from './gates-core.mjs';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
 import {defaultOrHead, resolveDraftIn} from './inputs.mjs';
@@ -182,10 +185,13 @@ export function choiceCovers(repo, plan, called, roles) {
   try { c = changeChoices(repo, plan, roles).choices.planner; } catch { return false; }
   return coversChoice(c, called);
 }
-// The number of files a planning session reads itself before research, and where the number came from (govkit.yaml's planning.read_limit, else the default).
+// The effective line budget for the planning session, shared with gate evaluation.
 export function readingLimitLine(repo) {
-  const {readLimit, from} = repo ? readConfig(repo, defaultOrHead(repo)).planning : {readLimit: 3, from: 'default'};
-  return readingLimitText({readLimit, from});
+  const kitRoot = fileURLToPath(new URL('../..', import.meta.url));
+  const gates = repo ? loadGatesConfig(repo, {kitRoot}).config
+    : readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const project = repo ? readConfig(repo, defaultOrHead(repo)) : {};
+  return readingLimitText(effectiveReadBudget(gates, project));
 }
 // What to tell the agent after the first look or a changed rating: the slot called for, the session's, and what follows.
 export function standingText(ctx, plan, ratings, roles = kitRoles(ctx.kitRoot)) {
