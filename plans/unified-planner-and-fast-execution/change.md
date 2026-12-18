@@ -215,7 +215,7 @@ Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=hig
 - `govkit/docs/action-command.md`: CLI reference for `govkit research` and `govkit framework gates` (linking to `hand-over.md` for session ownership) · used by: users and agents
 - `govkit/docs/hand-over.md`: single-session ownership on all-low unprotected changes and lazy workspace creation (linking to `action-command.md` for `govkit research` CLI) · used by: users and agents
 - `govkit/docs/install-and-update.md`: update `planning.read_budget_lines` config guidance (replacing 3-file / `read_limit: 5`) · used by: users installing/configuring govkit
-- `tests/govkit/gates-core.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`: bounded unit and integration tests for each contract · used by: task proofs
+- `tests/govkit/gates-core.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/complete-times.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/open.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-end.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`: bounded unit and integration tests for each contract · used by: task proofs
 - Evidence read: research reports `#394`, `#395`, `#396` (stopped at budget), `#397`, `#389` (stopped at budget), plan-review findings entry 2, `govkit/config/gates.yaml`, and `govkit/docs/placement.md`.
 
 ## What changes where
@@ -364,8 +364,8 @@ Profile: strong-executor: finishes deliverCheck no-review evidence recording, re
 
 ### 6. Unify Gate 5 admission in `gates-core.mjs`, `hand-core.mjs`, `hand.mjs`, and serial loop queueing/yield in `loop.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/loop.test.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/loop-integration.test.mjs`
+Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`
 Verify: command
 Actions: none
 - 6.1 `govkit/bin/lib/gates-core.mjs`: make `evaluateTaskExecution(task, config)` the single pure owner of Gate 5 admission — accept `{ where, verify, files, capabilityDeltas, ratings, pendingCount, taskCount, reopened, freshWarmAnchor, ... }`: `effectivePending >= loopMinTasks` (`3`) forces `loop`; else `verify !== 'command'`, protected surface, or `risk === 'high'` forces `worker`; else valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` allows `in-context`; else `worker` (remove legacy file-count cutoff from pre-execution Gate 5).
@@ -531,3 +531,33 @@ Actions: none
 - 17.5 `govkit/bin/lib/config.mjs`: remove legacy `planning.read_limit` mapping so only `planning.read_budget_lines` is supported (settling finding 31.1).
 Proof: `node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit/models.test.mjs` passes with 0 failures.
 Where: a worker
+
+### 18. Eliminate Gate 5 split-brain across callers and fix `execution-exceptions.test.mjs` (findings 44.2, 44.4)
+Realizes: Tasks go to a fresh worker unless the work is small
+Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/execution-exceptions.test.mjs`
+Read: `govkit/bin/lib/hand-core.mjs`, `govkit/config/gates.yaml`
+Verify: command
+Actions: none
+- 18.1 `govkit/bin/lib/gates-core.mjs`: remove the legacy `fileCount <= 2 && risk === 'low'` fallback in `evaluateTaskExecution` (lines 260–275) so ALL callers use the single unified warm-context Gate 5 rule (`effectivePending >= loopMinTasks` -> `loop`; `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` -> `in-context`; else `worker`).
+- 18.2 `govkit/bin/lib/plan.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at line 1165.
+- 18.3 `govkit/bin/lib/action-core.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at line 223.
+- 18.4 `govkit/bin/lib/advance.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at lines 287–299 so a small `Where: a worker` task is never routed as `in-context`.
+- 18.5 `govkit/bin/lib/deliver.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at lines 205–216 so stale reopened tasks are never annotated as `in-context`.
+- 18.6 `tests/govkit/execution-exceptions.test.mjs`: pass the required Gate 5 admission inputs (`gatesConfig`, `pendingCount`, `reopenedTasks`, `freshWarmTasks`) to `tasksPacket` at line 264.
+Proof: `node --test tests/govkit/gates-core.test.mjs tests/govkit/plan.test.mjs tests/govkit/advance.test.mjs tests/govkit/execution-exceptions.test.mjs` passes with 0 failures.
+Where: a worker
+Profile: strong-executor: unifies Gate 5 callers across gates-core, plan, action-core, advance, and deliver and fixes execution-exceptions.test.mjs
+
+### 19. Align `framework-core.mjs`, `framework.test.mjs`, and policy docs with live Gate 5/6 evaluator (findings 44.1, 44.5)
+Realizes: The ratings decide which steps are done; Tasks go to a fresh worker unless the work is small; A session that plans reads little of the repository itself
+Write: `govkit/bin/lib/framework-core.mjs`, `tests/govkit/framework.test.mjs`, `govkit/docs/ratings-policy.md`, `govkit/docs/hand-over.md`
+Read: `govkit/bin/lib/gates-core.mjs`, `govkit/config/gates.yaml`, `govkit/bin/lib/config.mjs`
+Verify: command
+Actions: none
+- 19.1 `govkit/bin/lib/framework-core.mjs`: update Gate 5 summary (lines 478, 495–496) to describe `<3` pending tasks, `verify = command`, unprotected, `risk != high`, and fresh warm-context `Where: here: <boundary>` (removing stale `at most 1 tasks and 2 files, risk low`), and include `inContextMaxHunks`, `workerMaxLines`/`workerMaxFiles`/`workerMaxHunks`, and `isolateOnNonLowWarmAnchor` in the Gate 6 diff-isolation summary.
+- 19.2 `tests/govkit/framework.test.mjs`: update line 156 to test `planning.read_budget_lines` override and that removed `planning.read_limit` is rejected as an unknown setting, and assert the updated Gate 5/6 summary details.
+- 19.3 `govkit/docs/ratings-policy.md`: update line 69 to match the live Gate 5 unified execution rule.
+- 19.4 `govkit/docs/hand-over.md`: update lines 250–254 to include `> 3 hunks` and non-low warm anchor in the Gate 6 in-context diff-isolation criteria.
+Proof: `node --test tests/govkit/framework.test.mjs` passes with 0 failures.
+Where: a worker
+Profile: strong-executor: aligns framework-core Gate 5/6 descriptions, framework.test.mjs, and policy/user docs with live evaluator
