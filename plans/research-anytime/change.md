@@ -181,6 +181,7 @@ Actions: none
 - 3.2 `new: tests/govkit/research-standalone.test.mjs`: add temporary-repo integration tests covering (a) `govkit research "<question>"` with no open plan creates no `.govkit/drafts/` folder and prints worker name + expected time, (b) `govkit next` validates and commits question+report to `records:research.md` with matching `answers:`, prints entry numbers, closes worker, and makes them visible to `govkit research list`/`show`, (c) concurrent append to `records:research.md` before `govkit next` still maps `answers:` to the committed question number, (d) `validateEntry` rejection (missing section, invalid `outcome`, or placeholder) fails without committing, (e) `govkit status` and `govkit next --timed` / `rewake` handle standalone hands cleanly without `null` interpolation, without committing partial entries, and without disturbing an active plan's hand, and (f) existing 2-positional plan-scoped `govkit research <name> "<question>"` still works unchanged.
 Proof: `node --test tests/govkit/research-standalone.test.mjs tests/govkit/research.test.mjs tests/govkit/usage.test.mjs tests/govkit-slow/hand-return.test.mjs` passes
 Where: a worker
+Profile: strong-executor: integrates CLI parsing in govkit.mjs and 6 temporary-repo integration tests in research-standalone.test.mjs after executor returned partly done twice
 
 ### 4. Always-on rules and `AGENTS.md`
 Realizes: Research is kept in one growing record; A session that plans reads little of the repository itself
