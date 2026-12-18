@@ -194,3 +194,41 @@ Passed (in-context re-check approved by owner for findings 2.1–2.4):
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 486c1102d
+summary: Added pure standalone research entry preparation and answer remapping
+task: 1
+outcome: done
+worker: tasks-20261218162502 · openai-codex/gpt-6.1-terra
+
+## Done
+Added pure entry preparation and report answer remapping in `govkit/bin/lib/research-core.mjs`; added focused tests in `tests/govkit/research-standalone.test.mjs`. The preparation returns `{question, report}` and uses existing ledger parsing and header-setting helpers.
+
+## Proof observed
+- Command: node --test tests/govkit/research-standalone.test.mjs
+- Expected: passes with all pure remapping tests green
+
+Observed: three tests passed. Before implementation the command failed because the new exports were missing.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
