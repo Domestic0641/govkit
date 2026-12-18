@@ -153,11 +153,12 @@ test('gate overview uses the configured planning read budget', () => {
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
-test('planning read budget overrides use the effective policy budget and reject removed read_limit', () => {
+test('planning read budget overrides use the effective policy budget and accept legacy read_limit', () => {
   const config = readGatesConfigFromText(readFileSync(join(kit, 'config/gates.yaml'), 'utf8')).config;
   const budget = text => effectiveReadBudget(config, parseConfig(text)).maxLines;
   assert.equal(budget('planning:\n  read_budget_lines: 73\n'), 73);
-  assert.throws(() => parseConfig('planning:\n  read_limit: 19\n'), /planning\.read_limit is not a setting/);
+  assert.equal(budget('planning:\n  read_limit: 19\n'), 19);
+  assert.equal(budget('planning:\n  read_limit: 19\n  read_budget_lines: 73\n'), 73);
   assert.equal(budget('planning:\n  read_budget_lines: 0\n'), 0);
   assert.throws(() => parseConfig('planning:\n  read_budget_lines: -1\n'));
   assert.equal(effectiveReadBudget(config, {planning: {read_budget_lines: 31}}).maxLines, 31);

@@ -77,9 +77,9 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('planning' in doc) {
     const p = doc.planning;
     if (!isMap(p)) throw bad('planning is not a mapping');
-    for (const k of Object.keys(p)) if (k !== 'read_budget_lines') throw bad(`planning.${k} is not a setting; planning has read_budget_lines`);
-    if ('read_budget_lines' in p && (!Number.isInteger(p.read_budget_lines) || p.read_budget_lines < 0)) throw bad('planning.read_budget_lines is not a whole number, at least 0');
-    const budget = p.read_budget_lines;
+    for (const k of Object.keys(p)) if (!['read_budget_lines', 'read_limit'].includes(k)) throw bad(`planning.${k} is not a setting; planning has read_budget_lines and legacy read_limit`);
+    for (const k of ['read_budget_lines', 'read_limit']) if (k in p && (!Number.isInteger(p[k]) || p[k] < 0)) throw bad(`planning.${k} is not a whole number, at least 0`);
+    const budget = p.read_budget_lines ?? p.read_limit;
     if (budget !== undefined) out.planning.readBudgetLines = budget;
   }
   if ('in_place' in doc) {
