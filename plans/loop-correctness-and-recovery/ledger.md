@@ -2728,3 +2728,44 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 36
 - entry 46
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: eae97a9bd
+summary: Verified Task 15 single-file node --test proof parsing and the three remaining runtime tests; all 96 tests pass
+task: 15
+outcome: done
+worker: tasks-20261218213728 · gemini-helium
+
+## Done
+- `govkit/bin/lib/loop.mjs`: verified strict single-command `node --test` parsing in `executionPolicy.proof` (rejects shell chaining/metacharacters `&&`, `||`, `;`, `|`, `$(`, backticks, newlines, redirections; requires `node --test` with optional `--...` flags and exactly one `.test.(c|m)?js` positional argument; requires `passedCount > 0` and zero fail/skipped/cancelled/todo; otherwise returns `[]`).
+- `tests/govkit-slow/hand-rereview.test.mjs`: verified `tasksPacket` and `loopInputsOf` throw `/planner-only/` for the `Where: here` remediation task.
+- `tests/govkit-slow/action-corrections.test.mjs`: verified `appendOnlyDiff` and `verifyApprovalHashes` reject mutations to `# Intent`, protected `plan.meaning`, and `## Execution exceptions` even with append-only `## Tasks`.
+- `tests/govkit-slow/loop-hand.test.mjs`: verified `task 15: executionPolicy.proof strictly parses single-file node --test commands` covers single valid file, compound `&& echo`, multi-file run, and skipped tests.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: — all pass
+
+Observed: exit 0; 96 tests, 96 pass, 0 fail, 0 cancelled, 0 skipped, 0 todo (61.7s).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
