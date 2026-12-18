@@ -232,4 +232,4 @@ Actions: none
 - 6.1 `govkit/docs/hand-over.md`: update operator-facing reference wording to match the implemented commands and behavior in `govkit.mjs`, `loop.mjs`, `action.mjs`, and `hand.mjs` (detached background loop default, durable live status log in `govkit loop status` and `govkit status`, permission pause marker, terminal non-filed loop worker cleanup, and prior ended loop terminal output preservation + cleanup).
 Proof: `rg -n -e "loop status" -e "detached" -e "pause" -e "terminal" govkit/docs/hand-over.md` outputs matching sections for all four topics aligned with the implemented commands and status output in govkit/bin/govkit.mjs and govkit/bin/lib/hand.mjs.
 Where: a worker
-Profile: low.planner: final operator-facing documentation wording per difficulty-tier rule
+Profile: strong-executor: highest worker profile within worker ceiling for operator-facing documentation wording
