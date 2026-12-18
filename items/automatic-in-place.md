@@ -381,5 +381,5 @@ none
 - authority: Approve and hold.
 - base: 47cfcb7650098f27c77d6f22efb70058689e7102
 - summary: Choose quick edits automatically and honour a scoped owner waiver
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: approve ALL (drop stale automatic-in-place, superseded by mechanical-gates-and-advance and unified-planner-and-fast-execution)
