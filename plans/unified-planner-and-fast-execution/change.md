@@ -313,7 +313,7 @@ Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin
 Read: `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override (accepting legacy `planning.read_limit` fallback without duplicating the 400-line default).
+- 2.1 `govkit/bin/lib/config.mjs`: parse optional `planning.read_budget_lines` override only (reject removed legacy `planning.read_limit`; do not duplicate the 400-line default).
 - 2.2 `govkit/bin/lib/gates-core.mjs`: accept `projectConfig?.planning?.read_budget_lines ?? projectConfig?.planning?.readBudgetLines` in `effectiveReadBudget(gatesConfig, projectConfig)` alongside `research.inlineReadBudget`.
 - 2.3 `govkit/bin/lib/framework-core.mjs`: render visual gate flow and plain-English decision table (name, criteria & logic from live config + `effectiveReadBudget`, decision, consequences) directly from `describeGates`.
 - 2.4 `govkit/bin/lib/framework.mjs`: load project config override via `config.mjs` and pass live policy + descriptors into `framework-core.mjs`.
