@@ -667,3 +667,45 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 5bee9e589
+summary: Wired unconditional deliverCheck run evidence recording, reopened-task executionDecision and warmAnchorFresh annotations in repairTasks/pendingTaskList, and focused delivery gate escalation/refusal tests.
+task: 5
+outcome: done
+worker: tasks-20261218040525 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: moved `deliverCheck` run-record claiming (`beginRun` / `runId` validation) outside `if (toRun || runCheck)` so `finishRun` unconditionally writes check run evidence even when Gate 6 `reviewerMode === 'none'` or no commands/project check run.
+- `govkit/bin/lib/deliver.mjs`: added `findReviewCommit`, `isWarmAnchorFreshAfterFinding`, and `annotateReopenedTasks` so `repairTasks` (via `.details` and `{detailed: true}` while preserving its numeric array return for existing callers) and `pendingTaskList` annotate reopened tasks with `executionDecision` (from `evaluateTaskExecution`) and `warmAnchorFresh` (`false` unless a fresh warm anchor was recorded after the finding).
+- `govkit/bin/lib/deliver-core.mjs`: verified early `same-context` bypass remains removed in `freshDecision` from commit `6b2517059` so post-hoc Gate 6 escalation always runs.
+- `tests/govkit-slow/deliver.test.mjs`: added focused tests for post-hoc diff hunk escalation, warm-anchor escalation, unconditional `deliverCheck` run evidence recording when `reviewerMode === 'none'`, and `repairTasks`/`pendingTaskList` `executionDecision` and `warmAnchorFresh` annotations.
+- `tests/govkit-slow/delivery-gates.test.mjs`: added a focused test for missing/stale proof refusal in Gate 6/7 alongside the `freshDecision` escalation test.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 63 tests passed, 0 failed in 76580.76 ms.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

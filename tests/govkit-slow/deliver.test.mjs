@@ -14,7 +14,7 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof, reviewReadiness} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase, worktreeProof, reviewReadiness, repairTasks, pendingTaskList} from '../../govkit/bin/lib/deliver.mjs';
 import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay, termsOf} from '../../govkit/bin/lib/deliver-core.mjs';
 import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
@@ -703,4 +703,80 @@ test('deliver, hand, place-state, and record agree on gate verdicts while preser
   const startFile = join(draftsIn(wt), '.start.json'), st = JSON.parse(read(startFile));
   delete st.deliverCheck; writeFileSync(startFile, JSON.stringify(st));
   refused('check-not-ready', () => hand({...ctx(wt), launcher: {kind: 'cli'}}, {name: 'p1', unit: 'delivery-review'}), 'stop');
+}));
+
+test('post-hoc diff hunk escalation and warm-anchor escalation in freshDecision', () => {
+  const gatesCfg = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const ev = worker => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: worker}]}];
+  const lowPlan = parsePlan('# Plan: p1\n\nItems: alpha\nRisk: low: one file\nOpenness: low: one way\nReach: low: one file\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: `README.md`\nRead: `README.md`\nVerify: command\n- 1.1 `README.md`: change\nProof: `test -f README.md` passes\nWhere: here: README.md\n');
+  const hunkEsc = freshDecision({
+    name: 'p1', plan: lowPlan, es: ev('this session'), dc: {flags: []}, current: true,
+    lines: 10, fileCount: 1, files: ['README.md'], diffHunks: 4, was: {number: 2}, since: 'abcdef1234567890', moved: 2, gatesConfig: gatesCfg,
+  });
+  assert.equal(hunkEsc.fresh, true);
+  assert.equal(hunkEsc.mode, 'isolated');
+  assert.equal(hunkEsc.gates.byGate[5].isolated, true);
+  assert.equal(hunkEsc.gates.byGate[6].reviewerMode, 'isolated');
+
+  const warmEsc = freshDecision({
+    name: 'p1', plan: lowPlan, es: ev('this session'), dc: {flags: []}, current: true,
+    lines: 5, fileCount: 1, files: ['README.md'], diffHunks: 1, warmAnchor: 'middle', gatesConfig: gatesCfg,
+  });
+  assert.equal(warmEsc.fresh, true);
+  assert.equal(warmEsc.mode, 'isolated');
+  assert.equal(warmEsc.gates.byGate[5].isolated, true);
+  assert.equal(warmEsc.gates.byGate[6].reviewerMode, 'isolated');
+});
+
+test('deliverCheck unconditionally records run evidence even when Gate 6 reviewerMode is none', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const plan = PLAN().replace(/^Proof: .*/m, 'Proof: a reviewer reads it').replace(/^Where: .*/m, 'Where: here: search.txt');
+  const wt = openAndPlan(repo, {plan});
+  passPlanReview(wt);
+  execute(wt, 'p1', undefined, undefined, 'this session');
+  const base = reviewBase(wt, T);
+  const dc = deliverCheck(wt, {name: 'p1', base, project: false});
+  assert.equal(dc.state, 'not run');
+  const rec = readRun(wt, 'p1');
+  assert.ok(rec, 'deliverCheck writes a verification run record even with no commands or project check');
+  assert.equal(rec.state, 'passed');
+  const ready = reviewReadiness(wt, T, {base, project: false});
+  assert.equal(ready.ready, true);
+  assert.equal(ready.state, 'passed');
+}));
+
+test('repairTasks and pendingTaskList annotate reopened tasks with executionDecision and warmAnchorFresh', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const plan = PLAN().replace(/^Where: .*/m, 'Where: here: search.txt');
+  const wt = openAndPlan(repo, {plan});
+  passPlanReview(wt);
+  execute(wt, 'p1');
+  const ledgerPath = join(wt, 'plans/p1/ledger.md');
+  const nextNum = parseLedger(read(ledgerPath)).entries.at(-1).number + 1;
+  const reviewRaw = `entry: ${nextNum}\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: findings\ndate: 2026-12-18\nsession: s1\nauthority: none needed\nbase: ${git(wt, 'rev-parse', 'HEAD').trim().slice(0, 9)}\nsummary: reopen task 1\nreviewer: independent\n\n## Findings\n- [open] [F1] fix search.txt · evidence: missing · touches: delivery\n`;
+  writeFileSync(ledgerPath, appendEntry(read(ledgerPath), reviewRaw));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'delivery-review: findings');
+
+  // Pin disposition without refreshing the warm anchor
+  const dispCommitMsg = `planning: delivery corrected (plan p1)\n\nGovkit-Action: planning\nGovkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-Review-Entry: ${nextNum}\nGovkit-Disposition: ${nextNum}.1=1`;
+  git(wt, 'commit', '--allow-empty', '-q', '-m', dispCommitMsg);
+
+  const reopenedNums = repairTasks(wt, 'p1');
+  assert.deepEqual(reopenedNums, [1]);
+  const detailed = repairTasks(wt, 'p1', null, {detailed: true});
+  assert.equal(detailed[0].warmAnchorFresh, false, 'pre-finding warm anchor is marked stale');
+  assert.equal(detailed[0].executionDecision.mode, 'worker');
+  const pending = pendingTaskList(wt, 'p1');
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].warmAnchorFresh, false);
+  assert.ok(pending[0].executionDecision);
+
+  // Record a fresh warm anchor after the finding
+  const planPath = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planPath, read(planPath).replace('Where: here: search.txt', 'Where: here: search.txt (re-anchored)'));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'planning: refresh warm anchor');
+
+  const pendingFresh = pendingTaskList(wt, 'p1');
+  assert.equal(pendingFresh[0].warmAnchorFresh, true, 'warm anchor updated after finding is marked fresh');
+  assert.equal(pendingFresh[0].executionDecision.mode, 'worker');
 }));

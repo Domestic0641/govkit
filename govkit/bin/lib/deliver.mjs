@@ -14,13 +14,14 @@ import {fileURLToPath} from 'node:url';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
+import {evaluateTaskExecution} from './gates-core.mjs';
 import {collectGateSnapshot} from './gate-snapshot.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, invalidate as invalidateRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
 import {planLedger, CHANGE_PREFIX} from './paths.mjs';
 import {resolveArtifactAt} from './change-artifact.mjs';
-import {parsePlan, pathsIn, PATH, assignmentOf, pathIn} from './plan.mjs';
+import {parsePlan, pathsIn, PATH, assignmentOf, pathIn, parseWarmAnchor} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures, formatFailureInventory} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
@@ -154,12 +155,84 @@ export function activeDisposition(repo, name, text) {
   const pinned = pinnedDisposition(repo, name), review = currentDeliveryReview(text);
   return pinned && review && review.number === pinned.reviewEntry ? pinned : null;
 }
+function findReviewCommit(repo, name, reviewEntry) {
+  if (!Number.isInteger(reviewEntry)) return null;
+  const ref = `refs/heads/${CHANGE_PREFIX}${name}`;
+  const commits = (git(repo, ['log', '--reverse', '--format=%H', ref, '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
+  for (const h of commits) {
+    let es = [];
+    try { es = parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries; } catch { continue; }
+    if (es.some(e => e.number === reviewEntry)) return h;
+  }
+  return null;
+}
+function isWarmAnchorFreshAfterFinding(repo, name, pinned, task) {
+  const anchor = parseWarmAnchor(task?.where);
+  if (!anchor || !pinned) return false;
+  const findingCommit = findReviewCommit(repo, name, pinned.reviewEntry) ?? pinned.commit;
+  let prevTask = null;
+  try { prevTask = parsePlan(planAt(repo, findingCommit, name) ?? '').tasks.find(t => t.n === task.n) ?? null; } catch { prevTask = null; }
+  const prevAnchor = parseWarmAnchor(prevTask?.where);
+  if (anchor !== prevAnchor) return true;
+  const commitsAfterFinding = (git(repo, ['log', '--reverse', '--format=%H', `${findingCommit}..HEAD`], {soft: true}) ?? '').split('\n').filter(Boolean);
+  for (const h of commitsAfterFinding) {
+    let tAt = null;
+    try { tAt = parsePlan(planAt(repo, h, name) ?? '').tasks.find(t => t.n === task.n) ?? null; } catch { continue; }
+    const aAt = parseWarmAnchor(tAt?.where);
+    if (aAt && aAt !== prevAnchor) return true;
+  }
+  return false;
+}
+function annotateReopenedTasks(repo, name, ledgerText, pinned, reopenedNums, {planText = null} = {}) {
+  const out = new Map();
+  if (!reopenedNums.length) return out;
+  const planHead = parsePlan(planText ?? planAt(repo, 'HEAD', name) ?? '');
+  let ledgerEntries = [];
+  try { ledgerEntries = parseLedger(ledgerText).entries; } catch { /* none */ }
+  const gatesLoaded = gatesPolicy(repo);
+  const snapshot = collectGateSnapshot(repo, {name, plan: planHead, ledgerEntries, tip: 'HEAD'});
+  const r = planHead?.ratings ?? {};
+  const ratings = r.present
+    ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'}
+    : {risk: 'high', openness: 'high', reach: 'high'};
+  for (const n of reopenedNums) {
+    const task = planHead.tasks.find(t => t.n === n) ?? null;
+    if (!task) continue;
+    const assign = assignmentOf(task, {actions: task.actions});
+    const warmAnchorFresh = isWarmAnchorFreshAfterFinding(repo, name, pinned, task);
+    const effectiveWarmAnchor = warmAnchorFresh && assign.warmAnchor ? (ratings.risk === 'low' ? 'low' : ratings.risk) : null;
+    const files = assign.write ?? [];
+    const executionDecision = evaluateTaskExecution({
+      files: files.length ? files : snapshot.files,
+      fileCount: files.length || snapshot.fileCount,
+      taskCount: reopenedNums.length,
+      diffLines: snapshot.diffLines,
+      diffHunks: snapshot.diffHunks,
+      ratings,
+      verify: assign.verify || 'command',
+      capabilityDeltas: snapshot.capabilityDeltas,
+      mixedAuthorship: snapshot.mixedAuthorship,
+      warmAnchor: effectiveWarmAnchor,
+    }, gatesLoaded.config);
+    out.set(n, {task, executionDecision, warmAnchorFresh});
+  }
+  return out;
+}
 // The approved tasks a current-round disposition reopens, in plan order: what the ordinary start, hand, loop queue and evidence gates share.
-export function repairTasks(repo, name, text = null) {
+export function repairTasks(repo, name, text = null, opts = {}) {
   const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
   const pinned = activeDisposition(repo, name, ledgerText);
   if (!pinned) return [];
-  return repairTasksFromPlan(pinned, planAt(repo, 'HEAD', name) ?? '');
+  const planText = planAt(repo, 'HEAD', name) ?? '';
+  const reopened = repairTasksFromPlan(pinned, planText);
+  const annotations = annotateReopenedTasks(repo, name, ledgerText, pinned, reopened, {planText});
+  const details = reopened.map(n => {
+    const a = annotations.get(n);
+    return {...(a?.task ?? {n}), n, executionDecision: a?.executionDecision ?? null, warmAnchorFresh: a?.warmAnchorFresh ?? false};
+  });
+  if (opts?.detailed) return details;
+  Object.defineProperty(reopened, 'details', {value: details, enumerable: false});
+  return reopened;
 }
 // The answered `evidence` entries of a plan's draft ledger, read before they are committed: the loop's own hands file here, and a task the draft says
 // is done is not handed again. A template the planner was given but never filled in has no summary, so it is never read as a result.
@@ -177,8 +250,15 @@ export function pendingTaskList(repo, name, text = null, {extra = [], plan = nul
   let entries = [];
   try { entries = parseLedger(ledgerText).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* the route refuses an unreadable ledger */ }
   const repairs = repairTasks(repo, name, ledgerText), fresh = repairs.length ? repairFreshness(repo, name, {text: ledgerText, extra, plan, tree}) : null;
-  const tasks = parsePlan(planAt(repo, 'HEAD', name) ?? '').tasks;
-  return pendingSelection({tasks, delivered: done, entries, extra, repairs, fresh});
+  const planText = plan ?? planAt(repo, 'HEAD', name) ?? '';
+  const tasks = parsePlan(planText).tasks;
+  const selected = pendingSelection({tasks, delivered: done, entries, extra, repairs, fresh});
+  if (!repairs.length) return selected;
+  const pinned = activeDisposition(repo, name, ledgerText);
+  const annotations = annotateReopenedTasks(repo, name, ledgerText, pinned, repairs, {planText});
+  return selected.map(t => annotations.has(t.n)
+    ? {...t, executionDecision: annotations.get(t.n).executionDecision, warmAnchorFresh: annotations.get(t.n).warmAnchorFresh}
+    : t);
 }
 // The commit that first added each evidence entry after the correction, read from the ledger's own history: an entry that predates the correction is
 // not a new addition of this round however its base reads. An entry added with the correction itself is not one either.
@@ -451,20 +531,18 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   const runCheck = !projectPrior && project && c;
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
   let snap = null, runRec = null, runState = 'failed', fullText = null;
-  if (toRun || runCheck) {
-    snap = snapshotAt(repo, 'HEAD');
-    // One claimed generation on the pinned snapshot; a live, unresolved or differently pinned generation is never replaced.
-    if (runId) {
-      const rec = readRun(repo, name);
-      if (!rec || rec.id !== runId) throw refuse('check-unknown', 'stop', `the check run ${runId} is not the current one for ${name}; nothing was run.`);
-      // The generation was claimed for one pinned candidate and scope: a run of anything else is not that generation's result.
-      if (rec.inputs !== inputKey(inputs)) throw refuse('check-stale', 'stop', `the check run ${runId} was claimed for other inputs; nothing was run.`);
-      runRec = {id: runId};
-    } else {
-      const claimed = beginRun(repo, {name, inputs, request: scope, ceiling: toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0), host: host ?? {...runHost(), ...(context.host ?? {})}});
-      if (!claimed.started) throw refuse('check-running', 'stop', `the delivery check of ${name} is ${claimed.state} (run ${claimed.id}); it was not replaced. Reattach or wait for it: govkit next ${name} --timed; read a finished one: govkit deliver-check ${name}.`);
-      runRec = claimed;
-    }
+  if (toRun || runCheck) snap = snapshotAt(repo, 'HEAD');
+  // One claimed generation on the pinned snapshot; a live, unresolved or differently pinned generation is never replaced.
+  if (runId) {
+    const rec = readRun(repo, name);
+    if (!rec || rec.id !== runId) throw refuse('check-unknown', 'stop', `the check run ${runId} is not the current one for ${name}; nothing was run.`);
+    // The generation was claimed for one pinned candidate and scope: a run of anything else is not that generation's result.
+    if (rec.inputs !== inputKey(inputs)) throw refuse('check-stale', 'stop', `the check run ${runId} was claimed for other inputs; nothing was run.`);
+    runRec = {id: runId};
+  } else {
+    const claimed = beginRun(repo, {name, inputs, request: scope, ceiling: toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0), host: host ?? {...runHost(), ...(context.host ?? {})}});
+    if (!claimed.started) throw refuse('check-running', 'stop', `the delivery check of ${name} is ${claimed.state} (run ${claimed.id}); it was not replaced. Reattach or wait for it: govkit next ${name} --timed; read a finished one: govkit deliver-check ${name}.`);
+    runRec = claimed;
   }
   try {
     // Each Proof line gives typed results: a clear command runs and passes only on its stated exit and output; anything

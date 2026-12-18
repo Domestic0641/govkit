@@ -616,3 +616,37 @@ test('a previous review cannot bypass current gate failures', () => {
   assert.equal(result.mode, 'isolated');
   assert.equal(result.gates.byGate[6].status, 'fail');
 });
+
+test('missing or stale proofs refuse Gate 6/7 and escalate freshDecision', () => {
+  const cfg = readGatesConfigFromText(readFileSync(join(process.cwd(), 'govkit', 'config', 'gates.yaml'), 'utf8')).config;
+  const missing = freshDecision({
+    name: 'p1',
+    plan: parsePlan(PLAN()),
+    dc: {verdicts: {project: 'missing', tasks: {1: 'missing'}}},
+    current: true,
+    was: {number: 1},
+    since: 'abcdef123',
+    moved: 1,
+    lines: 10,
+    gatesConfig: cfg,
+  });
+  assert.equal(missing.mode, 'isolated');
+  assert.equal(missing.gates.byGate[6].status, 'fail');
+  assert.equal(missing.gates.byGate[7].status, 'fail');
+
+  const stale = freshDecision({
+    name: 'p1',
+    plan: parsePlan(PLAN()),
+    dc: {verdicts: {project: 'passed', tasks: {1: 'stale'}}},
+    current: true,
+    was: {number: 1},
+    since: 'abcdef123',
+    moved: 1,
+    lines: 10,
+    gatesConfig: cfg,
+  });
+  assert.equal(stale.mode, 'isolated');
+  assert.equal(stale.gates.byGate[6].status, 'fail');
+  assert.equal(stale.gates.byGate[7].status, 'fail');
+  assert.ok(stale.gates.byGate[7].reasons.includes('stale-proof-veto'));
+});
