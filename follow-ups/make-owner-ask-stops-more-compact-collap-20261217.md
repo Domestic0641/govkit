@@ -30,5 +30,5 @@ none
 - seen-in: mechanical-gates-and-advance
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: owner-ux-and-visual-explorer (the owner said: yes)
