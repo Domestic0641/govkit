@@ -169,6 +169,7 @@ Actions: none
 - 2.4 `govkit/bin/lib/hand.mjs`: add minimal thin delegation hooks: `standaloneOnly` filter in `handCheck`, `h.standalone` branch in `takeIn` (skipping `draftsOf` and delegating to `takeInStandalone`), and safe `h.plan == null` handling (`'standalone'` label and `govkit next --timed`) in `timerName`, `wakePrompt`/`rewake`, `retryLine`, and `status`.
 Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs` passes
 Where: a worker
+Profile: strong-executor: integrates standalone launch, validateEntry, and return commit across hand-standalone.mjs, research-store.mjs, research.mjs, and hand.mjs after executor returned partly done twice
 
 ### 3. CLI parsing for standalone `govkit research` and unnamed `govkit next`
 Realizes: Research is kept in one growing record
