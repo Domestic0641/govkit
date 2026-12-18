@@ -534,16 +534,18 @@ Where: a worker
 
 ### 18. Eliminate Gate 5 split-brain across callers and fix `execution-exceptions.test.mjs` (findings 44.2, 44.4)
 Realizes: Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/execution-exceptions.test.mjs`
+Write: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`
 Read: `govkit/bin/lib/hand-core.mjs`, `govkit/config/gates.yaml`
 Verify: command
 Actions: none
-- 18.1 `govkit/bin/lib/gates-core.mjs`: remove the legacy `fileCount <= 2 && risk === 'low'` fallback in `evaluateTaskExecution` (lines 260–275) so ALL callers use the single unified warm-context Gate 5 rule (`effectivePending >= loopMinTasks` -> `loop`; `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` -> `in-context`; else `worker`).
-- 18.2 `govkit/bin/lib/plan.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at line 1165.
-- 18.3 `govkit/bin/lib/action-core.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at line 223.
-- 18.4 `govkit/bin/lib/advance.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at lines 287–299 so a small `Where: a worker` task is never routed as `in-context`.
-- 18.5 `govkit/bin/lib/deliver.mjs`: pass `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` when calling `evaluateTaskExecution` at lines 205–216 so stale reopened tasks are never annotated as `in-context`.
-- 18.6 `tests/govkit/execution-exceptions.test.mjs`: pass the required Gate 5 admission inputs (`gatesConfig`, `pendingCount`, `reopenedTasks`, `freshWarmTasks`) to `tasksPacket` at line 264.
+- 18.1 `govkit/bin/lib/gates-core.mjs`: keep legacy `fileCount <= 2 && risk === 'low'` fallback removed in `evaluateTaskExecution` so ALL callers use the single unified warm-context Gate 5 rule (`effectivePending >= loopMinTasks` -> `loop`; `verify !== 'command'`, protected surface, or `risk === 'high'` -> `worker`; valid structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` -> `in-context`; else `worker`).
+- 18.2 `govkit/bin/lib/plan.mjs`: keep `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` passed to `evaluateTaskExecution`.
+- 18.3 `govkit/bin/lib/action-core.mjs`: keep `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` passed to `evaluateTaskExecution`.
+- 18.4 `govkit/bin/lib/advance.mjs`: keep `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` passed to `evaluateTaskExecution` so a small `Where: a worker` task is never routed as `in-context`.
+- 18.5 `govkit/bin/lib/deliver.mjs`: keep `where`, `pendingCount`, `reopened`, and `freshWarmAnchor` passed to `evaluateTaskExecution` so stale reopened tasks are never annotated as `in-context`.
+- 18.6 `tests/govkit/execution-exceptions.test.mjs`: keep required Gate 5 admission inputs passed to `tasksPacket`.
+- 18.7 `tests/govkit/gates-core.test.mjs`: update line 303–310 test to pass structured `where: 'here: ...'` for `in-context` and assert missing `where` returns `'worker'`.
+- 18.8 `tests/govkit/advance.test.mjs`: update the 2 failing assertions that relied on the removed legacy fallback / `Where: a worker` routing as `in-context` so they use structured `Where: here: <boundary>` when expecting `in-context`.
 Proof: `node --test tests/govkit/gates-core.test.mjs tests/govkit/plan.test.mjs tests/govkit/advance.test.mjs tests/govkit/execution-exceptions.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: unifies Gate 5 callers across gates-core, plan, action-core, advance, and deliver and fixes execution-exceptions.test.mjs
