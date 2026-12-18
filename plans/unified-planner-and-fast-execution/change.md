@@ -576,3 +576,127 @@ Actions: none
 Proof: `node --test tests/govkit/advance.test.mjs` passes with 0 failures in under 25 s.
 Where: a worker
 Profile: strong-executor: fixes 2-task in-context where propagation and trims advance.test.mjs below 30 s
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/lib/action-core.mjs: +13 -1`
+- `- govkit/bin/lib/advance.mjs: +9 -2`
+- `- govkit/bin/lib/complete.mjs: +2 -1`
+- `- govkit/bin/lib/config.mjs: +4 -5`
+- `- govkit/bin/lib/deliver-core.mjs: +3 -2`
+- `- govkit/bin/lib/deliver.mjs: +5 -1`
+- `- govkit/bin/lib/framework-core.mjs: +3 -3`
+- `- govkit/bin/lib/gate-snapshot.mjs: +4 -0`
+- `- govkit/bin/lib/gates-core.mjs: +2 -9`
+- `- govkit/bin/lib/plan.mjs: +13 -8`
+- `- govkit/docs/hand-over.md: +2 -2`
+- `- govkit/docs/ratings-policy.md: +1 -1`
+- `- tests/govkit-slow/deliver.test.mjs: +2 -2`
+- `- tests/govkit/advance.test.mjs: +101 -57`
+- `- tests/govkit/execution-exceptions.test.mjs: +14 -1`
+- `- tests/govkit/framework.test.mjs: +16 -3`
+- `- tests/govkit/gates-core.test.mjs: +2 -0`
+- `- tests/govkit/plan.test.mjs: +3 -1`
+
+## What the agent proved
+- task 1: done — Updated gates.yaml policy schema, pure gates-core.mjs evaluator/helpers, and gates-core.test.mjs (12/12 passing).
+- task 2: done — Wired the planning read budget into gate inspection and added a policy-driven flow and decision overview.
+- task 1: done — Verified Task 1 policy schema, pure gate evaluator, config loader, and unit tests are already in place at base and pass with 0 failures.
+- task 3: done — Structured warm anchors, gate-aware execution and ultra-light plan validation are in place and pass the focused test.
+- task 4: done — Extracted shared gate-snapshot.mjs collector and wired unified Gate 5/6/7, isolated delivery-review dispatch, and Gate 7 vetoes into advance.mjs, complete.mjs, and advance.test.mjs.
+- task 5: done — Wired unconditional deliverCheck run evidence recording, reopened-task executionDecision and warmAnchorFresh annotations in repairTasks/pendingTaskList, and focused delivery gate escalation/refusal tests.
+- task 1: done — Task 1 verified complete in worktree; gates.yaml, gates-core.mjs, gates-config.mjs, and gates-core.test.mjs pass all 12 tests.
+- task 2: done — Verified the existing gate overview and read-budget wiring; corrected the verification consequence and passed the focused proof.
+- task 3: done — task 3: verified existing warm anchors and ultra-light plan validation
+- task 4: done — task 4: Extract gate-snapshot.mjs and wire unified Gate 5/6/7 and isolated Verification dispatch into advance.mjs and complete.mjs
+- task 5: done — Verified Task 5 changes on HEAD and ran deliver and delivery-gates tests (63 passed, 0 failed)
+- task 6: done — Unified Gate 5 admission in gates-core.mjs, hand-core.mjs, hand.mjs, and loop.mjs with unit and loop tests.
+- task 7: done — Implemented inSession option in makePlace, primary-checkout guard in removePlace, and tests for place-state safety and offline-repo default-branch resolution.
+- task 8: done — Wired workspaceDecision, monotonic late escalation, Gate 7 vetoes, and isolated delivery-review dispatch into action.mjs, fixed both baseline completion regressions in complete.mjs, and added slow tests across action-intent, open, and complete-merge.
+- task 4: done — task 4: extracted gate-snapshot.mjs, wired unified Gate 5/6/7 and isolated Verification dispatch in advance.mjs and complete.mjs, and verified advance.test.mjs
+- task 6: done — Verified Gate 5 admission across gates-core, hand-core, hand, loop, and tests; all 60 tests pass.
+- task 9: done — Wired workspaceDecision in handPlannerFor, fixed kitRoot in automatic review dispatch, and updated/added slow hand tests under unified Gate 5/6
+- task 8: done — Verified Intent workspaceDecision, monotonic late escalation, Gate 7 vetoes, and zero-scenario fail-closed handling, and fixed complete.mjs so owner-accepted merges do not fail with stale-proof-veto before integrate checks default-moved.
+- task 10: done — Add one-command govkit research dispatch and tests
+- task 11: done — Wired the planning read line to the effective gate budget and verified the pinned proof.
+- task 4: done — Enforced stale-proof and HEAD-drift Gate 7 vetoes even with --owner in complete.mjs and verified all 10 tests in tests/govkit/advance.test.mjs pass.
+- task 8: done — Wired Intent workspace escalation cleanup in action.mjs, fixed owner-accepted default-moved stale-proof regression in complete.mjs, and updated action-intent.test.mjs profile line assertion; all 127 pinned slow tests pass.
+- task 12: done — Tightened govkit/rules/research.md to 1055 bytes, verified always.md/ratings.md/AGENTS.md static block, and lowered govkit/text-limits.txt with zero raises.
+- task 4: done — task 4: Extract gate-snapshot.mjs and wire unified Gate 5/6/7 and isolated Verification dispatch into advance.mjs and complete.mjs
+- task 9: done — Verified workspaceDecision, lazy workspace creation, ownership refusal, automatic review dispatch, and slow hand tests already in place and passing
+- task 13: done — Verified planning and execute card updates, lowered text-limits with zero raises, and passing render.test.mjs (21/21).
+- task 14: done — Updated purpose lines in plan-review, delivery-review, and completion cards and lowered text-limits.txt with zero raises.
+- task 15: done — Updated kit-text record templates and lowered text-limits with zero raises
+- task 16: done — Updated policy and user documentation across ratings-policy.md, action-command.md, hand-over.md, and install-and-update.md to match gates.yaml, framework-core.mjs, research.mjs, and hand.mjs.
+- task 17: done — Aligned fast fixtures and removed the legacy planning read limit mapping.
+- task 2: done — Accepted the legacy planning read-limit fallback; the existing gate display and override wiring already implement the remaining requested behavior.
+- task 6: done — Verified Gate 5 admission in gates-core.mjs, hand-core.mjs, hand.mjs, loop.mjs, and all 60 tests in the pinned test command pass
+- task 12: done — Verified kit-text rules, AGENTS.md static block, and text-limits.txt with zero limit raises.
+- task 13: done — Verified Task 13 card updates, text limits, and render tests are already in place at base dd1480be9 with all 21 tests passing and zero text-limit raises.
+- task 1: done — Task 1 verified and fixed warm-anchor test fixture in gates-core.test.mjs; all 13 tests pass.
+- task 3: done — task 3: verify warm-context and ultra-light plan validation
+- task 4: done — Passed task `where` through `gate-snapshot.mjs` into `advance.mjs` and `complete.mjs` and updated in-context test fixtures in `tests/govkit/advance.test.mjs`; all 10 tests pass.
+- task 5: done — Passed `where` into `evaluateGates` from `freshDecision` and `needsFresh`, aligned the `inCtx` test plan's `Where:` anchor, and verified all 63 slow tests pass on top of the existing `deliver.mjs` / `deliver-core.mjs` wiring.
+- task 17: done — Removed legacy planning.read_limit mapping; verified existing aligned fixtures and the scoped proof.
+- task 18: done — Verified unified Gate 5 execution routing across all callers and added missing-where worker assertion in gates-core.test.mjs; all 247 pinned tests pass.
+- task 19: done — Align framework-core.mjs, framework.test.mjs, ratings-policy.md, and hand-over.md with live Gate 5/6 evaluator and config rules
+- task 2: done — Reject the retired planning setting; verify the existing gate flow and configured read budget.
+- task 6: done — Verified Gate 5 admission in gates-core.mjs, hand-core.mjs, hand.mjs, and loop.mjs and its unit/integration tests; all 6.1-6.6 items are already present at ad4749520 and all 60 pinned tests pass.
+- task 8: done — verified Task 8 implementation and tests in action.mjs, complete.mjs, and the three slow test files; all 127 pinned tests pass
+- task 16: done — Verified and aligned all four policy and user docs with gates.yaml, framework-core.mjs, research.mjs, and hand.mjs
+- task 17: done — Verified fixture alignment and retired read limit rejection; pinned proof passed.
+- task 19: done — Aligned Gate 5 summary in ratings-policy.md with live evaluator and verified framework-core.mjs, framework.test.mjs, and hand-over.md
+- task 20: done — Preserved 2-task in-context `where` in gate-snapshot.mjs and deliver-core.mjs, added 2-task Gate 6 test, and trimmed advance.test.mjs setup overhead below 25 s
+- delivery check: passed
+
+## Human acceptance
+1. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · Low-low-low unprotected change stays in initial session (proof): Intent approval with all-low known-unprotected ratings stays in the initial session on `change/<name>` (in isolated git worktree) without spawning a second planner session or separate Paseo workspace
+2. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · Higher-rated or protected change gets its own workspace (proof): Intent approval with any `middle`/`high` rating, unknown scope, or protected surface creates a dedicated workspace and starts the planner, workers, and reviewers there
+3. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · Research before the change exists (proof): Phase 1 research before change creation runs in the primary checkout without creating a change workspace
+4. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · A host without workspaces (): no row in the plan
+5. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · The planner of a change (proof): Dedicated-workspace changes run their planner in the change's named workspace and folder (replaced by higher-rated/all-low split)
+6. unified-planner-and-fast-execution · A change's sessions sit in the change's own workspace · A worker of a change (proof): Workers of a change run in the change's workspace (created lazily if an in-session change later needs one)
+7. unified-planner-and-fast-execution · One session owns a piece of work at a time · The owner approves what is wanted and says to go on (proof): All-low unprotected approval continues in the initial session from approved records without spawning a second planner
+8. unified-planner-and-fast-execution · One session owns a piece of work at a time · The owner approves and stops (proof): Approving Intent and stopping opens no change worktree and leaves items wanted
+9. unified-planner-and-fast-execution · One session owns a piece of work at a time · An item that is already wanted (proof): Starting a wanted item stays in the active session for all-low known-unprotected work or opens a dedicated workspace/planner for higher-rated/unknown/protected work
+10. unified-planner-and-fast-execution · One session owns a piece of work at a time · Explicit hand-over to a fresh planner (proof): `govkit hand <name> --unit planning` transfers ownership to a fresh planner in its workspace and refuses writes from the prior session while alive
+11. unified-planner-and-fast-execution · One session owns a piece of work at a time · A host that cannot start a session (proof): When the host cannot start a planner session, the current session carries on as planner
+12. unified-planner-and-fast-execution · One session owns a piece of work at a time · The owner approves what is wanted and says to plan now (proof): Replaced by all-low in-session vs higher-rated dedicated workspace scenarios verified in action-intent and hand-packets tests
+13. unified-planner-and-fast-execution · One session owns a piece of work at a time · Simple work (proof): Replaced by unified all-low unprotected rule verified in action-intent and hand-packets tests
+14. unified-planner-and-fast-execution · One session owns a piece of work at a time · Work done in place (proof): Subsumed by all-low unprotected in-session flow with clean isolated-worktree integration
+15. unified-planner-and-fast-execution · One session owns a piece of work at a time · The session that handed the change on (proof): Refusal of writes from handing session while handed planner is alive remains enforced and lifts when closed/gone
+16. unified-planner-and-fast-execution · The ratings decide which steps are done · Ultra-light in-context planning (proof): All-low unprotected changes use ultra-light `# Plan` (with minimum evidence sections), skip Plan Review, and satisfy Build Approval from unchanged Intent approval; late protected write or rating rise escalates to full planning, Plan Review, and Build Approval
+17. unified-planner-and-fast-execution · The ratings decide which steps are done · Full planning and review (proof): Any `middle`/`high` rating, unknown scope, or protected surface opens a dedicated workspace, writes a full plan, requires Plan Review, and stops at Build Approval
+18. unified-planner-and-fast-execution · The ratings decide which steps are done · Plain-English gate overview generated from framework (proof): `govkit framework gates` prints a visual flow and plain-English table of all 8 named gates, criteria/logic (from live policy and effective read budget), decisions, and consequences
+19. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 0 — Intent (proof): Named `Intent` gate checks `# Intent` hash and approval state; covered by unified gate overview and evaluator tests
+20. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 1 — Research (proof): Named `Research` gate uses single `effectiveReadBudget` and research-plan inputs (`readLinesPlanned`, `unknownSurface`, `broadSweep`, `externalSources`, `min(risk, openness)`)
+21. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 2 — Design Stop (proof): Named `Planning` gate validates ultra-light vs full `# Plan`, ratings, and design asks
+22. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 3 — Plan Review (proof): Named `Plan Review` gate skips only for all-low unprotected (`reach = low`, no `localized` cutoff) and requires isolated review otherwise
+23. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 4 — Pre-Build Stop (proof): Named `Build Approval` gate accepts unchanged Intent approval on fast-path and requires owner sign-off otherwise
+24. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 5 — Execution (proof): Named `Execution` gate applies unified per-task mechanical checks + fresh warm-context `Where: here` rule across `advance`, `hand-core`, `loop`, and `deliver`
+25. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 6 — Delivery Review (proof): Named `Verification` gate runs `deliver-check`, records evidence even with no reviewer, and dispatches an isolated reviewer exactly once (blocking merge) when diff lines/hunks/files, unplanned/protected files, or risk escalate
+26. unified-planner-and-fast-execution · The ratings decide which steps are done · Gate 7 — Completion (proof): Named `Completion` gate returns `auto-merge` only when all-low unprotected AND all prior gates pass AND no manual `owner` scenario, waiver, text-limit raise, open finding, stale proof, or HEAD drift veto applies; `owner-accept` otherwise
+27. unified-planner-and-fast-execution · The ratings decide which steps are done · Mechanical floors cannot be bypassed (proof): Protected prefixes and diff/hunk thresholds force isolated review regardless of low self-ratings
+28. unified-planner-and-fast-execution · The ratings decide which steps are done · Declarative gate config and human inspection (proof): Gate policy lives in `govkit/config/gates.yaml` (fail-closed validation) and `govkit framework gates` renders live policy
+29. unified-planner-and-fast-execution · Tasks go to a fresh worker unless the work is small · Task runs in-context via warm-context declaration (proof): Task passing mechanical checks (`<3` pending, `verify=command`, unprotected, `risk!=high`) with fresh warm-context `Where: here: <boundary>` runs in-context
+30. unified-planner-and-fast-execution · Tasks go to a fresh worker unless the work is small · Task mechanically forced to fresh worker or loop (proof): `>=3` pending tasks forces serial `loop`; non-command verify, protected files, `risk=high`, or stale/non-warm anchor forces `worker` and is admitted by `hand-core`
+31. unified-planner-and-fast-execution · Tasks go to a fresh worker unless the work is small · Post-execution diff or risk escalates verification (proof): Actual `git diff` exceeding line/hunk/file thresholds, unplanned/protected file, `risk>=middle`, or non-low warm anchor dispatches an isolated fresh reviewer and blocks merge until it passes
+32. unified-planner-and-fast-execution · Tasks go to a fresh worker unless the work is small · The tasks of a change (proof): Replaced by unified mechanical worker/loop forcing scenario verified in gates-core, plan, hand-core, and loop tests
+33. unified-planner-and-fast-execution · Tasks go to a fresh worker unless the work is small · One small piece of work (proof): Replaced by warm-context `Where: here` declaration scenario verified in gates-core, plan, and deliver tests
+34. unified-planner-and-fast-execution · Research is kept in one growing record · A question is asked (proof): `govkit research <name> "<question>" --where "<paths>"` records the question, target paths, and concerns and dispatches a research worker directly
+35. unified-planner-and-fast-execution · Research is kept in one growing record · A question already answered (): no row in the plan
+36. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · Quick read-only checks inline (proof): Planning session runs targeted lookups within the single effective read-volume budget without hitting a 3-file cap
+37. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · Broad audit or external sources (proof): Broad sweeps, unknown-surface discovery, cumulative reads over budget, or external sources dispatch a research worker via `govkit research`
+38. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · Research that needs judgment (): no row in the plan
+39. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · Facts are needed (proof): Replaced by broad audit / external sources scenario using single effective read-volume budget
+40. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · The limit (proof): Replaced by single effective read-volume budget (`gates.yaml` default + optional `govkit.yaml` `planning.read_budget_lines` override)
+41. unified-planner-and-fast-execution · A session that plans reads little of the repository itself · Too small to hand on (proof): Replaced by quick read-only checks inline within the effective read-volume budget
+
+## Follow-ups raised
+- reset-the-2-round-owner-stop-counter-per-20261218 (open): Reset the 2-round owner-stop counter per task when a task completes and moves to the next
+- optimize-whole-delivery-cost-with-warm-c-20261217 (taken): Optimize whole delivery cost with warm context and bounded assignments
+- group-post-review-finding-corrections-in-20261217 (open): Group post-review finding corrections into one correction task instead of reopening multiple original tasks
+
+## What acceptance does
+- Merge change/unified-planner-and-fast-execution into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.

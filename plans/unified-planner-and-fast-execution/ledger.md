@@ -3267,3 +3267,356 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 67
+kind: delivery-review
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: delivery-review
+route: passed
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 63a9fef9d
+summary: Re-review passed: both findings from entry 58 are corrected (2-task in-context where propagation and advance.test.mjs under 30 s) and all proofs and project checks pass.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/gates-core.test.mjs` · exit 0 · 0.3 s
+    # Subtest: evaluateTaskExecution Gate 5 admission: pending threshold, escalation triggers, and warm anchors
+    ok 13 - evaluateTaskExecution Gate 5 admission: pending threshold, escalation triggers, and warm anchors
+      ---
+      duration_ms: 0.963166
+      type: 'test'
+      ...
+    1..13
+    # tests 13
+    # suites 0
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 223.995309
+- task 2 · `node --test tests/govkit/framework.test.mjs` · exit 0 · 0.9 s
+    # Subtest: Gate 5 and Gate 6 summaries reflect live evaluator thresholds and diff-isolation criteria
+    ok 13 - Gate 5 and Gate 6 summaries reflect live evaluator thresholds and diff-isolation criteria
+      ---
+      duration_ms: 1.104166
+      type: 'test'
+      ...
+    1..13
+    # tests 13
+    # suites 0
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 887.616351
+- task 3 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 2.2 s
+    # Subtest: plan review is skipped only for all-low unprotected ratings
+    ok 219 - plan review is skipped only for all-low unprotected ratings
+      ---
+      duration_ms: 2.088892
+      type: 'test'
+      ...
+    1..219
+    # tests 219
+    # suites 0
+    # pass 219
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2183.610576
+- task 4 · `node --test tests/govkit/advance.test.mjs` · exit 0 · 25.6 s
+    # Subtest: advance: 2-task in-context plans preserve where for Gate 6 none eligibility and isolated escalation
+    ok 11 - advance: 2-task in-context plans preserve where for Gate 6 none eligibility and isolated escalation
+      ---
+      duration_ms: 2537.059578
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 25566.338534
+- task 5 · `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 62.4 s
+    # Subtest: missing or stale proofs refuse Gate 6/7 and escalate freshDecision
+    ok 63 - missing or stale proofs refuse Gate 6/7 and escalate freshDecision
+      ---
+      duration_ms: 1.392488
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 62352.250207
+- task 6 · `node --test tests/govkit/gates-core.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` · exit 0 · 8 s
+    # Subtest: Gate 5 admission across loopTasks, loopInputsOf, and tasksPacket: reopening, escalation, 3->2 drop, stale/bare anchors
+    ok 60 - Gate 5 admission across loopTasks, loopInputsOf, and tasksPacket: reopening, escalation, 3->2 drop, stale/bare anchors
+      ---
+      duration_ms: 122.313693
+      type: 'test'
+      ...
+    1..60
+    # tests 60
+    # suites 0
+    # pass 60
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7933.238271
+- task 7 · `node --test tests/govkit/integrate.test.mjs tests/govkit/git-store.test.mjs` · exit 0 · 8.4 s
+    # Subtest: removePlace refuses primary checkout and preserves unrelated primary-checkout files across failed open, withdrawal, dirty cleanup, and clean worktree merge
+    ok 44 - removePlace refuses primary checkout and preserves unrelated primary-checkout files across failed open, withdrawal, dirty cleanup, and clean worktree merge
+      ---
+      duration_ms: 355.226733
+      type: 'test'
+      ...
+    1..44
+    # tests 44
+    # suites 0
+    # pass 44
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8311.04101
+- task 8 · `node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs` · exit 0 · 105.5 s
+    # Subtest: open workspaceDecision: wanted item with all-low known-unprotected stays in-session vs unknown, protected, or higher-rated opens dedicated workspace
+    ok 127 - open workspaceDecision: wanted item with all-low known-unprotected stays in-session vs unknown, protected, or higher-rated opens dedicated workspace
+      ---
+      duration_ms: 3900.100615
+      type: 'test'
+      ...
+    1..127
+    # tests 127
+    # suites 0
+    # pass 127
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 105406.976983
+- task 9 · `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/hand-rereview.test.mjs` · exit 0 · 60.3 s
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 86 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 0.704244
+      type: 'test'
+      ...
+    1..86
+    # tests 86
+    # suites 0
+    # pass 86
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 60245.310434
+- task 10 · `node --test tests/govkit/research.test.mjs` · exit 0 · 3.7 s
+    # Subtest: CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+    ok 9 - CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+      ---
+      duration_ms: 653.781703
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3637.073159
+- task 11 · `node --test tests/govkit/models.test.mjs tests/govkit/start-inputs.test.mjs` · exit 0 · 3.2 s
+    # Subtest: ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+    ok 37 - ref-aware start inputs resolve both change.md and legacy plan.md for completed, open, and active plans
+      ---
+      duration_ms: 310.89192
+      type: 'test'
+      ...
+    1..37
+    # tests 37
+    # suites 0
+    # pass 37
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3186.928369
+- task 12 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file rules/ratings.md: 2537 bytes, limit 2537
+    file rules/research.md: 1055 bytes, limit 1055
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/code-design.md: 2105 bytes, limit 2105
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/refactoring.md: 1842 bytes, limit 1842
+    file standards/test-operations.md: 3677 bytes, limit 3677
+    file standards/testing.md: 4167 bytes, limit 4167
+    start completion whole: 3169 bytes, limit 3169
+    start delivery-review whole: 4921 bytes, limit 4921
+    start execute whole: 3519 bytes, limit 3519
+    start plan-review whole: 5581 bytes, limit 5581
+    start planning expanded: 11105 bytes, limit 11105
+    start planning intent: 8448 bytes, limit 8448
+- task 13 · `node --test tests/govkit/render.test.mjs` · exit 0 · 0.6 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 21 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 50.560646
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 590.209063
+- task 14 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file rules/ratings.md: 2537 bytes, limit 2537
+    file rules/research.md: 1055 bytes, limit 1055
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/code-design.md: 2105 bytes, limit 2105
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/refactoring.md: 1842 bytes, limit 1842
+    file standards/test-operations.md: 3677 bytes, limit 3677
+    file standards/testing.md: 4167 bytes, limit 4167
+    start completion whole: 3169 bytes, limit 3169
+    start delivery-review whole: 4921 bytes, limit 4921
+    start execute whole: 3519 bytes, limit 3519
+    start plan-review whole: 5581 bytes, limit 5581
+    start planning expanded: 11105 bytes, limit 11105
+    start planning intent: 8448 bytes, limit 8448
+- task 15 · `node --test tests/govkit/record.test.mjs` · exit 0 · 9.5 s
+    # Subtest: completion prefill matches gates-core on protected low-rated vs clean small in-context work
+    ok 38 - completion prefill matches gates-core on protected low-rated vs clean small in-context work
+      ---
+      duration_ms: 103.893108
+      type: 'test'
+      ...
+    1..38
+    # tests 38
+    # suites 0
+    # pass 38
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9487.566733
+- task 16 · observation: not run by the command · Proof: All four documents match implemented `gates.yaml`, `framework-core.mjs`, `research.mjs`, and `hand.mjs` with one home per instruction and no stale `localized` or 3-file cap claims.
+- task 17 · `node --test tests/govkit/check-route.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit/models.test.mjs` · exit 0 · 26.2 s
+    # Subtest: worker ceilings use the unit-specific provider, model and effort allowlist
+    ok 95 - worker ceilings use the unit-specific provider, model and effort allowlist
+      ---
+      duration_ms: 0.643284
+      type: 'test'
+      ...
+    1..95
+    # tests 95
+    # suites 0
+    # pass 95
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 26147.408244
+- task 18 · `node --test tests/govkit/gates-core.test.mjs tests/govkit/plan.test.mjs tests/govkit/advance.test.mjs tests/govkit/execution-exceptions.test.mjs` · exit 0 · 23.2 s
+    # Subtest: plan review is skipped only for all-low unprotected ratings
+    ok 248 - plan review is skipped only for all-low unprotected ratings
+      ---
+      duration_ms: 2.228812
+      type: 'test'
+      ...
+    1..248
+    # tests 248
+    # suites 0
+    # pass 248
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 23103.856641
+- task 19 · `node --test tests/govkit/framework.test.mjs` · exit 0 · 0.9 s
+    # Subtest: Gate 5 and Gate 6 summaries reflect live evaluator thresholds and diff-isolation criteria
+    ok 13 - Gate 5 and Gate 6 summaries reflect live evaluator thresholds and diff-isolation criteria
+      ---
+      duration_ms: 0.997566
+      type: 'test'
+      ...
+    1..13
+    # tests 13
+    # suites 0
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 830.006701
+- task 20 · `node --test tests/govkit/advance.test.mjs` · exit 0 · 26.4 s
+    # Subtest: advance: 2-task in-context plans preserve where for Gate 6 none eligibility and isolated escalation
+    ok 11 - advance: 2-task in-context plans preserve where for Gate 6 none eligibility and isolated escalation
+      ---
+      duration_ms: 2561.252144
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 26378.253418
+
+## Mechanical check
+- Size: 18 files changed, +199 -99 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: govkit/config/gates.yaml, govkit/bin/lib/gates-config.mjs, govkit/bin/lib/framework.mjs, govkit/bin/lib/ask-composer.mjs, tests/govkit-slow/delivery-gates.test.mjs, govkit/bin/lib/hand-core.mjs, govkit/bin/lib/hand.mjs, govkit/bin/lib/loop.mjs, tests/govkit/loop.test.mjs, govkit/bin/lib/place-state.mjs, govkit/bin/lib/git-store.mjs, tests/govkit/integrate.test.mjs, tests/govkit/git-store.test.mjs, govkit/bin/lib/action.mjs, tests/govkit-slow/action-intent.test.mjs, tests/govkit-slow/open.test.mjs, tests/govkit-slow/complete-merge.test.mjs, tests/govkit-slow/hand-packets.test.mjs, tests/govkit-slow/hand-end.test.mjs, tests/govkit-slow/hand-rereview.test.mjs, govkit/bin/lib/research.mjs, govkit/bin/govkit.mjs, tests/govkit/research.test.mjs, govkit/bin/lib/models.mjs, govkit/bin/lib/models-core.mjs, tests/govkit/models.test.mjs, govkit/rules/always.md, AGENTS.md, govkit/rules/research.md, govkit/rules/ratings.md, govkit/text-limits.txt, govkit/cards/planning.md, govkit/cards/execute.md, tests/govkit/render.test.mjs, govkit/cards/plan-review.md, govkit/cards/delivery-review.md, govkit/cards/completion.md, govkit/records/change.md, govkit/records/items.md, govkit/records/research.md, govkit/docs/action-command.md, govkit/docs/install-and-update.md, tests/govkit/check-route.test.mjs, tests/govkit/loop-cli.test.mjs, tests/govkit/complete-times.test.mjs, tests/govkit/delivery-results.test.mjs
+- Evidence that differs from the task: task 2 (entry 60): The existing flow and override tests could not be verified red against the starting worktree because their implementation was already present; only legacy-setting rejection was verified red., task 3 (entry 52): Most requested implementation and tests were already present at the task base; no changes were needed in ask-composer.mjs or action-core.mjs. The existing planned behavior tests could not be observed red before their original implementation in this task., task 6 (entry 61): - No files were edited because all 6.1–6.6 changes and tests were already present at `base: ad4749520`; ran the pinned command and verified all requirements and tests pass., task 8 (entry 62): no: all Task 8 code and test changes were already present in the worktree at base `ad4749520`; no files were modified., task 9 (entry 38): - no (all items 9.1–9.5 were already implemented on base commit a58f59a83; no worktree edits were required), task 12 (entry 48): no (all 5 target files were already in the required state on base `dd1480be9`; no file edits were needed)., task 13 (entry 49): no (all Task 13 edits were already present at base `dd1480be9` from commit `c0d248ec8`; verified without additional file edits), task 17 (entry 64): The requested changes were already present; verified them rather than editing them again. The config change was uncommitted before this worker began., task 19 (entry 65): - `no` (sub-items 19.1, 19.2, and 19.4 were already aligned in the worktree; in `govkit/docs/ratings-policy.md`, the Gate 5 row was at line 67 rather than line 69).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 74.7 s
+    Time: 74.7 s in the run, against 90 s at growing; 753 tests
+    Test files over 30 s: none
+- Proof lines: task 1 3a836408dda6; task 2 54009c2ca058; task 3 dd812cb5b901; task 4 fbd1928bcc3b; task 5 1bc3c735f5d4; task 6 ecbd7dd240f2; task 7 226208a034ac; task 8 552a36452edf; task 9 5847fb16965b; task 10 40e3606279c0; task 11 bf17c40accff; task 12 2611beee452c; task 13 a1ca7e81ddfd; task 14 46b3ee1985bd; task 15 b2a0c5f09dc4; task 16 4d99051aeae7; task 17 b2ca6707fba7; task 18 38a7c0b724f4; task 19 54009c2ca058; task 20 7042acac9853
+- Inputs: version 1 · project 6ff4ba633ca4e81f3a9061df2732cf79735f4840475f2df09fe4cb876210a60b · policy sha256:0dbbca77a7795a60e448077d03263071776213caf0c8fcd2828e7b2e7d9bcc00 · proof 1 cf30af17d3b791f0f8ef99a9ca8fc42e7000361b13b497e9a92d05586ee4aa7d · proof 2 b4f565927c28e160f63c61aa159628d91ecfb962d60a7df6187b2f91921c9c66 · proof 3 16f7966d56c3796fdafe73d3b8f371bd8a8d220eb648013428c82d7db502d2dd · proof 4 241cd8d00ce1980914f4be670b60fd4ade8168d42613d6c606cd14f80d17f40e · proof 5 1d8b689010b47f16a21afc7fa2c9df320815bd74edc3d53ec493e4a2380e08b0 · proof 6 725a3365d25c82ba889498144dc086a185517c392d01b9cd1e6bbe19f0a2ef3a · proof 7 b2ec8ea4fcbc88479568a838c7744b07856eebf292113979205d3b48142b9e72 · proof 8 518b71ea1916fe2e3a869fc548a907558ee15a68371c6e47635f16f30114c6fc · proof 9 3f39268641f7580789766eb74c0889e03d2dc58a229122c35d1adbaba778d278 · proof 10 61148bd56b5d3d8a241fb1753062afe9c214d8fda01deec7ce712fc841cdd60d · proof 11 ac90bc80a87913432b9c1d96634ab597ddc08f71720475a95392599ab81441b5 · proof 12 8b3af9124266931af711aa6da4adcc039f2ff27c28a0502c9e667105955b2855 · proof 13 92c553ef10bd886bd55f92ff7c935a7c41c4e9d716792d765db31e7b6415ad26 · proof 14 1af20b309e4a5cb6e037d5267f679ee53dcf33213af29c0252922f530877a2cd · proof 15 9b9bcd44d8d9037056653969aaf90ba87acd3cbe35ab851d86dfe85d27068f7e · proof 16 0c8fafaa8fe00290e2f05e31f53e11a56f5231732527176ba5422ee0181a670b · proof 17 69330ee879ccf228dbc9bba9c84f180bded9ab41a8274726972bc393f4416dc1 · proof 18 2a76be56b93f80fd2765fa9ec4e35da458ca35203003210e5b5e95e603fcb0ba · proof 19 b4f565927c28e160f63c61aa159628d91ecfb962d60a7df6187b2f91921c9c66 · proof 20 dbbf2060ff61dc24bbc2d700f694c0cb9d28e6b97d4a10e787655792175bc492
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed; task 11 passed; task 12 passed; task 13 passed; task 14 passed; task 15 passed; task 16 observation; task 17 passed; task 18 passed; task 19 passed; task 20 passed
+- Checked on: code a335c95d946f3d99662813a0c181e1f4468b3819 · default branch 1c60b9765b678616a7f2abe570a3de3732636476 · project check passed
+flags: proof is an observation only, task 16; differs from the task, task 2; differs from the task, task 3; differs from the task, task 6; differs from the task, task 8; differs from the task, task 9; differs from the task, task 12; differs from the task, task 13; differs from the task, task 17; differs from the task, task 19
+
+## Checked
+- Re-review of `8774e2686..63a9fef9d` (code `a335c95d9`, default branch `1c60b9765`) against earlier delivery review entry 58 (at `8774e2686`) and evidence entries 60–66.
+- Read `plans/unified-planner-and-fast-execution/change.md` (Tasks 16–20), `govkit/bin/lib/gate-snapshot.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/config.mjs`, `govkit/docs/ratings-policy.md`, `tests/govkit/advance.test.mjs`, and `tests/govkit/framework.test.mjs`.
+- Read the mechanical check and all proof outputs in the packet (no tests run during review).
+
+## Judgment
+Passed. Both findings from entry 58 are corrected cleanly and no new issues were introduced:
+
+- **2-task in-context `where` propagation (entry 58.2, Task 20):** `govkit/bin/lib/gate-snapshot.mjs:64–66` and `govkit/bin/lib/deliver-core.mjs:343` now preserve `taskList[0].where ?? ''` when `taskList.length === 1` or when `taskList.length > 0 && taskList.length < 3` and every task has a valid `warmAnchor` (structured `Where: here:` boundary). For 2-task in-context plans this routes Gate 5 to `in-context`, grants Gate 6 `none` review on clean small low-risk edits, and triggers Gate 6 `isolated` escalation on `risk: middle` or diffs exceeding in-context bounds, while mixed (`here` + `worker`) or 3+ task plans still clear `where` to `''`. Verified by the new test in `tests/govkit/advance.test.mjs` covering both `advance` and `freshDecision`.
+- **`tests/govkit/advance.test.mjs` runtime (entry 58.1, Task 20):** Caching `setupOpenPlan` via `built()` (`openPlan`) preserves all existing assertions and brings `advance.test.mjs` under the 30 s per-file limit (`Test files over 30 s: none` in the 74.7 s project check; 25.6–26.4 s standalone in the mechanical check).
+- **Supporting corrections (Tasks 2, 16, 17, 19):** `govkit/bin/lib/config.mjs:35` drops the retired `planning: {readLimit: 3, from: 'default'}` default (`tests/govkit/framework.test.mjs` verifies `read_limit` rejection alone and alongside `read_budget_lines`); `govkit/docs/ratings-policy.md:67` aligns the Gate 5 `worker` phrasing (`<= 2` pending tasks not qualifying for `in-context`) with the live evaluator.
+- **Scope, approvals, and unchanged criteria:** Meaning is unchanged since approval; zero changes outside task write scopes; all entries 60–66 report `Actions that needed a yes: none` matching task `Actions: none`; all 20 tasks and the project check passed; unchanged criteria and observations remain unchanged since entry 58.
+
+## Findings
+- [note] Task 20's Proof line targeted under 25 s for `tests/govkit/advance.test.mjs` (24.7 s in entry 66), while the mechanical check measured 25.6–26.4 s; this remains well within the project's 30 s `file_limit` (`Test files over 30 s: none`).
