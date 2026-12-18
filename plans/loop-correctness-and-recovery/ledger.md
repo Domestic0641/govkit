@@ -2708,3 +2708,23 @@ Passed. Both findings from review entry 36 are resolved cleanly within scope, an
 
 ## Findings
 - [note] Task 15's rewritten test in `tests/govkit-slow/loop-hand.test.mjs:714-768` verifies production `executionPolicy.proof` against real scratch test files (disclosed in entry 45 `## Differs from the task`), leaving `settleThroughHand` (`loop.mjs:276`) and `executionPolicy.file`'s 4th `extra` argument (`loop.mjs:215-218`) covered by code inspection and existing `realPolicy`/`hand-return` tests rather than a dedicated assertion in that block.
+
+---
+
+entry: 47
+kind: owner-answer
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: planning
+route: delivery corrected
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: 1
+base: e276d5678
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 36
+- entry 46
