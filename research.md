@@ -31624,3 +31624,234 @@ Tests and docs outside govkit/bin/lib; the question was limited to that folder.
 
 ## Supersedes
 none
+
+---
+
+entry: 414
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Map exact code seams, line ranges, and test pins on current main for (1) closing terminal non-filed/failed/retried/escalated/partly-done/blocked loop worker sessions and prior ended loop terminals while keeping logs readable and preserving unresolved-worker safeguards (sessions R4), (2) follow-up clear-idle-loop-owned-hand-fence-when-lo-20261218 (clearing idle loop-owned hand fence when loop stop or hand stop runs after a dead loop), and (3) follow-up a-loop-record-is-only-as-safe-as-every-p-20261214 (re-reading ended loop record under lock on save so concurrent stop is not overwritten).
+concerns: loop-hygiene-and-lean-packets
+status: open
+
+
+## Question
+Map exact code seams, line ranges, and test pins on current main for (1) closing terminal non-filed/failed/retried/escalated/partly-done/blocked loop worker sessions and prior ended loop terminals while keeping logs readable and preserving unresolved-worker safeguards (sessions R4), (2) follow-up clear-idle-loop-owned-hand-fence-when-lo-20261218 (clearing idle loop-owned hand fence when loop stop or hand stop runs after a dead loop), and (3) follow-up a-loop-record-is-only-as-safe-as-every-p-20261214 (re-reading ended loop record under lock on save so concurrent stop is not overwritten).
+
+## Where to look
+govkit/bin/lib/loop.mjs,govkit/bin/lib/loop-core.mjs,govkit/bin/lib/hand.mjs,govkit/bin/lib/launch.mjs,govkit/bin/lib/launch-paseo.mjs,tests/govkit/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 415
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Map exact code seams, line ranges, and test pins on current main for (1) running the execution loop as a detached background process by default instead of opening a blank terminal tab, streaming live per-task progress to a durable status log readable via govkit loop status and govkit status, and waking the planner only at boundaries (sessions R13), and (2) follow-up workercheck-waits-a-whole-wait-budget-pe-20261214 (recording a pause marker in the loop record when waiting on a permission prompt).
+concerns: loop-hygiene-and-lean-packets
+status: open
+
+
+## Question
+Map exact code seams, line ranges, and test pins on current main for (1) running the execution loop as a detached background process by default instead of opening a blank terminal tab, streaming live per-task progress to a durable status log readable via govkit loop status and govkit status, and waking the planner only at boundaries (sessions R13), and (2) follow-up workercheck-waits-a-whole-wait-budget-pe-20261214 (recording a pause marker in the loop record when waiting on a permission prompt).
+
+## Where to look
+govkit/bin/lib/loop.mjs,govkit/bin/lib/loop-core.mjs,govkit/bin/lib/status.mjs,govkit/bin/lib/launch.mjs,govkit/bin/lib/launch-paseo.mjs,govkit/bin/govkit.mjs,tests/govkit/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 416
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Map exact code seams, line ranges, byte counts, and test pins on current main for (1) slimming task-worker packets to only the task, pinned terms, worker-relevant rules/standards, and result contract—stripping planner-only rules, multi-unit route descriptions, and irrelevant standards (execution R7, kit-text R1-R5), (2) follow-up give-task-workers-the-kit-text-requireme-20261212 (ensuring task workers still receive kit-text requirements when the item itself names kit-text), and (3) govkit/text-limits.txt headroom and any LOC/structural test limits on touched files.
+concerns: loop-hygiene-and-lean-packets
+status: open
+
+
+## Question
+Map exact code seams, line ranges, byte counts, and test pins on current main for (1) slimming task-worker packets to only the task, pinned terms, worker-relevant rules/standards, and result contract—stripping planner-only rules, multi-unit route descriptions, and irrelevant standards (execution R7, kit-text R1-R5), (2) follow-up give-task-workers-the-kit-text-requireme-20261212 (ensuring task workers still receive kit-text requirements when the item itself names kit-text), and (3) govkit/text-limits.txt headroom and any LOC/structural test limits on touched files.
+
+## Where to look
+govkit/bin/lib/hand.mjs,govkit/bin/lib/inputs.mjs,govkit/bin/lib/render.mjs,govkit/cards/,govkit/rules/,govkit/text-limits.txt,tests/govkit/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 417
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Mapped loop worker and terminal cleanup, stale hand fences, and existing locked end adoption with focused regression pins.
+concerns: loop-hygiene-and-lean-packets
+answers: 1
+outcome: answered
+
+## Answer
+Observed at HEAD and main 0215bc59c, high confidence in named seams; proposed behavior and test coverage are inferences, not executed results.
+
+1. Worker sessions: `govkit/bin/lib/hand.mjs:837-849` returns loop-owned results without filing; `:873-914` files passing evidence then invokes `closeWorker`, and `:918-935` closes idempotently and records `closed`. `hand-core.mjs:477-515` gives refusal/no-launcher/pid handling and says logs remain openable; `launch.mjs:350-360` archives (force can interrupt a running session). `loop-core.mjs:369-438, 461-524` routes blocked, malformed, no-return, proof failure, retry, escalation, and scope/filing failures around the passing-file close. Recovery `:542-580` retries closure only for filed hands; returned-unfiled and failed hands remain open. `hand.mjs:652-657, 786` and `launch.mjs:265` capture/read last words; preserve result, diagnostics and logs independently of closing. Inference: add a loop-specific, terminal-only close seam for settled non-filed outcomes, including proof failure/retry, blocked/partial/malformed and recovery; do not close merely because timeout, unknown, launch uncertainty or an interrupt receipt occurs. Distinguish a finished turn/known returned result from confirmed stopped semantics and avoid changing ordinary failed-hand behavior (sessions R2/R4). Close refusal must remain visible and retryable, not turn failure into pass or duplicate evidence.
+
+Prior loop terminals: `action.mjs:155-187` overwrites an ended run with a fresh run and its host reference, without disposing the old terminal; `loop-host.mjs:47-65` lists/kills hosts and `launch.mjs:474-496` lists/kills terminals. `govkit/docs/hand-over.md:522-535` describes visible terminal and lack of exit code; a listed shell is not proof its loop command is alive or ended. Inference: before replacing an ended run, retain/read its host identity and clean only an evidenced ended terminal, without killing an active or uncertain loop; terminal kill is not session archive, so preserving readable terminal output needs an explicit design and evidence, not an assumption that archive semantics apply. Detached and unknown hosts need their own safe handling.
+
+2. Dead-loop fence: `action.mjs:159-163` refuses a new run if a previous run's hand is `out`, `launching`, or `unresolved`; `:204-222` stops only an active loop, confirms via `loop-host.mjs:61-93`, records loop blocked, but does not settle individual hand records; a second stop returns early for an ended loop. `hand.mjs:1029-1056` stops an out hand, requires a ref, confirms terminal worker exit, then `markFailed`; unconfirmed/idle remains unresolved. Thus a confirmed-dead worker can leave a stale out/unresolved hand fence, and a blocked loop's early return can prevent reconciliation. Inference: reconcile under appropriate locks and only after authoritative terminal confirmation, matching run/hand identity; clear or settle the hand's fence durably while preserving its diagnostics and run blocker. Never clear on idle, unknown, missing ref, failed host stop, or mere interrupt receipt. Check interaction with `isOut` and `unresolved` independently; confirm whether markFailed clears an existing unresolved flag before choosing the implementation. `launch.mjs:371-395` explicitly excludes idle from confirmation, and `loop-host.mjs:68-92` reports unresolved workers separately from host stop.
+
+3. Locked ended-record reread: already present on this base, not merely proposed. `loop-core.mjs:48-100` takes `store.exclusive` for initialization and every `loop.save`, reloads the same plan/run, and adopts foreign `finished`/`blocked` state even when the local proposal is an end, preserving blocker and notification; `writtenEnd` permits recording a local end's own wake. `loop-host.mjs:9-45` implements reentrant process lock and atomic rename. `loop-core.mjs:323-361` serializes final read and launch with stop, `:386-387,435-436,504-505,523` protect wait/proof/final-save/retry boundaries; direct stop writes under the same lock in `action.mjs:204-222`, and end-of-change writes under it in `hand.mjs:997-1012`. Inference: inspect follow-up disposition and add a missing targeted regression only if necessary rather than reimplement the same seam. Limits: `fileStore.load` treats unreadable JSON as null and adoption catches errors; this research did not establish whether fail-open read handling needs separate scope. `memoryStore` aliases state so it is not a concurrency substitute.
+
+Test pins (existing, not run): `tests/govkit/loop.test.mjs:134-163,314-359,374-424` retry/escalation/block/recovery; `:674-713,781-880` lock initialization and concurrent stops including proposed blocker and final finished save; `:881-976` timeout/unknown and finished-error take-in; `:977-1029` real command unresolved fence; `tests/govkit/loop-cli.test.mjs:278,360` stop and change end; `tests/govkit/loop-integration.test.mjs:54-118` real retry and filed-worker archive; `tests/govkit-slow/loop-hand.test.mjs:122-167,418-487` unfiled return, successful/refused/cannot/recovered filed closes; `tests/govkit-slow/hand-return.test.mjs:168-190,458,920-960,1003-1035` hand stop, ownership and close decisions; `tests/govkit-slow/hand-end.test.mjs:364` unresolved end; `tests/govkit/launch-contract.test.mjs:209-250` terminal creation/state/kill; `tests/govkit/launch.test.mjs:415,490-519` logs and session close/stop. Add targeted tests for every settled non-filed outcome and recovery, readable logs/refused-close retry/idempotence, terminal cleanup on subsequent start with retained output and unknown/live safety, dead-loop stop and hand-stop reconciliation followed by successful new admission, and negative no-ref/idle/unknown/still-running/failed-close cases. Name affected slow files in task Proof per project rule.
+
+## Repository surfaces
+- `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-host.mjs`: engine, execution host, durable record and loop host; exists.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`: command admission/stop, hand take-in/stop and close policy; exists.
+- `govkit/bin/lib/launch.mjs`: host session/terminal operations and liveness confirmation; exists. `govkit/bin/lib/launch-paseo.mjs`: missing; Paseo operations are in launch.mjs.
+- `capabilities/sessions.md:31-48,109-122`: loop and finished/failed session requirements; exists. The separate ordinary failed-session rule needs preserving.
+- `govkit/docs/hand-over.md:522-535`: terminal host model; exists.
+- Focused test files listed above under `tests/govkit/` and `tests/govkit-slow/`: exists.
+- The named follow-up records and earlier sessions report were not located in the searched worktree (`rg` across `.govkit`, `capabilities`, `govkit`, `tests`); may live on records branch. Their exact disposition is not established.
+
+## External sources
+None needed: this is a current-repository seam and test inventory.
+
+## What this changes
+Rules in loop-specific settled-worker cleanup plus safe terminal lifecycle and hand-fence reconciliation; rules out treating idle or a sent interrupt as confirmed stopped, indiscriminate archive of live/unknown workers, conflating a terminal kill with session archive, or assuming the locked-save follow-up is unimplemented. Exact log retention and any requirement wording change need owner-governed planning.
+
+## Not checked
+No tests run and no live host actions; this is code inspection only. Did not read records-branch follow-ups, exhaustive call graph or all test bodies, nor validate actual host log persistence after terminal kill. No claim of complete concurrency verification or release proof.
+
+## Supersedes
+None.
+
+---
+
+entry: 418
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Mapped detached launch, live progress, shared status rendering, permission pause persistence, boundary wakes and focused test pins on the requested base.
+concerns: loop-hygiene-and-lean-packets
+answers: 2
+outcome: answered
+
+## Answer
+Observed at HEAD 0215bc59c (high confidence, static inspection):
+- `govkit/bin/lib/loop.mjs:39-64` chooses a Paseo terminal first and falls back to `detachedProcess`, which spawns with detached:true and stdio:ignore. An uncertain terminal creation must not fall back, lest it duplicate a run. `action.mjs:141-187` creates the workspace and launches under the store lock, records host identity, and announces how to watch. Defaulting to detached therefore needs the host choice and likely workspace creation/wording changed, not a new execution engine. Existing terminal records must remain readable/stoppable (`loop-host.mjs:48-68`); retain launching/started and no-double-start guards.
+- `loop-core.mjs:605-620` already produces dispatch, pass, retry, escalation and boundary messages through an optional synchronous `log` callback, but otherwise accumulates them until run returns. `action.mjs:190-200` supplies no callback, and detached stdio is discarded. Therefore neither terminal output nor the returned output is a live durable progress log today. Wire an incremental durable sink into that callback and expose it through the shared status renderer; define run identity, bounded display, rollover and write failure behavior explicitly. The atomic state file is a current snapshot, not a chronological progress log.
+- `hand.mjs:1262-1278,1327-1328` shares `loopLines` between `govkit loop status`, `govkit status`, and `next` (also `action.mjs:120,144-145`). It reports current task, attempt, pass count, host and blocker, not progress history. Decide whether all three show the new log or only the two requested commands. `govkit.mjs:148-151,174,194` owns dispatch and excludes loop-owned hands from ordinary worker checks.
+- `loop-core.mjs:231-285,605-620` notifies once at finish, blocker, unknown launch, or yield; `executionPolicy` in `loop.mjs:120-151,211-228` stores the starting planner session and notifies it. `loop.mjs:195-210` yields for a planner task; `loopTasks` at 102-115 stops its queue at the in-context boundary. Routine passes/retries do not wake. Existing implementation already largely supplies boundary-only wakes; keep and test this rather than adding per-event notices. The requirement's wording says Where: here, while actual admission uses `admitTaskExecution`; verify planned wording against actual routing.
+- Permission: `launch.mjs:500-527` returns immediately when Paseo reports permission, but repeats timed-out slices over the entire configured wait budget (default 3600 seconds, `loop-core.mjs:19`). `loop.mjs:238-249,287-304` translates permission into waiting with `paused:true` and a reason; `loop-core.mjs:372-383` discards both when saving waiting. The follow-up's symptom and rationale are recorded in `plans/execution-loop-fixes/ledger.md:287,1328`. Persist a bounded pause marker/reason on that waiting attempt or current record, display it in `loopLines`, and clear it when the answer is no longer known to be current. A subsequent blocking wait can last the full budget, so a marker cannot truthfully be cleared immediately on permission acceptance unless a subsequent observation detects it. Do not spend retries or wake at routine permission waiting unless explicitly decided; preserve stop/adopt locking and distinguish unknown/timeout from permission. The state-only fallback for pid/non-wait launchers does not currently observe permission.
+
+## Repository surfaces
+- `govkit/bin/lib/loop.mjs` — exists: detached launch choice, policy and worker checking; seams above.
+- `govkit/bin/lib/loop-core.mjs` — exists: durable state transitions, permission signal loss, live event callback, and notification idempotence.
+- `govkit/bin/lib/loop-host.mjs:10-45,48-95` — exists: atomic JSON store and reentrant lock, terminal/pid status and stop with worker confirmation; any log should not weaken stop/save concurrency.
+- `govkit/bin/lib/action.mjs:130-220` — exists: start/run/status/stop orchestration, current workspace creation, command output and record locks.
+- `govkit/bin/lib/hand.mjs:1262-1278,1281-1328` — exists: shared loop status and global status, including cross-worktree record lookup.
+- `govkit/bin/lib/launch.mjs:500-527` — exists: sliced wait, permission states. Requested `govkit/bin/lib/launch-paseo.mjs` and `govkit/bin/lib/status.mjs` are missing; actual seams are launch.mjs and hand.mjs.
+- `govkit/bin/govkit.mjs:78,148-151,174,194` — exists: command help and dispatch, status checks; update stale visible-terminal explanation if changed.
+- `capabilities/sessions.md:31-35,284-295` — exists: visible background execution and boundary wake requirement. Only owner may change requirements; check whether proposed log visibility satisfies existing words rather than assuming a spec change.
+- `govkit/docs/hand-over.md:509-546,551-630` — exists: describes terminal-first choice, ownership, wakes, and record contract; update affected explanation with implementation.
+- `tests/govkit/loop.test.mjs:120-133,406-444,462-491,567-630,631-661,698-713,743-763,781-880,977-1030` — exists: ordered execution, restart/notification, terminal fallback, storage, boundary wake, waits, permission no-retry, stop races and worker stop. Update host-choice pin; add pause lifecycle and log/error/race coverage here or focused sibling.
+- `tests/govkit/loop-cli.test.mjs:117-155,256-310,311-332,403-419,466-475` — exists: start/status, run, stop, global status, next, blocker rendering and constants; pin both requested status commands against live log and pause, with active-run isolation.
+- `tests/govkit/loop-integration.test.mjs:54-119,170-190` — exists: real engine interleaves checks/retry and yields with one wake; pin actual incremental output before completion and boundary behavior.
+- `tests/govkit/launch-contract.test.mjs:209-273` — exists: terminal uncertainty and wait status/budget contract; preserve or amend if launcher changes.
+- `plans/execution-loop-fixes/ledger.md:287,1328` — exists: follow-up and evidence; no other follow-up detail was found by exact identifier search.
+
+## External sources
+none needed: bounded repository seam mapping, no external design comparison requested.
+
+## What this changes
+Rules in a small change to existing launcher, engine callback, persistent status and shared renderer; boundary notification machinery already exists. Rules out treating buffered final CLI output as live logging or assuming permission is already stored. The owner must settle any requirement change and the intended visibility/retention semantics; the pause marker alone does not shorten a full wait budget.
+
+## Not checked
+No tests run, no live Paseo/permission prompt or crash experiment, no exhaustive review of all plans or docs; this is a static map at the named base. Exact log format, privacy/retention, failure semantics and clearing policy remain design decisions. The progress callback is observed in source, not verified under a real detached child.
+
+## Supersedes
+none
+
+---
+
+entry: 419
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 0215bc59c
+summary: Mapped task packet assembly, kit-text delivery gaps, relevant regression pins and zero byte headroom on current main.
+concerns: loop-hygiene-and-lean-packets
+answers: 3
+outcome: answered
+
+## Answer
+Observed at HEAD 0215bc59c1fd824746cb7cc4f3ec153d2846cdf4, high confidence from source, not a runtime reproduction:
+
+- `govkit/bin/lib/hand.mjs:141-152,424` selects separate ordinary task and loop inputs. `hand-core.mjs:150-220` ordinary task composition refuses batches, pins assignment and sends task, pinned terms, executive summary, matching scenario rows, named meaning, Tests, Documentation, kit-text block if supplied, and selected review notes. `hand-core.mjs:235-280` loop composition already excludes plan/ledger/history, retaining task steps, pinned terms/actions, relevant correction lines, and bounded retry failure/diff. It still passes through the common card wrapper: `hand.mjs:452,500-512` selects standards from the entire plan for execute and renders the whole generic worker card for every unit. `render.mjs:152-188` renders all generic routes and referenced non-always rules in full, plus all selected standards; `cards/worker.md:15-37` names research, task and review routes. Thus minimal loop inputs do not imply a minimal final loop packet; ordinary task inputs are additionally broad. Preserve retry and correction context where needed and the result skeleton at `hand.mjs:497-516` when narrowing. Any filtering should be task-unit-specific, not inadvertently alter research/review packets.
+- `inputs.mjs:25-33` kitTextBlock returns null when items touch kit-text, assuming item requirements were already given. `hand.mjs:141-145` ordinary task input reads item capability names but does not send item requirements, so that assumption fails; `hand.mjs:148-152` loop inputs do not call kitTextBlock at all, even when another capability's plan names kit text. `inputs-core.mjs:21-22` detects kit text in parts or task steps; its detection scope and the requirements' source/default branch should be preserved or explicitly reviewed. `capabilities/kit-text.md:65-76` requires all task workers of plans changing kit text to receive requirements. Inference: fix both dispatch paths and the item-already-touches-kit-text branch, avoiding duplicate requirements; do not simply remove the item-capability guard globally because planner/review consumers may already send item requirements. Cover plans with another capability, kit-text capability, and no kit-text change, for ordinary and loop paths.
+- `govkit/text-limits.txt`: every measured entry exactly equals current bytes, zero headroom (read-only `node govkit/bin/text-limits.mjs --help` actually measured rather than displaying help). Worker card source 1,354/1,354; rendered worker research 4,000/4,000, rendered worker review 15,513/15,513 bytes. Findings 1,173, follow-ups 767, research 1,055; standards code-design 2,105, documentation 1,547, live-check 835, refactoring 1,842, test-operations 3,677, testing 4,167, each at its own identical byte cap. `text-size.mjs:38-39` measures fixed research/review worker card variants, not dynamic final task packet bytes; add a task-packet assertion/measurement if a quantitative bound is desired. Cuts require `--lower`; increases, additions, removals require owner words at acceptance per project rules.
+- `tests/govkit/code-boundaries.test.mjs:121-152` counts newline bytes in JS under govkit/bin: listed ratchet and default 400 for new files; violations are diagnostics only, not an assertion. Current lines/limits: hand.mjs 1489/1379, hand-core.mjs 585/429, inputs.mjs 421/398, inputs-core.mjs 135/135, render.mjs 189/201. Already-over-limit entries are warnings, not proven hard stops. Import-cycle and boundary checks in the same file remain separate concerns.
+
+## Repository surfaces
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`: exists; two input paths and common render/launch wrapper, seams above.
+- `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/inputs-core.mjs`, `govkit/bin/lib/render.mjs`: exists; requirement omission condition, plan-wide standards selection, full card renderer.
+- `govkit/cards/worker.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`, `govkit/standards/`: exists; shared card/rule/standard sources, not all necessarily relevant to a task. Worker rule references may be needed for safety: filter by actual worker duty rather than indiscriminate removal.
+- `capabilities/execution.md:76-106`, `capabilities/kit-text.md:5-95`: exists; single-task minimal dispatch and requirements/text principles. Kit-text's stage-input requirement is about action starts, not by itself a task-packet size bound.
+- `tests/govkit-slow/hand-packets.test.mjs:38-82,632-643,827-900`: exists; card and ordinary/loop pure packet tests; kit-text fixture constants at 632-643 have no other references found in that file, so they do not establish live coverage of kit-text delivery. `tests/govkit-slow/loop-hand.test.mjs:38-56,122-151`: exists; minimal pure packet and actual launched loop packet pins. Include affected slow files explicitly in task Proof. Preserve tests for single task, pinned terms, retries and correction lines.
+- `tests/govkit/inputs.test.mjs:55-150`, `tests/govkit/render.test.mjs:111-142`, `tests/govkit/text-limits.test.mjs`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`: exists; standards selection, renderer, text and structural regression pins. `tests/govkit/loop.test.mjs:535` covers structural kit-text checks, distinct from supplying requirements.
+- `govkit/bin/lib/text-size.mjs:38-39`, `govkit/text-limits.txt`, `govkit/start-limits.txt`: exists; file/card caps and separate start caps. `plans/slim-ceremony-and-triage/ledger.md:392` identifies the named follow-up as open when meaning was checked; this is historical, not a live status assertion. `plans/starts-show-only-what-is-needed/plan.md:96` explicitly deferred it. The follow-up's current record itself was not read.
+
+## External sources
+None needed: this is a repository-specific implementation and test inventory.
+
+## What this changes
+Rules in task-specific composition and selection, with complete kit-text requirements delivered on both paths; rules out assuming the already-minimal loop body makes the whole packet minimal, assuming a kit-text item supplies its requirements to task workers, or inferring packet-size coverage from fixed rendered card caps. Avoid changing unrelated research/review behavior. Existing governed requirements still bind; this report does not approve a change.
+
+## Not checked
+No tests run or runtime packet reproduced; test assertions and line references were inspected only. No comprehensive survey of all downstream consumers, actual follow-up record or dynamic packet byte benchmark; consult them during task design. Text-limit measurement was read-only; no caps lowered. No Windows or external sources used.
+
+## Supersedes
+None.
