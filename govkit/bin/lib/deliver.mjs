@@ -50,8 +50,8 @@ import {withCheckLock} from './check-lock.mjs';
 import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup, processRef, pidOfRef, refOwner} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf} from './test-times.mjs';
-import {FRESH_OVER_LINES, tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, TIME_LINE, keysOf, proofsByTask, flagsOf, verdictsOfMech, recordedCheck, passOfEntries, termsOf, currentDeliveryReview, deliveryCorrections, parseDeclaration, repairTasksFromPlan, draftEvidenceEntries, repairEvidence, repairNamedTasks, repairEntryGenuine, usableSnapshot, changedPaths, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, flagFor, fillDelivery, sameInputs, projectCoverage, correctedTasks, freshDecision, whoReviews, TERMINAL_STATES, scopeOf, sameScope, stateOfVerdicts, currentResult as currentResultCore, checkWakeDelay, matchesList, IN_PLACE_MAX, pendingSelection, chooseProof, sameReviewBaseArtifact} from './deliver-core.mjs';
-export {FRESH_OVER_LINES, KNOWN_VERDICTS, recordedCheck, passOfEntries, currentDeliveryReview, deliveryCorrections, dispositionLine, parseDeclaration, draftOutcomes, usableSnapshot, changedPaths, proofCoveredByCheck, chooseProof, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, fillDelivery, projectCoverage, correctedTasks, freshDecision, whoReviews, stateOfVerdicts, checkWakeDelay, matchesList, IN_PLACE_MAX} from './deliver-core.mjs';
+import {FRESH_OVER_LINES, tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, TIME_LINE, keysOf, proofsByTask, flagsOf, verdictsOfMech, recordedCheck, passOfEntries, termsOf, currentDeliveryReview, deliveryCorrections, parseDeclaration, repairTasksFromPlan, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairFindingsByTask, clearedFindingsFromFresh, repairEntryGenuine, usableSnapshot, changedPaths, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, flagFor, fillDelivery, sameInputs, projectCoverage, correctedTasks, freshDecision, whoReviews, TERMINAL_STATES, scopeOf, sameScope, stateOfVerdicts, currentResult as currentResultCore, checkWakeDelay, matchesList, IN_PLACE_MAX, pendingSelection, chooseProof, sameReviewBaseArtifact, isCommandFreeVerify, completedProofState} from './deliver-core.mjs';
+export {FRESH_OVER_LINES, KNOWN_VERDICTS, recordedCheck, passOfEntries, currentDeliveryReview, deliveryCorrections, dispositionLine, parseDeclaration, draftOutcomes, usableSnapshot, changedPaths, proofCoveredByCheck, chooseProof, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, fillDelivery, projectCoverage, correctedTasks, freshDecision, whoReviews, stateOfVerdicts, checkWakeDelay, matchesList, IN_PLACE_MAX, isCommandFreeVerify, completedProofState, repairFindingsByTask, clearedFindingsFromFresh} from './deliver-core.mjs';
 
 const ceilingOf = expected => expected * 4;
 
@@ -230,9 +230,10 @@ export function repairTasks(repo, name, text = null, opts = {}) {
   const planText = planAt(repo, 'HEAD', name) ?? '';
   const reopened = repairTasksFromPlan(pinned, planText);
   const annotations = annotateReopenedTasks(repo, name, ledgerText, pinned, reopened, {planText});
+  const byTask = repairFindingsByTask(pinned);
   const details = reopened.map(n => {
     const a = annotations.get(n);
-    return {...(a?.task ?? {n}), n, executionDecision: a?.executionDecision ?? null, warmAnchorFresh: a?.warmAnchorFresh ?? false};
+    return {...(a?.task ?? {n}), n, findings: byTask.get(n) ?? [], executionDecision: a?.executionDecision ?? null, warmAnchorFresh: a?.warmAnchorFresh ?? false};
   });
   if (opts?.detailed) return details;
   Object.defineProperty(reopened, 'details', {value: details, enumerable: false});
@@ -249,7 +250,7 @@ export function draftEvidence(repo, name) {
 // The plan's tasks that still need work: not delivered by evidence that still holds and says done, and not reopened by the current round's
 // disposition. One selection for dispatch, the ordinary start and hand, completion and the readiness gates, so no caller reads a different queue.
 export function pendingTaskList(repo, name, text = null, {extra = [], plan = null, tree = 'HEAD'} = {}) {
-  const done = deliveredTasks(repo, name);
+  const done = deliveredTasks(repo, name, {plan: plan ?? undefined, tree});
   const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
   let entries = [];
   try { entries = parseLedger(ledgerText).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* the route refuses an unreadable ledger */ }
@@ -305,6 +306,7 @@ export function repairFreshness(repo, name, {text = null, extra = [], plan = nul
     const genuine = repairEntryGenuine({task, e, at, addedAt, head, pinnedCommit: pinned.commit, holds, termsHold, holdsNow});
     if (genuine) out.genuine.set(n, {number: e.number, drafted: !!e.drafted}); else out.outstanding.push(n);
   }
+  out.clearedFindings = clearedFindingsFromFresh(pinned, out);
   return out;
 }
 // The repaired tasks still outstanding this round, as the delivered route and the passing verdict both read them.
@@ -394,10 +396,83 @@ function sameOwnCode(repo, at) {
 // file the task names, to a file it proves, or to a file no other task names, does not.
 const ownPaths = t => { const a = assignmentOf(t, {actions: t.actions}); return [...a.write, ...(a.verify === 'observation' ? [] : pathsIn(t.proof ?? '').map(x => x.path))]; };
 function laterTaskFiles(repo, then, now, task, tasks) {
-  if (!task?.fresh) return false;
+  if (!task) return false;
   const changed = (git(repo, ['diff', '--name-only', '-z', '--no-renames', then, now], {soft: true}) ?? '').split('\0').filter(Boolean);
-  const mine = ownPaths(task), others = tasks.filter(t => t.n !== task.n).flatMap(t => assignmentOf(t, {actions: t.actions}).write);
-  return changed.length > 0 && changed.every(p => !pathIn(p, mine) && pathIn(p, others));
+  const others = tasks.filter(t => t.n !== task.n).flatMap(t => assignmentOf(t, {actions: t.actions}).write);
+  return changed.length > 0 && changed.every(p => pathIn(p, others));
+}
+
+// In-code stale proof refresh for completed tasks (both committed completions and same-run draft passes).
+// Skips already-valid input-bound proofs (no duplicate runs) and command-free (structural/observation) tasks.
+// On pass, records the fresh independent proof id/result; on fail/unknown, stops with a finding without reopening the task.
+export function refreshStaleProofs(repo, name, {plan = null, tree = 'HEAD', extra = [], recordedProofs = null, limit = 120, clock = Date.now, env = null, runProof = worktreeProof} = {}) {
+  const planText = plan ?? planAt(repo, tree, name) ?? '';
+  let tasks = [];
+  try { tasks = parsePlan(planText).tasks.filter(t => t.n !== null); } catch { tasks = []; }
+  const done = deliveredTasks(repo, name, {plan: plan ?? undefined, tree});
+  const drafted = draftOutcomes(extra);
+  const ledgerText = readAt(repo, 'HEAD', planLedger(name)) ?? '';
+  let entries = [];
+  try { entries = parseLedger(ledgerText).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { entries = []; }
+  const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
+  const code = codeId(repo, name, tree);
+  const results = [];
+  const refreshedProofs = {};
+  const getRecorded = n => {
+    if (!recordedProofs) return null;
+    if (typeof recordedProofs.get === 'function') return recordedProofs.get(n) ?? null;
+    return recordedProofs[n] ?? null;
+  };
+  for (const task of tasks) {
+    const isCommitted = done.has(task.n);
+    const isDrafted = drafted.done.has(task.n);
+    if (!isCommitted && !isDrafted) continue;
+    const a = assignmentOf(task, {actions: task.actions});
+    const verify = a.verify ?? 'command';
+    const proofLine = a.proof?.command ? `\`${String(a.proof.command).trim()}\`` : String(task.proof ?? '');
+    const currentProof = proofInputs(repo, {name, proof: proofLine, ...(env ? {env} : {})});
+    let codeMatches = false;
+    if (isCommitted) {
+      const entryNum = done.get(task.n);
+      const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === entryNum); } catch { return false; } });
+      if (at) codeMatches = codeId(repo, name, at) === code;
+    }
+    const recordedProofId = getRecorded(task.n);
+    const state = completedProofState({
+      completed: true,
+      drafted: isDrafted && !isCommitted,
+      verify,
+      codeMatches,
+      currentProofId: currentProof?.id ?? null,
+      recordedProofId,
+    });
+    if (!state.needsRefresh) {
+      const status = state.proofState === 'command-free' ? 'skipped-command-free' : 'skipped-valid';
+      results.push({task: task.n, status, proofId: currentProof?.id ?? null, ok: true});
+      if (currentProof?.id) refreshedProofs[task.n] = currentProof.id;
+      continue;
+    }
+    const r = runProof(repo, {name, assignment: a, verify, limit, clock, env});
+    if (r && r.ok === true) {
+      const pid = r.inputs?.id ?? currentProof?.id ?? null;
+      results.push({task: task.n, status: 'refreshed', verdict: r.verdict, command: r.command, output: r.boundedOutput, proofId: pid, ok: true});
+      if (pid) refreshedProofs[task.n] = pid;
+      continue;
+    }
+    const verdict = r?.verdict ?? 'unknown';
+    results.push({task: task.n, status: 'failed', verdict, command: r?.command ?? null, output: r?.boundedOutput ?? '', proofId: currentProof?.id ?? null, ok: false});
+    return {
+      ok: false,
+      failedTask: task.n,
+      verdict,
+      finding: `stale proof refresh failed for task ${task.n}: ${verdict}`,
+      output: r?.boundedOutput ?? '',
+      results,
+      refreshedProofs,
+      reopened: false,
+    };
+  }
+  return {ok: true, results, refreshedProofs, reopened: false};
 }
 
 // How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder and what a merge of the default branch brought in.

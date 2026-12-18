@@ -11,6 +11,7 @@ import {standingLine} from './models-core.mjs';
 import {BLOCKED_TARGET, FINDINGS_TARGET} from './framework-core.mjs';
 import {didYouMean} from './suggest.mjs';
 import {evaluateGates, evaluateTaskExecution} from './gates-core.mjs';
+import {protectedPlanMeaning} from './section-hash.mjs';
 
 // One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
 export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;
@@ -321,7 +322,7 @@ export function routeWorkerOutRefusal({action, name, t, outNow = []}) {
   throw refuse('worker-out', 'stop', `${name} is refused: ${outNow.length === 1 ? `the worker ${outNow[0].id} (${outNow[0].unit}) handed for ${action} is still out` : `${outNow.length} workers handed for ${action} are still out: ${outNow.map(o => `${o.id} (${o.unit})`).join(', ')}`}. Look at ${outNow.length === 1 ? 'it' : 'them'}: govkit next ${t.name}; or stop ${outNow.length === 1 ? 'it' : 'each'}: ${outNow.map(o => `govkit hand stop ${o.id} --why "<reason>"`).join('; ')}. The routes blocked, findings and withdrawn stop ${outNow.length === 1 ? 'it' : 'them'} themselves.`);
 }
 // The delivery-correction dispositions from plain declaration, line and task facts; every refusal is the route's own.
-export function dispositionsOf({declared = null, lines = [], tasks = [], reviewEntry = null}) {
+export function dispositionsOf({declared = null, lines = [], tasks = [], reviewEntry = null, completedTasks = null, appendedTasks = null}) {
   const bad = msg => refuse('bad-disposition', 'retry-safe', msg, NOTHING_WRITTEN);
   const acceptedIds = new Set(lines.filter(f => f.status === 'accepted').map(idOf));
   if (!declared?.length) throw refuse('no-disposition', 'retry-safe', `each corrected or accepted delivery line says what the delivery still needs: give --disposition <finding>=review or =<approved task>[,<task>…] (${lines.map(idOf).join(', ')}). Nothing was written.`, NOTHING_WRITTEN);
@@ -342,6 +343,29 @@ export function dispositionsOf({declared = null, lines = [], tasks = [], reviewE
   const known = new Set(tasks.map(x => x.n));
   for (const d of byId.values()) for (const n of d.tasks) if (!known.has(n))
     throw bad(`task ${n} is not an approved task of the plan (its tasks are ${[...known].join(', ') || 'none'}); name an existing approved task, or review. Nothing was written.`);
+  // Append-only grouped remediation: refuse reopening already-completed original tasks and require all corrected
+  // task dispositions to map to the single newly appended grouped remediation task.
+  if (completedTasks !== null || appendedTasks !== null) {
+    const completed = new Set(completedTasks ?? []);
+    const appended = [...(appendedTasks ?? [])];
+    const mappedTasks = new Set([...byId.values()].flatMap(d => d.tasks));
+    for (const n of mappedTasks) {
+      if (completed.has(n))
+        throw bad(`task ${n} is already completed and cannot be reopened; append a new grouped remediation task and map corrected delivery findings to it, or use =review.`);
+    }
+    if (appended.length > 1)
+      throw bad(`delivery remediation may append only one grouped task, not ${appended.length} (${appended.join(', ')}).`);
+    if (appended.length === 1) {
+      const target = appended[0];
+      const unmapped = [...mappedTasks].filter(n => n !== target);
+      if (unmapped.length)
+        throw bad(`all corrected delivery findings mapped to a task must name the newly appended grouped remediation task ${target}, not ${unmapped.join(', ')}.`);
+      if (!mappedTasks.has(target))
+        throw bad(`appended remediation task ${target} is not mapped by any --disposition.`);
+    } else if (mappedTasks.size > 0 && appendedTasks !== null) {
+      throw bad(`corrected delivery findings mapped to task ${[...mappedTasks].join(', ')} must map to a newly appended grouped remediation task.`);
+    }
+  }
   const order = [...byId.keys()].sort((a, b) => { const [ae, an] = a.split('.').map(Number), [be, bn] = b.split('.').map(Number); return ae - be || an - bn; });
   return {map: byId, tasks: new Set([...byId.values()].flatMap(d => d.tasks)), lines: order.map(id => dispositionLine(byId.get(id))), reviewEntry};
 }
@@ -413,12 +437,23 @@ function weakerRefusal(planning, t, route) {
   return refuse('planner-weaker', 'retry-safe', `this session is weaker than the tier slot ${planning.st.called} the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call} (slot ${planning.st.called}), which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on ${planning.st.called} (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
 }
 
+// Distinguish recoverable committed snapshots from digest-only --check/yesFor records.
+// Legacy digest-only records store digests without draft text, so they cannot be upgraded
+// and must fail closed (requiring a fresh --check).
+export function snapshotCheckKind({snapshot = null, digest = null} = {}) {
+  if (typeof snapshot === 'string' && snapshot.length > 0) return 'snapshot';
+  if (typeof digest === 'string' && digest.length > 0) return 'digest-only';
+  return 'none';
+}
+
 // A revised Meaning's "What changed" as the command writes it when the draft has none: the parts of the Meaning that differ from the approved plan.
 const LISTING_KEY = /^(parts affected|kit text proof)$/i;
+const isChangeMetadataKey = k => !protectedPlanMeaning(`## ${k}\n`).trim();
 function changedParts(was, plan) {
   if (was === null) return 'a revised meaning';
-  const then = parsePlan(was), keys = [...new Set([...Object.keys(then.meaning), ...Object.keys(plan.meaning)])]
-    .filter(k => !LISTING_KEY.test(k.trim()) && collapse(then.meaning[k] ?? '') !== collapse(plan.meaning[k] ?? ''));
+  const then = parsePlan(was), isChange = plan.format === 'change' || then.format === 'change';
+  const keys = [...new Set([...Object.keys(then.meaning), ...Object.keys(plan.meaning)])]
+    .filter(k => !(isChange ? isChangeMetadataKey(k) : LISTING_KEY.test(k.trim())) && collapse(then.meaning[k] ?? '') !== collapse(plan.meaning[k] ?? ''));
   if ([...then.items].sort().join() !== [...plan.items].sort().join()) keys.unshift('Items');
   return keys.length ? `revised meaning; changed since the last approval: ${keys.join(', ')}` : 'revised meaning; only the Review and Why lines differ';
 }

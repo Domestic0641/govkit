@@ -1,7 +1,7 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
 import {TASK_SLOTS, TASK_WORKERS, tierRank} from './profiles.mjs';
-import {parseChangeSections, hashSections} from './section-hash.mjs';
+import {parseChangeSections, hashSections, protectedPlanMeaning} from './section-hash.mjs';
 import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor} from './gates-core.mjs';
 export {parseWarmAnchor} from './gates-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
@@ -64,7 +64,7 @@ const withoutSections = (text, labels) => {
 };
 const LISTING_SECTIONS = [/^parts affected$/i, /^kit text proof$/i];
 // The Meaning as it is compared with its approval: without the Review and Why lines, the rating lines and the implementation listings.
-export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutSections(withoutLevel(m), LISTING_SECTIONS); };
+export const approvedOf = text => { if (isChangeFormat(text)) return protectedPlanMeaning(parseChangeSections(dropInstructionLines(text)).plan.meaning); const m = meaningOf(text); return m === null ? null : withoutSections(withoutLevel(m), LISTING_SECTIONS); };
 // A line diff of two texts (blank lines left out): - and + lines in order, and changed against the longer length.
 export function lineDiff(a, b) {
   const x = String(a ?? '').split('\n').filter(l => l.trim()), y = String(b ?? '').split('\n').filter(l => l.trim()), m = x.length, n = y.length;

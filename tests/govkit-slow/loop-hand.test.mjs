@@ -7,13 +7,14 @@ import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {Refusal, start, route, sha1, ensureExcluded} from '../../govkit/bin/lib/action.mjs';
-import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands} from '../../govkit/bin/lib/loop.mjs';
-import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorizedPaths, validate, notifyText} from '../../govkit/bin/lib/loop-core.mjs';
+import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands, acceptedExtraFilesOf, resumePausedScopeMiss} from '../../govkit/bin/lib/loop.mjs';
+import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorizedPaths, validate, notifyText, evaluateLoopOutside} from '../../govkit/bin/lib/loop-core.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand-core.mjs';
 import {pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
 import {snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
 import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from '../govkit/hand-shared.mjs';
@@ -241,7 +242,7 @@ ${ETASK(2, 'Add notes', 'notes.txt', 'REAL-FILING-TWO')}`);
 function realHost(wt, x, taken = true) {
   const launches = [], calls = {launch: [], notify: [], sleep: 0};
   const host = {
-    snapshot: () => null, changed: () => [], dirty: () => [], diff: () => '',
+    snapshot: () => ({ok: true}), usable: () => true, changed: () => [], dirty: () => [], diff: () => '',
     launch(loop, req) {
       const r = hand(x, {...P, unit: 'tasks', loop: {run: loop.run, task: req.task, attempt: req.attempt, profile: req.profile}});
       writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, `REAL-FILING-TASK-${req.task}`));
@@ -485,6 +486,65 @@ test('a recovered filed pass retries the close its filing never finished, withou
   assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref]);
 }));
 
+test('execute blocked route preserves passing route on code-verified loop task evidence and counts only blocked task', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const r1 = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
+  writeFileSync(join(wt, '.govkit', 'hand', r1.id, 'result.md'), doneResult(wt, r1.id, 'TASK-1-PASS'));
+  assert.equal(handWait(x, {id: r1.id}).state, 'returned');
+  assert.equal(fileLoopEvidence(x, {id: r1.id}).filed, true);
+  // Append a genuinely blocked Task 2 draft entry in the same execute run.
+  const evidencePath = join(drafts(wt), 'plan-ledger.evidence.md');
+  const blockedEntry = [
+    'entry: ?',
+    'kind: evidence',
+    'record: plan-ledger',
+    'plan: p1',
+    'action: execute',
+    'route: pending',
+    'date: 2026-12-18',
+    'session: unknown',
+    'authority: none needed',
+    'base: 0000000',
+    'summary: TASK-2-BLOCKED',
+    'task: 2',
+    'outcome: blocked',
+    'worker: w2',
+    '',
+    '## Done',
+    'nothing',
+    '',
+    '## Proof observed',
+    'not applicable: blocked',
+    '',
+    '## Differs from the task',
+    'no',
+    '',
+    '## Actions that needed a yes',
+    'none',
+    '',
+    '## What could be improved',
+    'none',
+    '',
+    '## Findings',
+    '- [open] task 2 blocked · evidence: test · touches: tasks',
+    '',
+  ].join('\n');
+  const t1Raw = parseLedger(readFileSync(evidencePath, 'utf8')).entries[0].raw.trimEnd();
+  writeFileSync(evidencePath, `${t1Raw}\n\n---\n\n${blockedEntry}`);
+  route(x, {action: 'execute', ...P, route: 'blocked'});
+  const ledgerText = readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
+  const entries = parseLedger(ledgerText).entries.filter(e => e.header.find(h => h.key === 'kind')?.value === 'evidence');
+  const t1 = entries.find(e => e.header.find(h => h.key === 'task')?.value === '1');
+  const t2 = entries.find(e => e.header.find(h => h.key === 'task')?.value === '2');
+  assert.ok(t1 && t2, 'both task entries are committed');
+  const h = (e, k) => (e.header.find(x => x.key === k)?.value ?? '').trim();
+  assert.equal(h(t1, 'route'), 'delivered', 'code-verified passing task retains its passing route');
+  assert.equal(h(t2, 'route'), 'blocked', 'genuinely blocked task is stamped blocked');
+  const rounds = roundsSince(parseLedger, ledgerText, 'execution');
+  assert.deepEqual(rounds.entries, [t2.number], 'only Task 2 is counted in execution blocked rounds');
+}));
+
 // ---- pure loop decisions over plain tasks, attempts and records, with no repository, host or clock.
 test('pure: decideAttempt accepts a pass, stops on timeout or the same failure, retries once, escalates once, then stops', () => {
   assert.deepEqual(decideAttempt({attempts: [], verdict: 'passed'}), {action: 'accept'});
@@ -541,4 +601,111 @@ test('pure: validate accepts a settled evidence result and tells duplicate, malf
 test('pure: notification text names the finished or stopped loop and its next step', () => {
   assert.match(notifyText({state: 'finished', plan: 'p1', tasks: [{state: 'passed'}, {state: 'pending'}]}), /The loop of p1 finished: 1 of 2 tasks passed\. Run govkit next p1 to go on\./);
   assert.match(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), /The loop of p1 stopped: a blocker stands\. Run govkit next p1 to settle it\./);
+});
+
+test('task 7: acceptedExtraFilesOf collects deduplicated accepted extra files and reasons', () => {
+  const extras = acceptedExtraFilesOf({
+    tasks: [
+      {n: 1, attempts: [{acceptedExtraFiles: [{path: 'src/helper.js', reason: 'shared helper'}, {path: 'src/helper.js', reason: 'dup'}]}]},
+      {n: 2, attempts: [{acceptedExtraFiles: [{path: 'src/util.js', reason: 'needed util'}]}]},
+    ],
+  });
+  assert.deepEqual(extras, [
+    {task: 1, path: 'src/helper.js', reason: 'shared helper'},
+    {task: 2, path: 'src/util.js', reason: 'needed util'},
+  ]);
+});
+
+test('task 7: evaluateLoopOutside hard-stops on govkit/text-limits.txt even on passing proof', () => {
+  const res = evaluateLoopOutside({
+    outside: ['govkit/text-limits.txt'],
+    declared: [{path: 'govkit/text-limits.txt', reason: 'size update'}],
+    write: ['src/app.js'],
+    gatesConfig: {protectedSurfaces: {prefixes: ['govkit/'], capabilityDeltasAlwaysProtected: true}},
+    proof: {ok: true, verifiedPaths: ['govkit/text-limits.txt']},
+  });
+  assert.equal(res.action, 'blocked');
+  assert.equal(res.kind, 'protected-surface');
+});
+
+test('task 7: roundsSince ignores recoverable write-scope-miss entries while counting hard blocked entries', () => {
+  const mk = (n, extraHeader, routeName = 'blocked') => [
+    `entry: ${n}`,
+    'kind: evidence',
+    'record: plan-ledger',
+    'plan: p1',
+    'action: execute',
+    `route: ${routeName}`,
+    'date: 2026-12-18',
+    'session: s1',
+    'authority: none needed',
+    `base: c${n}`,
+    `summary: task ${n}`,
+    `task: ${n}`,
+    ...extraHeader,
+    'worker: w1',
+    '',
+    '## Done',
+    'x',
+  ].join('\n');
+  const ledger = [
+    mk(1, ['outcome: paused', 'blocker: write-scope-miss']),
+    mk(2, ['outcome: blocked']),
+  ].join('\n\n---\n\n');
+  const rounds = roundsSince(parseLedger, ledger, 'execution');
+  assert.deepEqual(rounds.entries, [2]);
+});
+
+test('task 7: resumePausedScopeMiss validates pins, delta, independent proof, one-time filing, and explicit refusals', () => {
+  const makePausedLoop = ({proofOk = true} = {}) => {
+    const store = memoryStore();
+    const state = emptyLoop({plan: 'p1', run: 'r1', tasks: [{n: 1, write: ['a.js'], read: [], profile: 'executor', verify: 'command'}]});
+    state.state = 'blocked';
+    state.tasks[0].state = 'blocked';
+    state.tasks[0].attempts.push({attempt: 1, hand: 'h1', settled: true, state: 'failed'});
+    state.blocker = {
+      kind: 'write-scope-miss',
+      task: 1,
+      paths: ['b.js'],
+      head: 'abc123',
+      diffHash: 'diff1',
+      terms: {write: ['a.js'], proof: 'node test.js'},
+      resumed: false,
+    };
+    store.save(state);
+    let filedCount = 0;
+    const loop = engine({
+      plan: 'p1',
+      run: 'r1',
+      store,
+      policy: {
+        proof: () => (proofOk ? {ok: true, verdict: 'passed'} : {ok: false, verdict: 'failed', boundedOutput: 'boom'}),
+        file: () => { filedCount += 1; return {ok: true, filed: true}; },
+      },
+      host: {},
+    });
+    return {loop, filed: () => filedCount};
+  };
+
+  // Refusals
+  const lDrift = makePausedLoop().loop;
+  assert.equal(resumePausedScopeMiss(lDrift, {head: 'abc123', diffHash: 'diff2', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js']}).reason, 'content-drift');
+  assert.equal(resumePausedScopeMiss(lDrift, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node OTHER.js'}, deltaWrite: ['b.js']}).reason, 'terms-changed');
+  assert.equal(resumePausedScopeMiss(lDrift, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], outcome: 'blocked'}).reason, 'blocked-return');
+  assert.equal(resumePausedScopeMiss(lDrift, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['c.js']}).reason, 'scope-delta-mismatch');
+
+  const lFail = makePausedLoop({proofOk: false}).loop;
+  assert.equal(resumePausedScopeMiss(lFail, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js']}).reason, 'proof-failed');
+
+  // Happy path + duplicate refusal
+  const ok = makePausedLoop();
+  const r1 = resumePausedScopeMiss(ok.loop, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], hand: 'h1'});
+  assert.equal(r1.ok, true);
+  assert.equal(r1.action, 'resumed-accepted');
+  assert.equal(ok.filed(), 1);
+  assert.equal(ok.loop.state.state, 'finished');
+  assert.deepEqual(ok.loop.state.tasks[0].write, ['a.js', 'b.js']);
+  const r2 = resumePausedScopeMiss(ok.loop, {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], hand: 'h1'});
+  assert.equal(r2.ok, false);
+  assert.equal(ok.filed(), 1);
 });

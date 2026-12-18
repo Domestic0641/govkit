@@ -58,6 +58,30 @@ export function parseChangeSections(text) {
   sections.intentScope.unshift(...preamble);
   return {intent: sections.intent.join('\n'), intentScope: sections.intentScope.join('\n'), ratings: sections.ratings.join('\n'), plan: Object.fromEntries(Object.entries(sections.plan).map(([k, v]) => [k, v.join('\n')])), delivery: sections.delivery.join('\n')};
 }
+// The three implementation metadata sections are not part of protected plan meaning.
+export function protectedPlanMeaning(text) {
+  const out = [], metadata = new Set(['parts affected', 'kit text proof', 'research relied on']);
+  let skip = false, fence = null;
+  for (const line of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
+    if (fence) {
+      const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(line);
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+    } else {
+      const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (open && (open[1][0] !== '`' || !open[2].includes('`'))) fence = open[1];
+      else {
+        const h = /^ {0,3}##(?:[ \t]+(.*)|[ \t]*)$/.exec(line);
+        if (h) skip = metadata.has((h[1] ?? '').replace(/[ \t]+#+[ \t]*$/, '').trim().toLowerCase());
+      }
+    }
+    if (!skip) out.push(line);
+  }
+  return out.join('\n');
+}
+export function hashLegacyPlanMeaning(text) {
+  const s = typeof text === 'string' ? parseChangeSections(text) : text;
+  return digest('plan.meaning', s.plan.meaning);
+}
 export const hashExecutionExceptions = text => digest('plan.exceptions', text);
 export function hashLegacyIntent(text) {
   const s = typeof text === 'string' ? parseChangeSections(text) : text;
@@ -65,7 +89,7 @@ export function hashLegacyIntent(text) {
 }
 export function hashSections(text) {
   const s = typeof text === 'string' ? parseChangeSections(text) : text;
-  return {intent: digest('intent', s.intentScope ?? s.intent), ratings: digest('ratings', s.ratings ?? ''), plan: {meaning: digest('plan.meaning', s.plan.meaning), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
+  return {intent: digest('intent', s.intentScope ?? s.intent), ratings: digest('ratings', s.ratings ?? ''), plan: {meaning: digest('plan.meaning', protectedPlanMeaning(s.plan.meaning)), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
 }
 export function diffSectionHashes(a, b) {
   return ['intent', 'ratings', 'plan.meaning', 'plan.exceptions', 'plan.tasks', 'delivery'].filter(key => {

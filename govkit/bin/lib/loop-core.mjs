@@ -6,7 +6,8 @@ import {hv, firstLine} from './target-core.mjs';
 import {assignmentOf, pathIn} from './plan.mjs';
 import {usableSnapshot, draftOutcomes} from './deliver-core.mjs';
 import {escalateProfile} from './models-core.mjs';
-import {isLoopHand} from './hand-core.mjs';
+import {isLoopHand, parseExtraFiles} from './hand-core.mjs';
+import {protectedSurfaceTouched} from './gates-core.mjs';
 
 export const LOOP_VERSION = 1;
 export const LOOP_MARKER = 'govkit loop started';
@@ -129,7 +130,43 @@ export function dirtyBlocker({paths = [], authorized = []} = {}) {
 export function authorizedPaths({dirty = [], entries = [], tasks = []} = {}) {
   const {done} = draftOutcomes(entries);
   const write = (tasks ?? []).filter(t => t.n !== null && done.has(t.n)).flatMap(t => assignmentOf(t, {actions: t.actions}).write ?? []);
-  return [...new Set((dirty ?? []).filter(p => pathIn(p, write)))];
+  const extras = (entries ?? []).filter(e => done.has(Number(hv(e, 'task')))).flatMap(e => parseExtraFiles(e.body ?? '').filter(x => x.reason).map(x => x.path));
+  const allowed = [...write, ...extras];
+  return [...new Set((dirty ?? []).filter(p => pathIn(p, allowed)))];
+}
+// Pure decision for outside-Write paths on a loop hand: trusted protection checks always run first.
+export function evaluateLoopOutside({outside = [], statuses = {}, declared = [], write = [], pendingTasks = [], gatesConfig = null, capabilityDeltas = [], proof = null, preExistingDirt = false, concurrentDirt = false, unsafe = null, head = null, terms = null, diffHash = null} = {}) {
+  const hardStop = (kind, why, paths = outside) => ({action: 'blocked', kind, why, paths, rollback: false});
+  if (unsafe) return hardStop('unsafe-target', unsafe);
+  if (!(write ?? []).length) return hardStop('write-none', 'Write: none forbids any outside-Write edit');
+  if (preExistingDirt) return hardStop('pre-existing-dirt', 'pre-existing dirt detected alongside outside-Write edit');
+  if (concurrentDirt) return hardStop('concurrent-dirt', 'concurrent dirt detected alongside outside-Write edit');
+  if (gatesConfig) {
+    const prot = protectedSurfaceTouched(outside, capabilityDeltas, gatesConfig);
+    if (prot.protected) return hardStop('protected-surface', `protected surface touched: ${prot.reasons.join('; ')}`, prot.matchedPaths.length ? prot.matchedPaths : outside);
+  }
+  const uncertain = outside.filter(p => statuses?.[p] === 'unknown' || statuses?.[p] === 'uncertain');
+  if (uncertain.length) return hardStop('status-uncertain', `staged/unstaged status uncertain for: ${uncertain.join(', ')}`, uncertain);
+
+  const declMap = new Map((declared ?? []).filter(x => x?.path && x?.reason && String(x.reason).trim()).map(x => [x.path, String(x.reason).trim()]));
+  const undeclared = outside.filter(p => !declMap.has(p));
+  if (undeclared.length) {
+    return {action: 'pause', kind: 'write-scope-miss', why: `undeclared outside-Write path(s): ${undeclared.join(', ')}`, paths: undeclared, head, terms, diffHash, rollback: false};
+  }
+  const pendingPaths = (pendingTasks ?? []).flatMap(t => [...(t.write ?? []), ...(t.read ?? [])]);
+  const overlapping = outside.filter(p => pendingPaths.length && pathIn(p, pendingPaths));
+  if (overlapping.length) {
+    return {action: 'pause', kind: 'write-scope-miss', why: `outside-Write path(s) overlap with pending task Write/Read: ${overlapping.join(', ')}`, paths: overlapping, head, terms, diffHash, rollback: false};
+  }
+  const verifiedSet = Array.isArray(proof?.verifiedPaths) ? proof.verifiedPaths : (Array.isArray(proof?.coveredPaths) ? proof.coveredPaths : null);
+  if (!proof || proof.ok !== true || !verifiedSet) {
+    return {action: 'pause', kind: 'write-scope-miss', why: `outside-Write path(s) lack positive Proof coverage: ${outside.join(', ')}`, paths: outside, head, terms, diffHash, rollback: false};
+  }
+  const uncovered = outside.filter(p => !verifiedSet.includes(p));
+  if (uncovered.length) {
+    return {action: 'pause', kind: 'write-scope-miss', why: `outside-Write path(s) were named but not positively verified by Proof: ${uncovered.join(', ')}`, paths: uncovered, head, terms, diffHash, rollback: false};
+  }
+  return {action: 'auto-continue', acceptedExtraFiles: outside.map(p => ({path: p, reason: declMap.get(p)}))};
 }
 // What an attempt edited must sit inside the task's pinned Write list; a path it did not name is out of scope, whichever task changed it.
 export function writeBoundary({changed = [], write = []} = {}) {
@@ -351,12 +388,30 @@ function collect(loop, rec) {
   if (got.state === 'unknown') { at.state = 'unknown'; at.settled = true; return blockLoop(loop, {kind: 'launch-unknown', task: rec.n, attempt: at.attempt, why: got.why ?? 'the worker cannot be read'}); }
   // The boundary next, and only once the worker has returned: what this attempt edited must be the task's own files. A worker that is still out is
   // never stopped mid-turn on the edits it is making, and the check still lands before the proof runs.
+  if (got.state === 'returned' && ![at.baseline, rec.attempts?.[0]?.baseline, st.baseline].some(s => s && canCompare(loop, s)))
+    return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'no usable baseline remains for the returned work'});
   if (got.state === 'returned' && at.baseline && canCompare(loop, at.baseline)) {
     const changed = changedSince(loop, at.baseline);
     if (changed === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
     const b = writeBoundary({changed, write: rec.write});
-    if (!b.ok) { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside}); }
-    at.changed = changed;
+    if (!b.ok) {
+      if (got.loopOutside && loop.policy?.gatesConfig) {
+        const pre = evaluateLoopOutside({
+          ...got.loopOutside,
+          outside: b.outside,
+          write: rec.write,
+          pendingTasks: st.tasks.filter(t => t.state === 'pending' && t.n !== rec.n),
+          gatesConfig: loop.policy.gatesConfig,
+          proof: {ok: false},
+        });
+        if (pre.action === 'blocked') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: pre.kind, task: rec.n, attempt: at.attempt, why: pre.why, paths: pre.paths}); }
+        at.changed = changed;
+      } else {
+        at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside});
+      }
+    } else {
+      at.changed = changed;
+    }
   }
   // A worker that failed to return anything usable is a failed attempt (retried only if transient; otherwise stopped for re-slicing); a return is validated entry by entry.
   const v = got.state === 'failed' ? {verdict: got.transient ? 'failed' : 'no-return', transient: got.transient === true, why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
@@ -379,14 +434,11 @@ function collect(loop, rec) {
   return failAttempt(loop, rec, at, {verdict: proof.verdict === 'timed out' ? 'timed out' : 'failed', output: proof.boundedOutput ?? null, hand: got.hand ?? at.hand, proof});
 }
 
-// What a passing attempt leaves authorized: the paths its own baseline — or, when it had none, the run's baseline — shows it changed, kept inside the
-// task's pinned Write list. The comparison is taken again here, after the proof has run, so an edit made after the collect-time comparison is still the
-// run's own work. An attempt with no usable baseline at all, such as one reconciled from a restart, is taken to have written its Write paths, so the
-// task after it is never stopped by this run's own uncommitted edits.
+// Attribute a passing task's changes from its earliest usable baseline. A durably filed recovery without one uses only observed dirty paths.
 const withinWrite = (rec, p) => pathIn(p, rec.write);
 function ownedPaths(loop, rec, at, changed = []) {
   const out = new Set((changed ?? []).filter(p => withinWrite(rec, p)));
-  const snap = [rec.attempts?.[0]?.baseline, at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
+  const snap = [rec.attempts?.[0]?.baseline, loop.state.baseline, at?.baseline].find(s => s && canCompare(loop, s)) ?? null;
   // No baseline to compare with (a run recovered from a restart): only the paths the worktree itself shows as changed are taken as this task's own
   // work, so a Write path nothing wrote is never authorized unseen.
   if (!snap) {
@@ -401,14 +453,40 @@ function ownedPaths(loop, rec, at, changed = []) {
 
 function accept(loop, rec, {got, changed = [], proof = null}) {
   const st = loop.state, at = rec.attempts.at(-1);
+  // Complete post-proof diff & protection scan BEFORE filing: reject any new protected or undeclared proof-time drift.
+  const snap = at?.baseline && canCompare(loop, at.baseline) ? at.baseline : null;
+  const postChanged = snap ? (changedSince(loop, snap) ?? null) : changed;
+  if (postChanged === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the post-proof worktree cannot be compared with the baseline'});
+  const outsidePost = writeBoundary({changed: postChanged, write: rec.write}).outside;
+  let acceptedExtraFiles = [];
+  if (outsidePost.length) {
+    if (loop.policy?.gatesConfig) {
+      const ev = evaluateLoopOutside({
+        ...(got?.loopOutside ?? {}),
+        outside: outsidePost,
+        write: rec.write,
+        pendingTasks: st.tasks.filter(t => t.state === 'pending' && t.n !== rec.n),
+        gatesConfig: loop.policy.gatesConfig,
+        proof,
+      });
+      if (ev.action === 'blocked') { at.settled = true; return blockLoop(loop, {kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths}); }
+      if (ev.action === 'pause') { at.settled = true; return blockLoop(loop, {kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths, head: ev.head, terms: ev.terms, diffHash: ev.diffHash}); }
+      acceptedExtraFiles = ev.acceptedExtraFiles ?? [];
+    } else {
+      at.settled = true;
+      return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: `post-proof drift outside Write list: ${outsidePost.join(', ')}`, paths: outsidePost});
+    }
+  }
   let filed = {ok: true, skipped: true};
-  try { filed = loop.policy?.file?.(loop, rec, got) ?? filed; } catch (e) { filed = {ok: false, why: firstLine(e)}; }
+  try { filed = loop.policy?.file?.(loop, rec, got, {acceptedExtraFiles}) ?? filed; } catch (e) { filed = {ok: false, why: firstLine(e)}; }
   if (filed.ok !== true) { at.settled = true; return blockLoop(loop, {kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: filed.why ?? 'the evidence could not be filed'}); }
   at.state = 'passed'; at.settled = true; at.verdict = 'passed';
   if (got?.hand) at.hand = got.hand;
+  if (acceptedExtraFiles.length) at.acceptedExtraFiles = acceptedExtraFiles;
   rec.state = 'passed'; rec.hand = at.hand;
   if (got?.hand) st.seen = [...new Set([...st.seen, got.hand])];
-  st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, changed)])];
+  const extraPaths = acceptedExtraFiles.map(x => x.path);
+  st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, postChanged), ...extraPaths])];
   st.current = null;
   if (st.tasks.every(t => t.state === 'passed')) {
     const y = loop.policy?.yield?.();

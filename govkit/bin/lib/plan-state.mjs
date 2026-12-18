@@ -4,7 +4,7 @@ import {commitOf, git, branchTip, readAt, listAt} from './git-store.mjs';
 import {defaultOrHead, defaultDiverged, defaultPair, itemBlobs, readItem, staleOf, deliveredIds, kitTextOf, planText, resolveDraftIn, today, sessionOf, shortRef, capabilityNames, holdsFor, parseItemsTrailer, baselineOfItems} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, changeFile, planLedger, itemFile} from './paths.mjs';
 import {resolveArtifactAt, isChangeFormat, artifactPathFor} from './change-artifact.mjs';
-import {hashSections, hashLegacyIntent} from './section-hash.mjs';
+import {hashSections, hashLegacyIntent, hashLegacyPlanMeaning} from './section-hash.mjs';
 import {parseLedger, answerOf} from './records-core.mjs';
 import {newEntry, withoutInstructions} from './records.mjs';
 import {readRecord} from './store.mjs';
@@ -118,12 +118,12 @@ export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govk
 // review's findings, the Meaning unchanged, no second review). Execute, delivery review and completion all rest on it, so each refuses, at start
 // and at every route, when the plan at HEAD or in the worktree is not the plan as it stands now (see `standingPlan`); git compares them, not bytes.
 export const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
-const correctedAt = (repo, t, oldest) => trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'corrected' && c.target === t.label, oldest);
+const correctedAt = (repo, t, oldest, includeDelivery = true) => trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && (c.route === 'corrected' || (includeDelivery && c.route === 'delivery corrected')) && c.target === t.label, oldest);
 // On the simple path nothing is reviewed: the `plan written` commit stands for the reviewed plan, while the plan on the branch skips review; as soon as
 // it does not (a rating was raised), a passed plan review is needed.
 const skipsReviewOnBranch = (repo, t) => followsOf(planAtRef(repo, refOf(t), t.name))?.path === 'simple';
 export function reviewedPlan(repo, t) {
-  return trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label) ?? correctedAt(repo, t, true)
+  return trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label) ?? correctedAt(repo, t, true, false)
     ?? (skipsReviewOnBranch(repo, t) ? writtenPlan(repo, t) : null);
 }
 // The commit whose plan is the plan now: the newest `corrected` after the review that passed, else that review.
@@ -200,7 +200,7 @@ const notApprovedWhy = (repo, t) => onlyItemYes(repo, t)
   : `the plan was written and reviewed before the owner was asked, and they have not approved it yet`;
 // The decision core of `checkReviewedPlan` over plain facts: every refusal in the same order and wording, with no repository read.
 // `forAsk`: checked for the ask on the reviewed plan (the route plan approved), which is what records the approval, so its absence is not refused.
-export function checkReviewedPlan(repo, t, tail, {forAsk = false} = {}) {
+export function checkReviewedPlan(repo, t, tail, {forAsk = false, forDeliveryCorrected = false} = {}) {
   const reviewed = reviewedPlan(repo, t);
   const wasSimple = !reviewed && (w => !!w && followsOf(planAtRef(repo, w.commit, t.name))?.path === 'simple')(writtenPlan(repo, t));
   if (!reviewed) reviewedPlanRefusal({t, tail, forAsk, reviewed: null, wasSimple});
@@ -223,7 +223,7 @@ export function checkReviewedPlan(repo, t, tail, {forAsk = false} = {}) {
     }
     return withoutLevel(a) === withoutLevel(b);
   };
-  const planChanged = !samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText);
+  const planChanged = forDeliveryCorrected ? false : (!samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText));
   const inPlanning = readStart(draftDir(repo, t))?.action === 'planning';
   reviewedPlanRefusal({t, tail, forAsk, reviewed, wasSimple, again, unapproved, itemYes, written, writtenAfterReview, dropped, moved, planChanged, inPlanning,
     writtenShort: written ? shortOf(repo, written.commit) : '', reviewedShort: shortOf(repo, reviewed.commit), standsShort: shortOf(repo, stands.commit),
@@ -404,20 +404,29 @@ export function holdOf(repo, t) {
 // Whether the plan's ledger already holds an approval entry at HEAD.
 export const hasApproval = (repo, t) => { try { return parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(e => hv(e, 'kind') === 'approval'); } catch { return false; } };
 
-// Verify persisted ## Approved section digests against change.md text; preserves legacy whole-Intent entries (no ratings line).
-export function verifyApprovalHashes(entryOrRaw, text) {
+// Verify persisted ## Approved section digests against change.md text; preserves legacy whole-Intent entries (no ratings line)
+// and snapshot-bound legacy plan.meaning digests when a committed git snapshot is provided.
+export function verifyApprovalHashes(entryOrRaw, text, snapshotText = null) {
   const body = typeof entryOrRaw === 'string' ? (parseLedger(entryOrRaw).entries[0]?.body ?? entryOrRaw) : (entryOrRaw?.body ?? '');
   const approvedSec = /^## Approved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(body)?.[1] ?? '';
   const readKey = k => new RegExp(`^${k.replace(/\./g, '\\.')}:[ \\t]*(sha256:[0-9a-f]+)[ \\t]*$`, 'm').exec(approvedSec)?.[1] ?? null;
   const recorded = {intent: readKey('intent'), ratings: readKey('ratings'), 'plan.meaning': readKey('plan.meaning'), 'plan.exceptions': readKey('plan.exceptions'), 'plan.tasks': readKey('plan.tasks')};
-  const hashes = hashSections(text), changed = [], legacy = !recorded.ratings;
+  const hashes = hashSections(text), changed = [];
+  let legacy = !recorded.ratings;
   if (recorded.ratings) {
     if (recorded.intent !== hashes.intent) changed.push('intent');
     if (recorded.ratings !== hashes.ratings) changed.push('ratings');
   } else if (recorded.intent && recorded.intent !== hashes.intent && recorded.intent !== hashLegacyIntent(text)) {
     changed.push('intent');
   }
-  for (const [k, v] of [['plan.meaning', hashes.plan.meaning], ['plan.exceptions', hashes.plan.exceptions], ['plan.tasks', hashes.plan.tasks]]) {
+  if (recorded['plan.meaning'] && recorded['plan.meaning'] !== hashes.plan.meaning) {
+    const legacyOk = typeof snapshotText === 'string'
+      && recorded['plan.meaning'] === hashLegacyPlanMeaning(snapshotText)
+      && hashSections(snapshotText).plan.meaning === hashes.plan.meaning;
+    if (legacyOk) legacy = true;
+    else changed.push('plan.meaning');
+  }
+  for (const [k, v] of [['plan.exceptions', hashes.plan.exceptions], ['plan.tasks', hashes.plan.tasks]]) {
     if (recorded[k] && recorded[k] !== v) changed.push(k);
   }
   return {ok: changed.length === 0, legacy, changed, recorded, current: hashes};

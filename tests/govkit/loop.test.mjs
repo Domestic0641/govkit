@@ -10,12 +10,14 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {engine, memoryStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
   dirtyBlocker, writeBoundary, failureSignature, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec, loopTasks} from '../../govkit/bin/lib/loop.mjs';
+import {authorizedPaths, evaluateLoopOutside} from '../../govkit/bin/lib/loop-core.mjs';
 import {fileStore, loopHostState, stopLoopHost} from '../../govkit/bin/lib/loop-host.mjs';
 import {loopCommand} from '../../govkit/bin/lib/action.mjs';
 import {usableSnapshot, worktreeProof, snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
 import {loopInputsOf, tasksPacket} from '../../govkit/bin/lib/hand.mjs';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {inRepo, git, kitRoot} from './fixtures.mjs';
 
@@ -270,15 +272,17 @@ test('a 2-task serial loop advances over task 1\'s own uncommitted edits, and an
   assert.equal(runLoop(first).state, 'finished', 'task 2 is not stopped by task 1\'s uncommitted edit');
   assert.deepEqual(late.calls.launch.map(x => x.task), [1, 2]);
   assert.deepEqual(first.state.authorized, ['f1.txt', 'f2.txt']);
-  // A loop restarted on task 1's returned result has no baseline of its own left to compare with: its Write paths still count as its own work.
+  // An unfiled return without a baseline cannot establish ownership of dirty paths.
   const run = 'loop-20261213000000', store = memoryStore();
   const back = hostOf({result: results({'2:1': returned(2)}), dirty: () => ['f1.txt']});
   const two = policyOf();
   const resumed = engine({plan: 'demo', run, policy: two.p, host: back.host, store, clock: () => 1000});
   recover(resumed, [{id: 'hand-1', owner: 'loop', state: 'returned', awaitingFiling: true, loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'},
     result: {text: result(1)}}]);
-  assert.equal(runLoop(resumed).state, 'finished', 'task 1\'s own edit does not read as an outside change after a restart');
-  assert.deepEqual(back.calls.launch.map(x => x.task), [2]);
+  assert.equal(runLoop(resumed).state, 'blocked');
+  assert.equal(resumed.state.blocker.kind, 'no-baseline');
+  assert.deepEqual(two.filed, []);
+  assert.deepEqual(back.calls.launch, []);
   // An edit the run did not make is still a stop, even beside a path the run does own.
   let done = 0;
   const outside = hostOf({changed: () => ['f1.txt'], dirty: () => (done ? ['f1.txt', 'outside.txt'] : []),
@@ -289,6 +293,22 @@ test('a 2-task serial loop advances over task 1\'s own uncommitted edits, and an
   assert.equal(loop.state.blocker.kind, 'dirty-workspace');
   assert.deepEqual(loop.state.blocker.paths, ['outside.txt']);
   assert.deepEqual(outside.calls.launch.map(x => x.task), [1], 'nothing is launched over the outside edit');
+});
+
+test('retry attribution prefers the earlier run baseline when the first attempt baseline is unavailable', () => {
+  const early = {index: {}, worktree: {early: 'yes'}}, later = {index: {}, worktree: {later: 'yes'}};
+  let snapshots = 0, proofs = 0;
+  const {host, calls} = hostOf({snapshot: () => (++snapshots === 1 ? early : later),
+    changed: (loop, snap) => snap.worktree.early ? ['f1.txt'] : [],
+    dirty: loop => loop.state.tasks[0].attempts.length ? ['f1.txt'] : [],
+    result: results({'1:1': returned(1), '1:2': returned(1), '2:1': returned(2)})});
+  const {p} = policyOf({proof: () => (++proofs === 1 ? failedProof('retry') : {ok: true})});
+  const loop = make({policy: p, host});
+  assert.equal(progress(loop).action, 'dispatched');
+  loop.state.tasks[0].attempts[0].baseline = null;
+  assert.equal(progress(loop).action, 'retry');
+  assert.equal(runLoop(loop).state, 'finished');
+  assert.deepEqual(calls.launch.map(x => [x.task, x.attempt]), [[1, 1], [1, 2], [2, 1]]);
 });
 
 test('the same failure repeating stops the loop instead of retrying it, and a timeout stops it without a second worker', () => {
@@ -361,6 +381,7 @@ test('a restart reconciles saved attempts: filed work is never repeated, a retur
   const {p, filed} = policyOf();
   const store = memoryStore();
   const first = engine({plan: 'demo', run, policy: p, host, store, clock: () => 1000});
+  first.state.baseline = EMPTY;
   const rec = recover(first, hands);
   assert.deepEqual(rec.passed, [1]); assert.deepEqual(rec.returned, [2]);
   assert.equal(first.state.tasks[0].state, 'passed', 'the filed task stays passed');
@@ -899,7 +920,7 @@ test('a finished worker that reports an error is settled by the result its hand 
       const h = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'));
       assert.equal(h.state, 'returned', 'the hand is taken in'); assert.equal(h.awaitingFiling, true, 'and settled before any retry is decided');
       // The engine then settles the attempt by its proof, and spends no retry on it.
-      const host = {...hostOf().host, snapshot: () => null, launch: () => ({ok: true, hand: id, ref: 'a1'}), result: (loop, req) => real.result(loop, req)};
+      const host = {...hostOf().host, launch: () => ({ok: true, hand: id, ref: 'a1'}), result: (loop, req) => real.result(loop, req)};
       const loop = make({policy: policyOf({tasks: [1]}).p, host});
       assert.equal(progress(loop).action, 'dispatched');
       assert.equal(progress(loop).action, 'accepted', 'the attempt is settled by its proof, not retried into a second worker');
@@ -1111,3 +1132,133 @@ Where: ${t.where ?? 'a worker'}
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'three here tasks');
   assert.deepEqual(loopTasks(repo, 'demo', {kitRoot}).map(t => t.n), [1]);
 }));
+
+test('evaluateLoopOutside: unprotected positive case auto-continues and carries authorization in authorizedPaths', () => {
+  const gatesConfig = {protectedSurfaces: {prefixes: ['govkit/text-limits.txt', 'govkit/config/'], capabilityDeltasAlwaysProtected: true}};
+  const res = evaluateLoopOutside({
+    outside: ['tests/govkit/extra.test.mjs'],
+    statuses: {'tests/govkit/extra.test.mjs': 'unstaged'},
+    declared: [{path: 'tests/govkit/extra.test.mjs', reason: 'added focused regression test'}],
+    write: ['src/app.mjs'],
+    pendingTasks: [{n: 2, write: ['src/other.mjs'], read: ['README.md']}],
+    gatesConfig,
+    proof: {ok: true, verifiedPaths: ['tests/govkit/extra.test.mjs']},
+  });
+  assert.equal(res.action, 'auto-continue');
+  assert.deepEqual(res.acceptedExtraFiles, [{path: 'tests/govkit/extra.test.mjs', reason: 'added focused regression test'}]);
+
+  const parsed = parseLedger('entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: demo\naction: execute\nroute: delivered\ndate: 2026-12-18\nsession: s\nauthority: -\nbase: abc\nsummary: done\ntask: 1\noutcome: done\nworker: h1\n\n## Extra files\n- tests/govkit/extra.test.mjs: added focused regression test\n');
+  const auth = authorizedPaths({
+    dirty: ['src/app.mjs', 'tests/govkit/extra.test.mjs', 'unlisted.mjs'],
+    entries: parsed.entries,
+    tasks: [{n: 1, write: ['src/app.mjs'], read: [], proof: {command: 'node --test', expected: 'pass'}, actions: []}],
+  });
+  assert.deepEqual(auth.sort(), ['src/app.mjs', 'tests/govkit/extra.test.mjs']);
+});
+
+test('evaluateLoopOutside: named-but-unchecked, overlapping, and undeclared non-protected paths pause as write-scope-miss', () => {
+  const gatesConfig = {protectedSurfaces: {prefixes: ['govkit/text-limits.txt'], capabilityDeltasAlwaysProtected: true}};
+  const base = {write: ['src/app.mjs'], gatesConfig, head: 'abc123', terms: {task: 1}, diffHash: 'sha1:deadbeef'};
+
+  // Named but not verified by Proof
+  const unchecked = evaluateLoopOutside({
+    ...base,
+    outside: ['tests/govkit/skipped.test.mjs'],
+    declared: [{path: 'tests/govkit/skipped.test.mjs', reason: 'added test'}],
+    proof: {ok: true, verifiedPaths: []},
+  });
+  assert.equal(unchecked.action, 'pause');
+  assert.equal(unchecked.kind, 'write-scope-miss');
+  assert.equal(unchecked.head, 'abc123');
+  assert.equal(unchecked.diffHash, 'sha1:deadbeef');
+  assert.equal(unchecked.rollback, false);
+
+  // Overlaps pending task Read/Write
+  const overlap = evaluateLoopOutside({
+    ...base,
+    outside: ['src/shared.mjs'],
+    declared: [{path: 'src/shared.mjs', reason: 'helper tweak'}],
+    pendingTasks: [{n: 2, write: ['src/other.mjs'], read: ['src/shared.mjs']}],
+    proof: {ok: true, verifiedPaths: ['src/shared.mjs']},
+  });
+  assert.equal(overlap.action, 'pause');
+  assert.equal(overlap.kind, 'write-scope-miss');
+
+  // Undeclared
+  const undeclared = evaluateLoopOutside({
+    ...base,
+    outside: ['tests/govkit/unlisted.test.mjs'],
+    declared: [],
+    proof: {ok: true, verifiedPaths: ['tests/govkit/unlisted.test.mjs']},
+  });
+  assert.equal(undeclared.action, 'pause');
+  assert.equal(undeclared.kind, 'write-scope-miss');
+});
+
+test('evaluateLoopOutside: protected surface (govkit/text-limits.txt) and hard-stop conditions block with zero rollback even on passing proof', () => {
+  const gatesConfig = {protectedSurfaces: {prefixes: ['govkit/text-limits.txt', 'govkit/config/'], capabilityDeltasAlwaysProtected: true}};
+  const passingProof = {ok: true, verifiedPaths: ['govkit/text-limits.txt', 'tests/govkit/a.test.mjs']};
+
+  const prot = evaluateLoopOutside({
+    outside: ['govkit/text-limits.txt'],
+    declared: [{path: 'govkit/text-limits.txt', reason: 'updated limit'}],
+    write: ['src/app.mjs'],
+    gatesConfig,
+    proof: passingProof,
+  });
+  assert.equal(prot.action, 'blocked');
+  assert.equal(prot.kind, 'protected-surface');
+  assert.equal(prot.rollback, false);
+
+  // Mixed protected + unprotected
+  const mixed = evaluateLoopOutside({
+    outside: ['tests/govkit/a.test.mjs', 'govkit/text-limits.txt'],
+    declared: [{path: 'tests/govkit/a.test.mjs', reason: 'test'}, {path: 'govkit/text-limits.txt', reason: 'limit'}],
+    write: ['src/app.mjs'],
+    gatesConfig,
+    proof: passingProof,
+  });
+  assert.equal(mixed.action, 'blocked');
+  assert.equal(mixed.kind, 'protected-surface');
+  assert.equal(mixed.rollback, false);
+
+  // Write: none, pre-existing dirt, concurrent dirt, uncertain status, unsafe target
+  assert.equal(evaluateLoopOutside({outside: ['tests/a.mjs'], write: [], gatesConfig, proof: {ok: true, verifiedPaths: ['tests/a.mjs']}}).kind, 'write-none');
+  assert.equal(evaluateLoopOutside({outside: ['tests/a.mjs'], write: ['src/a.mjs'], preExistingDirt: true, gatesConfig}).kind, 'pre-existing-dirt');
+  assert.equal(evaluateLoopOutside({outside: ['tests/a.mjs'], write: ['src/a.mjs'], concurrentDirt: true, gatesConfig}).kind, 'concurrent-dirt');
+  assert.equal(evaluateLoopOutside({outside: ['tests/a.mjs'], statuses: {'tests/a.mjs': 'unknown'}, write: ['src/a.mjs'], gatesConfig}).kind, 'status-uncertain');
+  assert.equal(evaluateLoopOutside({outside: ['tests/a.mjs'], unsafe: 'symlink', write: ['src/a.mjs'], gatesConfig}).kind, 'unsafe-target');
+});
+
+test('accept runs post-proof diff & protection scan BEFORE file(), rejecting proof-time drift without filing', () => {
+  const gatesConfig = {protectedSurfaces: {prefixes: ['govkit/text-limits.txt'], capabilityDeltasAlwaysProtected: true}};
+  let filed = false;
+  let postProof = false;
+  const host = {
+    dirty: () => [],
+    snapshot: () => ({index: {}, worktree: {}}),
+    usable: () => true,
+    changed: () => postProof ? ['src/app.mjs', 'govkit/text-limits.txt'] : ['src/app.mjs'],
+    launch: () => ({ok: true, hand: 'h1'}),
+    result: () => ({
+      state: 'returned',
+      hand: 'h1',
+      run: 'r1',
+      task: 1,
+      text: 'entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: demo\naction: execute\nroute: pending\ndate: 2026-12-18\nsession: s\nauthority: -\nbase: abc\nsummary: done\ntask: 1\noutcome: done\nworker: h1\n',
+    }),
+    notify: () => ({ok: true}),
+  };
+  const policy = {
+    gatesConfig,
+    tasks: () => [{n: 1, write: ['src/app.mjs'], read: []}],
+    proof: () => { postProof = true; return {ok: true, verdict: 'passed', command: 'test', boundedOutput: 'ok'}; },
+    file: () => { filed = true; return {ok: true}; },
+  };
+  const loop = engine({plan: 'demo', run: 'r1', policy, host, store: memoryStore()});
+  progress(loop); // dispatch
+  const res = progress(loop); // collect -> proof -> post-proof scan BEFORE file()
+  assert.equal(res.action, 'blocked');
+  assert.equal(res.blocker.kind, 'protected-surface');
+  assert.equal(filed, false, 'file() must never be called when post-proof drift hits a protected surface');
+});

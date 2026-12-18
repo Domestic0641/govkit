@@ -15,8 +15,8 @@ export function findingsOf(parseLedger, text, label = null) {
 // The rounds since the owner last answered, from a plan ledger's text alone: {count, entries}. A round is an entry whose route is `findings`
 // or `blocked` (a review with findings, an execute that returned findings or was blocked); contiguous evidence entries of one route are one
 // round across distinct tasks, and a duplicate report of one task's attempt stays in it, while the same task with a different attempt starts
-// a new round. Any non-evidence entry breaks the run. The count restarts at an approval, an owner-answer or a completion entry holding the
-// owner's words. A ledger that cannot be parsed throws, so that a count never falls to zero by mistake.
+// a new round. Passing evidence and advancing to review clear execution rounds, independently of review rounds. Any non-evidence entry
+// breaks the run. The count restarts at an approval, an owner-answer or a completion entry holding the owner's words. A ledger that cannot be parsed throws, so that a count never falls to zero by mistake.
 const RESTARTS = ['approval', 'owner-answer', 'completion'];
 const cycleOf = (kind, action) => kind === 'plan-review' ? 'plan-review' : kind === 'delivery-review' ? 'delivery-review' : (kind === 'evidence' || action === 'execute') ? 'execution' : 'other';
 export function roundsSince(parseLedger, text, cycle = null) {
@@ -30,6 +30,10 @@ export function roundsSince(parseLedger, text, cycle = null) {
   const resetAll = () => { for (const k of Object.keys(byCycle)) byCycle[k] = []; last = null; lastRoute = null; seen = new Map(); };
   ledger.entries.forEach((e, k) => {
     const authority = get(e, 'authority'), kind = get(e, 'kind'), action = get(e, 'action'), route = get(e, 'route'), n = e.number ?? k + 1;
+    if ((kind === 'evidence' && get(e, 'outcome') === 'done' && !['findings', 'blocked'].includes(route)) || ['delivered', 'delivery-review', 'plan-review'].includes(route) || ['delivery-review', 'plan-review'].includes(kind)) {
+      byCycle.execution = [];
+      last = null; lastRoute = null; seen = new Map();
+    }
     if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) {
       if (kind !== 'owner-answer') resetAll();
       else {
@@ -39,13 +43,17 @@ export function roundsSince(parseLedger, text, cycle = null) {
         last = null; lastRoute = null; seen = new Map();
       }
     } else if (['findings', 'blocked'].includes(route)) {
-      const c = cycleOf(kind, action), a = attemptOf(e);
-      entryCycle.set(n, c); lastCycle = c;
-      const startRound = () => { byCycle[c].push(n); seen = new Map(); };
-      if (kind !== 'evidence' || last !== 'evidence' || lastRoute !== route) startRound();
-      else if (!seen.has(a.task) || sameAttempt(seen.get(a.task), a)) { if (!seen.has(a.task)) seen.set(a.task, a); }
-      else startRound();
-      seen.set(a.task, a); last = kind; lastRoute = route;
+      const isRecoverableScopeMiss = kind === 'evidence' && (get(e, 'blocker') === 'write-scope-miss' || get(e, 'outcome') === 'paused');
+      if (isRecoverableScopeMiss) { last = null; lastRoute = null; seen = new Map(); }
+      else {
+        const c = cycleOf(kind, action), a = attemptOf(e);
+        entryCycle.set(n, c); lastCycle = c;
+        const startRound = () => { byCycle[c].push(n); seen = new Map(); };
+        if (kind !== 'evidence' || last !== 'evidence' || lastRoute !== route) startRound();
+        else if (!seen.has(a.task) || sameAttempt(seen.get(a.task), a)) { if (!seen.has(a.task)) seen.set(a.task, a); }
+        else startRound();
+        seen.set(a.task, a); last = kind; lastRoute = route;
+      }
     } else { last = null; lastRoute = null; seen = new Map(); }
   });
   const picked = cycle && cycle !== 'latest' ? (byCycle[cycle] ?? []) : (lastCycle ? byCycle[lastCycle] : []);

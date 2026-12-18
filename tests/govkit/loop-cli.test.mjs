@@ -472,3 +472,9 @@ test('pure: loop file names, limits, states and notify text are fixed by loop-co
   assert.equal(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), 'The loop of p1 stopped: a blocker stands. Run govkit next p1 to settle it.');
 });
 
+
+test('passing loop evidence clears earlier execution rounds before the next task', () => {
+  const e = (n, task, route, outcome, summary) => `entry: ${n}\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: ${route}\ndate: 2026-12-18\nsession: s\nauthority: none needed\nbase: abc\nsummary: ${summary}\ntask: ${task}\noutcome: ${outcome}\n\n## Findings\nnone\n`;
+  const text = ['# Plan ledger: p1', e(1, 1, 'blocked', 'blocked', 'first'), e(2, 1, 'blocked', 'blocked', 'second'), e(3, 1, 'pending', 'done', 'passed'), e(4, 2, 'blocked', 'blocked', 'next')].join('\n\n---\n\n');
+  assert.deepEqual(roundsSince(text), {count: 1, entries: [4]});
+});
