@@ -120,3 +120,30 @@ Exceptions and challenges:
 - [corrected] Task 3 leaves `action.mjs:634-664` (`checkRatingsHeld`) as a second trailer-based ratchet owner instead of unifying it onto `branchRatchetFloor`/`ratchetFloorFromHistory` (violating Code Design Standard rule 1), and does not specify the `validateEntry`-compatible `plan-ledger` entry shape for the Phase 1 ratings anchor or how a `--owner` lowering during `meaning` stage is preserved across the first commit · evidence: `govkit/bin/lib/action.mjs:43,634-664`, `govkit/bin/lib/level.mjs:69-75,108-149`, `govkit/records/plan-ledger.md` · touches: tasks · why: Unified checkRatingsHeld onto branchRatchetFloor/ratchetFloorFromHistory and specified validateEntry-compatible phase1-seed entry and meaning-stage --owner override preservation in Task 3
 - [note] Task 1 should explicitly state whether prior independent reviews with `route: findings` satisfy a level and whether a prior `challenge` review covers a lowered `review` level (both flagged in research `#411`).
 - [note] `action.mjs` (2029 lines vs 1788 limit) and `hand.mjs` (1459 lines vs 1379 limit) exceed `tests/govkit/code-limits.txt`; per Code Design Standard rules 4 and 6, note why growing them in place is accepted, and execute Tasks 1 and 3 sequentially since both edit `govkit/bin/lib/action.mjs`.
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: f3c978cd1
+summary: In-context re-check passed: all 4 task-level findings (2.1-2.4) addressed and no protected Meaning section changed.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: wording: Added govkit/bin/lib/plan.mjs and govkit/bin/govkit.mjs to Parts affected and switched override flag to --fresh-review to answer plan-review findings 2.1 and 2.2; no protected Meaning section changed.
+
+
+## Checked
+Commit f3c978cd1: plans/plan-review-freshness-and-ratchet/change.md; items plan-review-freshness-and-ratchet; purposes review, proportion; the inputs printed by the start.
+
+## Judgment
+Passed. Verified all 4 findings from entry 2 are addressed in `plans/plan-review-freshness-and-ratchet/change.md`: (2.1) `--fresh-review` added to `govkit/bin/govkit.mjs` `allowed.hand` and Task 2 with CLI test coverage, avoiding collision with global `--fresh`; (2.2) `govkit/bin/lib/plan.mjs` (`reviewedShown`), `action.mjs` (`planApprovedRun`, `checkIndependent`), and `hand.mjs` (`reviewInputs`) added to Tasks 1–2; (2.3) `advance.mjs` Gate 3 `records.planReview` freshness check added to Task 1; (2.4) `checkRatingsHeld` unified onto `branchRatchetFloor`/`ratchetFloorFromHistory` with `validateEntry`-compatible `phase1-seed` entry and `meaning`-stage `--owner` override preservation in Task 3. Confirmed no protected Meaning section changed (`--unchanged` reason is accurate).
+
+## Findings
+none
