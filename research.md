@@ -31479,3 +31479,80 @@ No tests run: this is read-only research and no task Proof was assigned. Did not
 
 ## Supersedes
 none
+
+---
+
+entry: 410
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: cf0786646
+summary: Map exact code seams, line ranges, design alternatives, and test pins for: (1) level-aware plan-review freshness (raising review level e.g. review->challenge after prior independent review) and first Meaning approval after a pre-approval review changed Meaning (including how an explicit in-context re-check authorization is represented), (2) refusing unnecessary isolated plan-review hand-overs in hand.mjs unless owner explicitly requested a fresh review, and (3) persisting Phase 1 ratings onto the change branch when planning starts in a change worktree and seeding the monotonic rating ratchet in level.mjs/level-core.mjs (list concrete persistence alternatives and trade-offs, noting the change branch commit lifecycle). Also list affected fast and slow test files.
+concerns: plan-review-freshness-and-ratchet
+status: open
+
+
+## Question
+Map exact code seams, line ranges, design alternatives, and test pins for: (1) level-aware plan-review freshness (raising review level e.g. review->challenge after prior independent review) and first Meaning approval after a pre-approval review changed Meaning (including how an explicit in-context re-check authorization is represented), (2) refusing unnecessary isolated plan-review hand-overs in hand.mjs unless owner explicitly requested a fresh review, and (3) persisting Phase 1 ratings onto the change branch when planning starts in a change worktree and seeding the monotonic rating ratchet in level.mjs/level-core.mjs (list concrete persistence alternatives and trade-offs, noting the change branch commit lifecycle). Also list affected fast and slow test files.
+
+## Where to look
+govkit/bin/lib/action-core.mjs govkit/bin/lib/plan-state.mjs govkit/bin/lib/action.mjs govkit/bin/lib/hand.mjs govkit/bin/lib/level.mjs govkit/bin/lib/level-core.mjs capabilities/review.md capabilities/proportion.md tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 411
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: cf0786646
+summary: Mapped review freshness, first-approval re-check, hand admission, and durable Phase 1 rating floors, with implementation alternatives and test pins.
+concerns: plan-review-freshness-and-ratchet
+answers: 1
+outcome: answered
+
+## Answer
+Observations (high confidence; static inspection):
+
+1. `govkit/bin/lib/action-core.mjs:24-45` identifies the last independent review without comparing its `level` with the current level. It recognizes a post-review approval only when `approved: revised meaning`; a first approval following a review/correction is not treated as revised. `plan-state.mjs:28-45` calculates the replaced share against the last review's base and delegates; `action.mjs:673-704` enforces that decision on review routes. `action.mjs:1311` writes the actual plan level on a review entry. `plan-state.mjs:159-181` separately detects a post-review openness raise and requires answers and a research citation, but does not establish independent review at the newly higher level. A previous independent review at review level can therefore satisfy the current first-review test at challenge level. Use the same effective level derivation as `planLevel`, compare ordered levels against qualifying independent ledger entries, and fail conservatively for absent/unknown legacy levels; decide explicitly whether a prior higher level covers a lower one, and whether findings and passed entries both qualify. Keep openness content requirements separate. Wire the single decision through start, route, automatic hand and packet, rather than independent divergent checks.
+
+2. Review-first corrections are special: `action.mjs:1013-1034,1062-1072` sends at-most-half pre-approval Meaning changes through corrected, then the first approval; more-than-half goes through plan written/fresh review. `plan-state.mjs:336-350` removes `re-check` for any first approval (`reviewed` forces `revised` false), while `action.mjs:1740-1819` composes and fingerprints the reviewed-plan first approval and commits it. Thus an explicit in-context authorization cannot currently survive as a first-approval `re-check`. Alternative: retain `approved: meaning` and represent the authorization with a validated `re-check: in context: <which findings>` on this first approval, only when a pre-approval review and Meaning change actually occurred; extend the decision to recognize it and bind it to the relevant review/corrected commit. Or use a distinct typed ledger field/entry with review and corrected-Meaning anchors, avoiding overloading revised approval; this needs template/validation changes. Do not infer owner authorization from ordinary approval: show and fingerprint the recommendation, preserve exact owner words/choice and reject stale anchors; explicitly requested fresh review must also be representable. Preserve the existing >half fresh-review rule and `capabilities/review.md:51-63`; check whether explicit authorization is intended as an owner override versus the existing default in-context correction (policy decision).
+
+3. `hand.mjs:202-214,286-290` computes freshness for packet content, but `handRun` at 347-427 admits plan-review hands without refusing a non-fresh decision, unlike delivery readiness. Guard before packet creation and launch, preferably before auto-start side effects where possible, using the same decision and exact HEAD/ledger as route; say how to do the in-context re-check. Permit an explicitly owner-requested fresh review via an attributable, scoped choice bound to this review/commit, not an arbitrary nonempty `--owner`: that flag already serves model-ceiling exceptions (`hand.mjs:436-440`). Alternative dedicated flag plus owner words or a previously recorded explicit request; define retry, stale-HEAD and automatic-hand behavior. Test no launch/no packet on refusal, explicit request accepted, required fresh unchanged, and concurrent/stale hand behavior.
+
+4. Phase 1 ratings live in the start record: `level.mjs:151-168`, `action.mjs:329-362,480-509`; `place-state.mjs:281-305` transfers that record when making a place, and `hand.mjs:1348-1404` can start planning in an otherwise uncommitted change worktree. Opening/first `plan written` establishes branch contents; review-first can commit an unapproved plan before first Meaning yes (`action.mjs:926-948`), whereas ordinary meaning-stage instructions say nothing is committed before approval. The start record is transient; `action.mjs:1623` retains it across one route but `planApprovedRun` removes its draft directory after approval (`1815` vicinity). `level.mjs:67-74,107-112` ratchets only on open stage from plan-file branch history; `level-core.mjs:61-80` starts with empty floor and accepts a matching owner-answer ledger entry for lowering. `action.mjs:634-662` separately protects ratings against approval/written baselines, and `advance.mjs:232` invokes it. If first committed plan ratings are already lower than the Phase 1 look, branch-history ratchet cannot reconstruct that look. Ensure direct edits and route/advance checks also enforce any new initial floor; checking only `govkit level` is insufficient.
+
+Persistence alternatives: (a) embed the three ratings/reasons and Gate 0 anchor in the first change-branch plan-ledger commit, atomically with first `plan written`/open; seed the pure history fold from this verified entry and process later authorized overrides chronologically. No extra pre-approval commit, but requires copying before transient start loss and validating initial plan against the anchor before committing. (b) add a small tracked Phase 1 snapshot to the first plan commit, with immutable source/authority and explicit parser; simpler lookup but creates a permanent artifact and lifecycle/migration burden. (c) commit a snapshot as soon as planning starts in the worktree: strongest crash durability but conflicts with the documented no-commit-before-approval lifecycle and can cause stage/branch-detection assumptions to break; only use after explicit lifecycle decision. (d) records-branch anchored entry referenced by the change branch: durable before the first change commit but cross-branch atomicity, ordering and availability complicate verification; reference the exact records commit, not moving tip. A transient `.start.json` alone is not durable evidence. Define legacy missing-anchor behavior and owner-lowering semantics rather than treating absence as low; do not let a later owner override retroactively authorize a prior lower (current core matches against the whole ledger, so chronological verification deserves tests).
+
+## Repository surfaces
+- `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`: freshness, approval, route and hand seams above; exists.
+- `govkit/bin/lib/level.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/advance.mjs`: rating storage, history and enforcement; exists.
+- `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/record-core.mjs`: optional re-check/level and short re-check validation; exists. Approval/review ledger templates and CLI argument parsing may need changes for a new field or option; exact files not traced.
+- `capabilities/review.md:38-63`, `capabilities/proportion.md:38-70`: fresh-review/re-check rules and post-Gate-0 ratchet; exists. Requirements are owner-controlled.
+- Fast test pins: `tests/govkit/reviewed-approval-form.test.mjs` (reviewed-first approval), `tests/govkit/advance.test.mjs` (rating tamper refusal), `tests/govkit/section-hash.test.mjs` (rating changes), `tests/govkit/plan.test.mjs` (level/ask formatting), `tests/govkit/check-route.test.mjs` (route checks); all exist. Add focused pure tests for ordered review levels, first-approval authorization and chronological seeded floors.
+- Slow test pins: `tests/govkit-slow/action-intent.test.mjs:588-632,1117-1127` (level, first-look, pure freshness), `tests/govkit-slow/action-corrections.test.mjs:329-514` (openness, review-first corrections), `tests/govkit-slow/hand-rereview.test.mjs` (re-review/auto hand), `tests/govkit-slow/hand-packets.test.mjs:228-232,416-430` (levels/packets), `tests/govkit-slow/open.test.mjs:607-624` (worktree and first ratings); all exist. Include targeted files in task proof if affected.
+
+## External sources
+None needed: this is a repository-specific implementation and lifecycle mapping.
+
+## What this changes
+Rules out treating any prior independent review as sufficient at a raised level, treating ordinary first approval as explicit re-check authorization, using a model-exception owner flag as a fresh-review request, or relying on transient first-look state/first plan history alone. The storage and authorization representations remain design choices for the planner; no requirement change is assumed.
+
+## Not checked
+No tests run; this is static research. Did not trace every CLI parser, ledger template, migration or historical branch shape; inspect those before implementation. No independent reproduction of failures, and exact approval-field validation and legacy policy need focused verification. No external research: bounded repository question.
+
+## Supersedes
+none
