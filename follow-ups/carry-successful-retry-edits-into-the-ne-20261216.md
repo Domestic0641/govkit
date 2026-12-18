@@ -30,5 +30,5 @@ No separate reproduction or fix; the recorded loop and live snapshot comparison 
 - seen-in: evidence-reuse
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Approve
+- status: taken
+- note: taken: loop-correctness-and-recovery (the owner said: yes)
