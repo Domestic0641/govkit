@@ -176,7 +176,7 @@ Actions: none
 - 2.5 `tests/govkit-slow/hand-return.test.mjs`: add tests for `hand stop` clearing a dead-loop idle hand fence on confirmed close while retaining the fence on refused close, active/unknown worker, or ordinary failed hand.
 Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/hand-return.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: focused 5-file terminal and hand-fence cleanup seam with command-run proof
+Profile: strong-executor: spans loop-host, action, and large hand.mjs across terminal output preservation and dead-loop idle hand fence reconciliation
 
 ### 3. Default loop launch to detached background process and persist permission pause marker
 Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
