@@ -266,3 +266,13 @@ test('atomic execution guidance: the card hands the task or group the command na
   assert.equal(sizes.get('card execute whole'), limits.get('card execute whole'), 'the rendered execute card is exactly its listed size');
   assert.equal(sizes.get('file cards/execute.md'), limits.get('file cards/execute.md'), 'the execute card source is exactly its listed size');
 });
+
+
+test('task worker card retains only task return and worker rules; other units stay whole', () => {
+  const full = renderCard(doc, 'worker', kit, {whole: true, only: [], given: ['research']});
+  const task = renderCard(doc, 'worker', kit, {whole: true, only: [], given: ['research'], unit: 'tasks'});
+  assert.match(task, /drafts `plan-ledger`: › evidence/);
+  assert.doesNotMatch(task, /drafts `research`|› plan-review|› delivery-review|Rule `research`|\*\*Research\*\*/);
+  assert.match(task, /Rule `findings`/);
+  for (const unit of ['research', 'plan-review', 'delivery-review']) assert.equal(renderCard(doc, 'worker', kit, {whole: true, only: [], given: ['research'], unit}), full);
+});

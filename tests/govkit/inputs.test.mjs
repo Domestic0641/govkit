@@ -4,7 +4,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {standardsFor} from '../../govkit/bin/lib/inputs.mjs';
+import {standardsFor, kitTextBlock} from '../../govkit/bin/lib/inputs.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
 import {renderInputs} from '../../govkit/bin/lib/start-inputs.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
@@ -173,4 +177,31 @@ test('planning start inputs pair Intent View and Expanded View with their stage-
   assert.match(expandedInputs, /## The plan as it stands\n\nPath: plans\/p1\/change\.md/);
   assert.match(expandedDelta, /Expanded View.*delta/i);
   assert.match(expandedDelta, /# Intent is locked by default/);
+});
+
+
+test('task standards depend on selected writes, not unrelated plan work', () => {
+  const text = plan({tests: '- tests changed', docs: '- docs changed', tasks: [freshTask('`src/a.mjs`'), '### 2. Docs\nWrite: `docs/guide.md`\nRead: none\n- 2.1 `docs/guide.md`: change', '### 3. Tests\nWrite: `tests/a.test.mjs`\nRead: none\n- 3.1 `tests/a.test.mjs`: change'].join('\n\n')});
+  assert.deepEqual(standardsFor(text, {tasks: [1]}), ['code-design']);
+  assert.deepEqual(standardsFor(text, {tasks: [2]}), ['documentation']);
+  assert.deepEqual(standardsFor(text, {tasks: [3]}), ['code-design', 'testing']);
+  assert.deepEqual(standardsFor(text, {tasks: []}), []);
+});
+
+test('kit-text requirements reach task workers without duplicating other consumers', () => {
+  const repo = mkdtempSync(join(tmpdir(), 'kit-text-input-'));
+  try {
+    mkdirSync(join(repo, 'govkit'), {recursive: true});
+    mkdirSync(join(repo, 'capabilities'), {recursive: true});
+    writeFileSync(join(repo, 'govkit', 'text-limits.txt'), '');
+    writeFileSync(join(repo, 'capabilities', 'kit-text.md'), '# kit-text\n\n## Requirements\n');
+    const git = (...args) => execFileSync('git', args, {cwd: repo, stdio: 'pipe'});
+    git('init', '-b', 'main'); git('add', '.'); git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'fixture');
+    const touching = parsePlan(plan({parts: ['`govkit/cards/worker.md`']}));
+    const other = parsePlan(plan({parts: ['`src/a.mjs`']}));
+    assert.ok(kitTextBlock(repo, touching, ['kit-text'], {unit: 'tasks'}));
+    assert.equal(kitTextBlock(repo, touching, ['kit-text']), null);
+    assert.ok(kitTextBlock(repo, touching, ['other'], {unit: 'tasks'}));
+    assert.equal(kitTextBlock(repo, other, ['other'], {unit: 'tasks'}), null);
+  } finally { rmSync(repo, {recursive: true, force: true}); }
 });

@@ -152,9 +152,11 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
 // The whole form: every template, every rule and standard in full. options: given (ids of rules left out and named with their command),
 // standards (ids of standards to append), only ([{id, entry}]: of the templates the card shows, show only these; none shows no template).
 function wholeCard(doc, actionId, kitRoot, options = {}) {
-  const a = doc.actions.find(x => x.id === actionId);
+  let a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
+  if (actionId === 'worker' && options.unit === 'tasks') a = {...a, routes: a.routes.map(r => ({...r, info: r.info.filter(i => i.id === 'plan-ledger' && /›\s*evidence\s*:/.test(i.detail))})), steps: a.steps.map(s => ({...s, ref: {...s.ref, rules: s.ref.rules.filter(id => id !== 'research')}}))};
   const given = new Set(options.given ?? []);
+  if (actionId === 'worker' && options.unit === 'tasks') given.delete('research');
   for (const id of given) if (!doc.rules.some(r => r.id === id)) throw new Error(`--given: no rule ${id}`);
   const standards = options.standards ?? [];
   const stdFile = id => join(kitRoot, 'standards', `${id}.md`);

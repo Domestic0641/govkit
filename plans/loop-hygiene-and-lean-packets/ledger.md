@@ -234,3 +234,42 @@ none
 ## Findings
 
 none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 9268ff5e6
+summary: Verified task 4 live progress log and status rendering; updated loop-integration archive assertion for closed failed attempt.
+task: 4
+outcome: done
+worker: tasks-20261218232811 · gemini-helium
+
+## Done
+- Confirmed 4.1 (`govkit/bin/lib/action.mjs`), 4.2 (`govkit/bin/lib/hand.mjs`), 4.3 (`govkit/bin/govkit.mjs`), 4.4 (`tests/govkit/loop-cli.test.mjs`), and 4.5 (`tests/govkit/loop-integration.test.mjs`) were already implemented in the branch.
+- Updated `tests/govkit/loop-integration.test.mjs` line 113-114 so the archive assertion expects all three closed loop workers (`[first, second, third]`), matching `loop-core.mjs` closing the failed attempt on proof failure.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs
+- Expected: passes with all new assertions green.
+
+Result: exit 0 — 27 passed, 0 failed (`duration_ms 13848.999623`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

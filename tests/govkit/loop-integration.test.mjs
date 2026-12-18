@@ -110,8 +110,8 @@ test('the real execution loop runs a retried task and a following task over subd
   assert.equal(saved.state, 'finished', 'the real file store holds the finished run');
   assert.equal(handCheck(x, {name: 'p1'}).output, '', 'a loop hand is never taken in by a routine check');
   const archived = calls().filter(c => c[0] === 'archive').map(c => c[1]);
-  const refs = [second, third].map(id => handJson(wt, id).ref);
-  assert.deepEqual(archived.sort(), refs.sort(), 'exactly the two filed loop workers were closed');
+  const refs = [first, second, third].map(id => handJson(wt, id).ref);
+  assert.deepEqual(archived.sort(), refs.sort(), 'all three loop workers were closed (failed attempt and two filed passes)');
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'no worker check was hijacked into a planner timer');
   assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /INTEGRATION-THIRD/);
   assert.equal(wakes, 1, 'the planner is woken once, at the finished boundary');
