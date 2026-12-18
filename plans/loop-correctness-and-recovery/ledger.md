@@ -211,5 +211,25 @@ Tasks need correction. The owner approved direct verification, not mere naming, 
 Risk middle, openness middle and reach high still fit the reversible gate changes, bounded alternatives and coupled consumers. Parts affected covers the revised writes. The larger hand/loop and atomic routing tasks justify strong-executor by coupled contracts; no new context-size blocker evident. Documentation: unchanged since entry 4.
 
 ## Findings
-- [open] Separate the unfiled restart fixture from filed recovery and identify an achievable failing retry case (task 5). · evidence: tests/govkit/loop.test.mjs:273–281 supplies state returned, awaitingFiling true with no baseline and expects completion and task 2 launch. Preserving that as a filed pass contradicts the new hard stop. Change it to assert no filing or next launch and retain :693–704 for filed recovery. loop-core.mjs:274–278,297–303 saves both baselines before launch; :479 reuses that attempt on restart. Show how a real recovery loses only the first baseline while retaining a usable run snapshot, or treat normal retry continuity as regression coverage and require red for the actual unverified return instead. Align Tests and the integration proof. · touches: tasks
-- [open] Identify a missing grouped-reader behavior before requiring red dispatch and freshness tests (task 9). · evidence: deliver-core.mjs:170–175,226 already deduplicates mapped tasks in both selection and repairNamedTasks; repairFreshness in deliver.mjs:281–309 checks one genuine entry per distinct task. Two lines naming one task therefore already clear together given a valid pinned map. The append-only route changes only in task 10. Name a concrete failing pre-switch reader or dispatch case, otherwise keep those checks as regressions and put red proof on the route switch. Update the Tests row too, which still labels the packet coverage red. · touches: tasks
+- [corrected] Separate the unfiled restart fixture from filed recovery and identify an achievable failing retry case (task 5). · evidence: tests/govkit/loop.test.mjs:273–281 supplies state returned, awaitingFiling true with no baseline and expects completion and task 2 launch. Preserving that as a filed pass contradicts the new hard stop. Change it to assert no filing or next launch and retain :693–704 for filed recovery. loop-core.mjs:274–278,297–303 saves both baselines before launch; :479 reuses that attempt on restart. Show how a real recovery loses only the first baseline while retaining a usable run snapshot, or treat normal retry continuity as regression coverage and require red for the actual unverified return instead. Align Tests and the integration proof. · touches: tasks · why: Separated unfiled restart fixture (loop.test.mjs:273-281, changed to assert no-baseline hard stop) from filed pass recovery (:693-704 retained), kept normal retry continuity as regression coverage, and focused red-before-fix proof on the unverifiable unfiled return and baseline precedence
+- [corrected] Identify a missing grouped-reader behavior before requiring red dispatch and freshness tests (task 9). · evidence: deliver-core.mjs:170–175,226 already deduplicates mapped tasks in both selection and repairNamedTasks; repairFreshness in deliver.mjs:281–309 checks one genuine entry per distinct task. Two lines naming one task therefore already clear together given a valid pinned map. The append-only route changes only in task 10. Name a concrete failing pre-switch reader or dispatch case, otherwise keep those checks as regressions and put red proof on the route switch. Update the Tests row too, which still labels the packet coverage red. · touches: tasks · why: Changed Task 9 and its Tests row to keep existing grouped deduplication/packet filtering as regression coverage rather than prescribing red tests, reserving red-before-fix proof for Task 10's append-only route switch
+
+---
+
+entry: 6
+kind: owner-answer
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: planning
+route: corrected
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: 1
+base: 12fe3a652
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 4
+- entry 5
