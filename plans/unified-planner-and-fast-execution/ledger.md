@@ -1,0 +1,125 @@
+# Plan ledger: unified-planner-and-fast-execution
+
+---
+
+entry: 1
+kind: approval
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: planning
+route: plan written
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: 1
+base: 1c60b9765
+summary: Retires `localized` file/task-count cutoffs and aligns workspace creation, ultra-light `# Plan`, Plan Review skip, Build Approval satisfaction from Intent, and 
+approved: meaning
+checked: 2026-12-17T23:27:12.814Z
+recorded: 2026-12-18T03:13:02.404Z
+
+
+## Approved
+artifact: plans/unified-planner-and-fast-execution/change.md
+intent: sha256:fb9ea45f9d7d16a10217a4c99ddac939834084de393d94f59d2d30c314c42fca
+ratings: sha256:3474e190d89046c96921fe1fabc5866adba00954b0ba07af79af9cba9e7b3de1
+plan.meaning: sha256:a7f0422bf541d912092c5144dc7d75b25f1dc96cf1ddfc14481be65813fdea8d
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+### How it will be built
+
+- Retires `localized` file/task-count cutoffs and aligns workspace creation, ultra-light `# Plan`, Plan Review skip, Build Approval satisfaction from Intent, and Completion auto-merge on one predicate (`risk = low`, `openness = low`, `reach = low`, unprotected) in `govkit/config/gates.yaml` and `govkit/bin/lib/gates-core.mjs`.
+- Names all eight gates in plain English (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`) and makes `govkit framework gates` generate a visual flow and plain-English decision table (criteria, logic, decision, consequences) directly from live policy and evaluator descriptors.
+- Keeps the initial session as active planner/executor on `change/<name>` in the primary checkout for all-low unprotected changes (with primary-checkout-safe cleanup in `integrate.mjs` and lazy workspace creation on later hand-over), while opening a dedicated worktree/workspace and planner for any `middle`/`high` or protected change.
+- Unifies Gate 5 (`Execution`) into one per-task rule across initial tasks and post-review fixes (`>= 3` pending tasks -> `loop`; `verify != command`, protected surface, or `risk = high` -> `worker`; valid warm-context `Where: here` anchor -> `in-context`) and adds deterministic post-hoc `git diff` hunk/line/file escalation in Gate 6 (`Verification`).
+- Adds one-command `govkit research <name> "<question>" --where "<paths>"` wrapping existing draft/submit/hand machinery, replaces `inline_max_files: 3` / `planning.read_limit: 3` with a bounded read-volume budget, and updates kit-text cards/rules/templates (within existing `govkit/text-limits.txt` byte limits) and docs.
+- Leaves out ripping `# Plan` out of `change.md`/`deliver`/`complete`, grouping post-review findings into a single correction task, removing the owner's `direct` override, and unrelated queued items (`general-hand-over`, `scratch-runs-leave-nothing`, `research-completeness`).
+
+### Simpler alternatives considered
+
+- Keeping `localized` alongside `reach = low` and only renaming gates in display text: rejected because the divergent file-count cutoffs and duplicate `simple` checks across `advance`, `complete`, and `action` are the root cause of inconsistent fast-path behavior.
+- Ripping `# Plan` out of `change.md` for all-low changes instead of using an ultra-light `# Plan`: rejected because `# Plan` anchors task proofs, scenario confirmation, and `deliver`/`complete` verification with far lower risk (also excluded by `# Intent`).
+- Adding a standalone `govkit research-ask` command instead of extending `govkit research`: rejected because the approved item specifies `govkit research <name> "<question>" --where "<paths>"` and reserving `list`/`show` keeps parsing unambiguous.
+
+### Not included
+
+- Ripping `# Plan` out of `change.md`, `deliver`, or `complete` (ultra-light `# Plan` preserves compatibility with much lower risk).
+- Grouping post-review finding corrections into a single correction task instead of reopening multiple original tasks (filed as follow-up `group-post-review-finding-corrections-in-20261217`).
+- Removing the owner's explicit `direct` change override.
+- External non-plan worker hand-over (`general-hand-over`), scratch-run cleanup (`scratch-runs-leave-nothing`), or research completeness rules (`research-completeness`).
+- Raising any byte limit in `govkit/text-limits.txt` (all kit-text edits will stay at or under existing limits).
+
+### Risks and assumptions
+
+- Assumes: `govkit/text-limits.txt` has 0 bytes of headroom on all affected files and rendered cards, so Tasks 12–14 must tighten existing prose to stay at or under every limit (checked: Research #4 measured every limit at 0 headroom)
+- Assumes: Research #4 stopped at its inventory budget before a full semantic audit of every test file, so Task 16 explicitly verifies the fast suite and all affected slow test files (checked: noted in Research #4)
+- Risk: Checking out `change/<name>` in the primary checkout on `in-session` could collide with dirty files or fail during `integrate.mjs` cleanup → mitigated by clean-tree + default-branch pre-checks before checkout, primary-worktree detection in `cleanup` (switch to default + delete branch instead of `worktree remove`), and dedicated unit + slow tests.
+- Risk: Tightening `Where: here` validation and retiring `localized` breaks existing test fixtures across `tests/govkit/` and `tests/govkit-slow/` → mitigated by Tasks 1–11 updating core tests and Task 16 aligning downstream fixtures and verifying `npm test` + affected slow-lane files.
+- Risk: Changing `gates.yaml` schema invalidates cached policy digests on in-flight changes → mitigated by trusted-revision loading (`loadGatesConfig`) and explicit migration tests in `gates-core.test.mjs`.
+
+Workers: 0 executor, 4 strong-executor
+- task 1: strong-executor — owns core gate policy schema, pure evaluator, hunk parser, and descriptors
+- task 4: strong-executor — aligns gate snapshots and approval binding across advance and completion
+- task 7: strong-executor — handles git worktree/primary-checkout safety and branch cleanup
+- task 16: strong-executor — aligns downstream fixtures across fast and slow suites without weakening assertions
+- Exception: task 12 on high.planner (antigravity, gemini-4-neon, medium) — final wording for kit rules within exact zero-headroom byte limits
+- Exception: task 13 on high.planner (antigravity, gemini-4-neon, medium) — final wording for kit cards within exact zero-headroom byte limits
+- Exception: task 14 on high.planner (antigravity, gemini-4-neon, medium) — final wording for kit record templates within exact zero-headroom byte limits
+- Exception: task 15 on high.planner (antigravity, gemini-4-neon, medium) — final wording for policy and user documentation
+
+### The ratings
+
+- Risk: middle: Changes core gates, review/approval sequencing, session ownership, and agent-facing instructions (reversible in git, caught by tests)
+- Openness: middle: Design space had several viable options for minimal governed flow, per-task execution criteria, and research budget, now settled
+- Reach: high: Touches core gate policy, evaluator, framework output, session ownership, research CLI, and cards used by every change
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### What this does to the size of kit text
+
+- All kit text: 10704 words now, 10636 words planned (−68 words, −0.6%)
+- govkit/rules/always.md: 736 words now, 721 words planned (−15 words, −2.0%)
+- govkit/rules/research.md: 181 words now, 172 words planned (−9 words, −5.0%)
+- govkit/rules/ratings.md: 480 words now, 450 words planned (−30 words, −6.2%)
+- govkit/cards/planning.md: 1212 words now, 1209 words planned (−3 words, −0.2%)
+- govkit/cards/execute.md: 282 words now, 276 words planned (−6 words, −2.1%)
+- govkit/cards/plan-review.md: 372 words now, 368 words planned (−4 words, −1.1%)
+- govkit/cards/delivery-review.md: 376 words now, 375 words planned (−1 words, −0.3%)
+- govkit/cards/completion.md: 279 words now, 278 words planned (−1 words, −0.4%)
+- govkit/records/change.md: 903 words now, 905 words planned (+2 words, +0.2%)
+- govkit/records/items.md: 327 words now, 326 words planned (−1 words, −0.3%)
+- govkit/records/research.md: 359 words now, 359 words planned (0 words, 0.0%)
+
+Removed to pay for it:
+- govkit/rules/always.md: "Gates 0–7 in govkit/config/gates.yaml govern stops: the owner stops only at due Gates 0, 2, 4, or 7; advance work with govkit advance <name>." (24 words)
+- govkit/rules/always.md: "One planner owns the change through the end. Intake names the planner to the owner and writes nothing more for the change, keeping it only when the host cannot start a planner." (32 words)
+- govkit/rules/research.md: "Before handing on, read only sources named by the request or records, within the limit printed at planning. Read within that limit yourself when it is cheaper to do so; answer a question only the planner can judge in a note that says why." (44 words)
+- govkit/rules/ratings.md: "A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line." (58 words)
+- govkit/cards/planning.md: "When Gate 1 requires a research worker, hand each question to a fresh worker (govkit hand <name> --unit research); otherwise answer inline." (22 words)
+- govkit/cards/planning.md: "Gates 2–5 evaluate mechanically from govkit/config/gates.yaml, auto-skipping none/skip gates and dispatching review or execution when due." (16 words)
+- govkit/cards/execute.md: "Run the loop for worker tasks; do a Where: here task here. On re-entry by delivery corrected, the planner makes a fix" (22 words)
+- govkit/cards/plan-review.md: "Check the whole plan at Gate 3 before anything is built: capabilities, items, research, meaning and tasks, read together, before or after owner" (23 words)
+- govkit/cards/delivery-review.md: "Check what was built at Gate 6 against change.md and the evidence, task by task." (15 words)
+- govkit/cards/completion.md: "Complete Gate 7: obtain owner acceptance when owner-accept is due, then" (11 words)
+- govkit/records/change.md: "Where: a worker, or here: <reason>." (6 words)
+- govkit/records/items.md: "Optional. Owner priority or ordering note for Gate 0." (9 words)
+- govkit/records/research.md: "Repository surfaces, project evidence, and any outside sources needed for this question (rule research). Prefer current primary sources." (18 words)
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+first approval
