@@ -353,12 +353,13 @@ Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `tests/g
 Read: `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/gate-snapshot.mjs`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/deliver.mjs`: consume `gate-snapshot.mjs` for diff lines/hunks/files/authorship/warm-anchor; in `deliverCheck` unconditionally record/publish actual check evidence even when Gate 6 `reviewerMode === 'none'` (the no-review route itself is already handled in `advance.mjs`); in `repairTasks`/repair selection annotate reopened tasks with `evaluateTaskExecution` and mark initial-plan warm anchors stale unless refreshed after the finding (dispatch itself stays in `advance.mjs`/`loop.mjs`/`action.mjs`).
-- 5.2 `govkit/bin/lib/deliver-core.mjs`: remove early `same-context` return in `freshDecision` so post-hoc Gate 6 escalation always runs.
-- 5.3 `tests/govkit-slow/deliver.test.mjs`: test post-hoc diff hunk and warm-anchor escalation and no-review `deliver-check` evidence recording.
-- 5.4 `tests/govkit-slow/delivery-gates.test.mjs`: test Gate 6 escalation without `freshDecision` bypass and missing/stale proof refusal.
+- 5.1 `govkit/bin/lib/deliver.mjs`: finish remaining work on top of commit `6b2517059` — ensure `deliverCheck` unconditionally writes/records actual check evidence even when Gate 6 `reviewerMode === 'none'`, and annotate reopened tasks in `repairTasks`/`pendingTaskList` with `executionDecision` (from `evaluateTaskExecution`) and `warmAnchorFresh: false` unless a fresh warm anchor was recorded after the finding (without touching `advance.mjs` or `action.mjs`).
+- 5.2 `govkit/bin/lib/deliver-core.mjs`: keep early `same-context` bypass removed in `freshDecision` so post-hoc Gate 6 escalation always runs.
+- 5.3 `tests/govkit-slow/deliver.test.mjs`: add focused tests for post-hoc diff hunk escalation, warm-anchor escalation, no-review `deliver-check` evidence recording, and `repairTasks` stale-anchor annotation.
+- 5.4 `tests/govkit-slow/delivery-gates.test.mjs`: add focused test for missing/stale proof refusal alongside the `freshDecision` escalation test.
 Proof: `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: finishes deliverCheck no-review evidence recording, repairTasks Gate 5 annotation, and 4 slow-lane regression tests
 
 ### 6. Unify Gate 5 admission in `hand-core.mjs` and serial loop queueing/yield in `loop.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
