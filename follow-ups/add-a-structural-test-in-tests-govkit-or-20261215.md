@@ -30,5 +30,5 @@ none
 - seen-in: hosted-project-refactor-process
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
