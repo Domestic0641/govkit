@@ -61,7 +61,9 @@ export function collectGateSnapshot(repoOrCtx, opts = {}) {
 
   const warmAnchors = taskList.map(tk => assignmentOf(tk, {actions: tk.actions}).warmAnchor).filter(Boolean);
   const usedWarmAnchor = warmAnchors.length > 0;
-  const where = taskList.length === 1 ? (taskList[0].where ?? '') : '';
+  const where = (taskList.length === 1 || (taskList.length > 0 && taskList.length < 3 && warmAnchors.length === taskList.length))
+    ? (taskList[0].where ?? '')
+    : '';
   const r = plan?.ratings ?? {};
   const risk = r.present ? (r.risk?.rating || 'high') : 'high';
   const warmAnchor = usedWarmAnchor ? (risk === 'low' ? 'low' : risk) : null;

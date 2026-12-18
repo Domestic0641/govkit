@@ -32,7 +32,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -77,9 +77,9 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('planning' in doc) {
     const p = doc.planning;
     if (!isMap(p)) throw bad('planning is not a mapping');
-    for (const k of Object.keys(p)) if (!['read_budget_lines', 'read_limit'].includes(k)) throw bad(`planning.${k} is not a setting; planning has read_budget_lines and legacy read_limit`);
-    for (const k of ['read_budget_lines', 'read_limit']) if (k in p && (!Number.isInteger(p[k]) || p[k] < 0)) throw bad(`planning.${k} is not a whole number, at least 0`);
-    const budget = p.read_budget_lines ?? p.read_limit;
+    for (const k of Object.keys(p)) if (k !== 'read_budget_lines') throw bad(`planning.${k} is not a setting; planning has read_budget_lines`);
+    if ('read_budget_lines' in p && (!Number.isInteger(p.read_budget_lines) || p.read_budget_lines < 0)) throw bad('planning.read_budget_lines is not a whole number, at least 0');
+    const budget = p.read_budget_lines;
     if (budget !== undefined) out.planning.readBudgetLines = budget;
   }
   if ('in_place' in doc) {

@@ -340,7 +340,7 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   const hasThisSession = workers.some(w => /^this session\b|^in-context\b/i.test(w));
   const hasWorker = workers.some(w => !/^this session\b|^in-context\b/i.test(w));
   const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
-  const taskWhere = where ?? (tasks.length === 1 ? (tasks[0].where ?? '') : '');
+  const taskWhere = where ?? ((tasks.length === 1 || (tasks.length > 0 && tasks.length < 3 && tasks.every(t => assignmentOf(t, {actions: t.actions}).warmAnchor))) ? (tasks[0].where ?? '') : '');
   const gates = evaluateGates({
     files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, diffHunks, warmAnchor, where: taskWhere, ratings, verify, mixedAuthorship: mixed,
     hasWorker,
