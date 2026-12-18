@@ -9,8 +9,9 @@ import {matchCapabilities, collapse, asList} from './research-core.mjs';
 import {recordNew, recordSubmit} from './record-cmd.mjs';
 import {hand} from './action.mjs';
 import {handWait} from './hand.mjs';
+import {handStandaloneResearch} from './hand-standalone.mjs';
 import {readStart, sha1} from './target.mjs';
-import {today, sessionOf, defaultOrHead, shortRef} from './inputs.mjs';
+import {today, sessionOf, defaultOrHead, shortRef, primaryTop} from './inputs.mjs';
 export {matchCapabilities};
 
 const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
@@ -60,8 +61,38 @@ function fillSections(text, values) {
   return out.join('\n');
 }
 
+// Build a standalone research question entry and delegate hand-over to handStandaloneResearch (no change, no recordNew/recordSubmit).
+export function dispatchStandaloneResearch(ctx, {question, where, concerns, budget, wait = false, timeout} = {}) {
+  const q = String(question ?? '').trim();
+  if (!q) throw refuse('bad-question', 'retry-safe', 'give a question to research.', NOTHING_WRITTEN);
+  const {repo, kitRoot, env} = ctx;
+  const top = primaryTop(repo);
+  const c = collapse(concerns ?? '') || 'research';
+  const summary = collapse(q);
+  const raw = newEntry(kitRoot, 'research', 'question', {
+    action: 'standalone',
+    route: 'standalone',
+    date: today(),
+    session: sessionOf(env),
+    base: shortRef(top, defaultOrHead(top)),
+    authority: 'none needed',
+    summary,
+    concerns: c,
+  });
+  const questionRaw = fillSections(raw, {
+    '## Question': q,
+    '## Where to look': String(where ?? '').trim() || 'repository surfaces related to this work',
+    '## Budget and stop': String(budget ?? '').trim() || 'bounded single-question research; stop when the decision is settled',
+    '## Handed to': 'handed to a standalone research worker via govkit research',
+  });
+  return handStandaloneResearch(ctx, {questionRaw, summary, wait, timeout, concerns: c});
+}
+
 // Record one question in research.question.md, validate/submit its receipt, and hand it to a research worker.
 export function dispatchResearch(ctx, {name, question, where, concerns, budget, wait = false, timeout} = {}) {
+  if (name === undefined || name === null || String(name).trim() === '') {
+    return dispatchStandaloneResearch(ctx, {question, where, concerns, budget, wait, timeout});
+  }
   const q = String(question ?? '').trim();
   if (!q) throw refuse('bad-question', 'retry-safe', 'give a question to research.', NOTHING_WRITTEN);
   const {repo, kitRoot, env} = ctx;

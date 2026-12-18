@@ -232,3 +232,44 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 685a70ce3
+summary: Added standalone research store, hand-over/take-in module, research.mjs routing, and minimal hand.mjs delegation hooks
+task: 2
+outcome: done
+worker: tasks-20261218163629 · gemini-helium
+
+## Done
+- 2.1 Created [research-store.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/research-anytime/govkit/bin/lib/research-store.mjs) as a leaf module exporting `commitStandaloneResearch(repo, {questionRaw, reportRaw, date, session, concerns})` using `prepareStandaloneCommitEntries` and `commitRecords` with up to 3 optimistic `ConflictError` retries and no imports from `hand.mjs` or `research.mjs`.
+- 2.2 Created [hand-standalone.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/research-anytime/govkit/bin/lib/hand-standalone.mjs) exporting `handStandaloneResearch` (launches a fresh research worker in the primary checkout with `standalone: true`, `plan: null`, `unit: 'research'`, writes `question.md` in `.govkit/hand/<id>/`, and sets the wakeup prompt to `govkit next --timed`) and `takeInStandalone` (validates the report with `validateEntry` before calling `commitStandaloneResearch`, marks the hand returned idempotently with `committedEntries`, closes the worker session, and prints committed entry numbers; fails without committing on invalid/missing report).
+- 2.3 Updated [research.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/research-anytime/govkit/bin/lib/research.mjs) to add `dispatchStandaloneResearch` delegating to `handStandaloneResearch` and route `dispatchResearch` to it when `name` is null/empty without calling `recordNew` or `recordSubmit`.
+- 2.4 Updated [hand.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/research-anytime/govkit/bin/lib/hand.mjs) with `standaloneOnly` filter in `handCheck`, `h.standalone` branch in `takeIn` delegating to `takeInStandalone` (skipping `draftsOf`), and `h.plan == null` handling (`'standalone'` label and `govkit next --timed`) in `timerName`, `wakePrompt`, `retryLine`, and `status`.
+
+## Proof observed
+- Command: node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs
+- Expected: passes
+
+Observed: exited 0, 16 pass / 0 fail (including library acyclicity, pure-core closure, and all research tests).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
