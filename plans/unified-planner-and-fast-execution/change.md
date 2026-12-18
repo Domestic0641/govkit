@@ -482,9 +482,9 @@ Write: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
-- 14.1 `govkit/cards/plan-review.md`: apply exact `Kit text proof` replacement for `Plan Review` gate name within the existing byte limit.
-- 14.2 `govkit/cards/delivery-review.md`: apply `Kit text proof` replacement for `Verification` gate name, trimming at least 6 bytes (e.g. `and proofs.` instead of `and proof evidence.`) so `delivery-review.md` stays at or under 2738 bytes.
-- 14.3 `govkit/cards/completion.md`: apply exact `Kit text proof` replacement for `Completion` gate name within the existing byte limit.
+- 14.1 `govkit/cards/plan-review.md`: replace `Check the whole plan at Gate 3 before anything is built: capabilities, items, research, meaning and tasks, read together, before or after owner` with `Check the whole plan at \`Plan Review\` (Gate 3) before building: capabilities, items, research, meaning and tasks read together.` (within existing 2770-byte limit).
+- 14.2 `govkit/cards/delivery-review.md`: replace `Check what was built at Gate 6 against \`change.md\` and the evidence, task by task.` with `Check what was built at \`Verification\` (Gate 6) against \`change.md\` and proofs.` (stays under existing 2738-byte limit).
+- 14.3 `govkit/cards/completion.md`: replace `Complete Gate 7: obtain owner acceptance when \`owner-accept\` is due, then` with `Complete \`Completion\` (Gate 7): get owner acceptance when due, then` (stays under existing 1892-byte limit).
 - 14.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 failures and 0 limit raises.
 Where: a worker
@@ -496,9 +496,9 @@ Write: `govkit/records/change.md`, `govkit/records/items.md`, `govkit/records/re
 Read: `govkit/docs/placement.md`, `govkit/bin/text-limits.mjs`
 Verify: command
 Actions: none
-- 15.1 `govkit/records/change.md`: apply exact `Kit text proof` replacements (structured `Where:` + compensating cut) within the existing byte limit.
-- 15.2 `govkit/records/items.md`: apply exact `Kit text proof` replacement for `Intent` gate name within the existing byte limit.
-- 15.3 `govkit/records/research.md`: apply exact `Kit text proof` replacement noting `govkit research` within the existing byte limit.
+- 15.1 `govkit/records/change.md`: replace ``Where: `a worker`, or `here: <reason>`.`` with ``Where: `a worker`, or `here: <spots & transform>`.`` and replace `Optional. Worker mix, exceptional model/effort, task scope, reason, retry bounds, changed exposure; or \`- none\`.` with `Optional. Worker mix, model/effort exception, scope, reason, retry bounds; or \`- none\`.` (stays under existing 5420-byte limit).
+- 15.2 `govkit/records/items.md`: replace `Optional. Owner priority or ordering note for Gate 0.` with `Optional. Owner priority or order note for \`Intent\`.` (stays under existing 1902-byte limit).
+- 15.3 `govkit/records/research.md`: replace `Repository surfaces, project evidence, and any outside sources needed for this question (rule \`research\`). Prefer current primary sources.` with `Surfaces, evidence, and outside sources needed (rule \`research\`), or run \`govkit research <name> "<q>" --where "<paths>"\`.` (stays under existing 2153-byte limit).
 - 15.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` with zero raises.
 Proof: `node --test tests/govkit/record.test.mjs` passes with 0 failures and zero text-limit raises.
 Where: a worker
