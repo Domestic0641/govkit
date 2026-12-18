@@ -163,3 +163,34 @@ Removed to pay for it:
 Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included, Execution exceptions.
 ## What changed
 Parts affected and What changes where updated to extract `govkit/bin/lib/research-store.mjs` and `govkit/bin/lib/hand-standalone.mjs` (resolving circular-import and `hand.mjs` growth findings 2.1–2.2), specify full `validateEntry` and `plan: null` safety (2.3), and include `govkit/text-limits.txt` (2.4).
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: research-anytime
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: 1b0c0fbe4
+summary: In-context re-check confirms findings 2.1–2.4 are resolved in commit 1b0c0fbe4; passed to execute.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+
+## Checked
+Commit 1b0c0fbe4: plans/research-anytime/change.md; items research-anytime; purposes research, sessions, kit-text; the inputs printed by the start.
+
+## Judgment
+Passed (in-context re-check approved by owner for findings 2.1–2.4):
+- 2.1 resolved: `commitStandaloneResearch` extracted into leaf module `govkit/bin/lib/research-store.mjs` with `tests/govkit/code-boundaries.test.mjs` in Task 2's Proof.
+- 2.2 resolved: standalone hand-over and return extracted into `govkit/bin/lib/hand-standalone.mjs`, keeping `hand.mjs` changes to thin delegation hooks.
+- 2.3 resolved: full `validateEntry` validation, exact standalone header defaults (`action: standalone`, `route: standalone`, `authority: none needed`, default `concerns: research`), `draftsOf` bypass, safe `plan: null` handling in `timerName`/`wakePrompt`/`rewake`/`retryLine`/`status`, and integration tests specified across Tasks 1–3.
+- 2.4 resolved: `govkit/text-limits.txt` added to `Parts affected` and `What changes where`, and Task 4 Proof uses `node govkit/bin/text-limits.mjs --check`.
+
+## Findings
+none
