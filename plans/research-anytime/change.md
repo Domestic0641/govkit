@@ -195,3 +195,14 @@ Actions: none
 Proof: `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` passes with zero text-limit raises
 Where: a worker
 Profile: medium.planner: edits always-on rules wording
+
+### 5. Print expected time on standalone dispatch and restore pure unit tests
+Realizes: Research is kept in one growing record
+Write: `govkit/bin/lib/hand-standalone.mjs`, `tests/govkit/research-standalone.test.mjs`
+Read: `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/hand-core.mjs`
+Verify: command
+Actions: none
+- 5.1 `govkit/bin/lib/hand-standalone.mjs`: include the formatted `expected: ...` line in the stdout output of `handStandaloneResearch`.
+- 5.2 `tests/govkit/research-standalone.test.mjs`: assert `expected:` on stdout in test `(a)` and restore Task 1's pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries` from `govkit/bin/lib/research-core.mjs` alongside tests `(a)`–`(f)`.
+Proof: `node --test tests/govkit/research-standalone.test.mjs` passes with both pure unit tests and integration tests green
+Where: a worker
