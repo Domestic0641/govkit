@@ -409,3 +409,33 @@ test('describeGates and trailers reflect renamed gates 0-7', () => {
   assert.equal(parsed[0].gate, 5);
   assert.throws(() => parseGateTrailers('Govkit-Gate: gate=9 status=pass\n'), /gate/i);
 });
+
+test('evaluateTaskExecution Gate 5 admission: pending threshold, escalation triggers, and warm anchors', () => {
+  const cfg = parseGatesConfig(VALID_YAML);
+  const base = {
+    where: 'here: parser boundary',
+    verify: 'command',
+    files: ['src/a.js', 'src/b.js', 'src/c.js'],
+    capabilityDeltas: [],
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+    pendingCount: 2,
+    reopened: false,
+    freshWarmAnchor: false,
+  };
+
+  assert.equal(evaluateTaskExecution(base, cfg).mode, 'in-context', '<3 pending with valid warm anchor and >2 files allows in-context');
+  assert.equal(evaluateTaskExecution({...base, ratings: {risk: 'middle', openness: 'low', reach: 'low'}}, cfg).mode, 'in-context', 'middle risk with valid warm anchor allows in-context');
+  assert.equal(evaluateTaskExecution({...base, pendingCount: 3}, cfg).mode, 'loop', '>=3 pending forces loop even with valid warm anchor');
+  assert.equal(evaluateTaskExecution({...base, files: ['govkit/bin/lib/loop.mjs']}, cfg).mode, 'worker', 'protected surface forces worker');
+  assert.equal(evaluateTaskExecution({...base, capabilityDeltas: ['delta']}, cfg).mode, 'worker', 'capability deltas force worker');
+  assert.equal(evaluateTaskExecution({...base, ratings: {risk: 'high', openness: 'low', reach: 'low'}}, cfg).mode, 'worker', 'risk=high forces worker');
+  assert.equal(evaluateTaskExecution({...base, verify: 'structural'}, cfg).mode, 'worker', 'non-command verify=structural forces worker');
+  assert.equal(evaluateTaskExecution({...base, verify: 'observation'}, cfg).mode, 'worker', 'non-command verify=observation forces worker');
+
+  for (const badWhere of ['here', 'here: ', 'here: <boundary>', 'a worker']) {
+    assert.equal(evaluateTaskExecution({...base, where: badWhere}, cfg).mode, 'worker', `bare/placeholder/worker "${badWhere}" forces worker`);
+  }
+
+  assert.equal(evaluateTaskExecution({...base, reopened: true, freshWarmAnchor: false}, cfg).mode, 'worker', 'stale warm anchor on reopened task forces worker');
+  assert.equal(evaluateTaskExecution({...base, reopened: true, freshWarmAnchor: true}, cfg).mode, 'in-context', 'fresh warm anchor on reopened task allows in-context');
+});

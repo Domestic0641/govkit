@@ -6,12 +6,15 @@
 import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync, readdirSync, existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {join, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {HAND, planLedger} from './paths.mjs';
 import {resolveArtifactAt} from './change-artifact.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
+import {loadGatesConfig} from './gates-config.mjs';
+import {admitTaskExecution} from './hand-core.mjs';
 import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand} from './hand.mjs';
-import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence} from './deliver.mjs';
+import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, repairTasks, draftEvidence} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 import {fileStore} from './loop-host.mjs';
@@ -69,18 +72,45 @@ export function queueLedger(repo, name) {
 export function pendingQueue(repo, name) {
   return pendingTaskList(repo, name, queueLedger(repo, name), {extra: draftEvidence(repo, name)});
 }
-const isHere = t => /^here\b/i.test(String(t.where ?? '').trim());
-const pendingWorkerTasks = pending => {
+const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+function queueAdmissionContext(repo, name, {kitRoot = DEFAULT_KIT_ROOT} = {}) {
+  const ledgerText = queueLedger(repo, name);
+  const pending = pendingTaskList(repo, name, ledgerText, {extra: draftEvidence(repo, name)});
+  if (!pending.length) return {pending, plan: null, gatesConfig: null, reopenedTasks: [], freshWarmTasks: []};
+  const planText = resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name)?.text ?? '';
+  let plan = null;
+  try { plan = planText ? parsePlan(planText) : null; } catch { plan = null; }
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const reopened = repairTasks(repo, name, ledgerText, {detailed: true});
+  return {
+    pending,
+    plan,
+    gatesConfig,
+    reopenedTasks: reopened.map(d => d.n),
+    freshWarmTasks: reopened.filter(d => d.warmAnchorFresh).map(d => d.n),
+  };
+}
+const isInContextAt = (t, idx, q) => admitTaskExecution(t, {
+  plan: q.plan,
+  gatesConfig: q.gatesConfig,
+  pendingCount: Math.max(0, q.pending.length - idx),
+  reopenedTasks: q.reopenedTasks,
+  freshWarmTasks: q.freshWarmTasks,
+}).mode === 'in-context';
+
+export function loopTasks(repo, name, opts = {}) {
+  const q = queueAdmissionContext(repo, name, opts);
+  if (!q.pending.length) return [];
   const out = [];
-  for (const t of pending ?? []) {
-    if (isHere(t)) break;
+  for (let i = 0; i < q.pending.length; i++) {
+    const t = q.pending[i];
+    if (isInContextAt(t, i, q)) break;
     const a = assignmentOf(t, {actions: t.actions});
     out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? 'executor', verify: a.verify});
   }
   return out;
-};
-export const loopTasks = (repo, name) => pendingWorkerTasks(pendingQueue(repo, name));
-export const loopQueue = (repo, name) => loopTasks(repo, name);
+}
+export const loopQueue = (repo, name, opts = {}) => loopTasks(repo, name, opts);
 
 // ---- the execution policy: a plan's pending worker tasks, run in the change's worktree on the loop's own hands
 // Each attempt is the loop's own hand (no planner notice or timer). Its Verify mode decides the proof: command runs worktreeProof, structural
@@ -91,8 +121,9 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const planNow = () => {
     try { return parsePlan(planAtHead()); } catch { return null; }
   };
+  const kitRoot = ctx?.kitRoot ?? DEFAULT_KIT_ROOT;
   // The one queue the ordinary start reads too (`loopTasks`), so `loop start` and this process never see a different set of tasks.
-  const tasks = () => (planNow() ? loopTasks(repo, name) : []);
+  const tasks = () => (planNow() ? loopTasks(repo, name, {kitRoot}) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
   const authorized = () => authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence(repo, name), tasks: planNow()?.tasks ?? []});
   const taskOf = n => { try { return parsePlan(planAtHead()).tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; } };
@@ -124,10 +155,13 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
       return worktreeProof(repo, {name, assignment: a, verify, limit, clock});
     },
     yield: () => {
-      let pending = [];
-      try { pending = pendingQueue(repo, name); } catch { return null; }
-      const here = pending.find(isHere);
-      return here ? {kind: 'where-here', task: here.n, why: `task ${here.n} is done Where: here, so the loop yields to the planner`} : null;
+      try {
+        const q = queueAdmissionContext(repo, name, {kitRoot});
+        const idx = q.pending.findIndex((t, i) => isInContextAt(t, i, q));
+        if (idx < 0) return null;
+        const here = q.pending[idx];
+        return {kind: 'where-here', task: here.n, why: `task ${here.n} is done Where: here, so the loop yields to the planner`};
+      } catch { return null; }
     },
     // The hand helper answers with its filing receipt (`filed`), while the engine accepts a filing by `ok`. A receipt that filed — fresh or
     // already filed, so replay writes nothing — is the engine's success; a refusal keeps the hand's own reason and blocks the run. A throw is

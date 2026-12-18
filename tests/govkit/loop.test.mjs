@@ -9,14 +9,15 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {engine, memoryStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
-  dirtyBlocker, writeBoundary, failureSignature, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+  dirtyBlocker, writeBoundary, failureSignature, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec, loopTasks} from '../../govkit/bin/lib/loop.mjs';
 import {fileStore, loopHostState, stopLoopHost} from '../../govkit/bin/lib/loop-host.mjs';
 import {loopCommand} from '../../govkit/bin/lib/action.mjs';
 import {usableSnapshot, worktreeProof, snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
-import {loopInputsOf} from '../../govkit/bin/lib/hand.mjs';
+import {loopInputsOf, tasksPacket} from '../../govkit/bin/lib/hand.mjs';
+import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
-import {inRepo, git} from './fixtures.mjs';
+import {inRepo, git, kitRoot} from './fixtures.mjs';
 
 // A plan with one task of each kind, in the order given: what executionPolicy().tasks() reads from HEAD.
 const PLAN_OF = (kinds, name = 'demo') => `# Plan: ${name}
@@ -31,7 +32,7 @@ Read: \`README.md\`
 Mechanical: ${k === 'eligible' ? 'eligible' : 'ineligible: it needs a judgment call'}
 - ${i + 1}.1 \`f${i + 1}.txt\`: the file is written
 Proof: \`test -f f${i + 1}.txt\`
-Where: ${k === 'here' ? 'here' : 'a worker'}
+Where: ${k === 'here' ? 'here: task boundary' : 'a worker'}
 Profile: cheap-executor: a small edit
 `).join('\n')}`;
 const UNIFIED_PLAN = (tasks, name = 'demo') => `# Plan: ${name}\n\n## Tasks\n\n${tasks.map((t, i) => `### ${i + 1}. Task ${i + 1}\n\nRealizes: something\nWrite: ${t.write === null ? 'none' : (t.write ?? [`f${i + 1}.txt`]).map(x => `\`${x}\``).join(' ')}\nRead: \`README.md\`\nVerify: ${t.verify ?? 'command'}\nProfile: ${t.profile ?? 'cheap-executor'}: a small edit\nActions: none\n- ${i + 1}.1 \`${t.write?.[0] ?? `f${i + 1}.txt`}\`: the file is written\nProof: ${t.proof ?? `\`test -f f${i + 1}.txt\` shows the file`}\nWhere: ${t.where ?? 'a worker'}\n`).join('\n')}`;
@@ -546,7 +547,7 @@ test('Where: here stops the unified queue at the yield point, and routine retrie
   mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
   writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), UNIFIED_PLAN([
     {profile: 'executor', verify: 'command', proof: '`test -f f1.txt` shows the file'},
-    {where: 'here', verify: 'observation', proof: 'a reviewer reads the wording'},
+    {where: 'here: task 2 boundary', verify: 'command', proof: '`test -f f2.txt` shows the file'},
     {verify: 'observation', proof: 'a reviewer reads the rest'},
   ]));
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
@@ -882,7 +883,7 @@ test('a finished worker that reports an error is settled by the result its hand 
     const commit = git(repo, 'rev-parse', 'HEAD').trim();
     writeFileSync(join(repo, '.git', 'info', 'exclude'), '.govkit/\n', {flag: 'a'});
     const loopInfo = {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'};
-    const assignment = {...loopInputsOf({text: planText, plan: parsePlan(planText), loop: loopInfo, commit}).assignment, snapshot: snapshotOf(repo)};
+    const assignment = {...loopInputsOf({text: planText, plan: parsePlan(planText), loop: loopInfo, commit, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).assignment, snapshot: snapshotOf(repo)};
     mkdirSync(join(repo, '.govkit', 'drafts', 'plan-demo'), {recursive: true});
     writeFileSync(join(repo, '.govkit', 'drafts', 'plan-demo', '.start.json'), JSON.stringify({action: 'execute', target: 'demo', plan: 'demo'}));
     mkdirSync(join(repo, '.govkit', 'hand', id), {recursive: true});
@@ -1005,3 +1006,108 @@ test('loop stop confirms terminal worker exit before reporting stopped and fence
     }
   });
 });
+
+test('Gate 5 admission across loopTasks, loopInputsOf, and tasksPacket: reopening, escalation, 3->2 drop, stale/bare anchors', () => inRepo(repo => {
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const ratedPlan = (tasks, risk = 'low') => `# Intent
+Items: item-a
+## Ratings & models
+Risk: ${risk}: bounded
+Openness: low: known
+Reach: low: local
+
+# Plan
+
+## Executive summary
+- summary
+
+## Tasks
+### Tests
+- none
+
+### Documentation
+- none
+
+${tasks.map((t, i) => `### ${i + 1}. Task ${i + 1}
+
+Realizes: Executive summary
+Write: ${(t.write ?? [`f${i + 1}.txt`]).map(x => `\`${x}\``).join(' ')}
+Read: \`README.md\`
+Verify: ${t.verify ?? 'command'}
+Profile: ${t.profile ?? 'executor'}: bounded edit
+Actions: none
+- ${i + 1}.1 \`${(t.write ?? [`f${i + 1}.txt`])[0]}\`: done
+Proof: ${t.proof ?? `\`test -f f${i + 1}.txt\` shows the file`}
+Where: ${t.where ?? 'a worker'}
+`).join('\n')}`;
+
+  // 1. Both directions in tasksPacket and loopInputsOf:
+  //    a) here -> worker on reopening (stale anchor) and escalation (protected surface / high risk / non-command verify)
+  const warmPlanText = ratedPlan([
+    {where: 'here: parser boundary'},
+    {where: 'here: protected boundary', write: ['govkit/bin/lib/loop.mjs']},
+    {where: 'here: structural boundary', verify: 'structural', proof: 'none'},
+  ]);
+  const warmPlan = parsePlan(warmPlanText);
+  const loopInfo = n => ({run: 'r1', task: n, attempt: 1, profile: 'executor'});
+  const common = {text: warmPlanText, plan: warmPlan, commit: 'c1', gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []};
+
+  // Fresh, unprotected, command-verified warm anchor -> planner-only in both tasksPacket and loopInputsOf
+  assert.throws(() => tasksPacket({...common, tasks: [1]}), /planner-only/);
+  assert.throws(() => loopInputsOf({...common, loop: loopInfo(1)}), /planner-only/);
+
+  // Reopened without fresh anchor -> admitted for worker in both tasksPacket and loopInputsOf
+  assert.equal(tasksPacket({...common, tasks: [1], reopenedTasks: [1]}).numbers[0], 1);
+  assert.equal(loopInputsOf({...common, loop: loopInfo(1), reopenedTasks: [1]}).numbers[0], 1);
+
+  // Worker -> here with fresh anchor -> refused as planner-only in both tasksPacket and loopInputsOf
+  assert.throws(() => tasksPacket({...common, tasks: [1], reopenedTasks: [1], freshWarmTasks: [1]}), /planner-only/);
+  assert.throws(() => loopInputsOf({...common, loop: loopInfo(1), reopenedTasks: [1], freshWarmTasks: [1]}), /planner-only/);
+
+  // Escalation (protected surface, non-command verify, risk=high) forces worker even with valid warm anchor
+  assert.equal(tasksPacket({...common, tasks: [2]}).numbers[0], 2);
+  assert.equal(loopInputsOf({...common, loop: loopInfo(2)}).numbers[0], 2);
+  assert.equal(tasksPacket({...common, tasks: [3]}).numbers[0], 3);
+  assert.equal(loopInputsOf({...common, loop: loopInfo(3)}).numbers[0], 3);
+
+  const highRiskText = ratedPlan([{where: 'here: high risk boundary'}], 'high');
+  assert.equal(tasksPacket({text: highRiskText, plan: parsePlan(highRiskText), tasks: [1], commit: 'c1', gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).numbers[0], 1);
+
+  // Missing required admission inputs fail directly (no backwards-compatibility fallback)
+  assert.throws(() => tasksPacket({text: warmPlanText, plan: warmPlan, tasks: [1], commit: 'c1'}), /gatesConfig/);
+  assert.throws(() => loopInputsOf({text: warmPlanText, plan: warmPlan, loop: loopInfo(1), commit: 'c1'}), /gatesConfig/);
+
+  // 2. Stale / bare anchors (`Where: here`, `Where: here: <boundary>`) are admitted as worker tasks
+  const bareText = ratedPlan([{where: 'here'}, {where: 'here: <boundary>'}]);
+  const barePlan = parsePlan(bareText);
+  assert.equal(tasksPacket({text: bareText, plan: barePlan, tasks: [1], commit: 'c1', gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).numbers[0], 1);
+  assert.equal(loopInputsOf({text: bareText, plan: barePlan, loop: loopInfo(2), commit: 'c1', gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).numbers[0], 2);
+
+  // 3. 3 pending dropping to 2 in the serial loop:
+  //    Task 1 is worker, Task 2 is `here: boundary`, Task 3 is worker.
+  //    At 3 pending, task 1 is queued; task 2 is reached at remaining=2 (<3), so loopTasks stops at [1] and yields at 2 once task 1 is filed.
+  mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), ratedPlan([
+    {where: 'a worker'},
+    {where: 'here: task 2 boundary'},
+    {where: 'a worker'},
+  ]));
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'three tasks');
+  assert.deepEqual(loopTasks(repo, 'demo', {kitRoot}).map(t => t.n), [1]);
+  const host = hostOf({result: results({'1:1': returned(1)})});
+  const basePol = executionPolicy({repo, name: 'demo'});
+  const loop = make({policy: {...basePol, proof: () => ({ok: true, verdict: 'passed', boundedOutput: '', command: 'test -f f1.txt'})}, host: host.host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'where-here');
+  assert.equal(loop.state.blocker.task, 2);
+
+  // 4. All-here 3 tasks: at 3 pending task 1 is forced to loop; once task 1 is filed (2 pending), loop yields at task 2.
+  writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), ratedPlan([
+    {where: 'here: first boundary'},
+    {where: 'here: second boundary'},
+    {where: 'here: third boundary'},
+  ]));
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'three here tasks');
+  assert.deepEqual(loopTasks(repo, 'demo', {kitRoot}).map(t => t.n), [1]);
+}));

@@ -3,6 +3,7 @@
 // and returns {output, ...} or throws Refusal. Every check comes before the first write.
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync} from 'node:fs';
 import {basename, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, serializeLedger, appendEntry, validateEntry, SEP} from './records.mjs';
@@ -19,7 +20,7 @@ import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWo
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase} from './deliver.mjs';
+import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase, pendingTaskList, repairTasks, draftEvidence} from './deliver.mjs';
 import {loadGatesConfig, planGateSnapshot} from './gates-config.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
@@ -120,16 +121,29 @@ function researchInputs(dir, started, questions) {
   return researchPacket({dir, text, drafts: started?.drafts, questions, file});
 }
 
-function tasksInputs(repo, t, tasks) {
+const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+function admissionInputs(repo, name, planText, ledgerText, kitRoot = DEFAULT_KIT_ROOT) {
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  const pending = pendingTaskList(repo, name, ledgerText, {extra: draftEvidence(repo, name), plan: planText});
+  const reopened = repairTasks(repo, name, ledgerText, {detailed: true});
+  return {
+    gatesConfig,
+    pendingCount: pending.length,
+    reopenedTasks: reopened.map(d => d.n),
+    freshWarmTasks: reopened.filter(d => d.warmAnchorFresh).map(d => d.n),
+  };
+}
+
+function tasksInputs(repo, t, tasks, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name), plan = parsePlan(text ?? '');
   const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
+  return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text ?? '', ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
-function loopInputs(repo, t, loop) {
+function loopInputs(repo, t, loop, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
+  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
@@ -396,7 +410,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     started = {...started, deliverCheck: admitted.dc};
   }
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks))) : reviewInputs(repo, t, unit, doc, started, ctx);
+    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped, ctx) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks), ctx)) : reviewInputs(repo, t, unit, doc, started, ctx);
   // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
   // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
   if (got.assignment) {

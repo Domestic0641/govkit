@@ -375,3 +375,47 @@ test('intake caller origin: git fixture and CLI routing enforce receipt, retired
     sh(repo, 'worktree', 'remove', '--force', activeDir);
   }
 }));
+
+test('offline repo (no origin/HEAD): default-branch resolution works across approval, restart, merge, and withdrawal', () => scratch(repo => {
+  // Confirm offline repo has no origin/HEAD
+  assert.equal(remoteHead(repo, 'origin'), null);
+  const c0 = sh(repo, 'rev-parse', 'main');
+  assert.equal(defaultResolution(repo).ref, 'main');
+  assert.equal(defaultResolution(repo).commit, c0);
+
+  // Approval: create change worktree on change/p1 and commit on it
+  const wt = join(repo, '.govkit', 'worktrees', 'p1');
+  sh(repo, 'worktree', 'add', '-q', '-b', 'change/p1', wt, 'main');
+  try {
+    writeFileSync(join(wt, 'plan.md'), '# Plan\n');
+    sh(wt, 'add', 'plan.md');
+    sh(wt, 'commit', '-q', '-m', 'approval');
+    assert.equal(defaultResolution(repo).ref, 'main');
+    assert.equal(defaultResolution(repo).commit, c0);
+    assert.equal(defaultResolution(wt).ref, 'main');
+    assert.equal(defaultResolution(wt).commit, c0);
+
+    // Restart: inside a new inCommand(), defaultResolution from worktree and primary still resolves main at c0
+    inCommand(() => {
+      assert.equal(defaultResolution(wt).ref, 'main');
+      assert.equal(defaultResolution(wt).commit, c0);
+      assert.equal(defaultResolution(repo).commit, c0);
+    });
+
+    // Merge: advance main in primary checkout and verify defaultResolution sees new commit
+    const tip = sh(wt, 'rev-parse', 'HEAD');
+    sh(repo, 'merge', '-q', '--ff-only', tip);
+    const cMerged = sh(repo, 'rev-parse', 'main');
+    assert.notEqual(cMerged, c0);
+    assert.equal(defaultResolution(repo).ref, 'main');
+    assert.equal(defaultResolution(repo).commit, cMerged);
+    assert.equal(defaultResolution(wt).ref, 'main');
+    assert.equal(defaultResolution(wt).commit, cMerged);
+  } finally {
+    // Withdrawal: remove worktree and branch, verify defaultResolution still resolves main
+    sh(repo, 'worktree', 'remove', '--force', wt);
+    sh(repo, 'branch', '-D', 'change/p1');
+  }
+  assert.equal(defaultResolution(repo).ref, 'main');
+  assert.equal(defaultResolution(repo).commit, sh(repo, 'rev-parse', 'main'));
+}));

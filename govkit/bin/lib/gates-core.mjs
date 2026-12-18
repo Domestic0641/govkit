@@ -230,11 +230,21 @@ export function effectiveRatchet(history = [], current = {}) {
   return {risk, openness, reach, executionMode, isolated, ratcheted: reasons.length > 0, reasons};
 }
 
+const PLACEHOLDER_RE = /<[^<>\n]+>/;
+
+/** Extract a concrete warm-anchor boundary from `Where: here: <boundary>`, or null. */
+export function parseWarmAnchor(whereText) {
+  const m = /^here:\s*(.+)$/i.exec(String(whereText ?? '').trim());
+  const boundary = m?.[1]?.trim() ?? '';
+  return boundary && !PLACEHOLDER_RE.test(boundary) ? boundary : null;
+}
+
 /** Evaluate execution mode and diff isolation for a single task or snapshot. */
 export function evaluateTaskExecution(task = {}, config) {
   const files = Array.isArray(task.files) ? task.files : [];
   const fileCount = isInt(task.fileCount, 0) ? task.fileCount : files.length;
   const taskCount = isInt(task.taskCount, 0) ? task.taskCount : 1;
+  const effectivePending = isInt(task.pendingCount, 0) ? task.pendingCount : taskCount;
   const diffLines = isInt(task.diffLines, 0) ? task.diffLines : 0;
   const diffHunks = isInt(task.diffHunks, 0) ? task.diffHunks : countDiffHunks(task.diffText);
   const r = task.ratings ?? {};
@@ -245,12 +255,24 @@ export function evaluateTaskExecution(task = {}, config) {
 
   const exCfg = config.thresholds.execution;
   const diCfg = config.thresholds.diffIsolation;
-  const canInContext = taskCount === exCfg.inContextMaxTasks
-    && fileCount <= exCfg.inContextMaxFiles
-    && risk === exCfg.inContextRisk
-    && task.verify === exCfg.inContextVerify
-    && (!exCfg.inContextRequireUnprotected || !surface.protected);
-  const rawMode = canInContext ? 'in-context' : (taskCount <= exCfg.workerMaxTasks ? 'worker' : 'loop');
+  const reopened = Boolean(task.reopened);
+  const freshWarmAnchor = Boolean(task.freshWarmAnchor);
+  const hasWhere = task.where !== undefined;
+  const warmAnchor = hasWhere ? parseWarmAnchor(task.where) : null;
+  let rawMode;
+  if (effectivePending >= exCfg.loopMinTasks) {
+    rawMode = 'loop';
+  } else if (task.verify !== exCfg.inContextVerify || (exCfg.inContextRequireUnprotected && surface.protected) || risk === 'high') {
+    rawMode = 'worker';
+  } else if (hasWhere) {
+    rawMode = warmAnchor && (!reopened || freshWarmAnchor) ? 'in-context' : 'worker';
+  } else {
+    const canInContext = effectivePending <= exCfg.workerMaxTasks
+      && fileCount <= exCfg.inContextMaxFiles
+      && risk === exCfg.inContextRisk
+      && (!reopened || freshWarmAnchor);
+    rawMode = canInContext ? 'in-context' : 'worker';
+  }
 
   const isolationReasons = [];
   if (diffLines > diCfg.inContextMaxLines) isolationReasons.push('diff-lines-exceeds-in-context');

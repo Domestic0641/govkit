@@ -5,6 +5,7 @@ import {mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {policyOf, projectCheck, noCheckLine, buildMerge, advance, publish, cleanup} from '../../govkit/bin/lib/integrate.mjs';
+import {makePlace, removePlace, placeToken} from '../../govkit/bin/lib/place-state.mjs';
 import {readConfig, parseConfig} from '../../govkit/bin/lib/config.mjs';
 
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), 'kit-integrate-test-')));
@@ -311,4 +312,69 @@ test('cleanup: only this plan\'s drafts and the hand folder are discounted; othe
     assert.doesNotMatch(c.kept[0].why, /plan-p1|hand/);
     assert.ok(existsSync(join(s.wt, path)));
   }
+});
+
+test('removePlace refuses primary checkout and preserves unrelated primary-checkout files across failed open, withdrawal, dirty cleanup, and clean worktree merge', () => {
+  // 1. removePlace primary-checkout refusal
+  const s1 = setup();
+  write(s1.repo, 'unrelated.txt', 'keep me\n');
+  assert.throws(() => removePlace(s1.repo, {name: 'p1'}, s1.repo), /primary-checkout/);
+  assert.throws(() => removePlace(s1.repo, {name: 'p1'}, s1.top), /primary-checkout/);
+  assert.ok(existsSync(join(s1.repo, 'a.txt')));
+  assert.equal(readFileSync(join(s1.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
+  assert.notEqual(g(s1.repo, 'branch', '--list', 'change/p1'), '');
+
+  // 2. Failed open (makePlace) cleans up its own worktree/branch while preserving drafts and unrelated primary files
+  const s2 = setup({plan: 'p2'});
+  write(s2.repo, 'unrelated.txt', 'keep me\n');
+  const draftDir = join(s2.repo, '.govkit', 'drafts', 'plan-p3');
+  write(draftDir, '.start.json', JSON.stringify({action: 'planning', target: 'plan p3', stage: 'intent'}));
+  write(draftDir, 'item.i1.md', '# Item\n');
+  const kitRoot = join(process.cwd(), 'govkit');
+  assert.throws(() => makePlace({
+    repo: s2.repo, kitRoot, env: {GOVKIT_SESSION: 'sess-1'},
+    afterDrafts: () => { throw new Error('boom during open'); },
+  }, {name: 'p3', label: 'plan p3'}, {dir: draftDir, started: {action: 'planning', target: 'plan p3'}, items: ['i1'], inSession: true}), /open-failed/);
+  assert.equal(existsSync(join(s2.repo, '.govkit', 'worktrees', 'p3')), false);
+  assert.equal(g(s2.repo, 'branch', '--list', 'change/p3'), '');
+  assert.ok(existsSync(join(draftDir, 'item.i1.md')));
+  assert.equal(readFileSync(join(s2.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
+
+  // 3. inSession makePlace creates .govkit/worktrees/<name> without calling ensureWorkspace, sets inSession: true, binds continuation, and withdrawal/dirty cleanup/clean merge preserve primary files
+  const launcher = {kind: 'test', ensureWorkspace() { throw new Error('must not call ensureWorkspace'); }};
+  const place = makePlace({
+    repo: s2.repo, kitRoot, launcher, env: {GOVKIT_SESSION: 'sess-1'},
+  }, {name: 'p3', label: 'plan p3'}, {dir: draftDir, started: {action: 'planning', target: 'plan p3'}, items: ['i1'], inSession: true});
+  assert.equal(place.ws, null);
+  assert.equal(place.record.inSession, true);
+  assert.equal(JSON.parse(readFileSync(join(place.newDir, '.start.json'), 'utf8')).inSession, true);
+  assert.ok(placeToken(place.wt));
+  assert.equal(existsSync(draftDir), false);
+
+  // Dirty cleanup keeps worktree and preserves unrelated primary file
+  write(place.wt, 'dirty.txt', 'uncommitted\n');
+  const dirtyClean = cleanup({repo: s2.repo, plan: 'p3'});
+  assert.deepEqual(dirtyClean.removed, []);
+  assert.equal(readFileSync(join(s2.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
+
+  // Withdrawal via removePlace removes worktree & branch, preserves unrelated primary file
+  removePlace(s2.repo, {name: 'p3'}, place.wt);
+  assert.equal(existsSync(place.wt), false);
+  assert.equal(g(s2.repo, 'branch', '--list', 'change/p3'), '');
+  assert.equal(readFileSync(join(s2.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
+
+  // 4. Clean worktree merge via inSession makePlace -> commit -> buildMerge -> advance -> cleanup
+  const draftDir4 = join(s2.repo, '.govkit', 'drafts', 'plan-p4');
+  write(draftDir4, '.start.json', JSON.stringify({action: 'planning', target: 'plan p4', stage: 'intent'}));
+  const place4 = makePlace({
+    repo: s2.repo, kitRoot, launcher, env: {GOVKIT_SESSION: 'sess-1'},
+  }, {name: 'p4', label: 'plan p4'}, {dir: draftDir4, started: {action: 'planning', target: 'plan p4'}, items: ['i1'], inSession: true});
+  commit(place4.wt, {'feature.txt': 'hello\n'}, 'add feature');
+  const merged = buildMerge({repo: s2.repo, plan: 'p4', message: 'Complete p4\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p4\n', tmp: s2.top});
+  assert.equal(merged.ok, true, JSON.stringify(merged));
+  assert.deepEqual(advance({repo: s2.repo, base: merged.base, merge: merged.merge}), {ok: true, how: 'fast-forward'});
+  const cleaned = cleanup({repo: s2.repo, plan: 'p4'});
+  assert.deepEqual(cleaned, {removed: [place4.wt, 'change/p4'], kept: []});
+  assert.equal(readFileSync(join(s2.repo, 'feature.txt'), 'utf8'), 'hello\n');
+  assert.equal(readFileSync(join(s2.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
 });

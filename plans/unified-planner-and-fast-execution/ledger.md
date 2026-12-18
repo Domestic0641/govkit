@@ -729,3 +729,283 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 11
 - entry 14
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: Task 1 verified complete in worktree; gates.yaml, gates-core.mjs, gates-config.mjs, and gates-core.test.mjs pass all 12 tests.
+task: 1
+outcome: done
+worker: tasks-20261218042458 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/config/gates.yaml` has Gates 0-7 renamed (`Intent`..`Completion`), `thresholds.localized` removed, `inline_read_budget` (`max_lines: 400`, `tools`, `inline_max_min_risk_openness: low`), updated `thresholds.execution`, and `thresholds.diff_isolation` hunk/risk/warm-anchor fields with all `protected_surfaces.prefixes` preserved.
+- Verified `govkit/bin/lib/gates-core.mjs` removes `localized`, exports `isAllLowUnprotected`, `workspaceDecision`, `effectiveReadBudget`, `evaluateTaskExecution`, `countDiffHunks`, and `describeGates`, evaluates Gate 1 from `effectiveReadBudget` + research-plan inputs, and enforces independent Gate 7 vetoes.
+- Verified `govkit/bin/lib/gates-config.mjs` validates the updated `gates.yaml` schema fail-closed via `parseGatesConfig`.
+- Verified `tests/govkit/gates-core.test.mjs` covers all required behaviors and passes.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs
+- Expected: passes with 0 failures.
+- Observed: passed (12/12 tests passed, 0 failures).
+
+## Differs from the task
+no (all Task 1 deliverables were already present at base commit 41b3ac5e1; verified against requirements and pinned proof).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: Verified the existing gate overview and read-budget wiring; corrected the verification consequence and passed the focused proof.
+task: 2
+outcome: done
+worker: tasks-20261218042624 · openai-codex/gpt-6.1-terra
+
+## Done
+Existing implementation parses the planning read-budget override and legacy fallback, applies it to the effective budget, and renders the gate flow and decision table from live policy. The existing uncommitted change in govkit/bin/lib/framework-core.mjs clarifies verification when a project check is supplied alongside scenarios.
+
+## Proof observed
+- Command: node --test tests/govkit/framework.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 12 passed, 0 failed. Earlier handoff results (tasks-20261218033024 and tasks-20261218033138) record the new overview test failing before implementation and passing afterward; that red run was not repeated in this handoff.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: task 3: verified existing warm anchors and ultra-light plan validation
+task: 3
+outcome: done
+worker: tasks-20261218042728 · openai-codex/gpt-6.1-terra
+
+## Done
+The requested implementation and tests already exist in govkit/bin/lib/plan.mjs, govkit/bin/lib/ask-composer.mjs, govkit/bin/lib/action-core.mjs and tests/govkit/plan.test.mjs. Inspected anchor parsing and assignment pinning, progressive plan validation, execution policy delegation and plan-review policy. No code changes or commits were made.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 219 tests passed, 0 failed.
+
+## Differs from the task
+Implementation and tests were already present at the start; no red-before-fix observation was possible in this unit.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: task 4: Extract gate-snapshot.mjs and wire unified Gate 5/6/7 and isolated Verification dispatch into advance.mjs and complete.mjs
+task: 4
+outcome: done
+worker: tasks-20261218042815 · gemini-4-hydrogen
+
+## Done
+- Verified `govkit/bin/lib/gate-snapshot.mjs` (`collectGateSnapshot`): computes git diff lines, `countDiffHunks`, changed/unplanned files, authorship (`hasWorker`, `mixedAuthorship`), and `usedWarmAnchor` for `advance`, `deliver`, and `complete`.
+- Verified `govkit/bin/lib/advance.mjs`: consumes `collectGateSnapshot`, passes loaded `projectConfig` from `config.mjs` into `evaluateGates`, uses committed `# Plan` baseline + actual `deliver-check` evidence + unchanged Intent-hash Gate 4 binding, routes Gate 5 via `evaluateTaskExecution`, and dispatches an isolated `delivery-review` worker idempotently when Gate 6 escalates.
+- Verified `govkit/bin/lib/complete.mjs`: consumes `collectGateSnapshot` and enforces `isAllLowUnprotected` and all independent Gate 7 vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- Verified `tests/govkit/advance.test.mjs`: covers no-review path end-to-end, Gate 5 worker dispatch, idempotent isolated `delivery-review` dispatch on oversized/unplanned low-risk edits, and Gate 7 vetoes.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 10 passed, 0 failed (exit code 0).
+
+## Differs from the task
+- All four files were already implemented at base commit `41b3ac5e1`; verified every requirement against the files and ran the pinned test command with 0 failures.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: Verified Task 5 changes on HEAD and ran deliver and delivery-gates tests (63 passed, 0 failed)
+task: 5
+outcome: done
+worker: tasks-20261218042945 · gemini-4-hydrogen
+
+## Done
+Verified all Task 5 items are already implemented on HEAD (`41b3ac5e1`, on top of `6b2517059`) with no further edits needed:
+- `govkit/bin/lib/deliver.mjs`: `deliverCheck` unconditionally claims and records verification run evidence even when `toRun === 0` and `!runCheck` (`reviewerMode === 'none'`), and `repairTasks`/`pendingTaskList` annotate reopened tasks via `annotateReopenedTasks` with `executionDecision` (from `evaluateTaskExecution`) and `warmAnchorFresh` (`isWarmAnchorFreshAfterFinding`), without touching `advance.mjs` or `action.mjs`.
+- `govkit/bin/lib/deliver-core.mjs`: `freshDecision` keeps the early `same-context` bypass removed so `evaluateGates` and post-hoc Gate 6 escalation always run before any `since` re-check shortcut.
+- `tests/govkit-slow/deliver.test.mjs`: includes focused tests for post-hoc diff hunk and warm-anchor escalation, unconditional `deliverCheck` run recording, and `repairTasks`/`pendingTaskList` stale/fresh warm-anchor annotation.
+- `tests/govkit-slow/delivery-gates.test.mjs`: includes focused tests for missing/stale proof refusal and `freshDecision` escalation.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: exited with code 0; 63 tests, 63 passed, 0 failed, 0 skipped (duration 60441.6ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: Unified Gate 5 admission in gates-core.mjs, hand-core.mjs, hand.mjs, and loop.mjs with unit and loop tests.
+task: 6
+outcome: done
+worker: tasks-20261218043210 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/gates-core.mjs`: added `parseWarmAnchor` and updated `evaluateTaskExecution(task, config)` as the pure owner of Gate 5 admission (`effectivePending >= loopMinTasks` forces `loop`; `verify !== 'command'`, protected surface, or `risk === 'high'` forces `worker`; structured `Where: here: <boundary>` with `(!reopened || freshWarmAnchor)` allows `in-context` without the legacy file-count cutoff; else `worker`).
+- `govkit/bin/lib/hand-core.mjs`: added `planCapabilityDeltas`, `planRatingsOf`, and `admitTaskExecution`, and updated `tasksPacket` and `loopInputsOf` to require `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` directly without fallback, admitting reopened/forced-worker tasks while refusing valid fresh `in-context` tasks as `planner-only`.
+- `govkit/bin/lib/hand.mjs`: updated `tasksInputs` and `loopInputs` to pass `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }` to `tasksPacket` and `loopInputsOf`.
+- `govkit/bin/lib/loop.mjs`: updated `loopTasks`, `executionPolicy().tasks()`, and `executionPolicy().yield()` to use `admitTaskExecution` (and `evaluateTaskExecution`) with trusted `gatesConfig`, remaining `pendingCount`, `reopenedTasks`, and `freshWarmTasks`.
+- `tests/govkit/gates-core.test.mjs`: added `evaluateTaskExecution` Gate 5 admission tests (`<3` vs `>=3` pending, protected surface, `risk=high`, non-command verify, valid/stale/bare warm anchors).
+- `tests/govkit/loop.test.mjs`: updated existing queue/yield/loopInputsOf fixtures for structured warm anchors and required admission inputs, and added tests for `here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor, 3 pending dropping to 2, stale/bare anchors, and `tasksPacket` admission.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 60 tests run, 60 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `tests/govkit/execution-exceptions.test.mjs` line 264 calls `tasksPacket` without `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }`; it was outside this task's Write list and not modified.
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 41b3ac5e1
+summary: Implemented inSession option in makePlace, primary-checkout guard in removePlace, and tests for place-state safety and offline-repo default-branch resolution.
+task: 7
+outcome: done
+worker: tasks-20261218043842 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/place-state.mjs`: added `inSession` option to `makePlace` creating `.govkit/worktrees/<name>` without calling `workspaceLine`/`ensureWorkspace`, setting `inSession: true` in `.start.json`, and calling `bindContinuation`; guarded `removePlace` with `realOrResolve` against `primaryTop(repo)` so it throws `Refusal` (`primary-checkout`) before calling `git worktree remove` or `rmSync` when `wt` equals or contains the primary checkout.
+- `govkit/bin/lib/git-store.mjs`: verified `defaultResolution` / `resolveDefault` already resolves the primary checkout's branch in offline repos with no `origin/HEAD` across approval, restart, merge, and withdrawal.
+- `tests/govkit/integrate.test.mjs`: added test covering `removePlace` primary-checkout refusal, `makePlace` `inSession: true` (no `ensureWorkspace`, `inSession: true` in `.start.json`, continuation bound), failed open cleanup, withdrawal, dirty cleanup preserving unrelated primary-checkout files, and clean worktree merge.
+- `tests/govkit/git-store.test.mjs`: added test covering offline repo (no `origin/HEAD`) default-branch resolution across approval, restart (`inCommand`), merge, and withdrawal.
+
+## Proof observed
+- Command: node --test tests/govkit/integrate.test.mjs tests/govkit/git-store.test.mjs
+- Expected: passes with 0 failures.
+Observed: 44 tests, 44 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

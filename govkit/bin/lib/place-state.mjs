@@ -1,7 +1,7 @@
 // The change's place, intake ownership and plan-drafting helpers shared by action, hand and record commands.
 import {randomUUID} from 'node:crypto';
-import {existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, statSync} from 'node:fs';
-import {join, basename} from 'node:path';
+import {existsSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, statSync, realpathSync} from 'node:fs';
+import {join, basename, resolve, sep} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard, templateOf} from './render.mjs';
 import {parseLedger} from './records-core.mjs';
@@ -263,8 +263,13 @@ function draftPlanRun(ctx, opts) {
   return {output: `draft: ${path}\nitems: ${wanted.join(', ')}\n${stageOf(repo, t) === 'meaning' ? `The plan's Meaning is written here, in the change's folder; nothing is committed on ${CHANGE_PREFIX}${t.name} until the owner says yes.` : "The plan's Meaning is written here; no branch or worktree exists until the owner says yes."} Check it: govkit route planning ${t.name} "plan written" --check\n${card}`, path};
 }
 
+const realOrResolve = p => { if (!p) return ''; try { return realpathSync(p); } catch { return resolve(p); } };
 // Removes a place this call made: the worktree, its folder and the branch.
 export function removePlace(repo, t, wt) {
+  const primary = realOrResolve(primaryTop(repo)), target = realOrResolve(wt);
+  if (!wt || !target || target === primary || primary.startsWith(target === sep ? target : target + sep)) {
+    throw refuse('primary-checkout', 'stop', `refusing to remove primary checkout ${wt || '(empty)'}.`, NOTHING_WRITTEN);
+  }
   git(repo, ['worktree', 'remove', '--force', wt], {soft: true});
   rmSync(wt, {recursive: true, force: true});
   git(repo, ['worktree', 'prune'], {soft: true});
@@ -273,7 +278,7 @@ export function removePlace(repo, t, wt) {
 // The change's place: its branch from the default branch, its folder (a worktree), the drafts moved there from the primary checkout with their start record,
 // and its workspace. Callable before a plan exists; the start record carries no `approved`, so the change reads as at the meaning stage until the plan's yes.
 // `record`: fields added to the start record. Returns {wt, newDir, record, ws}; on a failure nothing is left and the drafts are as they were.
-export function makePlace(ctx, t, {dir, started, items, record: extra = {}}) {
+export function makePlace(ctx, t, {dir, started, items, record: extra = {}, inSession = false}) {
   const {repo} = ctx, branch = CHANGE_PREFIX + t.name, wt = join(primaryTop(repo), worktreeDir(t.name));
   if (hasBranch(repo, t.name)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   if (folderTaken(wt)) throw refuse('plan-exists', 'stop', `the folder ${wt} already exists.`, NOTHING_WRITTEN);
@@ -291,7 +296,7 @@ export function makePlace(ctx, t, {dir, started, items, record: extra = {}}) {
     created = true;
     ctx.afterWorktree?.(wt); readsChanged();
     mkdirSync(newDir, {recursive: true});
-    const record = {...started, ...extra, stage: 'meaning', head: commitOf(wt, 'HEAD'), items, drafts: {}};
+    const record = {...started, ...extra, ...(inSession ? {inSession: true} : {}), stage: 'meaning', head: commitOf(wt, 'HEAD'), items, drafts: {}};
     delete record.approved;
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
@@ -301,7 +306,8 @@ export function makePlace(ctx, t, {dir, started, items, record: extra = {}}) {
     ctx.afterDrafts?.(wt); readsChanged();
     ok = true;
     rmSync(dir, {recursive: true, force: true});
-    return {wt, newDir, record, ws: workspaceLine(ctx, {path: wt, title: t.name})};
+    if (inSession) bindContinuation(ctx, t, wt);
+    return {wt, newDir, record, ws: inSession ? null : workspaceLine(ctx, {path: wt, title: t.name})};
   } catch (e) {
     if (ok) throw e;
     if (created) removePlace(repo, t, wt);
