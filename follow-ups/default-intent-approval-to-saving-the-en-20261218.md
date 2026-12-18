@@ -30,5 +30,5 @@ none
 - seen-in: direct work
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: owner-ux-and-visual-explorer (the owner said: yes)
