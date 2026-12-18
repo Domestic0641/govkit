@@ -1366,3 +1366,82 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 6a12f4f45
+summary: Wired Intent workspace escalation cleanup in action.mjs, fixed owner-accepted default-moved stale-proof regression in complete.mjs, and updated action-intent.test.mjs profile line assertion; all 127 pinned slow tests pass.
+task: 8
+outcome: done
+worker: tasks-20261218125044 · gemini-4-hydrogen
+
+## Done
+- [govkit/bin/lib/complete.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/govkit/bin/lib/complete.mjs#L71-L117): added `mainMovedOwnerAccept` in `evaluateCompletionGates` so an owner-accepted merge whose branch code is unchanged does not fire `stale-proof-veto` when `main` moved before `integrate` checks `default-moved`, while preserving `stale-proof-veto` for auto-merge and explicit `staleProof` snapshots and preserving zero-scenario `missing` task proof fail-closed behavior.
+- [govkit/bin/lib/action.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/govkit/bin/lib/action.mjs#L1985-L1997): cleared `inSession` and created a dedicated workspace in `openRun` when a meaning-stage change escalates out of `inSession` before `open` (alongside the existing `workspaceDecision`, `checkPlan`, `nextUnit`, monotonic late escalation, Gate 7 veto, and isolated delivery-review wiring).
+- [tests/govkit-slow/action-intent.test.mjs](file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/unified-planner-and-fast-execution/tests/govkit-slow/action-intent.test.mjs#L639): updated the `## Profile` regex from `files?` to `lines` to match `readingLimitText` (`open.test.mjs` and `complete-merge.test.mjs` already contained the 8.4 and 8.5 tests).
+
+## Proof observed
+- Command: node --test tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs tests/govkit-slow/complete-merge.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 127 tests passed, 0 failed (duration 98135.95ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 6a12f4f45
+summary: Tightened govkit/rules/research.md to 1055 bytes, verified always.md/ratings.md/AGENTS.md static block, and lowered govkit/text-limits.txt with zero raises.
+task: 12
+outcome: done
+worker: tasks-20261218130033 · gemini-4-hydrogen
+
+## Done
+- `govkit/rules/research.md` (12.3): tightened line 8 by 14 bytes (from 1069 to 1055 bytes, within the 1058-byte limit) by changing `within the read-volume budget` to `within read-volume budget` and `large reads, or external sources to a research worker` to `large reads or external sources to a worker`.
+- `govkit/rules/always.md` (12.1), `govkit/rules/ratings.md` (12.4), `AGENTS.md` (12.2): verified `govkit/rules/always.md` (4390 bytes), `govkit/rules/ratings.md` (2537 bytes), and `AGENTS.md` managed static block matching `node govkit/bin/render.mjs --static`.
+- `govkit/text-limits.txt` (12.5): ran `node govkit/bin/text-limits.mjs --lower`, lowering 6 limits (`card always block` 4876->4831, `card worker research` 4024->4021, `card worker review` 15537->15534, `file rules/always.md` 4435->4390, `file rules/ratings.md` 2666->2537, `file rules/research.md` 1058->1055) with 0 removals and 0 raises.
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs
+- Expected: passes with 0 limit raises.
+
+Observed: `node govkit/bin/text-limits.mjs` and `node govkit/bin/text-limits.mjs --check` both exited 0; all 48 entries match their exact byte limits with 0 raises (`file rules/research.md: 1055 bytes, limit 1055`, `file rules/always.md: 4390 bytes, limit 4390`, `file rules/ratings.md: 2537 bytes, limit 2537`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

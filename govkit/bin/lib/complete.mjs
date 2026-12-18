@@ -67,20 +67,34 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
   const expected = tip ? projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)}) : null;
   const revCurrent = Boolean(revCheck && expected && projectCoverage({...revCheck, code: undefined, onto: undefined}, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
   const recCheck = revCurrent ? revCheck : (readiness.ready && readiness.dc) ? readiness.dc : revCheck;
-  const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc);
   const hasStaleRun = Boolean(!readiness.ready && recRun && !WAITING.includes(recRun.state));
+  const mainMovedOwnerAccept = Boolean(
+    owner
+    && revCheck
+    && !revCurrent
+    && expected?.code
+    && revCheck.code === expected.code
+    && revCheck.onto
+    && expected.onto
+    && !expected.onto.startsWith(revCheck.onto)
+    && (!revCheck.inputs?.policyDigest || revCheck.inputs.policyDigest === gatesLoaded.digest)
+    && ['passed', 'none declared'].includes(revCheck.verdicts?.project)
+    && revCheck.state === revCheck.verdicts?.project
+  );
+  const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc) || mainMovedOwnerAccept;
+  const isStaleRun = hasStaleRun && !mainMovedOwnerAccept;
   const projVerdict = recCheck?.verdicts?.project;
-  const projectStatus = !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : ['passed', 'none declared'].includes(projVerdict) ? 'passed' : (projVerdict || 'failed');
+  const projectStatus = !recCheck ? (isStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : ['passed', 'none declared'].includes(projVerdict) ? 'passed' : (projVerdict || 'failed');
   const taskSource = revCheck?.verdicts ? revCheck : recCheck;
   const taskProofs = taskList.map(tk => ({
     task: tk.n,
-    status: !taskSource ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (taskSource.verdicts?.tasks?.[tk.n] ?? 'missing'),
+    status: !taskSource ? (isStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (taskSource.verdicts?.tasks?.[tk.n] ?? 'missing'),
   }));
   const allTasksPassed = taskProofs.length > 0 && taskProofs.every(tp => tp.status === 'passed');
   const rows = confirmRows(got.items, plan, baselineOfItems(repo, got.items));
   const scenarios = rows.map(r => {
     if (r.by === 'owner') return {id: r.key, proofStatus: 'human-only', task: 1};
-    if (r.by !== 'proof' || !recCheck) return {id: r.key, proofStatus: hasStaleRun ? 'stale' : 'missing', task: 1};
+    if (r.by !== 'proof' || !recCheck) return {id: r.key, proofStatus: isStaleRun ? 'stale' : 'missing', task: 1};
     if (!checkCurrent) return {id: r.key, proofStatus: 'stale', task: 1};
     return {id: r.key, proofStatus: allTasksPassed ? 'passed' : (taskProofs.some(tp => tp.status === 'stale') ? 'stale' : 'failed'), task: 1};
   });
@@ -99,7 +113,7 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
   const textLimitRaiseRequested = Boolean(ctx.gateSnapshot?.records?.limitRaiseRequested || ctx.gateSnapshot?.records?.textLimitRaiseRequested || ctx.gateSnapshot?.textLimitRaiseRequested || (preLimits && limitsChanged(preLimits)));
   const waiverRequested = Boolean(ctx.gateSnapshot?.records?.waiverRequested || ctx.gateSnapshot?.waiverRequested || ledger.some(e => hv(e, 'kind') === 'waiver' || /^waived:\s*(?!none\b)\S/im.test(e.raw ?? '')));
   const openFindings = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].filter(f => f.status === 'open');
-  const staleProof = Boolean(ctx.gateSnapshot?.staleProof || hasStaleRun || (recCheck && !checkCurrent));
+  const staleProof = Boolean(ctx.gateSnapshot?.staleProof || isStaleRun || (recCheck && !checkCurrent));
   const expectedHead = ctx.gateSnapshot?.expectedHead ?? ctx.expectedHead ?? null;
   const actualHead = ctx.gateSnapshot?.actualHead ?? tip;
   const headDrift = Boolean(ctx.gateSnapshot?.headDrift || (expectedHead && actualHead && expectedHead !== actualHead));

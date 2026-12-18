@@ -24,10 +24,10 @@ planner
    - Phase: 1 or 2
    - Ref: rules `research`
    - Produces: `research` › question
-4. delegate `conduct-research` · When Gate 1 requires a research worker, hand
-   each question to a fresh worker (`govkit hand <name> --unit research`);
-   otherwise answer inline. Independent questions may go to several workers at
-   once with `--questions`.
+4. delegate `conduct-research` · Dispatch due research workers with `govkit
+   research <name> "<q>" --where "<paths>"` (or answer inline per rule
+   `research`). Independent questions may go to several workers at once with
+   `--questions`.
    - Phase: 1 or 2
    - Ref: rules `workers`
    - Invokes: worker
@@ -93,9 +93,9 @@ planner
    - Ref: rules `research`, `ratings`
    - Produces: `plan` › meaning; `plan` › tasks
 14. act `advance-plan` · Validate and transition with `govkit advance <name>`
-   (or compatibility routes `plan written` / `done in place`). Gates 2–5
-   evaluate mechanically from `govkit/config/gates.yaml`, auto-skipping
-   `none`/`skip` gates and dispatching review or execution when due.
+   (or compatibility routes `plan written` / `done in place`). Write an
+   ultra-light `# Plan` on all-low unprotected work or a full `# Plan`
+   otherwise; `govkit advance` runs `Planning` through `Execution`.
    - Phase: 2
    - Mutates: `change.md` and the plan-ledger approval entry
    - Produces: `plan-ledger` › approval

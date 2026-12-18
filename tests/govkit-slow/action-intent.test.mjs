@@ -636,7 +636,7 @@ test('Phase 1 ratings are recorded with distinct reasons, not requested upfront'
 test('Phase 1 starts intake with no profile warning while printing readingLimitLine, and names the tier and planner slot', () => inRepo(repo => {
   seeded(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
   const startedOut = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.match(startedOut, /## Profile\n\nA planning session reads at most \d+ files? itself before research/);
+  assert.match(startedOut, /## Profile\n\nA planning session reads at most \d+ lines itself before research/);
   assert.doesNotMatch(startedOut, /weaker|stronger|matching|cannot be read|takes requests in on/);
   const out = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: ['safe', 'open choice', 'wide']}).output;
   assert.match(out, /The planner starts on the high tier's high\.planner/);

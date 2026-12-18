@@ -1982,6 +1982,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
       : {...where.record, ...(was ? {check: was} : {}), approved: words, yesFor, stage: 'open', head: commitOf(where.wt, 'HEAD'), items: wanted, drafts};
     if (reviewFirst) { delete record.approved; delete record.yesFor; delete record.check; }
     if (itemYes) record.yesItem = itemYes; else delete record.yesItem;
+    if (!inSession) delete record.inSession;
     delete record.itemYes;
     updateStart(where.newDir, () => record);
   } catch (e) {
@@ -1991,7 +1992,8 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
   }
   if (made && !inSession && !canStartPlanner(ctx.launcher)) bindContinuation(ctx, t, where.wt);
   const destRel = artifactPathFor(t.name, {isChange: draftFile === 'change.md' || isChange});
-  const planPath = join(where.wt, destRel), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path), ws = made ? made.ws : null, named = renameLine(ctx, t);
+  const planPath = join(where.wt, destRel), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path);
+  const ws = made ? made.ws : (!inSession && where.record?.inSession ? workspaceLine(ctx, {path: where.wt, title: t.name}) : null), named = renameLine(ctx, t);
   return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${where.wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
     ...(made && !inSession && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
     `Go on in the worktree: cd ${where.wt}`, `Then: write the tasks (the step write-tasks), then govkit route planning ${t.name} "plan written"`, YES_RECORDED].join('\n') + '\n', worktree: where.wt, branch, drafts: paths};
