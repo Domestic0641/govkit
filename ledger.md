@@ -10866,3 +10866,67 @@ Planner: when you say yes, it starts on the medium tier's medium.planner (antigr
 - The wanted items are recorded, in this order: item 1, Harden verification checks, research citations, and cost measurement (verification-hardening-and-research-citations); item 2, Clean up loop sessions, run detached, and slim task packets (loop-hygiene-and-lean-packets); item 3, Compact owner asks, sequence saving, and visual framework explorer (owner-ux-and-visual-explorer).
 
 How item 1 goes, the one to begin on: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+
+---
+
+entry: 97
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: dc647865-ec63-45be-917e-9975ac1b49d0
+authority: 1
+base: 7420b9fa7
+summary: Approve research-anytime intent: standalone govkit research available at any time, committing Q&A to the shared research record on return.
+concerns: research-anytime (research, sessions, kit-text)
+checked: 2026-12-18T15:29:48.606Z
+recorded: 2026-12-18T15:52:57.318Z
+
+
+## Approved
+- item research-anytime
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes agent-facing always-on rules and commits standalone research directly to records:research.md
+- Openness: middle: Problem allowed several designs (rule-only vs standalone CLI vs general-hand-over reuse)
+- Reach: middle: Touches CLI parsing, research dispatch, hand-over return filing, records commit/numbering, always-on rules, and tests
+
+### Item 1 of 1: Dispatch research workers at any time without opening a plan
+
+- Capability: research (existing), sessions (existing), kit-text (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, `govkit research` only works inside an open planning session, so read-only discovery before deciding whether to make a change either runs expensively inline or forces a fake planning draft whose reports are never committed if no change follows.
+
+**What changes**
+
+- Any session can dispatch a research worker with one command even when no planning session is open, without creating a planning draft, item, or worktree.
+- When a standalone research worker finishes, the standard next command validates its report, commits both the question and the report directly to the shared research record with matching entry numbers, and closes the worker.
+- Any later planning session can list, inspect, and cite those committed research entries immediately without re-running the investigation.
+- The always-on agent rules direct any session to hand broad repository sweeps, log audits, or multi-file investigations to a research worker even before a change is decided.
+- Existing plan-scoped research dispatch inside an open planning session continues working unchanged and does not collide with standalone research.
+
+**You will see**
+
+- From the primary checkout with no open planning session, running `govkit research "<question>"` dispatches a research worker and prints its name and expected time without creating a planning draft folder.
+- When the worker finishes, running `govkit next` commits the question and report to the shared research record with the report's `answers` referencing the committed question entry number, prints the entry numbers, and closes the worker.
+- Running `govkit research list` / `govkit research show <n>` or starting a later planning session displays and lets the planner cite that committed report immediately.
+
+**Not included**
+
+- External project tools handing arbitrary non-research instructions outside the kit (`general-hand-over` covers that and leaves kit records untouched).
+- Research completeness validation or loop-managed research recovery (`research-completeness` covers those).
+- Changing how plan-scoped planning drafts commit their research at route boundaries.
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Dispatch research workers at any time without opening a plan (research-anytime).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.

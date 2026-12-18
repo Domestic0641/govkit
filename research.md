@@ -31087,3 +31087,161 @@ No code was changed and no tests were run. The named modules were searched and r
 
 ## Supersedes
 None identified.
+
+---
+
+entry: 400
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: dc647865-ec63-45be-917e-9975ac1b49d0
+authority: none needed
+base: 7420b9fa7
+summary: Map exact code seams, record/draft lifecycle, worker return/filing flow, and kit-text/capability/test-pin surfaces for making govkit research work at any time without an open planning session
+concerns: research, sessions, kit-text
+status: open
+
+
+## Question
+Map exact code seams, record/draft lifecycle, worker return/filing flow, and kit-text/capability/test-pin surfaces for making govkit research work at any time without an open planning session
+
+## Where to look
+govkit/bin/govkit.mjs, govkit/bin/lib/research.mjs, govkit/bin/lib/action.mjs, govkit/bin/lib/hand.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/target.mjs, govkit/rules/always.md, govkit/rules/research.md, capabilities/research.md, capabilities/sessions.md, govkit/text-limits.txt, tests/govkit/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 401
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: dc647865-ec63-45be-917e-9975ac1b49d0
+authority: none needed
+base: 7420b9fa7
+summary: Trace exact mechanics for standalone govkit research: (1) how govkit next without a plan name discovers and files returned workers and how Paseo finish notices name the next command, (2) how action.mjs commits research questions/reports to records:research.md and remaps draft answers numbers under conflict retry, (3) exact CLI parsing in govkit.mjs for govkit research with optional plan name vs list/show, and (4) exact text-limits.txt lines and capabilities/research.md + capabilities/sessions.md requirements affected.
+concerns: research, sessions, kit-text
+status: open
+
+
+## Question
+Trace exact mechanics for standalone govkit research: (1) how govkit next without a plan name discovers and files returned workers and how Paseo finish notices name the next command, (2) how action.mjs commits research questions/reports to records:research.md and remaps draft answers numbers under conflict retry, (3) exact CLI parsing in govkit.mjs for govkit research with optional plan name vs list/show, and (4) exact text-limits.txt lines and capabilities/research.md + capabilities/sessions.md requirements affected.
+
+## Where to look
+govkit/bin/govkit.mjs, govkit/bin/lib/action.mjs, govkit/bin/lib/hand.mjs, govkit/bin/lib/hand-core.mjs, govkit/bin/lib/research.mjs, govkit/bin/lib/store.mjs, govkit/bin/lib/launch.mjs, govkit/text-limits.txt, capabilities/research.md, capabilities/sessions.md
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 402
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: dc647865-ec63-45be-917e-9975ac1b49d0
+authority: none needed
+base: 7420b9fa7
+summary: Research dispatch and return both depend on a live planning action; independent research needs an explicit durable lifecycle.
+concerns: research, sessions, kit-text
+answers: 1
+outcome: stopped at the budget
+
+## Answer
+Observation, high confidence: `govkit research <name> <question>` is plan-named, and dispatch first calls `recordNew` and `recordSubmit`; both require a matching started action, and the question must be an entry produced by that action. `hand` independently limits research to planning, requires matching `.start.json`, and checks the plan checkout. Merely removing one refusal cannot enable a reliable independent round trip.
+
+The question is a draft, not immediately a committed research record: dispatch creates or appends `research.question.md`, submits it for a hashed receipt, restores the old file on validation failure, and on launch failure retains the question with a retry command. Questions are selected by positions in that draft. `hand` writes a packet, result path and hand record; workers return a report, not a commit. `takeIn` normalizes and validates the result, requires the same live action and target, appends it under a draft lock to `research.report.md`, issues a receipt, notes the hand, marks it returned, and closes the worker after filing. Filing here means into a draft, not necessarily into the records branch. The action route appends eligible research entries to `records:research.md`, with conflict retry; planning inputs and list/show read the committed record. At intent draft storage is in the primary checkout; at meaning/open it is in the change worktree, including if a hand crosses the stage boundary.
+
+Inference, high confidence for the dependency, not a design decision: independent work needs a defined caller/identity, location, durable question and report commit/number mapping, recovery and notification/ownership path that does not clobber an active action, and preservation of concurrency/idempotence. Reusing a fabricated planning start risks overwriting or colliding with real action state. Whether independent work is plan-associated or project-wide, how it coexists with other actions, and whether it auto-commits are decisions not settled by this survey. Report question references must remain correct when draft positions become committed entry numbers, especially under concurrent appends; trace and test the route's remapping before specifying it.
+
+## Repository surfaces
+- `govkit/bin/govkit.mjs` — exists: CLI arity/options, named-target and write ownership guards, dispatch and list/show.
+- `govkit/bin/lib/research.mjs`, `govkit/bin/lib/research-core.mjs` — exists: question drafting, rollback, dispatch and committed listing, whole-token concern matching.
+- `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/records.mjs`, `govkit/records/research.md`, `govkit/records/header.md` — exists: action-owned drafts, receipt validation, entry schemas and references; inspect numbering and validation in depth before design.
+- `govkit/bin/lib/target.mjs`, `govkit/bin/lib/paths.mjs` — exists: plan-only target, checkout and stage-dependent drafts, research record path and locked start metadata.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs` — exists: unit/action restriction, question selection, packet, launch, result validation, locks, take-in, retry, stage migration and close; parallel research excludes overlapping question positions and other units.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/start-inputs.mjs` — exists: draft preservation, route commits and optimistic conflict handling, committed-record discovery and cited research in planning. Return alone is not the route commit.
+- `govkit/bin/lib/launch.mjs` — exists: host placement and session launch boundary; inspect full launcher and notification/recovery paths for an independent caller.
+- `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/cards/planning.md`, `govkit/cards/worker.md` — exists: read-only work permitted on owner direction but research delegation currently tied to an active card; planning directs research and worker returns reports. Static always-on text is rendered into `AGENTS.md`.
+- `capabilities/research.md`, `capabilities/sessions.md`, `capabilities/kit-text.md` — exists: research record/dispatch and evidence requirements; worker return, ownership, placement and parallelism guarantees; kit-text requirements. Only owner changes requirements.
+- `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/docs/placement.md` — exists: exact file and rendered-card byte pins, including always block and research worker; cuts require lowering, additions/raises/removals need owner words at acceptance, and text changes need placement proof.
+- `tests/govkit/research.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/records.test.mjs`, `tests/govkit/inputs.test.mjs` — exists: dispatch, no-start and ownership refusals, receipts, templates and committed listings.
+- `tests/govkit/render.test.mjs`, `tests/govkit/framework.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/code-limits.txt` — exists: rendered card/rule pins, framework checks, launch placement/ceiling, code-size pins; exact impacted assertions depend on design.
+- `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs` — exists: packet and matching-action pins, no-start, primary/meaning placement, failure, idempotence and parallel-worker paths; name affected slow files in task proof.
+- `plans/research-filing-workspace/plan.md` — exists: prior meaning-stage return fix explicitly preserves matching-action guard.
+- `plans/general-hand-over/plan.md` — exists: that plan expressly leaves the general project-tool hand-over for later; it is not evidence that a general API already exists.
+- An independent research target, draft lifecycle and automatic committed filing were not found in the inspected paths; a repository-wide absence is not proven.
+
+## External sources
+none needed: this bounded question asks about this repository's current seams, not external practice.
+
+## What this changes
+Rules out a one-line dispatch-only fix and treating an ordinary worker return as a committed record. Rules in planning an end-to-end lifecycle and tests for no-start, another active action, concurrent returns, crash/retry, attribution, placement, record numbering, list/show and later citation. Do not infer owner approval for a new requirement or implementation from this report.
+
+## Not checked
+No tests or live workers were run. The repository search identified more related tests and historical plans than were read in full. The committed `records:research.md` and all project evidence were not searched for previous answers; detailed numbering/remapping, notification adoption, conflict and recovery internals, release/public-interface implications and every text/code pin were not exhaustively traced. The bounded pass therefore does not establish complete affected-surface coverage or settle a design; further research is needed before relying on it for intent or meaning.
+
+## Supersedes
+none.
+
+---
+
+entry: 403
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-18
+session: dc647865-ec63-45be-917e-9975ac1b49d0
+authority: none needed
+base: 7420b9fa7
+summary: Standalone research needs explicit return discovery and stable question references; the existing CLI and filing path are plan-bound.
+concerns: research, sessions, kit-text
+answers: 2
+outcome: answered
+
+## Answer
+Observations (high confidence from source; not runtime tested):
+
+1. `govkit/bin/govkit.mjs:140-158` calls `handCheck` before dispatch only for `status` or a command with a defined named plan. Thus `govkit next` without a name does NOT discover or file returned workers; `status` checks all, and `next <plan>` checks that plan. `handCheck` scans hand directories across checkouts, skips loop-owned hands, and filters by plan only when provided. It checks host state and disk result, permits the handing session (or takeover if owner closed/gone; host without session identity can act), locks and takes in a valid return, appends it to the action draft with a receipt, closes the worker and removes wakeups; invalid returns fail, unknown state writes nothing. `next` with a plan also takes a delivery-check notice, independently. Filing here means draft, not a records-branch commit.
+
+Paseo finish notification is host-generated: `hand.mjs:509-525` starts a child with the caller's identity through `launch.mjs:144-181,544-580`, which creates via the local service with `callerAgentId`. The kit supplies no explicit next-command text to that finish notice; the worker prompt asks for a one-line reply. The separate kit timer prompt explicitly says `govkit next <plan> --timed` (`hand.mjs:108`); normal guidance says `govkit next <plan>`. Exact host-generated notice wording is outside the inspected repository implementation and not established here.
+
+2. `research.mjs:63-110` creates/submits a question draft and hands its 1-based position within `research.question.md`; the worker skeleton's `answers` contains those draft positions (`hand.mjs:486`). A return appends to `research.report.md` under the drafts lock, with deduplication and receipt (`hand.mjs:728-846`). The planning route collects and validates drafts, sets authority/date/route, and maps research to `research.md` on the records branch (`action-core.mjs:303`, `action.mjs:1193-1315,1470-1549`). `commitRecords` checks append-only and commits without touching a working tree. Up to three conflict attempts reread each ledger and append the same raw entries anew; changed item/purpose artifacts instead refuse, and a third ledger conflict refuses. `records-core.mjs:284-296` renumbers only the `entry:` header to max existing + 1. No code in this path remaps `answers:` from draft question positions to newly assigned committed question numbers, including on retry. Inference: existing committed entries or a concurrent append can make a report's `answers` point at the wrong entry; a standalone design must map references against the final ledger on every retry, not just renumber entry headers. This is a source-level finding, not a reproduced test.
+
+3. `govkit.mjs:97-127,140-142,208-210` treats first positional `list` and `show` as reserved subcommands; list takes exactly one positional and optional `--for`, show takes at least one ID and no options. All other research dispatch requires exactly two positionals, mapped to `name`, `question`; supported options are `--where`, `--concerns`, `--budget`, `--wait`, `--timeout`, with timeout only with wait and digits only. A single positional question currently fails arity; literal plan names `list` and `show` collide with subcommands. Named dispatch enters plan checkout and named-write ownership guards. `research.mjs` requires a started action through `recordNew`/`hand`, uses plan name as default concerns, and reads committed entries for list/show.
+
+4. `govkit/text-limits.txt` exact relevant lines: `card worker research 4021`, `file records/research.md 2137`, `file rules/research.md 1055`; other rendered cards/files change only if their content or expansion changes. `capabilities/research.md`: the growing-record and one-command dispatch requirement (R2) explicitly describes plan-named form and recorded questions/reports; research coverage and citations (R1, R3), and worker delegation (R4), also constrain the design. `capabilities/sessions.md`: automatic worker return and ownership safeguards (R2), worker closure (R4), naming (R7), pre-change primary-checkout placement (R8), and parallel research per change (R11) are relevant; nonblocking handover (R1) and host operation parity (R5) also apply. Whether requirements must be revised is an owner decision, not established merely by these references.
+
+## Repository surfaces
+- `govkit/bin/govkit.mjs` — exists; parser, plan redirection, checks, dispatch.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/paths.mjs` — exists; route collection, ledger destination, retry, numbering and append-only storage.
+- `govkit/bin/lib/research.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs` — exists; dispatch, question positions, packets, filing, ownership, timers and host launch.
+- `govkit/text-limits.txt`, `govkit/records/research.md`, `govkit/rules/research.md`, `govkit/cards/worker.md` — exists; byte ceilings and research template/rule/card surfaces.
+- `capabilities/research.md`, `capabilities/sessions.md` — exists; governing requirements above.
+- `tests/govkit/research.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/usage.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/action-intent.test.mjs` — exists; related test files found by targeted search, not fully inspected or run.
+
+## External sources
+None needed: this question concerns current repository mechanics. Host-generated Paseo notice wording was not independently checked.
+
+## What this changes
+Rules out assuming unnamed `next` already takes returns, assuming the finish notice supplies a kit-authored command, or assuming conflict retry fixes answer references. A plan for standalone dispatch must explicitly address its target/ownership, discoverable return and timer command, unambiguous CLI forms, and transactional reference mapping. Limits need review if governed text changes; raises/additions/removals need owner words at acceptance under project rules.
+
+## Not checked
+No tests or host actions run. Did not inspect external Paseo implementation, every related test or plan, or perform a full repository inventory; search was targeted to the handed question. Exact finish-notice payload remains unverified.
+
+## Supersedes
+none
