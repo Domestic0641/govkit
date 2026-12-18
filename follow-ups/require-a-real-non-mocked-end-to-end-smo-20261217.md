@@ -30,5 +30,5 @@ none
 - seen-in: single-change-artifact
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
