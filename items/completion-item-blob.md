@@ -42,5 +42,5 @@ none
 - authority: Yes , and skip review , execute in context, and then go right to checks and complete
 - base: 667875bca147a139740995dc13b77d2d3d1a8933
 - summary: Align completion item-change check with approved item versions on review-first plans
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: approve ALL (withdraw and drop completion-item-blob; its fix is already on main)
