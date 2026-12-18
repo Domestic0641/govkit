@@ -378,3 +378,20 @@ Actions: none
 Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` — all pass
 Where: a worker
 Profile: strong-executor: focused completion of remaining 2 production wiring calls and 4 slow-lane regression test blocks
+
+### 14. Fix delivery re-review findings (32.1–32.3): `delivery-results` regressions, production loop wiring, and real runtime tests
+Realizes: Worker tasks run through a serial, code-owned execution loop; A correction goes only as far back as it must
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
+Read: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action-core.mjs`, `tests/govkit/delivery-results.test.mjs`
+Verify: command
+Actions: none
+- 14.1 `govkit/bin/lib/action.mjs`: at `:1380-1384`, restrict `refreshStaleProofs` to earlier completed tasks only (exclude the `Where: here` task's own drafted evidence); at `:200-201`, pass `{resumeScopeMiss}` into `runLoop(loop, ...)` so `resumePausedScopeMiss` is reachable in production.
+- 14.2 `govkit/bin/lib/deliver.mjs`: at `:102,430-455`, pass the full `task.proof` line to `commandsFor` inside `worktreeProof`/`refreshStaleProofs` instead of wrapping `assignment.proof.command` in bare backticks, so `exits N` is honored and quoted non-command prose (like `touch ${marker}`) is never executed.
+- 14.3 `govkit/bin/lib/loop.mjs`: at `:196-199`, accept the 4th `extra` arg in `executionPolicy.file(loop, rec, got, extra)` and pass `extra?.acceptedExtraFiles ?? at?.acceptedExtraFiles` to `fileLoopEvidence`; at `:373-380`, return `{...res, lines: ...}` cleanly when `resumeScopeMiss` runs; and at `:165-168`, tighten `executionPolicy.proof` so `verifiedPaths`/`coveredPaths` only includes `node --test` files observed actually executing with passing, non-skipped tests in the runner output (never inert arguments or skipped tests).
+- 14.4 `tests/govkit-slow/deliver.test.mjs`: replace the source-text regex grep at `:858-862` with a real runtime test exercising `refreshStaleProofs` / `route execute delivered` after a planner-side `Where: here` edit (no regex grepping of source files).
+- 14.5 `tests/govkit-slow/hand-rereview.test.mjs`: update `:637-652` to actually assert `Where: here` refusal (not `pkt3.numbers` equals `[3]`).
+- 14.6 `tests/govkit-slow/action-corrections.test.mjs`: replace `:1051-1070` with real `delivery corrected` / `checkReviewedPlan` / `appendOnlyDiff` tests rejecting mutations to `# Intent`, protected `plan.meaning`, and `## Execution exceptions`.
+- 14.7 `tests/govkit-slow/loop-hand.test.mjs`: replace `:714-745` with real production wiring tests (no mocked `policy` or `host`) covering `settleThroughHand` -> `loopOutside`, `executionPolicy.file` -> `acceptedExtraFiles` -> `fileLoopEvidence` -> `authorizedPaths`, `executionPolicy.proof` -> conservative `verifiedPaths`, and production `resumePausedScopeMiss`.
+Proof: `node --test tests/govkit/delivery-results.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/loop-hand.test.mjs` — all pass
+Where: a worker
+Profile: strong-executor: exact line-level production wiring fixes and real runtime tests for delivery re-review findings 32.1–32.3
