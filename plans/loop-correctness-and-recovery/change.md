@@ -341,3 +341,24 @@ Actions: none
 Proof: `node govkit/bin/text-limits.mjs && node --test tests/govkit/code-boundaries.test.mjs` — exits 0 with all text limits exact and all code-boundary checks passing
 Where: a worker
 Profile: medium.planner: final rule wording judgment under kit-text R1/R3 and byte-limit constraints
+
+### 12. Fix delivery-review findings (18.1–18.7): test failures, `delivery corrected` section guard, end-to-end loop/refresh wiring, and code-design deduplication
+Realizes: Worker tasks run through a serial, code-owned execution loop; A correction goes only as far back as it must; After two rounds of findings the owner is asked
+Write: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/deliver.test.mjs`
+Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/section-hash.mjs`, `govkit/bin/lib/gates-core.mjs`
+Verify: command
+Actions: none
+- 12.1 `govkit/bin/lib/plan-state.mjs`: fix `checkReviewedPlan(..., {forDeliveryCorrected: true})` (`:226`) so `samePlanSections` still enforces unchanged `# Intent`, protected `plan.meaning`, `## Execution exceptions`, and HEAD/worktree equality, exempting only the narrow append-only `## Tasks` delta.
+- 12.2 `govkit/bin/lib/action-core.mjs`: move pure `appendOnlyDiff` out of `action.mjs` into `action-core.mjs`, verifying protected sections, prior tasks unchanged, and only the mapped remediation task appended.
+- 12.3 `govkit/bin/lib/action.mjs`: call `appendOnlyDiff` from `action-core.mjs`, replace inline `acceptedExtraFilesOf` duplication (`:449-462`) with its single owner (preserving acyclic imports), wire `refreshStaleProofs` for planner-side `Where: here` edits before `execute: delivered`, and wire `resumePausedScopeMiss` when resuming a paused `write-scope-miss` run.
+- 12.4 `govkit/bin/lib/loop-core.mjs`: invoke `loop.policy?.refreshCompletedProofs?.()` before marking `st.state = 'finished'` (stopping cleanly on refresh failure without redispatching completed tasks).
+- 12.5 `govkit/bin/lib/loop.mjs`: make `loadGatesConfig(repo, {kitRoot})` in `executionPolicy` (`:125`) safe for synthetic non-git `repo` paths (like `'/r'` in `loop.test.mjs`); forward `taken.loopOutside` in `settleThroughHand` (`:247-250`); forward 4th `{acceptedExtraFiles}` argument in `executionPolicy.file` (`:190-195`) to `fileLoopEvidence`; populate conservative `verifiedPaths`/`coveredPaths` in `executionPolicy.proof` from actually executed passing `node --test` files; wire `resumePausedScopeMiss` (`:311`) into production `loop start`/`loop run`; and ensure `refreshCompletedProofs` runs at worker-only loop exit as well as before `Where: here` yield.
+- 12.6 `tests/govkit/loop-cli.test.mjs`: update `:379-400` to assert `route: delivered` on `outcome: done` loop entries (matching `hand.mjs:885`).
+- 12.7 `tests/govkit/loop.test.mjs`: verify `:586-609` passes with `executionPolicy` and add regression test for `refreshCompletedProofs` at worker-only loop exit.
+- 12.8 `tests/govkit-slow/hand-rereview.test.mjs`: fix `:600` to pass the test's scratch repo `wt` (instead of `process.cwd()` which fails in non-git `deliver-check` snapshots) and fix `:636-649` to assert actual `Where: here` refusal as the test title claims.
+- 12.9 `tests/govkit-slow/loop-hand.test.mjs`: add end-to-end production wiring tests for `settleThroughHand` -> `loopOutside`, `executionPolicy.file` -> `acceptedExtraFiles` -> `fileLoopEvidence` -> `authorizedPaths`, conservative `verifiedPaths` in `executionPolicy.proof`, and production `resumePausedScopeMiss`.
+- 12.10 `tests/govkit-slow/action-corrections.test.mjs`: add tests proving `delivery corrected` rejects mutations to `# Intent`, protected `plan.meaning`, and `## Execution exceptions` even when `## Tasks` is append-only.
+- 12.11 `tests/govkit-slow/deliver.test.mjs`: add test proving `action.mjs` invokes `refreshStaleProofs` after planner-side `Where: here` edits.
+Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs` — all pass
+Where: a worker
+Profile: strong-executor: grouped remediation of all 7 delivery-review findings (18.1–18.7) across loop, action, plan-state, and affected fast/slow tests
