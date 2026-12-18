@@ -137,5 +137,5 @@ No requirement changes: aligns live-check planning fields (model, run count, cos
 - authority: Yes
 - base: 6c2158e58ac98393d39a149a8b1ddc3f7af5bce0
 - summary: Close kit verification blind spots in reviews, tests, and live trials
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: approve ALL (drop stale verification-integrity, surviving gaps folded into verification-hardening-and-research-citations)
