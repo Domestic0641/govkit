@@ -87,3 +87,40 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: research-anytime
+action: plan-review
+route: findings
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: 6190f5df0
+summary: Challenge review found 4 task-level defects: circular import between hand.mjs and research.mjs, unaddressed growth of overgrown hand.mjs, missing validateEntry and plan:null handling in standalone takeIn/hand helpers, and Parts affected / Proof gaps.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+- Plan and approval: commit `6190f5df0` (`plans/research-anytime/change.md`, `plans/research-anytime/ledger.md` entry 1).
+- Item, purposes, requirements and research: `records:items/research-anytime.md`, `capabilities/research.md`, `capabilities/sessions.md`, `capabilities/kit-text.md`, research reports `#402` and `#403`.
+- Repository surfaces: `govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/paths.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/text-limits.mjs`, `govkit/rules/always.md`, `govkit/records/research.md`, `govkit/records/header.md`, `govkit/text-limits.txt`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`, `tests/govkit/research.test.mjs`.
+
+## Judgment
+Verdict: findings (4 open findings, all touching `tasks`; approved `# Intent` and meaning are unchanged and sound).
+
+- **Meaning, item and purposes:** The approved meaning aligns with `research-anytime` and the `research`, `sessions`, and `kit-text` purposes. The Kit text proof table satisfies `kit-text` R1–R3 and shrinks `govkit/rules/always.md` by 13 bytes with zero limit raises.
+- **Ratings and profile exceptions:** `risk=middle`, `openness=middle`, `reach=middle` are all appropriate; none is under-rated. Task 4's `medium.planner` profile exception for `always.md` wording is justified and owner-approved in entry 1.
+- **Research and alternatives:** `#402` stopped at its budget, and `#403` answered the core CLI/remapping questions; however, `#403` did not inspect `tests/govkit/code-boundaries.test.mjs` or `hand.mjs`'s `plan: null` helpers and `validateEntry` boundary, leading to the four task findings below. The rejected alternatives (rules-only change; committing questions at dispatch) are properly ruled out, and extracting a leaf standalone-research store/lifecycle seam is a cleaner implementation structure than growing `hand.mjs` and introducing a cycle.
+- **Boundaries, standards and tests:** Task 2 introduces a hard import cycle (`hand.mjs` and `research.mjs`) that breaks `tests/govkit/code-boundaries.test.mjs`, grows already-overgrown `hand.mjs` (1,451 lines vs 1,379 limit) without seam extraction or recorded acceptance, and leaves `validateEntry` and `plan: null` helpers (`draftsOf`, `timerName`, `wakePrompt`/`rewake`, `retryLine`, `status`) unaddressed on the standalone path. `Parts affected` omits `govkit/text-limits.txt` (in Task 4's `Write:`), and Task 4's Proof omits `--check` on `text-limits.mjs`. Task 2 also reads 5 files including 1,451-line `hand.mjs`; extracting the standalone commit/lifecycle helper into a dedicated module keeps both acyclicity and task size clean.
+
+## Findings
+- [open] Task 2 creates a circular import between `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/research.mjs` (`research.mjs:10-11` already imports `hand` via `action.mjs` and `handWait` from `hand.mjs`, while Task 2 puts `commitStandaloneResearch` in `research.mjs` and calls it from `hand.mjs`), which fails `tests/govkit/code-boundaries.test.mjs` ("library acyclicity") and violates Code Design Standard rule 5; extract `commitStandaloneResearch` into a leaf module (e.g. `govkit/bin/lib/research-store.mjs`) and include `tests/govkit/code-boundaries.test.mjs` in Task 2's Proof · evidence: `govkit/bin/lib/research.mjs:10-11`, `tests/govkit/code-boundaries.test.mjs:103-118`, Task 2.1–2.2 · touches: tasks
+- [open] Task 2 grows already-overgrown `govkit/bin/lib/hand.mjs` (1,451 lines, already over its 1,379-line limit in `tests/govkit/code-limits.txt`) with `handStandaloneResearch`, `standaloneOnly` filtering, and standalone `takeIn` commit logic without extracting the standalone seam or recording why growing a mixed module is accepted, violating Code Design Standard rules 4 and 6 · evidence: `tests/govkit/code-limits.txt:20`, `govkit/bin/lib/hand.mjs` (1,451 lines), Task 2.2 · touches: tasks
+- [open] Standalone return (`plan: null`) lacks full entry validation before permanent append-only commit and leaves `hand.mjs` `plan: null` assumptions unhandled: `resultProblem` (`hand-core.mjs:361-378`) does not run `validateEntry` (required sections, `outcome` enum, placeholders), `takeIn` calls `draftsOf` (`hand.mjs:769`) which throws on `plan: null`, and `timerName`, `wakePrompt`/`rewake` (`hand.mjs:104,108,1077`), `retryLine` (`hand.mjs:628`), and `status` (`hand.mjs:1275-1286`) interpolate `h.plan` as `null`; Task 1–2 also do not specify committed header values (`action`, `route`, `authority`, default `concerns`) or test `validateEntry` rejection and `status`/`rewake` on standalone hands · evidence: `govkit/bin/lib/hand-core.mjs:361-378`, `govkit/bin/lib/hand.mjs:104,108,628,632,769,1077,1275-1286`, Tasks 1–3 · touches: tasks
+- [open] `Parts affected` and `What changes where` omit `govkit/text-limits.txt` (in Task 4's `Write:`), and Task 4's Proof runs `node govkit/bin/text-limits.mjs` without `--check` (without `--check`, `text-limits.mjs:25` exits 0 even when limits are exceeded) · evidence: `govkit/bin/text-limits.mjs:25`, plan `Parts affected`, Task 4 `Write:` and `Proof:` · touches: tasks
+- [note] Plan text (`Decisions` and `Tests`) refers to `.govkit/hands/` (plural), whereas `govkit/bin/lib/paths.mjs:6` defines `HAND = '.govkit/hand'` (singular); Task 3 lists `new: tests/govkit/research-standalone.test.mjs` though Task 1 already creates it; and Task 3's `USAGE` update should keep the literal substring `govkit research <name> "<question>"` so `tests/govkit/research.test.mjs:175` continues to pass.
