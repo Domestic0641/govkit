@@ -395,3 +395,17 @@ Actions: none
 Proof: `node --test tests/govkit/delivery-results.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/loop-hand.test.mjs` — all pass
 Where: a worker
 Profile: strong-executor: exact line-level production wiring fixes and real runtime tests for delivery re-review findings 32.1–32.3
+
+### 15. Tighten `executionPolicy.proof` single-file `node --test` verification and implement the 3 remaining runtime tests (36.1–36.2)
+Realizes: Worker tasks run through a serial, code-owned execution loop; A correction goes only as far back as it must
+Write: `govkit/bin/lib/loop.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
+Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/loop-core.mjs`
+Verify: command
+Actions: none
+- 15.1 `govkit/bin/lib/loop.mjs`: at `:165-172`, replace whitespace splitting of `command` with strict single-command parsing: only populate `verifiedPaths`/`coveredPaths` when `command.trim()` has NO shell chaining/metacharacters (`&&`, `||`, `;`, `|`, `$(`, backticks, newlines, redirections), invokes `node --test` with ONLY optional `--...` flags and **exactly one** `.test.(c|m)?js` positional argument, and the passing runner output confirms `passedCount > 0` and zero skipped/failed/cancelled/todo tests; for any compound command (e.g. `&& echo foo.test.mjs`), inert argument, or multi-file run, return `[]` so unknown coverage conservatively pauses for planner review.
+- 15.2 `tests/govkit-slow/hand-rereview.test.mjs`: rewrite `:637-652` to actually invoke `buildPacket`/`hand` on an in-context `Where: here` remediation task and assert `planner-only` refusal (`hand-core.mjs:158-159,270`) rather than asserting `pkt3.numbers` equals `[3]`.
+- 15.3 `tests/govkit-slow/action-corrections.test.mjs`: rewrite `:1052-1072` to directly exercise `appendOnlyDiff` and `checkReviewedPlan(..., {forDeliveryCorrected: true})` / `delivery corrected` rejecting mutations to `# Intent`, protected `plan.meaning`, and `## Execution exceptions` even when `## Tasks` is append-only (not just `verifyApprovalHashes`).
+- 15.4 `tests/govkit-slow/loop-hand.test.mjs`: rewrite `:714-746` to directly invoke production `settleThroughHand` (asserting `loopOutside` is forwarded), production `executionPolicy.file` (asserting the 4th `{acceptedExtraFiles}` argument reaches `fileLoopEvidence` and `authorizedPaths`), and production `executionPolicy.proof` (asserting a single plain `node --test <file>` populates `verifiedPaths`, while `&& echo foo.test.mjs`, multi-file runs, and skipped tests return `[]`), without mocking `policy` or `host`.
+Proof: `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit/code-boundaries.test.mjs` — all pass
+Where: a worker
+Profile: strong-executor: 4 focused edits for single-file proof parsing and the 3 remaining real runtime test blocks
