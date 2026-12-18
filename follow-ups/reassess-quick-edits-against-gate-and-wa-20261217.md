@@ -30,5 +30,5 @@ none
 - seen-in: automatic-in-place
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: done
+- note: done: approve ALL (reassessed and superseded items dropped)
