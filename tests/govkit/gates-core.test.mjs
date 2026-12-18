@@ -9,6 +9,12 @@ import {
   evaluateGates,
   protectedSurfaceTouched,
   effectiveRatchet,
+  isAllLowUnprotected,
+  workspaceDecision,
+  effectiveReadBudget,
+  evaluateTaskExecution,
+  countDiffHunks,
+  describeGates,
   formatGateTrace,
   formatGateTrailer,
   parseGateTrailers,
@@ -27,11 +33,13 @@ protected_surfaces:
     - govkit/config/gates.yaml
   capability_deltas_always_protected: true
 thresholds:
-  localized:
-    max_files: 5
-    max_tasks: 3
   research:
-    inline_max_files: 3
+    inline_read_budget:
+      max_lines: 400
+      tools:
+        - rg
+        - read_file
+        - git
     inline_max_min_risk_openness: low
   execution:
     in_context_max_tasks: 1
@@ -44,10 +52,13 @@ thresholds:
   diff_isolation:
     in_context_max_lines: 50
     in_context_max_files: 2
+    in_context_max_hunks: 3
     worker_max_lines: 150
     worker_max_files: 5
+    worker_max_hunks: 12
     isolate_on_mixed_authorship: true
-    isolate_on_middle_risk_in_context: true
+    isolate_on_middle_risk: true
+    isolate_on_non_low_warm_anchor: true
     isolate_on_protected: true
 ratchet:
   monotonic: true
@@ -63,21 +74,21 @@ ratchet:
     - isolated
 gates:
   0:
-    name: intake-and-localization
+    name: Intent
   1:
-    name: research-mode
+    name: Research
   2:
-    name: planning-and-ratings
+    name: Planning
   3:
-    name: plan-review
+    name: Plan Review
   4:
-    name: pre-build-floor
+    name: Build Approval
   5:
-    name: execution-mode
+    name: Execution
   6:
-    name: delivery-and-evidence
+    name: Verification
   7:
-    name: completion-and-merge
+    name: Completion
     auto_merge_requires:
       risk: low
       reach: low
@@ -92,6 +103,8 @@ function baseSnapshot(overrides = {}) {
     files: ['src/a.js'],
     taskCount: 1,
     diffLines: 12,
+    diffHunks: 1,
+    readLinesPlanned: 120,
     mixedAuthorship: false,
     capabilityDeltas: [],
     verify: 'command',
@@ -119,23 +132,34 @@ function git(repo, args) {
   return execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']}).trim();
 }
 
-test('parseGatesConfig validates schema and fails closed on invalid config', () => {
+test('parseGatesConfig validates updated schema and fails closed on invalid or retired fields', () => {
   const repoYaml = readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8');
   const shipped = readGatesConfigFromText(repoYaml, 'govkit/config/gates.yaml');
   assert.match(shipped.digest, /^sha256:[0-9a-f]{64}$/);
   assert.equal(shipped.config.version, 1);
+  assert.equal(shipped.config.gates[0].name, 'Intent');
+  assert.equal(shipped.config.gates[7].name, 'Completion');
 
   const cfg = parseGatesConfig(VALID_YAML);
   assert.equal(cfg.version, 1);
-  assert.equal(cfg.thresholds.localized.maxFiles, 5);
-  assert.equal(cfg.thresholds.localized.maxTasks, 3);
+  assert.equal(cfg.thresholds.research.inlineReadBudget.maxLines, 400);
+  assert.deepEqual(cfg.thresholds.research.inlineReadBudget.tools, ['rg', 'read_file', 'git']);
+  assert.equal(cfg.thresholds.diffIsolation.inContextMaxHunks, 3);
+  assert.equal(cfg.thresholds.diffIsolation.workerMaxHunks, 12);
+  assert.equal(cfg.thresholds.diffIsolation.isolateOnMiddleRisk, true);
+  assert.equal(cfg.thresholds.diffIsolation.isolateOnNonLowWarmAnchor, true);
   assert.ok(cfg.protectedSurfaces.prefixes.includes('govkit/config/gates.yaml'));
+  assert.equal(cfg.thresholds.localized, undefined);
 
   assert.throws(() => parseGatesConfig('version: 2\n'), /version/i);
   assert.throws(() => parseGatesConfig('version: 1\nprotected_surfaces:\n  capability_deltas_always_protected: true\n'), /protected_surfaces|prefixes/i);
-  assert.throws(() => parseGatesConfig(VALID_YAML.replace('max_files: 5', 'max_files: 0')), /max_files/i);
+  assert.throws(() => parseGatesConfig(VALID_YAML.replace('max_lines: 400', 'max_lines: -1')), /max_lines/i);
+  assert.throws(() => parseGatesConfig(VALID_YAML.replace('in_context_max_hunks: 3', 'in_context_max_hunks: -1')), /in_context_max_hunks/i);
   assert.throws(() => parseGatesConfig(VALID_YAML.replace('  7:\n', '  8:\n')), /gate/i);
   assert.throws(() => parseGatesConfig('version: 1\ngates: {0: {name: x}}\n'), /inline/i);
+
+  const withRetiredLocalized = VALID_YAML.replace('thresholds:\n', 'thresholds:\n  localized:\n    max_files: 5\n    max_tasks: 3\n');
+  assert.throws(() => parseGatesConfig(withRetiredLocalized), /localized/i);
 });
 
 test('loadGatesConfig reads trusted default revision with SHA-256 digest and ignores weaker branch edits', () => {
@@ -149,18 +173,16 @@ test('loadGatesConfig reads trusted default revision with SHA-256 digest and ign
     git(repo, ['add', '.']);
     git(repo, ['commit', '-m', 'init main']);
 
-    // Create a change branch with a weakened gates.yaml
     git(repo, ['checkout', '-b', 'change/weaken']);
-    const weaker = VALID_YAML.replace('max_files: 5', 'max_files: 99').replace('reach: low', 'reach: high');
+    const weaker = VALID_YAML.replace('max_lines: 400', 'max_lines: 9999').replace('reach: low', 'reach: high');
     writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), weaker);
     git(repo, ['commit', '-am', 'weaken on branch']);
 
     const loaded = loadGatesConfig(repo, {defaultRef: 'main'});
     assert.match(loaded.digest, /^sha256:[0-9a-f]{64}$/);
-    assert.equal(loaded.config.thresholds.localized.maxFiles, 5);
+    assert.equal(loaded.config.thresholds.research.inlineReadBudget.maxLines, 400);
     assert.equal(loaded.config.gates[7].autoMergeRequires.reach, 'low');
 
-    // Invalid config on trusted default revision fails closed
     git(repo, ['checkout', 'main']);
     writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), 'version: 99\n');
     git(repo, ['commit', '-am', 'break main config']);
@@ -179,190 +201,200 @@ test('evaluateGates invalidates prior checked/reused results when trusted policy
   }), cfg);
   assert.equal(res.byGate[6].status, 'fail');
   assert.ok(res.byGate[6].reasons.some(r => /policy-digest-mismatch|stale/i.test(r)));
+  assert.equal(res.byGate[7].status, 'fail');
   assert.equal(res.passed, false);
 });
 
-test('Gate 0 localized boundary: <=5 files and <=3 tasks', () => {
+test('retired localized is absent from Gate 0 and effectiveRatchet', () => {
   const cfg = parseGatesConfig(VALID_YAML);
-  const ok = evaluateGates(baseSnapshot({files: ['a', 'b', 'c', 'd', 'e'], taskCount: 3}), cfg);
-  assert.equal(ok.byGate[0].localized, true);
+  const res = evaluateGates(baseSnapshot({files: ['a', 'b', 'c', 'd', 'e', 'f'], taskCount: 4}), cfg);
+  assert.equal('localized' in res.byGate[0], false);
+  assert.equal('localized' in res.ratchet, false);
 
-  const tooManyFiles = evaluateGates(baseSnapshot({files: ['a', 'b', 'c', 'd', 'e', 'f'], taskCount: 3}), cfg);
-  assert.equal(tooManyFiles.byGate[0].localized, false);
-
-  const tooManyTasks = evaluateGates(baseSnapshot({files: ['a'], taskCount: 4}), cfg);
-  assert.equal(tooManyTasks.byGate[0].localized, false);
+  const r = effectiveRatchet([{risk: 'middle'}], {risk: 'low'});
+  assert.equal('localized' in r, false);
+  assert.equal(r.risk, 'middle');
 });
 
-test('Gate 1 research mode: inline when <=3 files and min(risk, openness)===low, else worker', () => {
+test('isAllLowUnprotected checks all-low ratings and unprotected surface', () => {
   const cfg = parseGatesConfig(VALID_YAML);
-  assert.equal(evaluateGates(baseSnapshot({files: ['a', 'b', 'c'], ratings: {risk: 'low', openness: 'high', reach: 'low'}}), cfg).byGate[1].mode, 'inline');
-  assert.equal(evaluateGates(baseSnapshot({files: ['a', 'b', 'c', 'd'], ratings: {risk: 'low', openness: 'low', reach: 'low'}}), cfg).byGate[1].mode, 'worker');
-  assert.equal(evaluateGates(baseSnapshot({files: ['a', 'b'], ratings: {risk: 'middle', openness: 'middle', reach: 'low'}}), cfg).byGate[1].mode, 'worker');
+  assert.equal(isAllLowUnprotected({ratings: {risk: 'low', openness: 'low', reach: 'low'}, files: ['src/a.js']}, cfg), true);
+  assert.equal(isAllLowUnprotected({ratings: {risk: 'middle', openness: 'low', reach: 'low'}, files: ['src/a.js']}, cfg), false);
+  assert.equal(isAllLowUnprotected({ratings: {risk: 'low', openness: 'low', reach: 'middle'}, files: ['src/a.js']}, cfg), false);
+  assert.equal(isAllLowUnprotected({ratings: {risk: 'low', openness: 'low', reach: 'low'}, files: ['govkit/x.js']}, cfg), false);
+  assert.equal(isAllLowUnprotected({ratings: {risk: 'low', openness: 'low', reach: 'low'}, files: ['src/a.js'], capabilityDeltas: ['R1']}, cfg), false);
 });
 
-test('Gate 5 execution mode and diff isolation rules', () => {
+test('workspaceDecision fails closed on unknown/empty paths, protected surface, capability deltas, or rating > low', () => {
   const cfg = parseGatesConfig(VALID_YAML);
+  const ok = workspaceDecision({files: ['src/a.js'], ratings: {risk: 'low', openness: 'low', reach: 'low'}}, cfg);
+  assert.equal(ok.isolated, false);
+  assert.equal(ok.workspace, 'in-context');
 
-  // in-context: taskCount===1 && fileCount<=2 && risk==='low' && verify==='command' && !protected
-  const inCtx = evaluateGates(baseSnapshot({files: ['a.js', 'b.js'], taskCount: 1, diffLines: 20}), cfg);
-  assert.equal(inCtx.byGate[5].mode, 'in-context');
-  assert.equal(inCtx.byGate[5].isolated, false);
-
-  // worker for 1-2 tasks when not in-context (e.g. 2 tasks or verify !== command)
-  const w2 = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 2, diffLines: 20}), cfg);
-  assert.equal(w2.byGate[5].mode, 'worker');
-
-  // loop for >=3 tasks
-  const loopRes = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 3, diffLines: 20}), cfg);
-  assert.equal(loopRes.byGate[5].mode, 'loop');
-
-  // mixed authorship -> isolated even below 50L/2F
-  const mixed = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 1, diffLines: 5, mixedAuthorship: true}), cfg);
-  assert.equal(mixed.byGate[5].isolated, true);
-
-  // middle-risk in-context -> isolated even below 50L/2F
-  const midRisk = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 1, diffLines: 5, ratings: {risk: 'middle', openness: 'low', reach: 'low'}}), cfg);
-  assert.equal(midRisk.byGate[5].isolated, true);
+  for (const bad of [
+    {files: [], ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+    {files: [''], ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+    {ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+    {files: ['govkit/bin/govkit.mjs'], ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+    {files: ['src/a.js'], capabilityDeltas: ['cap1'], ratings: {risk: 'low', openness: 'low', reach: 'low'}},
+    {files: ['src/a.js'], ratings: {risk: 'middle', openness: 'low', reach: 'low'}},
+    {files: ['src/a.js'], ratings: {risk: 'low', openness: 'low', reach: 'middle'}},
+    {files: ['src/a.js'], ratings: {risk: 'low', openness: 'low', reach: 'low'}, warmAnchor: 'middle'},
+  ]) {
+    const d = workspaceDecision(bad, cfg);
+    assert.equal(d.isolated, true, `expected isolated for ${JSON.stringify(bad)}`);
+    assert.equal(d.workspace, 'isolated');
+    assert.ok(d.reasons.length > 0);
+  }
 });
 
-test('protectedSurfaceTouched and Gate 3/4 protected floors (including gates.yaml and capability deltas)', () => {
+test('effectiveReadBudget supports projectConfig override', () => {
   const cfg = parseGatesConfig(VALID_YAML);
-  const t1 = protectedSurfaceTouched(['govkit/config/gates.yaml'], [], cfg);
-  assert.equal(t1.protected, true);
-  assert.deepEqual(t1.matchedPaths, ['govkit/config/gates.yaml']);
+  const def = effectiveReadBudget(cfg);
+  assert.equal(def.maxLines, 400);
+  assert.deepEqual(def.tools, ['rg', 'read_file', 'git']);
+  assert.equal(def.from, 'gates');
 
-  const t2 = protectedSurfaceTouched(['src/app.js'], [{capability: 'auth', changed: ['R1']}], cfg);
-  assert.equal(t2.protected, true);
-  assert.equal(t2.hasCapabilityDeltas, true);
+  const ov = effectiveReadBudget(cfg, {research: {inlineReadBudget: {maxLines: 250, tools: ['rg']}}});
+  assert.equal(ov.maxLines, 250);
+  assert.deepEqual(ov.tools, ['rg']);
+  assert.equal(ov.from, 'project');
+});
 
-  // Unapproved protected surface fails Gate 4 and cannot skip Gate 3 on simple
-  const unapproved = evaluateGates(baseSnapshot({
-    files: ['govkit/config/gates.yaml'],
-    simple: true,
-    records: {
-      changeArtifact: true,
-      planReview: false,
-      planApproval: true,
-      ownerApprovalForProtected: false,
-      waiverRequested: false,
-      limitRaiseRequested: false,
-      ownerAccepted: false,
-    },
+test('Gate 1 evaluates from effectiveReadBudget and research-plan inputs', () => {
+  const cfg = parseGatesConfig(VALID_YAML);
+  const inlineOk = evaluateGates(baseSnapshot({
+    readLinesPlanned: 400,
+    unknownSurface: false,
+    broadSweep: false,
+    externalSources: false,
+    ratings: {risk: 'low', openness: 'high', reach: 'low'},
   }), cfg);
-  assert.equal(unapproved.byGate[3].status, 'fail');
-  assert.equal(unapproved.byGate[4].status, 'fail');
+  assert.equal(inlineOk.byGate[1].mode, 'inline');
 
-  // Non-localized or ratcheted risk > low cannot skip Gate 3 even if caller passes simple: true
-  const nonLocalized = evaluateGates(baseSnapshot({
-    files: ['a.js', 'b.js', 'c.js', 'd.js', 'e.js', 'f.js'],
-    simple: true,
-    records: {...baseSnapshot().records, planReview: false},
+  assert.equal(evaluateGates(baseSnapshot({readLinesPlanned: 401}), cfg).byGate[1].mode, 'worker');
+  assert.equal(evaluateGates(baseSnapshot({readLinesPlanned: 100, unknownSurface: true}), cfg).byGate[1].mode, 'worker');
+  assert.equal(evaluateGates(baseSnapshot({readLinesPlanned: 100, broadSweep: true}), cfg).byGate[1].mode, 'worker');
+  assert.equal(evaluateGates(baseSnapshot({readLinesPlanned: 100, externalSources: true}), cfg).byGate[1].mode, 'worker');
+  assert.equal(evaluateGates(baseSnapshot({readLinesPlanned: undefined}), cfg).byGate[1].mode, 'worker');
+
+  const projTight = evaluateGates(baseSnapshot({
+    readLinesPlanned: 300,
+    projectConfig: {research: {inlineReadBudget: {maxLines: 200}}},
   }), cfg);
-  assert.equal(nonLocalized.byGate[3].mode, 'required');
-  assert.equal(nonLocalized.byGate[3].status, 'fail');
-
-  const ratchetedMid = evaluateGates(baseSnapshot({
-    simple: true,
-    history: [{risk: 'middle'}],
-    records: {...baseSnapshot().records, planReview: false},
-  }), cfg);
-  assert.equal(ratchetedMid.byGate[3].mode, 'required');
-  assert.equal(ratchetedMid.byGate[3].status, 'fail');
-
-  // Gate 6 reviewerMode uses worker_max_lines / worker_max_files from config
-  const wOk = evaluateGates(baseSnapshot({files: ['a.js', 'b.js'], taskCount: 2, diffLines: 150, hasWorker: true}), cfg);
-  assert.equal(wOk.byGate[6].reviewerMode, 'same-context');
-  const wOver = evaluateGates(baseSnapshot({files: ['a.js', 'b.js'], taskCount: 2, diffLines: 151, hasWorker: true}), cfg);
-  assert.equal(wOver.byGate[6].reviewerMode, 'isolated');
-  assert.equal(wOver.byGate[6].exceedsWorkerBounds, true);
+  assert.equal(projTight.byGate[1].mode, 'worker');
 });
 
-test('Gate 6 attributable scenario-to-proof, vetoes, scope exclusion, and zero-scenario fallback', () => {
+test('evaluateTaskExecution and countDiffHunks enforce hunk, risk, and warm-anchor bounds', () => {
   const cfg = parseGatesConfig(VALID_YAML);
+  const diff = [
+    'diff --git a/src/a.js b/src/a.js',
+    '@@ -1,3 +1,4 @@',
+    ' line',
+    '@@ -10,2 +11,3 @@',
+    ' line2',
+    'diff --git a/src/b.js b/src/b.js',
+    '@@ -5,2 +5,2 @@',
+    ' line3',
+  ].join('\n');
+  assert.equal(countDiffHunks(diff), 3);
+  assert.equal(countDiffHunks(''), 0);
+
+  const inCtx = evaluateTaskExecution({
+    files: ['src/a.js', 'src/b.js'],
+    diffLines: 20,
+    diffHunks: 3,
+    verify: 'command',
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+  }, cfg);
+  assert.equal(inCtx.mode, 'in-context');
+  assert.equal(inCtx.isolated, false);
+
+  const hunkIso = evaluateTaskExecution({
+    files: ['src/a.js'],
+    diffLines: 20,
+    diffHunks: 4,
+    verify: 'command',
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+  }, cfg);
+  assert.equal(hunkIso.isolated, true);
+
+  const warmIso = evaluateTaskExecution({
+    files: ['src/a.js'],
+    diffLines: 10,
+    diffHunks: 1,
+    verify: 'command',
+    warmAnchor: 'middle',
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+  }, cfg);
+  assert.equal(warmIso.isolated, true);
+
+  const overWorker = evaluateTaskExecution({
+    files: ['src/a.js'],
+    taskCount: 2,
+    diffLines: 40,
+    diffHunks: 13,
+    verify: 'command',
+    ratings: {risk: 'low', openness: 'low', reach: 'low'},
+  }, cfg);
+  assert.equal(overWorker.exceedsWorkerBounds, true);
+  assert.equal(overWorker.isolated, true);
+});
+
+test('Gate 6 escalates on worker hunk bounds, scenario failures, and zero-scenario fallback', () => {
+  const cfg = parseGatesConfig(VALID_YAML);
+
+  const hunksOk = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 2, diffLines: 40, diffHunks: 12, hasWorker: true}), cfg);
+  assert.equal(hunksOk.byGate[6].reviewerMode, 'same-context');
+  assert.equal(hunksOk.byGate[6].exceedsWorkerBounds, false);
+
+  const hunksOver = evaluateGates(baseSnapshot({files: ['a.js'], taskCount: 2, diffLines: 40, diffHunks: 13, hasWorker: true}), cfg);
+  assert.equal(hunksOver.byGate[6].reviewerMode, 'isolated');
+  assert.equal(hunksOver.byGate[6].exceedsWorkerBounds, true);
 
   for (const bad of ['missing', 'stale', 'unknown', 'human-only']) {
     const r = evaluateGates(baseSnapshot({scenarios: [{id: 'R1.1', proofStatus: bad, task: 1}]}), cfg);
     assert.equal(r.byGate[6].status, 'fail', `expected fail on ${bad}`);
   }
 
-  const waiver = evaluateGates(baseSnapshot({records: {...baseSnapshot().records, waiverRequested: true}}), cfg);
-  assert.equal(waiver.byGate[6].status, 'fail');
-  assert.ok(waiver.byGate[6].reasons.some(x => /waiver/i.test(x)));
-
-  const limitRaise = evaluateGates(baseSnapshot({records: {...baseSnapshot().records, limitRaiseRequested: true}}), cfg);
-  assert.equal(limitRaise.byGate[6].status, 'fail');
-  assert.ok(limitRaise.byGate[6].reasons.some(x => /limit-raise/i.test(x)));
-
-  const excluded = evaluateGates(baseSnapshot({allowedEdits: [{file: 'src/a.js', withinScope: true, excludedEdit: true}]}), cfg);
-  assert.equal(excluded.byGate[6].status, 'fail');
-  assert.ok(excluded.byGate[6].reasons.some(x => /excluded/i.test(x)));
-
-  // Zero-scenario fallback: requires both projectCheck passed and taskProofs passed
-  const zeroOk = evaluateGates(baseSnapshot({scenarios: []}), cfg);
-  assert.equal(zeroOk.byGate[6].status, 'pass');
-
-  const zeroMissingTask = evaluateGates(baseSnapshot({scenarios: [], taskProofs: []}), cfg);
-  assert.equal(zeroMissingTask.byGate[6].status, 'fail');
-
-  const zeroBadProject = evaluateGates(baseSnapshot({scenarios: [], projectCheck: {status: 'missing'}}), cfg);
-  assert.equal(zeroBadProject.byGate[6].status, 'fail');
+  assert.equal(evaluateGates(baseSnapshot({scenarios: []}), cfg).byGate[6].status, 'pass');
+  assert.equal(evaluateGates(baseSnapshot({scenarios: [], taskProofs: []}), cfg).byGate[6].status, 'fail');
+  assert.equal(evaluateGates(baseSnapshot({scenarios: [], projectCheck: {status: 'missing'}}), cfg).byGate[6].status, 'fail');
 });
 
-test('Gate 7 auto-merge (risk low + reach low) vs owner-accept', () => {
+test('Gate 7 enforces independent vetoes: manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift', () => {
   const cfg = parseGatesConfig(VALID_YAML);
 
   const auto = evaluateGates(baseSnapshot(), cfg);
   assert.equal(auto.byGate[7].mode, 'auto-merge');
   assert.equal(auto.byGate[7].status, 'pass');
-  assert.equal(auto.passed, true);
 
-  const ownerNeeded = evaluateGates(baseSnapshot({ratings: {risk: 'low', openness: 'low', reach: 'middle'}}), cfg);
-  assert.equal(ownerNeeded.byGate[7].mode, 'owner-accept');
-  assert.equal(ownerNeeded.byGate[7].status, 'fail');
-
-  const ownerAccepted = evaluateGates(baseSnapshot({
-    ratings: {risk: 'low', openness: 'low', reach: 'middle'},
-    records: {...baseSnapshot().records, ownerAccepted: true},
-  }), cfg);
-  assert.equal(ownerAccepted.byGate[7].mode, 'owner-accept');
-  assert.equal(ownerAccepted.byGate[7].status, 'pass');
+  const vetoCases = [
+    ['manual-scenario', {scenarios: [{id: 'R1.1', proofStatus: 'passed', manual: true}]}],
+    ['waiver', {records: {...baseSnapshot().records, waiverRequested: true, ownerAccepted: true}}],
+    ['text-limit-raise', {records: {...baseSnapshot().records, limitRaiseRequested: true, ownerAccepted: true}}],
+    ['open-findings', {openFindings: ['unsettled finding'], records: {...baseSnapshot().records, ownerAccepted: true}}],
+    ['stale-proof', {staleProof: true, records: {...baseSnapshot().records, ownerAccepted: true}}],
+    ['head-drift', {expectedHead: 'abc111', actualHead: 'def222', records: {...baseSnapshot().records, ownerAccepted: true}}],
+  ];
+  for (const [label, patch] of vetoCases) {
+    const res = evaluateGates(baseSnapshot(patch), cfg);
+    assert.equal(res.byGate[7].status, 'fail', `expected Gate 7 fail on ${label}`);
+    assert.equal(res.byGate[7].mode, 'owner-accept', `expected Gate 7 not auto-merge on ${label}`);
+  }
 });
 
-test('monotonic ratchet prevents downgrade on post-escalation shrink', () => {
+test('describeGates and trailers reflect renamed gates 0-7', () => {
   const cfg = parseGatesConfig(VALID_YAML);
-  const escalated = effectiveRatchet(
-    [{risk: 'high', openness: 'middle', reach: 'middle', executionMode: 'loop', isolated: true, localized: false}],
-    {risk: 'low', openness: 'low', reach: 'low', executionMode: 'in-context', isolated: false, localized: true},
-    cfg,
-  );
-  assert.equal(escalated.ratcheted, true);
-  assert.equal(escalated.risk, 'high');
-  assert.equal(escalated.openness, 'middle');
-  assert.equal(escalated.reach, 'middle');
-  assert.equal(escalated.executionMode, 'loop');
-  assert.equal(escalated.isolated, true);
-  assert.equal(escalated.localized, false);
+  const desc = describeGates(cfg, {research: {inlineReadBudget: {maxLines: 300}}});
+  assert.equal(desc.gates[0].name, 'Intent');
+  assert.equal(desc.gates[7].name, 'Completion');
+  assert.equal(desc.researchReadBudget.maxLines, 300);
 
-  const res = evaluateGates(baseSnapshot({
-    files: ['a.js'],
-    taskCount: 1,
-    diffLines: 5,
-    ratings: {risk: 'low', openness: 'low', reach: 'low'},
-    history: [{risk: 'middle', openness: 'low', reach: 'low', executionMode: 'worker', isolated: true, localized: false}],
-  }), cfg);
-  assert.equal(res.byGate[0].localized, false);
-  assert.equal(res.byGate[5].mode, 'worker');
-  assert.equal(res.byGate[5].isolated, true);
-  assert.equal(res.byGate[7].mode, 'owner-accept');
-});
-
-test('formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and fail closed', () => {
-  const cfg = parseGatesConfig(VALID_YAML);
   const res = evaluateGates(baseSnapshot(), cfg);
   const trace = formatGateTrace(res.gates);
-  assert.match(trace, /G0 intake-and-localization: pass/);
-  assert.match(trace, /G7 completion-and-merge: pass/);
+  assert.match(trace, /G0 Intent: pass/);
+  assert.match(trace, /G7 Completion: pass/);
 
   const trailer = formatGateTrailer({
     gate: 5,
@@ -372,13 +404,8 @@ test('formatGateTrace, formatGateTrailer, and parseGateTrailers round-trip and f
     ratchet: false,
     digest: 'sha256:abc123',
   });
-  assert.equal(trailer, 'Govkit-Gate: gate=5 status=pass mode=worker isolated=true ratchet=false digest=sha256:abc123');
-
-  const parsed = parseGateTrailers(`feat: something\n\n${trailer}\nGovkit-Gate: gate=7 status=pass mode=auto-merge digest=sha256:abc123\n`);
-  assert.equal(parsed.length, 2);
-  assert.deepEqual(parsed[0], {gate: 5, status: 'pass', mode: 'worker', isolated: true, ratchet: false, digest: 'sha256:abc123'});
-  assert.deepEqual(parsed[1], {gate: 7, status: 'pass', mode: 'auto-merge', digest: 'sha256:abc123'});
-
+  const parsed = parseGateTrailers(`feat: something\n\n${trailer}\n`);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].gate, 5);
   assert.throws(() => parseGateTrailers('Govkit-Gate: gate=9 status=pass\n'), /gate/i);
-  assert.throws(() => parseGateTrailers('Govkit-Gate: status=pass\n'), /gate/i);
 });

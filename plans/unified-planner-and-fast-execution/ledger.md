@@ -365,3 +365,43 @@ Passed. Every finding from entry 2 (2.1–2.13) is directly and completely addre
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 6e76c12c3
+summary: Updated gates.yaml policy schema, pure gates-core.mjs evaluator/helpers, and gates-core.test.mjs (12/12 passing).
+task: 1
+outcome: done
+worker: tasks-20261218032528 · gemini-4-hydrogen
+
+## Done
+- `govkit/config/gates.yaml`: renamed Gates 0–7 (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`), removed `thresholds.localized`, replaced `inline_max_files` with `inline_read_budget` (`max_lines: 400`, `tools: [rg, read_file, git]`), kept `thresholds.execution` (`loop_min_tasks: 3`, `in_context_verify: command`, `in_context_require_unprotected: true`), and added `in_context_max_hunks: 3`, `worker_max_hunks: 12`, `isolate_on_middle_risk: true`, and `isolate_on_non_low_warm_anchor: true` under `thresholds.diff_isolation` while keeping all `protected_surfaces.prefixes`.
+- `govkit/bin/lib/gates-core.mjs`: updated `parseGatesConfig` to validate the new schema fail-closed and reject retired `localized` / `inline_max_files`; removed `localized` from `effectiveRatchet` and Gate 0; exported `isAllLowUnprotected`, `workspaceDecision`, `effectiveReadBudget`, `evaluateTaskExecution`, `countDiffHunks`, and `describeGates`; updated Gate 1 to evaluate from `effectiveReadBudget` + `{ readLinesPlanned, unknownSurface, broadSweep, externalSources }`, Gate 6 to escalate on worker hunk bounds, and Gate 7 to enforce independent vetoes (manual scenarios, waivers, text-limit raises, open findings, stale proof, HEAD drift).
+- `govkit/bin/lib/gates-config.mjs`: verified `readGatesConfigFromText` and `loadGatesConfig` delegate schema validation to `parseGatesConfig` fail-closed (no changes needed).
+- `tests/govkit/gates-core.test.mjs`: verified red first (failed on missing `countDiffHunks` export), then added and passed 12 tests covering schema validation, policy digest invalidation, retired `localized`, `isAllLowUnprotected`, `workspaceDecision`, `effectiveReadBudget` override, Gate 1 research-plan inputs, `evaluateTaskExecution`, `countDiffHunks`, Gate 6 escalation, Gate 7 vetoes, and `describeGates`.
+
+## Proof observed
+- Command: node --test tests/govkit/gates-core.test.mjs
+- Expected: passes with 0 failures.
+- Observed: passed 12/12 tests (0 failures, 0 skipped) in 191.08ms.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
