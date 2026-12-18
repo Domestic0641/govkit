@@ -30,19 +30,19 @@ export const planAtRef = (repo, ref, name) => artifactAt(repo, ref, name)?.text 
 export function freshPlanDecision({repo = null, t = null, action = 'plan-review', es: esIn = null, yes = true, nowText: nowIn = null, rc = undefined, replaced: replacedIn = undefined, first: firstIn = undefined, revised: revisedIn = undefined} = {}) {
   let es = esIn;
   if (es === null && repo && t) { try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { es = []; } }
-  let replaced = replacedIn;
-  if (replaced === undefined) {
-    replaced = false;
-    const prior = (es ?? []).findLastIndex(e => hv(e, 'kind') === action);
-    if (prior >= 0 && repo && t) {
-      const base = hv(es[prior], 'base');
-      const was = base && commitOf(repo, base) !== null ? approvedOf(planAtRef(repo, base, t.name) ?? '') : null;
-      const nowText0 = nowIn !== null ? nowIn : planAtRef(repo, 'HEAD', t.name) ?? '';
-      const now = was === null ? null : approvedOf(nowText0);
-      if (was !== null && now !== null) { const d = lineDiff(was, now); replaced = d.changed * 2 > d.length; }
+  let replaced = replacedIn, meaningChanged = false;
+  const prior = (es ?? []).findLastIndex(e => hv(e, 'kind') === action);
+  const nowText = nowIn !== null ? nowIn : repo && t ? planAtRef(repo, 'HEAD', t.name) : null;
+  if (prior >= 0 && repo && t) {
+    const base = hv(es[prior], 'base');
+    const was = base && commitOf(repo, base) !== null ? approvedOf(planAtRef(repo, base, t.name) ?? '') : null;
+    const now = was === null || nowText === null ? null : approvedOf(nowText);
+    if (was !== null && now !== null) {
+      meaningChanged = was !== now;
+      if (replaced === undefined) { const d = lineDiff(was, now); replaced = d.changed * 2 > d.length; }
     }
   }
-  return freshPlanDecisionCore({action, es, yes, rc, replaced, first: firstIn, revised: revisedIn, sourced: Boolean(repo || t)});
+  return {...freshPlanDecisionCore({action, es, yes, rc, replaced: replaced ?? false, level: nowText === null ? undefined : planLevel(nowText), meaningChanged, first: firstIn, revised: revisedIn, sourced: Boolean(repo || t)}), meaningChanged};
 }
 
 // How a revised Meaning is checked after the owner's yes, said to the owner in plain words with the planner's reason and the word that changes it.
@@ -344,8 +344,9 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
   const cleanAuthority = hv(e, 'authority').replace(/\s*\[to:[^\]]*\]/gi, '').trim();
   if (cleanAuthority !== hv(e, 'authority')) raw = setHeader(raw, 'authority', cleanAuthority);
   raw = setHeader(raw, 'approved', byItem ? ITEM_YES : revised ? 'revised meaning' : 'meaning');
-  if (!revised) { const l = raw.split('\n'), end = l.indexOf(''); raw = [...l.slice(0, end).filter(x => !x.startsWith('re-check:')), ...l.slice(end)].join('\n'); }
-  else if (!/^(in context: \S.*|fresh reviewer(: \S.*)?)$/.test(rc)) throw refuse('draft-invalid', 'retry-safe', `${d.file}: a revised meaning needs its "re-check:" line: "in context: <which findings the revision answers>" (the default), or "fresh reviewer: <why: over half the meaning is replaced, or the revision goes beyond what the findings asked>". The owner is shown it and may change it with a word.`);
+  const firstRecheck = reviewed && /^in context: \S.*$/.test(rc ?? '') && freshPlanDecision({repo, t, nowText: text}).meaningChanged;
+  if (!revised && !firstRecheck) { const l = raw.split('\n'), end = l.indexOf(''); raw = [...l.slice(0, end).filter(x => !x.startsWith('re-check:')), ...l.slice(end)].join('\n'); }
+  if (revised && !/^(in context: \S.*|fresh reviewer(: \S.*)?)$/.test(rc)) throw refuse('draft-invalid', 'retry-safe', `${d.file}: a revised meaning needs its "re-check:" line: "in context: <which findings the revision answers>" (the default), or "fresh reviewer: <why: over half the meaning is replaced, or the revision goes beyond what the findings asked>". The owner is shown it and may change it with a word.`);
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   if (revised) {
     const decision = freshPlanDecision({repo, t, action: 'plan-review', es, yes: ratedPlan(text) || planLevel(text) !== 'check', nowText: text, rc});

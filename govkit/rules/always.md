@@ -47,6 +47,6 @@ A main session or a planner whose change was accepted owns new intake until the 
 
 One session owns a change: all-low unprotected work stays in the initial session; other work opens a workspace planner, and the handing session writes no more while it lives. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
 
-Research, tasks and reviews go to fresh workers only through the kit's commands as the active card directs (start `planning` first if none is open), never through a host's native subagent tool. They commit nothing and return to the session that handed them the work, which directs blocked workers.
+Use `govkit research "<question>"` for broad sweeps or multi-file audits even without a plan; tasks and reviews go through kit commands as the active card directs, never native subagents. They commit nothing and return to the session that handed them the work, which directs blocked workers.
 
-At a finish notice or timed wake, run `govkit next <name>` before anything else, using the notice's form if given, after finishing any running turn. Judge the proof and result from the filed entry, not the notice; leave a full reread to delivery review.
+At a finish notice or timed wake, run `govkit next [name]` before anything else, using the notice's form if given, after any running turn. Judge the proof and result from the filed entry, not the notice; leave a full reread to delivery review.

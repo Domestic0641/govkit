@@ -40,7 +40,7 @@ import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateGates, workspaceDecision, isAllLowUnprotected} from './gates-core.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems, effectiveItemRecords} from './record-cmd.mjs';
-import {heldLine} from './level.mjs';
+import {heldLine, branchRatchetFloor, appendPhaseOneSeedEntries} from './level.mjs';
 import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
 import {confirmRows} from './complete-core.mjs';
 import {hashSections} from './section-hash.mjs';
@@ -656,6 +656,8 @@ export function checkRatingsHeld(repo, t, tail) {
     const m = /^Govkit-Level: (.*?) · set by the owner: \S/.exec(l);
     if (m) for (const w of m[1].toLowerCase().split(/[\s,]+/)) owned.add(w);
   }
+  const seededFloor = branchRatchetFloor(repo, t, trackedRel);
+  if (then.present) for (const f of FACTORS) if (RATINGS.indexOf(seededFloor[f]) > RATINGS.indexOf(then[f].rating)) then[f] = {rating: seededFloor[f], reason: ''};
   const bad = [], badModels = [];
   for (const [where, text] of [['the plan', planAtRef(repo, 'HEAD', t.name)], ['the plan in the worktree', planText(repo, t.name)]]) {
     if (text === null || text === undefined) continue;
@@ -707,6 +709,7 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
   if (decision.fresh)
     throw refuse('needs-independent', 'stop', decision.why === 'replaced' ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
       : decision.why === 'first' ? (ratedPlan(headPlanText) ? `the plan has ratings, so its first review is by a fresh reviewer (level ${level}); run: govkit hand ${t.name} --unit ${action}.` : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`)
+        : decision.why === 'level' || decision.why === 'post-review-approval' ? `${decision.reason}; the review needs a fresh reviewer: run: govkit hand ${t.name} --unit ${action}.`
         : decision.why === 'beyond' ? `the revised Meaning's re-check line asks for a fresh reviewer (${decision.reason}); the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
           : `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`);
   return null;
@@ -1586,6 +1589,7 @@ function routeRun(ctx, opts) {
     let original = null; try { original = readFileSync(abs, 'utf8'); } catch { /* new */ }
     if (mine.length || (preYes && original === null)) {   // a plan reviewed first is committed with its ledger, which holds no approval
       let text = original ?? `# Plan ledger: ${t.name}\n`;
+      if (original === null) text = appendPhaseOneSeedEntries(ctx, t, text, started);
       for (const x of mine) text = appendEntry(text, x.raw);
       mkdirSync(join(abs, '..'), {recursive: true});
       writeFileSync(abs, text);
@@ -1791,7 +1795,10 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
     throw refuse('plan-moved', 'stop', 'The drafted item revisions were not reviewed as they now stand; route the plan for review again.', NOTHING_COMMITTED);
   if (revisionFiles.length) checkPlanWritten(ctx, {t, started, intent, text, entries: []});
   const delivered = allTasksDelivered(repo, t.name, plan), holdWhen = delivered ? 'before moving forward' : 'before anything is built';
-  const reviewedText = reviewedShown(plan, reviewOf(repo, t), {sizes: kitProofOf(repo, plan)?.sizes, delivered, slots: resolveProfiles({kitRoot, repo, env})});
+  let recheck = '';
+  try { recheck = hv(parseLedger(readFileSync(join(dir, 'plan-ledger.approval.md'), 'utf8')).entries[0], 're-check') ?? ''; } catch { /* no approval draft */ }
+  if (!/^in context: \S.*$/.test(recheck) || !freshPlanDecision({repo, t, nowText: text}).meaningChanged) recheck = '';
+  const reviewedText = reviewedShown(plan, reviewOf(repo, t), {sizes: kitProofOf(repo, plan)?.sizes, delivered, slots: resolveProfiles({kitRoot, repo, env}), recheck});
   const shown = intent.items.length ? [...intentParts(intentSpecWithBaseline(repo, intent)).blocks, reviewedText].join('\n\n') : reviewedText;
   const isChange = isChangeFormat(text);
   const sections = isChange ? checkedSectionsFor(hashSections(text), ['intent', 'plan.meaning', 'plan.exceptions']) : null;
@@ -1819,6 +1826,7 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
   routeCheckGate({action: 'planning', name, t, stopped: true, byItem: false, sections, drafts: prints, was});
   let raw = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: name, date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')});
   raw = setHeader(raw, 'authority', owner);
+  if (recheck) raw = setHeader(raw, 're-check', recheck);
   raw = fillApproval(ctx, raw, {t, d: {file: '(written by the command)'}, text, intent: null, started, reviewed: {shown, at: shortOf(repo, head)}});
   raw = setHeader(setHeader(raw, 'checked', was.at), 'recorded', new Date().toISOString());
   raw = withoutInstructions(raw);

@@ -27,7 +27,7 @@ import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
-import {heldLine} from './level-core.mjs';
+import {heldLine, oneLine} from './level-core.mjs';
 import {fileStore, loopHostState, stopLoopHost} from './loop-host.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha1, targetOf, checkout, draftDir, readStart, updateStart, stageOf, ensureExcluded} from './target.mjs';
@@ -36,6 +36,7 @@ import {ITEM_YES} from './action-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, unchangedReasons, planUnapproved, onlyItemYes, freshPlanDecision, planFormatOf, holdsOfDraft} from './plan-state.mjs';
 import {makePlace, bindContinuation, releaseContinuation, ensurePlaceToken} from './place-state.mjs';
 import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, parseExtraFiles, closeDecision, plannerBrief, taskBlockOf, validateExceptionLaunch} from './hand-core.mjs';
+import {takeInStandalone} from './hand-standalone.mjs';
 export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, loopIdentity, LOOP_MAX, loopPacket, parseExtraFiles, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -101,11 +102,13 @@ export const draftsLockPath = dir => join(dir, '.start.drafts.lock');
 // The name of the one timer of a hand-over, as the app shows it: the check, the kind of work, the change.
 // A research worker's timer says which questions it holds, so that two are told apart.
 export const kindOfWork = h => h.unit === 'research' && h.numbers?.length ? `${h.unit} ${h.numbers.join(',')}` : h.unit;
-export const timerName = h => `check · ${kindOfWork(h)} · ${h.plan}`;
+export const timerName = h => `check · ${kindOfWork(h)} · ${h.plan ?? 'standalone'}`;
 // What a hand-over records of its timer.
 export const timerRecord = r => ({ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone, expires: r.expires.toISOString()});
 // The message a timed wake-up gives the handing session.
-const wakePrompt = (id, plan) => `The worker ${id} for ${plan} has not come back by twice its expected time. Run govkit next ${plan} --timed and do what it says.`;
+const wakePrompt = (id, plan) => plan == null
+  ? `The worker ${id} for standalone research has not come back by twice its expected time. Run govkit next --timed and do what it says.`
+  : `The worker ${id} for ${plan} has not come back by twice its expected time. Run govkit next ${plan} --timed and do what it says.`;
 const MINUTE = 60_000;
 // When the wake-ups of a hand-over fall, as milliseconds. A record made before the times were kept has its first time and the ten-minute step.
 export const wakeTimesOf = h => { const w = h?.wakeups; if (!w?.ids?.length) return []; if (Array.isArray(w.times) && w.times.length) return w.times.map(x => Date.parse(x)); const f = Date.parse(w.first); return Number.isFinite(f) ? w.ids.map((_, k) => f + k * 10 * MINUTE) : []; };
@@ -195,7 +198,7 @@ function entryCommit(repo, name, number) {
 }
 // A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
 // Meaning changed since then, the Meaning's diff is added, and when over half of it changed it is a first review again.
-function reviewInputs(repo, t, unit, doc, started, ctx) {
+function reviewInputs(repo, t, unit, doc, started, ctx, forcedFresh = false) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
@@ -208,7 +211,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null;
   const planReviewDecision = unit === 'plan-review' ? freshPlanDecision({repo, t, action: 'plan-review', es: ledger, yes: Boolean(parsePlan(text).ratings?.present) || planLevel(text) !== 'check', nowText: text}) : null;
   const replaced = unit === 'plan-review' ? planReviewDecision.replaced : meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
-  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = artifact?.path ?? artifactPathFor(t.name, {isChange: false});
+  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh || forcedFresh : replaced), rel = artifact?.path ?? artifactPathFor(t.name, {isChange: false});
   // A plan reviewed before the owner's yes (its ledger holds no approval of it): the packet says so, and reads nothing as approved.
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t), itemOnly = unapproved && onlyItemYes(repo, t);
   const notApproved = {heading: 'Approval', body: itemOnly
@@ -280,9 +283,11 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   if (!known) return {numbers: null, inputs, dc};
   const at = short(from);
   if (replaced) return {numbers: null, inputs, dc, intro: `This is a first review again: more than half of the Meaning changed since the earlier review, which read everything at ${at}. Review everything.`};
-  if (unit === 'plan-review' && planReviewDecision.fresh) {
+  if (unit === 'plan-review' && (planReviewDecision.fresh || forcedFresh)) {
     const intro = planReviewDecision.why === 'beyond'
       ? `A fresh reviewer reviews this plan whole, because the revision goes beyond the earlier findings: ${planReviewDecision.reason}. Review everything.`
+      : planReviewDecision.why === 'level' || planReviewDecision.why === 'post-review-approval' ? `A fresh reviewer reviews this plan whole: ${planReviewDecision.reason}. Review everything.`
+      : forcedFresh ? `The owner requested a fresh review. Review everything.`
       : `This is the first independent review of this plan at its current level. A fresh reviewer reviews it whole. Review everything.`;
     return {numbers: null, inputs, dc, intro};
   }
@@ -341,7 +346,7 @@ function approvalCoversLaunch(repo, t, unit, numbers, role) {
   return true;
 }
 
-function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, owner, brief, wait = false, minutes, loop, autoStart = null}) {
+function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, owner, freshReview, brief, wait = false, minutes, loop, autoStart = null}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   if (unit === 'planning') refuseUncertainPlanner(ctx, name);
@@ -376,6 +381,11 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     const can = Object.keys(UNITS).filter(u => UNITS[u].includes(action));
     throw refuse('wrong-unit', 'retry-safe', `${action} cannot hand ${unit}; it can hand ${can.length ? can.join(', ') : 'no unit'}.`, NOTHING_WRITTEN);
   }
+  if (freshReview !== undefined) {
+    if (unit !== 'plan-review') throw refuse('no-fresh-review-here', 'retry-safe', '--fresh-review goes with --unit plan-review.', NOTHING_WRITTEN);
+    oneLine(freshReview, '--fresh-review');
+  }
+  if (unit === 'plan-review' && freshReview === undefined && !freshPlanDecision({repo, t, action: 'plan-review'}).fresh) throw refuse('review-in-context', 'retry-safe', 'a fresh plan reviewer is not due; re-review in context instead, or pass --fresh-review with the owner’s words requesting a fresh review.', NOTHING_WRITTEN);
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no worker can be started.', NOTHING_WRITTEN);
   if (unit === 'planning') return handPlanningOn(ctx, {t, action, brief, provider, model, thinking});
   if (minutes !== undefined && !(Number(minutes) > 0)) throw refuse('bad-minutes', 'retry-safe', `--minutes takes a number of minutes above zero, not "${minutes}".`, NOTHING_WRITTEN);
@@ -411,7 +421,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     started = {...started, deliverCheck: admitted.dc};
   }
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped, ctx) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks), ctx)) : reviewInputs(repo, t, unit, doc, started, ctx);
+    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped, ctx) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks), ctx)) : reviewInputs(repo, t, unit, doc, started, ctx, freshReview !== undefined);
   // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
   // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
   if (got.assignment) {
@@ -625,7 +635,9 @@ function costText(cost, fromLog) {
 // The part files of a split packet are only for the worker to read; they go when the hand is taken or has failed.
 const dropParts = folder => { try { for (const f of readdirSync(folder)) if (/^packet\.\d+\.md$/.test(f)) rmSync(join(folder, f)); } catch { /* none */ } };
 // What to do after a hand failed: hand the unit again, or do it here; blocked when it keeps failing.
-const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''}; or do the work in this session; if it fails again, take the route blocked.`;
+const retryLine = h => h.plan == null
+  ? `Next: hand it again with govkit research; if it fails again, take the route blocked.`
+  : `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''}; or do the work in this session; if it fails again, take the route blocked.`;
 // The drafts of the action that handed a hand-over: in the change worktree at meaning or open (including research handed at intent
 // before the place was made), else in the primary checkout.
 function draftsOf(repo, h) {
@@ -758,6 +770,7 @@ function appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, ent
 function takeIn(ctx, {repo, folder, file, id, s, came}) {
   const l = ctx.launcher, h = readJson(file);
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
+  if (h.standalone) return takeInStandalone(ctx, {repo, folder, file, id, s, came});
   // A hand-over failed because its result could not be read or could not count keeps its failed state while its result stays as it was, and a
   // result.md repaired since is taken in as it stands: the worker is not run again to produce it.
   const repairing = h.state === 'failed' && h.awaitingResult === true,
@@ -1124,14 +1137,15 @@ function rewake(ctx, {file, h, session, at, within, was = h.session}) {
 // its result from the host and the disk, never from a message. It files and sets wake-ups only for the session that owns the hand-over; from outside any
 // session, or from another while the owner is open, it shows the state and writes nothing. `timed` says the command is the timed wake-up's own.
 // Returns {output}: empty when no worker is out. Never throws: a hand-over it cannot read is a line.
-export function handCheck(ctx, {name, verb = null, timed = false, timedReviewRecovery = null}) {
+export function handCheck(ctx, {name, verb = null, timed = false, timedReviewRecovery = null, standaloneOnly = false}) {
   const lines = [];
   try {
     for (const repo of checkouts(ctx.repo)) for (const d of handDirs(repo)) {
       const h = readJson(join(d, 'hand.json'));
       // A loop-owned hand belongs to the loop: the loop checks it and files it, so a routine check never takes it in or moves its work.
       if (isLoopHand(h)) continue;
-      if (!isOut(h) || (name !== undefined && name !== null && h.plan !== name)) continue;
+      if (!isOut(h)) continue;
+      if (standaloneOnly ? !h.standalone : (name !== undefined && name !== null && h.plan !== name)) continue;
       try { lines.push(...checkOne(ctx, {repo, folder: d, id: h.id, verb, timed})); }
       catch (e) { lines.push(`${h.id}: not checked: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
     }
@@ -1295,18 +1309,19 @@ export function status(ctx) {
     if (!h || isLoopHand(h)) continue;
     let state = h.state;
     const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
-    if (state === 'launching') state = `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}, then settle it: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
-    else if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
+    const nextCmd = h.plan == null ? 'govkit next --timed' : `govkit next ${h.plan}`;
+    if (state === 'launching') state = `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}, then settle it: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? nextCmd : `govkit hand wait ${h.id}`}`;
+    else if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? nextCmd : `govkit hand wait ${h.id}`}`;
     else if (state === 'running') {
       state = out;
       if (ctx.launcher) {
         const s = workerState(ctx.launcher, h.ref);
         if (s.state === 'unknown') state = `unknown: ${s.detail}`;
-        else if (s.state !== 'running') state = `ended (${s.state}), not filed; run: govkit next ${h.plan}`;
+        else if (s.state !== 'running') state = `ended (${s.state}), not filed; run: ${nextCmd}`;
       }
     } else if (state === 'returned') state = 'filed';
     else if (state === 'failed') state = `failed${h.why ? `: ${h.why}` : ''}${h.closed ? ' (session closed)' : ''}`;
-    seen.push(`- ${h.id}: ${h.unit} for ${h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
+    seen.push(`- ${h.id}: ${h.unit} for ${h.plan == null ? 'standalone' : h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
   }
   L.push(...(seen.length ? seen : ['none']));
   const loops = loopLines(ctx);

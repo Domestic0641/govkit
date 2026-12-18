@@ -7,16 +7,21 @@ export {parseWarmAnchor} from './gates-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {
   growthShown, PLAN_YES, SIMPLE_YES, yesOf, reviewedAfterYes, planHow, NO_ACTIONS, ACTIONS_ONLY, REVIEWED_YES,
-  DECISIONS_HEAD, decisionsShown, planShown, reviewShown, reviewedShown, FOLLOW_UPS_HEAD, followUpsShown,
+  DECISIONS_HEAD, decisionsShown, planShown, reviewShown, reviewedShown as composeReviewedShown, FOLLOW_UPS_HEAD, followUpsShown,
   intentParts, firstLookLine, researchLine, phaseOneRatingsOf, phaseOneRatingsLine, startingItems, inPlaceEligible,
   wayOfLook, WAY_SAID, wayLine, NO_ACTIONS_KNOWN, intentShown, askShown, composeRevisedShown, completionShown, follows,
 } from './ask-composer.mjs';
 export {
   growthShown, PLAN_YES, SIMPLE_YES, yesOf, reviewedAfterYes, planHow, NO_ACTIONS, ACTIONS_ONLY, REVIEWED_YES,
-  DECISIONS_HEAD, decisionsShown, planShown, reviewShown, reviewedShown, FOLLOW_UPS_HEAD, followUpsShown,
+  DECISIONS_HEAD, decisionsShown, planShown, reviewShown, FOLLOW_UPS_HEAD, followUpsShown,
   intentParts, firstLookLine, researchLine, phaseOneRatingsOf, phaseOneRatingsLine, startingItems, inPlaceEligible,
   wayOfLook, WAY_SAID, wayLine, NO_ACTIONS_KNOWN, intentShown, askShown, completionShown, follows,
 };
+
+export function reviewedShown(plan, review, options = {}) {
+  const shown = composeReviewedShown(plan, review, options);
+  return options.recheck ? `${shown}\n\nre-check: ${options.recheck}` : shown;
+}
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
