@@ -140,14 +140,15 @@ function admissionInputs(repo, name, planText, ledgerText, kitRoot = DEFAULT_KIT
 
 function tasksInputs(repo, t, tasks, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name), plan = parsePlan(text ?? '');
-  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps, {unit: 'tasks'});
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text ?? '', ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 function loopInputs(repo, t, loop, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps, {unit: 'tasks'});
+  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
@@ -449,7 +450,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, awaitingResult: true});
-  const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
+  const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name), unit === 'tasks' ? {tasks: got.numbers} : {}) : [], standards = got.bounded ? [] : named;
   if (got.bounded && named.length) got.inputs.push({heading: 'Standards (not included)', body: named.map(n => `- \`govkit standard ${n}\``).join('\n')});
   ensureExcluded(repo);
   // The folder is made exclusively, so that two hand-overs in the same second cannot take one id.
@@ -508,7 +509,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     ...(REVIEWS.includes(unit) ? [`Answer every section; each carries its instruction. When the result is written, check it: \`govkit record submit ${t.name} ${unit} --file ${shownPath(ctx, resultPath)}\`. It lists what is missing; fix that in the result file and run it again until it says complete.`, ''] : [])].join('\n');
   // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
-  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
+  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, unit, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const body = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n'), packet = body + result;
   const wsTitle = primaryResearch ? 'primary checkout' : t.name;
   const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;

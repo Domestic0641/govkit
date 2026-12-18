@@ -787,3 +787,20 @@ test('terminal loop close retries a refusal, keeps logs and does not close an or
   assert.equal(closeLoopTerminal(x, {id: r.id}).closed, false);
   assert.equal(calls().filter(c => c[0] === 'archive').length, 2);
 }));
+
+test('loop task packet stays lean, omits research/unrelated sections, delivers kit-text, and keeps essentials', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l} = fake();
+  const x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r-lean', task: 1, attempt: 2, profile: 'executor', failure: 'PREV-FAIL-SENTINEL', diff: 'DIFF-SENTINEL'}});
+  const packet = readFileSync(join(wt, '.govkit', 'hand', r.id, 'packet.md'), 'utf8');
+  assert.ok(packet.includes('## Task 1'), 'retains task steps');
+  assert.ok(packet.includes('## The pinned terms of task 1'), 'retains pinned terms');
+  assert.ok(packet.includes('PREV-FAIL-SENTINEL'), 'retains retry failure context');
+  assert.ok(packet.includes('DIFF-SENTINEL'), 'retains retry diff context');
+  assert.ok(packet.includes('## Result to fill'), 'retains result contract');
+  assert.ok(!packet.includes('## Not included here'), 'omits research rule placeholder from task worker card');
+  assert.ok(!packet.includes('Meaning: Executive summary'), 'omits whole-plan Executive summary');
+  assert.ok(!packet.includes('drafts `research`'), 'omits non-task return entries');
+  assert.ok(packet.includes('drafts `plan-ledger`: › evidence'), 'retains task evidence return entry');
+}));

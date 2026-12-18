@@ -273,3 +273,45 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 9fad7bbd3
+summary: Wired lean task-worker packets and kit-text delivery across hand-core, hand, and slow packet tests.
+task: 5
+outcome: done
+worker: tasks-20261218233332 · gemini-helium
+
+## Done
+- Verified existing unit-specific task filtering in `govkit/bin/lib/render.mjs` and task-scoped `standardsFor`/`kitTextBlock` support in `govkit/bin/lib/inputs.mjs`.
+- `govkit/bin/lib/hand-core.mjs`: trimmed `tasksPacket` to omit whole-plan `Meaning: Executive summary`, `Tests`, and `Documentation` sections while retaining task steps, pinned terms, relevant scenario/meaning rows, `kt`, plan-review notes, and delivery-review fix lines; added optional `kt` input to `loopInputsOf`.
+- `govkit/bin/lib/hand.mjs`: passed `{unit: 'tasks'}` to `kitTextBlock` in both `tasksInputs` and `loopInputs` (and forwarded `kt` to `loopInputsOf`), passed `{tasks: got.numbers}` to `standardsFor` when `unit === 'tasks'`, and passed `unit` to `renderCard`.
+- `tests/govkit-slow/hand-packets.test.mjs`: updated the existing `pure tasks packet` assertions for the trimmed contract and added a test asserting ordinary task packet trimming, `kit-text` delivery, and retention of task steps, pinned terms, retry/correction context, and actions/result contract.
+- `tests/govkit-slow/loop-hand.test.mjs`: added a test asserting loop task packets stay lean, omit research/non-task sections, and retain task steps, pinned terms, retry failure/diff context, evidence return entry, and result contract.
+
+## Proof observed
+- Command: node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes with all new assertions green.
+
+120/120 tests passed (0 failed, duration 58981ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

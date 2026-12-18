@@ -838,11 +838,11 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   const heads = r.inputs.map(x => x.heading);
   assert.ok(heads.includes('Task 1'));
   assert.ok(heads.includes('The pinned terms of task 1'));
-  assert.ok(heads.includes('Meaning: Executive summary'));
+  assert.ok(!heads.includes('Meaning: Executive summary'));
   assert.ok(heads.includes('Notes from the plan review'));
   assert.ok(heads.some(h => h.startsWith('Meaning: How each scenario is shown')));
   assert.ok(r.inputs.some(x => x.heading.startsWith('Meaning: How each scenario is shown') && x.body.includes('| alpha | Notes can be searched |')));
-  assert.ok(heads.includes('Tests') && heads.includes('Documentation'));
+  assert.ok(!heads.includes('Tests') && !heads.includes('Documentation'));
   assert.ok(r.intro.includes('Actions:" line are approved'));
   assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
   const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: '', ...admit}, {sha1});
@@ -857,9 +857,9 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.match(body2, /Actions: ACTION-TWO-MARK/);
   assert.ok(!two.inputs.some(x => /TASK-ONE-MARK/.test(x.body)), 'only the tasks asked are included');
   const heads2 = two.inputs.map(x => x.heading);
-  assert.ok(heads2.includes('Meaning: Executive summary') && heads2.includes('Meaning: Decisions'));
+  assert.ok(!heads2.includes('Meaning: Executive summary') && heads2.includes('Meaning: Decisions'));
   assert.ok(!heads2.some(h => h.startsWith('Meaning: How each scenario is shown')), 'task 2 realizes Decisions: no scenario rows');
-  assert.ok(heads2.includes('Tests') && heads2.includes('Documentation'));
+  assert.ok(!heads2.includes('Tests') && !heads2.includes('Documentation'));
   assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task ('));
   assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: '', ...admit}, {sha1}), e => e.message.startsWith('no-such-task ('));
   const noBlock = text.replace(/### 1\. [^\n]*/, '### One');
@@ -1066,3 +1066,40 @@ test('handPlannerFor applies workspaceDecision: in-session skips workspace and p
   hand(ctx(wt, {launcher: l}), {...P, unit: 'research', questions: '1'});
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')), 'workspace created lazily on worker handoff');
 }));
+
+test('ordinary task packet trims unrelated plan sections and rules, delivers kit-text, and keeps task essentials', () => {
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  const admit = {gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []};
+  const text = ATOMIC_PLAN();
+  const plan = parsePlan(text);
+  const kt = {heading: 'Kit text requirements (this plan changes kit text)', body: 'KIT-TEXT-REQ-SENTINEL'};
+  const ledgerText = [
+    'entry: 2',
+    'kind: delivery-review',
+    'record: plan-ledger',
+    'plan: p1',
+    'action: delivery-review',
+    'route: findings',
+    'date: 2026-12-18',
+    'session: s',
+    'base: a',
+    'summary: fix task 1',
+    '',
+    '- [open] RETRY-FIX-SENTINEL · evidence: check failed · touches: delivery',
+    '',
+  ].join('\n');
+  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['kit-text'], kt, ledgerText, pinned: null, ...admit}, {sha1});
+  const heads = r.inputs.map(x => x.heading);
+  assert.ok(heads.includes('Task 1'), 'retains task steps');
+  assert.ok(heads.includes('The pinned terms of task 1'), 'retains pinned terms');
+  assert.ok(heads.includes('Kit text requirements (this plan changes kit text)'), 'delivers kit-text requirements');
+  assert.ok(heads.some(h => h.startsWith('Delivery review entry 2')), 'retains retry/correction context');
+  assert.ok(!heads.includes('Meaning: Executive summary'), 'omits whole-plan Executive summary');
+  assert.ok(!heads.includes('Tests'), 'omits whole-plan Tests section');
+  assert.ok(!heads.includes('Documentation'), 'omits whole-plan Documentation section');
+  const joined = r.inputs.map(x => x.body).join('\n');
+  assert.ok(joined.includes('KIT-TEXT-REQ-SENTINEL'));
+  assert.ok(joined.includes('RETRY-FIX-SENTINEL'));
+  assert.ok(joined.includes('test -f search.txt'));
+  assert.ok(r.intro.includes('Actions:" line are approved'), 'retains result/actions contract');
+});
