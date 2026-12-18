@@ -390,3 +390,136 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: bfdd90f1a
+summary: Re-review at bfdd90f1a: finding 7.1 wired, but wiring appendPhaseOneSeedEntries introduces a null-dereference crash in level.mjs:137 and shifts plan-ledger entry numbers, failing project check and task 1/3 proofs
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/plan-review-freshness.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 1 · 41.6 s
+    Exit: 1
+    Complete failure inventory (tap): 9 failing tests
+    - plan written with --unchanged records the reason and needs no owner; the next plan review quotes it · tests/govkit-slow/action-corrections.test.mjs:30
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 2.1; the findings are 3.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - corrected: tasks corrected with the Meaning as approved go to execute, with no owner, approval or review; plan written then names corrected · tests/govkit-slow/action-corrections.test.mjs:90
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 2.1; the findings are 3.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - finding list and settle: an open line stops every route past it until it is settled; the line is rewritten in the worktree · tests/govkit-slow/action-corrections.test.mjs:125
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - finding settle takes several ids in one call: one --why for all, or one each; one that is no finding refuses all, one already settled is skipped and said · tests/govkit-slow/action-corrections.test.mjs:145
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 2.1; the findings are 3.1, 3.2, 3.3 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - a finding the reviewer tagged with other touches keeps both; the CLI settles and lists · tests/govkit-slow/action-corrections.test.mjs:165
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - reviewed first: after plan-review findings, start hints corrected, plan written is refused unless over half the Meaning is replaced, and two rounds stop for the owner · tests/govkit-slow/action-corrections.test.mjs:472
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 1.1; the findings are 2.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - approved revision allows task-only correction · tests/govkit-slow/action-corrections.test.mjs:523
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 1.1; the findings are 2.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - approved revision rejects rollback to initial Meaning · tests/govkit-slow/action-corrections.test.mjs:549
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 1.1; the findings are 2.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - delivery correction is not stopped by earlier plan-review rounds · tests/govkit-slow/action-corrections.test.mjs:809
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 2.1; the findings are 3.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+- task 2 · `node --test tests/govkit/hand-plan-review-guard.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 62.9 s
+    # Subtest: fresh-review is parsed as a value by the CLI
+    ok 75 - fresh-review is parsed as a value by the CLI
+      ---
+      duration_ms: 262.42755
+      type: 'test'
+      ...
+    1..75
+    # tests 75
+    # suites 0
+    # pass 75
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 62825.928175
+- task 3 · `node --test tests/govkit/ratchet-phase1-seed.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/open.test.mjs` · exit 1 · 67.6 s
+    Exit: 1
+    Complete failure inventory (tap): 4 failing tests
+    - re-entry: planning again after a review's findings shows the plan, its items and the open findings; the plan keeps its items · tests/govkit-slow/open.test.mjs:305
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - corrected after findings on the tasks needs no owner, no check and no approval entry while the Meaning is as approved; a Meaning edit goes by plan written and the owner · tests/govkit-slow/open.test.mjs:328
+      error: 'no-such-finding (retry-safe): the plan ledger has no finding 2.1; the findings are 3.1 (govkit finding list p1). Nothing was written.'
+      code: 'ERR_TEST_FAILURE'
+      name: 'Refusal'
+    - plan written: a task of more than eight steps is a note in the output, not a refusal; the approval entry is filled from the plan · tests/govkit-slow/open.test.mjs:470
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+    - the owner's yes given at open stands for the first plan written while the Meaning is unchanged; open and the check say so · tests/govkit-slow/open.test.mjs:483
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+
+## Mechanical check
+- Size: 12 files changed, +249 -40 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): none, task 2 (entry 5): No. Invalid owner-words validation uses the existing oneLine boundary; no separate test was added for its established validation behavior.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 143.9 s (expected 90 s)
+    Exit: 1
+    Complete failure inventory (spec): 3 failing tests
+    - the summary may hold a ### line; the route writes recorded beside checked, approved and the sections it knows; a revised meaning prints its re-check line · tests/govkit/check-route.test.mjs:229
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+      + actual - expected
+      + undefined
+    - a later task committing its own files leaves an earlier task delivered; a change to the earlier task's file does not · tests/govkit/loop-prerequisites.test.mjs:64
+      AssertionError [ERR_ASSERTION]: the first task delivered
+      + actual - expected
+      [
+    - a record never submitted, or changed since its receipt, is validated by the route there and then · tests/govkit/record.test.mjs:140
+      TypeError: Cannot read properties of undefined (reading 'risk')
+      at file:///tmp/govkit-snapshot-4Mrn8J/govkit/bin/lib/level.mjs:137:30
+      at Array.some (<anonymous>)
+- Proof lines: task 1 73ad1dd47fe6; task 2 2d34dc4bf61b; task 3 81c6538552b6
+- Inputs: version 1 · project c1e34e277833982b0894ad0a915e25f1109b4760713dd53885d34c520c660f5c · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 1dfdef7d9790dfee47ae98d6da849a83f88e6aeaf41f99a623c9b4f6dab5eaa0 · proof 2 8a2051ffadac6a6dfa802bac2e3f6bc1f225872a45eda9790a02ae77af7fdfde · proof 3 8c91df9084095bb8bf9c28c7cea6881141c2dd474d1e416f79f87eb7c7ec705d
+- Verdicts: project failed; task 1 failed; task 2 passed; task 3 failed
+- Checked on: code 170902a3751d9c829b89c46b0b5338ab6291fd2b · default branch cf07866460eb964ec8e81c1add89c2b440eed141 · project check failed
+flags: proof failed, task 1; proof failed, task 3; differs from the task, task 1; differs from the task, task 2; project check failed
+
+## Checked
+- Re-review at `bfdd90f1a` (diff `37e93483e..bfdd90f1a` since review entry 7 at `37e93483e`, baseline `95dd285c2`).
+- Checked diff in `govkit/bin/lib/action.mjs` and `tests/govkit/ratchet-phase1-seed.test.mjs`, evidence entry 8, `govkit/bin/lib/level.mjs:134-152`, and the mechanical check output in the packet.
+
+## Judgment
+Verdict: findings. Finding 7.1's missing call site was wired (`govkit/bin/lib/action.mjs:1561`) and covered by a durable-persistence test (`tests/govkit/ratchet-phase1-seed.test.mjs`), with no unplanned changes or unapproved actions. However, wiring `appendPhaseOneSeedEntries` into `routeRun` causes two regressions verified by the mechanical check:
+1. `appendPhaseOneSeedEntries` (`govkit/bin/lib/level.mjs:136-137`) assumes `phaseOneRatingsOf(started)` is non-null and throws `TypeError: Cannot read properties of undefined (reading 'risk')` when a ledger is first created without Phase 1 ratings in `.start.json`, failing `tests/govkit/record.test.mjs:140`.
+2. Prepending a `route: phase1-seed` entry to the plan ledger on the first change-branch commit shifts subsequent plan-ledger entry numbers by +1, failing 15 existing tests across `tests/govkit/check-route.test.mjs`, `tests/govkit/loop-prerequisites.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs` (task 1 proof), and `tests/govkit-slow/open.test.mjs` (task 3 proof).
+
+Unchanged tasks and scenarios remain as reviewed in entry 7.
+
+## Findings
+- [open] `appendPhaseOneSeedEntries` crashes with `TypeError: Cannot read properties of undefined (reading 'risk')` at `govkit/bin/lib/level.mjs:137` when `phaseOneRatingsOf(started)` returns `null`/`undefined` · evidence: mechanical check project check fails `tests/govkit/record.test.mjs:140` at `level.mjs:137:30` · touches: delivery
+- [open] Prepending a `route: phase1-seed` entry in `plans/<name>/ledger.md` on first change-branch commit shifts subsequent ledger entry numbers by +1 and breaks existing tests · evidence: mechanical check reports project check failed (`tests/govkit/check-route.test.mjs:229`, `tests/govkit/loop-prerequisites.test.mjs:64`), task 1 proof failed (9 tests in `tests/govkit-slow/action-corrections.test.mjs`), and task 3 proof failed (4 tests in `tests/govkit-slow/open.test.mjs`) · touches: delivery
