@@ -1,4 +1,4 @@
-card always block 4831
+card always block 4815
 card completion whole 2394
 card delivery-review whole 3853
 card execute whole 2831
@@ -27,7 +27,7 @@ file records/items.md 1901
 file records/plan-ledger.md 4573
 file records/research.md 2137
 file records/testing-guide.md 2027
-file rules/always.md 4390
+file rules/always.md 4374
 file rules/capabilities.md 2390
 file rules/findings.md 1194
 file rules/follow-ups.md 767
