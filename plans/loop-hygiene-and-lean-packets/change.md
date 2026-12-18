@@ -138,75 +138,109 @@ not applicable: no kit-text files (cards, rules, standards, or templates) are ed
 ## Tasks
 
 ### Tests
-- Terminal non-filed loop worker close & recovery, prior ended loop terminal close, dead-loop idle hand fence clearing, and active/unknown/non-loop-failed negative guards · high (data/session safety) · focused unit & slow hand tests · Task 1
-- Detached default loop launch, incremental live status log in `govkit loop status` and `govkit status`, permission pause marker persistence/clearing, and boundary-only wakes · middle · focused loop unit, CLI, and integration tests · Task 2
-- Task-worker packet slimming (routes, rules, task-scoped standards, size reduction) and `kit-text` requirement delivery on both ordinary and loop task paths · middle · focused inputs, render, and slow hand-packet tests · Task 3
+- Terminal non-filed loop worker close, recovery, readable logs, refused-close retry/idempotence, and active/unknown/non-loop-failed negative guards · high (session safety) · focused loop unit and slow hand tests · Task 1
+- Prior ended loop terminal output preservation + disposal (including safe keep-open path when preservation cannot be confirmed) and dead-loop idle hand fence clearing requiring confirmed worker close (including failed-close fence retention and successful new loop admission) · high (session/fence safety) · focused loop CLI and slow hand-return tests · Task 2
+- Detached default loop launch and permission pause marker persistence/clearing · middle · focused loop unit tests · Task 3
+- Incremental live per-task progress log and pause marker rendering in `govkit loop status` and `govkit status`, plus boundary-only planner wakes · middle · focused loop CLI and integration tests · Task 4
+- Task-unit card route/rule filtering, task-scoped standard selection, and `kitTextBlock` inclusion on kit-text and non-kit-text items · middle · focused render and inputs unit tests · Task 5
+- Assembled ordinary and loop task-worker packets: size reduction, absence of planner-only rules/irrelevant standards, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract · high (worker authority) · focused slow hand-packet and loop-hand tests · Task 6
 
 ### Documentation
-- `govkit/docs/hand-over.md` · operators and contributors · reference · detached loop default, live status log, pause marker, and terminal/session cleanup · Task 4
+- `govkit/docs/hand-over.md` · operators and contributors · reference · detached loop default, live status log, pause marker, and terminal/session cleanup · Task 7
 
-### 1. Close terminal non-filed loop workers, prior ended loop terminals, and dead-loop idle hand fences
+### 1. Close terminal non-filed loop worker sessions and recovery
 Realizes: A finished session is closed
-Write: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`
+Write: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
 Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`, `capabilities/sessions.md`
 Verify: command
 Actions: none
-- 1.1 `govkit/bin/lib/hand.mjs`: add a loop-specific terminal-only close helper that closes settled non-filed loop worker sessions idempotently while keeping logs readable and preserving ordinary non-loop failed-hand behavior; in `hand stop`, clear a dead/stopped loop's idle loop-owned hand fence after confirming the loop host is dead/stopped and the worker is idle (never on active, unknown, missing ref, or failed host stop).
+- 1.1 `govkit/bin/lib/hand.mjs`: add a loop-specific terminal-only close helper that closes settled non-filed loop worker sessions idempotently while keeping logs readable and preserving ordinary non-loop failed-hand behavior.
 - 1.2 `govkit/bin/lib/loop-core.mjs`: invoke the terminal-only close seam on settled non-filed outcomes (proof failure/retry, escalation, blocked, partial, malformed, scope/filing failure) and recovery, never closing active, timeout, unknown, or uncertain workers.
-- 1.3 `govkit/bin/lib/loop-host.mjs`: add safe cleanup for a confirmed-ended prior loop terminal without killing an active or uncertain loop.
-- 1.4 `govkit/bin/lib/action.mjs`: clean any confirmed-ended prior loop terminal before starting a new run, and reconcile dead-loop idle hand fences on `loop stop`.
-- 1.5 `tests/govkit/loop.test.mjs`: add tests for settled non-filed loop worker closes, recovery, and negative timeout/unknown/active guards.
-- 1.6 `tests/govkit/loop-cli.test.mjs`: add tests for prior ended loop terminal cleanup on new start and dead-loop idle hand fence clearing on `loop stop`.
-- 1.7 `tests/govkit-slow/loop-hand.test.mjs`: add tests for loop-specific terminal close with readable logs and refused-close retry/idempotence.
-- 1.8 `tests/govkit-slow/hand-return.test.mjs`: add tests for `hand stop` clearing a dead-loop idle hand fence while preserving ordinary failed-hand and active/unknown guards.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/hand-return.test.mjs` passes with all new assertions green.
+- 1.3 `tests/govkit/loop.test.mjs`: add tests for settled non-filed loop worker closes, recovery, and negative timeout/unknown/active guards.
+- 1.4 `tests/govkit-slow/loop-hand.test.mjs`: add tests for loop-specific terminal close with readable logs, refused-close retry/idempotence, and preserved ordinary non-loop failed-hand behavior.
+Proof: `node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: bounded code and test changes with command-run proof
+Profile: executor: focused 4-file session-close seam with command-run proof
 
-### 2. Run execution loop detached by default with live status log and permission pause marker
-Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
-Write: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+### 2. Clean prior ended loop terminals with output preservation and clear dead-loop idle hand fences
+Realizes: A finished session is closed
+Write: `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit-slow/hand-return.test.mjs`
 Read: `govkit/bin/lib/launch.mjs`, `capabilities/sessions.md`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/loop.mjs`: default loop launch to `detachedProcess` (no blank terminal tab created by default) while preserving launching/started no-double-start guards and terminal-host compatibility.
-- 2.2 `govkit/bin/lib/loop-core.mjs`: persist a bounded `pause` marker/reason on the waiting loop record when `workerCheck` reports `paused: true`, clear it when no longer paused, and emit pause/progress lines through the `log` callback.
-- 2.3 `govkit/bin/lib/loop-host.mjs`: keep terminal and pid host status/stop compatible with detached-by-default runs and expose the per-run progress log path helper.
-- 2.4 `govkit/bin/lib/action.mjs`: wire a best-effort incremental durable progress log sink into `loop-core.mjs`'s `log` callback and update start output for detached default.
-- 2.5 `govkit/bin/lib/hand.mjs`: display bounded recent progress log lines and any active pause marker in `loopLines` for `govkit loop status` and `govkit status`.
-- 2.6 `govkit/bin/govkit.mjs`: update loop CLI help text to describe detached background execution and live status log.
-- 2.7 `tests/govkit/loop.test.mjs`: update host-choice pin for detached default and add permission pause marker persistence/clearing tests.
-- 2.8 `tests/govkit/loop-cli.test.mjs`: add tests pinning live progress log and pause marker output in `govkit loop status` and `govkit status`.
-- 2.9 `tests/govkit/loop-integration.test.mjs`: verify incremental live progress log output before completion and boundary-only planner wakes.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs` passes with all new assertions green.
+- 2.1 `govkit/bin/lib/loop-host.mjs`: add safe cleanup for a confirmed-ended prior loop terminal that preserves its readable output to a durable log file before disposal and keeps the terminal open if preservation cannot be confirmed or the loop is active/uncertain.
+- 2.2 `govkit/bin/lib/hand.mjs`: in `hand stop`, clear a dead/stopped loop's idle loop-owned hand fence only after confirming the loop host is dead/stopped, the worker is idle, AND `closeWorker` succeeds (retaining the `unresolved` fence if close is refused/fails, or if active, unknown, missing ref, or host stop failed).
+- 2.3 `govkit/bin/lib/action.mjs`: clean any confirmed-ended prior loop terminal before starting a new run, and reconcile dead-loop idle hand fences on `loop stop` under the same confirmed-close rule.
+- 2.4 `tests/govkit/loop-cli.test.mjs`: add tests for prior ended loop terminal cleanup (reading preserved output after disposal AND safe keep-open when preservation cannot be confirmed) and `loop stop` dead-loop idle fence clearing (both failed-close retention and successful new loop admission).
+- 2.5 `tests/govkit-slow/hand-return.test.mjs`: add tests for `hand stop` clearing a dead-loop idle hand fence on confirmed close while retaining the fence on refused close, active/unknown worker, or ordinary failed hand.
+Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/hand-return.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: bounded code and test changes with command-run proof
+Profile: executor: focused 5-file terminal and hand-fence cleanup seam with command-run proof
 
-### 3. Slim task-worker packets and deliver kit-text requirements on both task dispatch paths
-Realizes: A finished session is closed; Task execution runs as a visible background loop that wakes the planner only at boundaries
-Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/render.mjs`, `tests/govkit/inputs.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
+### 3. Default loop launch to detached background process and persist permission pause marker
+Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
+Write: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop-host.mjs`, `tests/govkit/loop.test.mjs`
+Read: `govkit/bin/lib/launch.mjs`, `capabilities/sessions.md`
+Verify: command
+Actions: none
+- 3.1 `govkit/bin/lib/loop.mjs`: default loop launch to `detachedProcess` (no blank terminal tab created by default) while preserving launching/started no-double-start guards and terminal-host compatibility.
+- 3.2 `govkit/bin/lib/loop-core.mjs`: persist a bounded `pause` marker/reason on the waiting loop record when `workerCheck` reports `paused: true`, clear it when no longer paused, and emit pause/progress lines through the `log` callback.
+- 3.3 `govkit/bin/lib/loop-host.mjs`: keep terminal and pid host status/stop compatible with detached-by-default runs and expose the per-run durable progress log path helper.
+- 3.4 `tests/govkit/loop.test.mjs`: update host-choice pin for detached default and add permission pause marker persistence, clearing, and no-retry tests.
+Proof: `node --test tests/govkit/loop.test.mjs` passes with all new assertions green.
+Where: a worker
+Profile: executor: focused 4-file detached launch and pause-marker seam with command-run proof
+
+### 4. Stream live per-task progress log and render progress and pause state in status commands
+Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+Read: `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/loop-core.mjs`, `capabilities/sessions.md`
+Verify: command
+Actions: none
+- 4.1 `govkit/bin/lib/action.mjs`: wire a best-effort incremental durable progress log sink into `loop-core.mjs`'s `log` callback and update start output for detached default.
+- 4.2 `govkit/bin/lib/hand.mjs`: render bounded recent progress log lines and any active pause marker in `loopLines` so both `govkit loop status` and `govkit status` show live task progress, attempts, pause state, and blockers.
+- 4.3 `govkit/bin/govkit.mjs`: update loop CLI help text to describe detached background execution and live status log.
+- 4.4 `tests/govkit/loop-cli.test.mjs`: add tests pinning live progress log and pause marker output in `govkit loop status` and `govkit status`.
+- 4.5 `tests/govkit/loop-integration.test.mjs`: verify incremental live progress log output before completion and boundary-only planner wakes.
+Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs` passes with all new assertions green.
+Where: a worker
+Profile: executor: focused 5-file live status log and CLI rendering seam with command-run proof
+
+### 5. Filter task-worker card routes/rules and fix task-scoped standards and kit-text block
+Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
+Write: `govkit/bin/lib/render.mjs`, `govkit/bin/lib/inputs.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/inputs.test.mjs`
 Read: `govkit/bin/lib/inputs-core.mjs`, `govkit/cards/worker.md`, `capabilities/execution.md`, `capabilities/kit-text.md`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/lib/render.mjs`: add unit-specific filtering for task-worker packets so only task-relevant routes and worker-relevant rules are rendered (stripping research/review routes and planner-only rules), leaving research and review packets unchanged.
-- 3.2 `govkit/bin/lib/inputs.mjs`: support task-scoped standard selection and allow `kitTextBlock` for task workers even when the item itself names `kit-text` (without duplicating for planner/review consumers).
-- 3.3 `govkit/bin/lib/hand-core.mjs`: trim ordinary task inputs to task-relevant sections while keeping task steps, pinned terms, retry/correction context, and result contract intact.
-- 3.4 `govkit/bin/lib/hand.mjs`: pass unit-specific task rendering options and task-scoped standards for task workers, and include `kitTextBlock` on both ordinary (`tasksInputs`) and loop (`loopInputs`) task dispatch when the plan/task touches kit text.
-- 3.5 `tests/govkit/inputs.test.mjs`: add tests for `kitTextBlock` on kit-text items, non-kit-text items touching kit text, and task-scoped standard selection.
-- 3.6 `tests/govkit/render.test.mjs`: add tests verifying task-unit worker card rendering strips non-task routes and planner-only rules while preserving research/review rendering.
-- 3.7 `tests/govkit-slow/hand-packets.test.mjs`: add tests asserting ordinary task packet size reduction, absence of planner-only rules/irrelevant standards, and `kit-text` requirement delivery.
-- 3.8 `tests/govkit-slow/loop-hand.test.mjs`: add tests asserting loop task packet size reduction and `kit-text` requirement delivery.
-Proof: `node --test tests/govkit/inputs.test.mjs tests/govkit/render.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
+- 5.1 `govkit/bin/lib/render.mjs`: add unit-specific filtering for task-worker packets (serving `execution` R7 minimal single-task dispatch) so only task-relevant routes and worker-relevant rules are rendered (stripping research/review routes and planner-only rules), leaving research and review packets unchanged.
+- 5.2 `govkit/bin/lib/inputs.mjs`: support task-scoped standard selection and allow `kitTextBlock` for task workers even when the item itself names `kit-text` (serving `kit-text` R4 without duplicating for planner/review consumers).
+- 5.3 `tests/govkit/render.test.mjs`: add tests verifying task-unit worker card rendering strips non-task routes and planner-only rules while preserving research/review rendering.
+- 5.4 `tests/govkit/inputs.test.mjs`: add tests for `kitTextBlock` on kit-text items, non-kit-text items touching kit text, non-kit-text plans (omitted), and task-scoped standard selection.
+Proof: `node --test tests/govkit/render.test.mjs tests/govkit/inputs.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: bounded code and test changes with command-run proof
+Profile: executor: focused 4-file render and inputs seam with command-run proof
 
-### 4. Update hand-over documentation for detached loop, live status log, and cleanup
-Realizes: A finished session is closed; Task execution runs as a visible background loop that wakes the planner only at boundaries
-Write: `govkit/docs/hand-over.md`
-Read: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
+### 6. Wire lean task packets and kit-text delivery on ordinary and loop dispatch
+Realizes: Task execution runs as a visible background loop that wakes the planner only at boundaries
+Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
+Read: `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/render.mjs`, `capabilities/execution.md`, `capabilities/kit-text.md`
 Verify: command
 Actions: none
-- 4.1 `govkit/docs/hand-over.md`: document the detached background loop default, durable live status log (`govkit loop status` / `govkit status`), permission pause marker, terminal non-filed loop worker cleanup, and prior ended loop terminal cleanup.
-Proof: `node --test tests/govkit/text-limits.test.mjs` passes.
+- 6.1 `govkit/bin/lib/hand-core.mjs`: trim ordinary task inputs to task-relevant sections while keeping task steps, pinned terms, retry/correction context, and result contract intact (`execution` R7).
+- 6.2 `govkit/bin/lib/hand.mjs`: pass unit-specific task rendering options and task-scoped standards for task workers, and include `kitTextBlock` on both ordinary (`tasksInputs`) and loop (`loopInputs`) task dispatch when the plan/task touches kit text (`kit-text` R4).
+- 6.3 `tests/govkit-slow/hand-packets.test.mjs`: add tests asserting ordinary task packet size reduction, absence of planner-only rules/irrelevant standards, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
+- 6.4 `tests/govkit-slow/loop-hand.test.mjs`: add tests asserting loop task packet size reduction, `kit-text` requirement delivery, AND retention of task steps, pinned terms, retry/correction context, and result contract.
+Proof: `node --test tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: straightforward reference doc update with command-run proof
+Profile: executor: focused 4-file packet assembly seam with command-run proof
+
+### 7. Update hand-over documentation for detached loop, live status log, and cleanup
+Realizes: A finished session is closed; Task execution runs as a visible background loop that wakes the planner only at boundaries
+Write: `govkit/docs/hand-over.md`
+Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
+Verify: command
+Actions: none
+- 7.1 `govkit/docs/hand-over.md`: update operator-facing reference wording to match the implemented commands and behavior in `govkit.mjs`, `loop.mjs`, `action.mjs`, and `hand.mjs` (detached background loop default, durable live status log in `govkit loop status` and `govkit status`, permission pause marker, terminal non-filed loop worker cleanup, and prior ended loop terminal output preservation + cleanup).
+Proof: `rg -n -e "loop status" -e "detached" -e "pause" -e "terminal" govkit/docs/hand-over.md` outputs matching sections for all four topics aligned with the implemented commands and status output in govkit/bin/govkit.mjs and govkit/bin/lib/hand.mjs.
+Where: a worker
+Profile: low.planner: final operator-facing documentation wording per difficulty-tier rule
