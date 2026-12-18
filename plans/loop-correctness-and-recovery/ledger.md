@@ -689,3 +689,200 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: delivery-review
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: delivery-review
+route: findings
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 32afe4168
+summary: Delivery fails review: 5 task proofs and the project check failed, delivery corrected bypasses Intent/meaning/exceptions checks, and loop write-scope recovery and stale-proof refresh have production wiring gaps.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/section-hash.test.mjs tests/govkit/plan.test.mjs tests/govkit/change-artifact.test.mjs` · exit 0 · 2.4 s
+    # Subtest: protected meaning excludes only metadata outside fences and retains preamble and unknown sections
+    ok 237 - protected meaning excludes only metadata outside fences and retains preamble and unknown sections
+      ---
+      duration_ms: 2.494933
+      type: 'test'
+      ...
+    1..237
+    # tests 237
+    # suites 0
+    # pass 237
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2327.855341
+- task 2 · `node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-corrections.test.mjs` · exit 0 · 59.2 s
+    # Subtest: metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed
+    ok 64 - metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed
+      ---
+      duration_ms: 1.381408
+      type: 'test'
+      ...
+    1..64
+    # tests 64
+    # suites 0
+    # pass 64
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 59143.16016
+- task 3 · `node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 1 · 63.3 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - two loop attempts leave one settled evidence entry each, their route pending, and count no round since the owner's last answer · tests/govkit/loop-cli.test.mjs:379
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 4 · `node --test tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 16.5 s
+    # Subtest: task 7: resumePausedScopeMiss validates pins, delta, independent proof, one-time filing, and explicit refusals
+    ok 26 - task 7: resumePausedScopeMiss validates pins, delta, independent proof, one-time filing, and explicit refusals
+      ---
+      duration_ms: 1.070246
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 16420.732177
+- task 5 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` · exit 1 · 9.5 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - a loop running outside the planner session wakes the planner session saved at its start, once · tests/govkit/loop.test.mjs:586
+      error: "git worktree list failed: fatal: cannot change to '/r': No such file or directory"
+      code: 'ERR_TEST_FAILURE'
+      name: 'GitError'
+- task 6 · `node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 1 · 44.3 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - a loop running outside the planner session wakes the planner session saved at its start, once · tests/govkit/loop.test.mjs:586
+      error: "git worktree list failed: fatal: cannot change to '/r': No such file or directory"
+      code: 'ERR_TEST_FAILURE'
+      name: 'GitError'
+- task 7 · `node --test tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 15.2 s
+    # Subtest: task 7: resumePausedScopeMiss validates pins, delta, independent proof, one-time filing, and explicit refusals
+    ok 26 - task 7: resumePausedScopeMiss validates pins, delta, independent proof, one-time filing, and explicit refusals
+      ---
+      duration_ms: 1.007846
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15189.479176
+- task 8 · `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 67.5 s
+    # Subtest: execution stop counts anew after passing a task and still requires an answer after two retries
+    ok 67 - execution stop counts anew after passing a task and still requires an answer after two retries
+      ---
+      duration_ms: 0.733964
+      type: 'test'
+      ...
+    1..67
+    # tests 67
+    # suites 0
+    # pass 67
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 67495.946254
+- task 9 · `node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/deliver.test.mjs` · exit 1 · 66.7 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here · tests/govkit-slow/hand-rereview.test.mjs:537
+      error: 'git worktree list failed: fatal: not a git repository (or any of the parent directories): .git'
+      code: 'ERR_TEST_FAILURE'
+      name: 'GitError'
+- task 10 · `node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/hand-rereview.test.mjs` · exit 1 · 103.3 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - grouped remediation: tasksPacket and loopInputsOf include all mapped findings for one remediation task and refuse Where: here · tests/govkit-slow/hand-rereview.test.mjs:537
+      error: 'git worktree list failed: fatal: not a git repository (or any of the parent directories): .git'
+      code: 'ERR_TEST_FAILURE'
+      name: 'GitError'
+- task 11 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    ok 4 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 30.521487
+      type: 'test'
+      ...
+    # code-limits warning:\ngovkit/bin/govkit.mjs: 224 lines, over its limit 217\ngovkit/bin/lib/action-core.mjs: 540 lines, over its limit 430\ngovkit/bin/lib/action.mjs: 2077 lines, over its limit 1788\ngovkit/bin/lib/complete-core.mjs: 310 lines, over its limit 224\ngovkit/bin/lib/complete.mjs: 734 lines, over its limit 558\ngovkit/bin/lib/deliver-core.mjs: 509 lines, over its limit 393\ngovkit/bin/lib/deliver.mjs: 1124 lines, over its limit 958\ngovkit/bin/lib/finding-core.mjs: 94 lines, over its limit 76\ngovkit/bin/lib/framework-core.mjs: 512 lines, over its limit 465\ngovkit/bin/lib/framework.mjs: 45 lines, over its limit 16\ngovkit/bin/lib/gates-core.mjs: 523 lines, unlisted and over the 400-line default cap\ngovkit/bin/lib/hand-core.mjs: 585 lines, over its limit 429\ngovkit/bin/lib/hand.mjs: 1474 lines, over its limit 1379\ngovkit/bin/lib/inputs.mjs: 421 lines, over its limit 398\ngovkit/bin/lib/install.mjs: 320 lines, over its limit 317\ngovkit/bin/lib/items.mjs: 224 lines, over its limit 201\ngovkit/bin/lib/level-core.mjs: 117 lines, over its limit 80\ngovkit/bin/lib/level.mjs: 274 lines, over its limit 238\ngovkit/bin/lib/loop-core.mjs: 613 lines, over its limit 557\ngovkit/bin/lib/loop.mjs: 382 lines, over its limit 249\ngovkit/bin/lib/models-core.mjs: 149 lines, over its limit 147\ngovkit/bin/lib/models.mjs: 280 lines, over its limit 277\ngovkit/bin/lib/paths.mjs: 46 lines, over its limit 45\ngovkit/bin/lib/plan-state.mjs: 478 lines, over its limit 409\ngovkit/bin/lib/record-cmd.mjs: 687 lines, over its limit 647\ngovkit/bin/lib/records.mjs: 91 lines, over its limit 84\ngovkit/bin/lib/research.mjs: 110 lines, over its limit 41
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 147.346205
+
+## Mechanical check
+- Size: 26 files changed, +1323 -127 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 7): The metadata body fixture tokens were corrected after implementation to fix the previous attempt's heading mutations; the prior red run established the missing interface, not each corrected assertion independently., task 5 (entry 11): The existing real integration test already covered retry followed by next-task continuity and was retained; added the no-baseline integration case alongside it.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 87.5 s
+    Exit: 1
+    Complete failure inventory (spec): 2 failing tests
+    - two loop attempts leave one settled evidence entry each, their route pending, and count no round since the owner's last answer · tests/govkit/loop-cli.test.mjs:379
+      AssertionError [ERR_ASSERTION]: the loop files each entry as pending
+      0 !== 2
+      at file:///tmp/govkit-snapshot-6ZluCp/tests/govkit/loop-cli.test.mjs:398:10
+    - a loop running outside the planner session wakes the planner session saved at its start, once · tests/govkit/loop.test.mjs:586
+      Error [GitError]: git worktree list failed: fatal: cannot change to '/r': No such file or directory
+      at git (file:///tmp/govkit-snapshot-6ZluCp/govkit/bin/lib/git-store.mjs:63:11)
+      at worktreesOf (file:///tmp/govkit-snapshot-6ZluCp/govkit/bin/lib/git-store.mjs:208:15)
+- Proof lines: task 1 6517dc3faef2; task 2 dce24fdab84b; task 3 c7b5bc1ff1a1; task 4 5de4290c905a; task 5 96d80096e717; task 6 affbde37fe10; task 7 5de4290c905a; task 8 5cdf60cb7513; task 9 87a6c37043a4; task 10 584273498d2a; task 11 77abbabcc734
+- Inputs: version 1 · project 233704ee417a4de487bcf4cb2bcef0df196b512169c3dfae4b2ec848bb0ae3bb · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 66384ec0ed9d6d579b0e2a5437d543d47853b7214bda7b5d2f429f62ce7d2709 · proof 2 0e415fe86601b0bafb2da7397ea1130a97f938e9d838fbd0133d9d20a05a86cc · proof 3 fa35d552fcafa18000b2961d5ae7625fd0e6b05ad1e6e3e9405ad4f56bf0f6fa · proof 4 15e36729bc7d2d97a750c101bb07a5ae631f83d206afa8108484adc3044fa8a1 · proof 5 f1bcdeb6d6de7e40d7247f21c411a6e88b64d79ac3df4c06df8964491a116f6f · proof 6 8ec09e57da97efd8ed72894bbc25af1fba81d93cc9133992d3c40efe4540c573 · proof 7 15e36729bc7d2d97a750c101bb07a5ae631f83d206afa8108484adc3044fa8a1 · proof 8 d03f62e3e0ef6673405f1190b55b510db15b458b089227dd3c5a4ef45bc41daa · proof 9 f677cc9affd728f68dcc8f7f6f590219b08be11aa0c8a4e42c46957af3062d62 · proof 10 04ba49d26740c7134405f3547f0fbb5a8cf9c8e33920c090f392dc761872d759 · proof 11 bc31cc0596bb360792d183e09807a32a95a3e604d24d1ae0604de14f20815b77
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 failed; task 4 passed; task 5 failed; task 6 failed; task 7 passed; task 8 passed; task 9 failed; task 10 failed; task 11 passed
+- Checked on: code 82edc19fe1ec2e8a35193feeb7cabbc539ec9257 · default branch cf07866460eb964ec8e81c1add89c2b440eed141 · project check failed
+flags: proof failed, task 3; proof failed, task 5; proof failed, task 6; proof failed, task 9; proof failed, task 10; differs from the task, task 1; differs from the task, task 5; project check failed
+
+## Checked
+- Commit range `238add074..32afe4168` (`HEAD` at `32afe4168`), full git diff across all 26 changed product/test/kit-text files, evidence entries 7–17, the mechanical check output, the approved plan and complete review criteria (22 scenarios across `execution` R7, `review` R7, `review` R8, plus `planning` R9 and `kit-text` R1–R4), and the code-design, testing, and documentation standards. No tests were run by this reviewer; the mechanical check is the proof of record.
+
+## Judgment
+**Verdict: findings (failed).**
+
+- **Scope & actions:** No unplanned files changed outside task write scopes, all 11 tasks and evidence entries report `Actions: none`, and the delivery stays within `# Intent` and clear of `Not included`.
+- **Tasks & documentation that pass:** Tasks 1, 2, and 11 pass their proofs and meet their specifications (`protectedPlanMeaning` single-owner fence-aware projection, snapshot-bound `verifyApprovalHashes`, and `govkit/rules/findings.md` rewritten from 1194 to 1173 bytes with `govkit/text-limits.txt` lowered with zero raises, conforming to `kit-text` R1–R3 and the documentation standard). Tasks 3 and 4's core logic (`finding-core.mjs` per-task/per-phase counter reset and `hand.mjs`/`action.mjs` passing route preservation) is sound aside from the broken `loop-cli.test.mjs:379` assertion.
+- **Blocking exceptions (detailed in Findings):**
+  1. Three distinct test regressions fail the project check and proofs for Tasks 3, 5, 6, 9, and 10.
+  2. Task 10's `delivery corrected` guard bypasses `# Intent`, `## Ratings`, protected `plan.meaning`, and `## Execution exceptions` validation.
+  3. Tasks 6–7's declared outside-`Write` extensions and paused `write-scope-miss` resume are unit-tested in isolation but disconnected in `govkit/bin/lib/loop.mjs` (`settleThroughHand` drops `loopOutside`, `executionPolicy.file` drops `acceptedExtraFiles`, `verifiedPaths` is never populated in production, and `resumePausedScopeMiss` has no production caller).
+  4. Task 8's `refreshStaleProofs` is never invoked at worker-only loop completion or after planner-side `Where: here` edits in `action.mjs`.
+  5. `govkit/bin/lib/action.mjs` duplicates `acceptedExtraFilesOf` inline and places pure `appendOnlyDiff` decision logic inside `routeRun`, violating the code-design standard (`review` R11).
+- **Unchanged scenarios:** Unchanged scenarios in `execution` R7 (1, 2, 6), `review` R7 (1–4, 6–8), and `review` R8 (2, 4–6, 8) remain covered by existing passing tests in Tasks 1, 2, 4, 7, 8, and 11 except where `loop-cli.test.mjs`, `loop.test.mjs`, and `hand-rereview.test.mjs` failed in the mechanical check; all affected scenarios require a green mechanical check after remediation.
+
+## Findings
+- [open] Task 3 proof and the project check fail because Task 4 changed `fileLoopEvidence` (`govkit/bin/lib/hand.mjs:885`) to write `route: delivered` on `outcome: done` loop entries without updating `tests/govkit/loop-cli.test.mjs:379-400`, which still asserts `route: pending` (`0 !== 2`) · evidence: mechanical check (`tests/govkit/loop-cli.test.mjs:398`) and diff of `govkit/bin/lib/hand.mjs:885` · touches: delivery
+- [open] Tasks 5 and 6 proofs and the project check fail because Task 7 added an unconditional `loadGatesConfig(repo, {kitRoot}).config` call inside `executionPolicy` (`govkit/bin/lib/loop.mjs:125`), which runs `git worktree list` against the synthetic `repo: '/r'` used by `tests/govkit/loop.test.mjs:586-609` and throws `GitError: fatal: cannot change to '/r'` · evidence: mechanical check (`tests/govkit/loop.test.mjs:586`) and diff of `govkit/bin/lib/loop.mjs:125` · touches: delivery
+- [open] Tasks 9 and 10 proofs fail because Task 9's new test at `tests/govkit-slow/hand-rereview.test.mjs:600` calls `loadGatesConfig(process.cwd(), {kitRoot}).config`, which throws `GitError: not a git repository` when `deliver-check` executes inside a non-git snapshot directory; additionally lines 636–649 assert `pkt3.numbers` equals `[3]` rather than asserting `Where: here` refusal as the test title claims · evidence: mechanical check (`tests/govkit-slow/hand-rereview.test.mjs:537`) and `tests/govkit-slow/hand-rereview.test.mjs:600,636-649` · touches: delivery
+- [open] Task 10's `delivery corrected` guard allows silent mutations to `# Intent`, `## Ratings`, protected `plan.meaning`, and `## Execution exceptions` without a plan review or owner approval: `checkReviewedPlan(..., {forDeliveryCorrected: true})` (`govkit/bin/lib/plan-state.mjs:226`) sets `planChanged = false`, skipping `samePlanSections`, and `appendOnlyDiff` (`govkit/bin/lib/action.mjs:1076-1091,1145`) only compares `parsePlan(...).tasks` without checking protected sections or HEAD/worktree equality · evidence: diff of `govkit/bin/lib/plan-state.mjs:226` and `govkit/bin/lib/action.mjs:1005,1076-1091,1145`; violates Task 10.2 and `review` R7 · touches: delivery
+- [open] Tasks 6–7's declared non-protected write-list extension and paused `write-scope-miss` resume are not wired end-to-end in production `loop.mjs`: (1) `settleThroughHand` (`govkit/bin/lib/loop.mjs:247-250`) drops `taken.loopOutside`, so `loop-core.mjs:collect()` never receives it; (2) `executionPolicy.file` (`govkit/bin/lib/loop.mjs:190-195`) ignores the 4th `{acceptedExtraFiles}` argument and never passes it to `fileLoopEvidence`, breaking ledger persistence and `authorizedPaths` carry-over; (3) `worktreeProof` / `executionPolicy.proof` never populate `verifiedPaths`/`coveredPaths` (only mocked in unit tests), so declared unprotected extensions can never auto-continue in a real run; and (4) `resumePausedScopeMiss` (`govkit/bin/lib/loop.mjs:311`) has no production caller in `loop.mjs` or `action.mjs` · evidence: `govkit/bin/lib/loop.mjs:154-164,190-195,243-254,311` and `govkit/bin/lib/loop-core.mjs:161,398,481`; leaves `execution` R7 scenario 4 unfulfilled end-to-end · touches: delivery
+- [open] Task 8's in-code stale proof refresh is not invoked at worker-only loop exit or after planner-side `Where: here` edits: `executionPolicy.refreshCompletedProofs` (`govkit/bin/lib/loop.mjs:165-173`) is never called by `loop-core.mjs`, `yield()` (`govkit/bin/lib/loop.mjs:174-186`) returns `null` at line 178 whenever no `Where: here` task is pending (`idx < 0`), and `govkit/bin/lib/action.mjs` never calls `refreshStaleProofs` for planner-side `Where: here` edits · evidence: `govkit/bin/lib/loop.mjs:165-186`, `govkit/bin/lib/loop-core.mjs:491-495`, and `govkit/bin/lib/action.mjs`; leaves Task 8.3–8.4 and `execution` R7 scenario 3 incomplete end-to-end · touches: delivery
+- [open] Code-design standard (`review` R11) violations in `govkit/bin/lib/action.mjs`: `startRun` (`govkit/bin/lib/action.mjs:449-462`) duplicates `acceptedExtraFilesOf` (`govkit/bin/lib/loop.mjs:291-306`) inline instead of calling its single owner, and `routeRun` (`govkit/bin/lib/action.mjs:1076-1091`) places the pure `appendOnlyDiff` decision logic directly inside the overgrown `action.mjs` (2077 lines vs 1788 limit) instead of `action-core.mjs` as planned · evidence: diff of `govkit/bin/lib/action.mjs:449-462,1076-1091` and `govkit/bin/lib/loop.mjs:291-306` · touches: delivery
+- [note] Task 1 evidence entry 7 notes that fixture tokens in `tests/govkit/section-hash.test.mjs` and `tests/govkit/plan.test.mjs` were corrected after implementation so the prior red run only established the missing interface; all 237 tests pass in the mechanical check, and the corrected assertions match `protectedPlanMeaning` accurately.
