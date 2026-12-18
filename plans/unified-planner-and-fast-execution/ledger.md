@@ -541,3 +541,29 @@ Removed to pay for it:
 Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included, Execution exceptions.
 ## What changed
 - Added `govkit/bin/lib/ask-composer.mjs` to `Parts affected` and Task 3 (`Write:`) so `follows()` aligns `planReview` with `isAllLowUnprotected` (all three ratings `low`, unprotected), and updated Task 3 to allow progressive `# Plan` without `: <name>` in `parseChangePlan`/`checkPlan`.
+
+---
+
+entry: 10
+kind: plan-review
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 7817c0126
+summary: Re-check passed: ask-composer.mjs added to Parts affected and Task 3; progressive # Plan fix scoped cleanly
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 7817c0126: plans/unified-planner-and-fast-execution/change.md (`Parts affected` and Task 3), plans/unified-planner-and-fast-execution/ledger.md (owner approval "Yes").
+
+## Judgment
+Passed. Adding `govkit/bin/lib/ask-composer.mjs` to `Parts affected` and Task 3 (4 writes, 4 steps) resolves both Task 3 findings cleanly without expanding scope beyond aligning `follows()` with `isAllLowUnprotected` and fixing progressive `# Plan` name parsing in `plan.mjs`.
+
+## Findings
+none
