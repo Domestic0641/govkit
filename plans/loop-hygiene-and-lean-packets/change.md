@@ -150,17 +150,18 @@ not applicable: no kit-text files (cards, rules, standards, or templates) are ed
 
 ### 1. Close terminal non-filed loop worker sessions and recovery
 Realizes: A finished session is closed
-Write: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
+Write: `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`
 Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`, `capabilities/sessions.md`
 Verify: command
 Actions: none
 - 1.1 `govkit/bin/lib/hand.mjs`: add a loop-specific terminal-only close helper that closes settled non-filed loop worker sessions idempotently while keeping logs readable and preserving ordinary non-loop failed-hand behavior.
-- 1.2 `govkit/bin/lib/loop-core.mjs`: invoke the terminal-only close seam on settled non-filed outcomes (proof failure/retry, escalation, blocked, partial, malformed, scope/filing failure) and recovery, never closing active, timeout, unknown, or uncertain workers.
-- 1.3 `tests/govkit/loop.test.mjs`: add tests for settled non-filed loop worker closes, recovery, and negative timeout/unknown/active guards.
-- 1.4 `tests/govkit-slow/loop-hand.test.mjs`: add tests for loop-specific terminal close with readable logs, refused-close retry/idempotence, and preserved ordinary non-loop failed-hand behavior.
+- 1.2 `govkit/bin/lib/loop.mjs`: wire the terminal-only close callback into `executionHost` / `executionPolicy` so the live loop passes it to `loop-core.mjs` without importing I/O into the pure core.
+- 1.3 `govkit/bin/lib/loop-core.mjs`: invoke the injected terminal-only close seam on settled non-filed outcomes (proof failure/retry, escalation, blocked, partial, malformed, scope/filing failure) and recovery, never closing active, timeout, unknown, or uncertain workers.
+- 1.4 `tests/govkit/loop.test.mjs`: add tests for settled non-filed loop worker closes, recovery, and negative timeout/unknown/active guards.
+- 1.5 `tests/govkit-slow/loop-hand.test.mjs`: add tests for loop-specific terminal close with readable logs, refused-close retry/idempotence, and preserved ordinary non-loop failed-hand behavior.
 Proof: `node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with all new assertions green.
 Where: a worker
-Profile: executor: focused 4-file session-close seam with command-run proof
+Profile: executor: focused 5-file session-close seam with command-run proof
 
 ### 2. Clean prior ended loop terminals with output preservation and clear dead-loop idle hand fences
 Realizes: A finished session is closed
