@@ -11,7 +11,37 @@ import {standingLine} from './models-core.mjs';
 import {BLOCKED_TARGET, FINDINGS_TARGET} from './framework-core.mjs';
 import {didYouMean} from './suggest.mjs';
 import {evaluateGates, evaluateTaskExecution} from './gates-core.mjs';
-import {protectedPlanMeaning} from './section-hash.mjs';
+import {protectedPlanMeaning, hashSections} from './section-hash.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+
+// Checks that `nowText` only appends task(s) to `thenText` while keeping protected sections and all prior tasks unchanged.
+export function appendOnlyDiff(thenText, nowText, {expectedAppended = null} = {}) {
+  if (thenText == null || nowText == null) return {ok: false, reason: 'missing standing plan or current plan'};
+  if (isChangeFormat(thenText) && isChangeFormat(nowText)) {
+    const ha = hashSections(thenText), hb = hashSections(nowText);
+    if (ha.intent !== hb.intent) return {ok: false, reason: '# Intent was modified'};
+    if (ha.plan.meaning !== hb.plan.meaning) return {ok: false, reason: 'protected plan meaning was modified'};
+    if (ha.plan.exceptions !== hb.plan.exceptions) return {ok: false, reason: '## Execution exceptions was modified'};
+  }
+  const prior = parsePlan(thenText).tasks.filter(x => x.n !== null);
+  const curr = parsePlan(nowText).tasks.filter(x => x.n !== null);
+  const priorByN = new Map(prior.map(x => [x.n, x]));
+  const appended = [];
+  for (const x of curr) {
+    const was = priorByN.get(x.n);
+    if (!was) appended.push(x.n);
+    else if (was.raw !== x.raw) return {ok: false, reason: `prior task ${x.n} was modified`};
+  }
+  for (const x of prior) {
+    if (!curr.some(c => c.n === x.n)) return {ok: false, reason: `prior task ${x.n} was removed`};
+  }
+  if (expectedAppended !== null) {
+    const exp = new Set(expectedAppended);
+    const extra = appended.filter(n => !exp.has(n));
+    if (extra.length) return {ok: false, reason: `unexpected appended task${extra.length > 1 ? 's' : ''}: ${extra.join(', ')}`};
+  }
+  return {ok: true, prior, curr, appended};
+}
 
 // One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
 export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;

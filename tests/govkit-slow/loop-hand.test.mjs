@@ -262,7 +262,8 @@ function realHost(wt, x, taken = true) {
   return {host, launches, calls};
 }
 const realPolicy = (wt, x, over = {}) => ({...executionPolicy({repo: wt, name: 'p1', ctx: x}),
-  proof: () => ({ok: true, verdict: 'passed', boundedOutput: 'the proof passed in the test', command: 'true'}), ...over});
+  proof: () => ({ok: true, verdict: 'passed', boundedOutput: 'the proof passed in the test', command: 'true'}),
+  refreshCompletedProofs: () => ({ok: true}), ...over});
 
 test('real filing receipt: two real filings each advance the loop and leave one identified evidence entry per task', () => inRepo(repo => {
   const wt = ready(repo, TWO_TEXT);

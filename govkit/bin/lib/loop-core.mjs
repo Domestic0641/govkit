@@ -274,6 +274,10 @@ export function progress(loop) {
   if (!next) {
     const y = loop.policy?.yield?.();
     if (y) return blockLoop(loop, y);
+    const refreshed = loop.policy?.refreshCompletedProofs?.(loop);
+    if (refreshed && refreshed.ok === false) {
+      return blockLoop(loop, {kind: 'proof-refresh-failed', task: refreshed.failedTask ?? null, why: refreshed.finding ?? 'a completed task proof failed on refresh', refreshed, reopened: false});
+    }
     st.state = 'finished'; st.current = null;
     if (loop.save().adopted) return stoppedStep(loop);
     notify(loop);
@@ -491,6 +495,10 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   if (st.tasks.every(t => t.state === 'passed')) {
     const y = loop.policy?.yield?.();
     if (y) return blockLoop(loop, y);
+    const refreshed = loop.policy?.refreshCompletedProofs?.(loop);
+    if (refreshed && refreshed.ok === false) {
+      return blockLoop(loop, {kind: 'proof-refresh-failed', task: refreshed.failedTask, why: refreshed.finding, refreshed, reopened: false});
+    }
     st.state = 'finished';
   } else st.state = 'running';
   // A stop written after the post-proof read but before this final save is the run's end: it is never replaced by the pass this step proposed.

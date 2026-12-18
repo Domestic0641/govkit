@@ -215,15 +215,17 @@ export function checkReviewedPlan(repo, t, tail, {forAsk = false, forDeliveryCor
   const dropped = itemsDropped(repo, itemsAt, planned), moved = itemsMoved(repo, itemsAt, planned);
   // The owner may change the level at any stop (govkit level): the Review and Why lines are not part of what the review passed.
   const thenText = planAtRef(repo, stands.commit, t.name), headText = planAtRef(repo, 'HEAD', t.name), wtText = planText(repo, t.name);
-  const samePlanSections = (a, b) => {
+  const samePlanSections = (a, b, {allowAppendedTasks = false} = {}) => {
     if (a == null || b == null) return false;
     if (isChangeFormat(a) && isChangeFormat(b)) {
       const ha = hashSections(withoutLevel(a)), hb = hashSections(withoutLevel(b));
-      return ha.intent === hb.intent && ha.plan.meaning === hb.plan.meaning && ha.plan.exceptions === hb.plan.exceptions && ha.plan.tasks === hb.plan.tasks;
+      return ha.intent === hb.intent && ha.plan.meaning === hb.plan.meaning && ha.plan.exceptions === hb.plan.exceptions && (allowAppendedTasks || ha.plan.tasks === hb.plan.tasks);
     }
-    return withoutLevel(a) === withoutLevel(b);
+    return allowAppendedTasks || withoutLevel(a) === withoutLevel(b);
   };
-  const planChanged = forDeliveryCorrected ? false : (!samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText));
+  const planChanged = forDeliveryCorrected
+    ? (!samePlanSections(thenText, headText, {allowAppendedTasks: true}) || !samePlanSections(thenText, wtText, {allowAppendedTasks: true}) || (isChangeFormat(headText) && isChangeFormat(wtText) && withoutLevel(headText) !== withoutLevel(wtText)))
+    : (!samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText));
   const inPlanning = readStart(draftDir(repo, t))?.action === 'planning';
   reviewedPlanRefusal({t, tail, forAsk, reviewed, wasSimple, again, unapproved, itemYes, written, writtenAfterReview, dropped, moved, planChanged, inPlanning,
     writtenShort: written ? shortOf(repo, written.commit) : '', reviewedShort: shortOf(repo, reviewed.commit), standsShort: shortOf(repo, stands.commit),

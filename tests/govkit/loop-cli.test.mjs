@@ -376,7 +376,7 @@ function doneResult(wt, id, mark, routeLine = 'pending') {
   return fillText(skel, {outcome: 'done', summary: mark}).replace(/## Proof observed\n[\s\S]*?(?=\n## |$)/, `## Proof observed\n${proof}`)
     .replace(/^route: .*$/m, `route: ${routeLine}`);
 }
-test('two loop attempts leave one settled evidence entry each, their route pending, and count no round since the owner\'s last answer', () => inRepo(repo => {
+test('two loop attempts leave one settled evidence entry each, their route delivered, and count no round since the owner\'s last answer', () => inRepo(repo => {
   const wt = ready(repo);
   const {l} = fake(), x = ctx(wt, {launcher: l});
   const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
@@ -395,7 +395,7 @@ test('two loop attempts leave one settled evidence entry each, their route pendi
   assert.match(text, /LOOP-MARK-1/); assert.match(text, /LOOP-MARK-2/);
   assert.equal((text.match(/^task: 1$/gm) ?? []).length, 1);
   assert.equal((text.match(/^task: 2$/gm) ?? []).length, 1);
-  assert.equal((text.match(/^route: pending$/gm) ?? []).length, 2, 'the loop files each entry as pending');
+  assert.equal((text.match(/^route: delivered$/gm) ?? []).length, 2, 'the loop files each outcome: done entry as delivered');
   assert.ok(!/^route: findings$/m.test(text), 'the worker\'s own route is not the loop\'s');
   assert.equal(roundsSince(text).count, rounds, 'a loop attempt counts no round since the owner last answered');
 }));

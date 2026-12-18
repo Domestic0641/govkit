@@ -538,6 +538,7 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
   const {tasksPacket, loopInputsOf} = await import('../../govkit/bin/lib/hand-core.mjs');
   const {loadGatesConfig} = await import('../../govkit/bin/lib/gates-config.mjs');
   const {sha1} = await import('../../govkit/bin/lib/target.mjs');
+  return inRepo(repo => {
   const planText = [
     '# Plan: grouped',
     '',
@@ -597,7 +598,7 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
       ['5.3', {id: '5.3', tasks: [1]}],
     ]),
   };
-  const gatesConfig = loadGatesConfig(process.cwd(), {kitRoot}).config;
+  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
   const pkt = tasksPacket({
     text: planText,
     plan,
@@ -647,4 +648,5 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
     freshWarmTasks: [],
   }, {sha1});
   assert.deepEqual(pkt3.numbers, [3]);
+  });
 });

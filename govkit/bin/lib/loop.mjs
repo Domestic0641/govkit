@@ -122,7 +122,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     try { return parsePlan(planAtHead()); } catch { return null; }
   };
   const kitRoot = ctx?.kitRoot ?? DEFAULT_KIT_ROOT;
-  const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
+  let gatesConfig = null;
+  try { gatesConfig = loadGatesConfig(repo, {kitRoot}).config; } catch { /* synthetic non-git repo path */ }
   // The one queue the ordinary start reads too (`loopTasks`), so `loop start` and this process never see a different set of tasks.
   const tasks = () => (planNow() ? loopTasks(repo, name, {kitRoot}) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
@@ -160,7 +161,12 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
         const touched = (rec.attempts?.at(-1)?.changed ?? rec.changed ?? []).some(p => /^govkit\/(?:(?:cards|rules|records|standards|preamble)\/.+\.md|text-limits\.txt|start-limits\.txt)$/.test(p));
         return touched && existsSync(join(repo, 'govkit', 'bin', 'text-limits.mjs')) ? worktreeProof(repo, {name, proof: {command: 'node govkit/bin/text-limits.mjs --check', expected: ''}, limit, clock}) : {ok: true, verdict: 'structural', boundedOutput: '', command: null};
       }
-      return worktreeProof(repo, {name, assignment: a, verify, limit, clock});
+      const res = worktreeProof(repo, {name, assignment: a, verify, limit, clock});
+      if (res?.ok && !res.verifiedPaths && /\bnode\s+--test\b/.test(command)) {
+        const files = command.split(/\s+/).filter(tok => /\.test\.[cm]?js$/.test(tok));
+        if (files.length) return {...res, verifiedPaths: files, coveredPaths: files};
+      }
+      return res;
     },
     refreshCompletedProofs: (loop, {recordedProofs = null, extra = null} = {}) => {
       const draft = extra ?? draftEvidence(repo, name);
@@ -189,7 +195,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     // left to the engine, whose own handling turns it into the same blocker.
     file: (loop, rec, got) => {
       if (!ctx) return {ok: true, skipped: true, why: 'no command context: nothing is filed'};
-      const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});
+      const acceptedExtraFiles = got?.acceptedExtraFiles ?? rec?.attempts?.at(-1)?.acceptedExtraFiles ?? null;
+      const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand, ...(acceptedExtraFiles ? {acceptedExtraFiles} : {})});
       if (receipt?.filed === true) return {ok: true, filed: true, output: receipt.output};
       return {ok: false, why: firstLine(receipt?.output) || 'the evidence could not be filed', output: receipt?.output};
     },
@@ -247,7 +254,7 @@ function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
   if (taken.state === 'returned') {
     let text = taken.text ?? null;
     if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
-    return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
+    return {state: 'returned', text, hand: id, run: loop.run, task, why: null, ...(taken.loopOutside ? {loopOutside: taken.loopOutside} : {})};
   }
   if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id, transient: isTransientError(hostWhy)};
   return {state: 'unknown', why: `the hand is ${taken.state}${hostWhy ? ` (${hostWhy})` : ''}, so the attempt cannot be settled`, hand: id};

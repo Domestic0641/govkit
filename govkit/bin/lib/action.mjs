@@ -25,7 +25,7 @@ import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand as handRaw, handStop, handCheck as handCheckRaw, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, loopLines, loopActive} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
-import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy, executionHost, markStarted, authorizedPaths, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
+import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy, executionHost, markStarted, authorizedPaths, acceptedExtraFilesOf, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
 import {fileStore, stopLoopHost} from './loop-host.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
@@ -65,7 +65,7 @@ export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const handCheck = (ctx, opts = {}) => handCheckRaw(ctx, {timedReviewRecovery, ...opts});
 
 
-import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics as planWrittenBasicsCore, planWrittenVerdict, planYesLine, rated, ratedPlan, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
+import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, appendOnlyDiff, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, checkedSectionsFor, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics as planWrittenBasicsCore, planWrittenVerdict, planYesLine, rated, ratedPlan, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
 export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, snapshotCheckKind, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
 export const planWrittenBasics = ({rel, ...rest}) => planWrittenBasicsCore({rel: rel ?? artifactPathFor(rest.t.name, {isChange: false}), ...rest});
 
@@ -449,15 +449,7 @@ function startRun(ctx, opts) {
       if (d.entry === 'delivery-review') {
         try {
           const loopRec = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', `loop-${t.name}.json`), 'utf8'));
-          const extras = [];
-          const seenExtra = new Set();
-          for (const tr of loopRec?.tasks ?? []) for (const at of tr?.attempts ?? []) for (const x of at?.acceptedExtraFiles ?? []) {
-            if (!x?.path || !x?.reason) continue;
-            const k = `${tr.n}:${x.path}`;
-            if (seenExtra.has(k)) continue;
-            seenExtra.add(k);
-            extras.push(`- Task ${tr.n}: \`${x.path}\` — ${String(x.reason).trim()}`);
-          }
+          const extras = acceptedExtraFilesOf(loopRec).map(x => `- Task ${x.task}: \`${x.path}\` — ${x.reason}`);
           if (extras.length && !/^## Accepted extra files$/m.test(text)) {
             text = `${text.replace(/\s+$/, '')}\n\n## Accepted extra files\n\n${extras.join('\n')}\n`;
           }
@@ -1072,22 +1064,6 @@ function routeRun(ctx, opts) {
   const unansweredRound = () => {
     if (collapse(opts.owner)) return false;
     try { return roundsSince(readLedger(repo, t.name), name === 'delivery corrected' ? 'delivery-review' : 'latest').count >= STOP_AT; } catch { return false; }
-  };
-  const appendOnlyDiff = (thenText, nowText) => {
-    if (thenText == null || nowText == null) return {ok: false, reason: 'missing standing plan or current plan'};
-    const prior = parsePlan(thenText).tasks.filter(x => x.n !== null);
-    const curr = parsePlan(nowText).tasks.filter(x => x.n !== null);
-    const priorByN = new Map(prior.map(x => [x.n, x]));
-    const appended = [];
-    for (const x of curr) {
-      const was = priorByN.get(x.n);
-      if (!was) appended.push(x.n);
-      else if (was.raw !== x.raw) return {ok: false, reason: `prior task ${x.n} was modified`};
-    }
-    for (const x of prior) {
-      if (!curr.some(c => c.n === x.n)) return {ok: false, reason: `prior task ${x.n} was removed`};
-    }
-    return {ok: true, prior, curr, appended};
   };
   const declareDispositions = (lines, tasks, reviewEntry, extra = {}) => dispositionsOf({declared, lines, tasks, reviewEntry, ...extra});
   const roundLine = () => { const round = currentDeliveryReview(readLedger(repo, t.name)); return {round, lines: deliveryCorrections(round)}; };

@@ -1262,3 +1262,49 @@ test('accept runs post-proof diff & protection scan BEFORE file(), rejecting pro
   assert.equal(res.blocker.kind, 'protected-surface');
   assert.equal(filed, false, 'file() must never be called when post-proof drift hits a protected surface');
 });
+
+test('refreshCompletedProofs runs before marking loop finished and stops cleanly on failure', () => {
+  const mkLoop = refreshCompletedProofs => {
+    const host = {
+      dirty: () => [],
+      snapshot: () => ({index: {}, worktree: {}}),
+      usable: () => true,
+      changed: () => ['src/app.mjs'],
+      launch: () => ({ok: true, hand: 'h1'}),
+      result: () => ({
+        state: 'returned',
+        hand: 'h1',
+        run: 'r1',
+        task: 1,
+        text: 'entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: demo\naction: execute\nroute: pending\ndate: 2026-12-18\nsession: s\nauthority: -\nbase: abc\nsummary: done\ntask: 1\noutcome: done\nworker: h1\n',
+      }),
+      notify: () => ({ok: true}),
+    };
+    const policy = {
+      tasks: () => [{n: 1, write: ['src/app.mjs'], read: []}],
+      proof: () => ({ok: true, verdict: 'passed', command: 'test', boundedOutput: 'ok'}),
+      file: () => ({ok: true}),
+      yield: () => null,
+      refreshCompletedProofs,
+    };
+    return engine({plan: 'demo', run: 'r1', policy, host, store: memoryStore()});
+  };
+
+  let calls = 0;
+  const okLoop = mkLoop(() => { calls++; return {ok: true}; });
+  progress(okLoop);
+  const okRes = progress(okLoop);
+  assert.equal(okRes.action, 'accepted');
+  assert.equal(okLoop.state.state, 'finished');
+  assert.equal(calls, 1, 'refreshCompletedProofs runs once before marking finished');
+
+  let failCalls = 0;
+  const failLoop = mkLoop(() => { failCalls++; return {ok: false, failedTask: 1, finding: 'stale proof failed'}; });
+  progress(failLoop);
+  const failRes = progress(failLoop);
+  assert.equal(failRes.action, 'blocked');
+  assert.equal(failRes.blocker.kind, 'proof-refresh-failed');
+  assert.equal(failRes.blocker.task, 1);
+  assert.equal(failCalls, 1);
+  assert.equal(failLoop.state.state, 'blocked', 'must stop cleanly instead of finishing');
+});
