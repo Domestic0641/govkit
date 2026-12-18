@@ -31245,3 +31245,237 @@ No tests or host actions run. Did not inspect external Paseo implementation, eve
 
 ## Supersedes
 none
+
+---
+
+entry: 404
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Map exact code seams, line ranges, and test pins for (1) immutable completed tasks and in-code stale command proof refresh (deliveredTasks, pendingTaskList, repairTasks, repairFreshness, repairTasksFromPlan, worktreeProof, checkFor, evidence-stale checks when later tasks edit shared files or append new tasks) and (2) grouped post-review remediation task instead of reopening completed tasks (delivery-corrected, repair-outstanding, disposition parsing/traceability, deliver-check, and loop dispatch).
+concerns: execution,review
+status: open
+
+
+## Question
+Map exact code seams, line ranges, and test pins for (1) immutable completed tasks and in-code stale command proof refresh (deliveredTasks, pendingTaskList, repairTasks, repairFreshness, repairTasksFromPlan, worktreeProof, checkFor, evidence-stale checks when later tasks edit shared files or append new tasks) and (2) grouped post-review remediation task instead of reopening completed tasks (delivery-corrected, repair-outstanding, disposition parsing/traceability, deliver-check, and loop dispatch).
+
+## Where to look
+govkit/bin/lib/deliver.mjs,govkit/bin/lib/deliver-core.mjs,govkit/bin/lib/action.mjs,govkit/bin/lib/loop.mjs,govkit/bin/lib/loop-core.mjs,govkit/bin/lib/plan-core.mjs,govkit/bin/lib/hand.mjs,tests/govkit-slow/deliver.test.mjs,tests/govkit-slow/action-corrections.test.mjs,tests/govkit-slow/hand-rereview.test.mjs,tests/govkit-slow/delivery-gates.test.mjs
+
+## Budget and stop
+25m
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 405
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Map exact code seams, line ranges, and test pins for (1) per-task and per-phase 2-round execution owner-stop counter reset in finding-core.mjs (roundsSince and all callers) and preventing passing loop task entries from being stamped route:blocked when a later task blocks (hand.mjs fileLoopEvidence and action.mjs pending-entry route stamping), and (2) recoverable non-protected Write-list misses and retry edit continuity (loop-core.mjs writeBoundary, collect, startTask, ownedPaths, accept, retry baselines, protected-surface classification in govkit/bin/lib/, and tests).
+concerns: execution,review
+status: open
+
+
+## Question
+Map exact code seams, line ranges, and test pins for (1) per-task and per-phase 2-round execution owner-stop counter reset in finding-core.mjs (roundsSince and all callers) and preventing passing loop task entries from being stamped route:blocked when a later task blocks (hand.mjs fileLoopEvidence and action.mjs pending-entry route stamping), and (2) recoverable non-protected Write-list misses and retry edit continuity (loop-core.mjs writeBoundary, collect, startTask, ownedPaths, accept, retry baselines, protected-surface classification in govkit/bin/lib/, and tests).
+
+## Where to look
+govkit/bin/lib/finding-core.mjs,govkit/bin/lib/action.mjs,govkit/bin/lib/hand.mjs,govkit/bin/lib/loop-core.mjs,govkit/bin/lib/loop.mjs,govkit/bin/lib/gates-core.mjs,govkit/bin/lib/gates.mjs,tests/govkit/loop.test.mjs,tests/govkit/loop-integration.test.mjs,tests/govkit/loop-cli.test.mjs,tests/govkit/check-route.test.mjs,tests/govkit-slow/loop-hand.test.mjs,tests/govkit-slow/hand-return.test.mjs
+
+## Budget and stop
+25m
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 406
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Map exact code seams, line ranges, and test pins for (1) excluding non-protected plan metadata (Parts affected, Kit text proof, Research relied on, and any other non-protected subsection) from plan.meaning hash in section-hash.mjs, all downstream plan.meaning/hash consumers, and backward compatibility with stored hashes; (2) exact capability/kit-text edits needed in capabilities/execution.md (including stale profile names), capabilities/review.md, govkit/cards/, govkit/rules/, and govkit/text-limits.txt headroom; and (3) any ratcheted LOC/architecture/cycle structural test limits in tests/govkit/ affecting files we will edit (especially action.mjs).
+concerns: planning,kit-text
+status: open
+
+
+## Question
+Map exact code seams, line ranges, and test pins for (1) excluding non-protected plan metadata (Parts affected, Kit text proof, Research relied on, and any other non-protected subsection) from plan.meaning hash in section-hash.mjs, all downstream plan.meaning/hash consumers, and backward compatibility with stored hashes; (2) exact capability/kit-text edits needed in capabilities/execution.md (including stale profile names), capabilities/review.md, govkit/cards/, govkit/rules/, and govkit/text-limits.txt headroom; and (3) any ratcheted LOC/architecture/cycle structural test limits in tests/govkit/ affecting files we will edit (especially action.mjs).
+
+## Where to look
+govkit/bin/lib/section-hash.mjs,govkit/bin/lib/plan.mjs,govkit/bin/lib/gates.mjs,govkit/bin/lib/gates-core.mjs,govkit/bin/lib/action.mjs,capabilities/execution.md,capabilities/review.md,capabilities/planning.md,govkit/cards/,govkit/rules/,govkit/text-limits.txt,tests/govkit/section-hash.test.mjs,tests/govkit/change-artifact.test.mjs,tests/govkit/
+
+## Budget and stop
+25m
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 407
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Mapped task completion, proof freshness, review correction and dispatch seams with existing and missing regression pins.
+concerns: execution,review
+answers: 1
+outcome: answered
+
+## Answer
+Observation (high confidence, static inspection): completion and proof freshness are currently coupled. `deliver.mjs:316-330` takes only the latest committed done evidence, locates its first ledger commit, and requires matching task terms and code, except same-own-code and `laterTaskFiles`. The latter (`deliver.mjs:390-403`) permits changed paths only for fresh-format tasks, only where other tasks write them, and excludes the earlier task's own Write and proof paths. Consequently a later task editing a shared path invalidates the earlier completion and returns it to the queue; appending a task does not by itself change its terms, but it can alter attribution of subsequent changes. `pendingTaskList` (`deliver.mjs:249-267`) also overlays drafted evidence and current repairs using `deliver-core.mjs:191-210`; a non-done latest result remains pending. It calls `deliveredTasks` without forwarding its own candidate plan/tree, an important candidate-state seam.
+
+Observation: `worktreeProof` (`deliver.mjs:95-124`) executes pinned commands in the current worktree and fingerprints inputs, but observation and command-free structural modes do not run a command; this is separate from the snapshot-based independent delivery check. `deliver.mjs:530-679,681-698` executes/reuses delivery proofs and project check, fingerprints inputs and records results; `deliver-core.mjs:47-72` decides proof/project coverage and reuse; `verification-inputs.mjs:36-56` defines input fingerprints. `action.mjs:760-804` separately requires latest done evidence, observed proof, genuine base/entry ancestry and authority; its `afterReview`, `settled`, historical-red and unchanged-task alternatives must be considered independently of queue membership. Merely changing `deliveredTasks` risks allowing historical completion to stand as current proof: immutable completion needs a separate current-proof decision with explicit failure/unknown handling and provenance, not a blanket bypass of `evidence-stale`. Proof refresh must distinguish command from observation/structural and preserve independent delivery-check requirements.
+
+Observation: current review repair is explicitly a reopening model. `action-core.mjs:17-24,324-352` parses canonical FINDING=review or task numbers, validates every current corrected/accepted delivery line and existing task, restricts accepted lines to review, and routes based on pending/reopened work. `action.mjs:1038-1109` validates and selects correction routes; `:1468-1469` pins review entry and each mapping as commit trailers. `deliver.mjs:127-157,225-242` reads the newest applicable round and maps it to approved task numbers, with warm-anchor/reopened admission (`:158-224`). `deliver-core.mjs:155-176,191-230` selects and checks repair evidence; `deliver.mjs:269-311` requires genuinely new post-correction done evidence, base ancestry and holding terms/code. Both execute delivered (`action.mjs:1348-1356`) and a passing delivery verdict (`:760-765`) block outstanding repairs. `action.mjs:389-397,955-963,1193-1198` and `advance.mjs:288` independently consume this state.
+
+Inference (high confidence on seams, design not decided): one grouped new remediation task per review round requires preserving a round-specific finding-to-remediation trace rather than mutating prior task completion, retaining accepted/review-only and stale/duplicate/missing mapping guards. It needs a defined creation/approval boundary for the new task and compatibility for already-pinned historical dispositions. Dispatch (`loop.mjs:67-112,116-166`; `hand.mjs:125-148`; `hand-core.mjs:150-205,239-275`; `gates-core.mjs:258-267`; `plan.mjs:1031,1159-1165`) must agree on the new task and carry all and only its mapped finding lines, while preserving admission and Where-here behavior. `loop-core.mjs:51,134,383` owns engine and write-scope/recovery enforcement. `deliver-check` must include the new task without losing current proof for original tasks; correction-only selection and reuse need explicit verification, not assumption.
+
+Test pins and proposed new cases: `tests/govkit-slow/deliver.test.mjs:288-356,543-580,602-629,748-782` pins reuse, changed proof, old invalidation behavior, exact path attribution, latest outcome, worktree modes and reopened annotations. Replace contradictory expectations only as approved; add two serial tasks sharing Write/proof paths, completed-task immutability, newly appended task, changed proof command, failed/unknown refresh, command-free mode and draft/candidate-tree cases. `tests/govkit-slow/delivery-gates.test.mjs:260-345,377-417,430-531,569-572,620` pins forged/stale evidence, correction rounds, genuine evidence and red baseline: add provenance forgery, stale refresh, grouped remediation completeness and next-round isolation. `tests/govkit-slow/action-corrections.test.mjs:632-809,948-965` pins route, repair dispatch/recovery and declaration refusals: add multiple corrected lines grouped to one new task, accepted review-only, mixed/partial declarations and no completed-task rerun. `tests/govkit-slow/hand-rereview.test.mjs:342-352,398-439` pins single-task dispatch and per-task trace/admission: add grouped lines in ordinary and loop packets, no unrelated lines, planner-only and retry/recovery. These are test proposals, not observed failures.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`: exists; completion, current checks and repair round gates above.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/action-core.mjs`: exists; routing, declaration validation, trailers and stale evidence checks above.
+- `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/advance.mjs`: exists; queue, admission, hand trace and loop enforcement above.
+- `govkit/bin/lib/plan-core.mjs`: missing; actual task parsing and validation are in `govkit/bin/lib/plan.mjs` (exists; assignment projection at :676 and admission validation at :1031-1165).
+- `govkit/bin/lib/verification-inputs.mjs`, `govkit/bin/lib/proof-results.mjs`: exists; proof fingerprints and command/result parsing.
+- `govkit/bin/govkit.mjs`: exists; CLI disposition syntax, repeatable option and route forwarding (:7,61-62,101,114,218).
+- `govkit/cards/execute.md:14`, `govkit/cards/planning.md:138`, `govkit/rules/findings.md:13`: exists; re-entry and current delivery correction wording may need alignment. `govkit/cards/completion.md:49` concerns a completed plan, not a completed task.
+- `capabilities/execution.md:63-87`, `capabilities/review.md:71-95,121-132,199-200`, `capabilities/records.md:5-13`: exists; command verification, independent current proof, reuse, review-only path and provenance constrain implementation.
+- `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`: exists; focused pins above.
+
+## External sources
+None needed for this repository-specific seam map; no claim of an external practice survey.
+
+## What this changes
+Rules in separate historical task completion versus fresh proof, and a shared grouped-remediation identity with traceability and round-bound evidence across routing, dispatch and review. Rules out fixing only the queue or simply treating a stale worker claim as current proof. Existing requirements and owner-approved meaning govern any behavior change; this report grants no authority to change them.
+
+## Not checked
+Static targeted reading and search only; no tests or commands under test were run. Did not exhaustively inspect every caller, historical plan, open plan, all delivery-check reuse implementation or every related test; cited line ranges identify starting points, not proof of complete impact coverage. No external ratings/practice research performed. The precise grouped-task creation mechanism and legacy migration policy remain design questions.
+
+## Supersedes
+None.
+
+---
+
+entry: 408
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Mapped execution-round counting, passing-evidence route stamping, and write-boundary and retry attribution across loop and hand guards, with focused test pins.
+concerns: execution,review
+answers: 2
+outcome: answered
+
+## Answer
+Observations (high confidence from code, not runtime verification):
+
+1. `govkit/bin/lib/finding-core.mjs:15-56` counts blocked/findings evidence by cycle, not independently per task: contiguous evidence for distinct tasks of the same route is grouped, a different attempt on the same task starts a round, and other intervening entries break grouping without resetting prior execution rounds. Approval/completion reset all; an owner answer citing entries resets their entire cycles. The latest cycle selects the returned count. The requested task/phase reset therefore needs explicit semantics for task identity, transitions, missing task headers, and cited answers; simply resetting on every evidence entry loses duplicate/multi-entry grouping. Callers: `action.mjs:19,549,1047-1055,1122` (third-round owner stop, its preview and plan-review guard); `ledger-state.mjs:6-9` exports a default-only wrapper used by `inputs.mjs:303-306` and re-exported by `finding.mjs`; other public consumers/tests call this wrapper. Keep planning and delivery review counters independent and check both display and refusal behavior.
+
+2. `hand.mjs:851-870` forces loop-filed, proof-passing evidence to `pending`; `action.mjs:1274-1290` validates then stamps every pending entry with the action route. Thus a later blocked execute route can stamp earlier successful evidence `blocked`, affecting the counter and the record. A fix must distinguish verified loop passes from genuinely blocked evidence without allowing a worker's asserted route to create authority, and retain normal routing/receipt/idempotence. `loop.mjs:160-171` is the filing policy call and `loop-core.mjs:402-416` files only after proof.
+
+3. `loop-core.mjs:135-139,331-361` treats every returned attempt's outside-Write edit as an immediate out-of-scope stop before validation and proof; no protected classification is performed here. But the real hand-return layer runs first: `hand.mjs:790-814` calls `pinnedProblem`; `hand-core.mjs:409-434` rejects any outside-Write index or worktree difference, before the loop can receive a returned result. `hand.mjs:167-168,420-422` and `hand-core.mjs:297-320` also refuse a same-terms retry if the previous snapshot differs outside Write; moved terms, missing snapshots, unsafe targets, symlinks/gitlinks, and read/write overlap independently stop. Any recovery change only in loop-core is therefore insufficient; preserve these fail-closed checks for other/unknown/unsafe changes and non-loop hands.
+
+4. `loop-core.mjs:263-278` skips dirty-workspace check for retries and takes a fresh snapshot each attempt. `collect:354-359` compares only that attempt's snapshot. `ownedPaths:382-400` prefers the first attempt snapshot but filters to Write, and `accept:402-411` authorizes only those paths; recovery also calls ownedPaths at `:455-508`. Therefore an edit left by a failed attempt and untouched by a later passing retry is not safely checked as a fresh retry edit or carried forward if outside Write; relaxing only the current comparison risks accepting/losing attribution. Distinguish first-attempt/task baseline from attempt baseline, record attributable paths across retry and restart, and ensure proof-time edits and subsequent task dirty checks do not authorize unrelated work. On absent or unreadable baseline fail closed rather than infer ownership. `authorizedPaths:127-133` is a separate new-run path that derives authorized dirty paths from completed draft tasks' Write lists; consider consistency on resumed runs.
+
+5. `gates-core.mjs:39-41,128,138-146` parses configured protected prefixes and capability-delta policy, and `protectedSurfaceTouched` returns matched paths and capability status; `govkit/config/gates.yaml:1-13` supplies trusted-default prefixes. `gates.mjs` is the configuration loading facade; policy must use trusted config rather than untrusted change-tree input, and preserve hard stops for protected changes, owner-only actions and unknown classifications. Classification of a path as non-protected does not itself approve a change of intent or a read-only path. These are implications for planning, not a claim that any particular recovery policy is already authorized.
+
+## Repository surfaces
+- `govkit/bin/lib/finding-core.mjs`, `finding.mjs`, `ledger-state.mjs`, `inputs.mjs`, `action.mjs` — exists; count, expose, display and enforce rounds. `action.mjs:809` builds cited owner-answer entry; `:1274-1290` routes pending draft entries.
+- `govkit/bin/lib/hand.mjs`, `hand-core.mjs` — exists; pin and retry guards precede loop collection; loop evidence filing and receipts. `hand-core.mjs:281-295` unsafe target check protects symlinks, gitlinks, read overlap and malformed targets.
+- `govkit/bin/lib/loop-core.mjs`, `loop.mjs` — exists; serial dispatch, snapshots, proof, file, ownership, retry and restart; real execution policy at `loop.mjs:115-175`.
+- `govkit/bin/lib/gates-core.mjs`, `gates.mjs`, `govkit/config/gates.yaml` — exists; protected classification and trusted policy configuration.
+- `tests/govkit-slow/action-corrections.test.mjs:227-286` — exists; direct counting tests, currently explicitly group contiguous distinct task evidence; also guard routes around :472 and later. Update expectations only for the intended semantics; add per-task, phase transition, duplicate, owner-answer and review separation cases.
+- `tests/govkit-slow/delivery-gates.test.mjs:190-215` — exists; owner-answer and count regression pins.
+- `tests/govkit-slow/loop-hand.test.mjs:121-180,266-296,306-340,389-418,506-517` — exists; real loop filing, idempotence, retry pin drift, folder scope, pure boundary. Add pass-then-block route stamping through actual execute route, not just direct filing.
+- `tests/govkit-slow/hand-return.test.mjs:744-751,760-804,824-841,869-875` — exists; index/worktree, rename/delete and untracked scope, same-term retry and refusal of out-of-scope leftovers. Pin loop-specific recovery and ensure ordinary hands still refuse; include protected, read-only, unsafe and unknown baselines.
+- `tests/govkit/loop.test.mjs:132-223,294-326,358-381,693-710,860-870` — exists; retries, immediate scope stop, no checking while worker out, dirty authorization, recovery and no-baseline. Add retry-leftover unchanged on pass, next-task continuity, proof edits and external dirt/restart cases.
+- `tests/govkit/loop-integration.test.mjs:54-107,147-165` — exists; real retried task and next task, real hand/loop integration; extend to catch the earlier hand-return boundary.
+- `tests/govkit/loop-cli.test.mjs:228-249,384-400` — exists; dirty authorization and loop attempt round count. `tests/govkit/check-route.test.mjs` exists; route checks, no specific new pin established. `tests/govkit/gates-core.test.mjs` exists; protected classification unit coverage.
+
+## External sources
+None needed; this is a repository-specific code and test map.
+
+## What this changes
+The plan must cover both hand and loop boundary layers, durable retry attribution and actual route stamping, not just a local writeBoundary relaxation. Counter work needs task/phase and owner-answer semantics explicit, plus compatibility of review counters and UI. Existing tests deliberately pin several behaviors to be changed; slow affected files must be named in task Proof under project rules. Preserve all genuine safety stops and owner authority.
+
+## Not checked
+No tests run; research only. Did not exhaustively inspect all capabilities, plans, documentation, or every route branch; line references are current worktree observations and suggested tests are not proof of coverage. No external search was needed.
+
+## Supersedes
+None.
+
+---
+
+entry: 409
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 7420b9fa7
+summary: Mapped meaning-hash consumers, compatibility hazards, governing text and structural test limits.
+concerns: planning,kit-text
+answers: 3
+outcome: answered
+
+## Answer
+Observation, high confidence: `govkit/bin/lib/section-hash.mjs:4-6,9-68` canonicalizes newlines, uses v1 domain-separated SHA-256 and parses fenced headings before routing all ordinary `# Plan` material into `plan.meaning`; only `## Tasks` and `## Execution exceptions` are split. Therefore listings, research and unknown sections currently change the digest. Do not remove them from `parseChangeSections`: `plan.mjs:816-906`, `change-artifact.mjs:35-56` and other consumers need the full text. Add a separate fence-aware hash projection. `change-artifact.mjs:32-56` defines owner-facing sections: Executive summary, Actions that need a yes, Simpler alternatives considered, Decisions, Risks and assumptions, How each scenario is shown, Not included; exceptions are independently hashed. It also omits What changes where, all unknown sections, Parts affected, Kit text proof and Research relied on. This is a possible whitelist, not proven authority to exclude every omitted section: # Plan preamble and legacy formats need explicit protection decisions. `capabilities/planning.md:160-175` expressly excludes implementation listings only when observable behavior, items, scenarios, exclusions, owner decisions and restricted actions are unchanged. Unknown sections must not become a way to hide protected content. `plan.mjs:40-67,576-582,1303-1314` has a different legacy `approvedOf` projection excluding only Parts affected and Kit text proof, and a wording-only guard; `action-core.mjs:417-424` likewise excludes only those two from changed-parts reporting. Research and What changes where have different treatment across projections; align deliberately rather than assuming all are equivalent.
+
+Observation: direct meaning-hash consumers are `plan-state.mjs:214-225` review/HEAD/worktree equality, `:350-361` persisted approval, `:408-423` approval verification, `:426-436` approved baseline; `action.mjs:1182` stored yesFor, `:1406-1408,1766,1932,1978-1982` checked route/open/yes binding; `action-core.mjs:357-409,490-495` flattens, persists and compares checked sections; `deliver-core.mjs:449-456` review-base reuse. `advance.mjs:146-151,196-203,240`, `plan.mjs:849`, `level.mjs:120`, `complete.mjs:223,411,698` use section presence or intent, ratings or delivery, not the meaning digest directly; `gates-core.mjs:339,361` requires section names only. `govkit/bin/lib/gates.mjs` is missing. Other hash uses were searched under all `govkit/bin`. Review-base reuse also compares tasks; narrowing meaning must not silently reuse a review whose input metadata matters.
+
+Compatibility inference, high confidence: replacing v1 digest invalidates previously persisted full-meaning hashes and pending `--check` / `yesFor` state even on unchanged files. `verifyApprovalHashes` only recognizes old whole-Intent digests, not old meaning digests; accepting an old digest computed from current text fails if metadata legitimately changed. A safe adapter can verify the old digest against the actual recorded approved/check snapshot, then compare protected projection of that snapshot to current text; never accept an old digest merely because a new projection matches some untrusted text. If the snapshot is unavailable, fail closed or request a fresh check. An explicit versioned digest plus compatibility for old approvals, route checks and yesFor is a design option; don't silently rewrite approvals or make historical hashes attest to content not actually checked. Tests must include unchanged old approval, metadata-only edits, protected drift, old check/yesFor, absent/tampered baseline and review reuse.
+
+Governing-text edits depend on approved requirements, not worker authority. `capabilities/execution.md:62-98` names the execution loop, verification, recovery and retry conditions; line 92 uses retired `normal-planner` and `strong-architect`, while `profiles.mjs:7,24,44` and `loop.mjs:143-144` use executor/strong-executor and tier slots, with retries only for command verification. Replace obsolete names with behavior tied to current judgment/tier profiles and verify modes, if the owner approves requirement edits. `capabilities/review.md:70-132,150-235` controls independent proof, findings, correction and separate cycle counts; any intended change to recovered proofs, retry counts, invalidation or review reuse needs precise scenario changes there, not just instructions. `govkit/cards/execute.md:13-31,48-49`, `worker.md:14-22`, `delivery-review.md:16-19`, `planning.md:78-85`, `plan-review.md:16-20`, `govkit/rules/findings.md:6-15` and `workers.md:8-16` are the corresponding operational seams. Exact replacement sentences cannot be established from this question alone: the requested recovery semantics and owner-approved requirement changes are not provided. Preserve the worker proof/retry and independent delivery check distinctions until explicitly changed. `govkit/docs/placement.md:69-89` requires sentence-level Kit text proof and owner's acceptance of limit raises/additions/removals.
+
+Structural observation: `tests/govkit/code-boundaries.test.mjs:11-48,63-70,103-117,121-152` checks pure-module transitive imports, no test-to-test imports and acyclic lib imports with assertions. Its LOC ratchet is diagnostic ONLY (`t.diagnostic`, no assertion), despite the test name: no actual test failure for exceeding it. The measured newline counts vs `tests/govkit/code-limits.txt` are action 2029/1788, action-core 505/430, deliver-core 459/393, plan-state 469/409, loop 285/249, loop-core 535/557, plan 1326/1475; unlisted section-hash 75, gates-core 523, advance 379 have the 400 default. These are existing overages or headroom, not claims of a clean baseline. Avoid growth in action and preserve pure boundaries/cycle freedom; new files have the same diagnostic 400-line cap.
+
+## Repository surfaces
+- `govkit/bin/lib/section-hash.mjs`, `plan.mjs`, `change-artifact.mjs`, `action.mjs`, `action-core.mjs`, `plan-state.mjs`, `deliver-core.mjs`, `advance.mjs`, `level.mjs`, `complete.mjs`, `gates-core.mjs`: exists; hash, projection, consumers and gates as above.
+- `capabilities/planning.md`, `capabilities/execution.md`, `capabilities/review.md`, `govkit/cards/execute.md`, `worker.md`, `planning.md`, `plan-review.md`, `delivery-review.md`, `govkit/rules/findings.md`, `workers.md`, `ratings.md`: exists; current requirements and instructions as above.
+- `govkit/text-limits.txt`: exists; exact file limits equal current `wc -c` for all inspected cards and rules, hence zero file-byte headroom; rendered limits also listed, not independently measured. A cut may offset additions in the same file, but rendered cards share rules and must also be checked. `--lower` only lowers, never raises/adds.
+- `tests/govkit/section-hash.test.mjs:26-64,97-210`: exists; fence, canonicalization, independence, checked sections and legacy Intent pins. Add explicit metadata exclusion/protected mutation and old-meaning cases; `tests/govkit/change-artifact.test.mjs:24-42` pins projection; `tests/govkit/plan.test.mjs:784-805` pins legacy listings; `tests/govkit/check-route.test.mjs:179-227,319-390` pins check invalidation; `tests/govkit-slow/action-corrections.test.mjs` pins wording-only route. `tests/govkit/loop.test.mjs:132,294,340,524,693,956`, `loop-cli.test.mjs:379`, `loop-integration.test.mjs:54` pin retry, recovery and counting. `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt` exist, as above. Any changed slow-lane file must be named in task Proof per project rule.
+- `govkit/bin/lib/gates.mjs`: missing; searched requested path and lib hash consumers.
+
+## External sources
+none needed: this is a repository-specific code and governing-text inventory.
+
+## What this changes
+Rules in a separate fence-aware projection and a snapshot-bound compatibility strategy with regression tests. Rules out simply hashing a smaller parsed `plan.meaning`, accepting old hashes against current untrusted content, assuming owner-facing projection alone settles every protection question, or relying on the LOC test to fail on growth. Text and requirement edits require the owner's approved scope and sentence proof; the given question alone does not authorize changed requirements.
+
+## Not checked
+No tests run: this is read-only research and no task Proof was assigned. Did not exhaustively read every card, historical ledger, active plan, or all loop implementation branches; rendered text byte headroom and historical baseline availability across every route need implementation-stage verification. No external research was needed. Test pins identify candidate affected files, not a claim that every test in them must run.
+
+## Supersedes
+none
