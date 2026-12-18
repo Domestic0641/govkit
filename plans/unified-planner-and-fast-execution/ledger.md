@@ -161,3 +161,22 @@ Do not build yet. The submitted meaning matches the approved snapshot; the propo
 - [open] Include the installation guide and assign each user instruction one maintained home. · evidence: govkit/docs/install-and-update.md:157–161 teaches three files and read_limit: 5 but is missing from Parts, Documentation and task 15. The other two user guides both propose the same launch instructions; link rather than duplicate and include hand.mjs in the stated proof inputs. · touches: tasks
 - [open] Replace the final fixture sweep with bounded, affected-only proofs and use the cheapest capable profile. · evidence: task 16 calls npm test without a root package.json and repeats slow proofs from tasks 5–9; seven steps and seven writes span unrelated workflows. Move verified fixture pins to their owning changes or split by contract; mechanical alignment alone does not justify strong-executor. Add the promised policy migration test to task 1 and avoid cross-module prose pins in tasks 11 and 13. · touches: tasks
 - [open] Bound the large worker packets and name the shared snapshot owner; extract mixed seams separately or justify growth. · evidence: action.mjs alone is 198063 bytes, hand.mjs 127964 and plan.mjs 94732 before tests and supporting reads; tasks 8–9 risk the roughly 60k token prompt. Tasks 11–14 exceed four writes and task 13 has seven steps. Narrow inputs or justify cohesive groups, and assign one diff collector to tasks 4–5 rather than separately calculating delivery and completion facts. Code design rules 4 and 6 require an extraction decision. · touches: tasks
+
+---
+
+entry: 3
+kind: owner-answer
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: level
+route: raised
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 699207a8f
+summary: level: risk high (plan unified-planner-and-fast-execution)
+
+
+## Rounds answered
+- risk high · raised: risk: Touches core gates, session ownership, and worktree/place-state cleanup safeguards (elevated per plan-review finding 2.1; isolated git worktree + removePlace primary-checkout guard prevent data loss)
+- ratings: sha256:e421ad42bdaa02ca902dabb03f9bec26d49f67ec09fed3444343edd4076aeace

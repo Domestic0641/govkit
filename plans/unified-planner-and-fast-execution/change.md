@@ -5,7 +5,7 @@ Items: unified-planner-and-fast-execution
 - sessions, proportion, execution, research, kit-text: Spawning a second planner session at Intent approval wastes time on cold starts while `gates.yaml` relies on brittle file-count cutoffs and opaque gate numbers (`Gate 0`–`Gate 7`). Planners also lack one consistent per-task execution rule and must hand-draft `research.question` entries to dispatch research.
 
 ## Ratings & models
-Risk: middle: Changes core gates, review/approval sequencing, session ownership, and agent-facing instructions (reversible in git, caught by tests)
+Risk: high: Changes core gates, review/approval sequencing, session ownership, and agent-facing instructions (reversible in git, caught by tests) · raised: Touches core gates, session ownership, and worktree/place-state cleanup safeguards (elevated per plan-review finding 2.1; isolated git worktree + removePlace primary-checkout guard prevent data loss)
 Openness: middle: Design space had several viable options for minimal governed flow, per-task execution criteria, and research budget, now settled
 Reach: high: Touches core gate policy, evaluator, framework output, session ownership, research CLI, and cards used by every change
 Models: planner=high.planner, plan-reviewer=high.reviewer, delivery-reviewer=high.planner, worker=executor, live-check=deepseek/deepseek-flash
