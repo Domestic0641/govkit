@@ -1328,3 +1328,41 @@ none
 
 ## Findings
 - [corrected] The project configuration still maps legacy planning.read_limit to readBudgetLines, outside this task's write scope. · evidence: govkit/bin/lib/config.mjs lines 80–88; effectiveReadBudget consumes readBudgetLines. · touches: tasks (the reviewer said delivery) · why: Added step 17.5 to remove legacy planning.read_limit mapping from govkit/bin/lib/config.mjs per owner's no-backwards-compatibility preference
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: execute
+route: blocked
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 4d273e915
+summary: Enforced stale-proof and HEAD-drift Gate 7 vetoes even with --owner in complete.mjs and verified all 10 tests in tests/govkit/advance.test.mjs pass.
+task: 4
+outcome: done
+worker: tasks-20261218124631 · gemini-4-hydrogen
+
+## Done
+- `govkit/bin/lib/complete.mjs`: removed the `!owner` guard on the `stale-proof-veto` and `head-drift-veto` check in `acceptedRun` so stale proofs and HEAD drift block completion (`retry-safe`) even when `--owner` is provided.
+- Verified `govkit/bin/lib/gate-snapshot.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/complete.mjs`, and `tests/govkit/advance.test.mjs` against Task 4.1–4.4.
+
+## Proof observed
+- Command: node --test tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+Observed: 10 tests run, 10 passed, 0 failed (`duration_ms 26132.836561`).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
