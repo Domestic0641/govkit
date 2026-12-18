@@ -114,14 +114,18 @@ The kit closes each session it started when that session's work is done.
 - THEN the worker's session is closed, its log can still be read, and it can be brought back for a second review
 
 #### Scenario: A failed worker
-- WHEN a hand-over failed
+- WHEN a non-loop hand-over failed
 - THEN the worker's session stays open until the work is handed again or the change ends
+
+#### Scenario: A terminal loop worker or ended loop terminal
+- WHEN a loop worker attempt finishes without being filed (failed, retried, escalated, partly done, or blocked) and is confirmed terminal, or when a new loop starts after an earlier loop ended
+- THEN the kit closes that terminal loop worker session and any prior ended loop terminal automatically while keeping its log readable and never killing an active or uncertain worker
 
 #### Scenario: A change ends
 - WHEN the owner accepts a change or withdraws it
 - THEN every worker session of the change is closed and the change's folder is removed, then made again empty so that the planner's session can still take a turn; the planner's session and the change's workspace are kept for the owner to read, talk to and close
 
-(plan `one-place-and-owner`)
+(plan `loop-hygiene-and-lean-packets`)
 
 ### Requirement: Every host is reached through the same operations (R5)
 The kit starts, names, places, wakes and closes sessions through one set of operations, and each host says which of them it lacks.
@@ -282,17 +286,17 @@ Long proofs and project checks remain visible and recoverable until their result
 (plan `delivery-convergence`)
 
 ### Requirement: Task execution runs as a visible background loop that wakes the planner only at boundaries (R13)
-The unified task execution loop runs as a visible background task for all worker tasks and wakes the planning session only at `Where: here` tasks, blockers, or completion.
+The unified task execution loop runs as a background process with accessible live status (detached by default, without requiring an interactive terminal tab) for all worker tasks and wakes the planning session only at `Where: here` tasks, blockers, or completion.
 
 #### Scenario: Worker finishes a task attempt inside the loop
 - WHEN a worker finishes a task attempt and the loop advances to the next worker task, retries, or escalates
-- THEN the planning session is not woken
+- THEN the planning session is not woken and live progress is written to the loop's status record and log
 
 #### Scenario: Loop reaches a planner boundary
 - WHEN the loop finishes all worker tasks, reaches a `Where: here` task, or stops on a blocker
 - THEN the loop wakes the planning session once with the recorded state
 
-(plan `unified-execution-loop`)
+(plan `loop-hygiene-and-lean-packets`)
 
 ### Requirement: Cancellation accounts for active workers (R14)
 Stopping a loop or worker prevents new starts and confirms whether active workers actually stopped, reporting any unconfirmed worker as unresolved.

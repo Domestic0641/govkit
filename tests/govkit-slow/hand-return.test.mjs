@@ -1072,3 +1072,57 @@ test('non-loop hands refuse outside-Write edits while loop hands parse ## Extra 
   assert.equal(loopRes.loopOutside.head, 'head123');
   assert.ok(loopRes.loopOutside.diffHash);
 });
+
+test('hand stop clears a dead-loop idle hand fence on confirmed close and retains it otherwise', () => inRepo(repo => {
+  const handId = 'tasks-20261213120000';
+  const handDir = join(repo, '.govkit', 'hand', handId);
+  const loopFile = join(repo, '.govkit', 'hand', 'loop-p1.json');
+  const writeHand = over => {
+    mkdirSync(handDir, {recursive: true});
+    writeFileSync(join(handDir, 'hand.json'), JSON.stringify({
+      id: handId, owner: 'loop', loopRun: 'loop-1', target: 'p1', unit: 'tasks 1',
+      state: 'running', ref: 'sess-1', started: '2026-12-13T12:00:00.000Z', ...over,
+    }, null, 2) + '\n');
+  };
+  const writeLoop = over => {
+    mkdirSync(join(repo, '.govkit', 'hand'), {recursive: true});
+    writeFileSync(loopFile, JSON.stringify({
+      version: 1, plan: 'p1', run: 'loop-1', state: 'blocked',
+      host: {kind: 'detached', pid: 99999999}, ...over,
+    }, null, 2) + '\n');
+  };
+
+  // 1. Dead loop + idle worker + confirmed close => fence cleared, state failed, closed true.
+  writeLoop();
+  writeHand();
+  const okLauncher = fake(repo, {stop: {out: {}}, inspect: {out: IDLE}, archive: {out: {}}, logs: {out: 'last'}});
+  const rOk = handStop(ctx(repo, {launcher: okLauncher.l, env: ME}), {id: handId, why: 'dead loop cleanup'});
+  assert.equal(rOk.state, 'failed', 'dead loop idle worker with confirmed close is marked failed');
+  const cleared = handJson(repo, handId);
+  assert.equal(cleared.closed, true, 'session closed');
+  assert.equal(cleared.unresolved, false, 'unresolved fence cleared');
+
+  // 2. Dead loop + idle worker + refused close => unresolved fence retained.
+  writeLoop();
+  writeHand();
+  const refuseClose = fake(repo, {stop: {out: {}}, inspect: {out: IDLE}, archive: {code: 1, err: 'refused'}});
+  const rRefused = handStop(ctx(repo, {launcher: refuseClose.l, env: ME}), {id: handId, why: 'close refused'});
+  assert.equal(rRefused.state, 'unresolved', 'refused close retains unresolved');
+  assert.equal(handJson(repo, handId).unresolved, true, 'fence remains unresolved');
+
+  // 3. Dead loop + running (active) worker => unresolved fence retained.
+  writeLoop();
+  writeHand();
+  const running = fake(repo, {stop: {out: {}}, inspect: {out: RUNNING}, archive: {out: {}}});
+  const rRunning = handStop(ctx(repo, {launcher: running.l, env: ME}), {id: handId, why: 'still running'});
+  assert.equal(rRunning.state, 'unresolved', 'active worker retains unresolved');
+  assert.equal(handJson(repo, handId).unresolved, true, 'fence remains unresolved');
+
+  // 4. Ordinary (non-loop) idle hand => unresolved fence retained.
+  writeLoop();
+  writeHand({owner: 'session', session: 'me'});
+  const ordinary = fake(repo, {stop: {out: {}}, inspect: {out: IDLE}, archive: {out: {}}});
+  const rOrd = handStop(ctx(repo, {launcher: ordinary.l, env: ME}), {id: handId, why: 'ordinary stop'});
+  assert.equal(rOrd.state, 'unresolved', 'ordinary non-loop hand retains unresolved on idle');
+  assert.equal(handJson(repo, handId).unresolved, true, 'fence remains unresolved');
+}));

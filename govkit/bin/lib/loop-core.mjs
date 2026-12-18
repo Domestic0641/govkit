@@ -39,7 +39,7 @@ export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSes
     plannerSession,
     tasks: (tasks ?? []).map(t => typeof t === 'object' && t ? t : {n: t}).map(t => ({n: t.n, write: [...(t.write ?? [])], read: [...(t.read ?? [])],
       profile: t.profile ?? null, verify: t.verify ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
-    current: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
+    current: null, pause: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
     host: {kind: null, id: null, pid: null},
   };
 }
@@ -230,7 +230,7 @@ const notifyText = state => state.state === 'finished'
 export {notifyText};
 export function blockLoop(loop, blocker) {
   const st = loop.state, rec = blocker?.task === undefined ? null : taskRec(st, blocker.task);
-  st.state = 'blocked';
+  st.state = 'blocked'; st.pause = null;
   st.blocker = {...blocker, at: iso(loop.clock())};
   if (rec) rec.state = 'blocked';
   // A stop another process already recorded wins over this proposed blocker: the run reports that stop's own reason and keeps its wake state.
@@ -368,6 +368,12 @@ function stoppedStep(loop) {
   return {action: loop.state.state, blocker: loop.state.blocker};
 }
 
+// The I/O shell checks the hand's terminal state again before closing it.
+function closeTerminal(loop, hand) {
+  if (!hand) return;
+  try { loop.policy?.closeTerminal?.(loop, hand); } catch { /* recovery can retry */ }
+}
+
 // Settles the attempt that is out: its boundary, its result, the proof, and what follows.
 function collect(loop, rec) {
   const st = loop.state, at = rec.attempts.at(-1);
@@ -379,8 +385,15 @@ function collect(loop, rec) {
       try { got = loop.host?.result?.(loop, {task: rec.n, attempt: at.attempt, hand: at.hand, ref: at.ref, profile: at.profile}) ?? {state: 'waiting'}; }
       catch (e) { got = {state: 'failed', why: firstLine(e), hand: at.hand}; }
     }
-    if (!got || got.state === 'waiting') { st.state = 'waiting'; loop.save(); return {action: 'waiting', task: rec.n, attempt: at.attempt}; }
+    if (!got || got.state === 'waiting') {
+      const prior = st.pause;
+      st.pause = got?.paused === true ? {why: boundedText(got.why || 'the worker is waiting for a permission answer', LOOP_TEXT_MAX), task: rec.n, attempt: at.attempt} : null;
+      st.state = 'waiting';
+      if (loop.save().adopted) return stoppedStep(loop);
+      return {action: 'waiting', task: rec.n, attempt: at.attempt, pause: st.pause, pauseChanged: JSON.stringify(prior ?? null) !== JSON.stringify(st.pause)};
+    }
   }
+  st.pause = null;
   at.result = null;
   if (got.hand && !at.hand) at.hand = got.hand;
   // The wait is over: a stop that landed while the worker was out ends the run here, and what came back is not settled into it.
@@ -390,13 +403,16 @@ function collect(loop, rec) {
   // still out is never retried into a second worker.
   if (got.state === 'timeout') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'timeout', task: rec.n, attempt: at.attempt, why: `the worker of task ${rec.n} did not come back in the time allowed`}); }
   if (got.state === 'unknown') { at.state = 'unknown'; at.settled = true; return blockLoop(loop, {kind: 'launch-unknown', task: rec.n, attempt: at.attempt, why: got.why ?? 'the worker cannot be read'}); }
+  // Only returned or failed host outcomes are terminal; never close an unreadable worker.
+  const close = () => { if (got.state === 'returned' || got.state === 'failed') closeTerminal(loop, at.hand); };
+  const stop = blocker => { close(); return blockLoop(loop, blocker); };
   // The boundary next, and only once the worker has returned: what this attempt edited must be the task's own files. A worker that is still out is
   // never stopped mid-turn on the edits it is making, and the check still lands before the proof runs.
   if (got.state === 'returned' && ![at.baseline, rec.attempts?.[0]?.baseline, st.baseline].some(s => s && canCompare(loop, s)))
-    return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'no usable baseline remains for the returned work'});
+    return stop({kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'no usable baseline remains for the returned work'});
   if (got.state === 'returned' && at.baseline && canCompare(loop, at.baseline)) {
     const changed = changedSince(loop, at.baseline);
-    if (changed === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
+    if (changed === null) return stop({kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
     const b = writeBoundary({changed, write: rec.write});
     if (!b.ok) {
       if (got.loopOutside && loop.policy?.gatesConfig) {
@@ -408,10 +424,10 @@ function collect(loop, rec) {
           gatesConfig: loop.policy.gatesConfig,
           proof: {ok: false},
         });
-        if (pre.action === 'blocked') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: pre.kind, task: rec.n, attempt: at.attempt, why: pre.why, paths: pre.paths}); }
+        if (pre.action === 'blocked') { at.state = 'failed'; at.settled = true; return stop({kind: pre.kind, task: rec.n, attempt: at.attempt, why: pre.why, paths: pre.paths}); }
         at.changed = changed;
       } else {
-        at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside});
+        at.state = 'failed'; at.settled = true; return stop({kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside});
       }
     } else {
       at.changed = changed;
@@ -420,13 +436,14 @@ function collect(loop, rec) {
   // A worker that failed to return anything usable is a failed attempt (retried only if transient; otherwise stopped for re-slicing); a return is validated entry by entry.
   const v = got.state === 'failed' ? {verdict: got.transient ? 'failed' : 'no-return', transient: got.transient === true, why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
   if (v.verdict === 'duplicate') {
+    close();
     at.state = 'duplicate'; at.settled = true;
     if (rec.state === 'passed') { loop.save(); return {action: 'duplicate', task: rec.n, attempt: at.attempt}; }
-    return blockLoop(loop, {kind: 'duplicate-result', task: rec.n, attempt: at.attempt, why: v.why});
+    return stop({kind: 'duplicate-result', task: rec.n, attempt: at.attempt, why: v.why});
   }
-  if (v.verdict === 'malformed' || v.verdict === 'mismatch') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'bad-result', task: rec.n, attempt: at.attempt, why: v.why}); }
-  if (v.verdict === 'blocked') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'worker-blocked', task: rec.n, attempt: at.attempt, why: v.why, findings: v.text ?? null}); }
-  if (v.verdict === 'failed' || v.verdict === 'no-return') return failAttempt(loop, rec, at, {verdict: v.verdict, transient: v.transient === true, output: v.why ?? null, hand: got.hand ?? at.hand});
+  if (v.verdict === 'malformed' || v.verdict === 'mismatch') { at.state = 'failed'; at.settled = true; return stop({kind: 'bad-result', task: rec.n, attempt: at.attempt, why: v.why}); }
+  if (v.verdict === 'blocked') { at.state = 'failed'; at.settled = true; return stop({kind: 'worker-blocked', task: rec.n, attempt: at.attempt, why: v.why, findings: v.text ?? null}); }
+  if (v.verdict === 'failed' || v.verdict === 'no-return') { close(); return failAttempt(loop, rec, at, {verdict: v.verdict, transient: v.transient === true, output: v.why ?? null, hand: got.hand ?? at.hand}); }
   // The task's own proof runs in code: only it, and never the worker's own claim, settles the task.
   let proof;
   try { proof = loop.policy?.proof?.(loop, rec, got) ?? {ok: false, verdict: 'failed', boundedOutput: 'this policy runs no proof'}; }
@@ -435,6 +452,7 @@ function collect(loop, rec) {
   // The proof is over: a stop that landed while it ran ends the run here, and the attempt is neither filed nor accepted into it.
   if (adoptPersistedEnd(loop)) return stoppedStep(loop);
   if (proof.ok === true) return accept(loop, rec, {got, changed: at.changed ?? [], proof});
+  close();
   return failAttempt(loop, rec, at, {verdict: proof.verdict === 'timed out' ? 'timed out' : 'failed', output: proof.boundedOutput ?? null, hand: got.hand ?? at.hand, proof});
 }
 
@@ -457,10 +475,11 @@ function ownedPaths(loop, rec, at, changed = []) {
 
 function accept(loop, rec, {got, changed = [], proof = null}) {
   const st = loop.state, at = rec.attempts.at(-1);
+  const stop = blocker => { closeTerminal(loop, got?.hand ?? at.hand); return blockLoop(loop, blocker); };
   // Complete post-proof diff & protection scan BEFORE filing: reject any new protected or undeclared proof-time drift.
   const snap = at?.baseline && canCompare(loop, at.baseline) ? at.baseline : null;
   const postChanged = snap ? (changedSince(loop, snap) ?? null) : changed;
-  if (postChanged === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the post-proof worktree cannot be compared with the baseline'});
+  if (postChanged === null) return stop({kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the post-proof worktree cannot be compared with the baseline'});
   const outsidePost = writeBoundary({changed: postChanged, write: rec.write}).outside;
   let acceptedExtraFiles = [];
   if (outsidePost.length) {
@@ -473,17 +492,17 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
         gatesConfig: loop.policy.gatesConfig,
         proof,
       });
-      if (ev.action === 'blocked') { at.settled = true; return blockLoop(loop, {kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths}); }
-      if (ev.action === 'pause') { at.settled = true; return blockLoop(loop, {kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths, head: ev.head, terms: ev.terms, diffHash: ev.diffHash}); }
+      if (ev.action === 'blocked') { at.settled = true; return stop({kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths}); }
+      if (ev.action === 'pause') { at.settled = true; return stop({kind: ev.kind, task: rec.n, attempt: at.attempt, why: ev.why, paths: ev.paths, head: ev.head, terms: ev.terms, diffHash: ev.diffHash}); }
       acceptedExtraFiles = ev.acceptedExtraFiles ?? [];
     } else {
       at.settled = true;
-      return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: `post-proof drift outside Write list: ${outsidePost.join(', ')}`, paths: outsidePost});
+      return stop({kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: `post-proof drift outside Write list: ${outsidePost.join(', ')}`, paths: outsidePost});
     }
   }
   let filed = {ok: true, skipped: true};
   try { filed = loop.policy?.file?.(loop, rec, got, {acceptedExtraFiles}) ?? filed; } catch (e) { filed = {ok: false, why: firstLine(e)}; }
-  if (filed.ok !== true) { at.settled = true; return blockLoop(loop, {kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: filed.why ?? 'the evidence could not be filed'}); }
+  if (filed.ok !== true) { at.settled = true; return stop({kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: filed.why ?? 'the evidence could not be filed'}); }
   at.state = 'passed'; at.settled = true; at.verdict = 'passed';
   if (got?.hand) at.hand = got.hand;
   if (acceptedExtraFiles.length) at.acceptedExtraFiles = acceptedExtraFiles;
@@ -548,6 +567,8 @@ export function recoverLoop(loop, hands = [], closeWorker = () => ({})) {
   for (const h of mine) {
     const rec = taskRec(st, h.loop.task);
     if (!rec) continue;
+    const previous = rec.attempts.find(x => x.attempt === Number(h.loop.attempt));
+    if (!h.filed && (h.state === 'failed' || (h.state === 'returned' && previous?.settled === true))) closeTerminal(loop, h.id);
     // Verified work is never repeated: a task already passed (or a filed hand for it) stays passed.
     if (rec.state === 'passed' || h.filed === true || h.state === 'filed') {
       rec.state = 'passed'; report.passed.push(rec.n);
@@ -608,7 +629,7 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
   say(`loop ${loop.run} for ${loop.plan}: ${loop.state.tasks.length} task${loop.state.tasks.length === 1 ? '' : 's'}, ${loop.mode}`);
   for (let i = 0; i < maxSteps; i++) {
     const r = progress(loop);
-    if (r.action === 'waiting') { loop.host?.sleep?.(1000); continue; }
+    if (r.action === 'waiting') { if (r.pauseChanged) say(r.pause ? `task ${r.task}: paused: ${r.pause.why}` : `task ${r.task}: resumed waiting`); loop.host?.sleep?.(1000); continue; }
     if (r.action === 'dispatched') say(`task ${r.task}: attempt ${r.attempt} started on the ${r.profile} profile`);
     else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`);
     else if (r.action === 'retry') say(`task ${r.task}: failed; retrying once on the ${r.next?.profile} profile`);

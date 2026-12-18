@@ -459,21 +459,14 @@ test('the read-only example policy carries the same engine without an execution 
   assert.equal(r2.state, 'blocked'); assert.equal(bad.calls.launch.length, 1);
 });
 
-test('the loop host is a short quoted terminal invocation, with a detached fallback and an unknown state that is not retried', () => {
-  const launcher = {kind: 'paseo'};
-  let asked = null;
-  const made = startLoopHost({repo: '/r', plan: 'demo', command: ['node', '/k/govkit.mjs', 'loop', 'run', 'demo'], workspace: 'w1', launcher,
-    terminal: (l, o) => { asked = o; return {ok: true, id: 't1'}; }, detach: () => ({pid: 9})});
-  assert.equal(made.kind, 'terminal'); assert.equal(made.id, 't1');
-  assert.equal(asked.name, 'loop · demo'); assert.equal(asked.cwd, '/r'); assert.equal(asked.workspace, 'w1');
-  assert.match(asked.command, /^'node' '/, 'one short, shell-quoted line is typed into the terminal');
-  assert.equal(asked.command, "'node' '/k/govkit.mjs' 'loop' 'run' 'demo'");
-  const fell = startLoopHost({repo: '/r', plan: 'demo', command: ['node', 'x'], launcher, terminal: () => ({ok: false, why: 'no terminal'}), detach: () => ({pid: 42})});
-  assert.equal(fell.kind, 'detached'); assert.equal(fell.pid, 42);
-  assert.equal(loopHostState({host: fell}).state, 'running');
-  const unsure = startLoopHost({repo: '/r', plan: 'demo', command: ['node', 'x'], launcher, terminal: () => ({ok: false, uncertain: true, why: 'no id'}), detach: () => ({pid: 1})});
-  assert.equal(unsure.kind, 'unknown', 'a terminal that may have been made is never started twice');
-  assert.equal(loopHostState({host: unsure}).state, 'unknown');
+test('the loop host defaults to detached without opening a terminal', () => {
+  let terminals = 0;
+  const made = startLoopHost({repo: '/r', plan: 'demo', command: ['node', 'x'], launcher: {kind: 'paseo'},
+    terminal: () => { terminals++; return {ok: true, id: 't1'}; }, detach: () => ({pid: process.pid})});
+  assert.equal(made.kind, 'detached');
+  assert.equal(made.pid, process.pid);
+  assert.equal(terminals, 0);
+  assert.equal(loopHostState({host: made}).state, 'running');
 });
 
 test('the loop record is one JSON file under .govkit/hand, written under a lock and read back as it was saved', () => {
@@ -759,6 +752,31 @@ test('a worker held at a permission prompt keeps the loop waiting, and no attemp
     assert.equal(rec.attempts[0].verdict, null, 'the attempt has not failed');
     assert.equal(loop.state.state, 'waiting');
   } finally { rmSync(waits.dir, {recursive: true, force: true}); }
+});
+
+test('permission pause persists, clears and logs without launching another attempt', () => {
+  inRepo(repo => {
+    const store = fileStore(repo, 'demo'), replies = [
+      {state: 'waiting', paused: true, why: 'permission ' + 'x'.repeat(5000)},
+      {state: 'waiting', paused: true, why: 'permission ' + 'x'.repeat(5000)},
+      {state: 'waiting'}, returned(1),
+    ];
+    const {host, calls} = hostOf({result: () => replies.shift()});
+    const {p} = policyOf({tasks: [1]});
+    const loop = make({policy: p, host, store});
+    assert.equal(progress(loop).action, 'dispatched');
+    const lines = [];
+    runLoop(loop, {maxSteps: 1, log: line => lines.push(line)});
+    assert.ok(store.load().pause);
+    assert.ok(store.load().pause.why.length <= 4100);
+    assert.match(lines.join('\n'), /paus/i);
+    runLoop(loop, {maxSteps: 1, log: line => lines.push(line)});
+    assert.equal(calls.launch.length, 1);
+    runLoop(loop, {maxSteps: 1, log: line => lines.push(line)});
+    assert.equal(store.load().pause, null);
+    assert.equal(runLoop(loop).state, 'finished');
+    assert.equal(calls.launch.length, 1);
+  });
 });
 
 test('a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result', () => {
@@ -1307,4 +1325,37 @@ test('refreshCompletedProofs runs before marking loop finished and stops cleanly
   assert.equal(failRes.blocker.task, 1);
   assert.equal(failCalls, 1);
   assert.equal(failLoop.state.state, 'blocked', 'must stop cleanly instead of finishing');
+});
+
+
+test('non-filed terminal outcomes close, while waiting, timeout and unknown do not', () => {
+  for (const [got, proof, file, expected] of [
+    [returned(1), failedProof('failure'), null, true],
+    [returned(1, {outcome: 'blocked'}), null, null, true],
+    [returned(1, {outcome: 'partly done'}), null, null, true],
+    [{state: 'returned', text: 'bad'}, null, null, true],
+    [returned(1), null, () => ({ok: false}), true],
+    [{state: 'timeout'}, null, null, false],
+    [{state: 'unknown'}, null, null, false],
+    [{state: 'waiting'}, null, null, false],
+  ]) {
+    const closed = [], {p} = policyOf({tasks: [1], retries: 0, escalate: false, proof: proof ? () => proof : null, file});
+    const {host} = hostOf({result: results({'1:1': got})});
+    const loop = make({policy: {...p, closeTerminal: (l, hand) => closed.push(hand)}, host});
+    runLoop(loop, {maxSteps: 3});
+    assert.equal(closed.includes('hand-1-1'), expected, JSON.stringify(got));
+  }
+});
+
+test('recovery retries terminal close without closing a worker still out or unknown', () => {
+  const closed = [], store = memoryStore();
+  const saved = emptyLoop({plan: 'demo', run: 'r1', tasks: [{n: 1, write: ['f1.txt']}], now: 1000});
+  saved.started = true; saved.state = 'running'; store.save(saved);
+  const {host} = hostOf(), {p} = policyOf({tasks: [1]});
+  const loop = engine({plan: 'demo', run: 'r1', policy: {...p, closeTerminal: (l, id) => closed.push(id)}, host, store, clock: () => 2000});
+  const hand = state => ({id: 'h1', owner: 'loop', state, loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
+  recover(loop, [hand('running'), hand('unknown')]);
+  assert.deepEqual(closed, []);
+  recover(loop, [hand('failed')]);
+  assert.deepEqual(closed, ['h1']);
 });

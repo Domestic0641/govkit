@@ -184,11 +184,9 @@ export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [
   }
   // An eligible task's fixed terms are shown with its packet, in the form its return is checked against: the command it runs and what that shows.
   if (assignment) inputs.push({heading: `The pinned terms of task ${assignment.task}`, body: [...(assignment.proof.command === null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected === null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`].join('\n')});
-  // The worker is given the Executive summary, the rows of the scenario table for the requirements its tasks realize, and any other part they name.
-  inputs.push({heading: 'Meaning: Executive summary', body: plan.meaning['Executive summary'] ?? ''});
+  // The worker is given the rows of the scenario table for the requirements its tasks realize, and any other part they name.
   if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
   for (const label of parts) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
-  for (const name of ['Tests', 'Documentation']) { const b = blocks.find(x => x.title.toLowerCase() === name.toLowerCase()); inputs.push({heading: name, body: b ? fence(b.text).join('\n') : 'none'}); }
   if (kt) inputs.push(kt);
   const found = findingsOf(ledgerText);
   let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
@@ -261,7 +259,7 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
 // The inputs of a loop-dispatched eligible task: its minimal packet, its pinned assignment and the state before it started, read exactly as an
 // ordinary task hand pins them, so that its return is checked against the same terms.
 // Pure packet composition for a loop-dispatched eligible task over plain plan text, ledger and pinned map facts.
-export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned = null, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}, {sha1} = {}) {
+export function loopInputsOf({text, plan, loop, commit, kt = null, ledgerText = '', pinned = null, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}, {sha1} = {}) {
   assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
   const no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
   const task = (plan.tasks ?? []).find(x => x.n === loop.task);
@@ -274,7 +272,9 @@ export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned 
   // The same current selection the ordinary hand reads: only the corrected delivery lines the pinned map links to this task.
   const round = currentDeliveryReview(ledgerText);
   const corrections = pinned && round ? deliveryCorrections(round).filter(f => pinned.map.get(idOf(f))?.tasks.includes(loop.task)).map(f => f.line) : [];
-  return {numbers: [loop.task], inputs: [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff, corrections})}],
+  const inputs = [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff, corrections})}];
+  if (kt) inputs.push(kt);
+  return {numbers: [loop.task], inputs,
     taskProfile: task.profile, assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
 

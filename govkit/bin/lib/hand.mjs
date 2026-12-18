@@ -1,7 +1,7 @@
 // `govkit hand`, `govkit hand wait` and `govkit status` (docs/hand-over.md). A unit of work is handed to a worker session started through
 // the launcher in ctx.launcher; nothing here picks a launcher itself. Each function takes {repo, cwd, env, kitRoot, launcher, ...}
 // and returns {output, ...} or throws Refusal. Every check comes before the first write.
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync, readSync, fstatSync} from 'node:fs';
 import {basename, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
@@ -28,7 +28,7 @@ import {shownPath} from './target.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine, oneLine} from './level-core.mjs';
-import {fileStore, loopHostState, stopLoopHost} from './loop-host.mjs';
+import {fileStore, loopHostState, stopLoopHost, loopLogPath} from './loop-host.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha1, targetOf, checkout, draftDir, readStart, updateStart, stageOf, ensureExcluded} from './target.mjs';
 import {setHeader, hv} from './target-core.mjs';
@@ -140,14 +140,15 @@ function admissionInputs(repo, name, planText, ledgerText, kitRoot = DEFAULT_KIT
 
 function tasksInputs(repo, t, tasks, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name), plan = parsePlan(text ?? '');
-  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps, {unit: 'tasks'});
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text ?? '', ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 function loopInputs(repo, t, loop, ctx = {}) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
-  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps, {unit: 'tasks'});
+  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText), ...admissionInputs(repo, t.name, text, ledgerText, ctx?.kitRoot ?? DEFAULT_KIT_ROOT)});
 }
 
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
@@ -449,7 +450,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, awaitingResult: true});
-  const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
+  const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name), unit === 'tasks' ? {tasks: got.numbers} : {}) : [], standards = got.bounded ? [] : named;
   if (got.bounded && named.length) got.inputs.push({heading: 'Standards (not included)', body: named.map(n => `- \`govkit standard ${n}\``).join('\n')});
   ensureExcluded(repo);
   // The folder is made exclusively, so that two hand-overs in the same second cannot take one id.
@@ -508,7 +509,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     ...(REVIEWS.includes(unit) ? [`Answer every section; each carries its instruction. When the result is written, check it: \`govkit record submit ${t.name} ${unit} --file ${shownPath(ctx, resultPath)}\`. It lists what is missing; fix that in the result file and run it again until it says complete.`, ''] : [])].join('\n');
   // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
-  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
+  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, unit, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const body = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n'), packet = body + result;
   const wsTitle = primaryResearch ? 'primary checkout' : t.name;
   const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
@@ -913,6 +914,19 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null, pauseRevie
   return {output: out.join('\n') + '\n', filed: true, closed: closed.closed};
 }
 
+// Close only loop-owned hands whose own record proves the worker settled. Keep the
+// hand and its logs in place; a refused close can be retried on recovery.
+export function closeLoopTerminal(ctx, {id} = {}) {
+  let found;
+  try { found = locateHand(ctx, id); } catch { return {closed: false}; }
+  return withHandLock(found.folder, () => {
+    const h = readJson(found.file);
+    if (!isLoopHand(h) || h.filed || !['returned', 'failed'].includes(h.state) ||
+        !['idle', 'failed'].includes(h.workerState)) return {closed: false};
+    return closeWorker({style: 'worker', launcher: ctx.launcher, file: found.file, h});
+  });
+}
+
 // The one thin close adapter: it runs closeSession once when the pure decision asks, and writes `closed: true` on success through `save`. A file or
 // hand record supplies its id, ref and closed flag; a file is rewritten by default. It never throws or fails a filing: {state, ok, closed, did, pid, line}.
 export function closeWorker({style = 'worker', launcher = null, file = null, h = null, id = null, unit = null, closed = false, ref = null, save = null} = {}) {
@@ -1043,6 +1057,19 @@ export function handStop(ctx, {id, why}) {
       if (!r.ok) throw refuse(r.cannot ? 'cannot-stop' : 'stop-failed', 'stop', `the worker ${id} was not stopped: ${r.why}. Nothing was changed.`, NOTHING_WRITTEN);
       const confirmed = confirmWorkerStopped(l, h.ref);
       if (!confirmed.stopped) {
+        if (isLoopHand(h) && confirmed.state === 'idle') {
+          const loopRec = h.target ? fileStore(repo, h.target).load() : null;
+          const loopHost = loopRec ? loopHostState({launcher: l, host: loopRec.host, state: loopRec, env: ctx.env}) : {state: 'unknown'};
+          if (loopRec && !loopActive(loopRec) && loopHost.state === 'gone') {
+            const closed = closeWorker({style: 'worker', launcher: l, file, h});
+            if (closed.closed === true) {
+              const s = workerState(l, h.ref);
+              const words = markFailed(ctx, {repo, folder, file, h, why: `stopped: ${reason}`, s, extra: {stopped: true, closed: true, unresolved: false}});
+              const left = dropWakeups(ctx, file);
+              return {output: [`${id}: stopped and recorded as failed: ${reason}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}; its session ${h.ref} was closed and the dead-loop fence cleared`, 'last words:', words.trimEnd() || '(none)', ...left, retryLine(h)].join('\n') + '\n', state: 'failed'};
+            }
+          }
+        }
         writeJson(file, {...h, unresolved: true, stopRequested: true, stopWhy: reason, stopState: confirmed.state, stopDetail: confirmed.detail, stopAt: new Date().toISOString()});
         return {output: `${id}: unresolved: stop was sent to ${h.ref}, but terminal stop is not confirmed (${confirmed.state}${confirmed.detail ? `: ${confirmed.detail}` : ''}); the fence against new starts is preserved.\n`, state: 'unresolved', unresolved: true};
       }
@@ -1262,9 +1289,21 @@ function findingsLines(s) {
 // The lines `status`, `next` and `govkit loop status` print for a plan's loop: its state, run, current task and attempt, how many tasks passed, its host
 // and any blocker, with the blocked worker's findings under it. One line for each plan, and nothing invented: a record that cannot be read is not read
 // as an empty one.
+function progressLines(repo, s) {
+  let fd;
+  try {
+    fd = openSync(loopLogPath(repo, s.plan, s.run), 'r');
+    const size = fstatSync(fd).size, length = Math.min(size, 16384), buf = Buffer.alloc(length);
+    const read = readSync(fd, buf, 0, length, size - length);
+    const lines = buf.subarray(0, read).toString('utf8').split('\n');
+    if (size > length) lines.shift();
+    return lines.filter(Boolean).slice(-10).map(line => `  progress: ${line.slice(0, 500)}`);
+  } catch { return []; }
+  finally { if (fd !== undefined) closeSync(fd); }
+}
 export function loopLines(ctx, {name = null} = {}) {
   const out = [];
-  for (const {state: s} of loopRecords(ctx.repo)) {
+  for (const {repo, state: s} of loopRecords(ctx.repo)) {
     if (name !== null && s.plan !== name) continue;
     const tasks = s.tasks ?? [], passed = tasks.filter(t => t.state === 'passed').length;
     const cur = s.current ? `task ${s.current.task} · attempt ${s.current.attempt} on the ${s.current.profile} profile`
@@ -1272,7 +1311,8 @@ export function loopLines(ctx, {name = null} = {}) {
     const host = loopHostState({launcher: ctx.launcher, host: s.host, state: s, env: ctx.env});
     const tail = s.state === 'blocked' ? ` · stopped: ${s.blocker?.why ?? 'a blocker stands'} · settle it: govkit next ${s.plan}` : ['finished', 'unknown'].includes(s.state) ? ` · settle it: govkit next ${s.plan}` : '';
     out.push(`- ${s.plan}: ${s.state} (run ${s.run}) · ${passed} of ${tasks.length} tasks passed · ${cur} · host ${host.state}${tail}`);
-    out.push(...findingsLines(s));
+    if (s.pause) out.push(`  paused: task ${s.pause.task} · attempt ${s.pause.attempt} · ${s.pause.why}`);
+    out.push(...progressLines(repo, s), ...findingsLines(s));
   }
   return out;
 }

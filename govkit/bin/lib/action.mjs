@@ -2,8 +2,8 @@
 // or changed card needs no code here. Each function takes {repo, cwd, env, kitRoot, ...} and returns {output, ...} or throws
 // Refusal. Every call names one plan; before `open` it is at the intent stage (target.mjs).
 import {randomUUID} from 'node:crypto';
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, statSync} from 'node:fs';
-import {join, resolve} from 'node:path';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, rmSync, readdirSync, statSync} from 'node:fs';
+import {join, resolve, dirname} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, sharedGuidance, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
@@ -23,10 +23,10 @@ import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHold
 import {capabilitiesFromRequest} from './start-inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
-import {hand as handRaw, handStop, handCheck as handCheckRaw, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, loopLines, loopActive} from './hand.mjs';
+import {hand as handRaw, handStop, handCheck as handCheckRaw, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, loopLines, loopActive, closeWorker} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy, executionHost, markStarted, authorizedPaths, acceptedExtraFilesOf, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
-import {fileStore, stopLoopHost} from './loop-host.mjs';
+import {fileStore, stopLoopHost, cleanupPriorLoopTerminal, loopHostState, loopLogPath} from './loop-host.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness, refreshStaleProofs} from './deliver.mjs';
@@ -173,6 +173,9 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       // task's pinned plan and terms. The record is saved by the engine and adopted by `run` as it stands.
       const p = {...base, tasks: () => tasks.map(x => ({...x})), authorized: () => seeded};
       // The record says `launching` before anything is made, and a run from an earlier, ended record is replaced by one of its own name.
+      if (current?.host?.kind === 'terminal') {
+        cleanupPriorLoopTerminal({repo, plan: t.name, launcher: ctx.launcher, host: current.host, state: current, env});
+      }
       const loop = engine({plan: t.name, run: loopActive(current) ? null : newLoopRun(), policy: p, host: h, repo});
       let made;
       try { made = startHost({repo, plan: t.name, workspace: loopWorkspace(ctx, t), launcher: ctx.launcher,
@@ -183,7 +186,7 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const where = made.kind === 'terminal' ? `a terminal (${made.id})` : made.kind === 'detached' ? `a detached process (pid ${made.pid})` : null;
       return {output: [`loop ${loop.run} of ${t.label}: ${where ? `started in ${where}` : `not started (${made.why ?? 'the host did not say'})`}`,
         `tasks: ${tasks.map(x => x.n).join(', ')}, each handed to its own worker one at a time`,
-        ...(where ? [`watch: govkit loop status ${t.name}`, `stop it: govkit loop stop ${t.name}`,
+        ...(where ? [`watch live progress: govkit loop status ${t.name}`, `stop it: govkit loop stop ${t.name}`,
           'The planner is woken once, when every task has passed or the loop stops on a blocker: end this turn now and leave the loop to it.'] : [`look for it before starting another: govkit loop status ${t.name}`])].join('\n') + '\n', state: made.kind === 'unknown' ? 'unknown' : 'running', run: loop.run};
     });
   }
@@ -197,7 +200,12 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     const marker = loop.state.started ? null : markStarted(loop);
     let rec = null;
     try { rec = recover(loop, readLoopHands(repo, loop.state.run)); } catch (e) { rec = {action: 'unknown', why: firstLine(e)}; }
-    const r = runLoop(loop, resumeScopeMiss ? {resumeScopeMiss} : {});
+    const logFile = loopLogPath(repo, t.name, loop.run);
+    const log = line => {
+      try { mkdirSync(dirname(logFile), {recursive: true}); appendFileSync(logFile, `${line}\n`); }
+      catch { /* progress logging must not stop execution */ }
+    };
+    const r = runLoop(loop, {log, ...(resumeScopeMiss ? {resumeScopeMiss} : {})});
     return {output: [marker ?? LOOP_MARKER, ...(r.lines ?? [])].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null, ...(r.resumed ? {resumed: r.resumed} : {})};
   }
   if (sub === 'stop') {
@@ -209,7 +217,26 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const workers = readLoopHands(repo, current.run).filter(h => h && (h.state === 'out' || h.state === 'launching' || h.unresolved));
       const stopped = stopHost({launcher: ctx.launcher, host: current.host, workers, env});
       const at = new Date().toISOString();
-      const unresolved = stopped.unresolved ?? [];
+      let unresolved = stopped.unresolved ?? [];
+      if (unresolved.length) {
+        const hostDead = stopped.hostStopped === true || loopHostState({launcher: ctx.launcher, host: current.host, state: current, env}).state === 'gone';
+        if (hostDead) {
+          const remaining = [];
+          for (const u of unresolved) {
+            const w = workers.find(x => x.id === u.id);
+            const handFile = w?.id ? join(repo, HAND, w.id, 'hand.json') : null;
+            if (u.state === 'idle' && u.ref && w && handFile && existsSync(handFile)) {
+              const closed = closeWorker({style: 'worker', launcher: ctx.launcher, file: handFile, h: w});
+              if (closed.closed === true) {
+                try { writeFileSync(handFile, JSON.stringify({...w, state: 'failed', closed: true, unresolved: false, stopped: true, ended: at, why: 'stopped: dead loop host'}, null, 2) + '\n'); } catch { /* ignore */ }
+                continue;
+              }
+            }
+            remaining.push(u);
+          }
+          unresolved = remaining;
+        }
+      }
       store.save({...current, state: 'blocked', notified: true, updatedAt: at,
         blocker: {...(current.blocker ?? {}), kind: unresolved.length ? 'unresolved' : (current.blocker?.kind ?? 'stopped'), why: unresolved.length ? stopped.why : 'stopped by a govkit command', ...(unresolved.length ? {unresolved} : {}), at}});
       if (unresolved.length) {

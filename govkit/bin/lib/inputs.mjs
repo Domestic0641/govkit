@@ -17,8 +17,19 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {keepsSizeList} from './text-size.mjs';
 import {renderInputs} from './start-inputs.mjs';
 import {STOP_AT} from './action-core.mjs';
-import {collapse, hv, fence, levelText, namesKitText, whatItIs, readItem, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs} from './inputs-core.mjs';
-export {levelText, namesKitText, whatItIs, readItem, itemsTrailer, parseItemsTrailer, inProgressOf, touches, itemLine, itemLines, standardsFor, splitInputs, NAMED_INPUTS, changedInputs, fence} from './inputs-core.mjs';
+import {collapse, hv, fence, levelText, namesKitText, whatItIs, readItem, inProgressOf, touches, itemLine, itemLines, standardsFor as planStandardsFor, splitInputs, NAMED_INPUTS, changedInputs} from './inputs-core.mjs';
+export {levelText, namesKitText, whatItIs, readItem, itemsTrailer, parseItemsTrailer, inProgressOf, touches, itemLine, itemLines, splitInputs, NAMED_INPUTS, changedInputs, fence} from './inputs-core.mjs';
+
+// Task workers get standards for their own writes, not unrelated plan sections.
+export function standardsFor(text, {tasks} = {}) {
+  if (tasks === undefined || text === null) return planStandardsFor(text);
+  const selected = parsePlan(text).tasks.filter(t => tasks.includes(t.n));
+  const paths = selected.flatMap(t => t.write ?? t.steps.map(s => s.file).filter(Boolean)).map(p => typeof p === 'object' ? p.path : p);
+  const writes = paths.map(p => `\`${p}\``).join(', ');
+  const tests = paths.some(p => /(?:^|\/)(?:tests?\/|[^/]*\.(?:test|spec)\.)/i.test(p));
+  const docs = paths.some(p => /\.(?:md|txt)$/i.test(p) || /^(?:docs|capabilities)\//.test(p));
+  return planStandardsFor(`# Plan: scoped\n\n## Tasks\n\n### Tests\n${tests ? '- tests changed' : '- none'}\n\n### Documentation\n${docs ? '- documentation changed' : '- none'}\n\n### 1. Scoped\nWrite: ${writes || 'none'}\n`);
+}
 
 // Whether any item of the plan holds requirement text (an added, changed or removed requirement), read from the items on the records branch.
 export const itemsHoldText = (repo, plan) => (plan?.items ?? []).some(id => NAME.test(id) && (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).some(c => c.ops?.length));
@@ -26,8 +37,8 @@ export const itemsHoldText = (repo, plan) => (plan?.items ?? []).some(id => NAME
 export const kitTextOf = repo => keepsSizeList(repo);
 // The kit-text requirements as the sessions of a plan that changes kit text are given them: {heading, body}, or null when the project keeps no size list for kit text, the plan names none,
 // an item already belongs to kit-text (its requirements are given as the item's own), or the default branch holds none. `caps`: the capabilities the plan's items touch.
-export function kitTextBlock(repo, plan, caps) {
-  if (!kitTextOf(repo) || !namesKitText(plan) || (caps ?? []).includes('kit-text')) return null;
+export function kitTextBlock(repo, plan, caps, {unit} = {}) {
+  if (!kitTextOf(repo) || !namesKitText(plan) || (unit !== 'tasks' && (caps ?? []).includes('kit-text'))) return null;
   const ref = defaultOrHead(repo), req = readAt(repo, ref, requirementsFile('kit-text'));
   if (req === null) return null;
   return {heading: 'Kit text requirements (this plan changes kit text)', body: ['This plan names kit text in its parts or steps, so these requirements, from the default branch, bind it whatever capability its items belong to:', '', ...fence(req)].join('\n')};

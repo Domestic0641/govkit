@@ -12,7 +12,7 @@ import {decideAttempt, failureSignature, writeBoundary, dirtyBlocker, authorized
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand-core.mjs';
 import {pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
-import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeLoopTerminal} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
 import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
@@ -766,3 +766,41 @@ test('task 15: executionPolicy.proof strictly parses single-file node --test com
     }
   });
 });
+
+
+test('terminal loop close retries a refusal, keeps logs and does not close an ordinary failed hand', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l, calls, set} = fake({archive: {code: 1, err: 'refused'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'executor'}});
+  const dir = join(wt, '.govkit', 'hand', r.id), log = join(dir, 'kept.log');
+  writeFileSync(log, 'worker log remains readable');
+  writeFileSync(join(dir, 'result.md'), doneResult(wt, r.id, 'TERMINAL'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, false);
+  set({archive: {out: {}}});
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, true);
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, true);
+  assert.equal(readFileSync(log, 'utf8'), 'worker log remains readable');
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 2);
+  const path = join(dir, 'hand.json'), h = JSON.parse(readFileSync(path, 'utf8'));
+  writeFileSync(path, JSON.stringify({...h, owner: 'ordinary', state: 'failed', closed: false}));
+  assert.equal(closeLoopTerminal(x, {id: r.id}).closed, false);
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 2);
+}));
+
+test('loop task packet stays lean, omits research/unrelated sections, delivers kit-text, and keeps essentials', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l} = fake();
+  const x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r-lean', task: 1, attempt: 2, profile: 'executor', failure: 'PREV-FAIL-SENTINEL', diff: 'DIFF-SENTINEL'}});
+  const packet = readFileSync(join(wt, '.govkit', 'hand', r.id, 'packet.md'), 'utf8');
+  assert.ok(packet.includes('## Task 1'), 'retains task steps');
+  assert.ok(packet.includes('## The pinned terms of task 1'), 'retains pinned terms');
+  assert.ok(packet.includes('PREV-FAIL-SENTINEL'), 'retains retry failure context');
+  assert.ok(packet.includes('DIFF-SENTINEL'), 'retains retry diff context');
+  assert.ok(packet.includes('## Result to fill'), 'retains result contract');
+  assert.ok(!packet.includes('## Not included here'), 'omits research rule placeholder from task worker card');
+  assert.ok(!packet.includes('Meaning: Executive summary'), 'omits whole-plan Executive summary');
+  assert.ok(!packet.includes('drafts `research`'), 'omits non-task return entries');
+  assert.ok(packet.includes('drafts `plan-ledger`: › evidence'), 'retains task evidence return entry');
+}));

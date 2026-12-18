@@ -1,0 +1,193 @@
+{
+  "total": 82.6,
+  "files": {
+    "tests/govkit/advance.test.mjs": {
+      "seconds": 29.4,
+      "tests": 11
+    },
+    "tests/govkit/batch3b.test.mjs": {
+      "seconds": 5.7,
+      "tests": 6
+    },
+    "tests/govkit/built.test.mjs": {
+      "seconds": 3.5,
+      "tests": 7
+    },
+    "tests/govkit/change-artifact-boundary.test.mjs": {
+      "seconds": 0,
+      "tests": 1
+    },
+    "tests/govkit/change-artifact.test.mjs": {
+      "seconds": 0,
+      "tests": 3
+    },
+    "tests/govkit/check-route.test.mjs": {
+      "seconds": 16,
+      "tests": 20
+    },
+    "tests/govkit/code-boundaries.test.mjs": {
+      "seconds": 0.1,
+      "tests": 4
+    },
+    "tests/govkit/command-reminders.test.mjs": {
+      "seconds": 0,
+      "tests": 3
+    },
+    "tests/govkit/complete-times.test.mjs": {
+      "seconds": 12.9,
+      "tests": 3
+    },
+    "tests/govkit/convenience.test.mjs": {
+      "seconds": 5.5,
+      "tests": 6
+    },
+    "tests/govkit/delivery-results.test.mjs": {
+      "seconds": 14.5,
+      "tests": 30
+    },
+    "tests/govkit/examples.test.mjs": {
+      "seconds": 0.3,
+      "tests": 1
+    },
+    "tests/govkit/execution-exceptions.test.mjs": {
+      "seconds": 0,
+      "tests": 5
+    },
+    "tests/govkit/foot.test.mjs": {
+      "seconds": 0,
+      "tests": 7
+    },
+    "tests/govkit/framework.test.mjs": {
+      "seconds": 0.8,
+      "tests": 13
+    },
+    "tests/govkit/gates-core.test.mjs": {
+      "seconds": 0.1,
+      "tests": 13
+    },
+    "tests/govkit/git-store.test.mjs": {
+      "seconds": 3.5,
+      "tests": 23
+    },
+    "tests/govkit/hand-plan-review-guard.test.mjs": {
+      "seconds": 3.3,
+      "tests": 3
+    },
+    "tests/govkit/hold.test.mjs": {
+      "seconds": 5,
+      "tests": 3
+    },
+    "tests/govkit/hotspots.test.mjs": {
+      "seconds": 0.8,
+      "tests": 5
+    },
+    "tests/govkit/inputs.test.mjs": {
+      "seconds": 0.1,
+      "tests": 14
+    },
+    "tests/govkit/integrate.test.mjs": {
+      "seconds": 8.6,
+      "tests": 21
+    },
+    "tests/govkit/launch-contract.test.mjs": {
+      "seconds": 3.7,
+      "tests": 16
+    },
+    "tests/govkit/launch.test.mjs": {
+      "seconds": 12.9,
+      "tests": 46
+    },
+    "tests/govkit/loop-cli.test.mjs": {
+      "seconds": 15,
+      "tests": 23
+    },
+    "tests/govkit/loop-integration.test.mjs": {
+      "seconds": 12.5,
+      "tests": 4
+    },
+    "tests/govkit/loop-prerequisites.test.mjs": {
+      "seconds": 4.2,
+      "tests": 4
+    },
+    "tests/govkit/loop.test.mjs": {
+      "seconds": 2.7,
+      "tests": 54
+    },
+    "tests/govkit/migrate.test.mjs": {
+      "seconds": 0.9,
+      "tests": 9
+    },
+    "tests/govkit/models.test.mjs": {
+      "seconds": 1.8,
+      "tests": 24
+    },
+    "tests/govkit/plan-review-freshness.test.mjs": {
+      "seconds": 0,
+      "tests": 6
+    },
+    "tests/govkit/plan.test.mjs": {
+      "seconds": 2.2,
+      "tests": 220
+    },
+    "tests/govkit/provider.test.mjs": {
+      "seconds": 3.5,
+      "tests": 6
+    },
+    "tests/govkit/ratchet-phase1-seed.test.mjs": {
+      "seconds": 3.6,
+      "tests": 5
+    },
+    "tests/govkit/record.test.mjs": {
+      "seconds": 11.6,
+      "tests": 38
+    },
+    "tests/govkit/records.test.mjs": {
+      "seconds": 1,
+      "tests": 20
+    },
+    "tests/govkit/release.test.mjs": {
+      "seconds": 7.7,
+      "tests": 9
+    },
+    "tests/govkit/render.test.mjs": {
+      "seconds": 0.5,
+      "tests": 22
+    },
+    "tests/govkit/research-standalone.test.mjs": {
+      "seconds": 6.3,
+      "tests": 11
+    },
+    "tests/govkit/research.test.mjs": {
+      "seconds": 4,
+      "tests": 9
+    },
+    "tests/govkit/reviewed-approval-form.test.mjs": {
+      "seconds": 10.6,
+      "tests": 5
+    },
+    "tests/govkit/section-hash.test.mjs": {
+      "seconds": 0.4,
+      "tests": 14
+    },
+    "tests/govkit/start-inputs.test.mjs": {
+      "seconds": 3.4,
+      "tests": 13
+    },
+    "tests/govkit/sweep.test.mjs": {
+      "seconds": 9.2,
+      "tests": 3
+    },
+    "tests/govkit/test-times.test.mjs": {
+      "seconds": 0,
+      "tests": 12
+    },
+    "tests/govkit/text-limits.test.mjs": {
+      "seconds": 1.1,
+      "tests": 16
+    },
+    "tests/govkit/usage.test.mjs": {
+      "seconds": 3.9,
+      "tests": 8
+    }
+  }
+}

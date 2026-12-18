@@ -7,7 +7,7 @@ import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, handCheck} from '../../govkit/bin/lib/action.mjs';
+import {start, handCheck, loopCommand} from '../../govkit/bin/lib/action.mjs';
 import {engine, progress, recover, executionPolicy, executionHost} from '../../govkit/bin/lib/loop.mjs';
 import {fileStore} from '../../govkit/bin/lib/loop-host.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
@@ -110,8 +110,8 @@ test('the real execution loop runs a retried task and a following task over subd
   assert.equal(saved.state, 'finished', 'the real file store holds the finished run');
   assert.equal(handCheck(x, {name: 'p1'}).output, '', 'a loop hand is never taken in by a routine check');
   const archived = calls().filter(c => c[0] === 'archive').map(c => c[1]);
-  const refs = [second, third].map(id => handJson(wt, id).ref);
-  assert.deepEqual(archived.sort(), refs.sort(), 'exactly the two filed loop workers were closed');
+  const refs = [first, second, third].map(id => handJson(wt, id).ref);
+  assert.deepEqual(archived.sort(), refs.sort(), 'all three loop workers were closed (failed attempt and two filed passes)');
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'no worker check was hijacked into a planner timer');
   assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /INTEGRATION-THIRD/);
   assert.equal(wakes, 1, 'the planner is woken once, at the finished boundary');
@@ -189,4 +189,29 @@ test('the real execution loop runs one non-cheap worker task, then yields at Whe
   assert.equal(wakes, 1, 'the planner is woken once at the yield boundary');
   progress(loop);
   assert.equal(wakes, 1, 'further steps do not wake it again');
+}));
+
+
+test('the loop writes progress before each worker returns and wakes only at the boundary', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake({wait: {out: {status: 'idle'}}, archive: {out: {}}});
+  const x = ctx(wt, {launcher: l});
+  let wakes = 0;
+  const policy = {...executionPolicy({repo: wt, name: 'p1', ctx: x}), notify: () => { wakes++; return {ok: true}; }};
+  const host = executionHost({repo: wt, ctx: x}), result = host.result;
+  host.result = (loop, req) => {
+    const live = loopCommand(x, {sub: 'status', name: 'p1'}).output;
+    assert.match(live, new RegExp(`task ${req.task}: attempt 1 started`));
+    assert.equal(wakes, 0);
+    const folder = req.task === 1 ? 'notes' : 'docs';
+    const file = req.task === 1 ? 'a.txt' : 'b.txt';
+    mkdirSync(join(wt, folder), {recursive: true});
+    writeFileSync(join(wt, folder, file), 'done\n');
+    writeFileSync(join(wt, '.govkit', 'hand', req.hand, 'result.md'), doneResult(wt, req.hand, 'LIVE'));
+    return result(loop, req);
+  };
+  loopCommand(x, {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'detached', pid: 4242})});
+  assert.equal(loopCommand(x, {sub: 'run', name: 'p1', policy, host}).state, 'finished');
+  assert.equal(wakes, 1);
 }));
