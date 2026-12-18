@@ -206,3 +206,46 @@ Actions: none
 - 5.2 `tests/govkit/research-standalone.test.mjs`: assert `expected:` on stdout in test `(a)` and restore Task 1's pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries` from `govkit/bin/lib/research-core.mjs` alongside tests `(a)`–`(f)`.
 Proof: `node --test tests/govkit/research-standalone.test.mjs` passes with both pure unit tests and integration tests green
 Where: a worker
+
+# Delivery
+
+## Diff summary
+- `- AGENTS.md: +2 -2`
+- `- govkit/bin/govkit.mjs: +8 -8`
+- `- govkit/bin/lib/hand-standalone.mjs: +240 -0`
+- `- govkit/bin/lib/hand.mjs: +17 -9`
+- `- govkit/bin/lib/research-core.mjs: +16 -0`
+- `- govkit/bin/lib/research-store.mjs: +36 -0`
+- `- govkit/bin/lib/research.mjs: +32 -1`
+- `- govkit/rules/always.md: +2 -2`
+- `- govkit/text-limits.txt: +2 -2`
+- `- tests/govkit/research-standalone.test.mjs: +295 -0`
+
+## What the agent proved
+- task 1: done — Added pure standalone research entry preparation and answer remapping
+- task 2: done — Added standalone research store, hand-over/take-in module, research.mjs routing, and minimal hand.mjs delegation hooks
+- task 3: done — task 3: CLI parsing for standalone `govkit research` and unnamed `govkit next`
+- task 4: done — task 4: Always-on rules and `AGENTS.md`
+- task 1: done — Added standalone preparation and answer remapping tests; helpers already existed.
+- task 2: done — Verified Task 2 standalone research store, hand-over, return commit, and handCheck filtering; all 18 tests pass
+- task 5: done — Print expected research time and restore pure tests alongside integration tests
+- task 3: done — task 3: CLI parsing for standalone `govkit research` and unnamed `govkit next` (base refreshed)
+- task 4: done — task 4: Always-on rules and `AGENTS.md` (base refreshed)
+- delivery check: passed
+
+## Human acceptance
+1. research-anytime · Research is kept in one growing record · A question is asked inside a planning session (proof): `govkit research <name> "<question>" --where "<paths>"` records the question in the planning draft and dispatches a worker as before
+2. research-anytime · Research is kept in one growing record · A question is asked standalone with no open planning session (proof): `govkit research "<question>"` dispatches a research worker in the primary checkout without creating a planning draft, item, or worktree, and prints its name and expected time
+3. research-anytime · Research is kept in one growing record · A standalone research worker returns (proof): `govkit next` (or `--wait`) validates the report, commits question and report to `records:research.md` with `answers` mapped to the committed question number (including across concurrent-append retries), prints the entry numbers, and closes the worker
+4. research-anytime · Research is kept in one growing record · A standalone research worker times out or fails (proof): `govkit next --timed` or return check reports timeout/failure without committing a partial entry and without disturbing any active planning action
+5. research-anytime · Research is kept in one growing record · A question already answered (proof): `govkit research list` / `govkit research show <n>` and later planning sessions show the committed standalone report so it can be cited without re-running
+6. research-anytime · Research is kept in one growing record · A question is asked (proof): Replaced by the split planning-session and standalone scenarios above
+7. research-anytime · A session that plans reads little of the repository itself · Quick read-only checks inline (proof): Targeted repository facts within the read-volume budget are checked inline without hitting an arbitrary file-count cap
+8. research-anytime · A session that plans reads little of the repository itself · Broad audit or external sources (proof): Always-on rules direct any session to hand broad sweeps, log audits, or multi-file investigations to a research worker via `govkit research` whether or not a planning session is open
+9. research-anytime · A session that plans reads little of the repository itself · Research that needs judgment (): no row in the plan
+
+## Follow-ups raised
+- clear-idle-loop-owned-hand-fence-when-lo-20261218 (offered): Clear idle loop-owned hand fence when loop stop or hand stop runs after a dead loop
+
+## What acceptance does
+- Merge change/research-anytime into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.

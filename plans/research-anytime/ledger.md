@@ -829,3 +829,129 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: delivery-review
+record: plan-ledger
+plan: research-anytime
+action: delivery-review
+route: passed
+date: 2026-12-18
+session: 16fba539-2727-44f8-9e9b-9cc2258955d1
+authority: none needed
+base: ea328ba85
+summary: Both entry 10 findings are resolved; standalone expected time prints to stdout and all 11 unit and integration tests pass.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/research-standalone.test.mjs` · exit 0 · 5.7 s
+    # Subtest: a retry after concurrent appends renumbers both entries and remaps answers
+    ok 11 - a retry after concurrent appends renumbers both entries and remaps answers
+      ---
+      duration_ms: 0.721323
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5616.363025
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs` · exit 0 · 6.5 s
+    # Subtest: CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+    ok 24 - CLI research <name> "<question>" enforces options, ownership/refusals, and preserves list/show
+      ---
+      duration_ms: 775.597027
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6420.860894
+- task 3 · `node --test tests/govkit/research-standalone.test.mjs tests/govkit/research.test.mjs tests/govkit/usage.test.mjs tests/govkit-slow/hand-return.test.mjs` · exit 0 · 47.5 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 87 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.904085
+      type: 'test'
+      ...
+    1..87
+    # tests 87
+    # suites 0
+    # pass 87
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 47469.865406
+- task 4 · `node govkit/bin/text-limits.mjs --check && node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 1.2 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 34 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 71.887785
+      type: 'test'
+      ...
+    1..34
+    # tests 34
+    # suites 0
+    # pass 34
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1049.941305
+- task 5 · `node --test tests/govkit/research-standalone.test.mjs` · exit 0 · 5.7 s
+    # Subtest: a retry after concurrent appends renumbers both entries and remaps answers
+    ok 11 - a retry after concurrent appends renumbers both entries and remaps answers
+      ---
+      duration_ms: 0.797484
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5696.775163
+
+## Mechanical check
+- Size: 10 files changed, +650 -24 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 11): The implementation was already present in the clean checkout, so no implementation edit or pre-fix red test was possible in this unit., task 2 (entry 12): no (all Task 2 files were already implemented in the worktree and passed verification without edits)
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 82.8 s
+    Time: 82.8 s in the run, against 90 s at growing; 764 tests
+    Test files over 30 s: none
+- Proof lines: task 1 828176456835; task 2 75ce56a2c46b; task 3 b58c6b6161d3; task 4 73bb133104f9; task 5 d5f362e1c574
+- Inputs: version 1 · project cd1e501a75c9db88b8999410173f9482c48c041e6c6db9c8b0505c9badcb9d1e · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 7e730ed302865f703b923f4cf1a4808788d44cc4c384e88f8c94d7dda86bb65b · proof 2 098d5bee1d0f7f72a5c7c0d4c51b7dca5acfb3e8e12c670d302d0bd537b9f1c9 · proof 3 74a94764cb99696dd588c5ad1af076aa2f9fa368ac9021d4ed4ca12b94770f89 · proof 4 060cc539764b17d6f5da6cdc7c349f455df5882bf845b31a83cd8b029bbbefda · proof 5 706e88930c22350332cd545186575eb657b9aafe75335e48153fcfc0792405f7
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed
+- Checked on: code ca1bec19e8de71b377c524d7c916b3a1d107d68d · default branch 7420b9fa7d71f9ecec705630117fa5386be53448 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2
+
+## Checked
+Re-reviewed diff `53e965bc9..ea328ba85` (`govkit/bin/lib/hand-standalone.mjs`, `tests/govkit/research-standalone.test.mjs`), `plans/research-anytime/change.md` at HEAD, evidence entries 11, 12, 13, 16, 17, and the mechanical check at `08d87ed33` (code `ca1bec19e8de71b377c524d7c916b3a1d107d68d`). Unchanged areas remain as checked in entry 10.
+
+## Judgment
+Passed. Both findings from entry 10 are fully resolved within Task 5's write scope and `# Intent`:
+
+- `govkit/bin/lib/hand-standalone.mjs` now imports `expectedWords` from `./hand-core.mjs` and prints `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})` on stdout, and test `(a)` in `tests/govkit/research-standalone.test.mjs` asserts that line, satisfying R2 Scenario 2 and the Definition of Done.
+- All five pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries` are restored in `tests/govkit/research-standalone.test.mjs` alongside the six integration tests `(a)`–`(f)` (11/11 passing).
+- The mechanical check passed all five task proofs and the full fast suite (764 tests in 82.8 s), with no unplanned file changes, no actions needing a yes, and no open findings. The `differs from the task` flags on tasks 1 and 2 reflect verification-only re-runs on an already-implemented worktree and leave no defect.
+- All scenarios in `research-anytime` (R2 scenarios 1–6 and R4 scenarios 1–3) are backed by passing proofs; unchanged scenarios remain valid as verified in entry 10 and re-confirmed by the mechanical check.
+
+## Findings
+none
