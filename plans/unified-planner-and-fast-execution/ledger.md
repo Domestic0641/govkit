@@ -709,3 +709,23 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: owner-answer
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: planning
+route: corrected
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: Yes
+base: 3c11ec08f
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 11
+- entry 14

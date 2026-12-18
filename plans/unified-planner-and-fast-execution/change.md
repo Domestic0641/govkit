@@ -361,16 +361,17 @@ Proof: `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/deliver
 Where: a worker
 Profile: strong-executor: finishes deliverCheck no-review evidence recording, repairTasks Gate 5 annotation, and 4 slow-lane regression tests
 
-### 6. Unify Gate 5 admission in `hand-core.mjs` and serial loop queueing/yield in `loop.mjs`
+### 6. Unify Gate 5 admission in `hand-core.mjs`, `hand.mjs`, and serial loop queueing/yield in `loop.mjs`
 Realizes: Tasks go to a fresh worker unless the work is small
-Write: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+Write: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-integration.test.mjs`
 Read: `govkit/bin/lib/gates-core.mjs`
 Verify: command
 Actions: none
-- 6.1 `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection at lines 115/225 with unified `evaluateTaskExecution` admission so reopened tasks forced to `worker` are admitted while valid warm `here` tasks yield.
-- 6.2 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` for serial worker loop queueing (preserving `execution` R7) and `Where: here` yield across initial and repair tasks.
-- 6.3 `tests/govkit/loop.test.mjs`: test both directions (`here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor), 3 pending dropping to 2, stale/bare anchors, and manual `hand` admission.
-- 6.4 `tests/govkit/loop-integration.test.mjs`: update loop integration fixture for structured `Where: here: <boundary>`.
+- 6.1 `govkit/bin/lib/hand-core.mjs`: replace raw `Where: here` rejection in `tasksPacket` and `loopInputsOf` (lines 115/225) with unified `evaluateTaskExecution` admission requiring `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` directly (no backwards-compatibility fallback), admitting reopened/forced-worker tasks even when original `Where:` said `here` while yielding valid fresh warm `here` tasks.
+- 6.2 `govkit/bin/lib/hand.mjs`: update the `tasksPacket` and `loopInputsOf` call sites to pass `{ gatesConfig, pendingCount, reopenedTasks, freshWarmTasks }`.
+- 6.3 `govkit/bin/lib/loop.mjs`: consume `evaluateTaskExecution` (passing trusted `gatesConfig`, `pendingCount`, `reopenedTasks`, and `freshWarmTasks` into `loopInputsOf`) for serial worker loop queueing (preserving `execution` R7) and `Where: here` yield across initial and repair tasks.
+- 6.4 `tests/govkit/loop.test.mjs`: test both directions (`here` -> `worker` on reopening/escalation, `worker` -> `here` with fresh anchor), 3 pending dropping to 2, stale/bare anchors, and manual `tasksPacket` admission.
+- 6.5 `tests/govkit/loop-integration.test.mjs`: update loop integration fixture for structured `Where: here: <boundary>`.
 Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs` passes with 0 failures.
 Where: a worker
 
@@ -434,7 +435,7 @@ Verify: command
 Actions: none
 - 11.1 `govkit/bin/lib/models.mjs`: resolve effective read budget via `effectiveReadBudget(gatesConfig, projectConfig)` and pass to `models-core.mjs`.
 - 11.2 `govkit/bin/lib/models-core.mjs`: format bounded read-volume budget line from the resolved budget.
-- 11.3 `tests/govkit/models.test.mjs`: test default from `gates.yaml`, non-default `planning.read_budget_lines` override, legacy `planning.read_limit` compatibility, and agreement with `effectiveReadBudget` (testing numeric/contract values, not cross-module prose).
+- 11.3 `tests/govkit/models.test.mjs`: test default from `gates.yaml`, non-default `planning.read_budget_lines` override, and agreement with `effectiveReadBudget` (no legacy `read_limit` shim; test numeric/contract values, not cross-module prose).
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/start-inputs.test.mjs` passes with 0 failures.
 Where: a worker
 
