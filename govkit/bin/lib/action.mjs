@@ -1558,6 +1558,7 @@ function routeRun(ctx, opts) {
     let original = null; try { original = readFileSync(abs, 'utf8'); } catch { /* new */ }
     if (mine.length || (preYes && original === null)) {   // a plan reviewed first is committed with its ledger, which holds no approval
       let text = original ?? `# Plan ledger: ${t.name}\n`;
+      if (original === null) text = appendPhaseOneSeedEntries(ctx, t, text, started);
       for (const x of mine) text = appendEntry(text, x.raw);
       mkdirSync(join(abs, '..'), {recursive: true});
       writeFileSync(abs, text);

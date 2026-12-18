@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {rmSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {ratchetFloorFromHistory, phaseOneSeedFromLedger} from '../../govkit/bin/lib/level-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
-import {inRepo, ctx, toMeaning, refused} from './fixtures.mjs';
+import {inRepo, ctx, toMeaning, openChange, PLAN, route, refused} from './fixtures.mjs';
 
 const rating = (value, reason = '') => ({risk: {rating: value, reason}});
 
@@ -20,4 +22,19 @@ test('persisted phase1-seed ledger entry seeds the floor without start record', 
 test('meaning stage refuses lowering the initial rating without owner words', () => inRepo(repo => {
   const wt = toMeaning(repo);
   refused('lower-needs-owner', () => level(ctx(wt), {name: 'p1', words: ['risk', 'low'], why: 'less'}), 'stop');
+}));
+
+test('first change-branch commit persists phase1-seed into ledger.md and enforces floor after .start.json removal', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'high', 'openness', 'low', 'reach', 'low']});
+  const c = ctx(wt);
+  const plan = PLAN('p1', ['alpha'])
+    .replace(/Review:.*\n/, 'Risk: high: initial\nOpenness: low: clear\nReach: low: small\n')
+    .replace('## Tasks', '## Parts affected\n- `README.md`: note · used by: docs\n- `new: search.txt`: search · used by: notes\n- Evidence read: none bears on this work\n\n## Tasks');
+  openChange(c, {name: 'p1', items: 'alpha', plan});
+  route(c, {action: 'planning', name: 'p1', route: 'plan written'});
+  const ledger = readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
+  assert.match(ledger, /route: phase1-seed/);
+  assert.match(ledger, /- risk: high/);
+  rmSync(join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), {force: true});
+  refused('lower-needs-owner', () => level(c, {name: 'p1', words: ['risk', 'low'], why: 'less'}), 'stop');
 }));

@@ -355,3 +355,38 @@ Verdict: findings (cannot pass until Task 3 persists Phase 1 ratings to the ledg
 
 ## Findings
 - [corrected] Task 3 never calls `appendPhaseOneSeedEntries` on the first change-branch commit (`plan written` / `plan approved`), so Phase 1 ratings and `meaning`-stage `--owner` overrides are never persisted to `plans/plan-review-freshness-and-ratchet/ledger.md` and no test verifies durable persistence across `.start.json` removal · evidence: `govkit/bin/lib/action.mjs:43` imports `appendPhaseOneSeedEntries` with zero call sites in `govkit/`, and `tests/govkit/ratchet-phase1-seed.test.mjs` only tests a hand-constructed `phase1-seed` ledger string · touches: delivery · why: Wire appendPhaseOneSeedEntries on first change-branch commit in action.mjs and add durable persistence test across .start.json removal in Task 3
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: plan-review-freshness-and-ratchet
+action: execute
+route: delivered
+date: 2026-12-18
+session: 048a1962-569c-4a4c-9455-b35445d1a147
+authority: none needed
+base: 1d7a2963f
+summary: task 3: Record initial ratings on the change branch and block lowering without the owner
+task: 3
+outcome: done
+worker: this session
+
+## Done
+Wired `appendPhaseOneSeedEntries(ctx, t, text, started)` in `govkit/bin/lib/action.mjs` on the first change-branch `plans/<name>/ledger.md` creation (`original === null`), and added a repo-lifecycle test in `tests/govkit/ratchet-phase1-seed.test.mjs` verifying that `route: phase1-seed` is persisted into `plans/<name>/ledger.md` on first `plan written` and continues to block lowering after `.start.json` is deleted (fixing delivery-review finding 7.1).
+
+## Proof observed
+`node --test tests/govkit/ratchet-phase1-seed.test.mjs`: 4/4 passed (0 failures, 2.0s). Previous run of `advance.test.mjs`, `action-intent.test.mjs`, and `open.test.mjs`: 102/102 passed; full delivery check will re-verify all tests.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
