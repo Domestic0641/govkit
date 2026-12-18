@@ -424,14 +424,15 @@ Profile: strong-executor: wires workspaceDecision in handPlannerFor, fixes kitRo
 ### 10. Add one-command `govkit research <name> "<question>" --where "<paths>"` dispatch
 Realizes: Research is kept in one growing record
 Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/research.mjs`, `tests/govkit/research.test.mjs`
-Read: `govkit/bin/lib/record-cmd.mjs`, `govkit/records/research.md`
+Read: `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/records/research.md`
 Verify: command
 Actions: none
-- 10.1 `govkit/bin/lib/research.mjs`: add `dispatchResearch(ctx, args)` that builds a valid `research.question` entry from `<name>`, `<question>`, `--where`, optional `--concerns`/`--budget`, appends safely to `research.question.md` preserving existing entries/receipts, validates/submits via `recordSubmit`, and invokes `hand` (`--unit research --questions <pos>`, forwarding `--wait`/`--timeout`) with clear recovery output on launch failure or uncertainty.
+- 10.1 `govkit/bin/lib/research.mjs`: add `dispatchResearch(ctx, args)` that: (a) locates or initializes `research.question.md` via `recordNew` if missing; (b) builds a valid question entry via `newEntry(kitRoot, 'research', 'question', ...)` filling `summary`, `concerns`, `Question`, `Where to look`, `Budget and stop`, and `Handed to`; (c) replaces the file if it only holds the untouched placeholder template, otherwise appends `\n---\n\n` + the new entry and computes its 1-based position `pos = parseLedger(text).entries.length`; (d) validates and updates draft receipts via `recordSubmit(ctx, {name, kind: 'question'})`; (e) invokes `hand(ctx, {name, unit: 'research', questions: String(pos), wait, timeout})`, catching any launch failure/uncertainty to include `question ${pos} recorded in research.question.md; retry with: govkit hand ${name} --unit research --questions ${pos}` so callers never duplicate the entry.
 - 10.2 `govkit/bin/govkit.mjs`: parse `govkit research <name> "<question>" [--where "<paths>"] [--concerns "<c>"] [--budget "<b>"] [--wait] [--timeout <s>]` while keeping `list` and `show` reserved and unchanged; register in `named`, `writes`, `checkIntakeCaller`, and `refuseWhilePlanner`; update CLI help.
-- 10.3 `tests/govkit/research.test.mjs`: verify red first, then test one-command dispatch (appended, submitted, handed at exact position, `list`/`show` preserved, ownership/refusal enforced, failure recovery).
+- 10.3 `tests/govkit/research.test.mjs`: verify red first, then test one-command dispatch (appended to empty and non-empty drafts preserving existing receipts, submitted, handed at exact position, `list`/`show` preserved, ownership/refusal enforced, failure/uncertain-launch recovery message).
 Proof: `node --test tests/govkit/research.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: integrates research CLI parsing, draft append/submit receipts, and hand-over recovery cleanly
 
 ### 11. Wire single `effectiveReadBudget` into `models.mjs` and `models-core.mjs`
 Realizes: A session that plans reads little of the repository itself
