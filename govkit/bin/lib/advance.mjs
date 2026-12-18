@@ -17,7 +17,7 @@ import {targetOf, hasBranch} from './target.mjs';
 import {planText, baselineOfItems} from './inputs.mjs';
 import {readLedger} from './ledger-state.mjs';
 import {findingsOf, draftFindings} from './finding.mjs';
-import {reviewedPlan, writtenPlan, hasApproval, approvalCommit, verifyApprovalHashes, holdOf, planAtRef, planItems, hasAcceptedCompletion} from './plan-state.mjs';
+import {freshPlanDecision, reviewedPlan, writtenPlan, hasApproval, approvalCommit, verifyApprovalHashes, holdOf, planAtRef, planItems, hasAcceptedCompletion} from './plan-state.mjs';
 import {checkRatingsHeld, route, loopCommand, draftDir} from './action.mjs';
 import {PLAN_APPROVED} from './action-core.mjs';
 import {hand, outFor, activeLoopFor} from './hand.mjs';
@@ -149,9 +149,11 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
   ];
   const ap = [...ledgerEntries].reverse().find(e => hv(e, 'kind') === 'approval');
   const intentBound = !isChange || !ap || !verifyApprovalHashes(ap, text).changed.includes('intent');
+  const freshPlan = freshPlanDecision({repo, t, action: 'plan-review'});
+  const hasPlanReviewEntry = ledgerEntries.some(e => hv(e, 'kind') === 'plan-review');
   const records = {
     changeArtifact: Boolean(text),
-    planReview: Boolean(reviewed),
+    planReview: Boolean(reviewed) && (!freshPlan.fresh || (freshPlan.why === 'first' && !hasPlanReviewEntry)),
     planApproval: Boolean(hasApproval(repo, t) && intentBound),
     ownerApprovalForProtected: Boolean(owner || ledgerEntries.some(e => hv(e, 'kind') === 'approval' && hv(e, 'authority'))),
     ownerAccepted: Boolean(owner || hasAcceptedCompletion(repo, t, defRef)),

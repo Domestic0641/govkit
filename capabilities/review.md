@@ -62,7 +62,19 @@ A fresh reviewer reviews every plan beyond the simple path, and on an open probl
 - WHEN a plan reviewed before the owner approved it is corrected for the review's findings
 - THEN the planner checks the correction in its own context, a fresh reviewer reviews it again only when more than half of the plan's meaning is replaced, and the ask to the owner says what the review found and what was corrected
 
-(plan `slim-ceremony-and-triage`)
+#### Scenario: Review level raised after an earlier independent review
+- WHEN an earlier independent plan review ran at a lower level (such as `review`) and the plan's current ratings require a higher level (such as `challenge`)
+- THEN the next plan review requires a full fresh reviewer at the higher level rather than an in-context or bounded re-review
+
+#### Scenario: First approval after a pre-approval review changed the meaning
+- WHEN a plan was reviewed before owner approval, its meaning changed after that review, and the owner then approves the meaning for the first time
+- THEN the next plan review requires a fresh reviewer unless the approval explicitly authorizes an in-context re-check
+
+#### Scenario: No unnecessary isolated plan review hand-over
+- WHEN a plan review does not require a fresh reviewer
+- THEN handing the plan review to an isolated reviewer is refused with guidance to re-review in context, unless the owner explicitly requested a fresh reviewer
+
+(plan `plan-review-freshness-and-ratchet`)
 
 ### Requirement: Review is in proportion (R3) (removed)
 (plan `levels`)

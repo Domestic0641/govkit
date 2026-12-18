@@ -29,7 +29,7 @@ import {startPlanner, plannerNotStarted} from './hand.mjs';
 import {canStartPlanner} from './launch-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder, hv} from './target.mjs';
-import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText, ratchetFloorFromHistory} from './level-core.mjs';
+import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText, ratchetFloorFromHistory, phaseOneSeedFromLedger} from './level-core.mjs';
 import {holdOf} from './plan-state.mjs';
 export {ratingReasons, heldLine} from './level-core.mjs';
 
@@ -66,12 +66,30 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   const reasons = ratingReasons(form.changes, why, owner);
   const now = f => RATINGS.indexOf(k[f].rating), todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating);
   for (const c of form.changes) if (!k[c.factor].line) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no ${LABEL[c.factor]} line to change.`, NOTHING_WRITTEN);
-  if (stage === 'open' && ownerWords === undefined) {
-    const floor = branchRatchetFloor(repo, t, rel);
-    for (const c of todo) {
-      const minAllowed = Math.max(now(c.factor), RATINGS.indexOf(floor[c.factor]));
-      if (RATINGS.indexOf(c.rating) < minAllowed) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${RATINGS[minAllowed]}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+  if (ownerWords === undefined) {
+    if (stage === 'open') {
+      const floor = branchRatchetFloor(repo, t, rel);
+      for (const c of todo) {
+        const minAllowed = Math.max(now(c.factor), RATINGS.indexOf(floor[c.factor]));
+        if (RATINGS.indexOf(c.rating) < minAllowed) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${RATINGS[minAllowed]}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+      }
+    } else if (stage === 'meaning') {
+      const started = readStart(draftDir(repo, t, stage));
+      const look = phaseOneRatingsOf(started);
+      const overrides = started?.phaseOneOverrides ?? {};
+      for (const c of todo) {
+        const seedRating = overrides[c.factor]?.rating ?? look[c.factor]?.rating;
+        const minAllowed = RATINGS.indexOf(seedRating);
+        if (minAllowed >= 0 && RATINGS.indexOf(c.rating) < minAllowed)
+          throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${RATINGS[minAllowed]}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+      }
     }
+  } else if (stage === 'meaning') {
+    const dir = draftDir(repo, t, stage);
+    updateStart(dir, cur => ({
+      ...(cur ?? {}),
+      phaseOneOverrides: {...(cur?.phaseOneOverrides ?? {}), ...Object.fromEntries(todo.map(c => [c.factor, {rating: c.rating, authority: ownerWords}]))},
+    }));
   }
   if (!todo.length) return {output: `${form.changes.map(c => `${c.factor} is already ${c.rating}`).join('; ')} for ${t.label}.\n`};
   const reasonOf = (f, old) => stage !== 'open' ? reasons[f]
@@ -105,11 +123,29 @@ const hasPlanApproval = (repo, t) => { try { return parseLedger(readAt(repo, 'HE
 // Whether a plan review has passed on the change's branch.
 const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
 // Monotonic post-Gate-0 ratchet floor across branch history, verified against ledger entries (never trailers alone).
-function branchRatchetFloor(repo, t, rel) {
+export function branchRatchetFloor(repo, t, rel) {
   const shas = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean);
   const commits = shas.map(c => ({commit: c, ratings: parsePlan(readAt(repo, c, rel) ?? '').ratings}));
-  let entries = []; try { entries = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-  return ratchetFloorFromHistory(commits, entries);
+  let ledgerText = '', entries = [];
+  try { ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? ''; entries = parseLedger(ledgerText).entries; } catch { /* none */ }
+  const started = readStart(draftDir(repo, t, 'open')) ?? readStart(draftDir(repo, t, 'meaning'));
+  const startSeed = started ? phaseOneRatingsOf(started) : null;
+  const ledgerSeed = phaseOneSeedFromLedger(entries, ledgerText);
+  const seedFloor = Object.keys(ledgerSeed).length ? ledgerSeed : startSeed;
+  return ratchetFloorFromHistory(commits, entries, seedFloor);
+}
+// Persist Phase 1 ratings as a header line under `# Plan ledger: <name>` on the first change-branch commit so entry numbers never shift.
+export function appendPhaseOneSeedEntries(ctx, t, ledgerText, started) {
+  const look = started ? phaseOneRatingsOf(started) : null;
+  const overrides = started?.phaseOneOverrides ?? {};
+  const effective = f => overrides[f]?.rating ?? look?.[f]?.rating;
+  if (!FACTORS.some(f => effective(f))) return ledgerText;
+  const base = ledgerText || `# Plan ledger: ${t.name}\n`;
+  if (/^phase1-ratings:/m.test(base)) return base;
+  const pairs = FACTORS.filter(f => effective(f)).map(f => `${f}=${effective(f)}`).join(' ');
+  const line = `phase1-ratings: ${pairs}\n`;
+  if (/^# Plan ledger:[^\n]*\n/.test(base)) return base.replace(/^(# Plan ledger:[^\n]*\n)/, `$1${line}`);
+  return `${line}${base}`;
 }
 // Record an attributable raise or owner-word override in the plan's ledger alongside the plan file commit.
 function recordLevelLedger(ctx, t, head, note, out) {
@@ -154,8 +190,18 @@ function setPhaseOneRatings(ctx, t, stage, {words, owner, why}) {
   if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   const form = readForm(words);
   if (form.simple) throw refuse('bad-form', 'retry-safe', 'Phase 1 rates risk, openness and reach.', NOTHING_WRITTEN);
+  const existing = phaseOneRatingsOf(started);
+  if (stage === 'meaning' && owner === undefined) {
+    const overrides = started?.phaseOneOverrides ?? {};
+    for (const c of form.changes) {
+      const seedRating = overrides[c.factor]?.rating ?? existing[c.factor]?.rating;
+      const minAllowed = RATINGS.indexOf(seedRating);
+      if (minAllowed >= 0 && RATINGS.indexOf(c.rating) < minAllowed)
+        throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${RATINGS[minAllowed]}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+    }
+  }
   const reasons = ratingReasons(form.changes, why, owner);
-  const look = {...phaseOneRatingsOf(started), ...Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason: reasons[c.factor]}]))};
+  const look = {...existing, ...Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason: reasons[c.factor]}]))};
   const complete = FACTORS.every(f => look[f]?.rating), allLow = FACTORS.every(f => look[f]?.rating === 'low');
   const unmark = Boolean(started.inPlace) && !allLow;
   updateStart(dir, cur => {

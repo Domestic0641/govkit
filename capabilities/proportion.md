@@ -70,7 +70,11 @@ The ratings for what is starting now are given before Gate 0 approval, made firm
 - WHEN the owner says to raise or lower a rating or override a gate
 - THEN it is changed at once, the owner's words are recorded with it, and nothing already approved is approved again
 
-(plan `mechanical-gates-and-advance`)
+#### Scenario: Phase 1 ratings seed the monotonic ratchet
+- WHEN planning starts in a change worktree after Gate 0
+- THEN the Phase 1 ratings are persisted on the change branch and seed the monotonic ratchet floor, so no Phase 1 rating can be lowered on the first plan draft or later without the owner's words
+
+(plan `plan-review-freshness-and-ratchet`)
 
 ### Requirement: The ratings decide which steps are done (R3)
 Which steps a piece of work goes through—workspace creation, planning depth, plan review, build approval, research mode, execution mode, verification review, and completion—follow from its ratings (`risk`, `openness`, `reach`), protected surfaces, and mechanical gate criteria in `gates.yaml` without arbitrary file-count cutoffs; every gate has a plain-English name (`Intent`, `Research`, `Planning`, `Plan Review`, `Build Approval`, `Execution`, `Verification`, `Completion`), and `govkit framework gates` generates a plain-English overview of each gate's criteria, logic, decision, and consequences directly from the live policy.
