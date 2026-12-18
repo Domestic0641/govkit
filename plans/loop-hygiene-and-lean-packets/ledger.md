@@ -80,3 +80,33 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: loop-hygiene-and-lean-packets
+action: plan-review
+route: findings
+date: 2026-12-18
+session: 317cd5d5-0fdd-4eb3-a228-1681c3c18a7f
+authority: none needed
+base: 518b9004e
+summary: Revise task boundaries and proof before execution; killing a prior terminal is not evidence its output survives.
+reviewer: independent · openai-codex/gpt-6.2-astra
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Approved meaning and ledger at 518b9004e; item, three capability purposes and requirements, three research reports, decisions, alternatives, Parts affected, task write lists, tests and documentation in the packet; loop-host.mjs and ratings rule. No implementation tests or host actions.
+
+## Judgment
+Needs task revision, not a different owner outcome. The middle ratings are defensible for change-local cleanup, bounded design choices and shared but unit-specific paths. Parts affected covers the named writes. Detached launch with an event log addresses the blank terminal and history in ways a terminal-first launch or snapshot alone cannot. Filtering at composition rather than splitting cards can preserve other units. Neither choice proves safe cleanup or complete packets.
+
+## Findings
+- [open] Preserve prior terminal output before disposal and test reading it after cleanup, including a safe path when preservation cannot be confirmed. · evidence: cleanup research distinguishes terminal kill from session archive and explicitly did not validate retained terminal output; the cleanup task tests prior-terminal removal, but its readable-log assertion is for worker sessions. A new detached run's log does not contain the previous terminal's output. · touches: tasks
+- [open] Require confirmed successful worker closure before lifting the idle hand fence, and prove both failed-close retention and successful new admission. · evidence: cleanup step 1.1 makes dead host plus idle worker the clearing condition; a failed host stop is excluded, but a refused worker close after the host has died is a different case. · touches: tasks
+- [open] Split the first three worker assignments by independently provable outcome, or justify why each fits a cold executor. · evidence: cleanup spans 8 steps/8 files, detached execution 9/9, and packet composition 8/8; each crosses multiple seams and both readiness prompts, with no packet/context estimate or dependency rationale beyond “bounded.” · touches: tasks
+- [open] Tie packet slimming to the minimal single-task packet and kit-text delivery requirements and prove retained content on both dispatch paths. · evidence: the packet task's Realizes line names only session cleanup and loop wakes; its two assembled-packet checks emphasize size and kit-text inclusion, which still pass if retry context or pinned authority is lost. · touches: tasks
+- [open] Assign operator wording to a reasoned difficulty-tier profile and verify it against the implemented commands. · evidence: the docs task assigns final wording to executor; the text-limits proof cannot distinguish accurate status/cleanup instructions from inaccurate ones of equal length. · touches: tasks
