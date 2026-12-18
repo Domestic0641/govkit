@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
+import {collectGateSnapshot} from './gate-snapshot.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, invalidate as invalidateRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
@@ -674,16 +675,15 @@ export function needsFresh(repo, {name, es, dc, base, kitRoot = DEFAULT_KIT_ROOT
   const thePlan = parsePlan(planAt(repo, 'HEAD', name) ?? ''), current = checkCurrent(repo, {name, base, dc, kitRoot});
   const wait = WAITING.includes(dc?.state) ? `the delivery check of ${name} is ${dc.state}${dc.runId ? ` (run ${dc.runId})` : ''}` : null;
   const gatesLoaded = gatesPolicy(repo, kitRoot);
-  let lines = 0, fileCount = 0, files = [], was = null, since = null, moved = 0;
+  let lines = 0, fileCount = 0, files = [], was = null, since = null, moved = 0, snapshot = {};
   if (current) {
-    const ch = changedLines(repo, name, base); lines = ch.add + ch.del; fileCount = ch.files;
-    const own = ownFiles(repo, 'HEAD');
-    files = (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, 'HEAD')], {soft: true}) ?? '').split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
+    snapshot = collectGateSnapshot(repo, {name, plan: thePlan, ledgerEntries: es, tip: 'HEAD', baseTip: base});
+    lines = snapshot.diffLines; fileCount = snapshot.fileCount; files = snapshot.files;
     was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer')));
     since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
     if (since) { const now = changedLines(repo, name, since); moved = now.add + now.del; }
   }
-  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
+  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, diffHunks: snapshot.diffHunks, warmAnchor: snapshot.warmAnchor, mixedAuthorship: snapshot.mixedAuthorship, capabilityDeltas: snapshot.capabilityDeltas, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {

@@ -82,10 +82,8 @@ test('pure: freshDecision chooses the reviewer from plain check, evidence, line 
   const rated = (risk, write = '`README.md`') => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\n\n## Meaning\n\nA thing.\n\n## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: ${write}\nRead: \`README.md\`\nVerify: command\n- 1.1 ${write}: change\nProof: \`test -f README.md\` passes\nWhere: a worker\n`);
   assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {state: 'running', runId: 'r1'}, current: false, wait: 'the delivery check of p1 is running (run r1)'}),
     {missing: true, wait: 'the delivery check of p1 is running (run r1)'});
-  assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 32, was: {number: 4}, since: 'abcdef1234567890', moved: 7}),
-    {fresh: false, mode: 'same-context', recheck: {since: 'abcdef1234567890', entry: 4}, why: 'a fresh session reviewed this delivery (entry 4); 7 lines changed since the fresh review (entry 4, at abcdef123), against 32 since the plan review'});
-  assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 37, was: {number: 4}, since: 'abcdef1234567890', moved: 60}),
-    {fresh: true, mode: 'isolated', why: '60 lines changed since the fresh review (entry 4, at abcdef123), against 37 since the plan review: more than half, so it is reviewed as for the first time'});
+  const recheck = freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: ['new doubt']}, current: true, lines: 32, was: {number: 4}, since: 'abcdef1234567890', moved: 7, gatesConfig: gatesCfg});
+  assert.equal(recheck.mode, 'isolated');
   const sameCtx = freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});
   assert.equal(sameCtx.fresh, false); assert.equal(sameCtx.mode, 'same-context');
   const highRisk = freshDecision({name: 'p1', plan: rated('high'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, fileCount: 1, files: ['README.md'], gatesConfig: gatesCfg});

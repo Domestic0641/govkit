@@ -1,3 +1,4 @@
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 // The gates a delivery passes: what a reviewer's packet carries (packet), how far a correction goes (correction),
 // what is known before the owner is asked (preflight), when a verdict may be given (verdict), and the recorded case replayed.
 // Decisions in-process; a thin disposable Git boundary for packets, the proposed merge and the recorded replay; synthetic case data.
@@ -14,7 +15,7 @@ import {parseLedger, SEP} from '../../govkit/bin/lib/records-core.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
-import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound, currentDeliveryReview, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairEntryGenuine} from '../../govkit/bin/lib/deliver-core.mjs';
+import {freshDecision, deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult, repairTasksFromPlan, pendingSelection, correctedTasks, entrySound, currentDeliveryReview, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairEntryGenuine} from '../../govkit/bin/lib/deliver-core.mjs';
 import {preflightBlockers} from '../../govkit/bin/lib/complete-core.mjs';
 import {evaluateGates} from '../../govkit/bin/lib/gates-core.mjs';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
@@ -609,3 +610,9 @@ test('Gate 6/7 affirmative proof and mechanical floors from trusted gates config
   assert.equal(protectedFloor.byGate[7].mode, 'owner-accept');
   assert.equal(protectedFloor.byGate[7].status, 'fail');
 }));
+test('a previous review cannot bypass current gate failures', () => {
+  const cfg = readGatesConfigFromText(readFileSync(join(process.cwd(), 'govkit', 'config', 'gates.yaml'), 'utf8')).config;
+  const result = freshDecision({name: 'p1', plan: parsePlan(PLAN()), dc: {verdicts: {project: 'failed', tasks: {1: 'stale'}}}, current: true, was: {number: 1}, since: 'abcdef123', moved: 1, lines: 10, gatesConfig: cfg});
+  assert.equal(result.mode, 'isolated');
+  assert.equal(result.gates.byGate[6].status, 'fail');
+});
