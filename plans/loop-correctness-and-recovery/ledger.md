@@ -993,3 +993,412 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 19
 - entry 20
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Verified snapshot-bound legacy plan.meaning compatibility, single-owner metadata exclusion, and fail-closed digest-only checks; all 64 tests pass
+task: 2
+outcome: done
+worker: tasks-20261218183749 · gemini-helium
+
+## Done
+- `govkit/bin/lib/plan-state.mjs`: `verifyApprovalHashes` verifies stored v1 `plan.meaning` digests via `hashLegacyPlanMeaning` against the committed git snapshot and compares `hashSections(snapshotText).plan.meaning` against current text, failing closed when the snapshot is missing or tampered.
+- `govkit/bin/lib/action-core.mjs`: `changedParts` delegates change-format metadata exclusions to `protectedPlanMeaning` from `section-hash.mjs` via `isChangeMetadataKey`; `snapshotCheckKind` distinguishes recoverable committed snapshots from digest-only legacy `--check`/`yesFor` records (`snapshot` vs `digest-only` vs `none`).
+- `govkit/bin/lib/action.mjs`: exports `snapshotCheckKind` and delegates metadata-only check/route policy to `action-core.mjs`.
+- `tests/govkit/check-route.test.mjs`: includes `metadata-only edits preserve --check and yesFor; protected/unknown sections and digest-only legacy checks fail closed`.
+- `tests/govkit-slow/action-corrections.test.mjs`: includes `verifyApprovalHashes validates snapshot-bound legacy plan.meaning and fails closed without or with tampered snapshot` and `corrected: updating Parts affected, Kit text proof, or Research relied on while settling task findings needs no extra plan review`.
+
+## Proof observed
+- Command: node --test tests/govkit/check-route.test.mjs tests/govkit-slow/action-corrections.test.mjs
+- Expected: — all pass
+
+Observed: 64 tests, 64 passed, 0 failed (`duration_ms 65121.150478`).
+
+## Differs from the task
+no — the implementation and tests were already present at `578d2b957` and were verified against the pinned command.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 578d2b957
+summary: Verified Task 3 (`roundsSince` per-task and phase-advance execution counter resets) is already implemented on the branch and all 89 proof tests pass.
+task: 3
+outcome: done
+worker: tasks-20261218184551 · gemini-helium
+
+## Done
+- Verified `govkit/bin/lib/finding-core.mjs` (lines 33-36) resets `byCycle.execution` on passing evidence (`kind === 'evidence' && outcome === 'done' && !['findings', 'blocked'].includes(route)`) and on phase advance (`delivered` / `delivery-review` / `plan-review`).
+- Verified `tests/govkit/loop-cli.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, and `tests/govkit-slow/delivery-gates.test.mjs` already cover per-task reset, phase-advance reset, consecutive same-task retries, duplicate deduplication, independent review counters, and owner-answer/third-round stop guards.
+- No further edits were needed; working tree is clean.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-cli.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: — all pass
+
+89 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo (duration 64548.992576ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Verified Task 4 passing route preservation for code-verified loop task evidence on mixed blocked stops
+task: 4
+outcome: done
+worker: tasks-20261218184730 · gemini-helium
+
+## Done
+- Verified `govkit/bin/lib/hand.mjs` line 885 in `fileLoopEvidence`: marks code-verified passing loop task evidence (`outcome: done`) with `route: delivered` while leaving non-`done` entries as `pending`.
+- Verified `govkit/bin/lib/action.mjs` line 1303: on an `execute` `blocked` route, preserves `route: delivered` on `outcome: done` evidence entries and stamps `route: blocked` only on pending/genuinely blocked entries (line 1314).
+- Verified `tests/govkit-slow/loop-hand.test.mjs` line 490: test `execute blocked route preserves passing route on code-verified loop task evidence and counts only blocked task` covers Task 1 passing and Task 2 blocking in one execute run, asserting Task 1 retains `route: delivered`, Task 2 is stamped `route: blocked`, and only Task 2 is counted in execution blocked rounds.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/loop-hand.test.mjs
+- Expected: — all pass
+
+All 26 tests passed (0 failed, 0 skipped, 15.4s).
+
+## Differs from the task
+no — items 4.1, 4.2, and 4.3 were already present in the worktree at base `578d2b957`; verified with the pinned command without modifying files or committing.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: 8d32181c-b725-442b-82b4-7d5da1ca8ce8
+authority: none needed
+base: 578d2b957
+summary: Verified Task 5 recovery/no-baseline hard stop, ownedPaths baseline precedence, and integration regression coverage; all 54 loop tests pass.
+task: 5
+outcome: done
+worker: tasks-20261218185036 · gemini-helium
+
+## Done
+Task 5 requirements are implemented and verified in the worktree:
+- `govkit/bin/lib/loop-core.mjs`: separates durably filed pass recovery (`h.filed === true || h.state === 'filed'` in `recoverLoop`) from unverifiable unfiled returns with no usable baseline (`collect` returns `blockLoop(..., {kind: 'no-baseline', ...})` before filing or launching the next task); `ownedPaths` prefers `[rec.attempts?.[0]?.baseline, loop.state.baseline, at?.baseline]`.
+- `tests/govkit/loop.test.mjs`: asserts `no-baseline` hard stop with no filing or Task 2 launch for unfiled returns without a baseline, retains durably filed pass recovery test (`a recovered pass with no baseline authorizes only the paths the worktree shows it wrote, never the whole Write list`), covers `ownedPaths` baseline precedence (`retry attribution prefers the earlier run baseline when the first attempt baseline is unavailable`), and retains empty-delta retry continuity and unrelated-dirt refusal coverage.
+- `tests/govkit/loop-integration.test.mjs`: covers next-task continuity after a retried task alongside the unverifiable `no-baseline` hard stop.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit/loop-integration.test.mjs
+- Expected: — all pass
+
+All 54 tests in `tests/govkit/loop.test.mjs` and `tests/govkit/loop-integration.test.mjs` passed (`pass 54`, `fail 0`, exit code 0).
+
+## Differs from the task
+no — the required changes were already present in the worktree and verified by running the pinned proof command.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Verified Task 6 implementation and proof tests (111/111 pass) for declared non-protected write-list extensions, pre-filing full-diff check, and non-destructive pause.
+task: 6
+outcome: done
+worker: tasks-20261218185119 · gemini-helium
+
+## Done
+- Confirmed Task 6.1–6.5 changes are implemented across `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop-core.mjs`, `tests/govkit/loop.test.mjs`, and `tests/govkit-slow/hand-return.test.mjs`:
+  - `hand-core.mjs`: documents optional `## Extra files` in loop packets, exports `parseExtraFiles`, and returns structured `loopOutside` metadata (outside paths, staged/unstaged status, declared reasons, original HEAD, terms, diff hash) for loop hands while preserving fail-closed refusal on non-loop hands and unsafe scopes.
+  - `hand.mjs`: passes structured `loopOutside` metadata to the loop runner, persists accepted extra files into filed ledger evidence, and validates paused-return review bindings (`head`, `diffHash`, `taskSha1`).
+  - `loop-core.mjs`: implements `evaluateLoopOutside` with trusted protection checks first (`protectedSurfaceTouched`), hard-stops with `rollback: false` on protected/mixed/pre-existing/concurrent/uncertain/unsafe/write-none cases, pauses non-destructively with `write-scope-miss` on undeclared/overlapping/unverified non-protected paths, runs full post-proof diff and protection scan in `accept()` before `file()`, and includes accepted extra files in `authorizedPaths()`.
+  - `tests/govkit/loop.test.mjs` and `tests/govkit-slow/hand-return.test.mjs`: cover all required positive, pause, protected, post-proof drift, hard-stop, and non-loop vs loop hand cases.
+- No files were modified or committed in the change worktree.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit-slow/hand-return.test.mjs
+- Expected: — all pass
+
+Observed: 111 tests, 111 pass, 0 fail, 0 skipped (duration 44124ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Task 7 verified against current worktree; all 26 tests in loop-hand.test.mjs pass
+task: 7
+outcome: done
+worker: tasks-20261218185304 · gemini-helium
+
+## Done
+- `govkit/bin/lib/loop.mjs`: already wired `gatesConfig`, `acceptedExtraFilesOf`, `loopNotifyText` surfacing, and `resumePausedScopeMiss` (pin/delta/proof/one-time filing and explicit refusals).
+- `govkit/bin/lib/action.mjs`: already wired `acceptedExtraFilesOf` into `delivery-review` draft generation (`## Accepted extra files`).
+- `govkit/bin/lib/finding-core.mjs`: already skips recoverable `write-scope-miss` / `outcome: paused` evidence entries in `roundsSince` while still counting hard `blocked` stops.
+- `tests/govkit-slow/loop-hand.test.mjs`: contains Task 7 tests for `acceptedExtraFilesOf`, `evaluateLoopOutside` on `govkit/text-limits.txt`, `roundsSince`, and `resumePausedScopeMiss`. All 26 tests pass.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/loop-hand.test.mjs
+- Expected: — all pass
+
+26 passed, 0 failed (duration 15.38s).
+
+## Differs from the task
+no — verified the existing Task 7 implementation and tests already present at base `578d2b957` without modifying any files.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: verified Task 8 implementation already present on HEAD; all 67 tests in deliver.test.mjs and delivery-gates.test.mjs pass
+task: 8
+outcome: done
+worker: tasks-20261218185703 · gemini-helium
+
+## Done
+- 8.1 `govkit/bin/lib/deliver-core.mjs`: `isCommandFreeVerify` and `completedProofState` are present, decoupling immutable task completion from proof freshness for committed completions and same-run draft passes.
+- 8.2 `govkit/bin/lib/deliver.mjs`: `pendingTaskList` forwards candidate `plan`/`tree` into `deliveredTasks`, and `refreshStaleProofs` refreshes stale `command` proofs via `worktreeProof`, skips valid/command-free proofs, and returns a failure/finding without reopening (`reopened: false`).
+- 8.3 `govkit/bin/lib/loop.mjs`: `executionPolicy` wires `refreshCompletedProofs` and `yield` calls `refreshStaleProofs`, returning `proof-refresh-failed` without reopening on failure.
+- 8.4 `govkit/bin/lib/action.mjs`: `passEvidenceGate` accepts refreshed independent proofs (`refreshedAccepted`) when the task's terms are unchanged, the entry is genuine, and the delivery check passed, while refusing forged, stale, or missing proofs.
+- 8.5 `tests/govkit-slow/deliver.test.mjs` and 8.6 `tests/govkit-slow/delivery-gates.test.mjs`: existing tests cover `completedProofState`, `deliveredTasks`/`pendingTaskList` forwarding and retention, `refreshStaleProofs`, and delivery-gate provenance/staleness checks; all 67 pass.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: — all pass
+
+Observed: exit 0; 67 tests, 67 pass, 0 fail, duration 75106.683317ms.
+
+## Differs from the task
+no (Task 8 changes were already present at base 578d2b957; no additional edits were needed and all pinned tests pass.)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Verified grouped remediation packet assembly, repair-freshness readers, and regression coverage are already in place and passing
+task: 9
+outcome: done
+worker: tasks-20261218185958 · gemini-helium
+
+## Done
+- Checked `govkit/bin/lib/deliver-core.mjs`: `repairFindingsByTask` and `clearedFindingsFromFresh` are already present and support multiple findings mapped to one remediation task while keeping historical ledgers readable.
+- Checked `govkit/bin/lib/deliver.mjs`: exports `repairFindingsByTask` and `clearedFindingsFromFresh`; `repairTasks` attaches `findings` per task and `repairFreshness` computes `clearedFindings`.
+- Checked `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand.mjs`, and `govkit/bin/lib/loop.mjs`: mapped-finding packet filtering, admission checks, and serial loop dispatch are already present.
+- Checked `tests/govkit-slow/hand-rereview.test.mjs`: regression tests for `repairFindingsByTask` / `clearedFindingsFromFresh` deduplication and `tasksPacket` / `loopInputsOf` grouped finding-line filtering are already present.
+- No files modified.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/deliver.test.mjs
+- Expected: — all pass
+
+Observed: exit 0; 62 tests, 62 pass, 0 fail (77056.802906ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Verified Task 10 grouped remediation implementation and ran pinned slow test suite (131/131 pass).
+task: 10
+outcome: done
+worker: tasks-20261218190252 · gemini-helium
+
+## Done
+- Verified `govkit/bin/lib/action-core.mjs` (`appendOnlyDiff`, `dispositionsOf`), `govkit/bin/lib/action.mjs` (append-only `delivery corrected` and mixed `corrected` routing, updated hint), and `govkit/bin/lib/plan-state.mjs` (`correctedAt`, `standingPlan`, `checkReviewedPlan({forDeliveryCorrected})`) are already implemented at `578d2b957`.
+- Ran the pinned test command across `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, and `tests/govkit-slow/hand-rereview.test.mjs`: 131 passed, 0 failed.
+- No files were modified and nothing was committed in the change worktree.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs tests/govkit-slow/hand-rereview.test.mjs
+- Expected: — all pass
+- Observed: exit 0; 131 tests, 131 pass, 0 fail, 0 cancelled, 0 skipped, 0 todo (97420ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: loop-correctness-and-recovery
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 578d2b957
+summary: Fixed task 3 Where: here syntax in hand-rereview.test.mjs and verified all 139 tests in the pinned proof command pass.
+task: 13
+outcome: done
+worker: tasks-20261218191123 · gemini-helium
+
+## Done
+- `tests/govkit-slow/hand-rereview.test.mjs`: changed task 3's `- Where: here` to `Where: here` so `parsePlan` parses it as `'here'` instead of `''`.
+- Existing worktree changes for Task 13 (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit-slow/action-corrections.test.mjs`, `tests/govkit-slow/deliver.test.mjs`) were verified intact and passing.
+
+## Proof observed
+- Command: node --test tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/loop-hand.test.mjs tests/govkit-slow/action-corrections.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: — all pass
+
+Observed: exit 0; 139 tests, 139 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

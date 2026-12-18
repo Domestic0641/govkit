@@ -20,9 +20,9 @@ import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, 
 import {fileStore} from './loop-host.mjs';
 import {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, engine as engineCore,
   reloadStop, markStarted, pathIn, dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress,
-  dispatch, recoverLoop, runLoop, notifyText} from './loop-core.mjs';
+  dispatch, recoverLoop, runLoop as runLoopCore, notifyText} from './loop-core.mjs';
 export {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, reloadStop, markStarted, pathIn,
-  dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress, dispatch, runLoop, notifyText} from './loop-core.mjs';
+  dirtyBlocker, authorizedPaths, writeBoundary, failureSignature, decideAttempt, validate, blockLoop, notify, progress, dispatch, notifyText} from './loop-core.mjs';
 
 const iso = ms => new Date(ms).toISOString();
 export function engine({plan, run = null, mode = 'execution', policy, host, store = null, repo = null, clock = () => Date.now()}) {
@@ -368,6 +368,15 @@ export function resumePausedScopeMiss(loop, {task = null, head = null, diffHash 
   st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
   loop.save();
   return {ok: true, action: 'resumed-accepted', task: rec.n, proof, filed};
+}
+
+export function runLoop(loop, opts = {}) {
+  if (loop?.state?.state === 'blocked' && loop.state.blocker?.kind === 'write-scope-miss' && opts?.resumeScopeMiss) {
+    const res = resumePausedScopeMiss(loop, opts.resumeScopeMiss === true ? {} : opts.resumeScopeMiss);
+    if (!res.ok) return {state: 'blocked', reason: res.reason, why: res.why, resumed: res};
+    if (loop.state.state === 'finished') return {state: 'finished', resumed: res};
+  }
+  return runLoopCore(loop, opts);
 }
 
 // The loop-owned hands of one run, read from a checkout's hand folders, each with its result text when it has one: what recovery reconciles against.

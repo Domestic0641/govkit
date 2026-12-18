@@ -29,7 +29,7 @@ import {engine, runLoop, recover, readLoopHands, startLoopHost, executionPolicy,
 import {fileStore, stopLoopHost} from './loop-host.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness} from './deliver.mjs';
+import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness, refreshStaleProofs} from './deliver.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -1377,6 +1377,11 @@ function routeRun(ctx, opts) {
     const extra = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'evidence').flatMap(x => { try { return parseLedger(x.raw).entries; } catch { return []; } });
     const left = outstandingRepairs(repo, t.name, {text: readLedger(repo, t.name), extra, plan: planNow(), tree: worktreeTree(repo)});
     if (left.length) throw refuse('repair-outstanding', 'retry-safe', `the correction reopened ${left.length === 1 ? `task ${left[0]}` : `tasks ${left.join(', ')}`}, and ${left.length === 1 ? 'it has' : 'they have'} no genuine current-round evidence: each needs an evidence entry added after the correction commit, with a base at or after it and the outcome done. Run the task and record its evidence, then take delivered again; nothing was committed.`);
+    const planTasks = parsePlan(planNow()).tasks.filter(x => x.n !== null);
+    if (planTasks.some(x => x.where === 'here')) {
+      const refreshed = refreshStaleProofs(repo, t.name, {plan: planNow(), tree: worktreeTree(repo), extra, env});
+      if (!refreshed.ok) throw refuse('evidence-stale', 'retry-safe', `${refreshed.finding}; nothing was committed.`);
+    }
   }
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'corrected', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {

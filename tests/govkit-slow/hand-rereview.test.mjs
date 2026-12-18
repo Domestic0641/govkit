@@ -567,7 +567,7 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
     '- Write: c.txt',
     '- Read: none',
     '- Proof: `echo here`',
-    '- Where: here',
+    'Where: here',
     '',
   ].join('\n');
   const plan = parsePlan(planText);
@@ -648,5 +648,6 @@ test('grouped remediation: tasksPacket and loopInputsOf include all mapped findi
     freshWarmTasks: [],
   }, {sha1});
   assert.deepEqual(pkt3.numbers, [3]);
+  assert.equal(plan.tasks.find(t => t.n === 3).where, 'here');
   });
 });

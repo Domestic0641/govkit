@@ -854,3 +854,9 @@ test('refreshStaleProofs skips valid/command-free proofs, refreshes stale comman
   assert.equal(obsRes.ok, true);
   assert.equal(obsRes.results[0].status, 'skipped-command-free');
 }));
+
+test('action.mjs invokes refreshStaleProofs when executing delivered with Where: here tasks', () => {
+  const src = readFileSync(join(process.cwd(), 'govkit/bin/lib/action.mjs'), 'utf8');
+  assert.match(src, /refreshStaleProofs\(/);
+  assert.match(src, /planTasks\.some\(x => x\.where === 'here'\)/);
+});

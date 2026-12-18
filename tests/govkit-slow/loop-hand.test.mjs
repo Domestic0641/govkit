@@ -710,3 +710,36 @@ test('task 7: resumePausedScopeMiss validates pins, delta, independent proof, on
   assert.equal(r2.ok, false);
   assert.equal(ok.filed(), 1);
 });
+
+test('task 13: production runLoop invokes resumePausedScopeMiss when resuming a paused write-scope-miss run', () => {
+  const store = memoryStore();
+  const s = emptyLoop({plan: 'p1', run: 'r-prod', tasks: [{n: 1, write: ['a.js'], read: [], profile: 'executor', verify: 'command'}]});
+  s.state = 'blocked';
+  s.tasks[0].state = 'blocked';
+  s.tasks[0].attempts.push({attempt: 1, hand: 'h-prod', settled: true, state: 'failed'});
+  s.blocker = {
+    kind: 'write-scope-miss',
+    task: 1,
+    paths: ['b.js'],
+    head: 'abc123',
+    diffHash: 'diff1',
+    terms: {write: ['a.js'], proof: 'node test.js'},
+    resumed: false,
+  };
+  store.save(s);
+  let filed = 0;
+  const policy = {
+    proof: () => ({ok: true, verdict: 'passed', command: 'node test.js', boundedOutput: 'ok'}),
+    file: () => { filed++; return {ok: true, entry: 1}; },
+  };
+  const loop = engine({plan: 'p1', run: 'r-prod', policy, host: {}, store});
+  const out = runLoop(loop, {
+    resumeScopeMiss: {head: 'abc123', diffHash: 'diff1', terms: {write: ['a.js', 'b.js'], proof: 'node test.js'}, deltaWrite: ['b.js'], hand: 'h-prod'},
+  });
+  assert.equal(out.state, 'finished');
+  assert.equal(out.resumed.ok, true);
+  assert.equal(out.resumed.action, 'resumed-accepted');
+  assert.equal(filed, 1);
+  assert.deepEqual(loop.state.authorized, ['b.js']);
+  assert.deepEqual(acceptedExtraFilesOf(loop.state), []);
+});

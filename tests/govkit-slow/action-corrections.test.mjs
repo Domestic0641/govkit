@@ -1048,3 +1048,24 @@ test('execution rounds reset on passing task evidence and phase advance', () => 
   assert.deepEqual(roundsSince(ledger(...failures, entryText(3, 'delivery-review', 'passed'))), {count: 0, entries: []});
   assert.deepEqual(roundsSince(ledger(entryText(1, 'plan-review', 'findings'), ev(2, '1', 'blocked', 'blocked'), ev(3, '1', 'pending', 'done'), entryText(4, 'delivery-review', 'findings'), entryText(5, 'plan-review', 'findings'))), {count: 2, entries: [1, 5]});
 });
+
+test('delivery corrected guard: verifyApprovalHashes detects mutations to Intent, protected plan.meaning, and Execution exceptions even with append-only Tasks', () => {
+  const base = '# Intent\n\nItems: alpha\n\n## Ratings & models\nRisk: low\n\n# Plan\n\n## Executive summary\nKeep notes.\n\n## Execution exceptions\nnone\n\n## Tasks\n\n### Task 1. Do it\n';
+  const h = hashSections(base);
+  const approval = [
+    'entry: 1',
+    'kind: approval',
+    '',
+    '## Approved',
+    `intent: ${h.intent}`,
+    `ratings: ${h.ratings}`,
+    `plan.meaning: ${h.plan.meaning}`,
+    `plan.exceptions: ${h.plan.exceptions}`,
+    `plan.tasks: ${h.plan.tasks}`,
+    '',
+  ].join('\n');
+  const appended = base + '\n### Task 2. Remediation\n';
+  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('Items: alpha', 'Items: alpha, beta'), base).changed, ['intent', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('Keep notes.', 'Change scope.'), base).changed, ['plan.meaning', 'plan.tasks']);
+  assert.deepEqual(verifyApprovalHashes(approval, appended.replace('## Execution exceptions\nnone', '## Execution exceptions\n- waive check'), base).changed, ['plan.exceptions', 'plan.tasks']);
+});
