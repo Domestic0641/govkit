@@ -2144,3 +2144,29 @@ Verdict: **findings** (delivery does not pass yet).
 - [corrected] `tests/govkit/loop-integration.test.mjs` was modified outside every task's `Write:` scope (listed only under Task 6 `Read:`) · evidence: Changed files (`tests/govkit/loop-integration.test.mjs · no task`) and `git diff 1c60b9765..266c97d97 -- tests/govkit/loop-integration.test.mjs` line 132 · touches: tasks · why: Restored tests/govkit/loop-integration.test.mjs to Task 6 Write list so its committed fixture update is inside task write scope
 - [corrected] Gate 5 admission is split-brain across callers: `plan.mjs:1165`, `action-core.mjs:223`, `advance.mjs:287–299`, and `deliver.mjs:205–216` omit `where` (and `advance.mjs`/`deliver.mjs` omit `reopened` and `freshWarmAnchor`) when calling `evaluateTaskExecution`, hitting the legacy `fileCount <= 2 && risk === 'low'` fallback in `gates-core.mjs:269–275` instead of the unified warm-context rule used by `hand-core.mjs:41`; this causes `advance.mjs` to route a small `Where: a worker` task as `in-context`, `deliver.mjs` to annotate a stale reopened task as `in-context`, and `plan.mjs`/`action-core.mjs`/`advance.mjs` to disagree with `hand-core.mjs`/`loop.mjs` on valid `Where: here: <boundary>` tasks with >2 files or `risk: middle` · evidence: `govkit/bin/lib/gates-core.mjs:260–275`, `govkit/bin/lib/plan.mjs:1165`, `govkit/bin/lib/action-core.mjs:223`, `govkit/bin/lib/advance.mjs:287–299`, `govkit/bin/lib/deliver.mjs:205–216`, `govkit/bin/lib/hand-core.mjs:38–50` · touches: tasks (the reviewer said delivery) · why: Added Task 18 to remove legacy fileCount/risk fallback in gates-core.mjs and pass where, pendingCount, reopened, and freshWarmAnchor from plan.mjs, action-core.mjs, advance.mjs, and deliver.mjs
 - [corrected] `govkit framework gates` and policy docs do not match the live Gate 5/6 evaluator: `framework-core.mjs:478,495–496` renders Gate 5 as `at most 1 tasks and 2 files, risk low` (omitting `Where: here: <boundary>` warm-context admission and `<3` pending tasks) and omits `inContextMaxHunks`, `workerMaxLines`/`workerMaxFiles`/`workerMaxHunks`, and `isolateOnNonLowWarmAnchor` from the diff-isolation summary; `govkit/docs/ratings-policy.md:69` repeats the stale Gate 5 rule and `govkit/docs/hand-over.md:251` omits `> 3 hunks` and non-low warm anchor from in-context diff isolation · evidence: `govkit/bin/lib/framework-core.mjs:478,495–496`, `govkit/config/gates.yaml:23–41`, `govkit/docs/ratings-policy.md:69`, `govkit/docs/hand-over.md:250–254` · touches: tasks (the reviewer said delivery) · why: Added Task 19 to align framework-core.mjs Gate 5/6 rendering and ratings-policy.md / hand-over.md with the live evaluator
+
+---
+
+entry: 45
+kind: plan-review
+record: plan-ledger
+plan: unified-planner-and-fast-execution
+action: plan-review
+route: passed
+date: 2026-12-18
+session: 930ec702-9b63-4df5-bcbf-d2d3ad5cc339
+authority: none needed
+base: 14ee67d5f
+summary: Re-check passed: Meaning unchanged; Tasks 18-19 and Task 6 Write restoration settle all 5 delivery-review findings
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: wording: Added tests/govkit/execution-exceptions.test.mjs to Parts affected and Tasks 18-19 to settle delivery-review findings 44.1-44.5; no change to approved Meaning
+
+## Checked
+Commit 14ee67d5f: plans/unified-planner-and-fast-execution/change.md (`Parts affected`, Task 6, Tasks 18–19) and delivery-review findings 44.1–44.5.
+
+## Judgment
+Passed. Approved Meaning is unchanged (`meaning-unchanged: yes`). Adding `tests/govkit/execution-exceptions.test.mjs` to `Parts affected`, restoring `tests/govkit/loop-integration.test.mjs` to Task 6 `Write:`, and adding focused remediation Tasks 18–19 settle all 5 delivery-review findings cleanly.
+
+## Findings
+none
