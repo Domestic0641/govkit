@@ -12,7 +12,7 @@ import {UNIT_WORKFLOW} from './models.mjs';
 import {resolveRole, hasModel, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, closeSession} from './launch.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv} from './target-core.mjs';
-import {fence, normalResult, splitPacket, sizeOf, STARTING_MINUTES, resultProblem, resultSummary, closeDecision} from './hand-core.mjs';
+import {fence, normalResult, splitPacket, sizeOf, STARTING_MINUTES, expectedWords, resultProblem, resultSummary, closeDecision} from './hand-core.mjs';
 import {commitStandaloneResearch} from './research-store.mjs';
 
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -136,6 +136,7 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
     `worker: ${title}`,
     `session: ${ref}`,
     `model: ${role.model} · ${role.thinking}`,
+    `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})`,
     `packet: ${shownPath(ctx, packetPath)}`,
   ].join('\n') + '\n';
 

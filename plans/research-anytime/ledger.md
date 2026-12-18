@@ -489,3 +489,120 @@ Findings open; needs two targeted delivery fixes (tasks 2 and 3) before passing.
 ## Findings
 - [corrected] `handStandaloneResearch` does not print the worker's expected time to stdout, violating R2 Scenario 2 and Definition of Done, and test `(a)` only asserts `h.expected?.minutes > 0` in `hand.json` rather than stdout · evidence: `govkit/bin/lib/hand-standalone.mjs` lines 134–140 (`output` prints `handed`, `worker`, `session`, `model`, `packet` only) and `tests/govkit/research-standalone.test.mjs` test `(a)` · touches: delivery · why: Added Task 5 to print expected time on standalone dispatch stdout and restore pure research-core unit tests in research-standalone.test.mjs
 - [corrected] Task 1's planned pure unit tests for `remapReportAnswers` and `prepareStandaloneCommitEntries` were overwritten by Task 3 in `tests/govkit/research-standalone.test.mjs` · evidence: `tests/govkit/research-standalone.test.mjs` at `53e965bc9` contains only the 6 integration tests `(a)`–`(f)` and does not import or test `research-core.mjs` directly · touches: delivery · why: Added Task 5 to print expected time on standalone dispatch stdout and restore pure research-core unit tests in research-standalone.test.mjs
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 363554651
+summary: Added standalone preparation and answer remapping tests; helpers already existed.
+task: 1
+outcome: done
+worker: tasks-20261218165804 · openai-codex/gpt-6.1-terra
+
+## Done
+Added pure tests in `tests/govkit/research-standalone.test.mjs` for remapping, default and explicit headers, non-empty ledgers and concurrent-append retry numbering. The requested helpers already existed in `govkit/bin/lib/research-core.mjs` and needed no changes.
+
+## Proof observed
+- Command: node --test tests/govkit/research-standalone.test.mjs
+- Expected: passes with all pure remapping tests green
+
+Observed: five tests passed, none failed.
+
+## Differs from the task
+The implementation was already present in the clean checkout, so no implementation edit or pre-fix red test was possible in this unit.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 363554651
+summary: Verified Task 2 standalone research store, hand-over, return commit, and handCheck filtering; all 18 tests pass
+task: 2
+outcome: done
+worker: tasks-20261218165855 · gemini-helium
+
+## Done
+- Verified `govkit/bin/lib/research-store.mjs` exports `commitStandaloneResearch` using `prepareStandaloneCommitEntries` and `commitRecords` with up to 3 `ConflictError` retries and no imports from `hand.mjs` or `research.mjs`.
+- Verified `govkit/bin/lib/hand-standalone.mjs` exports `handStandaloneResearch` (primary checkout, `standalone: true`, `plan: null`, `unit: 'research'`, `question.md`, `govkit next --timed` wakeup) and `takeInStandalone` (runs `resultProblem` and `validateEntry`, commits via `commitStandaloneResearch`, marks returned idempotently with `committedEntries`, closes worker, prints committed entry numbers).
+- Verified `govkit/bin/lib/research.mjs` exports `dispatchStandaloneResearch` and routes `dispatchResearch` to it when `name` is null/empty without calling `recordNew` or `recordSubmit`.
+- Verified `govkit/bin/lib/hand.mjs` integrates `takeInStandalone` and safe `h.plan == null` handling (`'standalone'` label and `govkit next --timed`).
+
+## Proof observed
+- Command: node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/research-standalone.test.mjs
+- Expected: passes
+
+All 18 tests passed (`exit code 0`, duration 3701ms).
+
+## Differs from the task
+no (all Task 2 files were already implemented in the worktree and passed verification without edits)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: research-anytime
+action: execute
+route: delivered
+date: 2026-12-18
+session: unknown
+authority: none needed
+base: 363554651
+summary: Print expected research time and restore pure tests alongside integration tests
+task: 5
+outcome: done
+worker: tasks-20261218165923 · openai-codex/gpt-6.1-terra
+
+## Done
+Standalone dispatch prints its expected time using the shared formatting in govkit/bin/lib/hand-standalone.mjs. Restored integration tests alongside pure research-core tests and asserted stdout expected time in tests/govkit/research-standalone.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/research-standalone.test.mjs
+- Expected: passes with both pure unit tests and integration tests green
+
+Passed: 11 tests, including six integration and five pure unit tests.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

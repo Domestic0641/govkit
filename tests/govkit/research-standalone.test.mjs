@@ -115,6 +115,7 @@ test('(a) standalone govkit research "<question>" creates no .govkit/drafts/ and
   assert.equal(ids.length, 1);
   assert.match(res.stdout, new RegExp(ids[0]));
   assert.match(res.stdout, /worker: research · standalone/);
+  assert.match(res.stdout, /^expected: [\d.]+ minutes \(.+\)$/m);
   const h = readHand(repo, ids[0]);
   assert.equal(h.plan, null);
   assert.equal(h.standalone, true);
@@ -239,4 +240,56 @@ test('(f) 2-positional plan-scoped govkit research <name> "<question>" still rou
   const help = runCli(repo, ['help', 'research'], fp.env());
   assert.equal(help.status, 0, help.stderr);
   assert.match(help.stdout, /govkit research <name> "<question>"/);
+});
+
+import {appendEntry} from '../../govkit/bin/lib/records-core.mjs';
+import {remapReportAnswers, prepareStandaloneCommitEntries} from '../../govkit/bin/lib/research-core.mjs';
+
+const question = 'entry: ?\nkind: question\nconcerns: old\n\n## Question\nWhy?\n';
+const report = 'entry: ?\nkind: report\nanswers: 99\n\n## Answer\nBecause.\nanswers: body stays\n';
+const options = {date: '2026-12-18', session: 'session-a'};
+const header = raw => Object.fromEntries(parseLedger(raw).entries[0].header.map(({key, value}) => [key, value]));
+
+test('remapping replaces the answers header without changing the body', () => {
+  const result = remapReportAnswers(report, 7);
+  assert.equal(header(result).answers, '7');
+  assert.match(result, /## Answer\nBecause\.\nanswers: body stays/);
+  assert.equal(header(report).answers, '99');
+});
+
+test('remapping adds a missing answers header', () => {
+  assert.equal(header(remapReportAnswers('entry: ?\nkind: report\n\nBody', 3)).answers, '3');
+});
+
+test('preparation sets standalone headers and default concerns on both entries', () => {
+  const result = prepareStandaloneCommitEntries('', question, report, options);
+  for (const [raw, number] of [[result.question, '1'], [result.report, '2']]) {
+    const h = header(raw);
+    assert.deepEqual({entry: h.entry, action: h.action, route: h.route, authority: h.authority, date: h.date, session: h.session, concerns: h.concerns},
+      {entry: number, action: 'standalone', route: 'standalone', authority: 'none needed', date: options.date, session: options.session, concerns: 'research'});
+  }
+  assert.equal(header(result.report).answers, '1');
+  assert.equal(header(question).concerns, 'old');
+});
+
+test('preparation uses the highest existing number and explicit concerns', () => {
+  const ledger = 'entry: 8\nkind: note\n\nFirst\n\n---\n\nentry: 3\nkind: note\n\nSecond';
+  const result = prepareStandaloneCommitEntries(ledger, question, report, {...options, concerns: 'planning'});
+  assert.equal(header(result.question).entry, '9');
+  assert.equal(header(result.report).entry, '10');
+  assert.equal(header(result.report).answers, '9');
+  assert.equal(header(result.question).concerns, 'planning');
+  assert.equal(header(result.report).concerns, 'planning');
+});
+
+test('a retry after concurrent appends renumbers both entries and remaps answers', () => {
+  let ledger = 'entry: 4\nkind: note\n\nExisting';
+  const first = prepareStandaloneCommitEntries(ledger, question, report, options);
+  ledger = appendEntry(ledger, 'entry: ?\nkind: note\n\nConcurrent');
+  const retry = prepareStandaloneCommitEntries(ledger, question, report, options);
+  assert.equal(header(first.question).entry, '5');
+  assert.equal(header(first.report).answers, '5');
+  assert.equal(header(retry.question).entry, '6');
+  assert.equal(header(retry.report).entry, '7');
+  assert.equal(header(retry.report).answers, '6');
 });
