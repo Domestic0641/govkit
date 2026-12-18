@@ -10737,3 +10737,132 @@ Planner: when you say yes, it starts on the high tier's high.planner (antigravit
 - The wanted item is recorded: item 1, Make the execution loop recover cleanly without reopening completed tasks (loop-correctness-and-recovery).
 
 How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 96
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-18
+session: d6e4c587-db82-4ce4-905b-22fde8428f7b
+authority: yes
+base: 7420b9fa7
+summary: Queue the remaining three priority items (loop-hygiene-and-lean-packets, owner-ux-and-visual-explorer, verification-hardening-and-research-citations) on hold
+concerns: loop-hygiene-and-lean-packets (sessions, execution, kit-text); owner-ux-and-visual-explorer (owner-approvals, proportion, planning); verification-hardening-and-research-citations (review, research, completion)
+checked: 2026-12-18T15:47:49.746Z
+recorded: 2026-12-18T15:51:18.763Z
+
+## Approved
+- item loop-hygiene-and-lean-packets
+- item owner-ux-and-visual-explorer
+- item verification-hardening-and-research-citations
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Session/terminal cleanup and detached loop execution touch worker lifecycle and host cleanup safeguards, isolated on a branch with tests
+- Openness: low: All three queued items have clear owner-agreed outcomes; exact details are planned when each item starts
+- Reach: middle: Touches loop, hand, launch, and task-packet modules plus tests; items are queued on hold without opening a branch yet
+
+### Item 1 of 3: Harden verification checks, research citations, and cost measurement
+
+- Capability: review (existing), research (existing), completion (existing)
+- Depends on: nothing
+
+**Why**
+
+CLI/workflow changes can still pass delivery review on mocked tests alone, research workers can write invalid `answers:` numbers that silently omit reports from review packets, CLI flags can silently fail with `unknown option`, and cost measurement misses many worker logs and newer models.
+
+**What changes**
+
+- CLI and workflow changes require a real, non-mocked end-to-end smoke check before delivery review passes, and an independent delivery review that raised substantive findings or lacked completed checks requires an independent re-review rather than falling back to the planner's context.
+- Submitting research validates `answers:` against open question entry IDs and rejects citing unanswered `question` entries in `Research relied on` so review packets never silently drop research reports.
+- A structural test guards every CLI flag across command definitions against silent `unknown option` failures, and `govkit measure` discovers current host worker logs and prices active models accurately.
+
+**You will see**
+
+- Delivery review on CLI/workflow changes records a real non-mocked smoke run, and substantive independent findings receive an independent re-review.
+- Invalid research `answers:` IDs or citing a `question` instead of its `report` is refused at submit/check time.
+- `govkit measure` reports complete session token and cost totals without missing active worker logs or model prices.
+
+**Not included**
+
+- Reworking research-outside-planning lifecycle (handled in the owner's parallel change; this item runs after that change lands).
+- Execution loop correctness, recovery, or session hygiene (`loop-correctness-and-recovery`, `loop-hygiene-and-lean-packets`).
+- Owner-ask formatting or visual explorer (`owner-ux-and-visual-explorer`).
+
+### Item 2 of 3: Clean up loop sessions, run detached, and slim task packets
+
+- Capability: sessions (existing), execution (existing), kit-text (existing)
+- Depends on: loop-correctness-and-recovery
+
+**Why**
+
+Failed, retried, or blocked loop workers and prior loop terminals accumulate in the host workspace, the loop opens a blank terminal tab that prints nothing until it exits, and every task worker receives ~60% irrelevant planner-only rules and standards. This clutters workspaces and wastes tokens on every task.
+
+**What changes**
+
+- Non-filed, failed, retried, partly-done, or blocked loop worker sessions (once safely terminal) and prior ended loop terminals are closed automatically while retaining their readable logs and preserving unresolved-worker safeguards.
+- The execution loop runs as a detached background process by default instead of opening a blank terminal tab, streaming live per-task progress to a durable status log readable via `govkit loop status` and `govkit status`.
+- Task workers receive a lean, unit-specific packet containing only the task, pinned terms, worker-relevant rules/standards, and result contract—stripping planner-only rules, multi-unit route descriptions, and irrelevant standards.
+
+**You will see**
+
+- After a multi-task loop run with retries or blocks, no stale worker sessions or old loop terminal tabs remain open in your workspace, and logs remain readable.
+- Running a loop creates no blank terminal tab; `govkit loop status` and `govkit status` show live task progress, attempts, and blockers.
+- Task worker packets shrink substantially by removing planner-only rules and irrelevant standards while keeping all task authority and proof terms intact.
+
+**Not included**
+
+- Task immutability, in-code stale proof refresh, grouped post-review remediation, 2-round counter resets, or Write-list recovery (handled in `loop-correctness-and-recovery`).
+- Visual explorer UI or compact owner-ask stops (handled in `owner-ux-and-visual-explorer`).
+- Verification hardening, research `answers:` validation, or cost measurement updates (handled in `verification-hardening-and-research-citations`).
+
+### Item 3 of 3: Compact owner asks, sequence saving, and visual framework explorer
+
+- Capability: owner-approvals (existing), proportion (existing), planning (existing)
+- Depends on: nothing
+
+**Why**
+
+Owner approval stops print verbose line-by-line diffs and repeated blocks, approving a proposed sequence can save only the first item and drop the rest of the strategy work, and there is no unified visual view of cards, gates, rules, flow, and live loop status.
+
+**What changes**
+
+- Owner-ask stops become more compact: ratings/risks collapse cleanly, non-increasing kit-text sizes summarize in one line, `revisedShown` shows concise highlights instead of noisy line-by-line diffs, and scenario rows format readably.
+- When planning proposes a multi-item sequence at Intent, the default approval saves the entire sequence together (items, ordering, research links, and taken-up follow-ups) while opening only the first item.
+- A visual explorer unites cards, gates, rules, overall workflow, and live detached loop status in one inspectable view.
+
+**You will see**
+
+- Shorter, easier-to-scan owner-ask stops with concise revision highlights and readable scenario summaries.
+- Saying yes to a proposed sequence at Intent records every item in the sequence on the queue with its research and follow-ups preserved.
+- Opening the visual explorer shows the live gate flow, cards, rules, and current loop status together.
+
+**Not included**
+
+- Changing gate thresholds, mechanical floors, or approval authority rules.
+- Execution loop recovery or session cleanup (`loop-correctness-and-recovery`, `loop-hygiene-and-lean-packets`).
+- Verification hardening or research citation validation (`verification-hardening-and-research-citations`).
+
+### Follow-ups taken up
+
+- close-non-filed-partly-done-blocked-loop-20261217 · for sessions · Close non-filed/partly-done/blocked loop worker sessions and prior blocked loop terminals automatically · taken up by item loop-hygiene-and-lean-packets
+- make-owner-ask-stops-more-compact-collap-20261217 · for owner-approvals · Make owner-ask stops more compact: collapse ratings/risks, summarize non-increasing kit-text size, and tighten choice block · taken up by item owner-ux-and-visual-explorer
+- show-concise-highlights-instead-of-line-20261217 · for owner-approvals · Show concise highlights instead of line-by-line diffs in revisedShown and format scenario rows readably · taken up by item owner-ux-and-visual-explorer
+- build-a-visual-explorer-uniting-cards-ga-20261218 · for proportion · Build a visual explorer uniting cards, gates, rules, and overall flow · taken up by item owner-ux-and-visual-explorer
+- default-intent-approval-to-saving-the-en-20261218 · for planning · Default Intent approval to saving the entire proposed item sequence together with its research and taken-up follow-ups · taken up by item owner-ux-and-visual-explorer
+- require-a-real-non-mocked-end-to-end-smo-20261217 · for review · Require a real non-mocked end-to-end smoke run before delivery review passes on CLI/workflow changes · taken up by item verification-hardening-and-research-citations
+- validate-research-answers-against-open-q-20261217 · for new capability · **Validate research answers: against open question entry IDs and block citing question entries in Research relied on (research):** In #358 and #359, workers wrote answers: 1 and answers: 2 instead of 356 and 357, leaving questions #356/#357 open and letting plan.md cite open questions instead of reports (which caused hand.mjs to omit the reports from the review packet). Validating answers: against open question entry numbers on record submit and checking that Research relied on cites report/note entries in checkPlanRefs would prevent this class of packet omission. · taken up by item verification-hardening-and-research-citations
+- improve-govkit-bin-lib-hand-mjs-research-20261214 · for new capability · Improve govkit/bin/lib/hand.mjs research-citation resolution so that citing a kind: question entry either warns at plan check or automatically pulls its answering kind: report entry into review packets, preventing silent omission of cited research under R5. · taken up by item verification-hardening-and-research-citations
+- add-a-structural-test-in-tests-govkit-or-20261215 · for new capability · Add a structural test in tests/govkit/ (or consolidate option metadata in govkit/bin/govkit.mjs) verifying that every option named in allowed and FOLLOW is registered in VALUE or SWITCH, so new CLI flags cannot silently fail with unknown option when added to allowed alone. · taken up by item verification-hardening-and-research-citations
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Harden verification checks, research citations, and cost measurement (verification-hardening-and-research-citations); item 2, Clean up loop sessions, run detached, and slim task packets (loop-hygiene-and-lean-packets); item 3, Compact owner asks, sequence saving, and visual framework explorer (owner-ux-and-visual-explorer).
+
+How item 1 goes, the one to begin on: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
