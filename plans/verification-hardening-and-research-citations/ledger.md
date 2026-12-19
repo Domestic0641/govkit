@@ -703,3 +703,43 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: blocked
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: b8a710f0e
+summary: Applied final wording edits to ratings.md, delivery-review.md, hand-over.md, and action-command.md, and lowered text-limits.txt and start-limits.txt.
+task: 7
+outcome: done
+worker: medium.planner
+
+## Done
+- `govkit/rules/ratings.md`: applied exact cuts and 3 Reach/Openness delegation sentences per Kit text proof (2537 -> 2489 bytes).
+- `govkit/cards/delivery-review.md`: applied step 4 cut and step 7 semantic smoke-judgment sentence per Kit text proof (2735 -> 2723 bytes).
+- `govkit/docs/hand-over.md` (maintainers and owners): updated execution loop retry/escalation prose to match direct `executor` -> `strong-executor` escalation.
+- `govkit/docs/action-command.md` (project owners and planners): documented `review.smoke_paths` in `govkit.yaml` and `## Smoke` declaration/proof binding format before delivery.
+- `govkit/text-limits.txt` and `govkit/start-limits.txt`: lowered exact byte ceilings via `node govkit/bin/text-limits.mjs --lower` (no limits raised).
+
+## Proof observed
+- Command: `node govkit/bin/text-limits.mjs`
+- Observed: exited 0 with all 48 file, rendered card, and start limits matching exact byte counts (`ratings.md` 2489/2489, `delivery-review.md` 2723/2723, `card delivery-review whole` 3841/3841, `start delivery-review whole` 4909/4909). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
