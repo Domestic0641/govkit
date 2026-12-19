@@ -439,6 +439,19 @@ function covered(wt) {
   writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry));
   commit(wt, 'scoped timing decision');
 }
+test('timing: a slow new file is listed in the check output but is no open line, and its follow-up wording says whether the change touched it', () => inRepo(repo => {
+  const wt = delivered(repo);
+  declareTimes(wt, {[NEW]: [190, 2]});
+  const dc = check(wt, {today: '2026-12-12'});
+  assert.equal(dc.state, 'passed');
+  assert.deepEqual(dc.over.map(o => [o.file, o.mark]), [[NEW, 'new']]);
+  assert.match(dc.mech, /Test files over 150 s: search\.txt 190 s in the run \(new\)/);
+  assert.deepEqual(dc.openLines, []);
+  const mine = times.slowFollowUp({file: NEW, seconds: 190, mark: 'new'}, 'p1', 150), old = times.slowFollowUp({file: OLD, seconds: 190, mark: 'old'}, 'p1', 150);
+  assert.ok(mine.summary.includes(NEW) && mine.seen.includes('added it') && !mine.seen.includes('did not touch'));
+  assert.ok(old.seen.includes('did not touch it'));
+}));
+
 test('timing: a covered measurement in the ledger settles the overrun and reports the figure and file limit', () => inRepo(repo => {
   const wt = delivered(repo);
   covered(wt);

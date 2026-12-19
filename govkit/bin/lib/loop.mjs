@@ -16,6 +16,9 @@ import {admitTaskExecution} from './hand-core.mjs';
 import {hand, handWait, fileLoopEvidence, closeWorker, closeLoopTerminal, isLoopHand} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, repairTasks, draftEvidence, refreshStaleProofs} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
+import {readConfig} from './config.mjs';
+import {trustRef} from './verification-inputs.mjs';
+import {collectPostProofWarnings} from './limit-warnings.mjs';
 import {startTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 import {fileStore} from './loop-host.mjs';
 import {LOOP_VERSION, LOOP_MARKER, LOOP_STATES, loopFile, loopPath, DEFAULT_LIMITS, LOOP_TEXT_MAX, memoryStore, emptyLoop, taskRec, engine as engineCore,
@@ -188,6 +191,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
       }
       return res;
     },
+    // Non-blocking limit warnings for what the task changed, from the proof's own per-file times when the runner gave them.
+    postProofWarnings: (loop, rec, {changed, proof}) => collectPostProofWarnings(repo, {changed, baseline: 'HEAD', proof, config: (() => { try { return readConfig(repo, trustRef(repo)); } catch { return null; } })()}),
     refreshCompletedProofs: (loop, {recordedProofs = null, extra = null} = {}) => {
       const draft = extra ?? draftEvidence(repo, name);
       return refreshStaleProofs(repo, name, {

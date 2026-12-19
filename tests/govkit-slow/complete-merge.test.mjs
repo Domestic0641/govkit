@@ -599,6 +599,71 @@ test('limit: simple work that raises a kit text limit is refused without the own
   assert.match(reportOf(out), new RegExp(`Kit text limits changed:\n- raised file a\\.md from 10 to 12 bytes, on the owner's words: "${RAISE_WORDS}"`));
 }));
 
+// The kit text limits the owner approved with the plan: an approval entry on the branch whose Approved section holds the plan's `plan.meaning` digest and
+// the named limit lines. Added before execution so the delivery review covers it.
+const PLAN_WORDS = 'Yes, approve the plan and the a.md raise to 12';
+function approveWithLimits(wt, lines, {words = PLAN_WORDS, staleMeaning = false} = {}) {
+  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger), approval = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'approval').at(-1);
+  // The Meaning's own digest line, as the plan's approval recorded it (the plan has not changed since).
+  const meaning = /^## Approved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(approval.body)[1].split('\n').find(l => /^(plan\.meaning|fingerprint):/.test(l));
+  const mark = staleMeaning ? meaning.replace(/[0-9a-f]{12,}/, m => '0'.repeat(m.length)) : meaning;
+  const raw = approval.raw.replace(/^entry:.*$/m, 'entry: ?').replace(/^authority:.*$/m, `authority: ${words}`).replace(/^approved:.*$/m, 'approved: meaning')
+    .replace(/(^## Approved\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, `$1${mark}\n${lines.join('\n')}\n`);
+  writeFileSync(ledger, appendEntry(text, raw));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'owner approval naming the kit text limits');
+}
+function planApproved(repo, lines, o = {}, after = LIMITS.after, plan = SIMPLE(false).replace('## Not included', '## Kit text proof\n\nnot applicable: the plan changes no kit text\n\n## Not included')) {
+  seed(repo); approveIntent(repo, {items: {alpha: {}}});
+  commitOnMain(repo, {[LIMITS_AT]: LIMITS.before}, 'the list of limits');
+  const wt = openAndPlan(repo, {plan});
+  approveWithLimits(wt, lines, o);
+  execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n', [LIMITS_AT]: after}); passDeliveryReview(wt);
+  return wt;
+}
+const A_RAISE = ['kit text limit: file a.md 10 -> 12 bytes'];
+
+test('limit: a raise the owner approved with the plan, named exactly, raises no limit stop of its own and is recorded on the plan approval\'s words', () => inRepo(repo => {
+  const wt = planApproved(repo, A_RAISE), s = tipOf(repo, 'main'), shown = start(ctx(wt), {action: 'completion', name: 'p1'}).output;
+  assert.match(shown, /## Kit text limits\n\nCovered by the owner's approval of the plan[\s\S]*- raised: file a\.md, from 10 to 12 bytes \(approved to 12\)[\s\S]*Nothing is left to put to the owner/);
+  // The covered raise is no reason to stop for the owner: what stops the merge is the ordinary acceptance (the edit is outside the plan's files), not a limit-raised stop or a limit veto.
+  assert.throws(() => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}), e => /^gate-failed/.test(e.message) && !/limit-raise/.test(e.message));
+  assert.equal(tipOf(repo, 'main'), s, 'nothing is merged');
+  const out = acceptWith(wt, 'Yes, accept it').output;
+  assert.match(out, /^merged: /);
+  assert.equal(git(repo, 'show', `main:${LIMITS_AT}`), LIMITS.after);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.match(c.body, new RegExp(`- Kit text limit: raised file a\\.md from 10 to 12 bytes, on the owner's words: "${PLAN_WORDS}"\n`));
+  assert.match(reportOf(out), new RegExp(`Kit text limits changed:\n- raised file a\\.md from 10 to 12 bytes, on the owner's words: "${PLAN_WORDS}"`));
+}));
+
+test('limit: a raise the approval does not name, one past the approved limit, one from a moved base, and one under a stale approval each still stop for the owner', () => {
+  const stops = (lines, after, o, pattern) => inRepo(repo => {
+    const wt = planApproved(repo, lines, o, after), s = tipOf(repo, 'main');
+    throwsWith(() => acceptWith(wt), pattern);
+    assert.equal(tipOf(repo, 'main'), s, 'nothing is merged');
+  });
+  stops(A_RAISE, 'file a.md 12\nfile b.md 11\n', {}, /^limit-raised \(stop\): [\s\S]*raised: file b\.md, from 10 to 11 bytes(?![\s\S]*file a\.md)/);   // a raise nobody approved
+  stops(['kit text limit: file a.md 10 -> 11 bytes'], LIMITS.after, {}, /^limit-raised \(stop\): [\s\S]*raised: file a\.md, from 10 to 12 bytes[\s\S]*over the approved limit \(approved to 11\)/);
+  stops(['kit text limit: file a.md 9 -> 12 bytes'], LIMITS.after, {}, /^limit-raised \(stop\): [\s\S]*raised: file a\.md, from 10 to 12 bytes[\s\S]*base moved/);
+  stops(A_RAISE, LIMITS.after, {staleMeaning: true}, /^limit-raised \(stop\): [\s\S]*raised: file a\.md, from 10 to 12 bytes/);
+  stops(A_RAISE, LIMITS.after, {words: ''}, /^limit-raised \(stop\): [\s\S]*raised: file a\.md, from 10 to 12 bytes/);
+});
+
+test('limit: a change with a covered and an uncovered raise is recorded on the plan\'s words for the first and the owner\'s words for the second', () => inRepo(repo => {
+  const wt = planApproved(repo, A_RAISE, {}, 'file a.md 12\nfile b.md 11\n');
+  throwsWith(() => acceptWith(wt), /^limit-raised \(stop\): [\s\S]*raised: file b\.md, from 10 to 11 bytes/);
+  assert.match(acceptWith(wt, 'Yes, b.md to 11 as well').output, /^merged: /);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.match(c.body, new RegExp(`- Kit text limit: raised file a\\.md from 10 to 12 bytes, on the owner's words: "${PLAN_WORDS}"\n`));
+  assert.match(c.body, /- Kit text limit: raised file b\.md from 10 to 11 bytes, on the owner's words: "Yes, b\.md to 11 as well"\n/);
+}));
+
+test('limit: a covered raise does not lift the ordinary acceptance gates: a scenario only the owner can confirm still stops the merge', () => inRepo(repo => {
+  const wt = planApproved(repo, A_RAISE, {}, LIMITS.after, SIMPLE(false).replace('| proof |', '| owner |').replace('## Not included', '## Kit text proof\n\nnot applicable: the plan changes no kit text\n\n## Not included')), s = tipOf(repo, 'main');
+  assert.throws(() => acceptWith(wt), err => !/limit-raised/.test(err.message) && /gate-failed|human-only|owner-accept/.test(err.message));
+  assert.equal(tipOf(repo, 'main'), s);
+}));
+
 test('completion keeps unchanged and removed scenarios', () => {
   const BASE_REQS = `# notes
 

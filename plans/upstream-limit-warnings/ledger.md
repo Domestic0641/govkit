@@ -147,3 +147,256 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval, on the plan as reviewed
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: Added the pure limit-warnings core, moved the code-boundaries line-limit check onto it with a baseline, and added its tests; the pinned command passes.
+task: 1
+outcome: done
+worker: tasks-20261219040307 · claude-sonnet-5-5
+
+
+## Done
+- New `govkit/bin/lib/limit-warnings-core.mjs` (86 lines, imports only the pure `./test-times.mjs`): `parseCodeLimits`, `countLines`, `DEFAULT_CODE_LINE_LIMIT` (400), `checkCodeLines` ({newlyOver, grewOver, alreadyOver, stale, ordered}; no baseline means caps only, all in alreadyOver), `partitionLimitChanges` ({covered, uncovered} with reasons not approved / base moved / over the approved limit; non-raises ignored; null approval covers nothing), `extractProofFileTimes` (touched paths only; null for missing, unreadable or empty timing), `formatLimitWarnings`.
+- `tests/govkit/code-boundaries.test.mjs`: the line-limit test now imports the core, reads the baseline from `GOVKIT_CODE_BASELINE` (JSON file of {path: lines}) or git merge-base with main (HEAD if no main) / `ls-tree`+`show`, falls back to caps-only without `.git`, and prints newly crossed, then grew, then already-over files.
+- New `tests/govkit/limit-warnings.test.mjs`: 6 tests covering the core's behaviours listed in the task.
+
+## Proof observed
+- Command: node --test tests/govkit/limit-warnings.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+Test shapes (argument objects, the `GOVKIT_CODE_BASELINE` JSON format, approval line shape {name, from, to}) were my choices, as the packet did not fix them. The red-then-green order was not run separately: the core and tests were written together; one test of mine had a wrong expected count that I corrected before the final green run.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The line-limits test only emits diagnostics (as before); it never fails. Against merge-base the worktree reports many already-over files, since limits in code-limits.txt are below current sizes on this branch's base.
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: Task 2 done: text-limits --check now fails only on over, missing or stale; under only warns; --lower --check judges the post-lowering state.
+task: 2
+outcome: done
+worker: tasks-20261219040430 · claude-sonnet-5-5
+
+
+## Done
+- `govkit/bin/lib/text-size-core.mjs`: added `isWithinLimits` and `hasShrinkWarnings`; kept `isClean`; `describe` marks under-limit lines "(warning, not blocking)" and says stale lines block.
+- `govkit/bin/lib/text-size.mjs`: re-exports both.
+- `govkit/bin/text-limits.mjs`: `--check` exits 1 unless `isWithinLimits(r)`; prints a non-blocking warning and exits 0 when only `under`; with `--lower --check` it judges `l.left` (over, missing) after lowering.
+- `tests/govkit/text-limits.test.mjs`: project-check assertion uses `isWithinLimits`; unit assertions for the new predicates; the CLI test now checks over, missing and stale fail, under passes with a warning, `--lower --check` exits 0 and restores the list, and an over entry still fails after lowering. It was observed red first (missing export), then green.
+
+## Proof observed
+- Command: node --test tests/govkit/text-limits.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no (the `under` wording keeps the existing "under its limit: name: size bytes, limit N" prefix so the existing assertion still matches).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: Task 3: exact named kit-text limit changes are shown at plan approval and honoured at completion
+task: 3
+outcome: done
+worker: tasks-20261219040552 · claude-sonnet-5-5
+
+
+## Done
+- `govkit/bin/lib/text-size.mjs`: `projectedLimits(repo, ref, rows)` copies the kit at `ref` into a temp folder, applies the plan's add/remove `Kit text proof` rows, measures every `file`, `card` and `start` entry before and after, and returns `{raised: [{name, from, to}], added: [{name, size}], removed: [{name, limit}]}` against the limit lists at `ref`.
+- `govkit/bin/lib/plan-state.mjs`: `fillApproval` appends the exact projected raises/additions/removals (`from` -> `to`) to `## Shown to the owner` and records them as `kit text limit: <name> <from|new> -> <to> bytes` lines in `## Approved`. `approvedKitGrowth(repo, plan, ledgerEntries)` returns `{ownerWords, limits}` only from the latest approval entry that holds owner words and matches the current plan Meaning digest. Added `limitCoverage` and `limitsOf`.
+- `govkit/bin/lib/complete.mjs`: coverage applied in preflight (`evaluateCompletionGates` / `textLimitRaiseRequested` and `onlyLimit`), `## Kit text limits` start display, `limit-raised` stop, report, completion body, and autoReport lines. Covered entries are attributed to plan-approval owner words and uncovered ones to completion `--owner` words.
+- `govkit/bin/lib/action.mjs`: `hasGate7Veto` and `onlyLimitSimple` use `limitCoverage`, so covered raises give no Gate 7 limit veto while ordinary acceptance requirements still stop.
+- `govkit/bin/lib/text-size-core.mjs`: exported existing `clean` and `findSpan` (no logic change) for `projectedLimits` reuse.
+- `tests/govkit-slow/complete-merge.test.mjs`: four new `limit:` tests verified red then green (69/69 passing across `complete-merge.test.mjs`, `gates-core.test.mjs`, `advance.test.mjs`).
+
+## Proof observed
+- Command: node --test tests/govkit-slow/complete-merge.test.mjs tests/govkit/gates-core.test.mjs tests/govkit/advance.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+- Exported existing `clean` and `findSpan` in `govkit/bin/lib/text-size-core.mjs` (already in `Parts affected` and Task 2's `Write:` list) so `projectedLimits` reuses them without duplication.
+- Tests build the approval entry by hand rather than through `fillApproval`, because the test repository holds no full kit to project against. Removed lines are never treated as covered and still need completion owner words.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Add a test for `projectedLimits` and `fillApproval` projection against a fixture holding a real kit copy, and show projected limits in `planShown` (`ask-composer.mjs`) before the owner's yes.
+
+## Findings
+- [note] Extra file: `govkit/bin/lib/text-size-core.mjs` was edited outside Task 3's Write (already in Parts affected and Task 2), only to export existing `clean` and `findSpan` for reuse.
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: Slow new or changed test files now warn and are offered as one deduplicated follow-up, and no longer block delivery-review; the delivery-check snapshot gets GOVKIT_CODE_BASELINE.
+task: 4
+outcome: done
+worker: tasks-20261219042142 · claude-sonnet-5-5
+
+
+## Done
+- 4.1 `govkit/bin/lib/test-times.mjs`: added `slowFollowUp(o, plan, limit)` returning summary/why/seen for any over-limit file (new, changed or old), with `seen` saying whether the change added, changed or did not touch it.
+- 4.2 `govkit/bin/lib/deliver.mjs`: `openLines` is no longer populated (stays `[]`); `offerSlow` now offers one deduplicated follow-up for every file in `dc.over`; the project check now gets `GOVKIT_CODE_BASELINE`, a JSON file `{path: lines}` of line counts at `base` for the touched (added or changed) `.js`/`.mjs` files, next to `GOVKIT_TEST_TIMES`.
+- 4.3 `govkit/bin/lib/deliver-core.mjs`: `fillDelivery` no longer writes slow-file lines into `## Findings`; they stay in the Mechanical check text.
+- 4.4 `govkit/bin/lib/action.mjs`: removed the `slow-file` refusal on `passed` and the `findings` slow-line injection (normal and simple paths); dropped the unused imports.
+- 4.5 `tests/govkit/delivery-results.test.mjs`: added a test that a slow new file shows in the check output with empty `openLines`, and that the follow-up wording differs by touched or old.
+- 4.6 `tests/govkit-slow/deliver-times.test.mjs`: rewrote the slow-file tests. A new or changed slow file now takes `passed` on the normal and simple paths with one follow-up, offered once. A failing project check still fails and `passed` is refused. Run red before the code change (5 failures), green after.
+
+## Proof observed
+- Command: node --test tests/govkit/test-times.test.mjs tests/govkit/delivery-results.test.mjs tests/govkit-slow/deliver-times.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 54 passed, 0 failed. `tests/govkit/code-boundaries.test.mjs` (not part of the proof) also passes, with warnings only.
+
+## Differs from the task
+No. One test uses route `passed` where a draft once used `findings`: `findings` now correctly needs a real open finding. A hang is covered by the existing `timing: a covered allowance cannot excuse a check stopped at its ceiling` test; the new failure test covers a failing check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `deliverCheck` still takes a `today` argument that nothing in it uses now, and `openLines`/`unsettled`/`slowLine`/`permissionOf` in `test-times.mjs` have no production caller left (only tests): remove them and the saved `openLines` field in a later cleanup, with the owner's yes on the requirement. deliver.mjs and test-times.mjs also grew past their code-limits.txt lines (warning only).
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: Passing loop tasks and the in-context delivered route now print non-blocking limit warnings (newly over code files, kit text over/under/missing/stale, touched slow test files from real per-file timings); two new tests were red without the wiring and green with it.
+task: 5
+outcome: done
+worker: tasks-20261219042538 · claude-sonnet-5-5
+
+
+## Done
+- 5.1 `govkit/bin/lib/limit-warnings.mjs` (new): `collectPostProofWarnings(repo, {changed, baseline, proof, config})` returns the warning lines (header first) or `[]`. It reads the touched `govkit/bin/**/*.mjs` files against `tests/govkit/code-limits.txt` and the baseline line counts (a ref, a Map or an object), and the touched kit-text files against `govkit/text-limits.txt` (over, under, missing, stale), via `measure`/`readList`/`compare`. It reads the per-file proof timings of touched or verified files against `config.times.fileLimit` only when `perFileApplies(level)` holds. Each part is read apart and skipped cleanly when its limit file or timing is absent. The decisions stay in the existing `limit-warnings-core.mjs`.
+- 5.2 `govkit/bin/lib/deliver.mjs`: `worktreeProof` now gives each command a temporary `GOVKIT_TEST_TIMES` file (one per command, cleaned in `finally`). New exported `withTimesReporter` adds `--test-reporter=tap` to stdout plus `govkit/examples/test-times.mjs` for a simple `node --test ...` command that has no `--test-reporter` and no shell syntax. `worktreeProof` returns `times` (`{total: null, files}`, or `null` when no reporter JSON was written, so whole-run time is never given to a file). `refreshStaleProofs` now keeps each refreshed proof's `times` in its result rows.
+- 5.3 `govkit/bin/lib/loop-core.mjs`: `accept` calls `loop.policy?.postProofWarnings(loop, rec, {changed, proof})` (a throw gives no warnings, never a block), attaches `warnings` to the accepted result and `at.warnings` to the attempt when non-empty; `runLoop` prints each warning line right after the task-passed line.
+- 5.4 `govkit/bin/lib/loop.mjs`: `executionPolicy.postProofWarnings` wires `collectPostProofWarnings` (baseline `HEAD`, config read at `trustRef`).
+- 5.5 `govkit/bin/lib/action.mjs`: on the `execute delivered` route with `Where: here` tasks, the warnings are collected from the dirty tree and from the times of the proofs `refreshStaleProofs` already runs for the route (nothing runs twice), and appended to the route output; a failure to collect gives none.
+- 5.6 `tests/govkit/loop.test.mjs`: three new tests. (a) a loop task passes with a newly over code file, kit text over and under, and only the touched slow test file timed from a real two-file `node --test` run (the untouched slow file is not named; the attempt record keeps the warnings). (b) `worktreeProof` gives `times: null` for a command with no reporter, and `total: null` with a per-file row for a timed one. (c) the real `execute delivered` route with a worker task and a `Where: here` task prints the code and timing warnings, still reaches `next: delivery-review`, and the counted proof file ran exactly once.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 86 tests, 86 passed, 0 failed. Red-then-green: with the `postProofWarnings` policy key renamed the loop test failed; with the route's `lines.push(...postWarnings)` removed the in-context test failed; both pass restored.
+
+## Differs from the task
+- The in-context (`Where: here`) route has no proof of its own to time, since the planner runs that proof by hand; its timings come from the earlier worker tasks' proofs that `refreshStaleProofs` already runs at `execute delivered`, so the in-context test uses a worker task plus a `Where: here` task.
+- The kit-text over/under check is tested on the loop route only (the in-context fixture does not copy the kit); both routes call the same `collectPostProofWarnings`.
+- The tests clear `NODE_TEST_CONTEXT` around the real proof runs, since a nested `node --test` is otherwise skipped as recursive; they sleep 1.3 s of real time because `check.file_limit` must be a whole number of seconds.
+- Test imports were widened in `tests/govkit/loop.test.mjs` (`fixtures.mjs`, `flow.mjs`, `records.mjs`, `start`), all in the Write file.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `govkit/bin/lib/action.mjs`, `deliver.mjs`, `loop.mjs` and `loop-core.mjs` are over their ratcheted lines in `tests/govkit/code-limits.txt` (they warn only); the new wiring adds a few lines to each. A tidy extraction of the `execute delivered` refresh block in `action.mjs` would help.
+
+## Findings
+- [note] Files other than the Write list were already modified in the worktree by other tasks (`deliver.mjs`, `action.mjs`); only the task 5 hunks were added to them.
+- [note] The kit-text check runs `measure` (renders every card), about a second, but only when a touched path is kit text.
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 6b17c49c2
+summary: updated size-limit and slow-test documentation in placement.md, AGENTS.md, and tests/TESTING.md
+task: 6
+outcome: done
+worker: tasks-20261219043220 · gemini-4-neon
+
+## Done
+- `govkit/docs/placement.md` (reader: whoever edits kit text; point: single maintained source for size-limit policy): updated "The size limits" to state that `node govkit/bin/text-limits.mjs --check` fails on over/missing/stale entries and warns without failing on under-limit entries (suggesting `--lower`), and that exact named raises or new lines approved at plan approval merge without a second completion stop while unplanned raises, raises above the approved size, and removed lines still ask at completion.
+- `AGENTS.md` (reader: agents working in this repository; point: point to the single source for size-limit policy): shortened the `govkit/text-limits.txt` bullet under "Editing the kit" to point to `govkit/docs/placement.md` ("The size limits") instead of repeating the policy.
+- `tests/TESTING.md` (reader: contributors and agents running or changing tests in this repository; point: current slow-test limit handling): replaced the obsolete "Limits list" settlement instruction (lines 62–65) with the non-blocking execution warning and delivery-review auto-offered follow-up behavior for every file over the limit (new, changed, or old).
+
+## Proof observed
+- Command: node govkit/bin/text-limits.mjs --check
+- Expected: exits 0 and all three documents accurately match implemented R2 and R9 behavior without duplicating policy.
+- Observed: exited 0 with all kit text entries within their limits; checked `govkit/docs/placement.md`, `AGENTS.md`, and `tests/TESTING.md` against `govkit/bin/text-limits.mjs`, `govkit/bin/lib/complete.mjs`, and `govkit/bin/lib/deliver.mjs`.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -59,10 +59,10 @@ shared one machine, and a release depends on the run.
   limit in the review's mechanical check, under the project check line.
 - **Failure reporting.** The delivery check records the names of the
   failing tests and the path of the full output.
-- **Limits list.** No file is allowed over the file limit. The files over
-  it are those the delivery check reports: one a change added or changed is
-  settled at its review, by trimming it or by the owner allowing it at
-  acceptance; one the change did not touch gets a follow-up, offered once.
+- **Limits list.** No file is allowed over the file limit. A test file over
+  the limit produces a non-blocking warning during execution; at delivery
+  review, the delivery check reports every file over the limit (new,
+  changed, or old) and automatically offers a follow-up once per file.
 - **Quarantine.** `test.skip` with a comment naming the follow-up that
   tracks it.
 

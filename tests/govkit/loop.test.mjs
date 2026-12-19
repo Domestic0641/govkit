@@ -4,7 +4,7 @@
 // one worktree-proof test uses a scratch repository because a proof's input record is read from git.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, cpSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -19,7 +19,10 @@ import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
-import {inRepo, git, kitRoot} from './fixtures.mjs';
+import {inRepo, git, kitRoot, seed, approveIntent, ctx, route, fill, PLAN} from './fixtures.mjs';
+import {buildOpenAndPlan, passPlanReview, draftsIn} from './flow.mjs';
+import {start} from '../../govkit/bin/lib/action.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 
 // A plan with one task of each kind, in the order given: what executionPolicy().tasks() reads from HEAD.
 const PLAN_OF = (kinds, name = 'demo') => `# Plan: ${name}
@@ -1360,3 +1363,83 @@ test('recovery retries terminal close without closing a worker still out or unkn
   recover(loop, [hand('failed')]);
   assert.deepEqual(closed, ['h1']);
 });
+
+// ---- non-blocking limit warnings after a passing task (plan upstream-limit-warnings, task 5)
+// A project with a copy of the kit text (its limits edited so one file is over and one under), a code-limits list, a 1 s file limit at the growing level,
+// and two real test files that each take longer than that. Only the file the task touched is named: the other is slow too, but not this task's.
+const SLOW_TEST = `import {test} from 'node:test';\ntest('slow', async () => { await new Promise(r => setTimeout(r, 1300)); });\n`;
+function projectWithLimits(repo) {
+  cpSync(kitRoot, join(repo, 'govkit'), {recursive: true, filter: src => !/[\\/]govkit[\\/]bin$/.test(src)});
+  const list = join(repo, 'govkit', 'text-limits.txt');
+  writeFileSync(list, readFileSync(list, 'utf8').replace(/^file rules\/findings\.md \d+$/m, 'file rules/findings.md 1').replace(/^file rules\/follow-ups\.md \d+$/m, 'file rules/follow-ups.md 99999'));
+  mkdirSync(join(repo, 'tests', 'govkit'), {recursive: true}); writeFileSync(join(repo, 'tests', 'govkit', 'code-limits.txt'), '');
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["true"]\n  timeout: 30\n  file_limit: 1\n  level: growing\n');
+  for (const f of ['a.test.mjs', 'b.test.mjs']) writeFileSync(join(repo, f), SLOW_TEST);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project limits');
+}
+// A `node --test` proof run inside this test runner would be skipped as recursive: its child runs outside the runner's context.
+const outsideRunner = fn => { const was = process.env.NODE_TEST_CONTEXT; delete process.env.NODE_TEST_CONTEXT; try { return fn(); } finally { if (was !== undefined) process.env.NODE_TEST_CONTEXT = was; } };
+const TOUCHED = ['govkit/bin/lib/big.mjs', 'govkit/rules/findings.md', 'govkit/rules/follow-ups.md', 'a.test.mjs'];
+function touchTasksFiles(repo) {
+  writeFileSync(join(repo, 'govkit', 'bin', 'lib', 'big.mjs'), 'x\n'.repeat(401));
+  for (const f of ['govkit/rules/findings.md', 'govkit/rules/follow-ups.md', 'a.test.mjs']) writeFileSync(join(repo, f), `${readFileSync(join(repo, f), 'utf8')}\n`);
+}
+const WARNING_PLAN = `# Plan: demo\n\n## Tasks\n\n### 1. Task 1\n\nRealizes: something\nWrite: ${TOUCHED.map(x => `\`${x}\``).join(' ')}\nRead: \`README.md\`\nVerify: command\nProfile: cheap-executor: a small edit\nActions: none\n- 1.1 \`a.test.mjs\`: the file is changed\nProof: \`node --test a.test.mjs b.test.mjs\` shows no failures\nWhere: a worker\n`;
+
+test('a passing loop task prints non-blocking limit warnings for a newly over code file, kit text over and under, and a touched slow test file only', () => inRepo(repo => {
+  mkdirSync(join(repo, 'govkit', 'bin', 'lib'), {recursive: true});
+  projectWithLimits(repo);
+  mkdirSync(join(repo, 'plans', 'demo'), {recursive: true}); writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), WARNING_PLAN);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
+  const {host} = hostOf({changed: () => TOUCHED, result: (loop, req) => { touchTasksFiles(repo); return {...returned(req.task), hand: `hand-${req.task}-${req.attempt}`}; }});
+  const loop = make({policy: executionPolicy({repo, name: 'demo'}), host});
+  const lines = []; const out = outsideRunner(() => runLoop(loop, {log: l => lines.push(l)}));
+  assert.equal(out.state, 'finished', 'the warnings hold nothing back');
+  const at = lines.findIndex(l => /^task 1: passed on attempt 1/.test(l)), text = lines.slice(at + 1).join('\n');
+  assert.match(lines[at + 1], /^Limit warnings:/, 'the warnings follow the task-passed line');
+  assert.match(text, /newly over: govkit\/bin\/lib\/big\.mjs: 401 lines, limit 400/);
+  assert.match(text, /kit text over: file rules\/findings\.md/);
+  assert.match(text, /kit text under: file rules\/follow-ups\.md/);
+  assert.match(text, /time: a\.test\.mjs: 1\.\d s, 1 tests/, 'the touched file is timed by its own row');
+  assert.doesNotMatch(text, /b\.test\.mjs/, 'a slow file the task did not touch is not named');
+  assert.equal(loop.state.tasks[0].attempts[0].warnings.length > 0, true, 'the attempt record keeps them');
+}));
+
+test('a proof with no per-file times gives no time warning, and worktreeProof reports null times for a command it cannot time', () => inRepo(repo => {
+  const plain = worktreeProof(repo, {name: 'demo', proof: {command: 'test -f README.md', expected: ''}});
+  assert.equal(plain.times, null, 'no reporter wrote a file: no time is attributed to anything');
+  writeFileSync(join(repo, 'a.test.mjs'), SLOW_TEST);
+  const timed = outsideRunner(() => worktreeProof(repo, {name: 'demo', proof: {command: 'node --test a.test.mjs', expected: ''}}));
+  assert.deepEqual(Object.keys(timed.times.files), ['a.test.mjs']);
+  assert.equal(timed.times.total, null, 'the whole run time is never given to a file');
+}));
+
+// The in-context (`Where: here`) route: the delivered route runs the earlier worker task's stale proof once, and warns from that run and the edited tree.
+test('the in-context delivered route warns, without blocking, from the proof it already runs once: a newly over code file and the touched slow test file', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  mkdirSync(join(repo, 'tests', 'govkit'), {recursive: true}); writeFileSync(join(repo, 'tests', 'govkit', 'code-limits.txt'), '');
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["true"]\n  timeout: 30\n  file_limit: 1\n  level: growing\n');
+  const counted = `import {appendFileSync} from 'node:fs';\nappendFileSync(new URL('./runs.log', import.meta.url), 'ran\\n');\n${SLOW_TEST}`;
+  writeFileSync(join(repo, 'a.test.mjs'), counted); writeFileSync(join(repo, 'b.test.mjs'), SLOW_TEST);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project limits');
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const tasks = `### 1. Add search\n\nRealizes: Notes can be searched\nWrite: \`a.test.mjs\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the find command needs judgment about its wording\n- 1.1 \`a.test.mjs\`: the test file is changed\nProof: \`node --test a.test.mjs b.test.mjs\` shows no failures\nWhere: a worker\nProfile: executor: the wording is judged\n\n### 2. Describe it\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the wording needs judgment\n- 2.1 \`README.md\`: the find command is described\nProof: \`test -f README.md\` shows the file\nWhere: here\n`;
+  const wt = buildOpenAndPlan(repo, {plan: PLAN('p1').replace(/### 1\. Add search[\s\S]*$/, tasks)});
+  passPlanReview(wt);
+  start(ctx(wt), {action: 'execute', name: 'p1'});
+  writeFileSync(join(wt, 'a.test.mjs'), `${counted}\n`);
+  mkdirSync(join(wt, 'govkit', 'bin', 'lib'), {recursive: true}); writeFileSync(join(wt, 'govkit', 'bin', 'lib', 'big.mjs'), 'x\n'.repeat(401));
+  writeFileSync(join(wt, 'README.md'), 'Search is described.\n');
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {extra: {summary: 'ONE-EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(f, readFileSync(f, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(readFileSync(f, 'utf8')).entries[0].raw;
+  writeFileSync(f, appendEntry(readFileSync(f, 'utf8'), one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: TWO-EVIDENCE-MARK')));
+  const out = outsideRunner(() => route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'})).output;
+  assert.match(out, /^next: delivery-review/m, 'the route still goes on: the warnings hold nothing back');
+  assert.match(out, /^Limit warnings:$/m);
+  assert.match(out, /newly over: govkit\/bin\/lib\/big\.mjs: 401 lines, limit 400/);
+  assert.match(out, /time: a\.test\.mjs: 1\.\d s, 1 tests/);
+  assert.doesNotMatch(out, /b\.test\.mjs/, 'the slow file the edit did not touch is not named');
+  assert.equal(readFileSync(join(wt, 'runs.log'), 'utf8'), 'ran\n', 'the task proof ran once for the route and the warnings');
+}));

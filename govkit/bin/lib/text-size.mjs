@@ -1,15 +1,17 @@
 // The size of the kit's text, and the list of limits that holds it (`text-limits.txt` in the kit's folder).
 // An entry is a file of the kit's text (`file cards/planning.md`) or a card as `govkit start` prints it (`card planning intent`), measured in
 // bytes of UTF-8. File loading and the reads of `measure` live here; the pure functions live in text-size-core.mjs.
-import {readFileSync, readdirSync, existsSync, writeFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {join, dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {readAt, listAt} from './git-store.mjs';
 import {load} from './framework.mjs';
 import {renderCard, renderStatic} from './render.mjs';
 import {renderInputs} from './start-inputs.mjs';
 import {follows, LEVELS} from './plan.mjs';
-import {LIST_FILE, START_LIST_FILE, LIST_PATH, FOLDERS, bytes, sorted, formatList, parseList} from './text-size-core.mjs';
+import {LIST_FILE, START_LIST_FILE, LIST_PATH, FOLDERS, bytes, sorted, formatList, parseList, compare, clean, findSpan} from './text-size-core.mjs';
 export {
-  LIST_FILE, START_LIST_FILE, LIST_PATH, wordsOf, formatList, parseList, compare, isClean, lower,
+  LIST_FILE, START_LIST_FILE, LIST_PATH, wordsOf, formatList, parseList, compare, isClean, isWithinLimits, hasShrinkWarnings, lower,
   changes, changed, changesText, describe, changesBetween, changeLines, isKitText, isKitTextFolder,
   proofSizes,
 } from './text-size-core.mjs';
@@ -149,3 +151,48 @@ export function writeList(kitRoot, limits) {
 
 // Does the repository at `root` keep a list of limits for its kit text (only the kit's own repository does)?
 export const keepsSizeList = root => existsSync(join(root, LIST_PATH));
+
+// The kit's limits as the list holds them at `ref` of `repo` (file and card limits with start limits), or null when the kit keeps no list there.
+function listAtRef(repo, ref) {
+  const texts = [LIST_PATH, `govkit/${START_LIST_FILE}`].map(p => readAt(repo, ref, p)).filter(t => t != null);
+  return texts.length ? sorted(new Map(texts.flatMap(t => [...parseList(t)]))) : null;
+}
+// The exact limit changes a plan's `Kit text proof` rows ({file, change: 'add' | 'remove', sentence}) make to the kit text on `ref`: the kit
+// there is copied apart, each add row appended to its file and each remove row cut from it, and every `file`, `card` and `start` entry measured
+// before and after. Against the list at `ref`: a limit the planned size goes over is `raised` ({name, from, to} with `to` the planned size), an
+// entry with no line is `added` ({name, size}), a line whose entry is gone is `removed`. An entry the rows leave as it was is left out.
+// Null with no rows or no list at `ref`. Cached by ref and rows.
+const projections = new Map();
+export function projectedLimits(repo, ref, rows) {
+  const edits = (rows ?? []).filter(r => ['add', 'remove'].includes(String(r.change ?? '').trim().toLowerCase()));
+  const limits = edits.length ? listAtRef(repo, ref) : null;
+  if (!limits) return null;
+  const key = `${repo}\0${ref}\0${JSON.stringify(edits.map(r => [r.file, r.change, r.sentence]))}`;
+  if (projections.has(key)) return structuredClone(projections.get(key));
+  const tmp = mkdtempSync(join(tmpdir(), 'govkit-projected-'));
+  try {
+    for (const f of listAt(repo, ref, 'govkit').filter(f => !f.startsWith('govkit/bin/'))) {
+      const text = readAt(repo, ref, f);
+      if (text == null) continue;
+      mkdirSync(dirname(join(tmp, f)), {recursive: true});
+      writeFileSync(join(tmp, f), text);
+    }
+    const root = join(tmp, 'govkit'), before = measure(root);
+    for (const row of edits) {
+      const path = join(tmp, clean(row.file)), kind = String(row.change).trim().toLowerCase();
+      let text = existsSync(path) ? readFileSync(path, 'utf8') : '';
+      if (kind === 'add') text += String(row.sentence).replace(/\\\|/g, '|');
+      else { const span = findSpan(text, row.sentence); if (span) text = text.slice(0, span.start) + text.slice(span.end); }
+      mkdirSync(dirname(path), {recursive: true});
+      writeFileSync(path, text);
+    }
+    const after = measure(root), r = compare(after, limits), moved = name => !before.has(name) || before.get(name) !== after.get(name);
+    const out = {
+      raised: r.over.filter(x => moved(x.name)).map(x => ({name: x.name, from: x.limit, to: x.size})),
+      added: r.missing.filter(x => moved(x.name)).map(x => ({name: x.name, size: x.size})),
+      removed: r.stale.filter(x => before.has(x.name)).map(x => ({name: x.name, limit: x.limit})),
+    };
+    projections.set(key, out);
+    return structuredClone(out);
+  } finally { rmSync(tmp, {recursive: true, force: true}); }
+}

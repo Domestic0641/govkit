@@ -8,14 +8,14 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesBetween, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
+import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, isWithinLimits, hasShrinkWarnings, changes, changesBetween, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const map = o => new Map(Object.entries(o));
 
 test('limit: the kit\'s text matches its list of limits', () => {
   const r = compare(measure(kit), readList(kit));
-  assert.ok(isClean(r), `\n${describe(r)}\n`);
+  assert.ok(isWithinLimits(r), `\n${describe(r)}\n`);
 });
 
 test('limit: the two planning keys cover the additive-reveal variants', () => {
@@ -47,6 +47,9 @@ test('limit: the comparison names each entry over, under, with no line and with 
   assert.match(text, /node govkit\/bin\/text-limits\.mjs --lower/);
   assert.ok(!/--lower/.test(describe(compare(map({'file a.md': 12}), map({'file a.md': 10})))), 'an entry over its limit is not lowered');
   assert.ok(isClean(compare(map({'file a.md': 1}), map({'file a.md': 1}))));
+  const shrunk = compare(map({'file a.md': 1}), map({'file a.md': 2}));
+  assert.ok(!isClean(shrunk) && isWithinLimits(shrunk) && hasShrinkWarnings(shrunk));
+  assert.ok(!isWithinLimits(compare(map({}), map({'file a.md': 2}))), 'a stale line blocks');
 });
 
 test('limit: the lowering never writes a larger figure or a new line, and removes a line with no entry', () => {
@@ -154,27 +157,39 @@ test('kit text: words are counted for a file, a removal and the whole of kit tex
 });
 
 // A copied kit is needed: the CLI resolves its inputs relative to its own file.
-test('limit: --check succeeds only when all measured limits match', () => {
+test('limit: --check fails on over, missing and stale, warns and passes on under, and passes after --lower', () => {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-limits-'));
   try {
     const copy = join(dir, 'govkit');
     cpSync(kit, copy, {recursive: true});
     const list = join(copy, 'text-limits.txt'), original = readFileSync(list, 'utf8');
     const entries = parseList(original), [name, size] = entries.entries().next().value;
-    const run = () => spawnSync(process.execPath, [join(copy, 'bin/text-limits.mjs'), '--check'], {encoding: 'utf8'});
-    const clean = run();
+    const run = (...flags) => spawnSync(process.execPath, [join(copy, 'bin/text-limits.mjs'), ...flags], {encoding: 'utf8'});
+    const clean = run('--check');
     assert.equal(clean.status, 0, clean.stderr);
-    for (const kind of ['over', 'under', 'missing', 'stale']) {
+    for (const kind of ['over', 'missing', 'stale']) {
       const altered = new Map(entries);
       if (kind === 'over') altered.set(name, size - 1);
-      if (kind === 'under') altered.set(name, size + 1);
       if (kind === 'missing') altered.delete(name);
       if (kind === 'stale') altered.set('file nonexistent.md', 1);
       writeFileSync(list, formatList(altered));
-      const result = run();
+      const result = run('--check');
       assert.notEqual(result.status, 0, `${kind} must fail: ${result.stderr}`);
       assert.notEqual(result.status, null, `${kind}: ${result.error}`);
     }
+    const trimmed = new Map(entries);
+    trimmed.set(name, size + 1);
+    writeFileSync(list, formatList(trimmed));
+    const warned = run('--check');
+    assert.equal(warned.status, 0, warned.stderr);
+    assert.match(warned.stdout + warned.stderr, /under its limit/);
+    trimmed.set('file nonexistent.md', 1);
+    writeFileSync(list, formatList(trimmed));
+    const lowered = run('--lower', '--check');
+    assert.equal(lowered.status, 0, lowered.stderr);
+    assert.equal(readFileSync(list, 'utf8'), original);
+    writeFileSync(list, formatList(new Map(entries).set(name, size - 1)));
+    assert.notEqual(run('--lower', '--check').status, 0, 'an over entry still fails after lowering');
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 

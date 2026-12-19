@@ -68,20 +68,24 @@ binds here.
 
 - **The list** is `govkit/text-limits.txt`: one line for each file of kit
   text and for each card as an action prints it at a stage, with its limit
-  in bytes. A limit equals the size. The project's check fails on an entry
-  over its limit, under it, or with no line, and names it.
+  in bytes. `node govkit/bin/text-limits.mjs --check` fails on an entry over
+  its limit, with no line, or stale (a removed file still listed), and warns
+  without failing on an entry under its limit (suggesting `--lower`).
 - **Text made smaller:** run `node govkit/bin/text-limits.mjs --lower` in
   the same change. It lowers each limit to its size and removes the line of
   a file that is gone. It never raises a limit and never adds a line.
 - **A raise, a new file's first line, or a removed line** needs the
   owner's yes, so prefer paying for added text by removing other text. A
   raised or new line is written by hand, copied from what
-  `node govkit/bin/text-limits.mjs` prints. The start of completion prints
-  each such change to put to the owner with the acceptance, and the merge
-  refuses until their words for it are passed.
+  `node govkit/bin/text-limits.mjs` prints. Exact named raises or new lines
+  approved at plan approval merge without a second completion stop (as long
+  as the merge goes no higher than the approved size); unplanned raises,
+  raises above the approved size, and removed lines are printed at the start
+  of completion to put to the owner, and the merge refuses until their words
+  for them are passed.
 - **A clash in the list at a merge:** take the default branch's list whole,
   then run the lowering command. A line this change itself raises or adds
-  is then written again at its size, and is asked about as above.
+  is then written again at its size, and is covered or asked about as above.
 
 ## A change that edits the kit
 

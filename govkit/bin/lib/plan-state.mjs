@@ -16,7 +16,8 @@ import {specItem, comesNextOf, lookOfPlan, ITEM_YES, DONE_IN_PLACE, reviewedPlan
 import {confirmRows, requirementChanges} from './complete-core.mjs';
 import {followUpsOf} from './follow-up.mjs';
 import {resolveProfiles} from './models.mjs';
-import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
+import {isKitText, isKitTextFolder, proofSizes, wordsOf, projectedLimits, changed as limitsChanged, changesText} from './text-size.mjs';
+import {partitionLimitChanges} from './limit-warnings-core.mjs';
 import {purposeField} from './items.mjs';
 import {holdFromText} from './level-core.mjs';
 import {readConfig, ConfigError} from './config.mjs';
@@ -340,6 +341,7 @@ export function unchangedReasons(repo, t, all = false) {
 // and claims no approval of the plan or its Meaning, which they did not see.
 // `reviewed`: the owner's yes to a plan reviewed before the ask (the route plan approved): a first approval of the plan, showing `reviewed.shown`, the ask as it was put.
 export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byItem = false, reviewed = null}) {
+  const projected = byItem ? null : projectedLimitsOf(ctx.repo, parsePlan(text));
   const {repo, kitRoot} = ctx, revised = !reviewed && hasApproval(repo, t), e = parseLedger(raw).entries[0], rc = hv(e, 're-check');
   const cleanAuthority = hv(e, 'authority').replace(/\s*\[to:[^\]]*\]/gi, '').trim();
   if (cleanAuthority !== hv(e, 'authority')) raw = setHeader(raw, 'authority', cleanAuthority);
@@ -365,7 +367,7 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
     : (byItem
         ? `items: ${plan.items.join(', ')}`
         : `artifact: ${rel}${reviewed ? ` @ ${reviewed.at}` : ''}\nfingerprint: ${sha1(approvedOf(text) ?? '').slice(0, 12)}`);
-  const fills = {'Approved': approvedBody,
+  const fills = {'Approved': [approvedBody, ...approvedLimitLines(projected)].join('\n'),
     'Follow-ups read': taken.length ? taken.map(({id, item, followUp}) => `- ${id} · ${followUp?.summary ?? 'follow-up'} (taken up by item ${item})`).join('\n') : 'none open', 'What changed': revised ? changedParts(approvedPlan(repo, t), plan) : reviewed ? 'first approval, on the plan as reviewed' : 'first approval'};
   // A plan on the simple path has no Executive summary: its summary is the title of its item.
   const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
@@ -373,11 +375,43 @@ export function fillApproval(ctx, raw, {t, d, text, intent, started = null, byIt
   const sizes = kitProofOf(repo, plan)?.sizes, slots = resolveProfiles({kitRoot, repo, env: ctx.env ?? {}});
   const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {}))
     : revised ? revisedShown(approvedPlan(repo, t) ?? '', text, {sizes, slots}) : planShown(plan, {sizes, slots});   // a simple plan put to the owner was shown the ask on a plan
-  raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`);
+  const shownWithLimits = projected && !String(shown).includes(changesText(projected)) ? `${shown}\n\n${changesText(projected)}` : shown;
+  raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shownWithLimits}`);
   for (const [h, to] of Object.entries(fills))
     raw = raw.replace(new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}${to}` : all);
   return raw;
 }
+// The exact named limit changes the plan's Kit text proof makes (text-size.mjs `projectedLimits`), or null when it makes none or the kit's list cannot be measured.
+function projectedLimitsOf(repo, plan) {
+  if (!kitTextOf(repo) || plan?.kitProof?.notApplicable || !plan?.kitProof?.rows?.length) return null;
+  try { const c = projectedLimits(repo, defaultOrHead(repo), plan.kitProof.rows); return c && limitsChanged(c) ? c : null; } catch { return null; }
+}
+// The lines of an approval's Approved section that record the projected limit changes, one each, which `approvedKitGrowth` reads back.
+const LIMIT_LINE = /^kit text limit: (.+?) (new|\d+) -> (\d+) bytes$/, LIMIT_GONE = 'kit text limit removed: ';
+const approvedLimitLines = c => !c ? [] : [...c.raised.map(x => `kit text limit: ${x.name} ${x.from} -> ${x.to} bytes`), ...c.added.map(x => `kit text limit: ${x.name} new -> ${x.size} bytes`), ...c.removed.map(x => `${LIMIT_GONE}${x.name} ${x.limit} bytes`)];
+// The kit text limit raises and additions the owner approved with the plan: {ownerWords, limits: [{name, from (null for a new line), to}]}. Only the latest
+// approval entry of the plan ledger that holds the owner's words counts, and only while the Meaning it approved (its `plan.meaning` digest, or a legacy plan's `fingerprint`) is the
+// plan's current one; a stale or mismatched approval gives no authority ({ownerWords: '', limits: []}). `plan`: the plan text.
+export function approvedKitGrowth(repo, plan, ledgerEntries) {
+  const none = {ownerWords: '', limits: []}, text = typeof plan === 'string' ? plan : plan?.text ?? '';
+  const e = [...(ledgerEntries ?? [])].reverse().find(x => hv(x, 'kind') === 'approval' && hv(x, 'authority'));
+  if (!e || !text) return none;
+  const sec = /^## Approved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? '')?.[1] ?? '';
+  // A change artifact records the digest of its Meaning, a legacy plan the fingerprint of its approved Meaning.
+  const recorded = isChangeFormat(text) ? /^plan\.meaning:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(sec)?.[1] : /^fingerprint:[ \t]*([0-9a-f]+)[ \t]*$/m.exec(sec)?.[1];
+  if (!recorded || recorded !== (isChangeFormat(text) ? hashSections(text).plan.meaning : sha1(approvedOf(text) ?? '').slice(0, 12))) return none;
+  const limits = sec.split('\n').map(l => LIMIT_LINE.exec(l.trim())).filter(Boolean).map(m => ({name: m[1], from: m[2] === 'new' ? null : Number(m[2]), to: Number(m[3])}));
+  return {ownerWords: collapse(hv(e, 'authority')), limits};
+}
+// The merge's limit changes `lim` (text-size.mjs `changes` shape) split by what the plan's approval covers: {covered, uncovered, removed, ownerWords}. A removed line is
+// never covered. `covered` and `uncovered` are `partitionLimitChanges` rows; `needsWords` says whether the owner's words are still due at completion.
+export function limitCoverage(repo, plan, ledgerEntries, lim) {
+  const g = approvedKitGrowth(repo, plan, ledgerEntries), p = partitionLimitChanges(lim, g.limits), removed = lim?.removed ?? [];
+  return {...p, removed, ownerWords: g.ownerWords, needsWords: p.uncovered.length + removed.length > 0};
+}
+// A partition's rows back in the shape of `changes` (for `changeLines` and `changesText`).
+export const limitsOf = rows => ({raised: rows.filter(x => x.from !== null).map(x => ({name: x.name, from: x.from, to: x.to})), added: rows.filter(x => x.from === null).map(x => ({name: x.name, size: x.to})), removed: []});
+
 // The approval entry of work done in place: what is wanted was approved, as for simple work, with the ask as it was put (`started.itemYes`).
 export function inPlaceApproval(ctx, {t, text, started, words}) {
   const {repo, kitRoot, env} = ctx;

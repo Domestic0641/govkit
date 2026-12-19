@@ -500,12 +500,16 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
       return stop({kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: `post-proof drift outside Write list: ${outsidePost.join(', ')}`, paths: outsidePost});
     }
   }
+  // Warnings about limits never hold the task back: a policy that cannot say them says none.
+  let warnings = [];
+  try { warnings = (loop.policy?.postProofWarnings?.(loop, rec, {changed: postChanged, proof}) ?? []).filter(Boolean); } catch { warnings = []; }
   let filed = {ok: true, skipped: true};
   try { filed = loop.policy?.file?.(loop, rec, got, {acceptedExtraFiles}) ?? filed; } catch (e) { filed = {ok: false, why: firstLine(e)}; }
   if (filed.ok !== true) { at.settled = true; return stop({kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: filed.why ?? 'the evidence could not be filed'}); }
   at.state = 'passed'; at.settled = true; at.verdict = 'passed';
   if (got?.hand) at.hand = got.hand;
   if (acceptedExtraFiles.length) at.acceptedExtraFiles = acceptedExtraFiles;
+  if (warnings.length) at.warnings = warnings;
   rec.state = 'passed'; rec.hand = at.hand;
   if (got?.hand) st.seen = [...new Set([...st.seen, got.hand])];
   const extraPaths = acceptedExtraFiles.map(x => x.path);
@@ -522,7 +526,7 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   } else st.state = 'running';
   // A stop written after the post-proof read but before this final save is the run's end: it is never replaced by the pass this step proposed.
   if (loop.save().adopted) return stoppedStep(loop);
-  return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof};
+  return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof, warnings};
 }
 
 function failAttempt(loop, rec, at, {verdict = 'failed', transient = false, output = null, hand = null, proof = null}) {
@@ -631,7 +635,7 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
     const r = progress(loop);
     if (r.action === 'waiting') { if (r.pauseChanged) say(r.pause ? `task ${r.task}: paused: ${r.pause.why}` : `task ${r.task}: resumed waiting`); loop.host?.sleep?.(1000); continue; }
     if (r.action === 'dispatched') say(`task ${r.task}: attempt ${r.attempt} started on the ${r.profile} profile`);
-    else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`);
+    else if (r.action === 'accepted') { say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`); for (const w of r.warnings ?? []) say(w); }
     else if (r.action === 'retry') say(`task ${r.task}: failed; retrying once on the ${r.next?.profile} profile`);
     else if (r.action === 'escalate') say(`task ${r.task}: failed; escalating to the ${r.next?.profile} profile`);
     else if (r.action === 'finished') { say(`finished: ${loop.state.tasks.filter(t => t.state === 'passed').length} task(s) passed`); break; }
