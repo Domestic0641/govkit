@@ -47,84 +47,103 @@ Models: planner=low.planner, plan-reviewer=low.reviewer, delivery-reviewer=low.p
 # Plan
 
 ## Executive summary
-- Add a single pure provider-to-mode helper (`paseoModeFor`) in `govkit/bin/lib/launch-core.mjs` returning `'bypassPermissions'` for `provider === 'claude'` and `null` otherwise.
-- Wire both Paseo launch paths (`createAgentRequest` for the local service and `paseo run` CLI fallback in `govkit/bin/lib/launch.mjs`) to pass `settings.modeId` / `--mode` when `paseoModeFor(provider)` is non-null.
-- Cover both paths and non-`claude` providers (`pi`, `codex`, `claude-bridge`) in `tests/govkit/launch-contract.test.mjs` and `tests/govkit/launch.test.mjs`.
-- Leaves non-`claude` providers unchanged and does not add per-plan or per-role mode configuration.
+- Add a single pure provider-to-mode helper (`paseoModeFor(provider, {worker = false})`) in `govkit/bin/lib/launch-core.mjs` returning `'bypassPermissions'` only when `worker === true` and `provider === 'claude'`, and `null` otherwise (fail-closed).
+- Wire both Paseo launch paths (`createAgentRequest` for the local service and `paseo run` CLI fallback in `govkit/bin/lib/launch.mjs`) to pass `settings.modeId` / `--mode` when `paseoModeFor(provider, {worker})` is non-null.
+- Pass `worker: true` only from worker launch callers (`hand.mjs` worker hand-over and `hand-standalone.mjs` standalone research worker), leaving `startPlanner` and `handPlanningOn` in `hand.mjs` excluded (`worker: false`).
+- Prove both adapter boundaries (serialized service request via `callService` seam and CLI fallback argv) plus planner and non-`claude` exclusion in fast launch tests and affected slow launch tests.
+- Leaves non-`claude` providers and native Claude planners unchanged, and does not add per-plan or per-role mode configuration.
 
 ## Decisions
 
-### Single policy owner for Paseo provider mode
-- **Choice:** Define `paseoModeFor(provider)` in `govkit/bin/lib/launch-core.mjs` and use it in both `createAgentRequest` and `govkit/bin/lib/launch.mjs`.
-- **Why:** Keeps the provider-to-mode policy in one pure module (`code-design` #1 and #2) so the service request and CLI fallback cannot drift.
-- **Rejected:** Duplicating `provider === 'claude'` checks separately in `launch-core.mjs` and `launch.mjs`, which splits one policy across two modules.
+### Single fail-closed policy owner for Paseo worker mode
+- **Choice:** Define `paseoModeFor(provider, {worker = false} = {})` in `govkit/bin/lib/launch-core.mjs`, default `worker = false` in `createAgentRequest` and `startWorker`, and pass `worker: true` only from worker launch callers (`hand.mjs` worker hand-over and `hand-standalone.mjs`).
+- **Why:** Keeps the provider-and-role-to-mode policy in one pure module (`code-design` #1 and #2) and fails closed so planner callers (`startPlanner`, `handPlanningOn`) and any future non-worker callers never accidentally receive `bypassPermissions`.
+- **Rejected:** Checking only `provider === 'claude'` (leaks bypass mode to native Claude planners) or duplicating `provider === 'claude'` checks across `launch-core.mjs` and `launch.mjs`.
 
 ## Simpler alternatives considered
-- Inlining `provider === 'claude'` directly in both `createAgentRequest` and `launch.mjs`: saves two lines but duplicates the policy boundary; a one-line exported helper in `launch-core.mjs` is equally small and keeps one owner.
+- Inlining `worker && provider === 'claude'` in both `createAgentRequest` and `launch.mjs`: saves two lines but duplicates the policy boundary; a one-line exported helper in `launch-core.mjs` is equally small and keeps one owner.
 
 ## Risks and assumptions
 - Assumes: Paseo `create_agent` accepts `settings.modeId: 'bypassPermissions'` and `paseo run` accepts `--mode bypassPermissions` for the `claude` provider (checked: verified against Paseo interfaces at intent).
+- Risk: Removing interactive tool-approval prompts means an unattended `claude` worker can execute shell commands or edit files in its workspace before owner intervention, and reverting the launcher does not undo actions already taken → risk is rated `middle` (not `high`) because govkit workers are scoped to governed repo/worktree tasks with explicit `Write:` lists, commit nothing on their own, and remain subject to always-ask rules for live/shared/production resources; fail-closed `worker: false` default also prevents planners from inheriting bypass mode.
 - Risk: Paseo could rename the `bypassPermissions` mode ID in a future release → isolated to one helper in `launch-core.mjs`, immediately visible on launch failure and trivial to update.
 
 ## How each scenario is shown
 
 | Item | Requirement | Scenario | What the owner will see | Confirmed by |
 |---|---|---|---|---|
-| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Claude worker started with finish notice | `createAgentRequest` includes `settings.modeId: 'bypassPermissions'` when `provider` is `'claude'` | proof |
-| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Claude worker started via Paseo CLI fallback | `startWorker` passes `--mode bypassPermissions` to `paseo run` when `provider` is `'claude'` | proof |
-| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Non-Claude worker is unchanged | Neither `settings.modeId` nor `--mode` is set for non-`claude` providers (`pi`, `codex`, `claude-bridge`) | proof |
+| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Claude worker started with finish notice | Serialized `create_agent` service request from `startWorker` includes `settings.modeId: 'bypassPermissions'` when `worker: true` and `provider: 'claude'` | proof |
+| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Claude worker started via Paseo CLI fallback | `startWorker` CLI fallback (`paseo run`) passes `--mode bypassPermissions` when `worker: true` and `provider: 'claude'` (including notice-refused fallback), and omits `--mode` for planners (`worker: false`) | proof |
+| claude-workers-bypass-mode | Claude workers on Paseo start in bypass mode | Non-Claude worker is unchanged | Existing Pi payload and argv contracts stay unchanged, and neither `settings.modeId` nor `--mode` is set for non-`claude` providers (`codex`, `claude-bridge`) | proof |
 
 ## Execution exceptions
 - none
 
 ## Actions that need a yes
-- none: all edits stay on the change branch and only local focused unit/contract tests are run
+- none: all edits stay on the change branch and only local focused fast and slow tests are run
 
 ## Not included
 - Changing permission modes for providers other than `claude`.
+- Enabling bypass mode for native Claude planners (`startPlanner`, `handPlanningOn`).
 - Making the `claude` permission mode configurable per plan or role.
 
 ## Parts affected
-- `govkit/bin/lib/launch-core.mjs`: add `paseoModeFor(provider)` and include `modeId` in `createAgentRequest` `settings` when non-null · used by: `govkit/bin/lib/launch.mjs` and `tests/govkit/launch-contract.test.mjs`
-- `govkit/bin/lib/launch.mjs`: import `paseoModeFor` and append `--mode <mode>` to `paseo run` args when non-null · used by: `startWorker` callers and `tests/govkit/launch.test.mjs`
-- `tests/govkit/launch-contract.test.mjs`: add contract tests for `createAgentRequest` `settings.modeId` on `claude` vs non-`claude` providers · used by: fast test lane
-- `tests/govkit/launch.test.mjs`: add unit tests for `startWorker` `paseo run --mode` on `claude` vs non-`claude` providers · used by: fast test lane
-- Evidence read: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/launch.test.mjs`
+- `govkit/bin/lib/launch-core.mjs`: add `paseoModeFor(provider, {worker = false})` and include `modeId` in `createAgentRequest` `settings` when non-null · used by: `govkit/bin/lib/launch.mjs` and `tests/govkit/launch-contract.test.mjs`
+- `govkit/bin/lib/launch.mjs`: accept `worker = false` in `startWorker`, forward `worker` to `createWithNotice`/`createAgentRequest`, and append `--mode <mode>` to `paseo run` args when `paseoModeFor(provider, {worker})` is non-null · used by: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-standalone.mjs`, and `tests/govkit/launch.test.mjs`
+- `govkit/bin/lib/hand.mjs`: pass `worker: true` in the worker hand-over `startWorker` call; leave `startPlanner` and `handPlanningOn` at `worker: false` · used by: `govkit hand` and planning hand-over callers
+- `govkit/bin/lib/hand-standalone.mjs`: pass `worker: true` in the standalone research worker `startWorker` call · used by: standalone `govkit research`
+- `tests/govkit/launch-contract.test.mjs`: add contract tests asserting `settings.modeId` on the serialized `startWorker` service request (via `callService` seam) and `--mode` on notice-refused CLI fallback argv for `claude` workers vs non-`claude` and planner (`worker: false`) launches, preserving existing Pi assertions · used by: fast test lane
+- `tests/govkit/launch.test.mjs`: add unit tests asserting `startWorker` CLI args for `claude` workers (`worker: true`) vs `claude` planners (`worker: false`) and non-`claude` providers, preserving existing Pi argv assertions · used by: fast test lane
+- Evidence read: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/launch.test.mjs`
 
 ## What changes where
 
 | Part | Where | What changes |
 |---|---|---|
-| `govkit/bin/lib/launch-core.mjs` | `paseoModeFor`, `createAgentRequest` | Add `paseoModeFor(provider)` returning `'bypassPermissions'` for `'claude'` else `null`; set `settings.modeId` when non-null |
-| `govkit/bin/lib/launch.mjs` | `startWorker` (`paseo run` args) | Import `paseoModeFor` and append `--mode <mode>` when non-null |
-| `tests/govkit/launch-contract.test.mjs` | `createAgentRequest` contract test | Assert `settings.modeId === 'bypassPermissions'` for `'claude'` and absent for `'pi'`, `'codex'`, `'claude-bridge'` |
-| `tests/govkit/launch.test.mjs` | `startWorker` CLI fallback test | Assert `--mode bypassPermissions` passed for `'claude'` and absent for non-`claude` providers |
+| `govkit/bin/lib/launch-core.mjs` | `paseoModeFor`, `createAgentRequest` | Add `paseoModeFor(provider, {worker = false} = {})` returning `'bypassPermissions'` iff `worker && provider === 'claude'` else `null`; set `settings.modeId` when non-null |
+| `govkit/bin/lib/launch.mjs` | `startWorker`, `createWithNotice` | Accept `worker = false`, forward to `createAgentRequest`, and append `--mode <mode>` to `paseo run` args when `paseoModeFor(provider, {worker})` is non-null |
+| `govkit/bin/lib/hand.mjs` | worker `hand` (`startWorker` call) | Pass `worker: true` for worker launches; keep `startPlanner` and `handPlanningOn` at `worker: false` |
+| `govkit/bin/lib/hand-standalone.mjs` | standalone research `startWorker` call | Pass `worker: true` for standalone research worker launches |
+| `tests/govkit/launch-contract.test.mjs` | service & fallback contract tests | Assert serialized `create_agent` request via `callService` and notice-refused fallback argv for `claude` worker, `claude` planner (`worker: false`), and non-`claude` providers |
+| `tests/govkit/launch.test.mjs` | CLI launch unit tests | Assert `paseo run` argv includes `--mode bypassPermissions` for `claude` worker and omits `--mode` for `claude` planner and non-`claude` providers |
 
 ## Kit text proof
 not applicable: no kit text (cards, rules, templates, or standards) is changed.
 
 ## Research relied on
-- none needed: Paseo `create_agent` `settings.modeId`, `paseo run --mode`, and `bypassPermissions` were verified at intent, and both launch call sites were located directly in `govkit/bin/lib/launch-core.mjs` and `govkit/bin/lib/launch.mjs`.
+- none needed: Paseo `create_agent` `settings.modeId`, `paseo run --mode`, and `bypassPermissions` were verified at intent, and all `startWorker` call sites were located directly in `launch-core.mjs`, `launch.mjs`, `hand.mjs`, and `hand-standalone.mjs`.
 
 ## Tasks
 
 ### Tests
-- `createAgentRequest` sets `settings.modeId: 'bypassPermissions'` for `provider: 'claude'` and omits `modeId` for `pi`, `codex`, and `claude-bridge` · prevents `claude` workers from stalling on permission prompts or leaking bypass mode to other providers · unit/contract test in `tests/govkit/launch-contract.test.mjs` · Task 1
-- `startWorker` CLI fallback (`paseo run`) includes `--mode bypassPermissions` for `provider: 'claude'` and omits `--mode` for non-`claude` providers · prevents CLI fallback from losing bypass mode or leaking it to other providers · unit test with fake Paseo CLI in `tests/govkit/launch.test.mjs` · Task 1
+- Serialized `startWorker` service request (via `callService` seam) and notice-refused CLI fallback argv set `settings.modeId: 'bypassPermissions'` / `--mode bypassPermissions` for `claude` workers (`worker: true`) and omit them for `claude` planners (`worker: false`) and non-`claude` providers (`codex`, `claude-bridge`), while preserving existing Pi contract assertions · prevents `claude` workers from stalling on permission prompts or leaking bypass mode to planners or other providers · contract test in `tests/govkit/launch-contract.test.mjs` · Task 1
+- `startWorker` direct CLI path (`paseo run`) passes `--mode bypassPermissions` for `claude` workers (`worker: true`) and omits `--mode` for `claude` planners (`worker: false`) and non-`claude` providers, while preserving existing Pi argv assertions · prevents CLI path from losing bypass mode or leaking it to planners/other providers · unit test in `tests/govkit/launch.test.mjs` · Task 2
 
 ### Documentation
 - none: internal Paseo launch argument change; no user-facing documentation or kit text is affected.
 
-### 1. Set bypassPermissions mode for claude workers on both Paseo launch paths
+### 1. Add fail-closed worker bypass mode to Paseo launch core and adapter
 Realizes: Claude workers on Paseo start in bypass mode
-Write: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/launch.test.mjs`
+Write: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, `tests/govkit/launch-contract.test.mjs`
 Read: none
 Verify: command
 Actions: none
-- 1.1 `govkit/bin/lib/launch-core.mjs`: add exported `paseoModeFor(provider)` returning `'bypassPermissions'` for `'claude'` and `null` otherwise, and include `modeId` in `createAgentRequest` `settings` when `paseoModeFor(provider)` is non-null.
-- 1.2 `govkit/bin/lib/launch.mjs`: import `paseoModeFor` from `./launch-core.mjs` and append `--mode <mode>` to `paseo run` args when `paseoModeFor(provider)` is non-null.
-- 1.3 `tests/govkit/launch-contract.test.mjs`: add contract test verifying `createAgentRequest` sets `settings.modeId: 'bypassPermissions'` for `provider: 'claude'` and omits `modeId` for `'pi'`, `'codex'`, and `'claude-bridge'` (verify red before fix).
-- 1.4 `tests/govkit/launch.test.mjs`: add unit test verifying `startWorker` CLI fallback passes `--mode bypassPermissions` for `provider: 'claude'` and omits `--mode` for non-`claude` providers (verify red before fix).
-Proof: `node --test tests/govkit/launch-contract.test.mjs tests/govkit/launch.test.mjs` exits 0 with all tests passing.
+- 1.1 `tests/govkit/launch-contract.test.mjs`: add failing (red) contract tests asserting that `startWorker` sends `settings.modeId: 'bypassPermissions'` in the serialized `create_agent` request (captured via the existing `callService` seam) and passes `--mode bypassPermissions` on notice-refused CLI fallback argv when `worker: true` and `provider: 'claude'`, and omits both when `worker: false` (planner) or for non-`claude` providers (`codex`, `claude-bridge`), preserving existing Pi assertions. Verify red before editing production code.
+- 1.2 `govkit/bin/lib/launch-core.mjs`: add exported `paseoModeFor(provider, {worker = false} = {})` returning `'bypassPermissions'` when `worker && provider === 'claude'` and `null` otherwise; accept `worker = false` in `createAgentRequest` and include `modeId` in `settings` when `paseoModeFor(provider, {worker})` is non-null.
+- 1.3 `govkit/bin/lib/launch.mjs`: accept `worker = false` in `startWorker`, forward `worker` to `createWithNotice`/`createAgentRequest`, and append `--mode <mode>` to `paseo run` args when `paseoModeFor(provider, {worker})` is non-null.
+Proof: `node --test tests/govkit/launch-contract.test.mjs` exits 0 with all tests passing.
 Where: a worker
-Profile: executor: mechanical localized change with command-run test proof
+Profile: executor: localized 3-file change with command-run contract test proof
+
+### 2. Opt worker callers into bypass mode and keep planners excluded
+Realizes: Claude workers on Paseo start in bypass mode
+Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `tests/govkit/launch.test.mjs`
+Read: `govkit/bin/lib/launch.mjs`
+Verify: command
+Actions: none
+- 2.1 `tests/govkit/launch.test.mjs`: add failing (red) unit tests asserting that `startWorker` CLI path passes `--mode bypassPermissions` for `provider: 'claude'` with `worker: true` and omits `--mode` for `provider: 'claude'` with `worker: false` (planner) and non-`claude` providers, preserving existing Pi argv assertions. Verify red before editing callers.
+- 2.2 `govkit/bin/lib/hand.mjs`: pass `worker: true` in the worker hand-over `startWorker` call; leave `startPlanner` and `handPlanningOn` at the fail-closed `worker: false` default.
+- 2.3 `govkit/bin/lib/hand-standalone.mjs`: pass `worker: true` in the standalone research worker `startWorker` call.
+Proof: `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/loop-hand.test.mjs` exits 0 with all tests passing.
+Where: a worker
+Profile: executor: localized 3-file caller wiring and unit test proof plus affected slow tests
