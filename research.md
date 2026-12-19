@@ -32935,3 +32935,87 @@ Budget stopped before a complete per-scenario historical test audit, exhaustive 
 
 ## Supersedes
 none
+
+---
+
+entry: 443
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: ddb3dd3ce
+summary: Map all code seams, YAML parsing/writing, CLI subcommands, validation, capability requirements, docs, and tests for adding a provider model matrix selectable by role group or profile: (1) Exact structure and line ranges of govkit/bin/lib/models-core.mjs, govkit/bin/lib/models.mjs, and govkit/bin/govkit.mjs for model-roles.yaml parsing, profile_sets/active_set resolution, direct slot overrides, worker ceiling checks, CLI subcommands (govkit models ...), and host config editing/formatting; (2) Exact YAML parser/serializer used for model-roles.yaml and how comments/formatting/round-tripping work when editing host config; (3) Existing requirements in capabilities/model-selection.md and docs mentioning model-roles.yaml or govkit models; (4) Existing test files covering models-core, models CLI, profile_sets, and model-selection; (5) Any open follow-ups or recent plans touching models-core/models.mjs that could overlap.
+concerns: provider-model-matrix
+status: open
+
+
+## Question
+Map all code seams, YAML parsing/writing, CLI subcommands, validation, capability requirements, docs, and tests for adding a provider model matrix selectable by role group or profile: (1) Exact structure and line ranges of govkit/bin/lib/models-core.mjs, govkit/bin/lib/models.mjs, and govkit/bin/govkit.mjs for model-roles.yaml parsing, profile_sets/active_set resolution, direct slot overrides, worker ceiling checks, CLI subcommands (govkit models ...), and host config editing/formatting; (2) Exact YAML parser/serializer used for model-roles.yaml and how comments/formatting/round-tripping work when editing host config; (3) Existing requirements in capabilities/model-selection.md and docs mentioning model-roles.yaml or govkit models; (4) Existing test files covering models-core, models CLI, profile_sets, and model-selection; (5) Any open follow-ups or recent plans touching models-core/models.mjs that could overlap.
+
+## Where to look
+govkit/bin/ capabilities/model-selection.md govkit/docs/ tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 444
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: b29e8df9e
+summary: Mapped model resolution, YAML editing, validation, tests and overlapping work for the provider matrix.
+concerns: provider-model-matrix
+answers: 443
+outcome: answered
+
+## Answer
+
+Observation (high confidence, source inspection):
+
+1. `govkit/bin/lib/models-core.mjs`: host path and parser at 17–26; choice validation at 28–35; tiers/workers normalization, including legacy worker mapping and required nine slots, at 37–77; fieldwise slot merge and kit → host → project resolution at 79–89; session comparison at 100–112; default-deny task/research ceiling at 114–129 and exact scoped task exceptions at 133–159. `govkit/bin/lib/profiles.mjs:5–12,23–48` defines six tier slots plus three workers, their effort ordering and rating/task selection. The ceiling matches provider AND model and permits effort no higher than a matching executor/strong-executor slot, or researcher for research; it does not infer relative strength across models.
+
+2. `govkit/bin/lib/models.mjs`: kit slots/roles 34–60; host validation, sets and overrides 62–98; project default-branch config 100–106; change choices 108–119; slot resolution 122–125; role resolution and fieldwise host → project → change → hand-over overrides 132–155; ratings/standing 157–200; list 203–220; host set switching 222–245; change choice and records commit 248–279. At each host/project layer the active set is merged first, top-level direct tiers/workers win fieldwise; project wins over host fieldwise. Explicit role choices then win over the selected slot independently by field. Host role choices cannot name a profile. A matrix must decide precisely where it sits in these layers; current code knows no matrix keys and rejects unknown host keys.
+
+3. `govkit/bin/govkit.mjs:13,50,61–62,72–73,98–117,142,175` holds usage/import, option parsing, arity and dispatch for `models [plan]`, `models set <plan> <role>` and `models use <set>`; only set permits provider/model/thinking/owner flags, and only set is treated as a change-target write by the planner guard. New syntax needs matching arity, flags, dispatch, help, and appropriate write classification.
+
+4. `govkit/bin/lib/yaml.mjs:1–95` is the project's own restricted YAML parser/serializer, not a round-trip YAML library. It strips comments, requires even indentation, detects duplicate keys, rejects unsupported tagged/anchor/block syntax and parses inline collections as JSON. `models-core.mjs:22–26` additionally rejects inline mapping values; `modelsUse` validates first, parses the entire file, replaces/deletes `active_set`, then rewrites the whole document with a fixed header and `renderReadableYaml`. Original comments, quotes, whitespace and layout are lost; strings are JSON-quoted, keys follow object iteration order. The renderer emits `{}` for empty maps, while model parsing rejects inline map values: an empty mapping in a rewritten file can make the next read fail. This is a code-path inference, not a reproduced test. Unknown sets and invalid host config refuse before the write; a new switch needs equivalent no-write failure tests and an explicit formatting decision.
+
+5. `capabilities/model-selection.md:5–47` requires independent provider/model/effort precedence and explicit malformed/unknown choices and unavailable provider/model refusals. Lines 49–116 require nine profiles, named set/direct override behavior, switch semantics, ratings, display and owner choice; lines 118–144 require scoped task/research ceiling exceptions. These do not yet specify matrix groups or matrix precedence; only the owner changes requirements. Preserve these guarantees or obtain owner approval for changes.
+
+## Repository surfaces
+
+- `govkit/config/model-roles.yaml` — exists, kit defaults and roles.
+- `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/govkit.mjs` — exists, principal seams and line ranges above.
+- `govkit/bin/lib/config.mjs:29–79` — exists, separate project allowlist and validation for `models`, direct tiers/workers, sets and active set; shares `slotsOf`. Needed if matrix is supported in project config; host-only behavior does not automatically extend here.
+- `govkit/bin/lib/hand.mjs:436–446`, `govkit/bin/lib/plan.mjs:1174`, `govkit/bin/lib/hand-core.mjs:527`, `govkit/bin/lib/launch.mjs` — exists, launch and plan-check consumers of resolved slots and ceiling; retain semantics after matrix changes.
+- `govkit/docs/hand-over.md:677–858` — exists, host/project config examples, precedence and CLI. `govkit/docs/install-and-update.md:238–249` — exists, config/update guidance. `govkit/docs/action-command.md:20` — exists, command reference; currently describes eight slots and cheap-executor, stale against nine canonical slots. `govkit/docs/ratings-policy.md:594–613,785` — exists, historical profile/mixed-provider design discussion.
+- `tests/govkit/models.test.mjs` — exists, core validation, precedence, CLI/models, ceiling; `tests/govkit/provider.test.mjs:103–190` — exists, project/host sets, overrides, list, real CLI switching, unknown no-write, clearing; `tests/govkit/launch.test.mjs:146–196,716–782` — exists, worker/research ceiling and provider launch; `tests/govkit/plan.test.mjs:1941+`, `tests/govkit/cli-smoke.test.mjs:44+` — exists, plan exception enforcement. `tests/govkit-slow/hand-packets.test.mjs` and `tests/govkit-slow/loop-hand.test.mjs` — exist, model-set and escalation consumers; determine affected slow proofs from actual edits. `tests/govkit/code-limits.txt:36–37` — exists, code limits for both model files.
+- Open follow-ups from `bin/govkit follow-up list --status open`: researcher-profile replacement by worker/strong-worker (owner follow-up; directly overlaps worker-slot design); host-file path visibility (model-selection follow-up; adjacent to host CLI); older-kit rejection of new project keys (distribution follow-up; relevant if project schema changes). These are not automatically in scope. Recent `git log -12 -- govkit/bin/lib/models-core.mjs govkit/bin/lib/models.mjs` includes verification-hardening-and-research-citations, unified-planner-and-fast-execution, researcher-profile, single-change-artifact, normal-architect-ladder and codebase-and-test-refactor. History proves file touches, not whether each plan remains active; `git branch -a` showed change/research-completeness and this change among matching names, not a full active-plan audit.
+
+## External sources
+
+None needed for the requested repository map; no external practice comparison was made.
+
+## What this changes
+
+The matrix can feed existing canonical slot resolution, but its precedence against active sets and direct overrides, per-group/per-profile selection, unknown/missing entries, display, and formatting preservation require explicit decisions and tests. Provider/model/effort must stay coherent with fieldwise overrides and exact ceiling checks; changing only list output is insufficient. Host schema and CLI are separate from project schema; do not assume project support. Existing named-set behavior is already required. This is inference from the cited code and requirements, not approval for a schema or requirement change.
+
+## Not checked
+
+No tests run, live host configuration read or edited, external sources consulted, or full historical plan contents audited. Search covered `govkit/bin`, `capabilities`, `govkit/docs`, `tests`, local drafts, open follow-ups and recent Git history; tests identified by targeted text search plus known ceiling consumers, not an exhaustive behavioral coverage proof.
+
+## Supersedes
+
+None.
