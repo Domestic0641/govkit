@@ -258,7 +258,7 @@ A change is not sent back for another try a third time without the owner, and th
 (plan `loop-correctness-and-recovery`)
 
 ### Requirement: The delivery check shows what the tests cost (R9)
-The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.
+The delivery check reports the project's check time and each test file over its limit, warns during task execution when a touched test file exceeds its limit, and offers a follow-up at delivery review instead of blocking the pass.
 
 #### Scenario: Each file is timed
 - WHEN the project's check runs at a delivery and the project's test runner reports each file's time
@@ -268,28 +268,15 @@ The delivery check reports the project's check time and each test file over its 
 - WHEN the owner is asked to accept a change or is given the report of simple work
 - THEN the text shows the check's time and how many seconds the change added or saved against the default branch
 
-#### Scenario: A new test file over its limit
+#### Scenario: A new or changed test file over its limit
 - WHEN a test file the change added or changed is over its limit
-- THEN unless covered by a valid allowance it is a finding of the delivery review, settled by trimming it or by the owner allowing it
+- THEN a warning is shown during task execution when that file runs, and delivery review surfaces the warning and offers a follow-up rather than blocking the delivery pass
 
 #### Scenario: An old file over its limit
-- WHEN a file the change did not touch is over its limit
-- THEN the change is not held for it, and a follow-up is offered naming the file and its time
+- WHEN a test file the change did not add or change is over its limit
+- THEN it is reported in the delivery check without blocking the delivery pass
 
-#### Scenario: No times reported
-- WHEN the project's test runner gives no time per file, or the project sets no limit
-- THEN the check's whole time is reported against its expected time, as today
-
-#### Scenario: An allowance is still valid
-- WHEN the owner allows a named file a stated timing range for this change or explicitly across changes
-- THEN report measurements within that scope without a repeated finding, but require fresh settlement for an uncovered overrun, expiry or material regression; never excuse functional failure or a hang
-
-#### Scenario: Measurements are not comparable
-- WHEN comparing with the trusted default baseline or deciding an allowance under differing load
-- THEN show contention and uncertainty, use comparable evidence or disclose its absence without guessing a range or rerunning a failure to obtain a pass
-- THEN consolidate repeated whole-check warnings for the same cause with their measurements rather than offering duplicate work
-
-(plan `delivery-convergence`)
+(plan `upstream-limit-warnings`)
 
 ### Requirement: The testing standard binds at review (R10)
 The testing standard says which of its paragraphs bind, and a planned, new or changed test that breaks one is a finding of the review that reads it.

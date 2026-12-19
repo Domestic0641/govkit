@@ -299,11 +299,10 @@ export function verdictFlag(task, verdict) {
 export function flagFor(task, verdict, flags) { const flag = verdictFlag(task, verdict); if (flag) flags.push(flag); }
 
 // A draft delivery-review entry with the check written into its Proofs run and Mechanical check sections.
-// The Findings section gets one open line for each new or changed test file over its limit that no `accepted` line names.
+// A slow test file is shown in the Mechanical check and is no finding.
 export const fillDelivery = (raw, dc) => !dc ? raw : raw
   .replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.proofs}\n`)
-  .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`)
-  .replace(/(^## Findings\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => dc.openLines?.length ? `${head}${body.replace(/\n+$/, '')}\n${dc.openLines.join('\n')}\n` : all);
+  .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`);
 
 // Two input records are the same result's only when the version, the project, the policy digest and every proof agree.
 export const sameInputs = (was, now) => !!was && !!now && was.version === now.version && was.project === now.project

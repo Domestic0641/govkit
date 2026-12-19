@@ -29,7 +29,7 @@ import {planCostLine} from './usage.mjs';
 import {refuse} from './refusal.mjs';
 import {hv} from './target-core.mjs';
 import {droppedRefusal, followsOf, ITEM_YES, DONE_IN_PLACE} from './action-core.mjs';
-import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, itemsMoved, itemsDropped, inPlaceApproval, kitProofOf, planItems, scenarioRows, acceptedCompletionOf, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
+import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, itemsMoved, itemsDropped, inPlaceApproval, kitProofOf, limitCoverage, limitsOf, planItems, scenarioRows, acceptedCompletionOf, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
 import {checkIntakeCaller} from './place-state.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
@@ -46,6 +46,10 @@ const sha = commitOf;
 const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const planAt = (repo, ref, name) => resolveArtifactAt((r, path) => readAt(repo, r, path), ref, name);
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
+// The completion record's limit lines: covered changes on the owner's words given at the plan's approval, the rest on the words passed on the route.
+// What is left to put to the owner of the limit changes: the lines of `changesText` and, for each the approval names but does not cover, why.
+const limitsDue = cover => [changesText({...limitsOf(cover.uncovered), removed: cover.removed}), ...cover.uncovered.filter(x => x.reason !== 'not approved').map(x => `- not covered: ${x.name}: ${x.reason}${x.approvedTo === undefined ? '' : ` (approved to ${x.approvedTo})`}`)].join('\n');
+const limitRecord = (cover, words) => cover ? [...limitLines(limitsOf(cover.covered), cover.ownerWords), ...limitLines({...limitsOf(cover.uncovered), removed: cover.removed}, words)] : [];
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or take the route blocked.';
 
 function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, got, ledger, owner, entries = []}) {
@@ -110,7 +114,9 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
     ...(plan.delivery || !isChange || Boolean(recCheck) || hasStaleRun ? ['delivery'] : []),
   ];
   const preLimits = (() => { try { return changesBetween((ref, p) => readAt(repo, ref, p), baseTip, tip); } catch { return null; } })();
-  const textLimitRaiseRequested = Boolean(ctx.gateSnapshot?.records?.limitRaiseRequested || ctx.gateSnapshot?.records?.textLimitRaiseRequested || ctx.gateSnapshot?.textLimitRaiseRequested || (preLimits && limitsChanged(preLimits)));
+  // A raise the owner's approval of the plan names exactly (and the merge goes no higher than) is not a request for a second yes.
+  const preCover = preLimits && limitsChanged(preLimits) ? limitCoverage(repo, planText, ledger, preLimits) : null;
+  const textLimitRaiseRequested = Boolean(ctx.gateSnapshot?.records?.limitRaiseRequested || ctx.gateSnapshot?.records?.textLimitRaiseRequested || ctx.gateSnapshot?.textLimitRaiseRequested || preCover?.needsWords);
   const waiverRequested = Boolean(ctx.gateSnapshot?.records?.waiverRequested || ctx.gateSnapshot?.waiverRequested || ledger.some(e => hv(e, 'kind') === 'waiver' || /^waived:\s*(?!none\b)\S/im.test(e.raw ?? '')));
   const openFindings = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].filter(f => f.status === 'open');
   const staleProof = Boolean(ctx.gateSnapshot?.staleProof || isStaleRun || (recCheck && !checkCurrent));
@@ -162,7 +168,7 @@ function evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, g
     scenarios,
     ...(ctx.gateSnapshot ?? {}),
   }, gatesLoaded.config);
-  return {verdict, digest: gatesLoaded.digest, changedFiles, baseTip, preLimits, allLowUnprotected, gatesConfig: gatesLoaded.config};
+  return {verdict, digest: gatesLoaded.digest, changedFiles, baseTip, preLimits, preCover, allLowUnprotected, gatesConfig: gatesLoaded.config};
 }
 
 
@@ -266,7 +272,12 @@ export function completionBlocks(ctx, t) {
   // The kit text limits this change raises, adds or removes (the branch against the commit it was cut from): put to the owner with the acceptance.
   try {
     const cut = tip && base ? git(repo, ['merge-base', base, tip], {soft: true})?.trim() : null, lim = cut ? changesBetween((r, p) => readAt(repo, r, p), cut, tip) : null;
-    if (lim && limitsChanged(lim)) L.push('', '## Kit text limits', '', changesText(lim), '', 'Put these to the owner with the acceptance: the route accepted merges them only on the owner\'s words.');
+    if (lim && limitsChanged(lim)) {
+      const cover = limitCoverage(repo, text, entries, lim);
+      L.push('', '## Kit text limits', '', ...(cover.covered.length ? [`Covered by the owner's approval of the plan (their words: "${cover.ownerWords}"), so no second yes is asked for them:`, ...cover.covered.map(x => `- ${x.from === null ? 'added' : 'raised'}: ${x.name}, ${x.from === null ? `a new limit of ${x.to}` : `from ${x.from} to ${x.to}`} bytes (approved to ${x.approvedTo})`), ''] : []));
+      if (cover.needsWords) L.push(limitsDue(cover), '', 'Put these to the owner with the acceptance: the route accepted merges them only on the owner\'s words.');
+      else L.push('Nothing is left to put to the owner for the limits.');
+    }
   } catch (e) { L.push('', '## Kit text limits', '', `${LIST_PATH} cannot be read: ${firstLine(e)}`); }
   if (refuses.length) L.push('', 'The route accepted will refuse:', ...refuses.map(x => `- ${x}`));
   // The policy as it is where the merge will be built: the local default branch, before the merge (what accepted reads).
@@ -358,8 +369,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     if (got.stale.length) throw refuse('item-stale', 'owner-action', `${got.stale.join('; ')}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
     gateEval = preGate ?? evaluateCompletionGates(ctx, {t, planText, plan, simple, tip, defRef, got, ledger: simpleLedger, owner, entries});
     g7 = gateEval.verdict.byGate[7];
-    const preLimits = gateEval.preLimits;
-    const onlyLimit = preLimits && limitsChanged(preLimits) && !collapseWords(owner) && !report;
+    const onlyLimit = gateEval.preCover?.needsWords && !collapseWords(owner) && !report;
     if (!report && (g7.reasons.includes('stale-proof-veto') || g7.reasons.includes('head-drift-veto'))) {
       throw refuse('gate-failed', 'retry-safe', `Gate 7 blocked completion: ${g7.reasons.join(', ')}. Nothing was changed.`, 'Nothing was changed.');
     }
@@ -380,7 +390,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     return completionShown(deliverySpec({plan, rows: rowsForAsk, diffFiles: diffForAsk, evidence: evidenceForAsk, deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, branch, def, sizes: kitProofOf(repo, plan)?.sizes ?? null}));
   };
   // In the merge's scratch tree: the requirement changes of the plan's items, and the plan's ledger entries with Integrated.
-  let limits = null;   // the kit text limits the merge raises, adds or removes, found in the merged tree
+  let limits = null, limitCover = null;   // the kit text limits the merge raises, adds or removes, found in the merged tree, and what the plan's approval covers of them
   const change = ({dir, base}) => {
     // Staleness again, against the default tip actually merged (it may have moved since the check above).
     const stale = plan.items.flatMap(id => { const why = got.items[id] ? staleOf(repo, got.items[id], base) : []; return why.length ? [`the item ${id} is stale: ${why.join('; ')}`] : []; });
@@ -402,10 +412,11 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     const mergedList = path => { try { return readFileSync(join(dir, path), 'utf8'); } catch { return null; } };
     limits = changesBetween((r, p) => r === 'merged' ? mergedList(p) : readAt(repo, r, p), base, 'merged');
     const limitWords = collapseWords(owner);
-    if (limitsChanged(limits) && !limitWords && !report)
-      throw Object.assign(new Error(`the merge changes the kit's text limits (${LIST_PATH}) and no words of the owner for it were passed on the route.\n${changesText(limits)}\nPut it to the owner, then take the route again with --owner "<their words>".`), {govkitCode: 'limit-raised'});
+    limitCover = limitCoverage(repo, planText, simpleLedger, limits);
+    if (limitCover.needsWords && !limitWords && !report)
+      throw Object.assign(new Error(`the merge changes the kit's text limits (${LIST_PATH}) and no words of the owner for it were passed on the route.\n${limitsDue(limitCover)}\nPut it to the owner, then take the route again with --owner "<their words>".`), {govkitCode: 'limit-raised'});
     const body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, ...(lines.length ? lines.map(l => `- ${l}`) : ['- Requirements: no change']),
-      `- Items delivered: ${plan.items.join(', ')}`, ...(limitsChanged(limits) && limitWords ? limitLines(limits, limitWords).map(l => `- Kit text limit: ${l}`) : [])].join('\n');
+      `- Items delivered: ${plan.items.join(', ')}`, ...limitRecord(limitCover, limitWords).map(l => `- Kit text limit: ${l}`)].join('\n');
     const askText = simple ? '' : buildAskText();
     const approvedText = isChange
       ? [`artifact: ${found.path}`, `delivery: ${hashSections(planText).delivery}`, `items: ${plan.items.join(', ')}`].join('\n')
@@ -450,7 +461,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   }
   if (report) {
     const askText = isChange ? buildAskText() : '';
-    const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(limits && limitsChanged(limits) ? [`kit text limits: ${owner ? 'recorded with the owner\'s words' : 'the route will refuse limit-raised until the owner\'s words are passed with --owner'}:`, ...changesText(limits).split('\n').slice(1)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : []), ...(askText ? ['', askText] : [])];
+    const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(limits && limitsChanged(limits) ? [...(limitCover?.covered.length ? [`kit text limits covered by the owner's approval of the plan (recorded with their words "${limitCover.ownerWords}"):`, ...limitLines(limitsOf(limitCover.covered), limitCover.ownerWords).map(l => `- ${l}`)] : []), ...(limitCover?.needsWords ? [`kit text limits: ${owner ? 'recorded with the owner\'s words' : 'the route will refuse limit-raised until the owner\'s words are passed with --owner'}:`, ...limitsDue(limitCover).split('\n').slice(1)] : [])] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : []), ...(askText ? ['', askText] : [])];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
     return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan, baselineOfItems(repo, got.items))), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
@@ -460,7 +471,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   const said = autoReport ? simpleReport(simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: simple ? yesOf(simpleLedger) : 'auto-merge (Gate 7)'}) : null;
   if (said) {
     said.tests = (() => { try { return testsLines(repo, t, tip); } catch { return []; } })();
-    said.limits = limits && limitsChanged(limits) ? limitLines(limits, collapseWords(owner)).map(l => `- ${l}`) : [];
+    said.limits = limits && limitsChanged(limits) ? limitRecord(limitCover ?? limitCoverage(repo, planText, simpleLedger, limits), collapseWords(owner)).map(l => `- ${l}`) : [];
     said.gate = g7 ? `Gate 7: ${g7.mode} (${gateEval.digest.slice(0, 19)})` : null;
     said.diff = gateEval?.changedFiles?.length ? diffLines(repo, gateEval.baseTip, tip, gateEval.changedFiles) : [];
   }

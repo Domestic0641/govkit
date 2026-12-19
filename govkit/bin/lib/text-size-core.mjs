@@ -31,6 +31,9 @@ export function compare(sizes, limits) {
   return r;
 }
 export const isClean = r => !r.over.length && !r.under.length && !r.missing.length && !r.stale.length;
+// Within the limits: nothing over, with no line, or with no entry. An entry under its limit is only a warning (`hasShrinkWarnings`).
+export const isWithinLimits = r => !r.over.length && !r.missing.length && !r.stale.length;
+export const hasShrinkWarnings = r => r.under.length > 0;
 
 // The list made smaller: each limit above its size is set to the size, each line with no entry is removed. A limit is never raised and no line is
 // added. `left` holds the entries left for the owner's yes (over their limit, or with no line).
@@ -62,9 +65,9 @@ export function describe(r) {
   const L = [];
   for (const x of r.over) L.push(`over its limit: ${x.name}: ${x.size} bytes, limit ${x.limit} (a raise needs the owner's yes)`);
   for (const x of r.missing) L.push(`no line in the list: ${x.name}: ${x.size} bytes (a new limit needs the owner's yes; its line is "${x.name} ${x.size}")`);
-  for (const x of r.under) L.push(`under its limit: ${x.name}: ${x.size} bytes, limit ${x.limit}`);
+  for (const x of r.under) L.push(`under its limit: ${x.name}: ${x.size} bytes, limit ${x.limit} (warning, not blocking)`);
   for (const x of r.stale) L.push(`a line with no entry: ${x.name}, limit ${x.limit}`);
-  if (r.under.length || r.stale.length) L.push(`Run \`${FIX}\` to lower each limit to its size and remove each line with no entry.`);
+  if (r.under.length || r.stale.length) L.push(`Run \`${FIX}\` to lower each limit to its size and remove each line with no entry (a line with no entry blocks the check; an entry under its limit only warns).`);
   return L.join('\n');
 }
 
@@ -75,7 +78,7 @@ export const changesBetween = (readAt, fromRef, toRef) => { const out = {raised:
 export const changeLines = (c, words) => [...c.raised.map(x => `raised ${x.name} from ${x.from} to ${x.to} bytes`), ...c.added.map(x => `added ${x.name} at ${x.size} bytes`), ...c.removed.map(x => `removed ${x.name}, which was ${x.limit} bytes`)].map(l => `${l}, on the owner's words: "${words}"`);
 
 // Is a repository path kit text: a `.md` file under one of the kit's text folders in `govkit/` (the folders `measure` reads)?
-const clean = p => String(p ?? '').trim().replace(/^`+|`+$/g, '').replace(/^\.\//, '');
+export const clean = p => String(p ?? '').trim().replace(/^`+|`+$/g, '').replace(/^\.\//, '');
 export const isKitText = path => new RegExp(`^govkit/(?:${FOLDERS.join('|')})/.+\\.md$`).test(clean(path));
 // Is it a folder that holds such files: `govkit/`, a text folder of the kit, or a folder inside one (a path ending in "/")?
 export function isKitTextFolder(path) {
@@ -98,7 +101,7 @@ function squash(text) {
   return {text: chars.join(''), at};
 }
 // The span of `sentence` (or of `first words … last words`) in `text`: {start, end} in the original, or null.
-function findSpan(text, sentence) {
+export function findSpan(text, sentence) {
   const hay = squash(text), parts = String(sentence).split('…').map(x => squash(x).text);
   if (!parts[0] || !parts.at(-1)) return null;
   const from = hay.text.indexOf(parts[0]);

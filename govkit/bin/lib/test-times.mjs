@@ -168,3 +168,10 @@ export function groupWarnings(runs) {
 export const warningLine = g => `${g.cause} took ${g.measurements.map(m => `${m.seconds} s`).join(' and ')}${g.expected === null || g.expected === undefined ? '' : ` (expected ${g.expected} s)`}`;
 // The follow-up an old file over its limit gives.
 export const oldSummary = (o, limit) => `The test file ${o.file} took ${o.seconds} s in the run, over its ${limit} s limit: trim it or let the owner allow it`;
+// The follow-up any file over its limit gives, new, changed or old: its summary and the why and seen texts, worded by whether the change touched it.
+export function slowFollowUp(o, plan, limit) {
+  const touched = o.mark !== 'old', did = o.mark === 'new' ? 'added it' : 'changed it';
+  return {summary: oldSummary(o, limit),
+    why: `a test file over its time limit slows every check; it is offered once, and the change that found it was not held for it${touched ? ' (it warns, and the owner may trim it or let it stand)' : ''}`,
+    seen: `the delivery check of plan ${plan}: ${o.file} took ${o.seconds} s in the run, over its ${limit} s limit, and the change ${touched ? did : 'did not touch it'}`};
+}

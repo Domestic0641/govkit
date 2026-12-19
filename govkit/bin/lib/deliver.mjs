@@ -11,7 +11,7 @@ import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, r
 import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, listAt} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateTaskExecution} from './gates-core.mjs';
@@ -49,7 +49,8 @@ export const reviewBase = (repo, t) => {
 import {withCheckLock} from './check-lock.mjs';
 import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup, processRef, pidOfRef, refOwner} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
-import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf} from './test-times.mjs';
+import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, slowFollowUp, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, levelOf} from './test-times.mjs';
+import {countLines} from './limit-warnings-core.mjs';
 import {FRESH_OVER_LINES, tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, TIME_LINE, keysOf, proofsByTask, flagsOf, verdictsOfMech, recordedCheck, passOfEntries, termsOf, currentDeliveryReview, deliveryCorrections, parseDeclaration, repairTasksFromPlan, draftEvidenceEntries, draftOutcomes, repairEvidence, repairNamedTasks, repairFindingsByTask, clearedFindingsFromFresh, repairEntryGenuine, usableSnapshot, changedPaths, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, flagFor, fillDelivery, sameInputs, projectCoverage, correctedTasks, freshDecision, whoReviews, TERMINAL_STATES, scopeOf, sameScope, stateOfVerdicts, currentResult as currentResultCore, checkWakeDelay, matchesList, IN_PLACE_MAX, pendingSelection, chooseProof, sameReviewBaseArtifact, isCommandFreeVerify, completedProofState} from './deliver-core.mjs';
 export {FRESH_OVER_LINES, KNOWN_VERDICTS, recordedCheck, passOfEntries, currentDeliveryReview, deliveryCorrections, dispositionLine, parseDeclaration, draftOutcomes, usableSnapshot, changedPaths, proofCoveredByCheck, chooseProof, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, fillDelivery, projectCoverage, correctedTasks, freshDecision, whoReviews, stateOfVerdicts, checkWakeDelay, matchesList, IN_PLACE_MAX, isCommandFreeVerify, completedProofState, repairFindingsByTask, clearedFindingsFromFresh} from './deliver-core.mjs';
 
@@ -106,9 +107,14 @@ export function worktreeProof(repo, {name = null, proof, verify = null, assignme
   if (!specs.length && mode === 'structural') return {ok: true, verdict: 'structural', boundedOutput: '', command: null, inputs};
   if (!specs.length) return {ok: false, verdict: 'failed', boundedOutput: 'the task pins no proof command, so its work cannot be verified', command: null, inputs};
   const bound = s => { const t = String(s ?? '').replace(/\s+$/, ''); return t.length > max ? `${t.slice(0, max)}\n… (cut after ${max} characters)` : t; };
-  let ok = true, verdict = 'passed', command = null; const kept = [];
-  for (const spec of specs) {
-    const r = run('sh', ['-c', spec.command], repo, limit, ceilingOf(limit), null, clock, spec.exit ?? null);
+  let ok = true, verdict = 'passed', command = null, times = null; const kept = [];
+  // The reporter writes each file's time here; it is read back after the runs and never attributed from the whole run's time.
+  const tdir = mkdtempSync(join(tmpdir(), 'govkit-proof-times-')), files = {};
+  try {
+  for (const [i, spec] of specs.entries()) {
+    const tfile = join(tdir, `times-${i}.json`);
+    const r = run('sh', ['-c', withTimesReporter(spec.command)], repo, limit, ceilingOf(limit), {GOVKIT_TEST_TIMES: tfile}, clock, spec.exit ?? null);
+    try { Object.assign(files, readTimes(readFileSync(tfile, 'utf8'), repo)?.files ?? {}); } catch { /* no times written */ }
     const matches = spec.expected === null || expectedMatches(r.text, spec.expected);
     const exitOk = spec.exit === null || spec.exit === undefined ? r.code === 0 : r.code === spec.exit;
     const v = r.timedOut ? 'timed out' : !exitOk || !matches ? 'failed' : 'passed';
@@ -119,7 +125,17 @@ export function worktreeProof(repo, {name = null, proof, verify = null, assignme
     kept.push(v === 'passed' ? r.tail
       : [`\`${spec.command}\` ${r.timedOut ? `hang: stopped at ${ceilingOf(limit)} s` : `exit ${r.code}`}`, failure].filter(Boolean).join('\n'));
   }
-  return {ok, verdict, boundedOutput: bound(kept.join('\n\n')), command, inputs};
+  if (Object.keys(files).length) times = {total: null, files};
+  } finally { rmSync(tdir, {recursive: true, force: true}); }
+  return {ok, verdict, boundedOutput: bound(kept.join('\n\n')), command, inputs, times};
+}
+// A simple `node --test ...` command (no shell syntax, no reporter of its own) gets the TAP reporter on stdout and the times reporter beside it.
+const TIMES_REPORTER = fileURLToPath(new URL('../../examples/test-times.mjs', import.meta.url));
+const quote = x => `'${String(x).replace(/'/g, `'\\''`)}'`;
+export function withTimesReporter(command) {
+  const c = String(command ?? '');
+  if (!/^node --test(?:\s|$)/.test(c) || /--test-reporter|&&|\|\||[;|`<>]|\$\(|[\r\n]/.test(c)) return c;
+  return c.replace(/^node --test/, `node --test --test-reporter=tap --test-reporter-destination=stdout --test-reporter=${quote(TIMES_REPORTER)} --test-reporter-destination=stdout`);
 }
 
 const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
@@ -455,7 +471,7 @@ export function refreshStaleProofs(repo, name, {plan = null, tree = 'HEAD', extr
     const r = runProof(repo, {name, proof: proofLine, assignment: a, verify, limit, clock, env});
     if (r && r.ok === true) {
       const pid = r.inputs?.id ?? currentProof?.id ?? null;
-      results.push({task: task.n, status: 'refreshed', verdict: r.verdict, command: r.command, output: r.boundedOutput, proofId: pid, ok: true});
+      results.push({task: task.n, status: 'refreshed', verdict: r.verdict, command: r.command, output: r.boundedOutput, proofId: pid, ok: true, times: r.times ?? null});
       if (pid) refreshedProofs[task.n] = pid;
       continue;
     }
@@ -691,7 +707,11 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
       let r, ok, got = null;
       try {
-        r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock));
+        // The check is gitless in its snapshot: every govkit/bin .mjs file's line count at the base go in a file it can read.
+        const bfile = join(tdir, 'code-baseline.json'), before = {};
+        for (const f of listAt(repo, base, 'govkit/bin').filter(f => /\.mjs$/.test(f))) { const t = readAt(repo, base, f); if (t !== null && t !== undefined) before[f] = countLines(t); }
+        writeFileSync(bfile, JSON.stringify(before));
+        r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile, GOVKIT_CODE_BASELINE: bfile}, clock));
         // The reporter names files where the check actually ran: inside this run's snapshot, never the source worktree.
         try { got = readTimes(readFileSync(tfile, 'utf8'), snap ?? repo); } catch { /* no times file */ }
       } finally { rmSync(tdir, {recursive: true, force: true}); }
@@ -717,17 +737,14 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const proofs = proofNodes.map(n => n.text), proofResults = proofNodes.flatMap(n => n.results);
     // The test times (govkit/bin/lib/test-times.mjs): from the level up, each file over the limit; the lines sit under the project check line, so that a reused check carries them.
     const tcfg = cfg?.times, level = levelOf(tcfg?.level), fileLimit = tcfg?.fileLimit ?? null, figure = c && tcfg ? figureOf(level, {target: c.timeout, startLimit: tcfg.startLimit}) : null;
-    let over = [], openLines = [];
+    let over = []; const openLines = [];
     if (state === 'passed' && times && fileLimit !== null) {
       const hasFiles = Object.keys(times.files).length > 0;
       // Each file over the limit is known only when the runner gave times; the whole time against the figure is known either way.
       over = hasFiles && fileLimit !== null && perFileApplies(level) ? filesOver(times.files, fileLimit, changeKinds(repo, base, head)) : [];
       const lines = checkLines({total: times.total, figure, level, tests: hasFiles ? sumTests(times.files) : null, over, limit: fileLimit, perFile: hasFiles && fileLimit !== null && perFileApplies(level)});
       proj += lines.map(l => `\n    ${l}`).join('');
-      if (over.length) {
-        let ledger = ''; try { ledger = readAt(repo, 'HEAD', planLedger(name)) ?? ''; } catch { /* none */ }
-        openLines = unsettled(over, findingsOf(ledger), {name, today}).map(o => slowLine(o, fileLimit));
-      }
+      // A slow test file warns in the lines above and is offered as a follow-up; it holds nothing back.
     }
     const verdicts = {project: state, tasks: Object.fromEntries(proofResults.map(x => [x.task, x.verdict]))};
     const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
@@ -781,14 +798,14 @@ function offerRanLong(ctx, plan, ran) {
   }
 }
 
-// One offered follow-up for each old test file over its limit, and one for a recommended move up a level, unless an offered or open one already names it
+// One offered follow-up for each test file over its limit (new, changed or old), and one for a recommended move up a level, unless an offered or open one already names it
 // (nor one this plan raised). A failure is said in a line.
 function offerSlow(ctx, plan, dc) {
   if (dc.state !== 'passed' || !dc.times) return;
   const todo = [];
   const have = followUpsOf(ctx.repo);
-  for (const o of dc.over.filter(x => x.mark === 'old')) if (!fileOffered(have, o.file) && !have.some(f => f.seenIn === plan && f.summary.includes(o.file)))
-    todo.push({summary: oldSummary(o, dc.fileLimit), why: 'a test file over its time limit slows every check; it is offered once, and the change that found it was not held for it', seen: `the delivery check of plan ${plan}: ${o.file} took ${o.seconds} s in the run, over its ${dc.fileLimit} s limit, and the change did not touch it`});
+  for (const o of dc.over) if (!fileOffered(have, o.file) && !have.some(f => f.seenIn === plan && f.summary.includes(o.file)))
+    todo.push(slowFollowUp(o, plan, dc.fileLimit));
   const earlier = timesHistory(ctx.repo, plan).map(h => h.times.total).filter(x => typeof x === 'number');
   if (dc.figure !== null && recommendMove({level: dc.level, total: dc.times.total, earlier, figure: dc.figure}) && !moveOffered(have, dc.level))
     todo.push({summary: `${moveSummary(dc.level)}: ${dc.times.total} s against ${dc.figure} s, after ${earlier[0]} s and ${earlier[1]} s`, why: moveLine({level: dc.level, total: dc.times.total, earlier, figure: dc.figure}), seen: `the delivery check of plan ${plan}, and the two recorded changes before it`});

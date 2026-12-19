@@ -10,7 +10,7 @@ import {unsettled} from '../../govkit/bin/lib/test-times.mjs';
 import {deliverCheck, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up-state.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, fill, submitDraft, read, seed, PLAN, approveIntent, built, route} from '../govkit/fixtures.mjs';
+import {git, inRepo, ctx, fill, read, seed, PLAN, approveIntent, built, route} from '../govkit/fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from '../govkit/flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
@@ -35,16 +35,16 @@ function declare(wt, files, {limit = 60, level = 'growing', total = 12} = {}) {
 const check = (wt, o = {}) => deliverCheck(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, ...o});
 const draftOf = wt => join(draftsIn(wt), 'plan-ledger.delivery-review.md');
 const review = wt => { start(ctx(wt), {action: 'delivery-review', name: 'p1'}); fill(draftOf(wt), {extra: {summary: 'REVIEW-MARK'}}); };
-const slow = 'the test file `search.txt` is new and took 90 s in the run, over its 60 s limit';
 
-test('the lines sit under the project check line; a new file over the limit is a finding line in the draft', () => inRepo(repo => {
+test('the lines sit under the project check line; a new file over the limit is shown but is no finding line in the draft', () => inRepo(repo => {
   const wt = delivered(repo); declare(wt, {'search.txt': [90, 4], 'tests/a.test.mjs': [5, 3]});
   const dc = check(wt);
   assert.match(dc.mech, /- Project check: `sh -c [^\n]*` passed · [\d.]+ s\n {4}Time: [\d.]+ s in the run, against 20 s at growing; 7 tests\n {4}Test files over 60 s: search\.txt 90 s in the run \(new\)/);
-  assert.equal(dc.openLines.length, 1); assert.ok(dc.openLines[0].includes(slow));
+  assert.deepEqual(dc.openLines, [], 'a slow new file blocks nothing');
   assert.equal(git(wt, 'status', '--porcelain').trim(), '', 'the worktree is left clean');
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  assert.ok(read(draftOf(wt)).includes(`- [open] ${slow}`));
+  assert.ok(!read(draftOf(wt)).includes('the test file `search.txt`'));
+  assert.match(read(draftOf(wt)), /Test files over 60 s: search\.txt 90 s in the run \(new\)/);
 }));
 
 test('a file already accepted in the ledger is not raised again', () => inRepo(repo => {
@@ -76,17 +76,40 @@ test('no limit set: the project check line is as before; at Start there is no pe
   assert.match(mech, /Time: [\d.]+ s in the run, against 60 s at start/); assert.doesNotMatch(mech, /Test files over/);
 }));
 
-test('the route passed is refused while a new file is over and unsettled; findings writes the line; the times file is committed with the route', () => inRepo(repo => {
+test('the route passed is taken with a new file over the limit and unsettled; one follow-up is offered, once; the times file is committed', () => inRepo(repo => {
   const wt = delivered(repo); declare(wt, {'search.txt': [90, 4]});
   review(wt);
-  refused('slow-file', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}), 'retry-safe');
-  // the entry lacks the line (the fill dropped it): the route findings writes it and is taken
-  route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'findings', owner: 'test: the planner reviews it'});
+  const mine = () => followUpsOf(repo).filter(f => f.summary.includes('search.txt'));
+  assert.equal(mine().length, 1);
+  assert.match(mine()[0].summary, /took 90 s in the run, over its 60 s limit/);
+  route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'});
   const ledger = git(wt, 'show', 'HEAD:plans/p1/ledger.md');
-  assert.ok(ledger.includes(`- [open] ${slow}`));
+  assert.ok(!ledger.includes('- [open] the test file `search.txt`'));
   const times = JSON.parse(git(wt, 'show', 'HEAD:plans/p1/test-times.json'));
   assert.deepEqual(Object.keys(times.files), ['search.txt']); assert.equal(times.files['search.txt'].seconds, 90); assert.equal(typeof times.total, 'number');
   assert.match(git(wt, 'show', '--stat', '--format=', 'HEAD'), /test-times\.json/);
+  start(ctx(wt), {action: 'delivery-review', name: 'p1', fresh: true});
+  assert.equal(mine().length, 1, 'not offered twice');
+}));
+
+test('a changed file over the limit is offered the same way, and passed is taken', () => inRepo(repo => {
+  const wt = delivered(repo);
+  writeFileSync(join(wt, 'README.md'), `${read(join(wt, 'README.md'))}\nmore\n`); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'change a file');
+  declare(wt, {'README.md': [90, 4]});
+  review(wt);
+  assert.equal(followUpsOf(repo).filter(f => f.summary.includes('README.md')).length, 1);
+  route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'});
+  assert.ok(!git(wt, 'show', 'HEAD:plans/p1/ledger.md').includes('- [open] the test file `README.md`'));
+}));
+
+test('a failed project check still fails with a slow file in it, and the route passed is refused', () => inRepo(repo => {
+  const wt = delivered(repo); declare(wt, {'search.txt': [90, 4]});
+  const top = git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim().replace(/\/\.git\/?$/, '');
+  writeFileSync(join(top, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat times.json > \\"$GOVKIT_TEST_TIMES\\"; exit 1"]\n  timeout: 20\n  file_limit: 60\n  level: growing\n');
+  git(top, 'add', '-A'); git(top, 'commit', '-q', '-m', 'a failing check');
+  assert.equal(check(wt).state, 'failed');
+  review(wt);
+  assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}));
 }));
 
 test('the route passed is taken once the file is under the limit; the times file holds empty files when the runner gave none', () => inRepo(repo => {
@@ -96,19 +119,7 @@ test('the route passed is taken once the file is under the limit; the times file
   assert.equal(JSON.parse(git(wt, 'show', 'HEAD:plans/p1/test-times.json')).files['search.txt'].seconds, 30);
 }));
 
-// A draft whose Findings hold `line` (the fill leaves "Filled in.").
-const withFinding = (wt, line) => { const f = draftOf(wt); writeFileSync(f, read(f).replace(/(## Findings\n)[^\n]*/, `$1${line}`)); submitDraft(f); };
 const owner = 'test: the planner reviews it';
-
-test('the route passed is refused with a line corrected while the file is still over, and taken with a line accepted', () => inRepo(repo => {
-  const wt = delivered(repo); declare(wt, {'search.txt': [90, 4]});
-  review(wt);
-  withFinding(wt, `- [corrected] ${slow} · why: trimmed`);
-  refused('slow-file', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner}), 'retry-safe');
-  withFinding(wt, `- [accepted] ${slow} · allowed: 85-95 s · scope: p1 · until: 2026-12-31 · why: the owner allows it · owner: "allow search.txt at 85-95 s for p1 through 2026-12-31"`);
-  const out = route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner}).output;
-  assert.ok(out.length > 0);
-}));
 
 test('three runs over the figure in a row offer one follow-up to move up a level, and a second run none', () => inRepo(repo => {
   const wt = delivered(repo);
@@ -130,17 +141,17 @@ function execMain(repo, n) {
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', `times ${n}`);
 }
 
-// Simple work (all three ratings low): no acceptance to allow a slow file, so `passed` is refused even with an `accepted` line.
+// Simple work (all three ratings low): a slow new file warns and is offered, and `passed` is taken.
 const PROOF = '`test -f search.txt` shows the file';
 const RATED = (risk = 'middle') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: low: one clear way\nReach: low: one file`)
   .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
-test('on simple work the route passed is refused while a new file is over, even with a line accepted', () => inRepo(repo => {
+test('on simple work the route passed is taken while a new file is over, and one follow-up is offered', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo, {plan: RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '')});
   execute(wt); declare(wt, {'search.txt': [90, 4]});
   review(wt);
-  withFinding(wt, `- [accepted] ${slow} · why: the owner allows it`);
-  assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner}), /Simple work has no acceptance/);
+  assert.equal(followUpsOf(repo).filter(f => f.summary.includes('search.txt')).length, 1);
+  assert.ok(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner}).output.length > 0);
 }));
 
 // ---- the times through the delivery route and a reused check (plan delivery-check-coordination, task 10): the reporter names

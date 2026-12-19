@@ -20,7 +20,7 @@ Every sentence of kit text is placed by seven principles: a command does or chec
 (plan `kit-text-principles`)
 
 ### Requirement: Kit text cannot grow without the owner's yes (R2)
-Each file of kit text, and the text each action shows at each stage, has a size limit that the project's check enforces, that falls when the text shrinks, and that rises only on the owner's yes.
+Each file of kit text, and the text each action shows at each stage, has a size limit that the project's check enforces against unapproved growth, warns on when text shrinks and can be lowered, and raises only on the owner's yes (recorded at plan approval or acceptance).
 
 #### Scenario: Text over its limit
 - WHEN a change makes a file of kit text, or what an action shows at a stage, larger than its limit
@@ -28,17 +28,17 @@ Each file of kit text, and the text each action shows at each stage, has a size 
 
 #### Scenario: Text gets smaller
 - WHEN a change makes a file of kit text smaller
-- THEN its limit is lowered to the new size in the same change
+- THEN the project's check warns that its limit can be lowered to the new size instead of failing the check
 
 #### Scenario: A limit is raised
 - WHEN a change raises a limit
-- THEN the owner is asked about it by name, with the old and the new size, and it is merged only on their yes
+- THEN the owner is asked about it by name, with the old and the new size, and it is merged only on their yes (whether given at plan approval for planned growth or at acceptance for unplanned growth)
 
 #### Scenario: A new file of kit text
 - WHEN a change adds a card, rule, record template or standard
 - THEN it has a limit, given with the owner's yes
 
-(plan `kit-text-principles`)
+(plan `upstream-limit-warnings`)
 
 ### Requirement: A change to kit text proves each sentence's place (R3)
 A plan whose tasks change kit text shows, for each sentence added or changed, its place by the principles and why no command or record can hold it, and the kit gives the size of each file before and after.

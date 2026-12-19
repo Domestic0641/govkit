@@ -32,18 +32,19 @@ import {fileStore, stopLoopHost, cleanupPriorLoopTerminal, loopHostState, loopLo
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, pendingTaskList, draftEvidence, recordedCheck, projectCoverage, reviewReadiness, refreshStaleProofs} from './deliver.mjs';
-import {projectInputs} from './verification-inputs.mjs';
+import {projectInputs, trustRef} from './verification-inputs.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
-import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
+import {timesText, timesPath} from './test-times.mjs';
 import {readConfig, ConfigError} from './config.mjs';
+import {collectPostProofWarnings} from './limit-warnings.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateGates, workspaceDecision, isAllLowUnprotected} from './gates-core.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems, effectiveItemRecords} from './record-cmd.mjs';
 import {heldLine, branchRatchetFloor, appendPhaseOneSeedEntries} from './level.mjs';
-import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
+import {takeUpLinks, wantedLinks, freshPlanDecision, checkDiverged, configOf, trailersWhere, trailersOf, reviewedPlan, writtenPlan, planFormatOf, itemsMoved, itemsDropped, checkReviewedPlan, nextOf, holdOf, onlyItemYes, planUnapproved, recheckDue, standingPlan, refOf, writtenFirst, approvalsAt, noPlanApproval, unchangedReasons, holdsOfDraft, kitProofOf, limitCoverage, fillApproval, inPlaceApproval, intentSpec, hasApproval, approvedMeaning, reviewedSinceWritten, correctable, approvalCommit, approvedPlan, artifactAt, planAtRef, planItems, defaultName} from './plan-state.mjs';
 import {confirmRows} from './complete-core.mjs';
 import {hashSections} from './section-hash.mjs';
 import {isChangeFormat, assembleChange, draftFileFor, artifactPathFor, isPlanDraftFile, meaningKeyFor, ratingsKeyFor, legacyWholeKeyFor} from './change-artifact.mjs';
@@ -1214,7 +1215,7 @@ function routeRun(ctx, opts) {
       }
       const baseTip = defaultOrHead(repo);
       const preLimits = (() => { try { return changesBetween((ref, p) => readAt(repo, ref, p), baseTip, tip); } catch { return null; } })();
-      if (preLimits && limitsChanged(preLimits)) return true;
+      if (preLimits && limitsChanged(preLimits) && limitCoverage(repo, text, ledgerEntries, preLimits).needsWords) return true;
     } catch { return true; }
     return false;
   })();
@@ -1222,7 +1223,7 @@ function routeRun(ctx, opts) {
     try {
       const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`) ?? commitOf(repo, 'HEAD');
       const pre = changesBetween((ref, p) => readAt(repo, ref, p), defaultOrHead(repo), tip);
-      return Boolean(pre && limitsChanged(pre));
+      return Boolean(pre && limitsChanged(pre) && limitCoverage(repo, planNow(), (() => { try { return parseLedger(readLedger(repo, t.name)).entries; } catch { return []; } })(), pre).needsWords);
     } catch { return false; }
   })();
   const simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple' && (!hasGate7Veto || onlyLimitSimple);
@@ -1386,25 +1387,9 @@ function routeRun(ctx, opts) {
     // The owner let the planner review in context what needed a fresh reviewer: their words go on the reviewer line.
     if (by) for (const x of entries.filter(x => x.d.entry === 'delivery-review')) x.raw = setHeader(x.raw, 'reviewer', `${hv(parseLedger(x.raw).entries[0], 'reviewer')} · the owner said: ${by}`);
   }
-  // A new or changed test file over its limit (the stored check lists it) is settled before the delivery review passes: `accepted`, by the owner's yes, on a line naming it. Simple work has no acceptance, so it passes with none over.
-  // A review whose entry dropped the line still has a route: `findings` writes the line into the entry.
-  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc: started.deliverCheck}) && started.deliverCheck.over?.length) {
-    const dc = started.deliverCheck, mineEntries = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'delivery-review');
-    const lines = [...findingsOf(readLedger(repo, t.name)), ...mineEntries.flatMap(x => findingsOf(x.raw, x.d.file))], slow = dc.over.filter(o => o.mark !== 'old');
-    if (name === 'passed') {
-      const left = folHere?.path === 'simple' ? slow : unsettled(dc.over, lines, {name: t.name, today: today()});
-      if (left.length) throw refuse('slow-file', 'retry-safe', `the check lists ${left.length === 1 ? 'a test file' : 'test files'} this change added or changed over the ${dc.fileLimit} s limit: ${left.map(o => `${o.file} (${o.seconds} s in the run)`).join(', ')}. ${folHere?.path === 'simple'
-        ? 'Simple work has no acceptance to allow it: trim the file, or raise the work off the simple path (govkit level) so that the owner is asked.'
-        : `Settle each as a finding: trim the file and take the route findings, or let it stand and have the owner allow it (govkit finding settle ${t.name} <id> accepted --touches delivery --why "<their words>").`}`);
-    } else for (const x of mineEntries) {
-      const missing = slow.filter(o => !findingsOf(x.raw).some(f => namesFile(f.text, o.file)));
-      if (!missing.length) continue;
-      x.raw = x.raw.replace(/(^## Findings\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => `${head}${body.replace(/\n+$/, '')}\n${missing.map(o => slowLine(o, dc.fileLimit)).join('\n')}\n`);
-      x.body = parseLedger(x.raw).entries[0].body;
-    }
-  }
   // A named repair is cleared only by genuine current-round evidence, at the delivered route as at the passing verdict: the same rule reads the
   // draft about to be committed and the ledger as it stands. A partial submission, a pre-round base or an incomplete outcome leaves it outstanding.
+  let postWarnings = [];
   if (action === 'execute' && name === 'delivered' && stage === 'open') {
     const extra = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'evidence').flatMap(x => { try { return parseLedger(x.raw).entries; } catch { return []; } });
     const left = outstandingRepairs(repo, t.name, {text: readLedger(repo, t.name), extra, plan: planNow(), tree: worktreeTree(repo)});
@@ -1415,6 +1400,12 @@ function routeRun(ctx, opts) {
       const earlierExtra = extra.filter(e => !hereTasks.has(Number(hv(e, 'task'))));
       const refreshed = refreshStaleProofs(repo, t.name, {plan: planNow(), tree: worktreeTree(repo), extra: earlierExtra, env});
       if (!refreshed.ok) throw refuse('evidence-stale', 'retry-safe', `${refreshed.finding}; nothing was committed.`);
+      // Non-blocking limit warnings for the in-context edits, from the proofs this route ran (none is run again for them) and the files the tree changes.
+      try {
+        const files = Object.assign({}, ...refreshed.results.map(x => x.times?.files ?? {}));
+        const changed = git(repo, ['status', '--porcelain', '-uall']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3).replace(/^"|"$/g, ''));
+        postWarnings = collectPostProofWarnings(repo, {changed, baseline: 'HEAD', proof: Object.keys(files).length ? {times: {total: null, files}} : null, config: readConfig(repo, trustRef(repo))});
+      } catch { postWarnings = []; }
     }
   }
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
@@ -1695,6 +1686,7 @@ function routeRun(ctx, opts) {
     }
   }
   if (!lines.length) lines.push('commit: none');
+  lines.push(...postWarnings);
   // The delivery review has passed: the check's timed wake-up is removed with it, so no timer lingers for a review that is done.
   if (action === 'delivery-review' && name === 'passed') {
     const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env});

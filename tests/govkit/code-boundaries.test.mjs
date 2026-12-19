@@ -1,9 +1,12 @@
 // Structural-contract checks: zero-I/O pure cores (direct and transitive) and no cross-test imports.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {readFileSync, readdirSync, statSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, basename, dirname, resolve, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {parseCodeLimits, countLines, checkCodeLines} from '../../govkit/bin/lib/limit-warnings-core.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const LIB = join(ROOT, 'govkit', 'bin', 'lib');
@@ -119,34 +122,49 @@ test('library acyclicity: govkit/bin/lib modules form an acyclic import graph', 
 
 const BIN = join(ROOT, 'govkit', 'bin');
 const LIMITS = join(TESTS, 'govkit', 'code-limits.txt');
-const DEFAULT_CAP = 400;
-const lineCount = file => {
-  let n = 0;
-  for (const ch of readFileSync(file, 'utf8')) if (ch === '\n') n++;
-  return n;
-};
+
+// Baseline line counts: GOVKIT_CODE_BASELINE (a JSON file of {path: lines}) when set, else git merge-base/HEAD; null when neither is available.
+function baselineCounts(files) {
+  const env = process.env.GOVKIT_CODE_BASELINE;
+  try {
+    if (env) return new Map(Object.entries(JSON.parse(readFileSync(env, 'utf8'))));
+    if (!statSync(join(ROOT, '.git'), {throwIfNoEntry: false})) return null;
+    const git = (...args) => execFileSync('git', args, {cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26});
+    let base = 'HEAD';
+    try { base = git('merge-base', 'HEAD', 'main').trim() || 'HEAD'; } catch { /* no main: compare with HEAD */ }
+    const out = new Map();
+    for (const file of git('ls-tree', '-r', '--name-only', base, '--', 'govkit/bin').split('\n')) {
+      if (file.endsWith('.mjs')) out.set(file, countLines(git('show', `${base}:${file}`)));
+    }
+    return out;
+  } catch { return null; }
+}
 
 test('govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files', t => {
-  const limits = new Map();
-  for (const [i, line] of readFileSync(LIMITS, 'utf8').split('\n').entries()) {
-    if (!line) continue;
-    const m = /^(govkit\/bin\/\S+\.mjs) (\d+)$/.exec(line);
-    if (!m) throw new Error(`tests/govkit/code-limits.txt:${i + 1}: malformed line "${line}"`);
-    limits.set(m[1], Number(m[2]));
-  }
+  const limits = parseCodeLimits(readFileSync(LIMITS, 'utf8'));
   const files = mjsUnder(BIN).map(f => relative(ROOT, f).split('\\').join('/')).sort();
-  const present = new Set(files);
-  const violations = [];
-  for (const file of files) {
-    const lines = lineCount(join(ROOT, file));
-    if (!limits.has(file)) {
-      if (lines > DEFAULT_CAP) violations.push(`${file}: ${lines} lines, unlisted and over the ${DEFAULT_CAP}-line default cap`);
-    } else if (lines > limits.get(file)) {
-      violations.push(`${file}: ${lines} lines, over its limit ${limits.get(file)}`);
-    }
-  }
-  for (const [file, limit] of limits) {
-    if (!present.has(file)) violations.push(`tests/govkit/code-limits.txt entry "${file}" (limit ${limit}) has no file`);
-  }
-  if (violations.length) t.diagnostic(`code-limits warning:\n${violations.join('\n')}`);
+  const counts = new Map(files.map(f => [f, countLines(readFileSync(join(ROOT, f), 'utf8'))]));
+  const r = checkCodeLines({counts, limits, baseline: baselineCounts(files)});
+  const lines = [
+    ...r.newlyOver.map(x => `${x.file}: ${x.lines} lines, newly over its limit ${x.limit}`),
+    ...r.grewOver.map(x => `${x.file}: ${x.lines} lines, grew from ${x.base} over its limit ${x.limit}`),
+    ...r.alreadyOver.map(x => `${x.file}: ${x.lines} lines, over its limit ${x.limit}`),
+    ...r.stale.map(x => `tests/govkit/code-limits.txt entry "${x.file}" (limit ${x.limit}) has no file`)];
+  if (lines.length) t.diagnostic(`code-limits warning:\n${lines.join('\n')}`);
+});
+
+// The baseline file deliver writes holds every govkit/bin .mjs file's line count at the base, so a file the change did not touch that was already over its limit is `alreadyOver`.
+test('a GOVKIT_CODE_BASELINE of all base files classes an untouched over-limit file alreadyOver and a newly crossed one newlyOver', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'code-baseline-'));
+  try {
+    const file = join(dir, 'code-baseline.json');
+    writeFileSync(file, JSON.stringify({'govkit/bin/untouched.mjs': 150, 'govkit/bin/crossed.mjs': 90}));
+    const baseline = new Map(Object.entries(JSON.parse(readFileSync(file, 'utf8'))));
+    const counts = new Map([['govkit/bin/untouched.mjs', 150], ['govkit/bin/crossed.mjs', 120]]);
+    const limits = new Map([['govkit/bin/untouched.mjs', 100], ['govkit/bin/crossed.mjs', 100]]);
+    const r = checkCodeLines({counts, limits, baseline});
+    assert.deepEqual(r.alreadyOver.map(x => x.file), ['govkit/bin/untouched.mjs']);
+    assert.deepEqual(r.newlyOver.map(x => x.file), ['govkit/bin/crossed.mjs']);
+    assert.equal(checkCodeLines({counts, limits, baseline: new Map([['govkit/bin/crossed.mjs', 90]])}).newlyOver.length, 2, 'a baseline that omits the untouched file calls it newly over');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

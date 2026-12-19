@@ -1,21 +1,23 @@
 // The kit's text is held to its list of limits (govkit/text-limits.txt), and the functions that compare, lower and diff the list.
 import {test} from 'node:test';
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {fillApproval} from '../../govkit/bin/lib/plan-state.mjs';
+import {inRepo, git} from './fixtures.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesBetween, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
+import {projectedLimits, writeList, wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, isWithinLimits, hasShrinkWarnings, changes, changesBetween, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const map = o => new Map(Object.entries(o));
 
 test('limit: the kit\'s text matches its list of limits', () => {
   const r = compare(measure(kit), readList(kit));
-  assert.ok(isClean(r), `\n${describe(r)}\n`);
+  assert.ok(isWithinLimits(r), `\n${describe(r)}\n`);
 });
 
 test('limit: the two planning keys cover the additive-reveal variants', () => {
@@ -47,6 +49,9 @@ test('limit: the comparison names each entry over, under, with no line and with 
   assert.match(text, /node govkit\/bin\/text-limits\.mjs --lower/);
   assert.ok(!/--lower/.test(describe(compare(map({'file a.md': 12}), map({'file a.md': 10})))), 'an entry over its limit is not lowered');
   assert.ok(isClean(compare(map({'file a.md': 1}), map({'file a.md': 1}))));
+  const shrunk = compare(map({'file a.md': 1}), map({'file a.md': 2}));
+  assert.ok(!isClean(shrunk) && isWithinLimits(shrunk) && hasShrinkWarnings(shrunk));
+  assert.ok(!isWithinLimits(compare(map({}), map({'file a.md': 2}))), 'a stale line blocks');
 });
 
 test('limit: the lowering never writes a larger figure or a new line, and removes a line with no entry', () => {
@@ -141,7 +146,16 @@ test('kit text: words are counted for a file, a removal and the whole of kit tex
   assert.equal(wordsOf('  a  b\nc\td '), 4);
   assert.equal(wordsOf(''), 0);
   const texts = {'govkit/cards/a.md': 'One sentence here. Two sentence here.\nThree.', 'govkit/rules/b.md': 'abc def'};
-  const rows = [{file: 'govkit/cards/a.md', change: 'remove', sentence: 'Two sentence here.'}, {file: 'govkit/cards/a.md', change: 'add', sentence: 'New one.'}, {file: 'govkit/rules/b.md', change: 'add', sentence: 'x'}];
+  // The sizes with the sentence appended to cards/execute.md in a copy of the kit: measured directly, apart from projectedLimits.
+function measuredWith(repo, sentence) {
+  const copy = mkdtempSync(join(tmpdir(), 'kit-after-'));
+  try {
+    cpSync(join(repo, 'govkit'), copy, {recursive: true});
+    writeFileSync(join(copy, 'cards', 'execute.md'), readFileSync(join(copy, 'cards', 'execute.md'), 'utf8') + sentence);
+    return measure(copy);
+  } finally { rmSync(copy, {recursive: true, force: true}); }
+}
+const rows = [{file: 'govkit/cards/a.md', change: 'remove', sentence: 'Two sentence here.'}, {file: 'govkit/cards/a.md', change: 'add', sentence: 'New one.'}, {file: 'govkit/rules/b.md', change: 'add', sentence: 'x'}];
   const r = proofSizes(rows, texts, 100);
   assert.deepEqual(r.files.map(f => [f.wordsBefore, f.wordsAfter, f.wordsChange]), [[7, 6, -1], [2, 3, 1]]);
   assert.equal(r.removed[0].words, 3);
@@ -154,27 +168,39 @@ test('kit text: words are counted for a file, a removal and the whole of kit tex
 });
 
 // A copied kit is needed: the CLI resolves its inputs relative to its own file.
-test('limit: --check succeeds only when all measured limits match', () => {
+test('limit: --check fails on over, missing and stale, warns and passes on under, and passes after --lower', () => {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-limits-'));
   try {
     const copy = join(dir, 'govkit');
     cpSync(kit, copy, {recursive: true});
     const list = join(copy, 'text-limits.txt'), original = readFileSync(list, 'utf8');
     const entries = parseList(original), [name, size] = entries.entries().next().value;
-    const run = () => spawnSync(process.execPath, [join(copy, 'bin/text-limits.mjs'), '--check'], {encoding: 'utf8'});
-    const clean = run();
+    const run = (...flags) => spawnSync(process.execPath, [join(copy, 'bin/text-limits.mjs'), ...flags], {encoding: 'utf8'});
+    const clean = run('--check');
     assert.equal(clean.status, 0, clean.stderr);
-    for (const kind of ['over', 'under', 'missing', 'stale']) {
+    for (const kind of ['over', 'missing', 'stale']) {
       const altered = new Map(entries);
       if (kind === 'over') altered.set(name, size - 1);
-      if (kind === 'under') altered.set(name, size + 1);
       if (kind === 'missing') altered.delete(name);
       if (kind === 'stale') altered.set('file nonexistent.md', 1);
       writeFileSync(list, formatList(altered));
-      const result = run();
+      const result = run('--check');
       assert.notEqual(result.status, 0, `${kind} must fail: ${result.stderr}`);
       assert.notEqual(result.status, null, `${kind}: ${result.error}`);
     }
+    const trimmed = new Map(entries);
+    trimmed.set(name, size + 1);
+    writeFileSync(list, formatList(trimmed));
+    const warned = run('--check');
+    assert.equal(warned.status, 0, warned.stderr);
+    assert.match(warned.stdout + warned.stderr, /under its limit/);
+    trimmed.set('file nonexistent.md', 1);
+    writeFileSync(list, formatList(trimmed));
+    const lowered = run('--lower', '--check');
+    assert.equal(lowered.status, 0, lowered.stderr);
+    assert.equal(readFileSync(list, 'utf8'), original);
+    writeFileSync(list, formatList(new Map(entries).set(name, size - 1)));
+    assert.notEqual(run('--lower', '--check').status, 0, 'an over entry still fails after lowering');
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
@@ -190,3 +216,58 @@ test('limit: changes between refs include both independent limit lists', () => {
   const missingOld = changesBetween((ref, path) => ref === 'old' && path.endsWith('start-limits.txt') ? null : files[ref][path] ?? null, 'old', 'next');
   assert.equal(missingOld.added.some(x => x.name.startsWith('start ')), false);
 });
+
+// ---- the limits a plan's Kit text proof projects (plan upstream-limit-warnings, task 7)
+// A repository holding a real copy of the kit text with its limits set to the current sizes, so a sentence added to cards/execute.md moves a file, a card and a start entry.
+// A plan's table cell is trimmed, so the sentence a plan adds has no surrounding newlines.
+const ADDED = '\nOne more sentence.\n', GROWS = ['file cards/execute.md', 'card execute whole', 'start execute whole'];
+const PROOF_PLAN = `# Plan: demo\n\nItems: alpha\nReview: check\nWhy: a fixture plan\n\n## Executive summary\n\n- A sample.\n\n## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| \`govkit/cards/execute.md\` | add | ${ADDED.trim()} | end | w |\n`;
+function withKitRepo(fn) {
+  return inRepo(repo => {
+    cpSync(kit, join(repo, 'govkit'), {recursive: true, filter: src => !/[\\/]govkit[\\/]bin$/.test(src)});
+    const before = measure(join(repo, 'govkit'));
+    writeList(join(repo, 'govkit'), before);
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'kit with its limits');
+    return fn(repo, before);
+  });
+}
+// The sizes with the sentence appended to cards/execute.md in a copy of the kit: measured directly, apart from projectedLimits.
+function measuredWith(repo, sentence) {
+  const copy = mkdtempSync(join(tmpdir(), 'kit-after-'));
+  try {
+    cpSync(join(repo, 'govkit'), copy, {recursive: true});
+    writeFileSync(join(copy, 'cards', 'execute.md'), readFileSync(join(copy, 'cards', 'execute.md'), 'utf8') + sentence);
+    return measure(copy);
+  } finally { rmSync(copy, {recursive: true, force: true}); }
+}
+const rows = [{file: 'govkit/cards/execute.md', change: 'add', sentence: ADDED}];
+
+test('projectedLimits names the exact file, card and start limits an added sentence raises', () => withKitRepo((repo, before) => {
+  const r = projectedLimits(repo, 'HEAD', rows), after = measuredWith(repo, ADDED);
+  assert.deepEqual(r.raised.map(x => x.name).sort(), [...GROWS].sort());
+  for (const x of r.raised) assert.deepEqual(x, {name: x.name, from: before.get(x.name), to: after.get(x.name)});
+  assert.deepEqual([r.added, r.removed], [[], []]);
+  assert.equal(projectedLimits(repo, 'HEAD', []), null, 'no rows: nothing is projected');
+}));
+
+test('projectedLimits is cached by the commit a ref names: a moved ref is measured again', () => withKitRepo(repo => {
+  git(repo, 'branch', 'tip');
+  const first = projectedLimits(repo, 'tip', rows);
+  const list = join(repo, 'govkit', 'text-limits.txt');
+  writeFileSync(list, readFileSync(list, 'utf8').replace(/^file cards\/execute\.md \d+$/m, 'file cards/execute.md 99999'));
+  git(repo, 'commit', '-q', '-am', 'a higher limit'); git(repo, 'branch', '-f', 'tip', 'HEAD');
+  const second = projectedLimits(repo, 'tip', rows);
+  assert.ok(first.raised.some(x => x.name === 'file cards/execute.md'));
+  assert.ok(!second.raised.some(x => x.name === 'file cards/execute.md'), 'the same ref name, a new commit: the old answer is not reused');
+}));
+
+test('fillApproval records the projected limits in "Approved" and shows them to the owner', () => withKitRepo((repo, before) => {
+  const raw = `entry: ?\nkind: approval\nrecord: plan-ledger\nplan: demo\naction: planning\nroute: pending\ndate: 2026-12-19\nsession: s1\nauthority: the owner said yes\nbase: none\nsummary:\napproved:\nchecked: now\nrecorded: now\n\n## Approved\n> (written by the command)\n\n## Shown to the owner\n> (written by the command)\n\n## What changed\n> first approval\n`;
+  const out = fillApproval({repo, kitRoot: join(repo, 'govkit'), env: {GOVKIT_SESSION: 's1'}}, raw, {t: {name: 'demo', label: 'plan demo'}, d: {file: 'approval.md'}, text: PROOF_PLAN, intent: null});
+  const after = measuredWith(repo, ADDED.trim()), approved = /^## Approved\n([\s\S]*?)(?=\n## )/m.exec(out)[1], shown = /^## Shown to the owner\n([\s\S]*?)(?=\n## )/m.exec(out)[1];
+  for (const name of GROWS) {
+    const from = before.get(name), to = after.get(name);
+    assert.ok(approved.split('\n').includes(`kit text limit: ${name} ${from} -> ${to} bytes`), `${name} in Approved:\n${approved}`);
+    assert.ok(shown.includes(name) && shown.includes(String(to)), `${name} shown:\n${shown}`);
+  }
+}));

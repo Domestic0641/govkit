@@ -122,10 +122,8 @@ At a finish notice or timed wake, run `govkit next [name]` before anything else,
   `testing-guide.md`. Standards in `standards/` cover testing,
   documentation and live checks. Regenerate only the marked block above
   from its sources.
-- `govkit/text-limits.txt` must match exact file and rendered stage
-  bytes. Run `node govkit/bin/text-limits.mjs --lower` after cuts.
-  Raises, additions and removals need the owner's words at acceptance
-  (placement guide, “The size limits”).
+- For `govkit/text-limits.txt` size limits, `--lower`, and limit raises,
+  see `govkit/docs/placement.md` (“The size limits”).
 - See `govkit.yaml` for publishing, checks and local rules,
   `tests/TESTING.md` for testing, `govkit/docs/install-and-update.md`
   for releases. The migration skill in `.agents/skills/move-from-old-kit/`
