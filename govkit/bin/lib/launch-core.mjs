@@ -101,11 +101,16 @@ export function lineZone(first, timeZone) {
 export function shellQuote(word) { return `'${String(word).replace(/'/g, `'\\''`)}'`; }
 export const shellInvocation = words => Array.from(words ?? [], shellQuote).join(' ');
 
+export function paseoModeFor(provider, {worker = false} = {}) {
+  return worker && provider === 'claude' ? 'bypassPermissions' : null;
+}
+
 // The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
-export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
+export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true, worker = false}) {
+  const mode = paseoModeFor(provider, {worker});
   return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
     title: String(title).slice(0, 60), provider: `${provider}/${model}`, initialPrompt: prompt, labels: labels ?? {},
-    settings: {thinkingOptionId: thinking}, notifyOnFinish: notify, ...(workspace ? {workspaceId: workspace} : {})}}};
+    settings: {thinkingOptionId: thinking, ...(mode ? {modeId: mode} : {})}, notifyOnFinish: notify, ...(workspace ? {workspaceId: workspace} : {})}}};
 }
 
 // The error codes that mean a fetch never sent the request: a connection that was refused or could not be found or reached, and a URL that

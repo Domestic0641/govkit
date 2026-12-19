@@ -217,3 +217,80 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval, on the plan as reviewed
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: execute
+route: delivered
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: f9e111faf
+summary: Added Claude worker bypass mode to Paseo service and CLI launch paths.
+task: 1
+outcome: done
+worker: tasks-20261219040837 · openai-codex/gpt-6.1-terra
+
+## Done
+Added the shared mode decision and request shaping in govkit/bin/lib/launch-core.mjs, forwarded worker and applied the mode on service and CLI paths in govkit/bin/lib/launch.mjs, and added adapter contract tests in tests/govkit/launch-contract.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/launch-contract.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Before production edits, the three new tests failed on missing mode in service, direct CLI and fallback CLI. After edits, exit 0: 19 tests passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: execute
+route: delivered
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: f9e111faf
+summary: Worker callers opt into Claude bypass mode while planner launches remain excluded.
+task: 2
+outcome: done
+worker: tasks-20261219040950 · openai-codex/gpt-6.1-terra
+
+## Done
+- Added caller-level Claude tests for change research, standalone research, initial planner launch and planning handover in tests/govkit/launch.test.mjs; preserved existing Pi assertions.
+- Set worker: true for worker handovers in govkit/bin/lib/hand.mjs and govkit/bin/lib/hand-standalone.mjs; planner calls remain unchanged.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Before the caller changes, the command failed on both new worker bypass assertions; the planner assertion passed. After the changes, it exited 0: 285 passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

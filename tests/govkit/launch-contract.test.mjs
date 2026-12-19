@@ -116,6 +116,44 @@ test('the request to the service is pinned: path, caller, headers and the fields
   assert.ok(!('workspaceId' in createAgentRequest({...OPTS, workspace: null}).params.arguments), 'no workspace: the caller\'s own');
 });
 
+const MODE_CASES = [
+  {provider: 'claude', worker: true, mode: 'bypassPermissions'},
+  {provider: 'claude', worker: false, mode: null},
+  {provider: 'codex', worker: true, mode: null},
+  {provider: 'claude-bridge', worker: true, mode: null},
+  {provider: 'pi', worker: true, mode: null},
+];
+
+test('notice requests set bypass mode only for Claude workers', () => {
+  const home = tmp();
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: '127.0.0.1:1'}}));
+  for (const {provider, worker, mode} of MODE_CASES) {
+    const {l} = fakePaseo();
+    let body;
+    l.callService = (_node, args) => { body = JSON.parse(args.at(-1)); return {stdout: JSON.stringify({status: 200, text: JSON.stringify(OK)})}; };
+    assert.equal(startWorker(l, {...OPTS, provider, worker, notify: 'planner', env: {PASEO_HOME: home}}).ref, 'notified1');
+    const settings = body.params.arguments.settings;
+    assert.equal(settings.modeId ?? null, mode, `${provider}, worker=${worker}`);
+    if (!mode) assert.ok(!Object.hasOwn(settings, 'modeId'));
+  }
+});
+
+for (const fallback of [false, true]) test(`${fallback ? 'notice refusal fallback' : 'direct start'} sets bypass mode only for Claude workers`, () => {
+  const home = tmp();
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: '127.0.0.1:1'}}));
+  for (const {provider, worker, mode} of MODE_CASES) {
+    const {l, calls} = fakePaseo();
+    if (fallback) l.callService = () => ({stdout: JSON.stringify({status: 403, text: 'forbidden'})});
+    const result = startWorker(l, {...OPTS, provider, worker, ...(fallback ? {notify: 'planner', env: {PASEO_HOME: home}} : {})});
+    assert.equal(result.ref, 'plain1');
+    if (fallback) assert.equal(result.notice, false);
+    const args = calls().find(c => c[0] === 'run');
+    const i = args.indexOf('--mode');
+    if (mode) assert.deepEqual(args.slice(i, i + 2), ['--mode', mode], `${provider}, worker=${worker}`);
+    else assert.equal(i, -1, `${provider}, worker=${worker}`);
+  }
+});
+
 test('a start with the notice passes the service call the sanitized environment, not the caller\'s workspace, session or pi settings', () => {
   const {l} = fakePaseo();
   let seen = null;
