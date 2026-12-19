@@ -139,6 +139,7 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 - `govkit/docs/hand-over.md`: update retry/escalation prose to match direct escalation · used by: maintainers and owners
 - `govkit/docs/action-command.md`: document `review.smoke_paths` configuration and `## Smoke` declaration/binding format for project owners and planners · used by: project owners and planners
 - `govkit/text-limits.txt`: lower exact byte ceilings if trimmed kit-text files shrink (no raises) · used by: `node govkit/bin/text-limits.mjs`
+- `govkit/start-limits.txt`: lower exact start-output byte ceiling (`start delivery-review whole`) when `text-limits.mjs --lower` runs (no raises) · used by: `node govkit/bin/text-limits.mjs`
 - `new: tests/govkit/cli-flags.test.mjs`: runnable structural test guarding every `allowed` and `FOLLOW` flag in `govkit.mjs` against `VALUE`/`SWITCH` with a negative witness · used by: fast test suite
 - `new: tests/govkit/cli-smoke.test.mjs`: real non-mocked isolated CLI smoke verification invoking candidate `govkit/bin/govkit.mjs` in a temp git repo and asserting changed diagnostic output and exit codes · used by: fast test suite and `## Smoke` proof
 - `new: tests/govkit/config.test.mjs`: unit tests for `review.smoke_paths` defaults, custom paths, malformed settings, and refusal of weaker branch settings · used by: fast test suite
@@ -286,7 +287,7 @@ Profile: strong-executor: updates action-to-plan citation metadata contract and 
 
 ### 7. Final kit-text and user documentation wording
 Realizes: verification-hardening-and-research-citations
-Write: `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`
+Write: `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`
 Read: `govkit/docs/placement.md`
 Verify: command
 Actions: none
