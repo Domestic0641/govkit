@@ -1,0 +1,7 @@
+# The owner's model choices for the change verification-hardening-and-research-citations (govkit models set). Each role's entry is replaced whole.
+planner:
+  provider: "antigravity"
+  model: "gemini-4-neon"
+  thinking: "medium"
+  profile: "high.planner"
+  owner: "1"
