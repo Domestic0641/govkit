@@ -265,4 +265,4 @@ Commit c1a7acbf9: only Task 1 is delivered; Tasks 2, 3, and 4 remain.
 Findings: Tasks 2, 3, and 4 have not been executed yet after Task 1 was committed. Returning to execute them.
 
 ## Findings
-- [open] Tasks 2, 3, and 4 are not yet delivered. · evidence: only Task 1 has an evidence entry at c1a7acbf9 · touches: delivery
+- [corrected] Tasks 2, 3, and 4 are not yet delivered. · evidence: only Task 1 has an evidence entry at c1a7acbf9 · touches: delivery · why: Returning to execute to run remaining Tasks 2, 3, and 4 via the execution loop.
