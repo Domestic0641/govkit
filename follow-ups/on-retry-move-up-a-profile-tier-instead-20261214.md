@@ -30,5 +30,5 @@ none
 - seen-in: delivery-check-coordination
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: Yes)
