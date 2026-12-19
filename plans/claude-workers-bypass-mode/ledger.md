@@ -116,3 +116,104 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 1
 - entry 3
+
+---
+
+entry: 6
+kind: approval
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: planning
+route: plan approved
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: Yes
+base: bf66e549b
+summary: Add a single pure provider-to-mode helper (`paseoModeFor(provider, {worker = false})`) in `govkit/bin/lib/launch-core.mjs` returning `'bypassPermissions'` only 
+approved: meaning
+checked: 2026-12-19T04:06:35.388Z
+recorded: 2026-12-19T04:08:19.078Z
+
+
+## Approved
+artifact: plans/claude-workers-bypass-mode/change.md @ bf66e549b
+intent: sha256:4b2cfd9efe7ee4590a94e7f612b51cd1784e807accffec060c323758552259d5
+ratings: sha256:beaa97e9d177d842be0c8e7d9f2392cb56b10a787f7aa2a721b2b6acbef2f548
+plan.meaning: sha256:dfc524cee1141147cacaa2f8db7e16dcab8ddc5df3e8e3bd568bcc1966cc80ef
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+plan.tasks: sha256:12def89406f019812b4de3cfba618a54b084125dc4dc6a8cfa76df28b83021d4
+## Shown to the owner
+### How it will be built
+
+- Add a single pure provider-to-mode helper (`paseoModeFor(provider, {worker = false})`) in `govkit/bin/lib/launch-core.mjs` returning `'bypassPermissions'` only when `worker === true` and `provider === 'claude'`, and `null` otherwise (fail-closed).
+- Wire both Paseo launch paths (`createAgentRequest` for the local service and `paseo run` CLI fallback in `govkit/bin/lib/launch.mjs`) to pass `settings.modeId` / `--mode` when `paseoModeFor(provider, {worker})` is non-null.
+- Pass `worker: true` only from worker launch callers (`hand.mjs` worker hand-over and `hand-standalone.mjs` standalone research worker), leaving `startPlanner` and `handPlanningOn` in `hand.mjs` excluded (`worker: false`).
+- Prove both adapter boundaries (serialized service request via `callService` seam and CLI fallback argv) plus planner and non-`claude` exclusion in fast launch tests and affected slow launch tests.
+- Leaves non-`claude` providers and native Claude planners unchanged, and does not add per-plan or per-role mode configuration.
+
+### Simpler alternatives considered
+
+- Inlining `worker && provider === 'claude'` in both `createAgentRequest` and `launch.mjs`: saves two lines but duplicates the policy boundary; a one-line exported helper in `launch-core.mjs` is equally small and keeps one owner.
+
+### Not included
+
+- Changing permission modes for providers other than `claude`.
+- Enabling bypass mode for native Claude planners (`startPlanner`, `handPlanningOn`).
+- Making the `claude` permission mode configurable per plan or role.
+
+### Risks and assumptions
+
+- Assumes: Paseo `create_agent` accepts `settings.modeId: 'bypassPermissions'` and `paseo run` accepts `--mode bypassPermissions` for the `claude` provider (checked: verified against Paseo interfaces at intent).
+- Risk: Removing interactive tool-approval prompts (`bypassPermissions`) lets an unattended `claude` worker run shell commands with the host user's permissions before owner intervention; because `Write:` lists and always-ask rules are instructions rather than enforced OS sandboxing, irreversible changes outside the checkout are possible → risk is rated `high`, bypass mode is strictly scoped to explicit `worker: true` launches (fail-closed `worker: false` default keeps native Claude planners excluded), and the reviewed plan requires owner approval before anything is built.
+- Risk: Paseo could rename the `bypassPermissions` mode ID in a future release → isolated to one helper in `launch-core.mjs`, immediately visible on launch failure and trivial to update.
+
+Workers: 2 executor, 0 strong-executor
+
+### The ratings
+
+- Risk: high: Small localized change to Paseo launch arguments for the claude provider only in launch-core.mjs and launch.mjs; easily reversible and covered by unit and contract tests · raised: Removes interactive tool-approval prompts for unattended claude workers; actions taken before owner intervention cannot be undone by reverting the launcher, though workers remain scoped to repo/worktree tasks rather than live production systems · raised: Removing interactive tool approval (bypassPermissions) lets an unattended claude worker run shell commands with the host user's permissions; Write lists and always-ask rules are instructions rather than enforced OS sandboxing, so irreversible changes outside the checkout are possible
+- Openness: low: Paseo create_agent settings.modeId and paseo run --mode interfaces and bypassPermissions mode ID are already verified from Paseo
+- Reach: middle: Affects only govkit/bin/lib/launch-core.mjs, govkit/bin/lib/launch.mjs, tests/govkit/launch-contract.test.mjs, and tests/govkit/launch.test.mjs · raised: Touches cooperating session-launch modules and callers (launch-core.mjs, launch.mjs, hand.mjs, hand-standalone.mjs) plus fast and slow launch tests
+
+After your yes: it is built and checked by a fresh session, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 8 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: The planned provider-only CLI check would also bypass permissions for native Claude planners, outside the worker-only item. Scope the launch policy to worker callers, list any additional caller and test surfaces in Parts affected, and prove the planner exclusion.
+   Corrected: Scoped bypassPermissions to worker callers via fail-closed worker=false default; added hand.mjs and hand-standalone.mjs and planner exclusion tests
+2. Found: Risk is at least middle: this removes an interactive tool-approval guard, not just a launch argument. Account for actions an unattended worker can take before owner intervention, which reverting the launcher cannot undo, and assess whether worker access to live or shared resources calls for high risk.
+   Corrected: Raised risk to middle and updated Risks and assumptions for unattended worker actions
+3. Found: Reach is at least middle. Rerate on the corrected Parts affected, including shared session-launch callers even when their behavior must stay unchanged.
+   Corrected: Raised reach to middle on corrected Parts affected including shared callers
+4. Found: Split the four-file task into bounded executor tasks or justify a strong-executor profile.
+   Corrected: Split into two bounded 3-file executor tasks
+5. Found: Pin the affected slow launch coverage in task Proof rather than naming only the fast tests.
+   Corrected: Pinned all six affected slow launch test files in Task 2 Proof
+6. Found: Prove the actual adapter boundaries and put red before the fix in the task order. Assert the mode or its absence on the serialized service request from startWorker (the existing callService seam can capture it in-process), and on argv when a notice launch falls back to the CLI. Preserve the existing non-Claude payload and argv contracts rather than duplicating them.
+   Corrected: Ordered red tests before production edits and asserted serialized service request and fallback argv while preserving Pi contracts
+7. Found: Rate risk high unless enforced isolation is evidenced.
+   Corrected: Raised risk to high and updated Risks and assumptions to reflect un-sandboxed shell permissions under bypassPermissions
+8. Found: Prove caller classification at the actual hand-over entry points.
+   Corrected: Moved transport-only CLI assertions to Task 1 and updated Task 2 to prove caller classification at actual hand-over entry points (ordinary worker, standalone worker, and planner launches)
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
