@@ -32662,3 +32662,276 @@ No tests executed; only the read-only text-limit measurement was run. Full plan 
 
 ## Supersedes
 none
+
+---
+
+entry: 437
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Map exact code seams, function signatures, line ranges, and code-limits.txt headroom for converging on govkit advance end-to-end across Gates 0-7: (1) why advance currently fails on pre-open Gate 0 work, uncommitted drafts, G0=fail after intent approval, initial plan submission, and post-findings resume; (2) how advance --check and --owner interact with record submit, Govkit-Gate trailers, and legacy route escape hatches (withdrawn, blocked, not accepted); (3) every place where start banners, Next command, hints, govkit next, govkit hand briefs/tails, and finish notices still steer agents to govkit route or manual record submit.
+concerns: planning,proportion
+status: open
+
+
+## Question
+Map exact code seams, function signatures, line ranges, and code-limits.txt headroom for converging on govkit advance end-to-end across Gates 0-7: (1) why advance currently fails on pre-open Gate 0 work, uncommitted drafts, G0=fail after intent approval, initial plan submission, and post-findings resume; (2) how advance --check and --owner interact with record submit, Govkit-Gate trailers, and legacy route escape hatches (withdrawn, blocked, not accepted); (3) every place where start banners, Next command, hints, govkit next, govkit hand briefs/tails, and finish notices still steer agents to govkit route or manual record submit.
+
+## Where to look
+govkit/bin/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 438
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Map exact code seams, kit-text limits, capabilities, and test pins for tightening rendered cards: (1) how govkit/bin/render.mjs and action.mjs render planning Intent View vs Expanded View, why Intent View flips prematurely when items are drafted before Gate 0 approval, and why Expanded View still prints Phase-1 steps 1-11, Phase-1 Notes, # Records, intent-approval draft, and unavailable routes (done in place, findings, plan approved); (2) where all action cards render unavailable routes, legacy route hints, or duplicate # Records alongside Drafts; (3) exact current govkit/text-limits.txt entries, capabilities/planning.md R15, capabilities/kit-text.md R5, capabilities/proportion.md R3-R4, and all fast/slow test files in tests/govkit/ and tests/govkit-slow/ that pin advance, render, start, planning cards, Next command, # Routes, # Records, or text-limits.
+concerns: kit-text,planning
+status: open
+
+
+## Question
+Map exact code seams, kit-text limits, capabilities, and test pins for tightening rendered cards: (1) how govkit/bin/render.mjs and action.mjs render planning Intent View vs Expanded View, why Intent View flips prematurely when items are drafted before Gate 0 approval, and why Expanded View still prints Phase-1 steps 1-11, Phase-1 Notes, # Records, intent-approval draft, and unavailable routes (done in place, findings, plan approved); (2) where all action cards render unavailable routes, legacy route hints, or duplicate # Records alongside Drafts; (3) exact current govkit/text-limits.txt entries, capabilities/planning.md R15, capabilities/kit-text.md R5, capabilities/proportion.md R3-R4, and all fast/slow test files in tests/govkit/ and tests/govkit-slow/ that pin advance, render, start, planning cards, Next command, # Routes, # Records, or text-limits.
+
+## Where to look
+govkit/,capabilities/,tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 439
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Investigate three questions: (1) Post-mortem of mechanical-gates-and-advance (and unified-planner-and-fast-execution if relevant): inspect their plans, ledgers, delivery-review entries, acceptance entries, and tests (on main and records branch) to determine exactly how the original change passed delivery review and owner acceptance despite govkit advance not working end-to-end and rendered cards still printing Phase-1 steps/unavailable routes/route hints; (2) Inventory existing live-test standards, scripts, and harnesses in standards/, tests/govkit-slow/, tests/TESTING.md, and govkit/records/testing-guide.md to inform designing a real live test where rendered cards are shown to a real agent and the agent's responses are observed; (3) Check overlap with open plans (claude-workers-bypass-mode, research-completeness, upstream-limit-warnings) and relevant open follow-ups.
+concerns: planning,kit-text,proportion
+status: open
+
+
+## Question
+Investigate three questions: (1) Post-mortem of mechanical-gates-and-advance (and unified-planner-and-fast-execution if relevant): inspect their plans, ledgers, delivery-review entries, acceptance entries, and tests (on main and records branch) to determine exactly how the original change passed delivery review and owner acceptance despite govkit advance not working end-to-end and rendered cards still printing Phase-1 steps/unavailable routes/route hints; (2) Inventory existing live-test standards, scripts, and harnesses in standards/, tests/govkit-slow/, tests/TESTING.md, and govkit/records/testing-guide.md to inform designing a real live test where rendered cards are shown to a real agent and the agent's responses are observed; (3) Check overlap with open plans (claude-workers-bypass-mode, research-completeness, upstream-limit-warnings) and relevant open follow-ups.
+
+## Where to look
+plans/,standards/,tests/,govkit/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 440
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Mapped planning view selection, shared card and draft rendering, capability constraints, size ceilings and affected test inventory.
+concerns: kit-text,planning
+answers: 438
+outcome: answered
+
+## Answer
+Observations (high confidence, static source inspection): `govkit/bin/render.mjs:10-19` is a CLI adapter; the implementation is `govkit/bin/lib/render.mjs`. In `govkit/bin/lib/action.mjs:119,339-345`, both next and start select Intent only when stage is `intent` AND the start record has no items. Drafting/selecting items sets that record before approval, so the next start reports Expanded despite Gate 0 not being approved. `startRun` also uses that view to set `effectiveStage` to meaning (392-400), changing input selection and profile as well as the card. An approval-aware selection must cover both selectors and legitimate pre-existing wanted-item entry, not just its banner.
+
+`projectPlanning` (`govkit/bin/lib/render.mjs:53-68`) selects Phase 1 and 1-or-2 steps for intent, but a full Expanded View filters neither Phase 1 nor shared steps; only the same-session `delta` excludes everything except Phase 2. `action.mjs:567` sets delta only if this session already holds the intent procedure and `--full` is absent. Thus a fresh/full expanded card deliberately includes steps 1–11. `renderCard` unconditionally appends the complete card Notes (140-145), including Phase 1 prose. It always emits `# Records` (135-138); `startRecords` in `record-cmd.mjs:216-238` separately emits `# Drafts` and later-creation commands. Approval appears because full expanded retains producer `write-intent`; the projection explicitly keeps item revision and governance approval when `hasRevisionDraft`, defaulting true for direct rendering, while start sets it from `record.drafts` (action.mjs:560). Actual drafts are printed by startRecords from existing recorded files, independently of the projected records list. Both display paths need assessment.
+
+Routes are selected by matching their `decided` labels rather than actual gate/path availability: expanded route labels are Phase 2 steps, and `advance-plan` decides both plan written and done in place; `approve-plan` decides plan approved; correction routes are admitted on correctionDue, and `renderCard` adds default findings and blocked if not already shown. This explains unavailable route names without establishing that their execution is allowed; `action.mjs:1017-1019` also uses the projection as a route admission check, so changing projection can change behaviour, not just display. Full `# Notes` and route defaults are shared across all non-returning cards; worker has its own return route, and wholeCard has a separate records/templates and route implementation (render.mjs:154-180). Non-planning cards declare: completion accepted/not accepted; execute delivered/findings; plan-review and delivery-review passed/findings; worker return (`govkit/cards/*.md`). Whether any individual route is unavailable depends on state; the shared renderer does not evaluate all gate prerequisites. Planning and completion embed compatibility route examples in procedure; additional route-based advice and long-output `Next command: govkit record submit …; then govkit route …` come from `action.mjs:572-616`, including the short handed-work branch; these are separate from card route sections. `action.mjs:1992` locates `# Records` to slice the planning procedure, a coupling if that heading is removed.
+
+Binding constraints: `capabilities/planning.md:239` requires Intent only before Gate 0 and, after approval, locked-by-default Intent reference in the full fresh-session combined card, with only newly unlocked text as same-session delta. Removing Phase 1 wholesale from the full expanded card would conflict unless the owner changes that requirement or an adequate locked reference remains. `capabilities/kit-text.md:78` requires only stage-read inputs printed, other relevant records counted/fetchable; `capabilities/proportion.md:79,96` requires ratings/protected surfaces/gates to decide steps and one core trace with only due record sections. Display changes must preserve gate/route enforcement, findings stops, draft access and review/audit traces.
+
+Exact current `govkit/text-limits.txt` (bytes):
+```text
+card always block 4815
+card completion whole 2394
+card delivery-review whole 3841
+card execute whole 2831
+card plan-review challenge 4430
+card plan-review check 2895
+card plan-review review 4003
+card planning expanded 8907
+card planning intent 6370
+card worker research 4000
+card worker review 15513
+file cards/completion.md 1886
+file cards/delivery-review.md 2723
+file cards/execute.md 1730
+file cards/plan-review.md 2744
+file cards/planning.md 7818
+file cards/worker.md 1354
+file preamble/blocked-route.md 347
+file preamble/findings-route.md 165
+file records/README.md 973
+file records/capability.md 805
+file records/change.md 5406
+file records/follow-ups.md 868
+file records/governance-ledger.md 511
+file records/header.md 630
+file records/items.md 1901
+file records/plan-ledger.md 4573
+file records/research.md 2137
+file records/testing-guide.md 2027
+file rules/always.md 4374
+file rules/capabilities.md 2390
+file rules/findings.md 1173
+file rules/follow-ups.md 767
+file rules/ratings.md 2489
+file rules/research.md 1055
+file rules/workers.md 1147
+file standards/code-design.md 2105
+file standards/documentation.md 1547
+file standards/live-check.md 835
+file standards/refactoring.md 1842
+file standards/test-operations.md 3677
+file standards/testing.md 4167
+```
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/render.mjs`, `govkit/bin/render.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/text-size.mjs`: exists; view selection, projection, start output, drafts, route definitions and measured size variants respectively.
+- `govkit/cards/planning.md`, `govkit/cards/completion.md`, `govkit/cards/execute.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/worker.md`: exists; source procedures, routes and notes.
+- `govkit/text-limits.txt`, `capabilities/planning.md`, `capabilities/kit-text.md`, `capabilities/proportion.md`: exists; ceilings and governing requirements above.
+- Candidate fast test pins from targeted literal search for advance, render API, planning start/views, route/records headings, next-command and limits: `tests/govkit/advance-smoke.test.mjs`, `advance.test.mjs`, `change-artifact-boundary.test.mjs`, `command-reminders.test.mjs`, `framework.test.mjs`, `git-store.test.mjs`, `inputs.test.mjs`, `integrate.test.mjs`, `loop-cli.test.mjs`, `loop.test.mjs`, `plan.test.mjs`, `record.test.mjs`, `render.test.mjs`, `start-inputs.test.mjs`, `text-limits.test.mjs` (all under `tests/govkit/`, exists). Direct rendering and ceilings are principally `render.test.mjs` and `text-limits.test.mjs`; this is a search inventory, not a claim every match asserts the displayed text.
+- Candidate slow test pins: `tests/govkit-slow/action-corrections.test.mjs`, `action-intent.test.mjs`, `complete-merge.test.mjs`, `deliver.test.mjs`, `delivery-gates.test.mjs`, `delivery-run.test.mjs`, `follow-up.test.mjs`, `hand-end.test.mjs`, `hand-packets.test.mjs`, `loop-hand.test.mjs`, `open.test.mjs` (all under `tests/govkit-slow/`, exists). Search also found shared helpers; literal searches can miss indirect assertions, so inspect affected tests before assigning proofs.
+
+## External sources
+none needed: repository behaviour and requirements are the question.
+
+## What this changes
+Separate the authoritative Gate 0 decision from item drafting; distinguish display projection from route admission and draft production. Retain a compliant locked Intent reference in full Expanded View. Assess all shared-renderer callers and independently generated legacy hints, not planning card prose alone. Lower size limits after cuts as repository instructions require; raises/additions/removals need owner acceptance.
+
+## Not checked
+No tests executed or outputs reproduced; findings are static. Test inventory is a broad literal-match candidate set, not an assertion-by-assertion audit, and dynamically constructed or indirect pins may be missing. Actual byte headroom versus limits was not measured. Other code paths not matched by the targeted searches were not audited.
+
+## Supersedes
+none.
+
+---
+
+entry: 441
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Mapped advance stage, approval, routing and guidance seams; existing size ceilings are already exceeded in several files.
+concerns: planning,proportion
+answers: 437
+outcome: answered
+
+## Answer
+Observations, high confidence from static inspection at 86de2d9ef; no end-to-end reproduction was run.
+
+1. `govkit/bin/lib/advance.mjs:227-279`, `advance(ctx, nameOrOpts, opts = {})` / `advanceRun(ctx, opts)`: before a snapshot it demands the change branch and a plan file, so it cannot operate in pre-open intent or draft-only meaning. `inputs.mjs:155-170` resolves the actual worktree artifact, not the planning drafts folder; HEAD fallback cannot see an uncommitted draft in that folder. Worktree artifact text can be dirty, but `buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, owner})` at 99-205 uses committed `planAtRef` as `basePlan` when present; sections/ratings/tasks are derived from that base (147-161), while `changeArtifact` comes from live text. Thus a committed earlier artifact without intent can report Gate 0 fail even after intent approval; inspect actual artifact and committed base in each case, not approval alone. `gates-core.mjs:342-390` requires intent and artifact at Gate 0, and intent, meaning, tasks and ratings at Gate 2. `advanceRun` returns `--check` before gate-failure handling, but normal execution rejects G0/G2 outright. It never chooses the initial `planning / plan written` route; directly handing Gate 3 review cannot substitute for that route's validation, record/commit and review-start lifecycle (`action.mjs:871-906, 925-994, 1231-1277, 1594-1684`).
+
+2. Open ledger or draft findings stop even `--check` (`advance.mjs:243-250`). Once settled, advance has no state-based selection of `corrected`, `delivery corrected`, or `plan written` and no disposition/unchanged flags; it may instead reuse a hand, dispatch a review, execute pending work or hit a gate without recording the required correction. `action-core.mjs:175-192` and `action.mjs:1058-1111, 1420-1429` contain the route-dependent resume, freshness, findings and round guards. Preserve those semantics, including two-round owner stop and delivery dispositions; do not infer that settling alone takes the correction route.
+
+3. `--check` (`advance.mjs:261-269`) prints gate trace and verdict only, does not call route's owner check or fingerprint the owner's actual ask; `--owner` enters snapshot as protected/acceptance evidence and is passed to planning `PLAN_APPROVED` only if G4 fails (280-291) or to `accepted` at completion (375-383). It cannot stand in for a prior `route --check`: route checks and fingerprints are enforced in `action-core.mjs:450-466, 556-566` and `action.mjs:1231-1277, 1515-1577`. Exact ask/check/approval binding must remain intact. `record-cmd.mjs:339-693` implements separate submission; route validates unsubmitted or changed records itself (`action.mjs:1271-1277`, `record-cmd.mjs:676-693`), so a blanket requirement for manual submit is not the same as safety validation. Worker result filing has its own receipt (`hand.mjs:769-868`).
+
+4. `commitWithGateTrailers(repo, t, subject, verdict, digest)` (`advance.mjs:78-97`) creates an allow-empty commit of the index, one trailer for every gate; it runs after new dispatch, G4 routing and just before completion, but not on check, existing-hand reuse, in-context readiness or refusal. These trailers describe the pre-action verdict, so approval commits can say G4=fail; do not treat those status lines as post-action approvals. `readTrailerHistory(repo, baseTip, tip)` (60-75) retains only mode/isolation from relevant parsed trailers, ignoring malformed messages, for ratcheting; format/parse live at `gates-core.mjs:522-564`. Route's own Govkit-Action/Route/Target trailers are a separate state history (`action.mjs:1683-1684`); one cannot replace the other. Completion can add a gate trailer (`complete.mjs:439`). Since git commit uses the existing index, staged unrelated files require care.
+
+5. `advance` exposes no way to choose withdrawn, blocked, findings or not accepted, and has no `--disposition` or `--unchanged`; legacy route remains necessary for these explicit alternatives unless a new non-ambiguous interface preserves owner decisions and guards. `govkit/cards/planning.md:110,154` and `govkit/cards/completion.md:17,42-45` show owner rejection paths; `action-core.mjs:318-357` includes blocked/findings and worker-out behavior. Blindly mapping failure to acceptance or a default route would change meaning.
+
+6. Guidance inventory within `govkit/bin/`: `action.mjs:350-617` start/handed tails: 375 prior-action recovery; 434 delivered; 574-581 hand/submit/route; 583-591 findings and approval hints; 598-617 card, long-output Next command; 903 post-review routes. `action-core.mjs:124-132,175-192` in-place/owner prompts and next-state explanations; 450-466, 511-566 safety/refusal hints. `action.mjs:961-994,1072-1111,1515-1577,1737-1739,1792-1793,1861-1868,2088,2116` route check, owner ask, recovery, open and completion directions. `place-state.mjs:263` draft-plan banner. `record-core.mjs:27,50` and `record-cmd.mjs:134,183,233-262` submit instructions; `hand.mjs:497-509` review packet instructs submit, 640-641 failed hand says blocked, 850-868 return/receipt tells submit on incomplete, 627 planner hand points next, 110-111,1312,1352-1360 wake/status point next. `loop-core.mjs:228-229` finish notice points next, not directly route; `deliver.mjs:981,1027-1081` check notices/wakes similarly. `action.mjs:107-130` next uses `nextOf` and recommends loop; `action-core.mjs:175-192` maps route history to action, including findings and in-place. `govkit.mjs:61,72,114,160` usage/example/parser/dispatch still expose both. Some explicit submit/route instructions may remain correct for record-specific recovery or exceptional escape paths, rather than being replaced indiscriminately.
+
+Size headroom: `tests/govkit/code-boundaries.test.mjs:121-152` counts newline bytes, default 400 for unlisted files, and emits a diagnostic rather than failing on these limits. Current file / count / limit / headroom: `advance.mjs` 384/400/+16; `action.mjs` 2118/1788/-330; `action-core.mjs` 575/430/-145; `record-cmd.mjs` 693/647/-46; `record-core.mjs` 105/105/0; `hand.mjs` 1529/1379/-150; `gates-core.mjs` 565/400/-165; `place-state.mjs` 317/400/+83; `loop-core.mjs` 642/557/-85; `inputs.mjs` 432/398/-34. Negative means already over recorded cap, not available headroom. A split can use a new unlisted file up to 400 lines subject to dependency-cycle constraints.
+
+## Repository surfaces
+- `govkit/bin/lib/advance.mjs`, `gates-core.mjs`, `inputs.mjs`, `action.mjs`, `action-core.mjs`, `place-state.mjs`, `record-cmd.mjs`, `record-core.mjs`, `hand.mjs`, `loop-core.mjs`, `deliver.mjs`, `complete.mjs`: exists; mechanisms and guidance above.
+- `govkit/bin/govkit.mjs`: exists; CLI surface and dispatch.
+- `govkit/cards/planning.md`, `govkit/cards/completion.md`: exists; non-happy routes.
+- `tests/govkit/advance.test.mjs`, `tests/govkit/advance-smoke.test.mjs`: exists; gate guard, dispatch and smoke coverage, mainly already-open fixtures; not run.
+- `tests/govkit/code-limits.txt`, `tests/govkit/code-boundaries.test.mjs`: exists; ratcheted counts and warning-only diagnostic.
+
+## External sources
+None needed: this is a repository-specific implementation inventory.
+
+## What this changes
+Rules in a stage-aware orchestration and safety-preserving routing/receipt integration rather than merely renaming messages. Plan explicit regression coverage for intent before branch creation, draft and committed snapshots, initial submission, finding correction, exact ask/check binding, owner decisions, escape routes and both trailer histories; account for already-exceeded size limits. These are implementation implications, not an owner decision.
+
+## Not checked
+No tests or live gate transitions were run; detailed card content outside named routes, documentation outside the targeted bin sweep, and all individual tests were not exhaustively read. The guidance inventory covers literal command strings and nearby generators found under govkit/bin, not dynamically rendered card text outside that directory. The exact failure of a particular already-approved change depends on its actual committed/live artifact and ledger.
+
+## Supersedes
+None.
+
+---
+
+entry: 442
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 06731c1f-1d4c-433a-bb0c-d55d65d52f22
+authority: none needed
+base: 86de2d9ef
+summary: Review and acceptance relied on passing scoped proofs that did not demonstrate the full user journey; existing live-check methods are manual and concurrent work has distinct but intersecting boundaries.
+concerns: planning,kit-text,proportion
+answers: 439
+outcome: stopped at the budget
+
+## Answer
+1. **Post-mortem (high confidence in documented facts; medium in explanation; exact failure mechanism not established).** `plans/mechanical-gates-and-advance/change.md` lines 154–159 promised intent-only before approval, expanded view after approval, and a single transition command. Ledger entry 20 reported the advance task with one real CLI smoke; entry 21 explicitly retained compatibility routes and made fresh-session expanded view a combined view. At the accepted base `e360a9d61`, `tests/govkit/render.test.mjs` explicitly asserted that fresh combined output contains all intent steps including `approve-intent`, alongside plan steps, while it did not require the intent routes. Thus this was a designed and tested projection, not simply a missed assertion. Whether this output should have been understood as actionable rather than reference is a judgment; the record itself calls it combined and intent locked.
+
+The first independent delivery review (ledger entry 26) found project check and eight task proofs failing and seven findings; repair entries 27–35 addressed them. The subsequent same-context re-check (entry 36) was explicitly a short re-check of those corrections, not a fresh end-to-end investigation: 15 task proofs and 731 everyday tests passed, no open findings; 63 files changed. Entry 37 recorded owner authority `approve.`, the diff and proof-based scenario list, and merge to main. Crucially the acceptance list (lines 2376–2381) attributes all two-phase planning scenarios including the single transition command to `section-hash.test.mjs` plus `code-boundaries.test.mjs`, not actual full advance-and-card workflow proof. Separately entry 20 reports `advance.test.mjs` and its real CLI smoke: at original commit the test preconstructs an open plan and completed delivery, then calls CLI advance at the final merge, rather than following every transition from intake. Current `tests/govkit/advance.test.mjs` adds an in-process no-review path with fixture-created plan and explicit delivery-check; it does not establish a real agent's entire CLI interaction. These are observations, not proof that every route fails. Inference: passing disjoint narrow tests and accepting their broad scenario mapping, compounded by a repair-scoped re-review, allowed missing integration and misleading output to escape; no evidence here establishes reviewer or owner awareness or intention. `plans/unified-planner-and-fast-execution/ledger.md` records later gate-snapshot/advance and card changes, proof of scoped test runs and acceptance; it does not establish an end-to-end real-agent run or the exact current failure. The user's report of advance failing and unavailable hints remains to be reproduced and localized independently.
+
+2. **Live-test inventory (high confidence in cited documents; no run performed).** `govkit/standards/live-check.md` requires a concrete pass criterion before running, one setup run, at most two setup fixes, about three counted runs, judge tool calls and state rather than agent claims, realistic unhinted agent prompt, and a planned task with approved run count and cost cap. `tests/scratch-trial/README.md` describes real throwaway git project and bare origin, kit snapshot, real session and logs, and a separate one-moment method with actual replies and cleanup; it says setup is still manual. `tests/scratch-trial/seed-example.mjs` and `task-example.md` are components, not a complete one-command harness. `govkit/audit/four-ways-trial.md` records pass criteria, setup, 22 runs, costs and failures; its retired four-way scenarios must be redesigned for gates rather than copied as current requirements. `tests/TESTING.md` places these trials in slow lane, not everyday tests, requires recording and gives temporary affected-slow-file rules. `govkit/records/testing-guide.md` is a project template, not this repo's populated guide. `tests/govkit-slow/` contains medium temporary-repo/CLI tests, not a real-agent card-following harness found in the targeted search. Model selection and real provider matter; preserve the profile appropriate to the tested role, bound resources, inspect actual transcript/tool calls, stop if setup never reaches the moment and account for scratch cleanup. A live agent run is distinct from deterministic CLI transition and rendered-output tests; none substitutes automatically for the others.
+
+3. **Overlap (medium confidence; worktrees and records are moving).** `records:items/claude-workers-bypass-mode.md` and that worktree's `plans/claude-workers-bypass-mode/change.md` address Paseo Claude worker launch permission mode, not advance/card correctness; its launcher changes could intersect any live-test setup using that provider, while it explicitly excludes other providers. `records:items/research-completeness.md` addresses required evidence coverage, recovery and review inputs, not repair of advance; its evidence-completeness aim overlaps the post-mortem but is separate. Its plan file was not present in the inspected worktree. `records:items/upstream-limit-warnings.md` and its worktree plan address early code/text/test limit warnings and approval timing, not render semantics; direct surface overlap is likely in text limit checks and shared action/delivery modules, so coordinate based on actual merge state. `records:follow-ups/a-line-of-a-card-s-step-that-starts-with-20261208.md` is open and concerns a silently dropped execute-card instruction, potentially adjacent parser/render work but not shown to be the same defect. `records:follow-ups/the-scratch-trial-becomes-a-tool-one-com-20261207.md` is open and proposes a general shipped scratch tool; a bounded live check need not assume that larger tool is delivered. `records:follow-ups/reassess-research-completeness-against-b-20261217.md` remains open and directly concerns avoiding duplicate research machinery. The historical meaning-route follow-up `records:follow-ups/at-meaning-the-planning-card-s-route-lis-20261208.md` is taken, not open; do not count it as an open duplicate. Scratch-workspace cleanup and live-check cost/model follow-ups examined are taken, not open.
+
+## Repository surfaces
+- `plans/mechanical-gates-and-advance/change.md`, `plans/mechanical-gates-and-advance/ledger.md` — exists; promised scenarios, task proofs, independent findings, limited re-check, acceptance and merge.
+- `plans/unified-planner-and-fast-execution/change.md`, `plans/unified-planner-and-fast-execution/ledger.md` — exists; later related gate/card changes, review and acceptance.
+- `tests/govkit/advance.test.mjs`, `tests/govkit/advance-smoke.test.mjs`, `tests/govkit/render.test.mjs` — exists; scoped integration, smoke and projection tests; historical original versions inspected through `git show e360a9d61`.
+- `govkit/standards/live-check.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md` — exists; live and testing standards. Root `standards/` is missing; standards actually live under `govkit/standards/`.
+- `tests/TESTING.md`, `govkit/records/testing-guide.md`, `tests/scratch-trial/README.md`, `tests/scratch-trial/seed-example.mjs`, `tests/scratch-trial/task-example.md`, `govkit/audit/four-ways-trial.md` — exists; lane policy, template and real-agent trial materials.
+- `tests/govkit-slow/` — exists; targeted text search found temporary-repository and delivery-check harnesses, not an agent-observation harness; not every file was read.
+- `records:items/claude-workers-bypass-mode.md`, `records:items/research-completeness.md`, `records:items/upstream-limit-warnings.md` — exists on records branch; approved wanted items. Concurrent worktree plan files for Claude and limit warnings exist; research-completeness plan file not found at that worktree path.
+- `records:follow-ups/` — exists; specific open and taken items cited above. Records branch inspected via `git show`, without checkout or mutation.
+
+## External sources
+None needed: the question concerns this repository's own history, tests and plans.
+
+## What this changes
+Rules in an explicit observable CLI journey across meaningful gates, negative/unavailable routes and fresh/same-session card states, plus a separately scoped realistic live-agent observation task if approved. Require scenario-to-proof mapping to demonstrate the actual claimed behaviour, not merely passing a named test. Reuse/adapt documented scratch method, explicitly plan run count, cost, model and cleanup. Do not absorb the separate research-completeness, general scratch-tool, provider bypass or warning-policy work by implication. These are planning implications, not owner-approved scope or requirement changes.
+
+## Not checked
+Budget stopped before a complete per-scenario historical test audit, exhaustive records-branch follow-up inventory, detailed current code-path diagnosis or reproduction of the reported advance/route-hint failures, and before all later unified review and acceptance entries were read in full. No tests or real agent runs were performed. No conclusion that the full requested post-mortem is settled; further targeted work is required before relying on an exact failure-cause claim. Concurrent worktrees may change after inspection.
+
+## Supersedes
+none
