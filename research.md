@@ -33019,3 +33019,28 @@ No tests run, live host configuration read or edited, external sources consulted
 ## Supersedes
 
 None.
+
+---
+
+entry: 445
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: ddb3dd3ce
+summary: Reserving `providers.default` resolves the CLI selection-vs-clearing collision consistently with `profile_sets.default` and standard CLI practice.
+concerns: provider-model-matrix
+
+
+## Question
+How should `govkit models provider` distinguish selecting a named provider from clearing an active provider selection without colliding with a user-defined provider name?
+
+## What was read
+- `govkit/bin/lib/models.mjs` (lines 75, 222–245): `profile_sets.default` is explicitly reserved so `govkit models use default` unambiguously clears `active_set`.
+- Established CLI practice (e.g. `git config --unset` vs reserved sentinel keywords like `default`/`none`/`auto` in `kubectl`, `docker`, `gcloud`, `npm`): either use a separate verb/flag (`--clear`/`unset`) or reserve the sentinel keyword in the config schema so no user key can shadow it.
+
+## Answer
+Reserving `default` as a disallowed key in `providers` (matching `profile_sets.default` in `models.mjs:75`) makes `govkit models provider <target> default` and `govkit models provider default` unambiguous while keeping one consistent pattern across `models use` and `models provider`. High confidence.
