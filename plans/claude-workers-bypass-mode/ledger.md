@@ -1,2 +1,33 @@
 # Plan ledger: claude-workers-bypass-mode
 phase1-ratings: risk=low openness=low reach=low
+
+---
+
+entry: 1
+kind: plan-review
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: plan-review
+route: findings
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: 4bb93fb99
+summary: Findings: keep planner permissions unchanged and correct ratings, task profile, and proof.
+reviewer: independent · openai-codex/gpt-6.2-sol
+level: review
+meaning-unchanged: yes
+
+## Checked
+Commit `4bb93fb9955505ddeef9151843b8efca46f11d81`: the change plan and packet's wanted item, sessions purpose and requirements; `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, their hand-over callers in `hand.mjs` and `hand-standalone.mjs`, the fast launch test files and slow hand-over coverage; `govkit/rules/ratings.md`, `tests/TESTING.md`, `govkit/docs/hand-over.md`, and the packet's code design and testing standards. No plan approval was recorded. No tests run in this review.
+
+## Judgment
+Findings; not ready for approval as written. The item serves the sessions purpose by keeping unattended workers from waiting on permission prompts. One pure policy owner and thin transport wiring are appropriate; duplicating the provider check is not simpler to maintain. The planned task has four steps and four files and no evident context-budget issue; it still crosses the separate four-file profile threshold. Openness is low for the stated problem. The packet reports checking the Paseo interfaces at intent; mock-based proof can pin what govkit sends but does not observe native Claude honoring it. No broad research, configuration change or execution exception is warranted. The hand-over guide need not duplicate the exact flags, but the plan's “internal” documentation rationale misses the owner-visible permission change; decide explicitly where to explain the worker-only behavior and what happens to permission prompts.
+
+## Findings
+- [open] The planned provider-only CLI check would also bypass permissions for native Claude planners, outside the worker-only item. Scope the launch policy to worker callers, list any additional caller and test surfaces in Parts affected, and prove the planner exclusion. · evidence: `startPlanner` and `handPlanningOn` in `govkit/bin/lib/hand.mjs` call `startWorker` with the selected provider and no notice; the CLI branch is shared. · touches: tasks
+- [open] Risk is at least middle: this removes an interactive tool-approval guard, not just a launch argument. Account for actions an unattended worker can take before owner intervention, which reverting the launcher cannot undo, and assess whether worker access to live or shared resources calls for high risk. · evidence: `govkit/rules/ratings.md` stakes anchors; `Risks and assumptions` covers only a renamed mode ID. · touches: meaning
+- [open] Reach is at least middle. Rerate on the corrected Parts affected, including shared session-launch callers even when their behavior must stay unchanged. · evidence: `govkit/rules/ratings.md` rates a few dependent in-use parts or a part others depend on as middle; the plan already names two cooperating launcher modules plus two proof files. · touches: meaning
+- [open] Split the four-file task into bounded executor tasks or justify a strong-executor profile. · evidence: the launch-mode task writes four files; `govkit/rules/ratings.md` sets the executor threshold at one to three files and requires splitting or strong-executor for four or more. · touches: tasks
+- [open] Pin the affected slow launch coverage in task Proof rather than naming only the fast tests. · evidence: `tests/TESTING.md` requires this when touched code is covered by slow tests; `hand-return.test.mjs` and `hand-rereview.test.mjs` exercise the notice path, while `hand-packets.test.mjs`, `hand-end.test.mjs`, `action-intent.test.mjs`, and `loop-hand.test.mjs` exercise worker or planner CLI starts. · touches: tasks
+- [open] Prove the actual adapter boundaries and put red before the fix in the task order. Assert the mode or its absence on the serialized service request from `startWorker` (the existing `callService` seam can capture it in-process), and on argv when a notice launch falls back to the CLI. Preserve the existing non-Claude payload and argv contracts rather than duplicating them. · evidence: the service scenario currently proposes checking only the request builder; the unit steps list production changes before their red checks. `tests/govkit/launch-contract.test.mjs` already asserts the exact Pi request, and `tests/govkit/launch.test.mjs` the exact Pi argv. · touches: tasks
