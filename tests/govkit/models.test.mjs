@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {TIERS, TIER_ROLES, WORKERS, TASK_WORKERS, SLOTS, TASK_SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from '../../govkit/bin/lib/profiles.mjs';
+import {PROVIDER_GROUPS, providersOf, activeProvidersOf, matrixSlotsOf, applyActiveProvider, formatActiveProviders} from '../../govkit/bin/lib/model-matrix-core.mjs';
 import {parse, choice, slotsOf, mergeSlots, resolveSlotsFrom, placeSession, coversChoice, escalateProfile, exceedsWorkerCeiling, standingLine} from '../../govkit/bin/lib/models-core.mjs';
 import {resolveModels, resolveProfiles, hostFile, modelsList, modelsSet, readingLimitLine, ratingsOf, phaseOneRatingWords, standing, standingText} from '../../govkit/bin/lib/models.mjs';
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
@@ -428,4 +429,41 @@ test('worker ceilings use the unit-specific provider, model and effort allowlist
   assert.equal(exceedsWorkerCeiling({...exec, thinking: 'medium'}, slots), true);
   assert.equal(exceedsWorkerCeiling({...research, thinking: 'unknown'}, slots, {unit: 'research'}), true);
   assert.equal(exceedsWorkerCeiling(null, slots, {unit: 'research'}), true);
+});
+
+
+test('provider matrix resolves groups, profile overrides, aliases and researcher fallback', () => {
+  const providers = providersOf({alpha: {provider: 'pi', tiers: {low: {planner: {model: 'p', thinking: 'low'}, reviewer: {model: 'r', thinking: 'high'}}}, workers: {executor: {model: 'e', thinking: 'medium'}, 'strong-executor': {model: 's', thinking: 'high'}}}, beta: {workers: {executor: {model: 'b', thinking: 'low'}}}}, 'host.yaml');
+  const active = activeProvidersOf({workers: 'alpha', executor: 'beta', 'low.planner': 'alpha'}, providers, 'host.yaml');
+  const slots = matrixSlotsOf(providers, active, 'host.yaml');
+  assert.deepEqual(slots.executor, {provider: 'beta', model: 'b', thinking: 'low'});
+  assert.deepEqual(slots.researcher, {provider: 'pi', model: 'e', thinking: 'medium'});
+  assert.deepEqual(slots['low.planner'], {provider: 'pi', model: 'p', thinking: 'low'});
+  assert.deepEqual(slots['strong-executor'], {provider: 'pi', model: 's', thinking: 'high'});
+  assert.deepEqual(PROVIDER_GROUPS.workers, ['executor', 'strong-executor', 'researcher']);
+  assert.match(formatActiveProviders(active), /workers.*alpha/);
+});
+
+test('provider matrix rejects reserved names, partial and row-level provider settings', () => {
+  assert.throws(() => providersOf({default: {}}, 'host.yaml'), /host\.yaml.*default/);
+  for (const row of [{model: 'm'}, {thinking: 'low'}, {model: 'm', thinking: 'low', provider: 'pi'}])
+    assert.throws(() => providersOf({a: {workers: {executor: row}}}, 'host.yaml'), /host\.yaml.*providers\.a.*executor/);
+});
+
+test('provider matrix refusals identify invalid selections and missing slots', () => {
+  const providers = providersOf({a: {workers: {executor: {model: 'm', thinking: 'low'}}}}, 'host.yaml');
+  assert.throws(() => activeProvidersOf({workers: 'missing'}, providers, 'host.yaml'), /host\.yaml.*workers.*missing/);
+  assert.throws(() => activeProvidersOf({unknown: 'a'}, providers, 'host.yaml'), /host\.yaml.*unknown/);
+  assert.throws(() => matrixSlotsOf(providers, {workers: 'a'}, 'host.yaml'), /host\.yaml.*workers.*a.*strong-executor/);
+});
+
+test('provider selection sets, clears one, clears all and refuses invalid choices', () => {
+  const doc = {providers: {a: {workers: {executor: {model: 'm', thinking: 'low'}, 'strong-executor': {model: 's', thinking: 'high'}}}}};
+  const set = applyActiveProvider(doc, 'workers', 'a', 'host.yaml');
+  assert.deepEqual(set.active_providers, {workers: 'a'});
+  assert.equal(doc.active_providers, undefined);
+  assert.equal('active_providers' in applyActiveProvider(set, 'workers', 'default', 'host.yaml'), false);
+  assert.equal('active_providers' in applyActiveProvider(set, 'default', undefined, 'host.yaml'), false);
+  assert.throws(() => applyActiveProvider(doc, 'workers', 'missing', 'host.yaml'), /missing/);
+  assert.throws(() => applyActiveProvider(doc, 'unknown', 'a', 'host.yaml'), /unknown/);
 });

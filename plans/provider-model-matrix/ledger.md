@@ -199,3 +199,39 @@ Passed. All eight findings from the previous review (2.1–2.8) are resolved: ri
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: provider-model-matrix
+action: execute
+route: delivered
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 660fab2f1
+summary: Added pure provider matrix module govkit/bin/lib/model-matrix-core.mjs, unit tests in tests/govkit/models.test.mjs, and its code-limits.txt entry.
+task: 1
+outcome: done
+worker: executor (attempt 1) + planner verification
+
+
+## Done
+Added `govkit/bin/lib/model-matrix-core.mjs` (pure `PROVIDER_GROUPS`, `providersOf`, `activeProvidersOf`, `matrixSlotsOf`, `applyActiveProvider`, `formatActiveProviders` with no I/O), added 4 unit test blocks in `tests/govkit/models.test.mjs`, and added its line-count entry in `tests/govkit/code-limits.txt`.
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs tests/govkit/code-limits.test.mjs`: 28/28 tests passed (exit 0). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -33,6 +33,7 @@ govkit/bin/lib/level.mjs 238
 govkit/bin/lib/loop-core.mjs 557
 govkit/bin/lib/loop.mjs 249
 govkit/bin/lib/measure.mjs 117
+govkit/bin/lib/model-matrix-core.mjs 98
 govkit/bin/lib/models-core.mjs 147
 govkit/bin/lib/models.mjs 277
 govkit/bin/lib/paths.mjs 45
