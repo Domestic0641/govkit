@@ -179,3 +179,14 @@ Actions: none
 Proof: Inspect `govkit/docs/hand-over.md` and `govkit/docs/action-command.md` against the implemented schema and CLI.
 Where: a worker
 Profile: strong-executor: Writes user-facing documentation wording (fallback from low.planner due to follow-up revising-an-open-plan-to-add-an-executio-20261219).
+
+### 5. Report active provider selection in `modelsProvider` and assert in CLI test
+Realizes: Providers define a model matrix selectable by group or profile
+Write: `govkit/bin/lib/models.mjs`, `tests/govkit/provider.test.mjs`
+Read: `govkit/bin/lib/model-matrix-core.mjs`
+Verify: command
+Actions: none
+- 5.1 `govkit/bin/lib/models.mjs`: Report the new active provider selection (or cleared state) in `modelsProvider` output, remove duplicate `(${level})` in `modelsList`, and include `providers` and `active_providers` in `hostSettings` unknown-key error text.
+- 5.2 `tests/govkit/provider.test.mjs`: Assert `govkit models provider` stdout reports the updated active provider selection and cleared state.
+Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs` passes.
+Where: a worker

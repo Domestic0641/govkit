@@ -473,5 +473,25 @@ Returned with `findings` (1 open finding on Scenario 2 output).
 - **Task 2/3 proof note:** Evidence entries 8 and 9 ran `tests/govkit/code-boundaries.test.mjs` because `tests/govkit/code-limits.test.mjs` does not exist; the full project check (`tests/govkit/*.test.mjs`) ran `code-boundaries.test.mjs` and passed.
 
 ## Findings
-- [open] `modelsProvider` in `govkit/bin/lib/models.mjs` returns only `active provider selection updated in ${file}\n` instead of reporting the new active selection (or that active providers were cleared), missing Scenario 2 ("and the new active selection is reported"), and the CLI test in `tests/govkit/provider.test.mjs` does not assert the reported selection · evidence: `govkit/bin/lib/models.mjs:233` and `tests/govkit/provider.test.mjs:259-297` · touches: delivery
+- [corrected] `modelsProvider` in `govkit/bin/lib/models.mjs` returns only `active provider selection updated in ${file}\n` instead of reporting the new active selection (or that active providers were cleared), missing Scenario 2 ("and the new active selection is reported"), and the CLI test in `tests/govkit/provider.test.mjs` does not assert the reported selection · evidence: `govkit/bin/lib/models.mjs:233` and `tests/govkit/provider.test.mjs:259-297` · touches: delivery · why: Appended Task 5 to report the new active provider selection (or cleared state) from modelsProvider and assert it in CLI tests.
 - [note] `modelsList` formats active providers as `Active providers (${level}): ${formatActiveProviders(active)} (${level}).`, repeating `(${level})` twice on the same line, and `hostSettings` in `govkit/bin/lib/models.mjs:60` omits `providers` and `active_providers` from its unknown-key error list.
+
+---
+
+entry: 12
+kind: owner-answer
+record: plan-ledger
+plan: provider-model-matrix
+action: planning
+route: corrected
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: Yes and how we do prove it is actually working
+base: 90a6b6437
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 7
+- entry 11
