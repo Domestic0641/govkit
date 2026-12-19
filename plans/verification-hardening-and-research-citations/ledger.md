@@ -743,3 +743,42 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: c50ce1e59
+summary: Added tests/govkit/cli-smoke.test.mjs: three real, unmocked CLI runs in scratch git repos covering the question-citation refusal, the worker-ceiling refusal and the executor coupling warning.
+task: 8
+outcome: done
+worker: tasks-20261219025158 · claude-sonnet-5-5
+
+## Done
+Created `tests/govkit/cli-smoke.test.mjs`. Each test builds a scratch repository with the shared fixtures (`inRepo`, removed in its `finally`). It then runs `node govkit/bin/govkit.mjs` as a child process with no mocks and asserts exit codes and output.
+- A plan whose Research relied on cites question entry #1 exits 1 with "Research relied on: #1 is a question no report answers yet; cite the report or note…".
+- A handed task whose Profile is high.reviewer exits 1 on `plan written --check` with "task 1: Profile high.reviewer resolves to … above the worker ceiling".
+- An executor task writing 4 files across 2 directories exits 0 with "task 1: Write lists 4 files across 2 directories on executor; consider strong-executor or splitting", and no ceiling refusal.
+
+## Proof observed
+- Command: node --test tests/govkit/cli-smoke.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no. The ceiling refusal is the plan check's (`plan written --check`) Profile ceiling check, which runs before review. It is not the `hand` launch refusal.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
