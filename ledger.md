@@ -11345,3 +11345,64 @@ Planner: when you say yes, it starts on the high tier's high.planner (antigravit
 - The wanted item is recorded: item 1, Converge on govkit advance and tighten rendered cards (advance-and-card-convergence).
 
 How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 104
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-19
+session: bae7b744-f55b-4add-b800-23bb40061f02
+authority: Yes
+base: b29e8df9e
+summary: Intent for provider-model-matrix: provider x profile model matrix selectable by role group or individual profile
+concerns: provider-model-matrix (model-selection)
+checked: 2026-12-19T05:02:34.012Z
+recorded: 2026-12-19T05:05:42.638Z
+
+## Approved
+- item provider-model-matrix
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Affects model selection and config validation across all hand-overs, must preserve existing profile_sets and worker ceiling checks, fully reversible via git
+- Openness: middle: Several viable YAML schema shapes, CLI subcommand forms, and precedence rules with profile_sets and direct slot overrides
+- Reach: middle: Touches interdependent config, model resolution, CLI, model-selection capability, docs, and tests
+
+### Item 1 of 1: Select models from a provider matrix by role group or profile
+
+- Capability: model-selection (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, switching providers across planners, reviewers, and workers requires duplicating whole `profile_sets` for every combination of providers. Pairing different providers for cross-model planning and review means maintaining combinatorial copies instead of defining each provider's models once.
+
+**What changes**
+
+- Host and project model settings can define a provider matrix: each named provider maps the existing profiles (`executor`, `strong-executor`, `low`/`medium`/`high` `planner`/`reviewer`, and optionally `researcher`, which defaults to that provider's `executor` when omitted) to a model and effort.
+- Active selection chooses which provider runs all planners, all reviewers, all workers, or any individual profile, with per-profile selections overriding group selections and direct slot overrides still winning on top.
+- A `govkit models` command switches active providers by role group or individual profile in the host config without hand-editing YAML, and `govkit models` displays the active provider selections alongside resolved slots.
+- Existing `profile_sets` and `active_set` configurations continue to work unchanged.
+
+**You will see**
+
+- `govkit models` shows the active provider selections (by group and any per-profile overrides) and each resolved slot's provider, model, and effort.
+- Switching all planners or all reviewers to another provider (or overriding one profile like `high.reviewer`) takes one command and immediately changes what `govkit models` resolves, while unknown providers or missing profile entries are refused without editing the file.
+
+**Not included**
+
+- Changing the nine profile names, removing `researcher`, or renaming `executor`/`strong-executor` to `worker`/`strong-worker` (tracked as a separate follow-up).
+- Changing how difficulty ratings pick a tier (`low`, `medium`, `high`) or which role uses which slot (for example, `delivery-reviewer` continuing to use the tier's `planner` slot).
+- Automatically rewriting `~/.config/govkit/model-roles.yaml` during install or tests (migrating the owner's host config to the new 3-provider matrix is handled explicitly on the owner's go-ahead).
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Select models from a provider matrix by role group or profile (provider-model-matrix).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
