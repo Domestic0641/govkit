@@ -426,3 +426,29 @@ Unchanged protected sections: Items, Executive summary, Actions that need a yes,
 ## What changed
 - Added `config.mjs`, `gates-core.mjs`, `advance.mjs`, `models-core.mjs`, `govkit/docs/action-command.md`, and affected test files to `## Parts affected`, `## What changes where`, and `## Tasks` to settle all six `tasks`-only findings from plan review entry 7 (no scope, requirement, or kit-text change).
 - Reassessed Task 1 from `strong-executor` to `executor` (mechanical policy edit + test pins).
+
+---
+
+entry: 9
+kind: plan-review
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: plan-review
+route: passed
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 3f7691d9e
+summary: In-context re-check passed: all six tasks-only findings from entry 7 are resolved on commit 3f7691d9e.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 3f7691d9e: plans/verification-hardening-and-research-citations/change.md; plans/verification-hardening-and-research-citations/ledger.md (entries 7 and 8); items verification-hardening-and-research-citations; purposes execution, model-selection, review, research; owner-approved in-context re-check against all six tasks-only findings from entry 7.
+
+## Judgment
+Passed. All six tasks-only findings from entry 7 are resolved cleanly without altering owner-approved Meaning or scope: (7.1) `config.mjs`, `new: tests/govkit/config.test.mjs`, and `govkit/docs/action-command.md` are in Parts affected, Documentation, Task 3, and Task 7; (7.2) `gates-core.mjs`, `advance.mjs`, `gates-core.test.mjs`, and `advance.test.mjs` are wired into Task 3 so small in-context CLI edits and reused reviews cannot bypass smoke verification; (7.3) Task 5 protects both `answers:` and projected `Research relied on` citations on each append/retry and Task 6 verifies intended report contents in fresh review packets; (7.4) pure ceiling/exception helper lives in `models-core.mjs` (no `plan` -> `hand-core` cycle), `hand-core.mjs` supports actual exception syntax, and `checkPlan`/`planWarnings` are tested across all callers; (7.5) red-first CLI tests sit with Tasks 2 and 6, `tests/govkit-slow/action-intent.test.mjs` is pinned in Task 5, and Task 8 serves as final isolated non-mocked CLI smoke verification; (7.6) Task 1 is reassigned to `executor` and Task 7 preserves cross-seam coupling vs uniform single-seam edits.
+
+## Findings
+none
