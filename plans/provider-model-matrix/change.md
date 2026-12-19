@@ -48,9 +48,9 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 ## Decisions
 
 ### YAML schema for `providers` and `active_providers`
-- **Choice:** Add top-level `providers:` (mapping `<name>` to `{provider?, tiers?, workers?}`, where `provider` defaults to `<name>`, and `researcher` falls back to `executor` when omitted) and `active_providers:` (mapping `planners`, `reviewers`, `workers`, or any of the 9 canonical slot names to a defined `<name>`).
-- **Why:** Reuses the existing `tiers`/`workers` slot structure, lets a matrix key be either a Paseo provider id (`claude`, `antigravity`) or a friendly alias (`openai` with `provider: pi`), and avoids combinatorial `profile_sets` copies.
-- **Rejected:** Extending `profile_sets` with provider-merging syntax — mixes two concepts and complicates `active_set` validation.
+- **Choice:** Add top-level `providers:` (mapping `<name>` to `{provider?, tiers?, workers?}`, where `provider` defaults to `<name>`, `default` is reserved and refused as a provider name, every defined slot row must supply both `model` and `thinking` with no row-level `provider` override, and `researcher` falls back to `executor` when omitted) and `active_providers:` (mapping `planners`, `reviewers`, `workers`, or any of the 9 canonical slot names to a defined `<name>`).
+- **Why:** Reuses the existing `tiers`/`workers` slot structure, lets a matrix key be either a Paseo provider id (`claude`, `antigravity`) or a friendly alias (`openai` with `provider: pi`), prevents partial rows from silently inheriting a different model/effort, reserves `default` consistently with `profile_sets.default` (`#445`), and avoids combinatorial `profile_sets` copies.
+- **Rejected:** Extending `profile_sets` with provider-merging syntax — mixes two concepts and complicates `active_set` validation. Allowing partial rows or row-level `provider` — risks silent model/effort mismatch or conflicting provider IDs.
 
 ### Precedence within a config level
 - **Choice:** Within each level (host or project), merge in order: `active_set` → `active_providers` groups (`planners`, `reviewers`, `workers`) → `active_providers` per-profile overrides → direct top-level `tiers`/`workers` overrides. Across levels, `kit` < `host` < `project` fieldwise as today.
@@ -58,9 +58,9 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 - **Rejected:** Making `active_providers` mutually exclusive with `active_set` — unnecessary restriction when a clear merge order handles both cleanly.
 
 ### CLI subcommand for switching active providers
-- **Choice:** `govkit models provider <target> <provider|default>` to set or clear one group/profile target, and `govkit models provider default` to clear all `active_providers`. Delete `active_providers` from the YAML object when empty so `renderReadableYaml` never writes `{}` (which `inlineMapAt` rejects on re-read).
-- **Why:** Mirrors `govkit models use <set>` (`default` clears), validates before writing, and avoids the empty-map YAML round-trip trap identified in research `#444`.
-- **Rejected:** Overloading `govkit models use` with 1- and 2-arg forms — ambiguous between set names and group/profile targets.
+- **Choice:** `govkit models provider <target> <provider|default>` to set or clear one group/profile target, and `govkit models provider default` to clear all `active_providers`. Reserve `providers.default` so `default` never collides with a provider name (`#445`). Delete `active_providers` from the YAML object when empty, and re-parse the serialized candidate with `parse(content, file)` before replacing the host file so no unreadable YAML (including any inline `{}` block) is ever written.
+- **Why:** Mirrors `govkit models use <set>` (`default` clears), validates both the input and the serialized output before writing, and avoids the empty-map YAML round-trip trap identified in research `#444`.
+- **Rejected:** Overloading `govkit models use` with 1- and 2-arg forms — ambiguous between set names and group/profile targets. Adding a separate `--clear`/`unset` flag — splits convention from `govkit models use default`.
 
 ## Simpler alternatives considered
 - Supporting `providers`/`active_providers` only in host config (not project `govkit.yaml`): rejected because the approved item explicitly requires both host and project model settings.
@@ -68,7 +68,7 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 
 ## Risks and assumptions
 - Assumes: `renderReadableYaml` output for `providers` and `active_providers` parses back cleanly with `parseReadableYaml` and `inlineMapAt` as long as empty maps are omitted (checked: research `#444` inspected `yaml.mjs` and `models-core.mjs:22–26`).
-- Risk: `modelsProvider` rewriting `model-roles.yaml` strips comments and custom formatting (same as `modelsUse`) → validate completely before writing, refuse without touching the file on any error, and cover round-trip re-read in tests.
+- Risk: `modelsProvider` rewriting `model-roles.yaml` strips comments and custom formatting on a successful rewrite (same as `modelsUse`) → document this behavior explicitly, validate both input and the serialized candidate with `parse(content, file)` before writing so invalid input or unparseable output never touches the file, and test preservation on failure.
 - Risk: Existing `profile_sets`, `active_set`, or worker ceiling checks could regress → keep `resolveSlotsFrom` and `exceedsWorkerCeiling` contracts unchanged and run `models.test.mjs`, `provider.test.mjs`, and `launch.test.mjs`.
 
 ## How each scenario is shown
@@ -96,11 +96,13 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 - `govkit/bin/lib/config.mjs`: Allow and validate `providers` and `active_providers` in `govkit.yaml`, exposing resolved matrix slots · used by: `govkit/bin/lib/models.mjs`
 - `govkit/bin/lib/models.mjs`: Wire host/project `providers` and `active_providers` into `hostSettings`, `projectSettings`, `modelsList`, and add `modelsProvider` · used by: `govkit/bin/govkit.mjs`, `tests/govkit/provider.test.mjs`
 - `govkit/bin/govkit.mjs`: Add `models provider <target> <provider|default>` and `models provider default` dispatch and usage text · used by: CLI users, `tests/govkit/provider.test.mjs`
-- `govkit/docs/hand-over.md`: Document `providers`, `active_providers`, precedence, and `govkit models provider` CLI · used by: owners configuring models
+- `govkit/docs/hand-over.md`: Document `providers`, `active_providers`, precedence, `govkit models provider` CLI, and comment-stripping rewrite behavior · used by: owners configuring models
+- `govkit/docs/action-command.md`: Add `govkit models provider` row linking to `govkit/docs/hand-over.md` · used by: CLI command reference readers
+- `capabilities/model-selection.md`: Applied at completion by the kit from `# Intent` (not edited by a task) · used by: governance spec
 - `tests/govkit/models.test.mjs`: Unit tests for `model-matrix-core.mjs` · used by: fast test suite
 - `tests/govkit/provider.test.mjs`: Integration and CLI tests for host/project matrix resolution, display, `profile_sets` compatibility, and `govkit models provider` · used by: fast test suite
-- `tests/govkit/code-limits.txt`: Add line-count entry for `govkit/bin/lib/model-matrix-core.mjs` (and adjust `models.mjs`/`config.mjs`/`govkit.mjs` only if needed) · used by: `tests/govkit/code-limits.test.mjs`
-- Evidence read: research `#444` (repo map of `models-core.mjs`, `models.mjs`, `config.mjs`, `govkit.mjs`, `yaml.mjs`, `capabilities/model-selection.md`, docs, and tests).
+- `tests/govkit/code-limits.txt`: Add line-count entry for `govkit/bin/lib/model-matrix-core.mjs` only (existing modules stay within their current limits) · used by: `tests/govkit/code-limits.test.mjs`
+- Evidence read: research `#444` (repo map of `models-core.mjs`, `models.mjs`, `config.mjs`, `govkit.mjs`, `yaml.mjs`, `capabilities/model-selection.md`, docs, and tests) and `#445` (established CLI practice for reserved `default` vs `--clear`).
 
 ## What changes where
 
@@ -110,23 +112,26 @@ Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer
 | `config.mjs` | `readConfig` | Allow `providers` and `active_providers` in `govkit.yaml`, validate via `model-matrix-core.mjs` |
 | `models.mjs` | `hostSettings`, `projectSettings`, `modelsList`, `modelsProvider` | Merge `active_set` → `matrixSlots` → direct `tiers`/`workers`; display active providers; implement host switch |
 | `govkit.mjs` | `models` dispatch & usage | Route `govkit models provider <target> <provider\|default>` and `govkit models provider default` |
-| `govkit/docs/hand-over.md` | Models section | Document `providers`, `active_providers`, precedence, and `govkit models provider` |
+| `govkit/docs/hand-over.md` | Models section | Document `providers`, `active_providers`, precedence, `govkit models provider`, and comment-stripping rewrite behavior |
+| `govkit/docs/action-command.md` | Command reference | Add `govkit models provider` row linking to `govkit/docs/hand-over.md` |
 
 ## Kit text proof
 not applicable: no kit cards, rules, preamble, or templates are changed.
 
 ## Research relied on
 - `#444`: Mapped `models-core.mjs`, `models.mjs`, `config.mjs`, `govkit.mjs`, `yaml.mjs` (including the empty-map `{}` round-trip constraint), `capabilities/model-selection.md`, docs, and test files.
+- `#445`: Established CLI practice comparison for selection vs clearing, confirming reserved `providers.default` matches `profile_sets.default`.
 
 ## Tasks
 
 ### Tests
-- Pure provider-matrix validation and resolution (`providersOf`, `activeProvidersOf`, `matrixSlotsOf`, `applyActiveProvider`) · wrong group expansion, missing `researcher`→`executor` fallback, silent substitution on missing slot, or empty-map YAML write · in-process unit tests in `tests/govkit/models.test.mjs` · Task 1
-- Host and project matrix resolution, precedence (`active_set` < groups < per-profile < direct overrides; project over host), invalid/incomplete refusals, and `modelsList` display · broken layer precedence or `profile_sets` regression · in-process tests in `tests/govkit/provider.test.mjs` · Task 2
+- Pure provider-matrix validation and resolution (`providersOf`, `activeProvidersOf`, `matrixSlotsOf`, `applyActiveProvider`) · wrong group expansion, `providers.default` collision, partial (model-only/effort-only) or row-level `provider` rows, missing `researcher`→`executor` fallback, silent substitution on missing slot, or empty-map YAML write · in-process unit tests in `tests/govkit/models.test.mjs` · Task 1
+- Host and project matrix resolution, precedence (`active_set` < groups < per-profile < direct overrides; project over host), invalid/incomplete refusals, `modelsList` display, serialized candidate validation before host write (including empty block outside `active_providers`), and slow hand-over packet proof · broken layer precedence, corrupted host file, or `profile_sets`/launch regression · in-process tests in `tests/govkit/provider.test.mjs` + `tests/govkit-slow/hand-packets.test.mjs` · Task 2
 - CLI `govkit models provider` switching, clearing, and no-write refusal on invalid input · corrupted host config or wrong CLI arity/dispatch · CLI subprocess tests in `tests/govkit/provider.test.mjs` · Task 3
 
 ### Documentation
-- `govkit/docs/hand-over.md` · owners configuring models · user documentation · Document `providers` and `active_providers` YAML schema, precedence with `profile_sets` and direct overrides, and `govkit models provider` CLI · Task 4
+- `govkit/docs/hand-over.md` · owners configuring models · user documentation · Document `providers` and `active_providers` YAML schema, reserved `default`, precedence with `profile_sets` and direct overrides, `govkit models provider` CLI, and comment-stripping rewrite behavior · Task 4
+- `govkit/docs/action-command.md` · CLI command reference readers · user documentation · Add `govkit models provider` row linking to `govkit/docs/hand-over.md` · Task 4
 
 ### 1. Add pure provider-matrix module and unit tests
 Realizes: Providers define a model matrix selectable by group or profile
@@ -134,44 +139,43 @@ Write: `new: govkit/bin/lib/model-matrix-core.mjs`, `tests/govkit/models.test.mj
 Read: `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/yaml.mjs`
 Verify: command
 Actions: none
-- 1.1 `new: govkit/bin/lib/model-matrix-core.mjs`: Implement pure `PROVIDER_GROUPS`, `providersOf`, `activeProvidersOf`, `matrixSlotsOf`, `applyActiveProvider`, and `formatActiveProviders` with no I/O imports; `researcher` falls back to `executor` when omitted; `applyActiveProvider` deletes `active_providers` when empty.
-- 1.2 `tests/govkit/models.test.mjs`: Add unit tests for valid matrix resolution (groups, per-profile override, `researcher` fallback, optional `provider` alias), invalid/incomplete refusals naming file, selection, and missing slot, and `applyActiveProvider` set/clear/clear-all/refuse.
+- 1.1 `new: govkit/bin/lib/model-matrix-core.mjs`: Implement pure `PROVIDER_GROUPS`, `providersOf`, `activeProvidersOf`, `matrixSlotsOf`, `applyActiveProvider`, and `formatActiveProviders` with no I/O imports; reserve `providers.default`; require both `model` and `thinking` on every defined row with no row-level `provider`; fall back `researcher` to `executor` when omitted; delete `active_providers` when empty in `applyActiveProvider`.
+- 1.2 `tests/govkit/models.test.mjs`: Add unit tests for valid matrix resolution (groups, per-profile override, `researcher` fallback, optional `provider` alias), reserved `providers.default` refusal, partial row (model-only, effort-only) and row-level `provider` refusals, invalid/incomplete refusals naming file, selection, and missing slot, and `applyActiveProvider` set/clear/clear-all/refuse.
 - 1.3 `tests/govkit/code-limits.txt`: Add line-count entry for `govkit/bin/lib/model-matrix-core.mjs`.
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/code-limits.test.mjs` passes with all new matrix unit tests green.
 Where: a worker
 
 ### 2. Wire provider matrix into host/project config, resolution, display, and host switch
 Realizes: Providers define a model matrix selectable by group or profile
-Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/code-limits.txt`
+Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `tests/govkit/provider.test.mjs`
 Read: `new: govkit/bin/lib/model-matrix-core.mjs`, `govkit/bin/lib/models-core.mjs`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/config.mjs`: Allow and validate `providers` and `active_providers` in `govkit.yaml` using `model-matrix-core.mjs`, exposing `providers`, `activeProviders`, and `matrixSlots`.
-- 2.2 `govkit/bin/lib/models.mjs`: Support `providers` and `active_providers` in `hostSettings` and `projectSettings` (merging `active_set` → `matrixSlots` → direct `tiers`/`workers`), print active provider selections in `modelsList`, and export `modelsProvider(ctx, {target, provider})`.
-- 2.3 `tests/govkit/provider.test.mjs`: Add tests for host/project matrix resolution, precedence with `profile_sets` and direct overrides, invalid/incomplete refusals, `modelsList` output, and `modelsProvider` round-trip (including clearing last entry without leaving `{}`).
-- 2.4 `tests/govkit/code-limits.txt`: Update limits for `config.mjs` or `models.mjs` only if needed.
-Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-limits.test.mjs` passes.
+- 2.1 `govkit/bin/lib/config.mjs`: Allow and validate `providers` and `active_providers` in `govkit.yaml` using `model-matrix-core.mjs`, exposing `providers`, `activeProviders`, and `matrixSlots`, staying within the existing `code-limits.txt` bound.
+- 2.2 `govkit/bin/lib/models.mjs`: Support `providers` and `active_providers` in `hostSettings` and `projectSettings` (merging `active_set` → `matrixSlots` → direct `tiers`/`workers`), print active provider selections in `modelsList`, and export `modelsProvider(ctx, {target, provider})` which validates the serialized candidate with `parse(content, file)` before replacing the host file, staying within the existing `code-limits.txt` bound.
+- 2.3 `tests/govkit/provider.test.mjs`: Add tests for host/project matrix resolution, precedence with `profile_sets` and direct overrides, invalid/incomplete refusals, `modelsList` output, and `modelsProvider` round-trip plus file-preservation on failure (including an empty block outside `active_providers`).
+Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` passes.
 Where: a worker
 
 ### 3. Add `govkit models provider` CLI subcommand and CLI tests
 Realizes: Providers define a model matrix selectable by group or profile
-Write: `govkit/bin/govkit.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/code-limits.txt`
+Write: `govkit/bin/govkit.mjs`, `tests/govkit/provider.test.mjs`
 Read: `govkit/bin/lib/models.mjs`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/govkit.mjs`: Dispatch `govkit models provider <target> <provider|default>` and `govkit models provider default` to `modelsProvider` and update usage text.
+- 3.1 `govkit/bin/govkit.mjs`: Dispatch `govkit models provider <target> <provider|default>` and `govkit models provider default` to `modelsProvider` and update usage text, staying within the existing `code-limits.txt` bound.
 - 3.2 `tests/govkit/provider.test.mjs`: Add CLI tests running `govkit models provider` to switch groups and individual profiles, clear one target, clear all, verify `govkit models` output updates immediately, and verify invalid provider/target/missing-slot refuses without modifying the host file.
-- 3.3 `tests/govkit/code-limits.txt`: Update limit for `govkit/bin/govkit.mjs` only if needed.
 Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/code-limits.test.mjs` passes.
 Where: a worker
 
-### 4. Update hand-over documentation for the provider matrix
+### 4. Update hand-over and action-command documentation for the provider matrix
 Realizes: Providers define a model matrix selectable by group or profile
-Write: `govkit/docs/hand-over.md`
+Write: `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`
 Read: `new: govkit/bin/lib/model-matrix-core.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/govkit.mjs`
 Verify: observation
 Actions: none
-- 4.1 `govkit/docs/hand-over.md`: Document `providers`, `active_providers`, precedence with `profile_sets` and direct overrides, and `govkit models provider` CLI usage under Models.
-Proof: Inspect `govkit/docs/hand-over.md` against the implemented schema and CLI; run `node --test tests/govkit/models.test.mjs tests/govkit/provider.test.mjs`.
+- 4.1 `govkit/docs/hand-over.md`: Document `providers`, `active_providers`, reserved `default`, precedence with `profile_sets` and direct overrides, `govkit models provider` CLI usage, and comment-stripping rewrite behavior under Models.
+- 4.2 `govkit/docs/action-command.md`: Add `govkit models provider` row linking to `govkit/docs/hand-over.md`.
+Proof: Inspect `govkit/docs/hand-over.md` and `govkit/docs/action-command.md` against the implemented schema and CLI.
 Where: a worker
-Profile: strong-executor: Writes user-facing documentation wording.
+Profile: strong-executor: Writes user-facing documentation wording (fallback from low.planner due to follow-up revising-an-open-plan-to-add-an-executio-20261219).

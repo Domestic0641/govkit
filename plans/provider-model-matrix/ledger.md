@@ -105,14 +105,14 @@ Approval ledger at f25bd0b16, both review packet parts, item and capability, rep
 The matrix serves the approved purpose. Keeping sets and using a separate pure resolver is simpler than changing set semantics. Middle openness fits the few credible designs (not because one was chosen); middle reach fits the related configuration and dispatch components. Tasks have at most four writes and four numbered steps; no evidence suggests a 60k-token task. The three implementation tasks suit executor. Do not build on the current risk assessment or treat the host rewrite as reversible by Git.
 
 ## Findings
-- [open] Raise risk to high and reassess the due gates. A defective host switch changes defaults for other projects on that host and can launch a more expensive model; reverting this branch restores neither the host file nor spent money. · evidence: approved shared-host CLI and cross-project risk anchor in govkit/rules/ratings.md · touches: meaning
-- [open] Resolve the `default` collision: a provider with that allowed name cannot be selected by the approved CLI. Reserve and diagnose the name or use distinct clear syntax, and test the chosen behavior. · evidence: schema accepts named aliases; both switch forms use `default` as an instruction · touches: meaning
-- [open] Require selected rows to supply both model and effort from the selected provider; test model-only and effort-only rows and a conflicting row-level provider. A present but partial row must not silently inherit a different model. · evidence: models-core.mjs choice accepts individual fields, while slotsOf(all:true) requires all nine rows; neither rule alone fits sparse provider tables · touches: tasks
-- [open] Validate the serialized candidate before replacing the file and test preservation on failure, including a parseable empty block outside active_providers. Clearing the last selection fixes only one source of inline `{}`. Document that a successful rewrite loses comments; invalid-input validation does not prevent that loss. · evidence: research 444 identified whole-file serialization and the inline-map refusal; round-trip proof only specifies the last selection · touches: tasks
-- [open] Assign final documentation wording to a reasoned tier slot with the scoped exception shown for approval. Include the command-reference row as a link to the maintained instructions and reconcile Parts affected with the capability delta (identify its governed application, not a second manual edit). · evidence: project profile rule; documentation task names strong-executor solely for wording; action-command.md:20 lists the existing forms; reach names capabilities/model-selection.md but Parts affected omits it · touches: tasks
-- [open] Name affected slow hand-over proof in a task and remove unchanged code reruns from the documentation-only proof. · evidence: tests/govkit-slow/hand-packets.test.mjs exercises model resolution at launch; project slow-lane rule; documentation task reruns two suites after only prose changes · touches: tasks
-- [open] Remove blanket permission to raise existing module limits 'if needed'; plan the seam or return with a measured, justified exception. · evidence: tasks for configuration wiring and CLI dispatch allow limit updates without a bound despite rejecting inlining on size grounds · touches: tasks
-- [open] Complete the brief established-practice comparison required at middle risk/openness, focused on the decision still at issue (unambiguous selection versus clearing). · evidence: research 444 explicitly did not compare external practice; the approved alternatives compare dispatch forms but miss the reserved-name collision · touches: tasks
+- [corrected] Raise risk to high and reassess the due gates. A defective host switch changes defaults for other projects on that host and can launch a more expensive model; reverting this branch restores neither the host file nor spent money. · evidence: approved shared-host CLI and cross-project risk anchor in govkit/rules/ratings.md · touches: meaning · why: Raised risk to high via govkit level and reserved providers.default in schema and tests.
+- [corrected] Resolve the `default` collision: a provider with that allowed name cannot be selected by the approved CLI. Reserve and diagnose the name or use distinct clear syntax, and test the chosen behavior. · evidence: schema accepts named aliases; both switch forms use `default` as an instruction · touches: meaning · why: Raised risk to high via govkit level and reserved providers.default in schema and tests.
+- [corrected] Require selected rows to supply both model and effort from the selected provider; test model-only and effort-only rows and a conflicting row-level provider. A present but partial row must not silently inherit a different model. · evidence: models-core.mjs choice accepts individual fields, while slotsOf(all:true) requires all nine rows; neither rule alone fits sparse provider tables · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
+- [corrected] Validate the serialized candidate before replacing the file and test preservation on failure, including a parseable empty block outside active_providers. Clearing the last selection fixes only one source of inline `{}`. Document that a successful rewrite loses comments; invalid-input validation does not prevent that loss. · evidence: research 444 identified whole-file serialization and the inline-map refusal; round-trip proof only specifies the last selection · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
+- [corrected] Assign final documentation wording to a reasoned tier slot with the scoped exception shown for approval. Include the command-reference row as a link to the maintained instructions and reconcile Parts affected with the capability delta (identify its governed application, not a second manual edit). · evidence: project profile rule; documentation task names strong-executor solely for wording; action-command.md:20 lists the existing forms; reach names capabilities/model-selection.md but Parts affected omits it · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
+- [corrected] Name affected slow hand-over proof in a task and remove unchanged code reruns from the documentation-only proof. · evidence: tests/govkit-slow/hand-packets.test.mjs exercises model resolution at launch; project slow-lane rule; documentation task reruns two suites after only prose changes · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
+- [corrected] Remove blanket permission to raise existing module limits 'if needed'; plan the seam or return with a measured, justified exception. · evidence: tasks for configuration wiring and CLI dispatch allow limit updates without a bound despite rejecting inlining on size grounds · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
+- [corrected] Complete the brief established-practice comparison required at middle risk/openness, focused on the decision still at issue (unambiguous selection versus clearing). · evidence: research 444 explicitly did not compare external practice; the approved alternatives compare dispatch forms but miss the reserved-name collision · touches: tasks · why: Required complete rows with no row-level provider, added pre-write YAML parse check and comment-loss doc, moved Task 4 to here with action-command.md, added slow proof, removed blanket code-limit raises, and added research note #445.
 
 ---
 
@@ -132,3 +132,43 @@ summary: level: risk high (plan provider-model-matrix)
 ## Rounds answered
 - risk high · raised: risk: Shared-host CLI edits ~/.config/govkit/model-roles.yaml across projects and can launch a more expensive model; reverting this branch restores neither the host file nor spent money
 - ratings: sha256:d9ca700054c4c73a1128f95c17186e2c966abfe76ab8c6d6086bd432726bcb81
+
+---
+
+entry: 4
+kind: approval
+record: plan-ledger
+plan: provider-model-matrix
+action: planning
+route: plan written
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: Approve
+base: 8760af681
+summary: Add a provider model matrix (`providers` and `active_providers`) to host (`~/.config/govkit/model-roles.yaml`) and project (`govkit.yaml`) model settings so eac
+approved: revised meaning
+re-check: in context: answers plan-review findings 2.1 through 2.8
+checked: 2026-12-19T05:18:50.694Z
+recorded: 2026-12-19T05:19:06.603Z
+
+
+## Approved
+artifact: plans/provider-model-matrix/change.md
+intent: sha256:de5f989a57a5a4cf3636b9ed7a3d3972727c3163a9d26d340e42824a95e02a9f
+ratings: sha256:d9ca700054c4c73a1128f95c17186e2c966abfe76ab8c6d6086bd432726bcb81
+plan.meaning: sha256:e85bcd04c1b12a1f3206f3e382a7dc3beb6b9840db2ad644da5b4ebcff18fac6
+plan.exceptions: sha256:be605d99eb584aba2ba9efb87cc8bca12d5d4d4191e76f65c2066a73a1146f04
+## Shown to the owner
+#### Risks and assumptions
+
+- Risk: `modelsProvider` rewriting `model-roles.yaml` strips comments and custom formatting on a successful rewrite (same as `modelsUse`) → document this behavior explicitly, validate both input and the serialized candidate with `parse(content, file)` before writing so invalid input or unparseable output never touches the file, and test preservation on failure.
+Removed: Risk: `modelsProvider` rewriting `model-roles.yaml` strips comments and custom formatting (same as `modelsUse`) → validate completely before writing, refuse without touching the file on any error, and cover round-trip re-read in tests.
+
+Workers: 0 executor, 1 strong-executor
+- task 4: strong-executor — Writes user-facing documentation wording (fallback from low.planner due to follow-up revising-an-open-plan-to-add-an-executio-20261219).
+
+Unchanged protected sections: Items, Executive summary, Actions that need a yes, Simpler alternatives considered, How each scenario is shown, Not included, Execution exceptions.
+## What changed
+- Raised risk rating to `high` (shared-host CLI edits `~/.config/govkit/model-roles.yaml` across projects).
+- Reserved `providers.default` so `govkit models provider ... default` never collides with a provider name (`#445`).
+- Required complete `(model, thinking)` rows with no row-level `provider` override, pre-write serialized YAML validation, explicit comment-loss documentation, slow hand-over proof, and planner-authored documentation (`Where: here:`).
