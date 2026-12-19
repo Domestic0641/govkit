@@ -147,3 +147,29 @@ Actions: none
 Proof: `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/loop-hand.test.mjs` exits 0 with all tests passing.
 Where: a worker
 Profile: executor: localized 3-file caller wiring and unit test proof plus affected slow tests
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/lib/hand-standalone.mjs: +1 -1`
+- `- govkit/bin/lib/hand.mjs: +1 -1`
+- `- govkit/bin/lib/launch-core.mjs: +7 -2`
+- `- govkit/bin/lib/launch.mjs: +7 -5`
+- `- tests/govkit/launch-contract.test.mjs: +38 -0`
+- `- tests/govkit/launch.test.mjs: +42 -1`
+
+## What the agent proved
+- task 1: done — Added Claude worker bypass mode to Paseo service and CLI launch paths.
+- task 2: done — Worker callers opt into Claude bypass mode while planner launches remain excluded.
+- delivery check: passed
+
+## Human acceptance
+1. claude-workers-bypass-mode · Claude workers on Paseo start in bypass mode · Claude worker started with finish notice (proof): Serialized `create_agent` service request from `startWorker` includes `settings.modeId: 'bypassPermissions'` when `worker: true` and `provider: 'claude'`
+2. claude-workers-bypass-mode · Claude workers on Paseo start in bypass mode · Claude worker started via Paseo CLI fallback (proof): `startWorker` CLI fallback (`paseo run`) passes `--mode bypassPermissions` when `worker: true` and `provider: 'claude'` (including notice-refused fallback), and omits `--mode` for planners (`worker: false`)
+3. claude-workers-bypass-mode · Claude workers on Paseo start in bypass mode · Non-Claude worker is unchanged (proof): Existing Pi payload and argv contracts stay unchanged, and neither `settings.modeId` nor `--mode` is set for non-`claude` providers (`codex`, `claude-bridge`)
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merge change/claude-workers-bypass-mode into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.

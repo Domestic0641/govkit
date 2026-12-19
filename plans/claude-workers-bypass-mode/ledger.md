@@ -294,3 +294,87 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: delivery-review
+route: passed
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: 922fe1b9c
+summary: Delivery passed: Claude workers on Paseo start in bypassPermissions mode on both service and CLI paths while planners and non-Claude providers remain unchanged.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/launch-contract.test.mjs` · exit 0 · 4.8 s · expected exit 0
+    # Subtest: a notice to a session is queued and does not wait, so an active turn is never interrupted or steered
+    ok 19 - a notice to a session is queued and does not wait, so an active turn is never interrupted or steered
+      ---
+      duration_ms: 38.474218
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4716.397463
+- task 2 · `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/loop-hand.test.mjs` · passed · 124.6 s (expected 120 s) · expected exit 0
+    # Subtest: hand refuses launches exceeding strong-executor unless verified against structured approval ledger or --owner, and rejects prose-only, replay, post-approval edits, or cross-task transfer
+    ok 285 - hand refuses launches exceeding strong-executor unless verified against structured approval ledger or --owner, and rejects prose-only, replay, post-approval edits, or cross-task transfer
+      ---
+      duration_ms: 4973.127917
+      type: 'test'
+      ...
+    1..285
+    # tests 285
+    # suites 0
+    # pass 285
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 124574.286301
+
+## Mechanical check
+- Size: 6 files changed, +96 -10 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 123.1 s (expected 90 s)
+    Time: 123.1 s in the run, against 90 s at growing; 833 tests
+    Test files over 30 s: tests/govkit/advance.test.mjs 40 s in the run (old)
+- Ran long: proof `node --test tests/govkit/launch.test.mjs tests/govkit-slow/hand-return.test.mjs tests/govkit-slow/hand-rereview.test.mjs tests/govkit-slow/hand-packets.test.mjs tests/govkit-slow/hand-end.test.mjs tests/govkit-slow/action-intent.test.mjs tests/govkit-slow/loop-hand.test.mjs` of task 2 took 124.6 s (expected 120 s); the project's check took 123.1 s (expected 90 s); it passed, and a follow-up is offered
+- Proof lines: task 1 5d26bc06549e; task 2 25e023bb0697
+- Inputs: version 1 · project efb4f0cd579a97bc06301a57e7c8611f788793e5d1773188e7a628da290b69c7 · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 421e43f4da802cd809c85ad08a603feb0ea09bfdee0a192181b4b0ed1f11ff16 · proof 2 eac0c53897aa0339778ddb07dc8ceaadf9bbd518a474d9c9897515b340724755
+- Verdicts: project passed; task 1 passed; task 2 passed
+- Checked on: code 0769f397f64c164b127dc3f555ab8f1637683f56 · default branch 86de2d9ef5c779c94a3096203eb43a59101af392 · project check passed
+flags: none
+
+## Checked
+- Commit range `bf66e549b..922fe1b9c` (HEAD `922fe1b9c`)
+- Diff across all 6 changed code/test files: `govkit/bin/lib/launch-core.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/launch.test.mjs`
+- Plan, item `claude-workers-bypass-mode`, capability `sessions`, evidence entries 7 and 8, and mechanical check output
+
+## Judgment
+Passed.
+
+- **Scope and approvals:** All edits stay within approved `# Intent`, the 6 planned files, and clear of `Not included` (non-`claude` providers and native Claude planners remain unchanged; no per-plan or per-role mode configuration was added). No always-ask actions were planned or taken.
+- **Code design and testing standards:** `paseoModeFor(provider, {worker = false} = {})` in `govkit/bin/lib/launch-core.mjs` provides a single pure, fail-closed policy owner; `govkit/bin/lib/launch.mjs` stays a thin I/O adapter forwarding `worker` to `createAgentRequest` and `paseo run`; only worker callers (`hand.mjs` worker hand-over and `hand-standalone.mjs`) opt in with `worker: true`, leaving `startPlanner` and `handPlanningOn` excluded. Tests stub only at the Paseo adapter boundary, clean up temporary directories, and were verified red before production edits and green after.
+- **Criteria and proof:**
+  - *Claude worker started with finish notice:* confirmed by `notice requests set bypass mode only for Claude workers` in `tests/govkit/launch-contract.test.mjs` (task 1 proof: exit 0, 19/19 passed), asserting `settings.modeId === 'bypassPermissions'` on the serialized `create_agent` request via `callService`.
+  - *Claude worker started via Paseo CLI fallback:* confirmed by `direct start sets bypass mode only for Claude workers` and `notice refusal fallback sets bypass mode only for Claude workers` in `tests/govkit/launch-contract.test.mjs` (task 1 proof) and caller-level tests for change research and standalone research in `tests/govkit/launch.test.mjs` (task 2 proof: exit 0, 285/285 passed across fast and affected slow tests).
+  - *Non-Claude worker is unchanged:* confirmed by `MODE_CASES` (`codex`, `claude-bridge`, `pi`) in `tests/govkit/launch-contract.test.mjs` plus preserved Pi assertions in `tests/govkit/launch-contract.test.mjs` and `tests/govkit/launch.test.mjs`, and the passing project check (833/833 tests).
+  - *Planner exclusion:* confirmed by `worker: false` cases in `tests/govkit/launch-contract.test.mjs` and `Claude planner starts and planning handovers omit bypass mode` in `tests/govkit/launch.test.mjs`.
+
+## Findings
+none
