@@ -7,9 +7,9 @@ Items: claude-workers-bypass-mode
 
 ## Ratings & models
 > Rule `ratings`; pre-Gate-0 ratings stay `(first guess)` until firm from Parts affected.
-Risk: low: Small localized change to Paseo launch arguments for the claude provider only in launch-core.mjs and launch.mjs; easily reversible and covered by unit and contract tests
+Risk: middle: Small localized change to Paseo launch arguments for the claude provider only in launch-core.mjs and launch.mjs; easily reversible and covered by unit and contract tests · raised: Removes interactive tool-approval prompts for unattended claude workers; actions taken before owner intervention cannot be undone by reverting the launcher, though workers remain scoped to repo/worktree tasks rather than live production systems
 Openness: low: Paseo create_agent settings.modeId and paseo run --mode interfaces and bypassPermissions mode ID are already verified from Paseo
-Reach: low: Affects only govkit/bin/lib/launch-core.mjs, govkit/bin/lib/launch.mjs, tests/govkit/launch-contract.test.mjs, and tests/govkit/launch.test.mjs
+Reach: middle: Affects only govkit/bin/lib/launch-core.mjs, govkit/bin/lib/launch.mjs, tests/govkit/launch-contract.test.mjs, and tests/govkit/launch.test.mjs · raised: Touches cooperating session-launch modules and callers (launch-core.mjs, launch.mjs, hand.mjs, hand-standalone.mjs) plus fast and slow launch tests
 Models: planner=low.planner, plan-reviewer=low.reviewer, delivery-reviewer=low.planner, worker=executor, live-check=deepseek/deepseek-flash
 
 ## What changes

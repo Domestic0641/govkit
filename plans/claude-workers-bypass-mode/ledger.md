@@ -31,3 +31,22 @@ Findings; not ready for approval as written. The item serves the sessions purpos
 - [open] Split the four-file task into bounded executor tasks or justify a strong-executor profile. · evidence: the launch-mode task writes four files; `govkit/rules/ratings.md` sets the executor threshold at one to three files and requires splitting or strong-executor for four or more. · touches: tasks
 - [open] Pin the affected slow launch coverage in task Proof rather than naming only the fast tests. · evidence: `tests/TESTING.md` requires this when touched code is covered by slow tests; `hand-return.test.mjs` and `hand-rereview.test.mjs` exercise the notice path, while `hand-packets.test.mjs`, `hand-end.test.mjs`, `action-intent.test.mjs`, and `loop-hand.test.mjs` exercise worker or planner CLI starts. · touches: tasks
 - [open] Prove the actual adapter boundaries and put red before the fix in the task order. Assert the mode or its absence on the serialized service request from `startWorker` (the existing `callService` seam can capture it in-process), and on argv when a notice launch falls back to the CLI. Preserve the existing non-Claude payload and argv contracts rather than duplicating them. · evidence: the service scenario currently proposes checking only the request builder; the unit steps list production changes before their red checks. `tests/govkit/launch-contract.test.mjs` already asserts the exact Pi request, and `tests/govkit/launch.test.mjs` the exact Pi argv. · touches: tasks
+
+---
+
+entry: 2
+kind: owner-answer
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: level
+route: raised
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: 64f0a5639
+summary: level: risk middle, reach middle (plan claude-workers-bypass-mode)
+
+
+## Rounds answered
+- risk middle, reach middle · raised: risk: Removes interactive tool-approval prompts for unattended claude workers; actions taken before owner intervention cannot be undone by reverting the launcher, though workers remain scoped to repo/worktree tasks rather than live production systems; reach: Touches cooperating session-launch modules and callers (launch-core.mjs, launch.mjs, hand.mjs, hand-standalone.mjs) plus fast and slow launch tests
+- ratings: sha256:ca5294616bb7c290a1ce5997ef45998ef7cfc3d03990253cce4045de8d994d62
