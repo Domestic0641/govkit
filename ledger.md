@@ -11281,3 +11281,67 @@ None is known to be needed beyond this change's own branch and the project's pub
 - Only the actions listed above are taken; any other stops the work and is asked about alone.
 
 How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+
+---
+
+entry: 103
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-19
+session: 35a2a692-48e9-4ae6-ad44-05afec27755b
+authority: Yes and please make sure that there is a live test done where the way the cards are actually rendered and shown to the agent and how the agent responds are observed . Please consider how the original change was approved despite that the solution didn’t work at all
+base: 86de2d9ef
+summary: Intent approved for advance-and-card-convergence
+concerns: advance-and-card-convergence (planning, kit-text, proportion)
+checked: 2026-12-19T03:57:36.661Z
+recorded: 2026-12-19T04:00:35.878Z
+
+
+## Approved
+- item advance-and-card-convergence
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: Modifies core gate orchestration (advance across Gates 0-7), card rendering, and protected kit surfaces; a transition defect could break governed workflows or approvals.
+- Openness: middle: Core goal (end-to-end advance and tighter card surface) is clear, while exact Gate 0/2/findings seams and legacy route compatibility require design verification.
+- Reach: high: Spans advance, action, render, cards, capabilities, text/start limits, and fast/slow test suites across every govkit stage.
+
+### Item 1 of 1: Converge on govkit advance and tighten rendered cards
+
+- Capability: planning (existing), kit-text (existing), proportion (existing)
+- Depends on: nothing
+
+**Why**
+
+Agents never succeed with `govkit advance` in practice because it refuses pre-open Gate 0 work and uncommitted plan drafts, while start and next hints still steer them to `govkit route`. Rendered cards also show unavailable routes, duplicate record lists, and full Phase-1 intent instructions after Gate 0 is locked.
+
+**What changes**
+
+- `govkit advance` works end-to-end from Gate 0 through Gate 7, including Gate 0 intent checking/approval/opening, initial plan submission, and resuming after findings are settled.
+- Action start banners, hints, next-step guidance, and hand-over tails point agents to `govkit advance` instead of `govkit route` and manual draft submission, leaving `route` only as an escape hatch for exceptional stops.
+- Rendered cards omit unavailable routes, stop injecting `findings` at Gate 0 or `done in place` on normal changes, and drop duplicate `# Records` sections where `Drafts` already lists the exact drafts.
+- Expanded View after Gate 0 shows only the unlocked planning steps with a one-line locked-Intent reminder, never repeating Phase-1 intent steps or intent notes in a fresh workspace planner.
+- Gate 0 Intent View stays active until Gate 0 is actually approved, rather than flipping to Expanded View whenever items are drafted.
+
+**You will see**
+
+- Agents complete governed changes using `govkit advance` from Gate 0 to Gate 7 with `Govkit-Gate:` trailers on commits instead of dozens of `govkit route` calls.
+- Starting planning before Gate 0 shows only Intent steps and `govkit advance` without unavailable routes; starting planning after Gate 0 in a workspace shows a much smaller card without repeated Phase-1 steps.
+- Kit-text byte limits drop for rendered planning and stage cards.
+
+**Not included**
+
+- Changing gate thresholds, mechanical review floors, rating dimensions, or approval authority rules.
+- Compacting owner-ask diff formatting, multi-item sequence saving, or the visual framework explorer (`owner-ux-and-visual-explorer`).
+- Removing `govkit route` as an internal compatibility or escape-hatch command for exceptional transitions (`withdrawn`, `blocked`, `not accepted`).
+
+Planner: when you say yes, it starts on the high tier's high.planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Converge on govkit advance and tighten rendered cards (advance-and-card-convergence).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
