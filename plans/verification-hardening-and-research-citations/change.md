@@ -9,7 +9,7 @@ Items: verification-hardening-and-research-citations
 > Rule `ratings`; pre-Gate-0 ratings stay `(first guess)` until firm from Parts affected.
 Risk: middle: Changes execution loop retry/escalation, plan-check worker ceiling, delivery smoke/re-review gates, research citation validation, and completion ROI metrics
 Openness: middle: Clear outcomes with bounded design choices for retry policy, ceiling enforcement, non-mocked smoke verification, citation validation, and ROI snapshot formatting
-Reach: middle: Touches execution, model-selection, review, research, and completion across loop, plan, deliver, action, record-cmd, measure, and complete modules
+Reach: high: Touches execution, model-selection, review, research, and completion across loop, plan, deliver, action, record-cmd, measure, and complete modules · raised: Touches five capabilities (execution, model-selection, review, research, completion) and core gates from task launch through completion across many dependent modules
 Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer=medium.planner, worker=executor, live-check=deepseek/deepseek-flash
 
 ## What changes
