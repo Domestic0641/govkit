@@ -80,3 +80,36 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: provider-model-matrix
+action: plan-review
+route: findings
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: f25bd0b16
+summary: Revise the shared-host risk rating, selection contract and verification before building.
+reviewer: independent · openai-codex/gpt-6.2-astra
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Approval ledger at f25bd0b16, both review packet parts, item and capability, repository map (research 444), ratings rule, models-core.mjs slot validation, YAML read/write paths, command reference and slow hand-over consumers. Review by inspection; no live configuration or test runs.
+
+## Judgment
+The matrix serves the approved purpose. Keeping sets and using a separate pure resolver is simpler than changing set semantics. Middle openness fits the few credible designs (not because one was chosen); middle reach fits the related configuration and dispatch components. Tasks have at most four writes and four numbered steps; no evidence suggests a 60k-token task. The three implementation tasks suit executor. Do not build on the current risk assessment or treat the host rewrite as reversible by Git.
+
+## Findings
+- [open] Raise risk to high and reassess the due gates. A defective host switch changes defaults for other projects on that host and can launch a more expensive model; reverting this branch restores neither the host file nor spent money. · evidence: approved shared-host CLI and cross-project risk anchor in govkit/rules/ratings.md · touches: meaning
+- [open] Resolve the `default` collision: a provider with that allowed name cannot be selected by the approved CLI. Reserve and diagnose the name or use distinct clear syntax, and test the chosen behavior. · evidence: schema accepts named aliases; both switch forms use `default` as an instruction · touches: meaning
+- [open] Require selected rows to supply both model and effort from the selected provider; test model-only and effort-only rows and a conflicting row-level provider. A present but partial row must not silently inherit a different model. · evidence: models-core.mjs choice accepts individual fields, while slotsOf(all:true) requires all nine rows; neither rule alone fits sparse provider tables · touches: tasks
+- [open] Validate the serialized candidate before replacing the file and test preservation on failure, including a parseable empty block outside active_providers. Clearing the last selection fixes only one source of inline `{}`. Document that a successful rewrite loses comments; invalid-input validation does not prevent that loss. · evidence: research 444 identified whole-file serialization and the inline-map refusal; round-trip proof only specifies the last selection · touches: tasks
+- [open] Assign final documentation wording to a reasoned tier slot with the scoped exception shown for approval. Include the command-reference row as a link to the maintained instructions and reconcile Parts affected with the capability delta (identify its governed application, not a second manual edit). · evidence: project profile rule; documentation task names strong-executor solely for wording; action-command.md:20 lists the existing forms; reach names capabilities/model-selection.md but Parts affected omits it · touches: tasks
+- [open] Name affected slow hand-over proof in a task and remove unchanged code reruns from the documentation-only proof. · evidence: tests/govkit-slow/hand-packets.test.mjs exercises model resolution at launch; project slow-lane rule; documentation task reruns two suites after only prose changes · touches: tasks
+- [open] Remove blanket permission to raise existing module limits 'if needed'; plan the seam or return with a measured, justified exception. · evidence: tasks for configuration wiring and CLI dispatch allow limit updates without a bound despite rejecting inlining on size grounds · touches: tasks
+- [open] Complete the brief established-practice comparison required at middle risk/openness, focused on the decision still at issue (unambiguous selection versus clearing). · evidence: research 444 explicitly did not compare external practice; the approved alternatives compare dispatch forms but miss the reserved-name collision · touches: tasks
