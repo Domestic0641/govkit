@@ -235,3 +235,34 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: provider-model-matrix
+action: delivery-review
+route: blocked
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: c1a7acbf9
+summary: Tasks 2, 3, and 4 are not yet delivered; routing back to execute them.
+reviewer: same context · model unknown
+
+
+## Proofs run
+the check is running (run 0001-97aa8403): no result may be recorded until it ends; the next check is at 2026-12-19T05:33:00.000Z
+
+## Mechanical check
+the check is running (run 0001-97aa8403): no result may be recorded until it ends; the next check is at 2026-12-19T05:33:00.000Z
+
+## Checked
+Commit c1a7acbf9: only Task 1 is delivered; Tasks 2, 3, and 4 remain.
+
+## Judgment
+Findings: Tasks 2, 3, and 4 have not been executed yet after Task 1 was committed. Returning to execute them.
+
+## Findings
+- [open] Tasks 2, 3, and 4 are not yet delivered. · evidence: only Task 1 has an evidence entry at c1a7acbf9 · touches: delivery
