@@ -77,3 +77,22 @@ Needs correction. Worker-only scope serves the item. One policy owner and two tr
 ## Findings
 - [open] Rate risk high unless enforced isolation is evidenced. · evidence: Write lists and always-ask rules instruct workers but do not restrict shell permissions. Removing tool approval can allow irreversible changes beyond the checkout, which the ratings rule explicitly treats as high risk when other projects could be affected. · touches: meaning
 - [open] Prove caller classification at the actual hand-over entry points. · evidence: After the adapter task, a direct startWorker test supplying worker: true already passes before either caller changes; it cannot go red as required or detect a missing opt-in. Capture launch output from ordinary and standalone worker hand-overs and check actual planner launches remain excluded. Keep transport-only assertions in the adapter task. · touches: tasks
+
+---
+
+entry: 4
+kind: owner-answer
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: level
+route: raised
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: a06de48bc
+summary: level: risk high (plan claude-workers-bypass-mode)
+
+
+## Rounds answered
+- risk high · raised: risk: Removing interactive tool approval (bypassPermissions) lets an unattended claude worker run shell commands with the host user's permissions; Write lists and always-ask rules are instructions rather than enforced OS sandboxing, so irreversible changes outside the checkout are possible
+- ratings: sha256:beaa97e9d177d842be0c8e7d9f2392cb56b10a787f7aa2a721b2b6acbef2f548
