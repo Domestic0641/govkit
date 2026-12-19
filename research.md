@@ -31855,3 +31855,626 @@ No tests run or runtime packet reproduced; test assertions and line references w
 
 ## Supersedes
 None.
+
+---
+
+entry: 420
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Map exact code seams, line ranges, kit-text byte limits, and test pins for: (1) escalating directly from executor to strong-executor on retry in the execution loop (loop-core.mjs, launch.mjs, hand.mjs), (2) refusing task Profile exceeding worker ceiling at plan check, (3) task delegation guidance (openness/coupling) in cards/rules and text-limits.txt headroom, (4) brief audit of recent plans ratings vs outcomes for calibration, and (5) full text of follow-up on-retry-move-up-a-profile-tier-instead-20261214.
+concerns: execution,model-selection
+status: open
+
+
+## Question
+Map exact code seams, line ranges, kit-text byte limits, and test pins for: (1) escalating directly from executor to strong-executor on retry in the execution loop (loop-core.mjs, launch.mjs, hand.mjs), (2) refusing task Profile exceeding worker ceiling at plan check, (3) task delegation guidance (openness/coupling) in cards/rules and text-limits.txt headroom, (4) brief audit of recent plans ratings vs outcomes for calibration, and (5) full text of follow-up on-retry-move-up-a-profile-tier-instead-20261214.
+
+## Where to look
+govkit/bin/lib/,govkit/cards/,govkit/rules/,govkit/text-limits.txt,tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 421
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Map exact code seams, line ranges, kit-text byte limits, and test pins for: (1) requiring a real non-mocked end-to-end smoke check on CLI/workflow changes before delivery review passes, (2) requiring independent re-review after substantive independent delivery-review findings, (3) CLI flag parsing across govkit/bin/ for a structural test guarding every CLI flag against unknown option, (4) validating research answers: against open question entry IDs and rejecting unanswered question entries in Research relied on, and (5) full text of follow-ups require-a-real-non-mocked-end-to-end-smo-20261217, validate-research-answers-against-open-q-20261217, improve-govkit-bin-lib-hand-mjs-research-20261214, add-a-structural-test-in-tests-govkit-or-20261215.
+concerns: review,research
+status: open
+
+
+## Question
+Map exact code seams, line ranges, kit-text byte limits, and test pins for: (1) requiring a real non-mocked end-to-end smoke check on CLI/workflow changes before delivery review passes, (2) requiring independent re-review after substantive independent delivery-review findings, (3) CLI flag parsing across govkit/bin/ for a structural test guarding every CLI flag against unknown option, (4) validating research answers: against open question entry IDs and rejecting unanswered question entries in Research relied on, and (5) full text of follow-ups require-a-real-non-mocked-end-to-end-smo-20261217, validate-research-answers-against-open-q-20261217, improve-govkit-bin-lib-hand-mjs-research-20261214, add-a-structural-test-in-tests-govkit-or-20261215.
+
+## Where to look
+govkit/bin/,govkit/cards/,govkit/rules/,govkit/text-limits.txt,tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 422
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Map exact code seams, line ranges, record templates, and test pins for: (1) govkit measure host worker log discovery (current host paths/formats) and active model pricing table, identifying what is missing or stale, and (2) completion record writing and where/how to automatically compute and record the four ROI metrics (owner prompts, worker failure/block rate, escalation/review-finding count, token/wall-clock cost).
+concerns: completion
+status: open
+
+
+## Question
+Map exact code seams, line ranges, record templates, and test pins for: (1) govkit measure host worker log discovery (current host paths/formats) and active model pricing table, identifying what is missing or stale, and (2) completion record writing and where/how to automatically compute and record the four ROI metrics (owner prompts, worker failure/block rate, escalation/review-finding count, token/wall-clock cost).
+
+## Where to look
+govkit/bin/lib/,govkit/records/,tests/
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 423
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Empirical audit of the last 15-20 completed plans under plans/ and git log: (1) Which tasks failed, retried, or blocked on executor vs succeeded, and what concrete task attributes (Write file count, cross-directory coupling, kit-text/card edits, slow-test edits, openness) predict executor failure? (2) Which plans had Risk/Openness/Reach ratings challenged, raised, or over-escalated, and what concrete calibration rule reduces unnecessary escalation? (3) Exact seams in govkit/bin/lib/plan.mjs and govkit/bin/lib/models-core.mjs for both plan-time worker ceiling enforcement and a mechanical task-coupling/openness check, plus exact current byte sizes and trimmable prose in govkit/rules/ratings.md and govkit/text-limits.txt.
+concerns: execution,model-selection
+status: open
+
+
+## Question
+Empirical audit of the last 15-20 completed plans under plans/ and git log: (1) Which tasks failed, retried, or blocked on executor vs succeeded, and what concrete task attributes (Write file count, cross-directory coupling, kit-text/card edits, slow-test edits, openness) predict executor failure? (2) Which plans had Risk/Openness/Reach ratings challenged, raised, or over-escalated, and what concrete calibration rule reduces unnecessary escalation? (3) Exact seams in govkit/bin/lib/plan.mjs and govkit/bin/lib/models-core.mjs for both plan-time worker ceiling enforcement and a mechanical task-coupling/openness check, plus exact current byte sizes and trimmable prose in govkit/rules/ratings.md and govkit/text-limits.txt.
+
+## Where to look
+plans/,govkit/bin/lib/plan.mjs,govkit/bin/lib/models-core.mjs,govkit/rules/ratings.md,govkit/text-limits.txt
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 424
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Deep design research for general (project-agnostic) non-mocked smoke verification, independent re-review, and research citation validation: (1) Read capabilities/review.md, govkit/standards/live-checks.md, govkit/records/plan-ledger.md, govkit/bin/lib/deliver.mjs, deliver-core.mjs, and action.mjs to design a general, low-overhead contract for requiring a real non-mocked end-to-end smoke check on CLI/workflow changes across any govkit project (how applicability is determined, how smoke evidence is recorded/checked, and how existing deliver/delivery-gates tests are affected). (2) Trace exact substantive-finding detection in deliver-core.mjs (freshDecision) and action.mjs so substantive independent findings require an independent re-review while note-only/no-finding passes do not. (3) Trace exact research answers: validation and draft-position vs persistent-ID remapping across record-cmd.mjs, records-core.mjs, hand.mjs, hand-standalone.mjs, and plan.mjs. (4) Check exact byte counts and trimmable prose in govkit/cards/delivery-review.md and govkit/records/plan-ledger.md against govkit/text-limits.txt.
+concerns: review,research
+status: open
+
+
+## Question
+Deep design research for general (project-agnostic) non-mocked smoke verification, independent re-review, and research citation validation: (1) Read capabilities/review.md, govkit/standards/live-checks.md, govkit/records/plan-ledger.md, govkit/bin/lib/deliver.mjs, deliver-core.mjs, and action.mjs to design a general, low-overhead contract for requiring a real non-mocked end-to-end smoke check on CLI/workflow changes across any govkit project (how applicability is determined, how smoke evidence is recorded/checked, and how existing deliver/delivery-gates tests are affected). (2) Trace exact substantive-finding detection in deliver-core.mjs (freshDecision) and action.mjs so substantive independent findings require an independent re-review while note-only/no-finding passes do not. (3) Trace exact research answers: validation and draft-position vs persistent-ID remapping across record-cmd.mjs, records-core.mjs, hand.mjs, hand-standalone.mjs, and plan.mjs. (4) Check exact byte counts and trimmable prose in govkit/cards/delivery-review.md and govkit/records/plan-ledger.md against govkit/text-limits.txt.
+
+## Where to look
+capabilities/review.md,govkit/standards/,govkit/records/,govkit/cards/delivery-review.md,govkit/bin/lib/,govkit/text-limits.txt
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 425
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Inspect exact host log schemas and completion write paths for govkit measure and ROI metrics: (1) Inspect schema/keys (without copying personal data or raw transcripts) of ~/.codex/sessions/*/*/*/*.jsonl, ~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl, and ~/.paseo/ to determine what session ID, cwd/hand ID, model, and token/usage fields are actually present on disk for each runner. (2) Inspect govkit/bin/lib/measure.mjs, usage-core.mjs, config/prices.yaml, and config/model-roles.yaml to design provider-qualified + host-override pricing and exact per-message costing. (3) Trace all completion write paths in govkit/bin/lib/complete.mjs, complete-core.mjs, action.mjs, and records-core.mjs (accepted, not-accepted, simple, in-place) to design exact computation of the 4 ROI metrics (owner prompts, worker failure/block rate, escalation/review-finding count, token/wall-clock cost) with explicit partial/unknown states and zero breakage to existing tests.
+concerns: completion
+status: open
+
+
+## Question
+Inspect exact host log schemas and completion write paths for govkit measure and ROI metrics: (1) Inspect schema/keys (without copying personal data or raw transcripts) of ~/.codex/sessions/*/*/*/*.jsonl, ~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl, and ~/.paseo/ to determine what session ID, cwd/hand ID, model, and token/usage fields are actually present on disk for each runner. (2) Inspect govkit/bin/lib/measure.mjs, usage-core.mjs, config/prices.yaml, and config/model-roles.yaml to design provider-qualified + host-override pricing and exact per-message costing. (3) Trace all completion write paths in govkit/bin/lib/complete.mjs, complete-core.mjs, action.mjs, and records-core.mjs (accepted, not-accepted, simple, in-place) to design exact computation of the 4 ROI metrics (owner prompts, worker failure/block rate, escalation/review-finding count, token/wall-clock cost) with explicit partial/unknown states and zero breakage to existing tests.
+
+## Where to look
+govkit/bin/lib/measure.mjs,govkit/bin/lib/complete.mjs,govkit/bin/lib/complete-core.mjs,govkit/bin/lib/usage-core.mjs,govkit/config/,govkit/records/plan-ledger.md,tests/govkit/convenience.test.mjs,tests/govkit-slow/complete-merge.test.mjs
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 426
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Mapped retry policy, ceiling validation, guidance limits and test pins; recorded three calibration examples and the complete follow-up.
+concerns: execution,model-selection
+answers: 1
+outcome: answered
+
+## Answer
+
+Observations, high confidence unless noted:
+
+1. `govkit/bin/lib/loop-core.mjs:177-195` checks pass, timeout, non-transient no-return and identical repeated failure before same-profile retry and then one escalation. `loop-core.mjs:290-301,308-345,525-553,586-614` supplies initial profile, per-policy retry/escalation, dispatch, live failure and recovered failure. `govkit/bin/lib/loop.mjs:115-154` is the real execution policy: command proofs on executor and strong-executor get one same-profile retry; only executor escalates. `models-core.mjs:7-9` maps executor directly to strong-executor only. `hand.mjs:433-446,527-528` enforces retry boundary, resolves loop-selected profile, checks ceiling, and records it. `hand-core.mjs:214-278,295-315` validates loop identity, builds bounded retry packet, and guards pinned terms and outside writes. `launch.mjs:461` handles uncertain starts; it is a launcher, not the retry policy. `govkit/docs/hand-over.md:589-595` explicitly promises the old order. Inference: changing only core defaults is insufficient because execution policy overrides retries; a policy-only `retries: 0` makes executor escalate immediately but changes strong-executor retry only if its policy is also changed. Decide explicitly whether strong-executor initially gets its existing retry, and preserve timeout/no-return/repeated-failure and recovery rules. `loop-core.mjs:636` text also describes escalating after a second failure.
+
+2. `govkit/bin/lib/plan.mjs:697` parses Profile, `:990-997` restricts mechanically eligible tasks to TASK_WORKERS, and `:1137-1152` generally allows every TASK_SLOTS entry with reason. `profiles.mjs:1-10,40` defines slots and selection. `tests/govkit/plan.test.mjs:1137-1142` explicitly accepts high.reviewer in a normal task; `:1375-1380` refuses it for mechanically eligible tasks, so a broader ban is a behavior change, not an existing universal check. `hand.mjs:438-446` enforces resolved worker ceiling at launch with an owner exception; `models-core.mjs:112-129` compares resolved provider/model/effort against configured task worker slots, not a simple slot ordering. Inference: any plan-time check must distinguish `Where: here` judgment tasks from handed workers and decide how resolved configuration and explicitly approved exceptions work; a name-only ban would not equal the launch ceiling. Check the governing approved meaning before choosing.
+
+3. `govkit/rules/ratings.md:35-44` defines warm in-context boundary and defaults tasks to executor, strong only with stated reason; `govkit/cards/plan-review.md:20` challenges unjustified strong/exception profiles and unbounded tasks; `govkit/cards/execute.md:20-21,49` covers delegation and no automatic retry for judgment; `govkit/cards/planning.md` and `govkit/cards/worker.md` are additional candidates. No explicit openness/coupling delegation rule was found in the searched cards/rules. Byte measurements and exact file limits are identical: execute 1730/1730, plan-review 2744/2744, planning 7818/7818, worker 1354/1354, ratings 2537/2537; all have zero file headroom. Rendered limits: execute whole 2831; plan-review challenge/check/review 4430/2895/4003; planning expanded/intent 8907/6370; worker research/review 4000/15513; always block 4815. Rendered actual bytes/headroom were not independently measured. Cuts can create room; raises/additions/removals need owner words at acceptance per AGENTS.md and placement guide. Which rendered limits a change impacts must be verified, not inferred from file size.
+
+4. Calibration, a small convenience sample rather than a statistical audit: `plans/normal-architect-ladder/plan.md:4-6` ends high/middle/middle; `ledger.md:122-127,185-195,267,290,364,622,829,954` records initial risk middle challenged and raised to high because shared host config affected other projects, plus blocked execution and delivery findings before pass and acceptance. `plans/simple-revision-no-extra-stop/plan.md:4-6` is middle/middle/high; `ledger.md:146-181,188,478,712,864,993,1050` records plan/delivery findings and eventual pass/acceptance, with reviewer agreeing ratings. `plans/loop-hygiene-and-lean-packets/ledger.md:58-60,91,377,523` is middle/middle/middle, plan findings, later pass and accepted; `git log -- plans` shows execution blocked twice before corrections. Inference: findings and retries are not by themselves evidence that ratings were too low; shared external effects can require a risk raise. Three cases cannot establish predictive calibration or rates.
+
+5. Full text of `records:follow-ups/on-retry-move-up-a-profile-tier-instead-20261214.md` (git records branch):
+
+
+The follow-up describes an observed historical effort bump; current code already chooses profiles on escalation but still retries same profile first. It does not itself prescribe behavior on strong-executor failure.
+
+## Repository surfaces
+
+- `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/launch.mjs`: exists; execution, recovery, selection, boundary and launcher seams above.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/profiles.mjs`, `govkit/bin/lib/models.mjs`: exists; parsing, validation and model resolution.
+- `govkit/rules/ratings.md`, `govkit/cards/{execute,planning,plan-review,worker}.md`, `govkit/text-limits.txt`, `govkit/docs/hand-over.md`: exists; guidance, byte limits and retry contract.
+- `tests/govkit-slow/loop-hand.test.mjs:48-72,308-342,552-557,774-800`: exists; bounded packets, profiles, retry boundary, current retry/escalation pins and packet context. Slow-lane file must be named in task Proof if touched code is covered.
+- `tests/govkit/plan.test.mjs:1125-1147,1375-1380,1526,1702,1804`: exists; task profile parsing/validation and current acceptance of tier slots. `tests/govkit/models.test.mjs:88,411`: exists; slot and ceiling pins. `tests/govkit-slow/hand-packets.test.mjs:908-921` and `tests/govkit-slow/hand-return.test.mjs:760-789`: exists; hand profile and retry return pins. Tests not run.
+- `plans/normal-architect-ladder/`, `plans/simple-revision-no-extra-stop/`, `plans/loop-hygiene-and-lean-packets/`: exists; calibration evidence cited above.
+- `follow-ups/on-retry-move-up-a-profile-tier-instead-20261214.md`: exists on `records` branch, not in current checkout; full contents above.
+
+## External sources
+none needed; this question maps repository-specific behavior and records.
+
+## What this changes
+Rules in the actual execution policy and recovery paths, and test updates covering initial executor versus initially strong and judgment tasks. Rules out assuming the existing launch ceiling is the same as a static tier-name restriction or assuming every task is handed. Preserve documented safety boundaries and align docs with approved retry behavior. Treat exact text size as a planning constraint, not an automatic authority to raise limits.
+
+## Not checked
+No tests run; this is read-only fact-finding. Rendered stage actual byte counts, full plan-check call chain and all possible model configuration/exception interactions were not traced. Calibration is only three selected plans, with ledger routes sampled rather than complete outcomes audited. No external practice research; this unit concerns local implementation mapping. Line ranges are current at base and may shift.
+
+## Supersedes
+none.
+
+---
+
+entry: 427
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Mapped delivery verification, independent re-review, CLI option registries and research citation seams; reproduced all four follow-up records.
+concerns: review,research
+answers: 2
+outcome: answered
+
+## Answer
+Observations (high confidence, source inspection only):
+1. `govkit/cards/delivery-review.md:16-43` asks the reviewer to use the mechanical check, not run tests, and check planned tests and evidence; it has no explicit real/non-mocked CLI/workflow smoke requirement. `govkit/bin/lib/deliver.mjs:815-844` checks current proof state and gathers facts for reviewer selection; `govkit/bin/lib/action.mjs:1035,1381-1390,1679` protects routes. `capabilities/review.md:87-107,115,133-144` specifies proof and verification rules. A smoke rule must define applicability, what counts as real, and how the check and reviewer see current evidence; merely requiring a green arbitrary command cannot prove no mocks. Existing real git/CLI example: `tests/govkit/advance.test.mjs:222-238`. Testing standard `govkit/standards/testing.md:11-13` restricts fakes and source-structure assertions.
+2. `govkit/bin/lib/deliver.mjs:831-846` finds the last independent delivery review then calls `freshDecision` in `govkit/bin/lib/deliver-core.mjs:345+`; `govkit/bin/lib/action.mjs:712-734` enforces that decision on pass/findings and permits owner override. `govkit/bin/lib/hand.mjs:200-318` constructs bounded re-review packets with prior findings, settlements and changed evidence. Pin first independent substantive findings, corrections and fresh independent re-review, alongside no findings/non-substantive and owner override choices; define substantive explicitly rather than guessing from a route. Existing `tests/govkit-slow/deliver.test.mjs:79,247-267,449+`, `tests/govkit-slow/hand-rereview.test.mjs:31+,469+`, `tests/govkit-slow/delivery-gates.test.mjs:289+,614+` cover nearby behavior.
+3. `govkit/bin/govkit.mjs:67-69,88-114` owns VALUE/SWITCH registries, FOLLOW options, central parse rejection, and conditional `allowed` options. A named structural contract can check all branches and FOLLOW option names against registries; conditional object/ternary forms make testing only the currently executed branch insufficient. Additional standalone scripts use independent parsing: `govkit/bin/render.mjs:10`, `record.mjs:15+`, `migrate-records.mjs:224-225`, `text-limits.mjs:12-25`, and positional `check-cards.mjs:8`; the named follow-up's registry claim concerns the main CLI, not automatically these scripts. Existing `tests/govkit/convenience.test.mjs:35,75` and `tests/govkit/hand-plan-review-guard.test.mjs:35` pin a few options, not exhaustive registry coverage. Inference: scope all CLI entry points explicitly before claiming every flag.
+4. `govkit/bin/lib/hand-core.mjs:136-151` treats research numbers as positions in a draft; `hand.mjs:424,497` places those positions in report `answers:`. `records-core.mjs:237-283` checks required fields/enums/sections, not referenced question identity. `record-cmd.mjs:272-273,376,609+` is the submission seam; `action.mjs:1916-1929` supplies only a research entry count to `plan.mjs:1036,1124-1128`, so citations are currently range-checked, not kind/open-state checked. `hand.mjs:236-242` includes exactly the cited entry, not its answering report. Standalone research separately remaps answers at commit (`research-core.mjs:19`, `hand-standalone.mjs:174+`); preserve concurrent-append behavior (`tests/govkit/research-standalone.test.mjs:125-178,253-294`). Draft positions and final persistent IDs are distinct: validation must happen with correct commit-time mapping, not reject all draft positions prematurely. Existing `tests/govkit-slow/hand-packets.test.mjs:401-408,820-824`, `tests/govkit-slow/delivery-gates.test.mjs:69+`, `tests/govkit/plan.test.mjs:894-897`, `tests/govkit/record.test.mjs` are test seams. Decide whether all question citations are forbidden or only unanswered questions, whether notes remain allowed, and how older entries are handled; the two follow-ups propose different remedies.
+5. The complete four follow-up records as returned by the governing command are reproduced below, including their current statuses; they are records-branch files, not worktree files.
+
+## Repository surfaces
+- `govkit/cards/delivery-review.md`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `capabilities/review.md`: exists; delivery, decision, enforcement and packets.
+- `govkit/bin/govkit.mjs`, `govkit/bin/render.mjs`, `govkit/bin/record.mjs`, `govkit/bin/migrate-records.mjs`, `govkit/bin/text-limits.mjs`, `govkit/bin/check-cards.mjs`: exists; main and ancillary CLI entry points.
+- `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/hand-standalone.mjs`: exists; reference mapping and checks.
+- `tests/govkit/advance.test.mjs`, `tests/govkit/convenience.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`, `tests/govkit-slow/hand-rereview.test.mjs`: exists; focused pins above. Slow files touched require naming each affected file in task Proof under repository rules.
+- `govkit/text-limits.txt`: exists; exact ceilings: delivery-review whole 3853 bytes and file 2735; worker review 15513, worker research 4000 and file 1354; research rule file 1055; plan-review check 2895, review 4003, challenge 4430, file 2744; testing standard file 4167; research record file 2137. Current `wc -c` delivery-review 2735, worker 1354, research rule 1055: zero file headroom before cuts. Rendered limits also matter; raises/additions/removals need owner words at acceptance.
+- `records:follow-ups/` four files below: exists on records branch, read using `bin/govkit follow-up show`; all taken by this change.
+
+### Full follow-up records
+
+#### `require-a-real-non-mocked-end-to-end-smo-20261217`
+
+```text
+# Require a real non-mocked end-to-end smoke run before delivery review passes on CLI/workflow changes
+
+  ## Why it matters
+Changes like the execution loop passed mocked unit tests and were delivered broken in real use
+
+  ## What was seen
+Owner feedback during single-change-artifact planning (legacy human acceptance and execution-loop delivery failure)
+
+  ## Owner's words
+"I've seen there's numerous instances where GovKit has delivered changes that just don't work. For example, the execution loop was delivered and never worked."
+
+  ## Possible approach
+In verification-integrity, require delivery-check / delivery-review to verify at least one non-mocked end-to-end smoke run (and flag mocked-only proofs) for CLI/workflow changes
+
+  ## Not checked
+none
+
+  ## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-17
+- session: f404f907-3f38-4f2c-8c5e-ddbc93a6682d
+- authority: I've seen there's numerous instances where GovKit has delivered changes that just don't work. For example, the execution loop was delivered and never worked.
+- base: 6fd7ec5da
+- summary: Require a real non-mocked end-to-end smoke run before delivery review passes on CLI/workflow changes
+- for: review
+- seen-in: single-change-artifact
+- project: none
+- raised-by: owner
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
+```
+
+#### `validate-research-answers-against-open-q-20261217`
+
+```text
+# **Validate research `answers:` against open question entry IDs and block citing `question` entries in `Research relied on` (`research`):** In `#358` and `#359`, workers wrote `answers: 1` and `answers: 2` instead of `356` and `357`, leaving questions `#356`/`#357` open and letting `plan.md` cite open questions instead of reports (which caused `hand.mjs` to omit the reports from the review packet). Validating `answers:` against open question entry numbers on `record submit` and checking that `Research relied on` cites `report`/`note` entries in `checkPlanRefs` would prevent this class of packet omission.
+
+  ## Why it matters
+the worker gave no reason
+
+  ## What was seen
+the worker gave no evidence
+
+  ## Owner's words
+none yet
+
+  ## Possible approach
+none
+
+  ## Not checked
+none
+
+  ## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-17
+- session: 21d4f22a-d14b-4d2b-a2ab-1510bce5d8b4
+- authority: none needed
+- base: 86215d5f1
+- summary: **Validate research `answers:` against open question entry IDs and block citing `question` entries in `Research relied on` (`research`):** In `#358` and `#359`, workers wrote `answers: 1` and `answers: 2` instead of `356` and `357`, leaving questions `#356`/`#357` open and letting `plan.md` cite open questions instead of reports (which caused `hand.mjs` to omit the reports from the review packet). Validating `answers:` against open question entry numbers on `record submit` and checking that `Research relied on` cites `report`/`note` entries in `checkPlanRefs` would prevent this class of packet omission.
+- for: new capability
+- seen-in: normal-architect-ladder
+- project: none
+- raised-by: agent
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
+```
+
+#### `improve-govkit-bin-lib-hand-mjs-research-20261214`
+
+```text
+# Improve `govkit/bin/lib/hand.mjs` research-citation resolution so that citing a `kind: question` entry either warns at plan check or automatically pulls its answering `kind: report` entry into review packets, preventing silent omission of cited research under R5.
+
+  ## Why it matters
+the worker gave no reason
+
+  ## What was seen
+the worker gave no evidence
+
+  ## Owner's words
+none yet
+
+  ## Possible approach
+none
+
+  ## Not checked
+none
+
+  ## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-14
+- session: 573f846f-b505-4fee-b14a-a44e658cc890
+- authority: none needed
+- base: 2a532a76a
+- summary: Improve `govkit/bin/lib/hand.mjs` research-citation resolution so that citing a `kind: question` entry either warns at plan check or automatically pulls its answering `kind: report` entry into review packets, preventing silent omission of cited research under R5.
+- for: new capability
+- seen-in: kit-logic-testable-in-memory
+- project: none
+- raised-by: agent
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
+```
+
+#### `add-a-structural-test-in-tests-govkit-or-20261215`
+
+```text
+# Add a structural test in `tests/govkit/` (or consolidate option metadata in `govkit/bin/govkit.mjs`) verifying that every option named in `allowed` and `FOLLOW` is registered in `VALUE` or `SWITCH`, so new CLI flags cannot silently fail with `unknown option` when added to `allowed` alone.
+
+  ## Why it matters
+the worker gave no reason
+
+  ## What was seen
+the worker gave no evidence
+
+  ## Owner's words
+none yet
+
+  ## Possible approach
+none
+
+  ## Not checked
+none
+
+  ## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-15
+- session: 21993686-2649-4687-8006-12a5edce100a
+- authority: none needed
+- base: 691dc6988
+- summary: Add a structural test in `tests/govkit/` (or consolidate option metadata in `govkit/bin/govkit.mjs`) verifying that every option named in `allowed` and `FOLLOW` is registered in `VALUE` or `SWITCH`, so new CLI flags cannot silently fail with `unknown option` when added to `allowed` alone.
+- for: new capability
+- seen-in: hosted-project-refactor-process
+- project: none
+- raised-by: agent
+- status: taken
+- note: taken: verification-hardening-and-research-citations (the owner said: yes)
+```
+
+## External sources
+None needed: bounded repository mapping and internal follow-up inventory.
+
+## What this changes
+Rules in planning a concrete evidence contract and route enforcement for smoke checks, independent correction review, CLI registry coverage and sound citation identity. Rules out treating existing numeric range checks, generic green proofs, or a single CLI flag example as proof of the desired protections. Requirements changes remain owner decisions; exact applicability and compatibility need a decision.
+
+## Not checked
+No tests run; this was read-only research. Not every line of the large modules or all ancillary script parser semantics was examined. No attempt to prove a command genuinely unmocked mechanically, classify every possible finding, audit historical research entries, or determine existing requirements coverage exhaustively. No changes or commits made in the change worktree except this requested result file.
+
+## Supersedes
+None.
+
+---
+
+entry: 428
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Measurement and completion seams mapped; live host log layout and current price validity remain unverified.
+concerns: completion
+answers: 3
+outcome: stopped at the budget
+
+## Answer
+Observation (high confidence, source inspection): `govkit/bin/lib/measure.mjs:16-43,50-63,74-117` reads only immediate `.jsonl` files under Pi `~/.pi/agent/sessions/--<absolute-path-with-slashes-as-hyphens>--` and Claude `~/.claude/projects/<absolute-path-with-slashes-and-dots-as-hyphens>`, for primary checkout and canonical plan worktree; `workerFromLog` searches just its given directory. JSONL parser accepts Pi `type:session` id, timestamp and `message` role/content/model/usage, and Claude-style `type:user` and snake_case usage; deduplicates assistant message IDs. Workers are associated by first user text containing `/hand/<id>/`, planner sessions by ledger header session IDs. Worktree Pi files are all attributed to plan; Claude only matching ones are. Pi is read first to suppress a bridge duplicate by hand/session. `hand.json` and ledger worker headers supply hand IDs; missing IDs are reported, but aggregate total remains numeric when logs are missing. A last model is applied to all tokens in a session, so model switches are mispriced. The comment claims hosts' logs, not an observed inventory of actual current Paseo storage. No Paseo-native log directory or recursive scan is implemented; files without the expected opening or beyond these two folders cannot be discovered.
+
+Observation: `govkit/config/prices.yaml:1-31` is dated 2026-11-30 and prices four Claude models only. `govkit/config/model-roles.yaml:10-38,67` names those four plus OpenRouter DeepSeek in another set. The current hand files `.govkit/hand/research-20261219002639/hand.json` and sibling research hands name `openai-codex/gpt-6.1-terra`, missing from the table. Neither provider-qualified pricing nor model-version effective dates are represented; lookup takes the last path segment. Stale pricing cannot be established from its date alone: trailer-based `usage-core.mjs:22-30` warns after 60 days; `measure` prints the date but no equivalent warning. Do not invent new prices without a current authoritative source.
+
+Observation: `measure.mjs:105-117` returns per-session tokens, estimated total, elapsed from earliest to latest log timestamps, planning-session user messages after first, and review entry count. Those are not the requested exact metrics: messages are not necessarily prompts to owner, review entries are not findings, elapsed is observed log span rather than end-to-end duration, and failed/blocked worker attempts and escalations are not computed. `loop-core.mjs:16-17,36-41,183-221,330-362,377-451,520-553` maintains an ephemeral per-plan loop file and per-task attempts, verdicts, proof failures, retries and profile transitions; it is partial for non-loop hands and may be missing or replaced. Ledger evidence (`govkit/records/plan-ledger.md:48-76`) supplies final task outcomes, not every attempt. Review `## Findings` lines and statuses are in review entries; count actual findings, not review entries, and define whether notes and settled findings count. Do not equate findings with escalations or double-count retries. Define numerator/denominator (attempts vs unique workers, failed vs blocked, launch failure and unknown), scope and handling of missing evidence. `usage.mjs:24-43,70-76` records trailer aggregates on plan-target commits across refs, separate from host logs; cached tokens include no cache-write attribution (`usage-core.mjs:22-30`). Combining sources needs explicit identity and deduplication, not addition.
+
+Inference (medium confidence): implement one structured metric collector shared by measure and completion, with source, as-of time, coverage and unknown/partial states; persist durable attempt and escalation events if historical loop files cannot establish complete counts. Owner prompts require explicit instrumentation or a clearly labelled proxy, not merely user messages. Record four values and denominators, token types, model/pricing date, and wall-time definition in a command-filled completion section. Freeze a pre-merge snapshot: the final completion/acceptance turn and post-merge reporting cannot themselves be included exactly in an immutable merge commit, so label the cutoff or provide a separate later receipt. Both accepted and not-accepted routes and simple/in-place paths require explicit coverage, without turning missing telemetry into zero or blocking acceptance unless approved.
+
+## Repository surfaces
+- `govkit/bin/lib/measure.mjs` exists: discovery, parser, role assignment and JSON/text output as above.
+- `govkit/bin/lib/hand.mjs:16,54-62` and `govkit/bin/lib/hand-core.mjs:386-391` exist: worker session fallback and display; update tests if shared discovery changes.
+- `govkit/bin/lib/launch.mjs:275-300,545-580` exists: launcher usage and Paseo service/session entry, not a documented native log path.
+- `govkit/config/prices.yaml`, `govkit/config/model-roles.yaml`, `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/usage-core.mjs` exist: table, configured models and alternate trailer-based costing.
+- `govkit/records/plan-ledger.md:125-157` exists: completion template currently has no metrics section. `govkit/bin/lib/records-core.mjs:106-115,208-222,260` and `record-cmd.mjs:338-419` exist: template-driven command fields and validation/draft initialization.
+- `govkit/bin/lib/complete.mjs:218-239,285,329-337,372-430,578-616,679-715` exists: simple completion generation, accepted merge scratch-tree `fillCompletionRaw`/append, output-only cost, and separate in-place entry path. `govkit/bin/lib/action.mjs:1348-1350` and `complete-core.mjs:252-255` exist: ordinary completion draft outcome and not-accepted processing. Shared command fill must cover all paths and template validation, not only display.
+- `govkit/bin/lib/loop-core.mjs` and `govkit/bin/lib/loop.mjs:1-4` exist: transient loop attempt records; `govkit/records/plan-ledger.md:25-48,78-105` exists: review findings.
+- `tests/govkit/convenience.test.mjs:95-115` exists: one Pi session, cache pricing, role, missing log, owner messages and span; add multi-format, host-path, missing/partial, model-switch and JSON cases. `tests/govkit/usage.test.mjs:31-45` exists: price, missing and stale warnings. `tests/govkit-slow/hand-rereview.test.mjs:134-145,493-501` exists: worker log fallback; `tests/govkit-slow/complete-merge.test.mjs:29-41,716-727` and `tests/govkit-slow/complete-clones-and-checks.test.mjs:40-44` exist: ordinary/simple completion and pure entry; extend with accepted, not accepted, in-place, missing inputs, no double-count and retry/replay pins. `tests/govkit/loop.test.mjs` and `tests/govkit-slow/loop-hand.test.mjs` exist: attempt/escalation behavior.
+- `capabilities/completion.md:77` exists: cost measured afterwards. `govkit/docs/completion.md:180-193` and `govkit/docs/action-command.md:21` exist: costing and measure contract.
+
+## External sources
+None used: packet restricts research to the packet and repository. Current provider price and actual current host log layout remain unverified; repository configuration date is not external verification.
+
+## What this changes
+Rules in a shared structured collector plus command-filled snapshot with coverage, and focused tests across all write paths. Rules out promising exact owner prompts, complete failure rates, current host coverage or current prices on the existing data. Planning must settle metric definitions, missing-data policy, timing cutoff and instrumentation before treating the four values as authoritative.
+
+## Not checked
+Actual host filesystem/session formats and authoritative pricing were not inspected under the packet's repository-only restriction; no tests run in this research unit. Full in-place and not-accepted control flow, persistence/cleanup lifetime of all loop histories, and historical ledger compatibility need implementation-stage verification. This report stopped before those uncertainties were settled and does not independently support a finalized meaning.
+
+## Supersedes
+none
+
+---
+
+entry: 429
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Partial history audit and code seams; the requested 15–20-plan task-level comparison was not completed, so predictors and over-escalation are unproven.
+concerns: execution,model-selection
+answers: 4
+outcome: stopped at the budget
+
+## Answer
+
+1. Observation, high confidence for the named record only: `plans/researcher-profile/ledger.md` entries for task 3 record a failed pinned proof (155 passed, one failed): a stale research-placement assertion in `tests/govkit-slow/hand-packets.test.mjs` lay outside the then-permitted Write list. The task was amended to include that slow test and subsequently passed. Its final Write list has four files across library and fast/slow test directories (`plans/researcher-profile/plan.md:126`); the records do not establish that file count or executor capability caused the failure. Task 4's proof passed; it names three files across library and test directories. The ledger alone as inspected does not establish the actual worker profile for these attempts, so do not count either as an executor-specific observation. `plans/max-rating-picks-tier/ledger.md` reports a successful implementation and slow-test update, but also a delivery-check false flag on a documentation-only diff proof, not an executor failure. Historical labels changed: older cheap-executor/executor do not directly mean today's executor/strong-executor (`models-core.mjs:60–66`). No defensible predictive threshold for Write count, directory coupling, kit text, slow tests, or openness can be inferred from these examples. Confidence low for generalization.
+
+2. Observation: `plans/loop-correctness-and-recovery/ledger.md:55,125` records openness raised to middle because the original problem had genuine alternatives even after the design settled. `plans/unified-planner-and-fast-execution/change.md:8` records risk raised to high following review because worktree cleanup and primary-checkout safeguards implicated data loss. `plans/max-rating-picks-tier/ledger.md:24–42` documents a separate decision to select the higher of openness and reach, citing 62 plans; this is a claim in that record, not an independently replicated analysis. No examined record establishes a mistaken over-escalation. Candidate calibration, inference not a proven improvement: rate openness from alternatives in the owner's original problem, not how settled the chosen design is; rate risk from actual reversible effects and the specified stakes anchors, not merely file count; rate reach from in-use dependent parts, not all touched files. Preserve mandatory anchors and owner-only lowering. This is already largely the current rule, not evidence for weakening it.
+
+3. `govkit/bin/lib/plan.mjs:650–722` parses task paths, mechanical status and Profile; `checkPlan` at 1036 and its task loop at 1139–1180 validate slots, reasons, paths and execution floors. These are candidate locations for a deterministic task-shape check using `t.write`, `t.steps`, `t.mechanical`, and `t.profile`; directory count is only a proxy and natural-language openness cannot be reliably deduced mechanically. A human-declared judgment or warning is distinguishable from an objective fact. For a plan-time resolved-model ceiling, `models-core.mjs:112–130` already exports `exceedsWorkerCeiling(resolved, slots, {unit})`, default-denying unmatched provider/model or excessive/unknown effort; `hand.mjs:443` enforces it at launch. `plan.mjs:1150–1153` checks slot syntax only, and `record-cmd.mjs:561` supplies `checkPlan` context; plan-time checking would need explicitly supplied resolved profile/config and scoped owner-exception context, not just the slot name. Preserve launch-time committed-approval checks; plan-time validation cannot replace them. Exact exception handling and all callers were not traced, so this is a seam, not a complete design.
+
+`wc -c` reports `govkit/rules/ratings.md` 2537 bytes and `govkit/text-limits.txt` 1262 bytes; line 34 of the latter pins `file rules/ratings.md 2537` (zero byte headroom for that file). Possible prose compression, subject to preserving requirements and placement review: the opening applicability sentence and repeated timing language around firm ratings; combine the two adjacent fresh-review paragraphs only if their independent triggers and approval requirements remain explicit. No actual safe byte saving was measured. The limits file is an exact manifest, not ordinary explanatory prose; do not cut entries or silently raise limits.
+
+## Repository surfaces
+- `plans/researcher-profile/plan.md` and `plans/researcher-profile/ledger.md` — bounded failure, correction and passing proof; exists.
+- `plans/max-rating-picks-tier/ledger.md` — rating-selection rationale, implementation and delivery proof caveat; exists.
+- `plans/loop-correctness-and-recovery/ledger.md`, `plans/unified-planner-and-fast-execution/change.md` — actual rating raises and reasons; exists.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs` — parsing, checks, model ceiling and entry points; exists.
+- `govkit/rules/ratings.md`, `govkit/text-limits.txt` — current rule and exact byte manifest; exists.
+- `tests/govkit/plan.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs` — likely existing validation/ceiling/integration test surfaces, identified in plans; exists, not read or run.
+- Git log — listed the 20 latest accepted plan names, not audited each plan; exists.
+
+## External sources
+None needed for this repository-history and implementation question.
+
+## What this changes
+Rules in investigating early resolved ceiling checks and explicit task-shape signals, without replacing dispatch enforcement. Rules out claiming that a numerical threshold, particular task attribute, or rating downgrade is empirically justified by this partial audit. The incomplete report cannot support an intent or meaning unless the owner sees that it stopped at budget.
+
+## Not checked
+Did not inspect all task assignments and attempt results across the 15–20 most recent accepted plans; did not reconstruct historical profiles, denominators, retries, no-result hands, success rates, or any causal prediction. Did not trace every checkPlan caller, approved exceptions, all gates, tests or rendered stage-byte totals. No tests run and no prose cut measured. These limits prevent settling the empirical question.
+
+## Supersedes
+None.
+
+---
+
+entry: 430
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Delivery smoke contract, independent re-review gap, research citation validation and text-limit findings
+concerns: review,research
+answers: 5
+outcome: stopped at the budget
+
+## Answer
+Observations and proposals are separated below; confidence is high for cited code behavior, medium for proposed design. This is bounded research, not implementation proof.
+
+1. Smoke verification. `capabilities/review.md` requires independent proof of record, reuse when inputs remain valid, and Gate 6; it does not currently mandate a real end-to-end CLI smoke. `govkit/standards/live-check.md` is a distinct, more costly real-agent standard, not a generic one-run CLI smoke; the requested `govkit/standards/live-checks.md` does not exist. Evidence has `Proof observed`; delivery-review has command-written `Proofs run` and `Mechanical check`. Proposal: planning explicitly classifies changed externally executable CLI/workflow behavior as applicable, names one representative real invocation, expected observable outcome, safe isolated fixture and any approved external actions, or records a reason for non-applicability. Require a real entry point and real orchestration, with no mocks of the changed path; deterministic local fixtures are allowed and dangerous production effects prohibited. Record command, candidate/commit, environment, observable result and exit status in existing task proof and independent delivery-check evidence; failure or unavailable environment blocks rather than silently passes. Use the existing proof machinery and valid input-keyed reuse, rather than an extra unconditional run; reviewer judges whether the chosen case is genuinely end-to-end, since a command string cannot prove non-mocking. Explicit applicability avoids brittle filename guessing; validate declaration and evidence presence mechanically, not semantic truth. Special permission and remote-host rules still apply. This requires an owner-approved capability change, not merely card wording. Update affected `tests/govkit-slow/deliver.test.mjs` and `tests/govkit-slow/delivery-gates.test.mjs`: applicable/nonapplicable, missing/failed/unsafe/real, reuse and invalidation, no redundant execution, project-neutral fixtures; also parser/plan tests for any new structured field. Existing tests assuming only current proofs may need fixtures updated. No tests run.
+
+2. Independent re-review. `deliver.mjs` `needsFresh` finds the latest delivery-review whose reviewer starts `independent`, computes `since`, and passes it to `freshDecision`. In `deliver-core.mjs` the `since && g6.reviewerMode !== 'isolated'` branch chooses same-context when moved*2 <= lines, regardless of findings or route; it does not inspect the earlier review's findings. Otherwise existing Gate 6 isolated rules still apply. `action.mjs` `checkIndependent` calls `needsFresh`, verifies independent return's head and SHA, and allows same-context when `need.fresh` is false; owner words can override a required independent delivery review. It does not independently classify prior findings. Proposal: inspect parsed findings of the latest relevant independent review, identifying substantive findings by actual finding status/semantics rather than review route alone: exclude `note` and empty, include findings even after settlement (do not just test current `open`), and force an isolated correction re-review before the same-context shortcut. Anchor to the review being corrected and avoid requiring an endless fresh review after a later clean independent pass. Preserve explicit owner override only if approved policy permits it. Cover real settled findings, accepted/rejected dispositions, notes-only, clean pass, repeated rounds, stale/edited worker return and existing half-diff rules. This conflicts with the present same-context corrected-delivery scenario in `capabilities/review.md`; owner approval is required before changing requirements.
+
+3. Research citations. `hand-core.mjs` `researchPacket` selects positions 1..N within the question draft, not persistent ledger IDs; `hand.mjs` writes these positions into `answers` in its skeleton. `records-core.mjs` derives structural keys/enums/required sections from templates; `record-cmd.mjs` uses structural validation and its plan check explicitly filters out research number errors. `action.mjs` checks the plan with `researchCount = ledgerCount(existing) + number of research draft entries`; `plan.mjs` extracts every `#number` in the entire Research relied on section and only tests range 1..count. Thus a question, unrelated report, or an in-range wrong entry can satisfy a count-based citation; a draft position need not equal its eventual persistent ID. `hand.mjs` loads cited committed entries by number for review without establishing that each is an answered relevant report. Standalone is different: `hand-standalone.mjs` starts with `answers: 1`; `research-core.mjs` remaps to actual appended question number, and `research-store.mjs` recomputes question/report numbers against the latest records on conflict retries. The change-scoped route's precise multi-draft append ordering and any indirect remapping were not fully traced; do not assume none exists. Proposal: build a projected append mapping from draft question positions to allocated persistent IDs at the actual serialized append, rewrite handed report references there, validate referenced entries are existing questions and plan citations are appropriate answered reports, and check missing, wrong-kind, dangling, duplicate, mixed old/new and concurrent-record scenarios. Specify whether stopped/blocked reports are citable only with explicit disclosure; never treat count alone as semantic validation.
+
+4. Bytes: `wc -c` gives `govkit/cards/delivery-review.md` 2735 and `govkit/records/plan-ledger.md` 4573; `govkit/text-limits.txt` lists exactly 2735 and 4573, respectively: zero file headroom. It also lists rendered `card delivery-review whole 3853`; its current rendered byte count was not independently measured. Potential safe cuts, subject to preserving semantics and rendered limits: shorten the card's lengthy `actions-match` comparison and `stays-within-plan` prose without losing all approval sources or intent/not-included checks; compress repeated template guidance in plan-ledger `Judgment` and `Findings` while retaining exceptions, observation instructions, unchanged-scenario evidence, and note-vs-finding distinction. Measure exact byte savings after drafting and run the repository limit tooling; do not raise limits without owner words.
+
+## Repository surfaces
+- `capabilities/review.md` — exists; current Gate 6, proof reuse and corrected-delivery requirements, including conflict with proposed fresh re-review.
+- `govkit/standards/live-check.md` — exists; distinct real-agent multi-run standard. `govkit/standards/live-checks.md` — missing; requested plural path is not present.
+- `govkit/records/plan-ledger.md`, `govkit/cards/delivery-review.md`, `govkit/text-limits.txt` — exist; evidence and review template, card, exact file limits.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/action.mjs` — exist; check, fresh-review decision and route enforcement.
+- `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/hand-standalone.mjs`, `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/research-store.mjs`, `govkit/records/research.md` — exist; draft numbering, structural validation, citations and standalone remap.
+- `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research.test.mjs`, `tests/govkit/research-standalone.test.mjs` — exist; relevant tests; not run.
+
+## External sources
+None needed for these repository-specific traces and design options.
+
+## What this changes
+Rules in an explicit generic smoke contract using existing proofs, substantive-finding-aware isolation, and typed citation validation. Rules out assuming the live-agent standard already imposes a generic CLI smoke, that fresh-review reuse accounts for findings, or that citation range proves an answered report. Requirement changes need owner authority.
+
+## Not checked
+Stopped at bounded research budget: not all named files read in full; change-scoped append/remap and validation call graph not exhaustively traced; no rendered card byte measurement, full test inventory, tests, or runnable smoke experiment. No claim that missing indirect remapping is proven. No external practices survey.
+
+## Supersedes
+none
+
+---
+
+entry: 431
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Host schemas and completion paths mapped; exact attribution, token semantics and complete ROI need further verification.
+concerns: completion
+answers: 6
+outcome: stopped at the budget
+
+## Answer
+
+Observations, high confidence for the sampled files, not a guarantee for every version:
+
+- Codex: 1,135 matching JSONL files exist; the first 500 contained `session_meta.payload.id`, `session_id`, `cwd`, `model_provider` and sometimes `parent_thread_id`; `turn_context.payload` has `turn_id`, `cwd`, `model`; `event_msg.payload.info` has `last_token_usage` and `total_token_usage`, with `input_tokens`, `cached_input_tokens`, `cache_write_input_tokens`, `output_tokens`, `reasoning_output_tokens`, `total_tokens`. Events and response items carry timestamps. Usage is not embedded in each assistant message in the observed schema. No explicit hand-id key was established; matching a packet path in user content requires private in-memory inspection and exact matching, never storing content.
+- Antigravity: 494 transcript files exist and were sampled by keys; the parent brain directory gives a candidate session identifier, not yet validated against the runner session ID. `PLANNER_RESPONSE` records `step_index`, `created_at`, `model`, `input_tokens`, `output_tokens`, `cache_read_tokens`; `USER_INPUT` has content and timestamp. No explicit cwd, provider, hand-id or cache-write key was observed at the top level of those records; content/tool arguments may contain paths but are not reliable structured attribution. Token inclusion semantics and uniqueness of `step_index` are unverified.
+- Paseo: `~/.paseo/paseo.db` is SQLite; `timeline_scopes` has `agent_id`, `subagent_id`, `epoch`, `descriptor`; `timeline_rows` has `scope_id`, `seq_start`, `seq_end`, `turn_id`, `item_type`, `row`, and retirement fields. Sampled row JSON has `provider`, `timestamp`, `item.type`, sometimes `item.messageId`, and sometimes `turnMetrics[].label/value`. It is a timeline, with retired/rewound rows and source ranges, not demonstrated billing data. No structured cwd, hand ID, model or token counter was established in the sampled row shapes. Agent requests/creations and agents directories exist but were not exhaustively inspected. Never print text, tool arguments, credentials or values from private logs.
+- Existing `measure.mjs` supports pi and Claude logs only; it assigns the last model to all session tokens, strips provider for price lookup, uses first user text for hand matching, treats a worktree's pi sessions as belonging to the plan, deduplicates pi/Claude by session or hand, and counts planning user messages after the first. Missing logs are listed but empty/partial totals can look complete; elapsed is earliest to latest observed timestamp and zero if none. These are proxies, not exact metrics. `usage-core.mjs` strips provider too, silently coerces missing/invalid counts to zero, counts priced subsets, and reports cache-write unrecorded. `prices.yaml` is dated list pricing, bare Claude models, assumptions including 5-minute writes; `model-roles.yaml` uses qualified models and overrides exist. A configured role is not evidence of the actual model used.
+
+Design inference, medium confidence: normalize each source into distinct usage events with actual provider/model, session/turn/message identity, timestamps and explicit known/unknown fields; verify whether input includes cached tokens per provider before subtracting, and never sum Codex cumulative totals repeatedly (use reliable per-event deltas or validated monotonic differences with reset handling). Associate usage to model only when the turn/event linkage is evidenced; mixed-model or ambiguous turns remain partial, not last-model priced. Deduplicate bridged records only on validated identities, not merely same hand. Version prices by provider-qualified model, effective date and currency, with explicit per-host overrides; resolution should be host exact > provider exact > explicitly defined unambiguous legacy alias, otherwise unknown. Specify precedence and provenance and preserve the old table as a compatibility input. Costs are estimated list-price sums per event with independently known cache-read/write quantities, not claims of invoices or exact dollar cost where tier, rate, timing or attribution is missing. Additive JSON fields or a versioned output are safer than changing tested legacy output; document partial sums separately from complete totals.
+
+Completion observation: `action.mjs` builds and validates completion drafts; accepted delegates to `complete.mjs:accepted`, which may replace the draft with `simpleEntry`, and also synthesizes an entry for Gate 7 auto-merge. `accepted` fills and appends entries inside the temporary merge build before moving the default branch; `finish` reports cost before cleanup, and recognizes already accepted completion. Not accepted follows the ordinary action route, commits the entry and owner reasons on the change branch rather than merging. `doneInPlace` separately commits its generated approval and edit, then builds a merge appending a generated accepted completion entry; on failure it undoes/leaves the edit. `complete-core.mjs:completionEntry` supplies placeholders and checks outcome; `records-core.mjs` parses/validates record template fields, so a new mandatory section risks old records and fixtures. Check all three entry creation locations plus ordinary not-accepted route and check/retry/idempotence; do not write partial results outside the existing atomic boundaries.
+
+Suggested metric definitions, subject to approval and source verification: owner prompts = actual owner-directed ask events, not user messages, approvals or `--check` calls; instrument a stable ask ID and count deduplicated displayed asks, label historical results partial if exposure is not recorded. Worker failure/block rate = failed or blocked completed hand attempts / terminal hand attempts, with explicit definitions for retries, cancellation, missing results and zero denominator; evidence `partly done`/`blocked` and hand records alone are incomplete for crashes. Escalations and review findings = separately count uniquely identified owner-escalation events and distinct finding IDs first raised in plan/delivery reviews, not review entries, status changes or settlements; preserve categories and unknowns for unstructured records. Token and dollar cost = event totals with completeness and source coverage; wall-clock = explicitly defined earliest eligible start to latest terminal time, not summed worker durations, with concurrent/idle time called out. Include coverage, source, cutoff and reasons for `complete`, `partial`, `unknown`, and `not applicable`; zero only with proven exhaustive coverage. Live completion itself and post-merge cleanup cannot be included in a snapshot taken before the merge; label cutoff instead of claiming final cost.
+
+## Repository surfaces
+
+- `govkit/bin/lib/measure.mjs` — existing log discovery, attribution, aggregate and JSON/text output; exists.
+- `govkit/bin/lib/usage-core.mjs`, `govkit/bin/lib/usage.mjs` — token pricing, launcher trailers, cost formatting and price loader; exists.
+- `govkit/config/prices.yaml`, `govkit/config/model-roles.yaml` — bare-model prices and qualified role defaults/override hierarchy; exists.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/complete-core.mjs`, `govkit/bin/lib/records-core.mjs` — route/draft, accepted and in-place write paths, generation and record validation; exists.
+- `govkit/records/plan-ledger.md` — evidence, review, owner-answer and completion record templates; exists.
+- `tests/govkit/convenience.test.mjs`, `tests/govkit/usage.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs` — existing fake-log, price and exact completion-output/merge checks; exists. Add focused cases for mixed providers/models, missing usage, duplicate events and every completion route; retain existing compatibility assertions.
+
+## External sources
+
+None needed for this local schema survey; provider billing semantics and current prices were not verified against external documentation.
+
+## What this changes
+
+Rules out presenting current `measure` or completion cost as exact complete ROI, treating a role default as the actual model, or pricing all session usage at its last model. Rules in per-event provider-aware pricing and explicit coverage with route-specific atomic integration, conditional on additional validation. No claim of zero test breakage is possible without implementation and tests.
+
+## Not checked
+
+Stopped at the bounded research budget. Did not verify Codex counter deltas or model-to-usage association, Gemini token semantics or brain ID correlation, full Paseo agent metadata or metrics labels, every historical version, actual billing rates, exhaustive discovery/attribution, full action/records execution traces, all related tests or run tests. No raw transcripts or personal data are reproduced. These gaps prevent settling exact per-message costing and full ROI computation from existing records.
+
+## Supersedes
+
+none
