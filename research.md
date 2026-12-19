@@ -32505,3 +32505,160 @@ What do the last 20 completed plans and outside practice show about task file/di
 - Reproducible 20-plan (172-task) count on `main` (`1c478b8c3`): `executor` tasks with 1–3 `Write:` files had 0/52 blocked; `executor` tasks with 4+ files had 3/57 blocked; `executor` tasks in 1 directory had 0/35 blocked; `executor` tasks across 2+ directories had 3/74 blocked; `strong-executor` tasks had 6/52 blocked; 1 of 20 plans recorded a rating raise (`hosted-project-refactor-process`). Confidence: high for exact counts, low for causal prediction — use 4+ files across 2+ dirs as a non-blocking heuristic warning, not a proven causal cutoff.
 - Outside practice supports decomposing coding-agent tasks to bounded single-seam units (target file + direct test) and verifying CLI changes with non-mocked black-box smoke runs in isolated temp sandboxes asserting exit codes and observable output/side-effects rather than mocked unit tests alone.
 - Stopped-report disclosure: earlier reports `#429` and `#430` stopped at budget (leaving full historical profile reconstruction and exhaustive append call-graph tracing unverified by those reports); reports `#428` and `#431` concerned `measure`/ROI work now split to follow-up `plan-and-build-govkit-measure-host-log-d-20261219`.
+
+---
+
+entry: 433
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 1c478b8c3
+summary: Map exact code seams, function signatures, line ranges, and code-limits.txt headroom for upstream-limit-warnings: (1) text-limits.mjs and all callers in govkit/bin/lib/ (complete.mjs, action.mjs, deliver.mjs, plan.mjs, text-size*.mjs) for shrink failure vs warning and planned kit-text growth approval at plan approval vs completion; (2) code-surface line-limit checking and reporting (code-limits.txt, hotspots, action/deliver/tests) and how newly-over touched files can be highlighted separately from repo-wide noise; (3) per-file test runtime limit (file_limit in govkit.yaml, deliver.mjs, deliver-core.mjs, action.mjs, timing parsers) for how slow test files currently block delivery review and how delivery review auto-offers follow-ups; (4) execution loop post-proof reporting (loop-core.mjs, loop.mjs, hand.mjs, action.mjs) for where passing task proof results are formatted/printed and where touched files and proof test timings are available.
+concerns: kit-text,execution,review
+status: open
+
+
+## Question
+Map exact code seams, function signatures, line ranges, and code-limits.txt headroom for upstream-limit-warnings: (1) text-limits.mjs and all callers in govkit/bin/lib/ (complete.mjs, action.mjs, deliver.mjs, plan.mjs, text-size*.mjs) for shrink failure vs warning and planned kit-text growth approval at plan approval vs completion; (2) code-surface line-limit checking and reporting (code-limits.txt, hotspots, action/deliver/tests) and how newly-over touched files can be highlighted separately from repo-wide noise; (3) per-file test runtime limit (file_limit in govkit.yaml, deliver.mjs, deliver-core.mjs, action.mjs, timing parsers) for how slow test files currently block delivery review and how delivery review auto-offers follow-ups; (4) execution loop post-proof reporting (loop-core.mjs, loop.mjs, hand.mjs, action.mjs) for where passing task proof results are formatted/printed and where touched files and proof test timings are available.
+
+## Where to look
+govkit/bin/,govkit.yaml
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 434
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 1c478b8c3
+summary: Map exact capability requirements, kit-text, docs, test pins, and open-plan overlap for upstream-limit-warnings: (1) current text and byte/limit headroom of capabilities/kit-text.md R2, capabilities/review.md R9, capabilities/execution.md R7, govkit/text-limits.txt, govkit/code-limits.txt, and any cards/rules/docs (govkit/cards/, govkit/rules/, govkit/docs/placement.md, AGENTS.md) that reference text-limits failing on shrink, completion re-asking for planned kit-text raises, code-limits, or test file_limit blocking delivery review; (2) exact fast and slow test files in tests/govkit/ and tests/govkit-slow/ that assert the current failing/blocking behavior for these three guards; (3) overlap check with open plan verification-hardening-and-research-citations (plans/verification-hardening-and-research-citations/change.md if present) and any relevant open follow-ups.
+concerns: kit-text,execution,review
+status: open
+
+
+## Question
+Map exact capability requirements, kit-text, docs, test pins, and open-plan overlap for upstream-limit-warnings: (1) current text and byte/limit headroom of capabilities/kit-text.md R2, capabilities/review.md R9, capabilities/execution.md R7, govkit/text-limits.txt, govkit/code-limits.txt, and any cards/rules/docs (govkit/cards/, govkit/rules/, govkit/docs/placement.md, AGENTS.md) that reference text-limits failing on shrink, completion re-asking for planned kit-text raises, code-limits, or test file_limit blocking delivery review; (2) exact fast and slow test files in tests/govkit/ and tests/govkit-slow/ that assert the current failing/blocking behavior for these three guards; (3) overlap check with open plan verification-hardening-and-research-citations (plans/verification-hardening-and-research-citations/change.md if present) and any relevant open follow-ups.
+
+## Where to look
+capabilities/,govkit/cards/,govkit/rules/,govkit/docs/,govkit/text-limits.txt,govkit/code-limits.txt,tests/,plans/verification-hardening-and-research-citations/,AGENTS.md
+
+## Budget and stop
+bounded single-question research; stop when the decision is settled
+
+## Handed to
+handed to a research worker via govkit research
+
+---
+
+entry: 435
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 1c478b8c3
+summary: Mapped text, code-size, timing and post-proof warning seams and current line-limit headroom.
+concerns: kit-text,execution,review
+answers: 433
+outcome: answered
+
+## Answer
+Observations, high confidence on inspected code; recommendations are inferences, not existing behaviour.
+
+1. Kit text: `govkit/bin/text-limits.mjs:9-26` calls `measure(root)`, `readList(root)`, `compare(sizes, limits)` and exits 1 on `--check` unless `isClean(r)`. `text-size-core.mjs:25-41` defines clean as no over, under, missing or stale: shrink and stale entries therefore fail just like growth. `lower(sizes, limits)` lowers under and removes stale, never raises/adds. `--lower --check` still checks the pre-lowering comparison. `text-size.mjs:128-151` measures and reads/writes the two lists, text and start; core lines 43-74 diffs raises/additions/removals in both (`changesBetween(readAt, fromRef, toRef)`). Structural kit-text proof invokes `--check` in `loop.mjs:156-165`. Any warning-only shrink change must also consider direct CLI proofs and tests, not merely the loop caller.
+
+Planned text growth: `text-size-core.mjs:109-133` `proofSizes(rows, texts, allWords = null)` computes estimated file/total byte and word changes, and flags unmatched removals; it does not calculate rendered card/start limits. `plan-state.mjs:392-397` `kitProofOf(repo, plan)` reads default-branch text; `plan.mjs:1034-1088,1184-1200` `checkPlan`/`kitProofProblems` check rows and matching removals. `plan-state.mjs:336-375` `fillApproval` feeds sizes to shown plan; `action.mjs:1435-1450,1929` prepares/checks the ask. Actual list raises, additions, removals are independently reported at completion (`complete.mjs:266-270`) and guarded against the actual merged tree (`complete.mjs:383-408`); owner words recorded with list changes. `action.mjs:1193-1226` handles the simple-path gate veto. Inference: reusing plan approval needs explicitly binding the approved planned growth to actual merged changes, including unplanned additions/removals and rendered limits; simply observing positive estimated words is not equivalent to authorization or actual list changes.
+
+2. Code lines: `tests/govkit/code-boundaries.test.mjs:120-151` owns the only discovered ratchet checker, not action or deliver: newline count, listed file cap or 400 unlisted cap, plus stale entries. It emits `t.diagnostic` only, so violations already do not fail the test; malformed limit rows still throw. `tests/govkit/code-limits.txt` is the list. `hotspots.mjs:12` and `hotspots-core.mjs:9-101` rank tracked JS by LOC/churn and optional parsed test times; they do not implement this ratchet. Inference: extract/share a pure line comparison and feed it post-proof changed paths; distinguish new crossings by comparing each touched file's baseline and current line counts against the applicable listed/default cap. A touched file already over its limit is different from newly over; added, deleted, renamed and changed-list baseline cases need explicit policy. Keep full-repository diagnostic separate rather than parse noisy TAP output.
+
+Measured newline count / listed cap / headroom (negative means already over), at this worktree, not a projection: text-limits 26/26/0; text-size 151/157/+6; text-size-core 133/133/0; action 2095/1788/-307; complete 734/558/-176; deliver 1124/958/-166; deliver-core 509/393/-116; plan 1331/1475/+144; plan-state 481/409/-72; loop-core 642/557/-85; loop 418/249/-169; hand 1529/1379/-150; test-times 170/170/0; hotspots 30/30/0; hotspots-core 98/98/0. All names are under `govkit/bin/`, except that the text-limits script is directly in bin and the rest are under bin/lib. Warnings are already present for many files, so treating all current violations as new would swamp the signal.
+
+3. `govkit.yaml:3-8` sets `check.file_limit: 30`; `config.mjs:109` parses/validates it. `test-times.mjs:15-51,70-85,126-153` exposes `readTimes(text, top)`, `perFileApplies(level)`, `filesOver(files, limit, {added = [], changed = []} = {})`, `unsettled(over, lines, o = {})` and `slowLine(o, limit)`. Per-file limits apply from growing, not start; only available times can be classified old/new/changed. `deliver.mjs:689-705,718-729` supplies `GOVKIT_TEST_TIMES` to the project check, reads reporter JSON from a temporary path relative to its snapshot, computes over and open finding lines only on a passing project check. `deliver-core.mjs:302-306` puts open lines in review draft; `action.mjs:1387-1400` blocks a passing review for unsettled new/changed slow files, requiring trim or explicit valid owner permission; simple work cannot use acceptance to pass this gate. `deliver.mjs:753-798` `checkFor` invokes `offerSlow`, which offers a deduplicated follow-up for old over-limit files and a possible testing-level move, and `offerRanLong` handles checks/proofs over their expected run time separately. Thus merely changing display does not remove the blocking route or follow-up generation, and old files are not the same as touched ones.
+
+4. Proof reporting: `deliver.mjs:100-123` `worktreeProof(repo, {name, proof, verify, assignment, limit, clock, env, max} = {})` executes proof commands; successful output is only bounded tail, return has no per-file times or elapsed seconds; it does not set `GOVKIT_TEST_TIMES`. `loop.mjs:119-195` `executionPolicy(...)` supplies that proof and recognizes verified paths for certain test commands; changed paths are on the latest attempt. `loop-core.mjs:377-456` `collect` takes pre-proof changed paths, stores bounded proof and calls `accept`; `accept` at 476-525 recalculates post-proof diff, checks boundaries, files evidence, refreshes proofs and returns `{action: 'accepted', task, attempt, profile, proof}`. `runLoop(loop, {log = null, maxSteps = 10000} = {})` at 626-639 prints only “passed ... evidence filed”, not the passing proof tail; `loop.mjs:393` wraps it and `action.mjs:130-208` passes its log. `hand.mjs:874-908` files returned evidence, not timing collection. Inference: post-proof scan after boundary verification can use `postChanged`/attempt baseline; report through accepted result and `runLoop` logging without turning warnings into proof failures. Per-file timings require instrumenting proof execution and reporter availability (or reliably parsing an explicitly supported output format); current bounded tail may omit relevant timing. Do not confuse project-check timing with per-task proof timing or claim missing timing as zero.
+
+## Repository surfaces
+- `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/bin/lib/text-size-core.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt`: exists; measurement, lists and CLI.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`: exists; planned proof/ask and actual merge guard.
+- `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`, `govkit/bin/lib/hotspots.mjs`, `govkit/bin/lib/hotspots-core.mjs`: exists; warning-only code size and separate ranking.
+- `govkit.yaml`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/test-times.mjs`, `govkit/examples/test-times.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/deliver-core.mjs`: exists; timing config, reporter, delivery and findings.
+- `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`: exists; execution proof, boundaries and evidence filing.
+- `tests/govkit/text-limits.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/hotspots.test.mjs`, `tests/govkit-slow/deliver-times.test.mjs`, `tests/govkit-slow/complete-merge.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`: exists; related contracts. Tests were located, not run.
+
+## External sources
+none needed: this is a repository-specific seam inventory.
+
+## What this changes
+Rules in a shared comparison/reporting seam and targeted baseline-relative warnings; rules out treating the existing code-line diagnostic as a failing production guard or assuming plan word estimates already approve the final merged limit changes. The slow-file blocker, auto-offers and proof timing acquisition are separate implementation surfaces.
+
+## Not checked
+No tests executed, no code changed, no exhaustive reading of all tests, requirements or open plans; no claim that the listed locations are every indirect transitive caller. No external research was needed. Exact future approval policy and baseline semantics need planner/owner decision.
+
+## Supersedes
+none.
+
+---
+
+entry: 436
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: 1c478b8c3
+summary: Mapped limit requirements, exact current headroom, regression pins, and overlapping work.
+concerns: kit-text,execution,review
+answers: 434
+outcome: answered
+
+## Answer
+Observations (high confidence, at the checked-out base):
+- `capabilities/kit-text.md:22-39` R2 requires a project check failure for over-limit text; a smaller file's limit must be lowered in the same change; every raised limit must be named to the owner with old/new sizes and merged only on their yes; new kit-text files need a limit and yes. It does not itself say a shrink must cause a failing check, nor that an already specific approval must be requested again. `capabilities/kit-text.md:43-61` R3 adds proof, sizes and review obligations.
+- `capabilities/review.md:260-290` R9 requires reporting timing and settlement of an uncovered new/changed over-limit test as a review finding by trimming or owner allowance; untouched old files are not held, with a follow-up offered. Valid scoped allowances are not repeatedly raised; functional failure/hangs remain failures. Changing this blocking finding requires owner-approved requirement change. `govkit/standards/test-operations.md:11` says a slow test or run is reported, never failed, a relevant distinction/tension with a review finding, not proof that the project check itself fails.
+- `capabilities/execution.md:72-108` R7 requires serial isolated workers, pinned boundaries and independent command proof; structural/observation tasks run boundary and schema/limit checks, with semantic quality at delivery review. It does not explicitly require under-limit text to fail. `govkit/bin/lib/loop.mjs:162-163` currently runs `text-limits.mjs --check` for touched kit text in structural verification.
+- Measured `node govkit/bin/text-limits.mjs --check` exited 0: every listed file/card and every `govkit/start-limits.txt` start stage equals its limit, so all 0 bytes headroom. For example `cards/completion.md` 1886/1886, `cards/delivery-review.md` 2735/2735, `rules/always.md` 4374/4374, rendered delivery-review 3853/3853, start delivery-review 4921/4921. The command prints the complete measured inventory. `govkit/text-limits.txt` is 1262 bytes and `govkit/start-limits.txt` 172 bytes; capability files are not entries in that list: kit-text 4937, review 21617, execution 8639 bytes, so no text-list headroom applies to those files.
+- `govkit/code-limits.txt` is missing. Actual list `tests/govkit/code-limits.txt` exists (2290 bytes), line-count caps, not byte caps. `tests/govkit/code-boundaries.test.mjs:121-152` reports violations as diagnostics only, not failure; unlisted new JS files over 400 lines and stale entries are also warnings. Current examples measured by newline count: `action.mjs` 2095/1788 (-307 lines headroom), `complete.mjs` 734/558 (-176), `deliver.mjs` 1124/958 (-166), `loop.mjs` 418/249 (-169), `test-times.mjs` 170/170 (0), `text-size-core.mjs` 133/133 (0), `text-size.mjs` 151/157 (6), `text-limits.mjs` 26/26 (0). Negative means already over; this is not presently a failing guard.
+- Completion currently compares both text and start limit lists in `govkit/bin/lib/text-size-core.mjs:73` and `complete.mjs:403-406` requires owner words on the route for changed limits, without the shown code checking whether an earlier plan approval already named that exact raise. `govkit/docs/placement.md:65-84` explicitly says exact equality, failure on under/over/missing, lowering on shrink, completion re-ask for raises/additions/removals. `AGENTS.md:125-128` repeats exact equality, lowering and owner words at acceptance. No direct matches to those specific limit guards in `govkit/cards/` or `govkit/rules/` from the targeted text search; the standards, docs and code surfaces below still matter.
+- Timing guard: `govkit.yaml:3-8` sets `file_limit: 30`; `govkit/bin/lib/deliver.mjs:719-729` classifies timings and prepares findings; `govkit/bin/lib/action.mjs:1394-1400` refuses `passed` for unsettled changed/new over-limit files. `tests/TESTING.md:48,62` documents the 30-second threshold and limits list.
+
+Exact current regression pins (read, not executed):
+- Fast `tests/govkit/text-limits.test.mjs:16,36-54,157-178,181-190`: exact match, compare/describe under and `--lower`, `--check` nonzero for over, under, missing, stale, and change detection for both lists. No slow test for shrink-failure was found in the named test trees by targeted search.
+- Slow `tests/govkit-slow/complete-merge.test.mjs:575-599,830-863`: raise displayed with old/new, refused without route owner words, accepted/recorded with words, plus Gate 7 veto. Fast `tests/govkit/gates-core.test.mjs:367-377` and `tests/govkit/advance.test.mjs:394-397` pin raised-limit Gate 7 veto; `tests/govkit/text-limits.test.mjs:88-95,181-190` pin raised/added/removed detection. These tests do not establish a case with an earlier specifically approved raise.
+- Fast `tests/govkit/test-times.test.mjs:24-35,56-78`, `tests/govkit/delivery-results.test.mjs:404-460` pin classification, findings, scoped allowances and inability to excuse hangs; `tests/govkit/integrate.test.mjs:47-52` pins config parsing. Slow `tests/govkit-slow/deliver-times.test.mjs:38-108,133-142` pins new-file open finding, untouched-file follow-up, `slow-file` refusal and valid allowance; simple-work refusal is also pinned. `tests/govkit/complete-times.test.mjs` covers acceptance timing display. `tests/govkit/code-boundaries.test.mjs:129-152` implements the warning-only code cap itself, rather than asserting blocking.
+
+Open-plan overlap: `plans/verification-hardening-and-research-citations/change.md` is missing in this checkout but exists at branch `change/verification-hardening-and-research-citations` commit `aacc1dd97` (subject: execute delivered); its plan lines 17-26, 62-65, 83-85, 124-147, 161-173 cover worker retries, smoke proof Gate 6 and research citations, not these three warning policies. It writes shared `loop.mjs`, `deliver.mjs`, `deliver-core.mjs`, `action.mjs`, `gates-core.mjs`, `govkit/cards/delivery-review.md`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, and several shared fast/slow tests; coordinate/rebase, especially timing and rendered-limit edits. Its plan states no execution/review requirement changes and no text-limit raises. Branch snapshot is not evidence of merge status or future plan changes.
+
+Follow-ups in `records` branch: `follow-ups/remove-temporary-slow-lane-proof-workaro-20261217.md` is open, concerns future test reorganization and temporary slow-lane proof rule; `follow-ups/print-the-exact-allowed-scope-until-owne-20261219.md` is offered, concerns slow-file allowance syntax, not open. The prior missing `--check` follow-up `follow-ups/add-a-check-mode-to-govkit-bin-text-limi-20261215.md` and both-list diff follow-up `follow-ups/fix-changesbetween-in-govkit-bin-lib-tex-20261214.md` are taken by mechanical-gates-and-advance; current code implements both. `follow-ups/fix-pre-existing-ratcheted-line-limit-vi-20261217.md` is done despite current different overages. `follow-ups/the-testing-standard-s-paragraph-label-f-20261209.md` is taken by verification-integrity; timing evidence recovery is taken by delivery-check-coordination. Search was targeted, not a claim that no other relevant open follow-up exists.
+
+## Repository surfaces
+All paths above exist unless explicitly described as missing; the verification plan exists on its named branch, not this checkout. `govkit/standards/test-operations.md`, `tests/TESTING.md`, `govkit.yaml`, `govkit/docs/placement.md`, `AGENTS.md`, the capability files, list files, and tests named above are used by their stated policy/check paths. `govkit/bin/lib/text-size-core.mjs`, `text-size.mjs`, `complete.mjs`, `loop.mjs`, `deliver.mjs`, `action.mjs` are implementation owners/callers. Follow-up paths are under `records:follow-ups/`, not this worktree.
+
+## External sources
+None needed: this is a current repository mapping.
+
+## What this changes
+The owner must approve any relaxation inconsistent with the R2 lowering/owner-yes or R9 finding requirements; code caps already warn, so do not plan a nonexistent failing code cap. Preserve real functional failure, hang, oversized text and owner approval protections unless explicitly changed. Include both start and text lists, structural-worker check and exact regression pins in planning; coordinate shared work with the verification branch. This is evidence, not authority to change requirements.
+
+## Not checked
+No tests executed; only the read-only text-limit measurement was run. Full plan branch history, all follow-ups, all docs and all callers were not exhaustively read; search was targeted to named guards and likely synonyms. No claim of runtime behavior beyond source and cited assertions. No owner approval inferred.
+
+## Supersedes
+none
