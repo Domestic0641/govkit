@@ -1208,5 +1208,25 @@ Remaining blocking exception:
 - The passing project check reports changed test file `tests/govkit/advance.test.mjs` at 43.7 s, over its 30 s per-file limit (Task 3.9 added a test that runs 5 sequential `inRepo`/`openPlan`/`deliverCheckCommand` cycles). Per `govkit standard test-operations` and `action.mjs`, delivery review cannot pass until `tests/govkit/advance.test.mjs` is trimmed under 30 s or the owner explicitly allows it at acceptance.
 
 ## Findings
-- [open] the test file `tests/govkit/advance.test.mjs` is changed and took 43.7 s in the run, over its 30 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [accepted] the test file `tests/govkit/advance.test.mjs` is changed and took 43.7 s in the run, over its 30 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery · why: Owner allowed advance.test.mjs at 43.7 s for now (only 44 lines added to already-oversized file queued for fast/slow test-lane split)
 - [note] Evidence note 12.1 and the `UNIFIED_PLAN()` hardcoded model note from entry 18 stand unchanged.
+
+---
+
+entry: 21
+kind: owner-answer
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: planning
+route: delivery corrected
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: Yes
+base: 7e8bb13cc
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 18
+- entry 20
