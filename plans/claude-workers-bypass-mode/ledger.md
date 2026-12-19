@@ -75,8 +75,8 @@ Reviewed ef8d6a35d against the complete packet, sessions purpose and item, ratin
 Needs correction. Worker-only scope serves the item. One policy owner and two transport checks fit; low openness and middle reach are justified. Both executor tasks have three steps and three write files, with no apparent context-budget issue. Parts affected covers the edits; slow tests are verification only. The item records the behaviour; no separate usage guide is needed.
 
 ## Findings
-- [open] Rate risk high unless enforced isolation is evidenced. · evidence: Write lists and always-ask rules instruct workers but do not restrict shell permissions. Removing tool approval can allow irreversible changes beyond the checkout, which the ratings rule explicitly treats as high risk when other projects could be affected. · touches: meaning
-- [open] Prove caller classification at the actual hand-over entry points. · evidence: After the adapter task, a direct startWorker test supplying worker: true already passes before either caller changes; it cannot go red as required or detect a missing opt-in. Capture launch output from ordinary and standalone worker hand-overs and check actual planner launches remain excluded. Keep transport-only assertions in the adapter task. · touches: tasks
+- [corrected] Rate risk high unless enforced isolation is evidenced. · evidence: Write lists and always-ask rules instruct workers but do not restrict shell permissions. Removing tool approval can allow irreversible changes beyond the checkout, which the ratings rule explicitly treats as high risk when other projects could be affected. · touches: meaning · why: Raised risk to high and updated Risks and assumptions to reflect un-sandboxed shell permissions under bypassPermissions
+- [corrected] Prove caller classification at the actual hand-over entry points. · evidence: After the adapter task, a direct startWorker test supplying worker: true already passes before either caller changes; it cannot go red as required or detect a missing opt-in. Capture launch output from ordinary and standalone worker hand-overs and check actual planner launches remain excluded. Keep transport-only assertions in the adapter task. · touches: tasks · why: Moved transport-only CLI assertions to Task 1 and updated Task 2 to prove caller classification at actual hand-over entry points (ordinary worker, standalone worker, and planner launches)
 
 ---
 
@@ -96,3 +96,23 @@ summary: level: risk high (plan claude-workers-bypass-mode)
 ## Rounds answered
 - risk high · raised: risk: Removing interactive tool approval (bypassPermissions) lets an unattended claude worker run shell commands with the host user's permissions; Write lists and always-ask rules are instructions rather than enforced OS sandboxing, so irreversible changes outside the checkout are possible
 - ratings: sha256:beaa97e9d177d842be0c8e7d9f2392cb56b10a787f7aa2a721b2b6acbef2f548
+
+---
+
+entry: 5
+kind: owner-answer
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: planning
+route: corrected
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: Yes
+base: e8dfd0148
+summary: the owner answered 2 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 1
+- entry 3
