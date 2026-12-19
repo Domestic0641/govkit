@@ -172,3 +172,30 @@ Unchanged protected sections: Items, Executive summary, Actions that need a yes,
 - Raised risk rating to `high` (shared-host CLI edits `~/.config/govkit/model-roles.yaml` across projects).
 - Reserved `providers.default` so `govkit models provider ... default` never collides with a provider name (`#445`).
 - Required complete `(model, thinking)` rows with no row-level `provider` override, pre-write serialized YAML validation, explicit comment-loss documentation, slow hand-over proof, and planner-authored documentation (`Where: here:`).
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: provider-model-matrix
+action: plan-review
+route: passed
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 3fee86a24
+summary: In-context re-check passed; all eight findings from plan review 2.1–2.8 are addressed in commit 3fee86a24.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+
+## Checked
+Commit 3fee86a24: plans/provider-model-matrix/change.md; items provider-model-matrix; purposes model-selection; research #444 and #445; the inputs printed by the start.
+
+## Judgment
+Passed. All eight findings from the previous review (2.1–2.8) are resolved: risk is raised to high, `providers.default` is reserved and tested, defined rows require both `model` and `thinking` with no row-level `provider`, `modelsProvider` validates serialized YAML with `parse(content, file)` before writing and documents comment loss, `govkit/docs/action-command.md` and governed `capabilities/model-selection.md` are reconciled, `tests/govkit-slow/hand-packets.test.mjs` is named in Task 2 Proof with unchanged code reruns removed from Task 4, blanket `code-limits.txt` raises are removed, and research note `#445` documents the CLI set-vs-clear practice comparison. Task 4 uses `strong-executor` (within the worker ceiling) with follow-up `revising-an-open-plan-to-add-an-executio-20261219` filed for the open-plan exception hash bug.
+
+## Findings
+none
