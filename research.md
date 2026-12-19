@@ -32478,3 +32478,30 @@ Stopped at the bounded research budget. Did not verify Codex counter deltas or m
 ## Supersedes
 
 none
+
+---
+
+entry: 432
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1c478b8c3
+summary: Reproducible 20-plan (172-task) audit and brief outside-practice check for task coupling warnings and non-mocked CLI smoke testing; discloses stopped reports 429 and 430.
+concerns: execution,model-selection,review
+
+## Question
+What do the last 20 completed plans and outside practice show about task file/directory coupling and non-mocked CLI smoke testing, and what limits remain in reports #429 and #430?
+
+## What was read
+- `plans/` (last 20 plans accepted on `main` via `git log --grep="completion: accepted" --format=%s -n 20 main`: each `change.md`/`plan.md` task `Write:`/`Profile:` and `ledger.md` `route: blocked` entries; 172 tasks total).
+- `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `capabilities/review.md`.
+- Outside-practice check (web search): LLM coding-agent task decomposition / file coupling and non-mocked CLI smoke testing (`towardsdatascience.com`, `openreview.net`, `aclanthology.org`).
+
+## Answer
+- Reproducible 20-plan (172-task) count on `main` (`1c478b8c3`): `executor` tasks with 1–3 `Write:` files had 0/52 blocked; `executor` tasks with 4+ files had 3/57 blocked; `executor` tasks in 1 directory had 0/35 blocked; `executor` tasks across 2+ directories had 3/74 blocked; `strong-executor` tasks had 6/52 blocked; 1 of 20 plans recorded a rating raise (`hosted-project-refactor-process`). Confidence: high for exact counts, low for causal prediction — use 4+ files across 2+ dirs as a non-blocking heuristic warning, not a proven causal cutoff.
+- Outside practice supports decomposing coding-agent tasks to bounded single-seam units (target file + direct test) and verifying CLI changes with non-mocked black-box smoke runs in isolated temp sandboxes asserting exit codes and observable output/side-effects rather than mocked unit tests alone.
+- Stopped-report disclosure: earlier reports `#429` and `#430` stopped at budget (leaving full historical profile reconstruction and exhaustive append call-graph tracing unverified by those reports); reports `#428` and `#431` concerned `measure`/ROI work now split to follow-up `plan-and-build-govkit-measure-host-log-d-20261219`.
