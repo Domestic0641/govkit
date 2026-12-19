@@ -891,3 +891,37 @@ test('refreshStaleProofs honors task.proof line (including exits N) and skips no
   assert.equal(res.results[0].status, 'refreshed');
   assert.equal(res.results[0].verdict, 'passed');
 }));
+
+// ---- Smoke: the plan's `## Smoke` declaration against the trusted smoke paths, as Gate 6 of `advance` judges it.
+const SMOKE_CMD = 'test -f bin/tool.mjs';
+const smokePlan = (smoke, write = 'bin/tool.mjs') => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: low: small\nOpenness: low: one way\nReach: low: one file\n\n## Meaning\n\nA thing.\n\n${smoke === null ? '' : `## Smoke\n\n${smoke}\n\n`}## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: \`${write}\`\nRead: \`README.md\`\nVerify: command\n- 1.1 \`${write}\`: change\nProof: \`${SMOKE_CMD}\` passes\nWhere: here: the tool entry\n`);
+const SMOKE_OK = `\`${SMOKE_CMD}\` (Task 1) runs the real tool file`;
+const TRUSTED = {paths: ['bin/', 'cli/'], weaker: []};
+const smokeFresh = (plan, {file = 'bin/tool.mjs', verdict = 'passed', trusted = TRUSTED, es = [], dc = {}} = {}) => {
+  const cfg = readGatesConfigFromText(readFileSync(join(kitRoot, 'config', 'gates.yaml'), 'utf8')).config;
+  return freshDecision({name: 'p1', plan, es, dc: {flags: [], verdicts: {project: 'passed', tasks: {1: verdict}}, inputs: {proofs: {1: 'a'.repeat(64)}}, ...dc}, current: true, lines: 5, fileCount: 1, files: [file], gatesConfig: cfg, smokeTrusted: trusted});
+};
+
+test('pure: freshDecision refuses an applicable CLI change that is undeclared, exempted without cause, stale, failed or mocked-only, and accepts current passing smoke evidence', () => {
+  const refused = (plan, o) => {
+    const need = smokeFresh(plan, o);
+    assert.equal(need.mode, 'isolated');
+    assert.equal(need.gates.byGate[6].status, 'fail');
+    return need.gates.byGate[6].reasons.filter(r => r.startsWith('smoke:'));
+  };
+  assert.deepEqual(refused(smokePlan(null)), ['smoke:undeclared']);
+  assert.deepEqual(refused(smokePlan('not applicable: the edit is small')), ['smoke:unjustified-exemption']);
+  assert.deepEqual(refused(smokePlan('works')), ['smoke:malformed-declaration']);
+  assert.deepEqual(refused(smokePlan('`node other.mjs` (Task 1) runs it')), ['smoke:unbound-proof']);
+  assert.deepEqual(refused(smokePlan(SMOKE_OK), {verdict: 'failed'}), ['smoke:failed-proof']);
+  assert.deepEqual(refused(smokePlan(SMOKE_OK), {verdict: 'stale'}), ['smoke:stale-proof']);
+  assert.deepEqual(refused(smokePlan(`\`${SMOKE_CMD}\` (Task 1) with the tool mocked`)), ['smoke:mocked-only-proof']);
+  assert.deepEqual(refused(smokePlan(SMOKE_OK), {trusted: {...TRUSTED, weaker: ['cli/']}}), ['smoke:branch-weakens-smoke-paths:cli/']);
+  const ok = smokeFresh(smokePlan(SMOKE_OK));
+  assert.equal(ok.gates.byGate[6].status, 'pass');
+  assert.deepEqual(ok.gates.byGate[6].reasons, []);
+  assert.equal(ok.mode, 'same-context', 'the real changed path is still reviewed');
+  assert.equal(ok.none, undefined);
+  const elsewhere = smokeFresh(smokePlan(null, 'docs/a.md'), {file: 'docs/a.md'});
+  assert.equal(elsewhere.none, true);
+});

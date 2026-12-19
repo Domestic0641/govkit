@@ -5,9 +5,9 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {CHANGE_PREFIX, HAND, planLedger} from './paths.mjs';
 import {git, inCommand, commitOf, codeId} from './git-store.mjs';
-import {evaluateGates, evaluateTaskExecution, formatGateTrailer, parseGateTrailers} from './gates-core.mjs';
+import {evaluateGates, evaluateTaskExecution, formatGateTrailer, parseGateTrailers, smokeInput, smokeDecision} from './gates-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {readDefaultConfig} from './config.mjs';
+import {readDefaultConfig, trustedSmokePaths} from './config.mjs';
 import {collectGateSnapshot} from './gate-snapshot.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
@@ -124,7 +124,9 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
     task: tk.n,
     status: !recCheck ? (hasStaleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : (recCheck.verdicts?.tasks?.[tk.n] ?? 'missing'),
   }));
-  const hasCurrentDeliveryReview = Boolean(rev && revCheck && checkCurrent && (hv(rev, 'route') === 'passed' || hv(rev, 'outcome') === 'passed'));
+  // Smoke: the trusted paths, the plan's `## Smoke` declaration and the proof it binds to, against the changed paths; a review that read another binding is not current.
+  const smoke = smokeInput({declaration: plan.smoke, tasks: plan.tasks ?? [], taskProofs, proofResults: recCheck?.proofResults ?? [], proofIds: recCheck?.inputs?.proofs ?? {}, reviewedProofIds: revCheck?.inputs?.proofs ?? null, trusted: trustedSmokePaths(repo)});
+  const hasCurrentDeliveryReview = Boolean(rev && revCheck && checkCurrent && (hv(rev, 'route') === 'passed' || hv(rev, 'outcome') === 'passed') && smokeDecision(files, smoke).reviewReusable);
 
   const got = planItems(repo, plan.items, defRef);
   const rows = confirmRows(got.items, plan, baselineOfItems(repo, got.items));
@@ -185,6 +187,7 @@ function buildAdvanceSnapshot(ctx, {t, plan, text, ledgerEntries, gatesLoaded, o
     reusedProofs: Boolean(recCheck) || Boolean(ctx.gateSnapshot?.reusedProofs),
     allowedEdits,
     projectCheck: {status: projectStatus},
+    smoke,
     taskProofs,
     scenarios,
     simple,

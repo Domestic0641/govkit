@@ -21,7 +21,7 @@ import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody, itemRecord} from '../govkit/fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {draftsIn} from '../govkit/flow.mjs';
+import {draftsIn, buildOpenAndPlan} from '../govkit/flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
 import {loadGatesConfig, readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, reviewed, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from '../govkit/hand-shared.mjs';
@@ -231,6 +231,19 @@ for (const [level, challenge] of [['challenge', true], ['review', false]]) test(
   const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.ok(p.includes(`at the level ${level}. Do these steps`) && p.includes('Review the risks and assumptions') && p.includes('Challenge the alternatives') === challenge);
   assert.match(p, new RegExp(`^level: ${level}$`, 'm'));
+}));
+
+test('B a fresh plan-review packet carries the cited report in full, even after a competing append to the research ledger', () => inRepo(repo => {
+  const entry = (n, kind, mark) => `entry: ${n}\nkind: ${kind}\nrecord: research\nsummary: ${mark}\n\n## Report\n\n${mark}`;
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  commitRecords({repo, files: [{path: RESEARCH_FILE, content: `# Research${SEP}${entry(1, 'report', 'CITED-REPORT-MARK')}\n`}], message: 'a report'});
+  const wt = buildOpenAndPlan(repo, {plan: HPLAN().replace('- none needed, because nothing is unknown.', '- #1: the cited report.')});
+  commitRecords({repo, files: [{path: RESEARCH_FILE, content: `# Research${SEP}${entry(1, 'report', 'CITED-REPORT-MARK')}${SEP}${entry(2, 'note', 'COMPETING-NOTE-MARK')}\n`}], message: 'competing append'});
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
+  assert.ok(p.includes('CITED-REPORT-MARK'), 'the cited report is in the packet');
+  assert.ok(!p.includes('COMPETING-NOTE-MARK'), 'an entry the plan does not cite is not');
 }));
 
 test('C workspaces: start makes none; open prints the workspace line on the worktree with a launcher; no line and no call without one', () => inRepo(repo => {
@@ -920,7 +933,11 @@ Verify: observation
 Where: a worker
 Profile: high.reviewer: the final wording needs judgment
 `;
-const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Execution exceptions
+
+- task 2: (pi, claude-bridge/claude-fable-5-2, medium) — the final wording needs judgment
+
+## Tasks
 
 ### Tests
 

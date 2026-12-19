@@ -150,7 +150,7 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     tasks,
     authorized,
     profileFor: rec => rec?.profile ?? null,
-    retries: (rec, profile) => (verifyOf(rec) === 'command' && ['executor', 'strong-executor'].includes(profile ?? rec.profile) ? 1 : 0),
+    retries: (rec, profile) => (verifyOf(rec) === 'command' && (profile ?? rec.profile) === 'strong-executor' ? 1 : 0),
     escalate: (rec, profile) => (verifyOf(rec) === 'command' && (profile ?? rec.profile) === 'executor' ? escalateProfile(profile ?? rec.profile) : null),
     limits: {wait, proof: limit},
     proof: (loop, rec) => {

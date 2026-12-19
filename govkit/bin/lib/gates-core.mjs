@@ -1,4 +1,5 @@
 // Pure zero-I/O gate policy parser, verdict evaluator, ratchet, and trailer helpers.
+import {createHash} from 'node:crypto';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 
 const TIERS = ['low', 'middle', 'high'];
@@ -296,6 +297,45 @@ export function evaluateTaskExecution(task = {}, config) {
   };
 }
 
+const smokePrefix = p => (p.endsWith('/') ? p : `${p}/`);
+// Whether a changed file is under one of the smoke paths (a path names a folder, or one file exactly).
+export const underSmokePath = (file, paths) => paths.some(p => file === p || file.startsWith(smokePrefix(p)));
+// ---- Smoke: a change under the project's smoke paths needs a declared, bound, passing, current smoke proof and a review of the real changed path.
+// The smoke input of a snapshot, from plain facts: `declaration` (plan.mjs `## Smoke`), `tasks` (the plan's tasks), `taskProofs` ({task, status}), `proofResults`
+// ({task, command, verdict} of the current check), `proofIds` ({task: id} of the current check's inputs), `reviewedProofIds` (the same for the check the last
+// review read, or null) and `trusted` ({paths, weaker}). The binding is the declared command, its task and that task's proof identity; a review is reusable only
+// while the binding it read is the binding now.
+export function smokeInput({declaration = null, tasks = [], taskProofs = [], proofResults = [], proofIds = {}, reviewedProofIds = null, trusted = {}} = {}) {
+  const d = declaration ?? {present: false, kind: 'none'}, out = {paths: trusted.paths, weaker: trusted.weaker ?? [], declaration: d, proof: null, binding: null, reviewedBinding: null};
+  if (d.kind !== 'proof') return out;
+  const task = tasks.find(t => t.n === d.task), commands = [...String(task?.proof ?? '').matchAll(/`([^`\n]+)`/g)].map(m => m[1].trim());
+  const bound = Boolean(task) && commands.includes(d.command), ran = proofResults.find(r => r.task === d.task && r.command === d.command);
+  const status = !bound ? 'unbound' : taskProofs.find(t => t.task === d.task)?.status === 'stale' ? 'stale' : ran ? (ran.verdict === 'passed' ? 'passed' : 'failed') : (taskProofs.find(t => t.task === d.task)?.status ?? 'missing');
+  const bind = ids => `sha256:${createHash('sha256').update(`${d.task}\n${d.command}\n${ids?.[d.task] ?? ''}`).digest('hex')}`;
+  const smokeText = String(d.text ?? '').replace(/\b(?:non[-\s]+|no\s+|without\s+)(?:mock(?:ed|s)?|stub(?:bed|s)?|fake(?:d|s)?|simulated)\b/gi, '');
+  return {...out, proof: {task: d.task, command: d.command, bound, status, mocked: /\b(mock|mocked|stub|stubbed|fake|faked|simulated)\b/i.test(smokeText)}, binding: bind(proofIds), reviewedBinding: reviewedProofIds ? bind(reviewedProofIds) : null};
+}
+// The Gate 6 verdict on smoke: {applicable, reasons, requiresReview, reviewReusable}. Without `smoke` in the snapshot nothing is judged (callers that decide a
+// delivery always give it).
+export function smokeDecision(files, smoke) {
+  if (!smoke) return {applicable: false, reasons: [], requiresReview: false, reviewReusable: true};
+  const paths = Array.isArray(smoke.paths) ? smoke.paths : [], applicable = (files ?? []).some(f => underSmokePath(f, paths)), reasons = [];
+  if (!applicable) return {applicable: false, reasons, requiresReview: false, reviewReusable: true};
+  const d = smoke.declaration ?? {present: false, kind: 'none'};
+  if (smoke.weaker?.length) reasons.push(`smoke:branch-weakens-smoke-paths:${smoke.weaker.join(',')}`);
+  if (!d.present) reasons.push('smoke:undeclared');
+  else if (d.kind === 'not-applicable') reasons.push('smoke:unjustified-exemption');
+  else if (d.kind !== 'proof') reasons.push('smoke:malformed-declaration');
+  else if (!smoke.proof?.bound) reasons.push('smoke:unbound-proof');
+  else {
+    if (smoke.proof.mocked) reasons.push('smoke:mocked-only-proof');
+    if (smoke.proof.status !== 'passed') reasons.push(`smoke:${smoke.proof.status}-proof`);
+  }
+  const reviewReusable = !smoke.reviewedBinding || smoke.reviewedBinding === smoke.binding;
+  if (!reviewReusable) reasons.push('smoke:binding-changed:prior-review-invalidated');
+  return {applicable, reasons, requiresReview: true, reviewReusable};
+}
+
 const minTier = (a, b) => TIERS[Math.min(TIERS.indexOf(a), TIERS.indexOf(b))];
 
 /** Evaluate Gates 0-7 from a pure snapshot against a validated gates config. */
@@ -382,11 +422,13 @@ export function evaluateGates(snapshot, config) {
   if (s.projectCheck && s.projectCheck.status !== 'passed' && scenarios.length > 0) {
     g6Reasons.push(`project-check:${s.projectCheck.status}`);
   }
+  const smoke = smokeDecision(files, s.smoke);
+  g6Reasons.push(...smoke.reasons);
   const isolateCommon = ratchet.risk === 'high' || surface.protected || g6Reasons.length > 0 || Boolean(s.mixedAuthorship) || Boolean(s.mechanicalFlagged);
   const reviewerMode = (ratchet.executionMode === 'in-context' && !s.hasWorker)
     ? ((isolateCommon || ratchet.isolated) ? 'isolated' : 'none')
     : ((isolateCommon || taskExec.exceedsWorkerBounds) ? 'isolated' : 'same-context');
-  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reviewerMode, exceedsWorkerBounds: taskExec.exceedsWorkerBounds, reasons: g6Reasons};
+  const g6 = {gate: 6, name: config.gates[6].name, status: g6Reasons.length ? 'fail' : 'pass', reviewerMode: smoke.requiresReview && reviewerMode === 'none' ? 'same-context' : reviewerMode, smoke, exceedsWorkerBounds: taskExec.exceedsWorkerBounds, reasons: g6Reasons};
 
   const prior = [g0, g1, g2, g3, g4, g5, g6];
   const allPriorPass = prior.every(g => g.status === 'pass');

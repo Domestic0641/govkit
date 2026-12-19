@@ -146,16 +146,16 @@ test('an in-scope proof failure costs one cheap retry, handed the bounded failur
   assert.deepEqual(filed.map(x => x.task), [1, 2], 'only the passing attempt of task 1 is filed');
 });
 
-test('a second failure escalates once to the strong-executor, and a third stops the loop on the escalated failure', () => {
+test('a second failure escalates once, then the strong-executor retries once before stopping', () => {
   let n = 0;
   const proof = () => failedProof(`failure number ${++n}`);
-  const {host, calls} = hostOf({result: results({'1:1': returned(1), '1:2': returned(1), '1:3': returned(1)})});
+  const {host, calls} = hostOf({result: results({'1:1': returned(1), '1:2': returned(1), '1:3': returned(1), '1:4': returned(1)})});
   const {p, filed} = policyOf({proof});
   const loop = make({policy: {...p, profileFor: () => 'executor'}, host});
   const r = runLoop(loop);
   assert.equal(r.state, 'blocked');
   assert.equal(loop.state.blocker.kind, 'escalated-failure');
-  assert.deepEqual(calls.launch.map(x => [x.attempt, x.profile]), [[1, 'executor'], [2, 'executor'], [3, 'strong-executor']], 'one executor retry, then one escalation, and nothing past strong-executor');
+  assert.deepEqual(calls.launch.map(x => [x.attempt, x.profile]), [[1, 'executor'], [2, 'executor'], [3, 'strong-executor'], [4, 'strong-executor']], 'one retry per profile and nothing past strong-executor');
   assert.equal(filed.length, 0);
   assert.equal(calls.notify.length, 1);
   assert.match(calls.notify[0], /stopped/);
@@ -361,7 +361,8 @@ test('the retry and escalation decision is one executor retry, then one step to 
   const exec = {profile: 'executor', verdict: 'failed'};
   assert.deepEqual(decideAttempt({attempts: [exec]}), {action: 'retry', profile: 'executor'});
   assert.deepEqual(decideAttempt({attempts: [exec, exec]}), {action: 'escalate', profile: 'strong-executor'});
-  assert.equal(decideAttempt({attempts: [exec, exec, {profile: 'strong-executor', verdict: 'failed'}]}).action, 'stop');
+  assert.equal(decideAttempt({attempts: [exec, exec, {profile: 'strong-executor', verdict: 'failed'}]}).action, 'retry');
+  assert.equal(decideAttempt({attempts: [exec, exec, {profile: 'strong-executor', verdict: 'failed'}, {profile: 'strong-executor', verdict: 'failed'}]}).action, 'stop');
   assert.equal(decideAttempt({attempts: [exec, exec], verdict: 'passed'}).action, 'accept');
   assert.equal(decideAttempt({attempts: [exec], verdict: 'timed out'}).blocker.kind, 'timeout');
   assert.equal(decideAttempt({attempts: [exec], verdict: 'no-return'}).blocker.kind, 'no-return');
@@ -535,7 +536,7 @@ test('executionPolicy verifies command, structural, structural-kit and observati
   assert.equal(kitLoop.state.tasks[0].attempts[0].proof.command, 'node govkit/bin/text-limits.mjs --check');
 }));
 
-test('profile-bounded cold retries: executor retries once and escalates, strong-executor retries once, and judgment or non-command modes never retry', () => {
+test('profile-bounded cold retries: executor escalates directly, strong-executor retries once, and judgment or non-command modes never retry', () => {
   const launchesFor = (profile, verify = 'command') => inRepo(repo => {
     mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
     const proof = verify === 'command' ? '`test -f f1.txt` shows the file' : verify === 'structural' ? 'none' : 'a reviewer reads the change';
@@ -549,7 +550,7 @@ test('profile-bounded cold retries: executor retries once and escalates, strong-
     assert.equal(r.state, 'blocked');
     return host.calls.launch.map(x => [x.attempt, x.profile]);
   });
-  assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'executor'], [3, 'strong-executor']]);
+  assert.deepEqual(launchesFor('executor'), [[1, 'executor'], [2, 'strong-executor'], [3, 'strong-executor']]);
   assert.deepEqual(launchesFor('strong-executor'), [[1, 'strong-executor'], [2, 'strong-executor']], 'strong-executor gets one cold retry and never escalates to a planner');
   assert.deepEqual(launchesFor('low.planner'), [[1, 'low.planner']], 'low.planner takes no automatic retry');
   assert.deepEqual(launchesFor('high.reviewer'), [[1, 'high.reviewer']], 'high.reviewer takes no automatic retry');
@@ -571,8 +572,8 @@ test('Where: here stops the unified queue at the yield point, and routine retrie
   const r = runLoop(loop);
   assert.equal(r.state, 'blocked');
   assert.equal(loop.state.blocker.kind, 'where-here'); assert.equal(loop.state.blocker.task, 2);
-  assert.deepEqual(host.calls.launch.map(x => [x.task, x.attempt]), [[1, 1], [1, 2]], 'task 1 retries cold, and task 3 after the yield point is not launched');
-  assert.equal(host.calls.notify.length, 1, 'the planner is woken once, at the yield boundary, never on the routine retry');
+  assert.deepEqual(host.calls.launch.map(x => [x.task, x.attempt]), [[1, 1], [1, 2]], 'task 1 escalates, and task 3 after the yield point is not launched');
+  assert.equal(host.calls.notify.length, 1, 'the planner is woken once, at the yield boundary, never on the routine escalation');
   assert.match(host.calls.notify[0], /stopped/);
 }));
 

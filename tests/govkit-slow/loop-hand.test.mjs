@@ -1,5 +1,5 @@
 // The hand-over half of the serial execution loop: the minimal packet of an eligible task, the loop-owned hand identity (no planner notice or
-// timer, its result returned to the loop, filing gated behind the loop), and the single escalation step from the cheap executor. Unit tests on the
+// timer, its result returned to the loop, filing gated behind the loop), and the single escalation step from executor to strong-executor. Unit tests on the
 // packet and the identity, and one scratch-repository hand with a fake `paseo` for the loop-owned take-in; no session is started.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -66,7 +66,7 @@ test('a loop hand is identified by its run, task, attempt and any policy profile
     assert.throws(() => loopIdentity(bad), e => e instanceof Refusal && e.message.startsWith('bad-loop-hand ('), JSON.stringify(bad));
 });
 
-test('escalation is one step from the cheap executor to the executor and no further', () => {
+test('escalation is one step from executor to strong-executor and no further', () => {
   assert.equal(escalateProfile('executor'), 'strong-executor');
   for (const profile of ['strong-executor', 'low.planner', 'low.reviewer', 'medium.planner', 'medium.reviewer', 'high.planner', 'high.reviewer', 'unknown', undefined])
     assert.equal(escalateProfile(profile), null, `${profile} does not escalate`);
@@ -324,7 +324,7 @@ test('a task revised on a new commit after a failed attempt is handed again rath
   writeFileSync(review, fillText(readFileSync(review, 'utf8')));
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
   start(ctx(wt), {action: 'execute', ...P});
-  const again = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'executor'}});
+  const again = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'strong-executor'}});
   assert.ok(again.id, 'the retry starts a fresh attempt chain');
 }));
 
@@ -339,7 +339,7 @@ test('a failed attempt pinned at the same commit still refuses a retry whose pin
   mkdirSync(dir, {recursive: true});
   writeFileSync(join(dir, 'hand.json'), JSON.stringify({...head, id, started: '2027-01-01T00:00:00.000Z', state: 'returned', taken: true, passed: false,
     assignment: {...head.assignment, taskSha1: 'the terms the plan no longer holds'}}, null, 2));
-  refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'executor'}}), /taskSha1/);
+  refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'strong-executor'}}), /taskSha1/);
 }));
 
 // A folder Write target reads the same on both sides of a hand-over: the return check and the retry check both accept a file under it, and both still
@@ -551,7 +551,7 @@ test('pure: decideAttempt accepts a pass, stops on timeout or the same failure, 
   assert.deepEqual(decideAttempt({attempts: [], verdict: 'passed'}), {action: 'accept'});
   assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}], verdict: 'timed out'}).blocker.kind, 'timeout');
   assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed', signature: 'same'}, {profile: 'executor', verdict: 'failed', signature: 'same'}], verdict: 'failed', signature: 'same'}).blocker.kind, 'same-failure');
-  assert.deepEqual(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: 's1', retries: 1}), {action: 'retry', profile: 'executor'});
+  assert.deepEqual(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: 's1', retries: 0}), {action: 'escalate', profile: 'strong-executor'});
   assert.deepEqual(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1}), {action: 'escalate', profile: 'strong-executor'});
   assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'strong-executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 0}).blocker.kind, 'escalated-failure');
   assert.equal(decideAttempt({attempts: [{profile: 'executor', verdict: 'failed'}, {profile: 'executor', verdict: 'failed'}], verdict: 'failed', signature: null, retries: 1, escalate: false}).blocker.kind, 'escalated-failure');

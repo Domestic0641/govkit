@@ -186,7 +186,7 @@ export function decideAttempt({attempts = [], verdict = 'failed', signature = nu
   if (verdict === 'passed') return {action: 'accept'};
   if (verdict === 'timed out') return {action: 'stop', blocker: {kind: 'timeout', why: 'the proof did not finish in the time allowed'}};
   if (verdict === 'no-return' && !transient) return {action: 'stop', blocker: {kind: 'no-return', why: 'the worker ended without a usable result on an unchanged assignment; re-slice the task'}};
-  const last = attempts.at(-1) ?? null, prev = attempts.at(-2) ?? null, tried = attempts.filter(a => a.verdict === 'failed').length;
+  const last = attempts.at(-1) ?? null, prev = attempts.at(-2) ?? null, tried = attempts.filter(a => a.verdict === 'failed' && a.profile === last?.profile).length;
   if (signature && prev?.signature && prev.signature === signature)
     return {action: 'stop', blocker: {kind: 'same-failure', why: 'the same failure came back, so another attempt would run the same thing'}};
   if (tried <= retries) return {action: 'retry', profile: last?.profile ?? null};
@@ -633,7 +633,7 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
     if (r.action === 'dispatched') say(`task ${r.task}: attempt ${r.attempt} started on the ${r.profile} profile`);
     else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`);
     else if (r.action === 'retry') say(`task ${r.task}: failed; retrying once on the ${r.next?.profile} profile`);
-    else if (r.action === 'escalate') say(`task ${r.task}: failed again; escalating to the ${r.next?.profile} profile`);
+    else if (r.action === 'escalate') say(`task ${r.task}: failed; escalating to the ${r.next?.profile} profile`);
     else if (r.action === 'finished') { say(`finished: ${loop.state.tasks.filter(t => t.state === 'passed').length} task(s) passed`); break; }
     else if (r.action === 'blocked') { say(`blocked (${r.blocker?.kind}): ${r.blocker?.why}`); break; }
     else if (r.action === 'unknown') { say(`unknown: ${r.blocker?.why ?? 'a launch cannot be read'}; the planner settles it`); break; }

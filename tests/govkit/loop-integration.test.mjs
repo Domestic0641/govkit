@@ -1,6 +1,6 @@
 // The execution loop with none of its outside world stubbed: the real execution policy, the real execution host (real snapshots and a real
 // comparison of the worktree), the real file store and a real hand-over to a fake `paseo` CLI, over a committed two-task plan whose Write targets
-// are folders. It drives one failed-proof retry of the first task and a second task whose start must not be stopped by the first task's own
+// are folders. It drives one failed-proof escalation of the first task and a second task whose start must not be stopped by the first task's own
 // uncommitted edit, and it interleaves routine worker checks and reads the loop's worker sessions as closed once filed. The unit tests stub
 // `snapshot`/`changed` to null, so nothing else proves these pieces fit together.
 import {test, after} from 'node:test';
@@ -64,7 +64,7 @@ test('the real execution loop runs a retried task and a following task over subd
   const file = join(wt, '.govkit', 'hand', 'loop-p1.json');
   const handIdOf = n => loop.state.tasks.find(t => t.n === n).attempts.at(-1).hand;
 
-  // ---- task 1, attempt 1: the worker returns a valid result but writes nothing, so the task's own proof fails and one retry is allowed.
+  // ---- task 1, attempt 1: the worker returns a valid result but writes nothing, so the task's own proof fails and a stronger worker is selected.
   assert.equal(progress(loop).action, 'dispatched');
   const first = handIdOf(1);
   assert.ok(first, 'the first attempt is a real hand-over');
@@ -73,7 +73,7 @@ test('the real execution loop runs a retried task and a following task over subd
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'no planner timer is set for a loop worker');
   writeFileSync(join(wt, '.govkit', 'hand', first, 'result.md'), doneResult(wt, first, 'INTEGRATION-FIRST-TRY'));
   const failed = progress(loop);
-  assert.equal(failed.action, 'retry', 'a failed proof is retried once, on the same profile');
+  assert.equal(failed.action, 'escalate', 'an executor proof failure escalates directly');
   assert.equal(loop.state.blocker, null, 'a failed proof is not a blocker');
 
   // ---- task 1, attempt 2: the worker writes the task's own file and the proof passes.

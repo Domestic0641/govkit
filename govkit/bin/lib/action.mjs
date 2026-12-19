@@ -6,6 +6,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, rmSy
 import {join, resolve, dirname} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, projectPlanning} from './render.mjs';
+import {remapAnswers, remapCitations, openQuestionIds} from './records-core.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, sharedGuidance, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {startScope} from './follow-up-core.mjs';
 import {readRecord, commitRecords} from './store.mjs';
@@ -15,11 +16,12 @@ import {standing, standingLine, standingText, readingLimitLine, choiceCovers, ki
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, planWarnings, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown, pathsIn} from './plan.mjs';
 import {findingsOf, openLine, draftFindings, idOf, unexplained, touchesOf} from './finding.mjs';
 import {readLedger} from './ledger-state.mjs';
+import {exceptionContextOf} from './hand-core.mjs';
 import {roundsSince as coreRoundsSince} from './finding-core.mjs';
 const roundsSince = (text, cycle = 'latest') => coreRoundsSince(parseLedger, text, cycle);
 import {set as setFollowUp, openFor, followUpsOf, followUpIds} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf, changesBetween, changed as limitsChanged} from './text-size.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, resolveDraftIn, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
+import {splitInputs, resolveWorktreePath, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, resolveDraftIn, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, requirementsAt, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair, baselineOfItems, deliveryCriteriaBlock} from './inputs.mjs';
 import {capabilitiesFromRequest} from './start-inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
@@ -1585,13 +1587,24 @@ function routeRun(ctx, opts) {
   }
   if (earlier) lines.push(`commit: ${shortOf(repo, earlier)} on ${RECORDS_BRANCH}: ${pathsOf(repo, earlier)} (made by an earlier try)`);
   else if (onRecords.length || artifacts.length) {
-    let done = null;
+    let done = null, lastAllocated = [];
+    const projected = ledgerCount(readRecord(repo, RESEARCH_FILE));
     for (let attempt = 1; attempt <= 3 && !done; attempt++) {
-      const texts = new Map();
+      const texts = new Map(), allocated = [], positions = [];
+      // The research entries of this route take the next ledger numbers; a report's draft positions in `answers:` and a plan's projected
+      // citations follow the numbers this attempt gets from the latest ledger, so a competing append cannot leave either pointing elsewhere.
       for (const x of onRecords) {
-        const p = pathOf(x.d, t);
-        texts.set(p, appendEntry(texts.has(p) ? texts.get(p) : readRecord(repo, p) ?? '', x.raw));
+        const p = pathOf(x.d, t), at = texts.has(p) ? texts.get(p) : readRecord(repo, p) ?? '';
+        let raw = x.raw;
+        if (x.d.id === 'research') {
+          const n = Math.max(0, ...parseLedger(at).entries.map(e => e.number ?? 0)) + 1;
+          if (x.d.entry === 'report') raw = remapAnswers(raw, positions);
+          if (x.d.entry === 'question') positions.push(n);
+          allocated.push(n);
+        }
+        texts.set(p, appendEntry(at, raw));
       }
+      lastAllocated = allocated;
       const files = [...[...texts].map(([path, content]) => ({path, content})), ...artifacts.map(x => ({path: x.path, content: x.content}))];
       try { done = commitRecords({repo, files, message, afterCheck: ctx.afterCheck, expect}); }
       catch (e) {
@@ -1601,6 +1614,13 @@ function routeRun(ctx, opts) {
         if (art) throw changedSince(art.draft, t);
         if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the same record on the records branch; run the route again. (${firstLine(e)}).`);
       }
+    }
+    // A plan drafted before the append cited the numbers it would get then; where a competing append moved them, the citations follow.
+    const moved = new Map(lastAllocated.map((n, i) => [projected + i + 1, n]).filter(([a, b]) => a !== b));
+    if (moved.size) for (const pf of [draftPlanPath(dir), ...(stage === 'open' ? [(rel => rel ? join(repo, rel) : null)(resolveWorktreePath(repo, t.name))] : [])]) {
+      let cur = null; try { cur = pf && readFileSync(pf, 'utf8'); } catch { /* none */ }
+      const next = cur ? remapCitations(cur, moved) : cur;
+      if (next && next !== cur) writeFileSync(pf, next);
     }
     if (!done.unchanged && stage === 'open') {
       started.recordsCommit = done.commit; started.recordsRoute = name;
@@ -1913,7 +1933,10 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   let {plan} = planWrittenBasics({t, text, plan: parsePlan(text), placeholders, partly, expected});
   const view = intent.view ?? projectItems(repo, ref, {except: t.name});
   const records = effectiveItemRecords(repo, t, stageOf(repo, t), draftDir(repo, t), plan.items), items = Object.fromEntries(Object.entries(records).map(([id, it]) => [id, it.parsed])), baseline = baselineOfItems(repo, records);
-  const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
+  const researchText = readRecord(repo, RESEARCH_FILE), {kinds: researchKinds, open: researchOpen} = openQuestionIds(researchText);
+  const research = [...researchKinds].map(([entry, kind]) => ({entry, kind, answered: kind === 'question' && !researchOpen.has(entry)}));
+  for (const x of entries.filter(x => x.d.id === 'research')) research.push({entry: research.length + 1, kind: x.d.entry, answered: false});
+  const researchCount = ledgerCount(researchText) + entries.filter(x => x.d.id === 'research').length;
   const gatesConfig = loadGatesConfig(repo, {kitRoot}).config;
   const planWithName = plan.format === 'change' && !plan.name ? {...plan, name: t.name} : plan;
   const r = plan.ratings ?? {};
@@ -1926,7 +1949,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   const passGatesToCheck = Boolean(r.present && ((plan.intentHash && Boolean(plan.intent?.capabilityDeltas)) || taskFiles.some(f => gatesConfig.protectedSurfaces.prefixes.some(p => f.startsWith(p))) || partFiles.some(f => gatesConfig.protectedSurfaces.prefixes.some(p => f.startsWith(p)))));
   const allLowUnprot = isAllLowUnprotected({files: [...taskFiles, ...partFiles], ratings: ratings ?? {}, capabilityDeltas}, gatesConfig);
   const dueArg = (passGatesToCheck && !allLowUnprot) ? null : dueOf(kitRoot, planWithName, kitTextOf(repo));
-  const kit = kitProofOf(repo, plan), bad = checkPlan(planWithName, {items, baseline, researchCount, placeholders, forAsk, raised: false, due: dueArg, blocks: dueBlocksOf(kitRoot, planWithName, kitTextOf(repo)), kit, format: started?.planFormat, gatesConfig: passGatesToCheck ? gatesConfig : null, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks});
+  const kit = kitProofOf(repo, plan), bad = checkPlan(planWithName, {items, baseline, researchCount, research, placeholders, forAsk, raised: false, due: dueArg, blocks: dueBlocksOf(kitRoot, planWithName, kitTextOf(repo)), kit, format: started?.planFormat, gatesConfig: passGatesToCheck ? gatesConfig : null, ratings, capabilityDeltas, reopenedTasks, freshWarmTasks, ceiling: exceptionContextOf({ledgerText: readAt(repo, 'HEAD', planLedger(t.name)) ?? '', planText: text, slots: resolveProfiles({kitRoot, repo, env: ctx.env})})});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
@@ -1948,7 +1971,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
     const why = staleOf(repo, view.all[id], ref);
     if (why.length) { stale.push({id, why, stage: stageOf(repo, t)}); break; }
   }
-  const verdict = planWrittenVerdict({t, bad, mechanical, partly, taken, stale, notes: [...planNotes(plan), ...planWarnings(plan), ...[sizesLine(kit)].filter(Boolean)]});
+  const verdict = planWrittenVerdict({t, bad, mechanical, partly, taken, stale, notes: [...planNotes(plan), ...planWarnings(planWithName), ...[sizesLine(kit)].filter(Boolean)]});
   checkApplicable(repo, plan.items, id => intent.overlay[id] ?? view.all[id], ref);
   return verdict;
 }

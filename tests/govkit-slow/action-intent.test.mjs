@@ -297,6 +297,21 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^changed \(retry-safe\): items\/beta\.md changed on the records branch since item\.beta\.md was drafted; .*govkit draft p1 item beta again/.test(e.message));
 }));
 
+test('intent approved: a report\'s draft-position answers: follow the numbers a concurrent append leaves free', () => inRepo(repo => {
+  const dir = started(repo);
+  draftItem(repo, 'alpha');
+  fill(join(dir, 'governance-ledger.approval.md'));
+  fill(researchDraft(repo), {extra: {status: 'open'}});
+  fill(researchDraft(repo, 'report'), {extra: {answers: '1', outcome: 'answered'}});
+  // Another session appends two entries after the drafts were made and before the route: the question is no longer entry 1.
+  const note = n => `entry: ${n}\nkind: note\nrecord: research\nsummary: competing ${n}\n`;
+  commitRecords({repo, files: [{path: 'research.md', content: `${note(1)}\n---\n\n${note(2)}`}], message: 'competing append'});
+  take(repo, 'intent approved', {owner: 'yes'});
+  const entries = parseLedger(readRecord(repo, 'research.md')).entries, q = entries.find(e => e.header.find(h => h.key === 'kind')?.value === 'question'), r = entries.find(e => e.header.find(h => h.key === 'kind')?.value === 'report');
+  assert.equal(q.number, 3);
+  assert.equal(r.header.find(h => h.key === 'answers').value, '3', 'the report answers the question as recorded, not as drafted');
+}));
+
 test('intent routes: plan written needs a plan draft; withdrawn, blocked and findings commit research only', () => inRepo(repo => {
   const dir = started(repo);
   assert.throws(() => take(repo, 'plan written', {owner: 'yes'}), e => e instanceof Refusal && /^no-plan-draft \(retry-safe\): the plan is not drafted: govkit draft p1 plan --items <id>\[,<id>\]; the change is opened only on the owner's yes\. Nothing was committed\.$/.test(e.message));

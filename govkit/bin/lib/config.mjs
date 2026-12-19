@@ -5,6 +5,7 @@
 //     and, with command, the test times (govkit/examples/test-times.mjs): file_limit: <seconds a test file may take in the run, default none>, start_limit: <seconds the whole run may take at Start, default 60>,
 //     level: start|growing|large (default start; per-file limits are used from growing)
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
+//   review also has smoke_paths: [<a path prefix, one line each>] (default SMOKE_PATHS_DEFAULT): changes under them need a declared real smoke proof; only the default branch's list is trusted
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; the project's choice of provider, model and/or effort per role)
 //   tiers: {<low|medium|high>: {<planner|reviewer>: {provider: <name>, model: <id>, thinking: <effort>}}}      (block form; changes a tier role's provider, model and/or effort)
@@ -20,6 +21,9 @@ import {START_LIMIT, LEVELS} from './test-times.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
+// The paths whose change (the command line and the kit's own workflow text) needs a declared real smoke proof when the project lists none.
+export const SMOKE_PATHS_DEFAULT = ['bin/', 'cli/', 'govkit/bin/', 'govkit/cards/', 'govkit/rules/'];
+const smokePrefix = p => (p.endsWith('/') ? p : `${p}/`);
 // The files a session may edit in place when the project lists none: its read-me, its settings file and the text documents in its documents folder (no code, no site settings).
 export const IN_PLACE_DEFAULT = ['README.md', CONFIG_FILE, 'docs/**/*.md', 'docs/**/*.txt'];
 const TOP = ['publication', 'check', 'review', 'actions', 'models', 'tiers', 'workers', 'profile_sets', 'active_set', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
@@ -32,7 +36,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400, smoke_paths: [...SMOKE_PATHS_DEFAULT]}, actions: {}, models: {}, slots: {}, profileSets: {}, activeSet: null, planning: {}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -120,7 +124,13 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('review' in doc) {
     const r = doc.review;
     if (!isMap(r)) throw bad('review is not a mapping');
-    for (const k of Object.keys(r)) if (k !== 'fresh_delivery_over_lines') throw bad(`review.${k} is not a setting; review has fresh_delivery_over_lines`);
+    for (const k of Object.keys(r)) if (!['fresh_delivery_over_lines', 'smoke_paths'].includes(k)) throw bad(`review.${k} is not a setting; review has fresh_delivery_over_lines and smoke_paths`);
+    if ('smoke_paths' in r) {
+      const sp = r.smoke_paths;
+      if (!lines(sp) || !sp.length) throw bad('review.smoke_paths is not a non-empty list of one-line paths (a folder such as "src/cli/" or one file)');
+      for (const x of sp) if (x.trim().startsWith('/') || x.includes('\\') || x.trim().split('/').includes('..') || /[*?]/.test(x)) throw bad(`review.smoke_paths has "${x}", which is not a path inside the repository (no leading /, "..", backslash or wildcard)`);
+      out.review.smoke_paths = sp.map(x => x.trim());
+    }
     if ('fresh_delivery_over_lines' in r) {
       if (!Number.isInteger(r.fresh_delivery_over_lines) || r.fresh_delivery_over_lines < 0) throw bad('review.fresh_delivery_over_lines is not a whole number of lines');
       out.review.fresh_delivery_over_lines = r.fresh_delivery_over_lines;
@@ -144,3 +154,13 @@ export function readConfig(repo, ref) {
 }
 // The settings as they stand on the default branch, whatever a change's own branch says (a change cannot widen what it is checked against).
 export const readDefaultConfig = repo => readConfig(repo, defaultResolution(repo).ref);
+// The smoke paths a change is held to: always the default branch's list. `weaker` names the default branch's paths that the working branch's own
+// govkit.yaml no longer covers; a change that weakens its own list is refused at Gate 6, never obeyed.
+export function trustedSmokePaths(repo, ref = 'HEAD') {
+  const paths = readDefaultConfig(repo).review.smoke_paths;
+  let branch = null;
+  try { branch = readConfig(repo, ref).review.smoke_paths; } catch { branch = null; }
+  return {paths, weaker: branch ? weakerSmokePaths(branch, paths) : []};
+}
+// The trusted paths a branch's list does not cover (a branch path covers a trusted one it equals or contains).
+export const weakerSmokePaths = (branch, trusted) => trusted.filter(t => !branch.some(b => t === b || smokePrefix(t).startsWith(smokePrefix(b))));

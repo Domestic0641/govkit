@@ -896,6 +896,14 @@ test('checkPlan: research beyond the repository (openness and risk both middle o
   }
   for (const [risk, open] of [['low', 'high'], ['high', 'low'], ['low', 'low']]) assert.deepEqual(checkPlan(parsePlan(none(R(risk, open))), planCtx()).filter(m => /Research relied on/.test(m)), [], `${risk}/${open} stays in the repository`);
 });
+test('checkPlan: Research relied on cannot cite a question entry, answered or not; a report or a note passes', () => {
+  const cite = research => checkPlan(parsePlan(rated()), planCtx({research})).filter(m => /Research relied on/.test(m));
+  const some = [{entry: 1, kind: 'question', answered: false}, {entry: 2, kind: 'report', answered: false}];
+  assert.ok(cite(some).some(m => /#1 is a question no report answers yet/.test(m)), 'unanswered question');
+  assert.ok(cite([{entry: 1, kind: 'question', answered: true}, {entry: 2, kind: 'report'}]).some(m => /#1 is a question that a report answers/.test(m)), 'answered question');
+  assert.deepEqual(cite([{entry: 1, kind: 'report'}, {entry: 2, kind: 'question'}]), [], 'a report');
+  assert.deepEqual(cite([{entry: 1, kind: 'note'}, {entry: 2, kind: 'question'}]), [], 'a note');
+});
 test('checkPlan for the ask names a rating still marked as a first guess; otherwise it is accepted', () => {
   const guess = parsePlan(rated(RATED.replace('Risk: low:', 'Risk: low (first guess):')));
   assert.deepEqual(checkPlan(guess, planCtx()), []);
@@ -1928,4 +1936,59 @@ test('change approval agrees with protected meaning for metadata, fenced heading
     assert.equal(approvedOf(doc) === approvedOf(changed), projected(doc) === projected(changed), word);
     assert.equal(approvedOf(doc) === approvedOf(changed), ['files', 'proof-body', 'research-body'].includes(word), word);
   }
+});
+
+// The worker ceiling and the plan's Execution exceptions (plan verification-hardening-and-research-citations, task 2).
+const CEIL_SLOTS = {executor: {model: 'm-small', thinking: 'low'}, 'strong-executor': {model: 'm-mid', thinking: 'medium'}, 'high.reviewer': {model: 'm-big', thinking: 'high'}};
+const overCeiling = (exceptions = '') => {
+  const base = PLAN.replace('Where: here\n\n### 2.', 'Where: a worker\nProfile: high.reviewer: needs careful reading\n\n### 2.');
+  return exceptions ? mutate(base, '## Tasks', `## Execution exceptions\n\n${exceptions}\n\n## Tasks`) : base;
+};
+const ceilingOf = (phase, exceptions = {}) => ({slots: CEIL_SLOTS, exceptions: {phase, ...exceptions}});
+const TUPLE = '- task 1: (pi, m-big, high) — the task reads many files';
+
+test('checkPlan: an unscoped handed task above the worker ceiling is refused in every preview (first ask, review first, record submit)', () => {
+  for (const [label, extra] of [['record submit', {}], ['reviewFirst', {forAsk: false}], ['first ask', {forAsk: true}]]) {
+    const out = checkPlan(parsePlan(overCeiling()), planCtx({...extra, ceiling: ceilingOf('preview')})).filter(m => /^task 1: Profile/.test(m));
+    assert.equal(out.length, 1, label);
+    assert.match(out[0], /high\.reviewer resolves to \(pi, m-big, high\), above the worker ceiling.*task 1: \(pi, m-big, high\)/, label);
+  }
+});
+
+test('checkPlan: a proposed exact exception is allowed in preview; a changed scope is refused', () => {
+  const ok = checkPlan(parsePlan(overCeiling(TUPLE)), planCtx({ceiling: ceilingOf('preview')})).filter(m => /^task 1: Profile/.test(m));
+  assert.deepEqual(ok, []);
+  for (const wrong of ['- task 2: (pi, m-big, high) — wrong task', '- task 1: (pi, m-big, xhigh) — wrong effort', '- task 1: (pi, m-other, high) — wrong model']) {
+    const out = checkPlan(parsePlan(overCeiling(wrong)), planCtx({ceiling: ceilingOf('preview')})).filter(m => /^task 1: Profile/.test(m));
+    assert.equal(out.length, 1, wrong);
+  }
+});
+
+test('checkPlan: after approval the exception needs the committed hash; in-ceiling profiles and "here" tasks are untouched', () => {
+  const plan = parsePlan(overCeiling(TUPLE));
+  const hit = c => checkPlan(plan, planCtx({ceiling: c})).filter(m => /^task 1: Profile/.test(m));
+  assert.deepEqual(hit(ceilingOf('approved', {approvedHash: 'sha256:aa', currentHash: 'sha256:aa'})), []);
+  assert.match(hit(ceilingOf('approved', {approvedHash: 'sha256:aa', currentHash: 'sha256:bb'}))[0], /not the ones the owner approved/);
+  assert.match(hit(ceilingOf('approved', {currentHash: 'sha256:bb'}))[0], /not the ones the owner approved/);
+  const inside = parsePlan(PLAN.replace('Where: here\n\n### 2.', 'Where: a worker\nProfile: strong-executor: a multi-file change\n\n### 2.'));
+  assert.deepEqual(checkPlan(inside, planCtx({ceiling: ceilingOf('preview')})).filter(m => /ceiling/.test(m)), []);
+  const here = parsePlan(overCeiling().replace('Where: a worker\nProfile', 'Where: here\nProfile'));
+  assert.deepEqual(checkPlan(here, planCtx({ceiling: ceilingOf('preview')})).filter(m => /ceiling/.test(m)), []);
+});
+
+test('planWarnings: four or more files across two or more directories on executor warns, and does not refuse a valid plan', () => {
+  const task = (writes, profile) => parsePlan(['# Plan', '', 'Items: a', '', '## Tasks', '', '### 1. T', 'Realizes: First', `Write: ${writes}`, 'Read: none', 'Verify: command', 'Proof: `echo ok` prints ok', 'Where: a worker', ...(profile ? [`Profile: ${profile}: because`] : []), '- 1.1 `a/x.mjs`: one'].join('\n'));
+  const coupled = '`a/x.mjs`, `a/y.mjs`, `b/z.mjs`, `b/w.mjs`';
+  assert.match(planWarnings(task(coupled, 'executor'))[0], /task 1: Write lists 4 files across 2 directories on executor/);
+  assert.deepEqual(planWarnings(task(coupled, 'strong-executor')), []);
+  assert.deepEqual(planWarnings(task('`a/x.mjs`, `a/y.mjs`, `a/z.mjs`, `a/w.mjs`', 'executor')), []);
+  assert.deepEqual(checkPlan(parsePlan(PLAN), planCtx()), [], 'the warning is not a refusal');
+});
+
+
+test('planWarnings: omitted worker profile defaults to executor for coupling warnings', () => {
+  const worker = parsePlan(['# Plan', '', '## Tasks', '', '### 1. T', 'Write: `a/x`, `a/y`, `b/x`, `b/y`', 'Where: a worker'].join('\n'));
+  assert.match(planWarnings(worker)[0], /task 1: Write lists 4 files across 2 directories on executor/);
+  worker.tasks[0].where = 'here: local';
+  assert.deepEqual(planWarnings(worker), []);
 });

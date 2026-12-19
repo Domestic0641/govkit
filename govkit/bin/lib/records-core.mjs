@@ -294,6 +294,55 @@ export function appendEntry(text, entryText) {
   return text + (text.endsWith('\n') ? SEP.slice(1) : SEP) + entry;
 }
 
+// ---- research `answers:` and projected citations
+// An `answers:` value is a list: `#<n>` names a persistent question entry of the research ledger; a bare `<n>` is the draft position
+// (1..N) of a question in the batch being submitted. Mixing the two in one number is impossible: the `#` decides.
+export function parseAnswers(value) {
+  const out = [], bad = [];
+  for (const tok of String(value ?? '').split(/[\s,]+/).filter(Boolean)) {
+    const m = /^(#?)(\d+)$/.exec(tok);
+    if (!m || Number(m[2]) < 1) bad.push(tok); else out.push({id: m[1] === '#', n: Number(m[2])});
+  }
+  return {refs: out, bad};
+}
+
+// The question entries of a ledger text that no report answers yet, by entry number.
+export function openQuestionIds(ledgerText) {
+  const entries = parseLedger(String(ledgerText ?? '')).entries, kinds = new Map(entries.map(e => [e.number, get(e, 'kind')])), answered = new Set();
+  for (const e of entries) if (get(e, 'kind') === 'report') for (const r of parseAnswers(get(e, 'answers')).refs) answered.add(r.n);
+  return {kinds, open: new Set([...kinds].filter(([n, k]) => k === 'question' && !answered.has(n)).map(([n]) => n))};
+}
+
+// Why an `answers:` value is wrong: plain messages, empty when it is right. `batchQuestions` is the number of question entries submitted with it.
+export function answersProblems(value, {ledgerText = '', batchQuestions = 0} = {}) {
+  const {refs, bad} = parseAnswers(value), {kinds, open} = openQuestionIds(ledgerText), out = bad.map(t => `"answers" holds "${t}", which is not a number`), seen = new Set();
+  for (const r of refs) {
+    const key = `${r.id ? '#' : ''}${r.n}`;
+    if (seen.has(key)) { out.push(`"answers" names ${key} twice`); continue; }
+    seen.add(key);
+    if (!r.id) { if (r.n > batchQuestions) out.push(`"answers" position ${r.n} is not one of the ${batchQuestions} question(s) submitted with it; name a recorded question as #<n>`); }
+    else if (!kinds.has(r.n)) out.push(`"answers" #${r.n} is not an entry of the research ledger`);
+    else if (kinds.get(r.n) !== 'question') out.push(`"answers" #${r.n} is a ${kinds.get(r.n)}, not a question`);
+    else if (!open.has(r.n)) out.push(`"answers" #${r.n} is a question that a report answers already`);
+  }
+  return out;
+}
+
+// The report text with draft-position `answers:` replaced by the persistent ids in `positionToId` (an array, index 0 = position 1); `#<n>` stays as the number.
+export function remapAnswers(raw, positionToId) {
+  const m = /^answers:[ \t]*(.*)$/m.exec(raw);
+  if (!m) return raw;
+  const ids = parseAnswers(m[1]).refs.map(r => r.id ? r.n : positionToId[r.n - 1]).filter(n => n !== undefined);
+  return raw.replace(/^answers:[^\n]*$/m, `answers: ${[...new Set(ids)].join(', ')}`);
+}
+
+// `#<n>` citations in the "Research relied on" section of a plan text, moved from projected numbers to the numbers the append allocated (a Map).
+export function remapCitations(text, moved) {
+  if (!moved.size) return text;
+  return String(text).replace(/(^#{1,6}[ \t]+Research relied on[ \t]*\n)([\s\S]*?)(?=^#{1,6}[ \t]|(?![\s\S]))/m,
+    (all, head, body) => head + body.replace(/#(\d+)\b/g, (x, n) => moved.has(Number(n)) ? `#${moved.get(Number(n))}` : x));
+}
+
 export function listEntries(text) {
   return parseLedger(text).entries.map(e => {
     const status = get(e, 'status');

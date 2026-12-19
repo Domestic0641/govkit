@@ -49,7 +49,8 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 ${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
-const NONCHEAP = PLAN_TEXT.replace('Mechanical: eligible', 'Mechanical: ineligible: the wording needs judgment')
+const NONCHEAP = PLAN_TEXT.replace('## Tasks', '## Execution exceptions\n\n- task 1: high.reviewer (pi, claude-bridge/claude-fable-5-2, medium) — the wording needs judgment\n\n## Tasks')
+  .replace('Mechanical: eligible', 'Mechanical: ineligible: the wording needs judgment')
   .replace('Profile: executor: a mechanical edit a command proves', 'Profile: high.reviewer: the wording needs judgment');
 // Opened for the plan, the plan reviewed, and execute started: a cached snapshot per plan text, copied per case.
 function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }

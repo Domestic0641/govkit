@@ -6,9 +6,9 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, sharedGuidance, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
-import {judgmentVerdict} from './records-core.mjs';
+import {judgmentVerdict, answersProblems} from './records-core.mjs';
 import {footEntry} from './foot.mjs';
-import {changeFile, itemFile, planLedger} from './paths.mjs';
+import {changeFile, itemFile, planLedger, RESEARCH_FILE} from './paths.mjs';
 import {isChangeFormat, resolveArtifactAt, isPlanDraftFile, artifactPathFor} from './change-artifact.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
@@ -19,6 +19,8 @@ import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs
 import {purposeField, draft, restoreFoot} from './items.mjs';
 import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf, takeUpLinks} from './plan-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {exceptionContextOf} from './hand-core.mjs';
+import {resolveProfiles} from './models.mjs';
 import {heldBy, remember} from './session.mjs';
 import {draftPlan} from './place-state.mjs';
 import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
@@ -378,6 +380,10 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
       if (/^section "/.test(msg) || (key && (known.has(key) || skip.has(key)) && /^(required key|the template's key|"[a-z-]+" (is|still holds))/.test(msg))) continue;
       problems.push({name: '(the draft)', what: `${pre}${msg}`, unnamed: true});
     }
+    if (kind === 'report' && record === 'research' && hv(e, 'answers') !== '') {
+      let batch = 0; try { batch = parseLedger(readFileSync(join(dir, fileOf('question')), 'utf8')).entries.length; } catch { /* none drafted */ }
+      for (const m of answersProblems(hv(e, 'answers'), {ledgerText: readRecord(repo, RESEARCH_FILE) ?? '', batchQuestions: batch})) problems.push({name: `${pre}answers`, what: m, field: true, key: 'answers', ...at});
+    }
     if (kind === 'evidence') {
       const tasks = parsePlan(planText(repo, t.name) ?? '').tasks.map(x => x.n);
       if (hv(e, 'task') !== '' && !tasks.includes(Number(hv(e, 'task')))) problems.push({name: `${pre}task`, what: `${hv(e, 'task')} is not a task of the plan; the tasks are ${tasks.join(', ') || 'none'}`, field: true, key: 'task', ...at});
@@ -558,7 +564,7 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
   const checkedPlan = plan.format === 'change' && !asShort.name ? {...asShort, name: t.name} : asShort;
   const due = dueOf(kitRoot, asShort, kitText), blocks = dueBlocksOf(kitRoot, asShort, kitText);
-  const bad = checkPlan(checkedPlan, {items, baseline, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
+  const bad = checkPlan(checkedPlan, {items, baseline, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised, ceiling: exceptionContextOf({ledgerText: readAt(repo, 'HEAD', planLedger(t.name)) ?? '', planText: text, slots: resolveProfiles({kitRoot, repo, env: ctx.env})})}).filter(m => !/Research relied on: #/.test(m));
   // The new format's exact lists are checked here as the route checks them, with a Git file predicate: a folder is not a file and
   // "none" is a list with nothing on it. Paths removed or renamed since the merge-base count as having been there. A plan from before the format keeps the receipt it always had.
   const mb = (git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true}) ?? '').trim(), gone = new Set();

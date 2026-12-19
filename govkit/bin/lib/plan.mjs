@@ -1,6 +1,7 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; no file or git.
 import {NAME} from './paths.mjs';
 import {TASK_SLOTS, TASK_WORKERS, tierRank} from './profiles.mjs';
+import {taskCeilingProblem} from './models-core.mjs';
 import {parseChangeSections, hashSections, protectedPlanMeaning} from './section-hash.mjs';
 import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor} from './gates-core.mjs';
 export {parseWarmAnchor} from './gates-core.mjs';
@@ -793,6 +794,17 @@ export const isDue = (when, holds) => !when || !holds || String(when).split(/\s+
 export const conditionOk = when => String(when ?? '').split(/\s+or\s+/).every(w => CONDITIONS.includes(w.trim()));
 // The conditions that hold for a plan text with ratings (the `holds` of `follows`); null for a plan with none, so that every step and section is due.
 export const holdsOf = (text, kitText = false) => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows({...p, kitText}).holds : null; };
+// The `## Smoke` declaration: a bound smoke proof (a backticked command and the task whose Proof holds it, "(Task N)") or `not applicable: <reason>`.
+// kind: none (no section) | not-applicable | proof | invalid. The gates, not this parser, judge it against the changed paths.
+function parseSmoke(text) {
+  const raw = String(text ?? '').replace(/^## Smoke[ \t]*\n?/i, '').trim();
+  if (!raw) return {present: false, kind: 'none', text: ''};
+  const na = /^not applicable\s*:\s*(\S[\s\S]*)$/i.exec(raw);
+  if (na) return {present: true, kind: 'not-applicable', reason: na[1].trim(), text: raw};
+  const command = /`([^`\n]+)`/.exec(raw)?.[1].trim() ?? null, task = /\btask\s+(\d+)\b/i.exec(raw)?.[1] ?? null;
+  if (command && task) return {present: true, kind: 'proof', command, task: Number(task), text: raw};
+  return {present: true, kind: 'invalid', text: raw};
+}
 function parseExecutionExceptions(text) {
   const raw = String(text ?? '').trim();
   if (!raw) return {present: false, none: true, text: '', bullets: []};
@@ -861,6 +873,7 @@ function parseChangePlan(text) {
     decisions: parseDecisions(M('Decisions')),
     shown: parseShown(M('How each scenario is shown')),
     kitProof: parseKitProof(M('Kit text proof')),
+    smoke: parseSmoke(M('Smoke')),
     affected: parseParts(M('Parts affected')),
     actions: actionsOfMeaning(M(ACTIONS_LABEL) || findIntent(new RegExp(`^${ACTIONS_LABEL}$`, 'i'))),
     executionExceptions,
@@ -908,6 +921,7 @@ export function parsePlan(text) {
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
       kitProof: parseKitProof(M('Kit text proof')),
+      smoke: parseSmoke(M('Smoke')),
       affected: parseParts(M('Parts affected')),
       actions: actionsOfMeaning(M(ACTIONS_LABEL)),
       executionExceptions: parseExecutionExceptions(M('Execution exceptions')),
@@ -1026,6 +1040,9 @@ export function planWarnings(plan) {
     const writes = (t.write ?? []).length, steps = (t.steps ?? []).length;
     if (writes > 4) out.push(`${who}: Write lists ${writes} files (more than 4); consider splitting into smaller tasks`);
     if (steps > 5) out.push(`${who}: ${steps} steps (more than 5); consider splitting into smaller tasks`);
+    // Heuristic coupling: four or more files across two or more directories on the executor are likely to need more than a mechanical worker.
+    const dirs = new Set((t.write ?? []).map(x => String(typeof x === 'string' ? x : x.path).split('/').slice(0, -1).join('/')));
+    if ((t.profile?.name === 'executor' || (t.profile == null && !/^here\b/i.test(String(t.where ?? '').trim()))) && writes >= 4 && dirs.size >= 2) out.push(`${who}: Write lists ${writes} files across ${dirs.size} directories on executor; consider strong-executor or splitting`);
   }
   return out;
 }
@@ -1033,7 +1050,7 @@ export function planWarnings(plan) {
 // Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
 // `kit`: for a project that keeps a size list for its kit text, `{isText(path), isFolder(path), sizes}` (text-size.mjs `isKitText`, `isKitTextFolder` and `proofSizes` of the plan's rows),
 // given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
-export function checkPlan(plan, {items = {}, baseline = undefined, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined, gatesConfig = null, reopenedTasks = [], freshWarmTasks = []} = {}) {
+export function checkPlan(plan, {items = {}, baseline = undefined, researchCount = 0, research = null, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined, gatesConfig = null, reopenedTasks = [], freshWarmTasks = [], ceiling = null} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   // The format a plan's tasks are held to: the one its start recorded (`format`), else the label its tasks carry. Pre-format plans keep old checks.
   const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify) ? PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh) ? 'atomic-1' : null) : null;
@@ -1126,6 +1143,10 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
     if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
     if (rated && !r.cited.length && follows(p).research !== 'repository') out.push('Research relied on: the ratings take research beyond the repository, so it must cite a research entry (#<n>); "none" is not enough');
     for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
+    if (research) for (const n of r.cited) {
+      const e = research.find(x => x.entry === n);
+      if (e?.kind === 'question') out.push(`Research relied on: #${n} is a question${e.answered ? ' that a report answers' : ' no report answers yet'}; cite the report or note that holds the finding`);
+    }
   }
   // The blocks of the tasks part that the template makes due are required; a block it leaves out is not.
   const simplePath = rated && follows(p).path === 'simple';
@@ -1150,6 +1171,11 @@ export function checkPlan(plan, {items = {}, baseline = undefined, researchCount
     if (t.profile) {
       if (!TASK_SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${TASK_SLOTS.join(', ')}`);
       else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
+      // A handed task whose Profile resolves above the worker ceiling needs its exact exception (`ceiling`: {slots, exceptions}, models-core.mjs `taskCeilingProblem`).
+      else if (ceiling && !/^here\b/i.test(String(t.where ?? '').trim())) {
+        const why = taskCeilingProblem({task: t.n, profile: t.profile.name, slots: ceiling.slots, exceptions: {...ceiling.exceptions, text: ceiling.exceptions?.text ?? p.executionExceptions?.text ?? ''}});
+        if (why) out.push(`${who}: ${why}`);
+      }
     }
     if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
     (t.steps ?? []).forEach((s, i) => {

@@ -18,6 +18,7 @@ import {
   formatGateTrace,
   formatGateTrailer,
   parseGateTrailers,
+  smokeInput,
 } from '../../govkit/bin/lib/gates-core.mjs';
 import {loadGatesConfig, readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 
@@ -440,4 +441,67 @@ test('evaluateTaskExecution Gate 5 admission: pending threshold, escalation trig
 
   assert.equal(evaluateTaskExecution({...base, reopened: true, freshWarmAnchor: false}, cfg).mode, 'worker', 'stale warm anchor on reopened task forces worker');
   assert.equal(evaluateTaskExecution({...base, reopened: true, freshWarmAnchor: true}, cfg).mode, 'in-context', 'fresh warm anchor on reopened task allows in-context');
+});
+
+// ---- Smoke: a change under the trusted smoke paths needs a declared, bound, passing, current proof, and a review of the real changed path.
+const SMOKE_TRUSTED = {paths: ['bin/', 'govkit/bin/'], weaker: []};
+const SMOKE_CMD = 'node bin/tool.mjs --check';
+const smokeTask = {n: 2, proof: `Proof: \`${SMOKE_CMD}\` prints ok.`};
+const smokeSnap = ({declaration, status = 'passed', ids = {2: 'a'}, reviewed = null, files = ['bin/tool.mjs'], trusted = SMOKE_TRUSTED, tasks = [smokeTask], results = [{task: 2, command: SMOKE_CMD, verdict: status === 'passed' ? 'passed' : 'failed'}], ...rest} = {}) =>
+  baseSnapshot({files, where: 'here: the tool entry', allowedEdits: files.map(file => ({file, withinScope: true, excludedEdit: false})), hasWorker: false, smoke: smokeInput({declaration, tasks, taskProofs: [{task: 2, status}], proofResults: results, proofIds: ids, reviewedProofIds: reviewed, trusted}), ...rest});
+const PROOF_DECL = {present: true, kind: 'proof', task: 2, command: SMOKE_CMD, text: `\`${SMOKE_CMD}\` (Task 2) runs the real tool`};
+const g6 = (snap, cfg = parseGatesConfig(VALID_YAML)) => evaluateGates(snap, cfg).byGate[6];
+
+test('Gate 6 smoke: an applicable change is refused when undeclared, exempted without cause, malformed, unbound, failed, stale or mocked-only', () => {
+  const reasons = snap => g6(snap).reasons.filter(r => r.startsWith('smoke:'));
+  assert.deepEqual(reasons(smokeSnap({declaration: {present: false, kind: 'none'}})), ['smoke:undeclared']);
+  assert.deepEqual(reasons(smokeSnap({declaration: {present: true, kind: 'not-applicable', reason: 'it is small', text: ''}})), ['smoke:unjustified-exemption']);
+  assert.deepEqual(reasons(smokeSnap({declaration: {present: true, kind: 'invalid', text: 'works'}})), ['smoke:malformed-declaration']);
+  assert.deepEqual(reasons(smokeSnap({declaration: {...PROOF_DECL, command: 'node other.mjs'}})), ['smoke:unbound-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: {...PROOF_DECL, task: 9}})), ['smoke:unbound-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: PROOF_DECL, status: 'failed'})), ['smoke:failed-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: PROOF_DECL, status: 'stale', results: []})), ['smoke:stale-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: PROOF_DECL, status: 'missing', results: []})), ['smoke:missing-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: {...PROOF_DECL, text: 'the mocked runner stands in for the tool (Task 2)'}})), ['smoke:mocked-only-proof']);
+  assert.deepEqual(reasons(smokeSnap({declaration: PROOF_DECL, trusted: {...SMOKE_TRUSTED, weaker: ['bin/']}})), ['smoke:branch-weakens-smoke-paths:bin/']);
+  assert.equal(g6(smokeSnap({declaration: {present: false, kind: 'none'}})).status, 'fail');
+});
+
+test('Gate 6 smoke: a change outside the smoke paths is not asked for one, and an exemption there is fine', () => {
+  for (const declaration of [{present: false, kind: 'none'}, {present: true, kind: 'not-applicable', reason: 'docs only', text: ''}]) {
+    const g = g6(smokeSnap({declaration, files: ['docs/a.md']}));
+    assert.deepEqual(g.reasons, []);
+    assert.equal(g.reviewerMode, 'none');
+    assert.equal(g.smoke.applicable, false);
+  }
+  assert.equal(g6(baseSnapshot({where: 'here: the entry'})).reviewerMode, 'none');
+});
+
+test('Gate 6 smoke: a passing smoke proof still needs a review of the real path, where Gate 6 alone would choose none', () => {
+  assert.equal(g6(smokeSnap({declaration: {present: true, kind: 'not-applicable', reason: 'x', text: ''}, files: ['docs/a.md']})).reviewerMode, 'none');
+  const g = g6(smokeSnap({declaration: PROOF_DECL}));
+  assert.deepEqual(g.reasons, []);
+  assert.equal(g.status, 'pass');
+  assert.equal(g.reviewerMode, 'same-context');
+  assert.equal(g.smoke.requiresReview, true);
+});
+
+test('Gate 6 smoke: a review that read another smoke binding is not reusable', () => {
+  const same = g6(smokeSnap({declaration: PROOF_DECL, reviewed: {2: 'a'}}));
+  assert.equal(same.smoke.reviewReusable, true);
+  assert.deepEqual(same.reasons, []);
+  const moved = g6(smokeSnap({declaration: PROOF_DECL, reviewed: {2: 'b'}}));
+  assert.equal(moved.smoke.reviewReusable, false);
+  assert.deepEqual(moved.reasons, ['smoke:binding-changed:prior-review-invalidated']);
+  assert.equal(moved.reviewerMode, 'isolated');
+});
+
+
+test('Gate 6 smoke: negated mock wording passes, but actual mocks still fail', () => {
+  for (const text of ['real, non-mocked', 'real tool, no mocks', 'real tool, no mock', 'real tool without mocks']) {
+    assert.deepEqual(g6(smokeSnap({declaration: {...PROOF_DECL, text}})).reasons.filter(r => r.startsWith('smoke:')), [], text);
+  }
+  for (const text of ['mocked runner', 'no mocks but a stubbed runner']) {
+    assert.deepEqual(g6(smokeSnap({declaration: {...PROOF_DECL, text}})).reasons.filter(r => r.startsWith('smoke:')), ['smoke:mocked-only-proof'], text);
+  }
 });
