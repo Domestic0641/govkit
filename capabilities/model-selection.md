@@ -143,3 +143,24 @@ Worker profiles are `executor` (task default), `strong-executor` (sparingly used
 - THEN the loop stops and reports the assignment for re-slicing rather than retrying the same unchanged assignment
 
 (plan `researcher-profile`)
+
+### Requirement: Providers define a model matrix selectable by group or profile (R4)
+The owner can define each provider's model and effort for the profiles and choose the active provider for all planners, all reviewers, all workers, or any individual profile.
+
+#### Scenario: Resolving from a provider matrix
+- WHEN host or project settings define named providers mapping profiles (`executor`, `strong-executor`, `low`/`medium`/`high` `planner`/`reviewer`, and optionally `researcher`) to a model and effort, and name an active provider selection by role group (planners, reviewers, workers) and/or individual profile
+- THEN each selected slot resolves to that provider's model and effort for the slot (with `researcher` falling back to that provider's `executor` when `researcher` is omitted), individual profile selections override group selections, and direct top-level slot overrides at the same level win over the matrix
+
+#### Scenario: Switching active providers from the CLI
+- WHEN the owner runs the `govkit models` provider-switching command to set the active provider for all planners, all reviewers, all workers, or an individual profile (or to clear an active selection)
+- THEN the host's `model-roles.yaml` is updated and the new active selection is reported; naming an unknown provider, an unknown group or profile, or a provider that has no entry for a targeted profile (other than `researcher` falling back to `executor`) is refused without changing the file
+
+#### Scenario: Invalid or incomplete provider selection
+- WHEN an active provider selection at host or project level names an undefined provider, an unknown group or profile, or a provider missing an entry for a targeted profile (other than `researcher` falling back to `executor`)
+- THEN model resolution refuses, naming the file, the invalid selection, and what is missing, without silently substituting another provider or model
+
+#### Scenario: Displaying the active matrix and keeping profile sets working
+- WHEN the owner runs `govkit models`
+- THEN the output names the active provider selections (group and per-profile) alongside each resolved slot's provider, model, and effort, and existing `profile_sets` and `active_set` configurations continue to work unchanged
+
+(plan `provider-model-matrix`)

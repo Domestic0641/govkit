@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {sessionOf} from '../../govkit/bin/lib/inputs.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
-import {resolveProfiles, resolveModels, modelsList, modelsUse} from '../../govkit/bin/lib/models.mjs';
+import {resolveProfiles, resolveModels, modelsList, modelsUse, modelsProvider} from '../../govkit/bin/lib/models.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
@@ -179,6 +179,151 @@ test('profile_sets and active_set work in config.mjs, host settings, modelsList,
     assert.equal(clr.status, 0, clr.stderr);
     assert.match(clr.stdout, /active profile set cleared/);
     assert.equal(resolveModels({kitRoot: kitDir, repo, env}).worker.provider, 'pi');
+  } finally {
+    rmSync(xdg, {recursive: true, force: true});
+  }
+}));
+
+const matrix = `providers:
+  alpha:
+    provider: bridge
+    workers:
+      executor:
+        model: matrix-model
+        thinking: medium
+      strong-executor:
+        model: strong-model
+        thinking: high
+active_providers:
+  workers: alpha
+`;
+
+test('provider matrix validates selections and required rows', () => {
+  const c = parseConfig(matrix);
+  assert.equal(c.activeProviders.workers, 'alpha');
+  assert.equal(c.matrixSlots.executor.provider, 'bridge');
+  assert.throws(() => parseConfig(matrix.replace('workers: alpha', 'workers: missing')), /undefined provider/);
+  assert.throws(() => parseConfig(matrix.replace('      strong-executor:\n        model: strong-model\n        thinking: high\n', '')), /missing slot/);
+  assert.throws(() => parseConfig(matrix.replace('thinking: medium', 'wrong: medium')), /not a setting|requires thinking/);
+});
+
+test('host and project matrix layers respect sets and direct overrides and list selections', () => inRepo(repo => {
+  const xdg = mkdtempSync(join(tmpdir(), 'govkit-matrix-'));
+  try {
+    mkdirSync(join(xdg, 'govkit'), {recursive: true});
+    const env = {...process.env, XDG_CONFIG_HOME: xdg};
+    writeFileSync(join(xdg, 'govkit', 'model-roles.yaml'), matrix + 'profile_sets:\n  chosen:\n    workers:\n      executor:\n        model: set-model\nactive_set: chosen\nworkers:\n  executor:\n    thinking: low\n');
+    let p = resolveProfiles({kitRoot: kitDir, repo, env});
+    assert.deepEqual([p.executor.provider, p.executor.model, p.executor.thinking], ['bridge', 'matrix-model', 'low']);
+    assert.match(modelsList({...ctx(repo, env), env}).output, /Active providers \(host\): workers: alpha/);
+    writeFileSync(join(repo, 'govkit.yaml'), matrix.replace('matrix-model', 'project-model') + 'workers:\n  executor:\n    thinking: high\n');
+    git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'project matrix');
+    p = resolveProfiles({kitRoot: kitDir, repo, env});
+    assert.deepEqual([p.executor.model, p.executor.thinking, p.executor.modelLevel], ['project-model', 'high', 'project']);
+    assert.match(modelsList({...ctx(repo, env), env}).output, /Active providers \(project\): workers: alpha/);
+  } finally { rmSync(xdg, {recursive: true, force: true}); }
+}));
+
+test('provider switch round trips and preserves the host file on invalid candidates', () => {
+  const xdg = mkdtempSync(join(tmpdir(), 'govkit-switch-'));
+  try {
+    mkdirSync(join(xdg, 'govkit'), {recursive: true});
+    const file = join(xdg, 'govkit', 'model-roles.yaml'), env = {...process.env, XDG_CONFIG_HOME: xdg}, c = {kitRoot: kitDir, env};
+    writeFileSync(file, matrix);
+    modelsProvider(c, {target: 'workers', provider: 'default'});
+    modelsProvider(c, {target: 'workers', provider: 'alpha'});
+    assert.equal(resolveProfiles({kitRoot: kitDir, env}).executor.model, 'matrix-model');
+    let before = readFileSync(file, 'utf8');
+    assert.throws(() => modelsProvider(c, {target: 'workers', provider: 'missing'}));
+    assert.equal(readFileSync(file, 'utf8'), before);
+    writeFileSync(file, matrix + 'roles:\n'); before = readFileSync(file, 'utf8');
+    assert.throws(() => modelsProvider(c, {target: 'workers', provider: 'default'}));
+    assert.equal(readFileSync(file, 'utf8'), before);
+  } finally { rmSync(xdg, {recursive: true, force: true}); }
+});
+
+test('CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing', () => inRepo(repo => {
+  const xdg = mkdtempSync(join(tmpdir(), 'govkit-cli-provider-'));
+  try {
+    mkdirSync(join(xdg, 'govkit'), {recursive: true});
+    const hostPath = join(xdg, 'govkit', 'model-roles.yaml');
+    const env = {...process.env, XDG_CONFIG_HOME: xdg};
+    writeFileSync(hostPath, `providers:
+  alpha:
+    provider: bridge
+    tiers:
+      low:
+        planner:
+          model: alpha-low-plan
+          thinking: low
+        reviewer:
+          model: alpha-low-rev
+          thinking: low
+      medium:
+        planner:
+          model: alpha-med-plan
+          thinking: medium
+        reviewer:
+          model: alpha-med-rev
+          thinking: medium
+      high:
+        planner:
+          model: alpha-high-plan
+          thinking: high
+        reviewer:
+          model: alpha-high-rev
+          thinking: high
+    workers:
+      executor:
+        model: alpha-exec
+        thinking: medium
+      strong-executor:
+        model: alpha-strong
+        thinking: high
+  beta:
+    tiers:
+      high:
+        reviewer:
+          model: beta-high-rev
+          thinking: high
+`);
+    // Switch group (planners) and override individual profile (high.reviewer)
+    const r1 = spawnSync(process.execPath, [CLI, 'models', 'provider', 'planners', 'alpha'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(r1.status, 0, r1.stderr);
+    assert.match(r1.stdout, /active providers: planners: alpha/);
+    const r2 = spawnSync(process.execPath, [CLI, 'models', 'provider', 'high.reviewer', 'beta'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(r2.status, 0, r2.stderr);
+    assert.match(r2.stdout, /active providers: planners: alpha, high\.reviewer: beta/);
+
+    // govkit models displays active providers and resolved slots immediately
+    const list = spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(list.status, 0, list.stderr);
+    assert.match(list.stdout, /planners: alpha/);
+    assert.match(list.stdout, /high\.reviewer: beta/);
+    assert.match(list.stdout, /high\.reviewer: beta \(host\) · beta-high-rev \(host\) · high \(host\)/);
+
+    // Invalid provider, unknown target, and missing slot refuse without modifying host file
+    const before = readFileSync(hostPath, 'utf8');
+    for (const args of [
+      ['models', 'provider', 'planners', 'nope'],
+      ['models', 'provider', 'bogus', 'alpha'],
+      ['models', 'provider', 'planners', 'beta'],
+    ]) {
+      const bad = spawnSync(process.execPath, [CLI, ...args], {cwd: repo, encoding: 'utf8', env});
+      assert.notEqual(bad.status, 0);
+      assert.equal(readFileSync(hostPath, 'utf8'), before);
+    }
+
+    // Clear one target, then clear all
+    const clrOne = spawnSync(process.execPath, [CLI, 'models', 'provider', 'high.reviewer', 'default'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(clrOne.status, 0, clrOne.stderr);
+    assert.match(clrOne.stdout, /active providers: planners: alpha/);
+    assert.doesNotMatch(spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env}).stdout, /high\.reviewer: beta/);
+
+    const clrAll = spawnSync(process.execPath, [CLI, 'models', 'provider', 'default'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(clrAll.status, 0, clrAll.stderr);
+    assert.match(clrAll.stdout, /active providers cleared in/);
+    assert.doesNotMatch(spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env}).stdout, /Active providers/);
   } finally {
     rmSync(xdg, {recursive: true, force: true});
   }

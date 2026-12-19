@@ -1,10 +1,3 @@
-// Which model each role runs on (capabilities/model-selection.md; docs/hand-over.md, "Models"). Five levels, the narrowest winning,
-// for the model and for the effort separately: the kit's config/model-roles.yaml, the host's file, the project's `models` in
-// govkit.yaml (at the default branch), the change's models/<plan>.yaml (on the records branch), and one hand-over's own option.
-// The ratings pick each role's profile (a model and an effort; profiles.mjs holds the six names and the rule). A role named at any of the four levels
-// above the kit's still wins over the pick, for the model and the effort separately; the profiles themselves are read from the kit's file, the host's
-// `profiles` and the project's `profiles` in govkit.yaml, the narrowest winning. Only the kit's file maps workflows to roles. A choice that cannot be read throws an Error naming the place and the fault; nothing
-// is skipped or replaced. `govkit models` lists the result; `govkit models set` writes a change's choice.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,7 +7,6 @@ import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
 import {defaultOrHead, resolveDraftIn} from './inputs.mjs';
 import {hasBranch, stageOf, draftDir, readStart} from './target.mjs';
-// The drafts folder of a plan before its approval: the change's folder at the meaning stage, else the primary checkout's.
 const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meaning' ? 'meaning' : 'intent');
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError, readAt} from './git-store.mjs';
@@ -24,6 +16,7 @@ import {parsePlan, phaseOneRatingsOf, FACTORS, RATINGS} from './plan.mjs';
 import {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, tierRank, pickTier, pickSlot, ratingWords} from './profiles.mjs';
 import {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, isMap, text, FIELDS, parse, choice, slotsOf, lacks, mergeSlots, resolveSlotsFrom, coverOf, phaseOneRatingWords, placeSession, standingLine, coversChoice, readingLimitText, standingAdvice} from './models-core.mjs';
 export {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, phaseOneRatingWords, placeSession, standingLine} from './models-core.mjs';
+import {providersOf, activeProvidersOf, matrixSlotsOf, applyActiveProvider, formatActiveProviders} from './model-matrix-core.mjs';
 import {sessionNow} from './session.mjs';
 import {refuse, NOTHING_COMMITTED} from './refusal.mjs';
 import {didYouMean} from './suggest.mjs';
@@ -31,15 +24,12 @@ import {didYouMean} from './suggest.mjs';
 export {TIERS, TIER_ROLES, WORKERS, SLOTS, EFFORTS, pickTier, pickSlot, ratingWords};
 
 
-// The kit's slots: {name: {provider, model, thinking}} from config/model-roles.yaml, all eight, in the kit's order.
 export function kitProfiles(kitRoot) {
   const where = 'the kit\'s config/model-roles.yaml', doc = parse(readFileSync(join(kitRoot, 'config', 'model-roles.yaml'), 'utf8'), where);
   const out = slotsOf(doc, where, {all: true});
   for (const name of SLOTS) out[name] = {provider: out[name].provider ?? 'pi', model: out[name].model, thinking: out[name].thinking};
   return out;
 }
-// The kit's roles: {role: {workflows, provider, model, thinking, defaultProfile}} from config/model-roles.yaml. A role's `default` names a slot
-// (`profile:`, its fixed slot for work with no ratings) or, for the live check, a model and effort; a `default: {role: <other>}` takes that role's.
 export function kitRoles(kitRoot) {
   const where = 'the kit\'s config/model-roles.yaml', doc = parse(readFileSync(join(kitRoot, 'config', 'model-roles.yaml'), 'utf8'), where), profiles = kitProfiles(kitRoot);
   if (!isMap(doc.roles)) throw new Error(`${where} cannot be read: it has no roles`);
@@ -58,10 +48,8 @@ export function kitRoles(kitRoot) {
   }
   return out;
 }
-// The host's settings {roles, profiles, profileSets, activeSet}, all empty when the file is absent.
-// Only `default` per role, as provider, model and/or thinking; `tiers`/`workers` and `profile_sets.<name>` change slots and name only the eight.
 function hostSettings(env, roles) {
-  const file = hostFile(env), none = {roles: {}, profiles: {}, profileSets: {}, activeSet: null};
+  const file = hostFile(env), none = {roles: {}, profiles: {}, profileSets: {}, activeSet: null, providers: {}, activeProviders: {}, matrixSlots: {}};
   if (!file) return none;
   let source;
   try { source = readFileSync(file, 'utf8'); } catch (e) {
@@ -69,7 +57,7 @@ function hostSettings(env, roles) {
     throw new Error(`${file} cannot be read: ${e.code ?? e.message}`);
   }
   const doc = parse(source, file), directProfiles = slotsOf(doc, file), profileSets = {};
-  for (const k of Object.keys(doc)) if (!['version', 'roles', 'tiers', 'workers', 'profile_sets', 'active_set'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, active_set, profile_sets, tiers, workers and roles`);
+  for (const k of Object.keys(doc)) if (!['version', 'roles', 'tiers', 'workers', 'profile_sets', 'active_set', 'providers', 'active_providers'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, active_set, profile_sets, providers, active_providers, tiers, workers and roles`);
   if (doc.profile_sets !== undefined) {
     if (!isMap(doc.profile_sets)) throw new Error(`${file}: profile_sets is not a mapping`);
     for (const [setName, setBlock] of Object.entries(doc.profile_sets)) {
@@ -83,7 +71,8 @@ function hostSettings(env, roles) {
     if (!(doc.active_set in profileSets)) throw new Error(`${file}: active_set is "${doc.active_set}", which is not in profile_sets (${Object.keys(profileSets).join(', ') || 'none defined'})`);
     activeSet = doc.active_set;
   }
-  const out = {roles: {}, profiles: activeSet ? mergeSlots(profileSets[activeSet], directProfiles) : directProfiles, profileSets, activeSet};
+  const providers = providersOf(doc.providers, file), activeProviders = activeProvidersOf(doc.active_providers, providers, file), matrixSlots = matrixSlotsOf(providers, activeProviders, file);
+  const out = {roles: {}, profiles: mergeSlots(mergeSlots(activeSet ? profileSets[activeSet] : {}, matrixSlots), directProfiles), profileSets, activeSet, providers, activeProviders, matrixSlots};
   if (doc.roles === undefined) return out;
   if (!isMap(doc.roles)) throw new Error(`${file}: roles is not a mapping`);
   for (const [role, spec] of Object.entries(doc.roles)) {
@@ -96,15 +85,13 @@ function hostSettings(env, roles) {
   }
   return out;
 }
-// The project's settings {models, profiles, profileSets, activeSet}: from govkit.yaml at the default branch.
 function projectSettings(repo, roles) {
-  if (!repo) return {models: {}, profiles: {}, profileSets: {}, activeSet: null};
+  if (!repo) return {models: {}, profiles: {}, profileSets: {}, activeSet: null, providers: {}, activeProviders: {}, matrixSlots: {}};
   const ref = defaultOrHead(repo), where = `govkit.yaml (at ${String(ref).replace(/^refs\/heads\//, '')})`;
   const c = readConfig(repo, ref);   // a ConfigError already names the file and the fault
   for (const role of Object.keys(c.models)) lacks(roles, role, `${where}: models`);
-  return {models: c.models, profiles: c.activeSet ? mergeSlots(c.profileSets[c.activeSet], c.slots) : c.slots, profileSets: c.profileSets, activeSet: c.activeSet};
+  return {models: c.models, profiles: mergeSlots(mergeSlots(c.activeSet ? c.profileSets[c.activeSet] : {}, c.matrixSlots), c.slots), profileSets: c.profileSets, activeSet: c.activeSet, providers: c.providers, activeProviders: c.activeProviders, matrixSlots: c.matrixSlots};
 }
-// The change's file text and choices ({role: {model?, thinking?, owner?}}); `file` is the path on the records branch.
 export function changeChoices(repo, plan, roles) {
   const file = modelsFile(plan), where = `${file} (on the ${RECORDS_BRANCH} branch)`, source = readRecord(repo, file);
   if (source === null) return {source: null, choices: {}};
@@ -117,18 +104,11 @@ export function changeChoices(repo, plan, roles) {
   return {source, choices};
 }
 
-// The eight slots with their provider, model and effort and the level each came from: {name: {provider, model, thinking, providerLevel, modelLevel, thinkingLevel}}.
-// The narrowest wins, for provider, model and effort separately: the project's `tiers`/`workers`, the host's, the kit's.
 export function resolveProfiles({kitRoot, repo = null, env = {}, roles = kitRoles(kitRoot)}) {
   const kit = kitProfiles(kitRoot), host = hostSettings(env, roles).profiles, project = projectSettings(repo, roles).profiles;
   return resolveSlotsFrom(kit, host, project);
 }
 
-// Each role with its model and effort and the level each came from: {role: {role, workflows, provider, model, thinking, modelLevel, thinkingLevel, profile, profileWhy, named}}.
-// A role named at the hand-over, the change, the project or the host wins, for the model and the effort separately (`named`: [{field, level}]); otherwise the
-// role gets the picked profile's model and effort, and its levels say where the profile's setting came from. The pick (profiles.mjs) takes `ratings` (the work's, or
-// null for work with none) and, for a task, `taskProfile` ({name, reason}). The live check has no profile.
-// `handOver` is one hand-over's own choice: {workflow, model?, thinking?}, applied to the role that covers the workflow.
 export function resolveModels({kitRoot, repo = null, env = {}, plan = null, handOver = null, ratings = null, taskProfile = null, unit = null}) {
   const roles = kitRoles(kitRoot), layers = [], profiles = resolveProfiles({kitRoot, repo, env, roles});
   layers.push(['host', hostSettings(env, roles).roles]);
@@ -156,7 +136,6 @@ export function resolveModels({kitRoot, repo = null, env = {}, plan = null, hand
 
 const readDraft = (dir, plan) => resolveDraftIn(dir, plan)?.text ?? null;
 
-// ---- the ratings of the work, and where a session stands against the profile they call for
 export function ratingsOf(repo, plan) {
   if (!repo || typeof plan !== 'string' || !NAME.test(plan)) return null;
   const t = {name: plan, kind: 'plan', label: `plan ${plan}`};
@@ -170,22 +149,18 @@ export function ratingsOf(repo, plan) {
   } catch { /* no drafts folder */ }
   return null;
 }
-// The session at work against the slot the work calls for: {called, calledWhy, calledModel, session, matched, why, state: 'weaker' | 'enough' | 'stronger' | 'cannot-tell'}.
 export function standing(ctx, ratings) { return standingAt(ctx, pickSlot('planner', {ratings})); }
-// The same against a slot named outright ({slot, why}).
 export function standingAt(ctx, called) {
   const {kitRoot, repo, env} = ctx, profiles = resolveProfiles({kitRoot, repo, env}), session = sessionNow(ctx.launcher, env);
   const placed = placeSession(session, profiles[called.slot]);
   const matched = placed.state === 'cannot-tell' ? [] : SLOTS.filter(s => placeSession(session, profiles[s]).state === 'enough');
   return {called: called.slot, calledWhy: called.why, calledModel: profiles[called.slot], session, matched, why: placed.why, state: placed.state};
 }
-// A recorded choice of planner covers the slot called for when it was made for that tier or a higher one.
 export function choiceCovers(repo, plan, called, roles) {
   let c;
   try { c = changeChoices(repo, plan, roles).choices.planner; } catch { return false; }
   return coversChoice(c, called);
 }
-// The effective line budget for the planning session, shared with gate evaluation.
 export function readingLimitLine(repo) {
   const kitRoot = fileURLToPath(new URL('../..', import.meta.url));
   const gates = repo ? loadGatesConfig(repo, {kitRoot}).config
@@ -193,19 +168,19 @@ export function readingLimitLine(repo) {
   const project = repo ? readConfig(repo, defaultOrHead(repo)) : {};
   return readingLimitText(effectiveReadBudget(gates, project));
 }
-// What to tell the agent after the first look or a changed rating: the slot called for, the session's, and what follows.
 export function standingText(ctx, plan, ratings, roles = kitRoles(ctx.kitRoot)) {
   const st = standing(ctx, ratings), covered = choiceCovers(ctx.repo, plan, st.called, roles);
   return standingAdvice(st, covered, plan);
 }
 
-// `govkit models [<plan>]`: each role with its slot, provider, model, effort, what decided each, and the work it covers, alongside the eight slots; with a plan, the session at work too.
 export function modelsList(ctx, {plan} = {}) {
   const ratings = plan ? ratingsOf(ctx.repo, plan) : null, roles = resolveModels({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, plan, ratings});
   const kit = kitRoles(ctx.kitRoot), hostActive = hostSettings(ctx.env, kit).activeSet, projActive = projectSettings(ctx.repo, kit).activeSet;
+  const hostProviders = hostSettings(ctx.env, kit).activeProviders, projectProviders = projectSettings(ctx.repo, kit).activeProviders;
   const slots = resolveProfiles({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, roles: kit});
   const lines = [plan ? `Models for each role, with the choices of the change ${plan}${ratings ? ` and its ratings (openness ${ratings.openness}, reach ${ratings.reach})` : ' (it has no ratings yet)'}:` : 'Models for each role:'];
   if (projActive || hostActive) lines.push(`Active profile set: ${[projActive ? `${projActive} (project)` : null, hostActive ? `${hostActive} (host)` : null].filter(Boolean).join(', ')}.`);
+  for (const [level, active] of [['project', projectProviders], ['host', hostProviders]]) if (Object.keys(active).length) lines.push(`Active providers (${level}): ${formatActiveProviders(active)}.`);
   for (const r of Object.values(roles)) {
     const covers = coverOf(roles, r.role), by = r.named.length ? r.named.map(n => `your ${n.field} at the ${n.level} level`).join(' and ') : null;
     const why = r.profile === null ? 'the role has no slot; its model is the kit\'s' : by ? `decided by ${by}${r.named.length < FIELDS.length ? `; the rest by ${r.profileWhy}` : `; the slot it would pick is ${r.profile}`}` : r.profileWhy;
@@ -219,7 +194,6 @@ export function modelsList(ctx, {plan} = {}) {
   return {output: lines.join('\n') + '\n', roles};
 }
 
-// `govkit models use <set>`: sets `active_set` in the host's model-roles.yaml (`default` clears it). Refuses an unknown set without touching the file.
 export function modelsUse(ctx, {set}) {
   const no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, 'Nothing was changed.');
   const want = String(set ?? '').trim();
@@ -244,12 +218,25 @@ export function modelsUse(ctx, {set}) {
   return {output: want === 'default' ? `active profile set cleared in ${file} (using default profiles)\n` : `active profile set: ${want} (updated ${file})\n`};
 }
 
-// Whether planning has started for the plan (its start record names it), before a plan is drafted.
+export function modelsProvider(ctx, {target, provider}) {
+  const no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, 'Nothing was changed.');
+  const file = hostFile(ctx.env);
+  if (!file || !existsSync(file)) throw no('no-host-file', 'the host file does not exist; define providers there first.', 'stop');
+  let content, active;
+  try {
+    hostSettings(ctx.env, kitRoles(ctx.kitRoot));
+    const doc = parse(readFileSync(file, 'utf8'), file), next = applyActiveProvider(doc, target, provider, file);
+    active = next.active_providers;
+    content = `# Host choice of models for govkit.\n${renderReadableYaml(next)}`;
+    parse(content, file);
+  } catch (e) { throw no('unreadable-choice', e.message, 'stop'); }
+  writeFileSync(file, content);
+  return {output: active ? `active providers: ${formatActiveProviders(active)} (updated ${file})\n` : `active providers cleared in ${file}\n`};
+}
+
 function planningStarted(repo, plan) {
   try { const st = readStart(draftsBefore(repo, {name: plan, kind: 'plan', label: `plan ${plan}`})); return st?.action === 'planning' && st.target === `plan ${plan}`; } catch { return false; }
 }
-// `govkit models set <plan> <role> [--provider <name>] [--model <id>] [--thinking <effort>] --owner "<their words>"`: one commit on the records branch.
-// The role's entry in models/<plan>.yaml is replaced whole, with the owner's words beside the choice. Refuses, committing nothing, otherwise.
 export function modelsSet(ctx, {plan, role, provider, model, thinking, owner}) {
   const {repo} = ctx, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_COMMITTED);
   if (typeof plan !== 'string' || !NAME.test(plan)) throw no('bad-name', `"${plan}" is not a valid plan name (lower-case letters, digits and hyphens).`);

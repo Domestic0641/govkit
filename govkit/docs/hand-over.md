@@ -764,12 +764,75 @@ tiers:
       thinking: high
 ```
 
-The project's `active_set` and top-level `tiers`/`workers` win over the host's,
-and the host's over the kit's, for `provider`, `model` and `thinking`
-separately. Unknown tier, tier role or worker names, empty slot entries, inline
-`{…}` values, `active_set` naming an undefined set (or `profile_sets.default`),
-and the removed legacy keys `profiles` and `intake` are refused, naming the file
-and the key.
+The project's `active_set`, `active_providers`, and top-level `tiers`/`workers`
+win over the host's, and the host's over the kit's, for `provider`, `model` and
+`thinking` separately. Unknown tier, tier role or worker names, empty slot
+entries, inline `{…}` values, `active_set` naming an undefined set (or
+`profile_sets.default`), and the removed legacy keys `profiles` and `intake`
+are refused, naming the file and the key.
+
+### Provider model matrix
+
+Instead of duplicating whole `profile_sets` for each combination of providers,
+host (`~/.config/govkit/model-roles.yaml`) and project (`govkit.yaml`) settings
+can define a `providers:` matrix and select active providers with
+`active_providers:`:
+
+```yaml
+providers:
+  openai:
+    provider: pi
+    tiers:
+      low:
+        planner:
+          model: gpt-6.2-sol
+          thinking: medium
+        reviewer:
+          model: gpt-6.2-sol
+          thinking: medium
+    workers:
+      executor:
+        model: gpt-6.1-terra
+        thinking: medium
+      strong-executor:
+        model: gpt-6.2-sol
+        thinking: low
+  claude:
+    tiers:
+      high:
+        reviewer:
+          model: claude-opus-5-5
+          thinking: high
+active_providers:
+  planners: openai
+  workers: openai
+  high.reviewer: claude
+```
+
+- Each entry under `providers:` maps a provider name (with `default` reserved
+  and refused) to an optional `provider:` Paseo provider ID (defaulting to the
+  entry name), `tiers:`, and `workers:`. Every defined slot row must supply
+  both `model` and `thinking` (row-level `provider` is disallowed). When
+  `workers.researcher` is omitted, it falls back to that provider's
+  `workers.executor`.
+- `active_providers:` maps role groups (`planners`, `reviewers`, `workers`)
+  and/or individual canonical slots (`executor`, `strong-executor`,
+  `researcher`, `low.planner`..`high.reviewer`) to a defined provider name.
+- Within one level (host or project), slots merge in order: `active_set` →
+  `active_providers` groups → `active_providers` per-profile overrides → direct
+  top-level `tiers`/`workers` overrides. Naming an undefined provider, an
+  unknown group or profile, or a provider missing a targeted slot is refused
+  naming the file, the selection, and what is missing.
+- Switch active providers in the host file from the CLI:
+  - `govkit models provider <target> <provider>` sets `active_providers.<target>`.
+  - `govkit models provider <target> default` clears `active_providers.<target>`.
+  - `govkit models provider default` clears all `active_providers`.
+  - Both the selection and the serialized YAML candidate are validated before
+    replacing the file; invalid selections or unparseable output refuse without
+    touching the file. As with `govkit models use`, a successful rewrite
+    re-serializes the file and strips comments and custom formatting.
+- `govkit models` displays active provider selections alongside any active
+  profile set and each resolved slot's provider, model, and effort.
 
 ### Naming a model for a role
 
