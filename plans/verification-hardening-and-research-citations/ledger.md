@@ -452,3 +452,214 @@ Passed. All six tasks-only findings from entry 7 are resolved cleanly without al
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 113d25bb0
+summary: Executor escalates directly and strong-executor retains its retry.
+task: 1
+outcome: done
+worker: tasks-20261219020455 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated the execution policy in govkit/bin/lib/loop.mjs, per-profile retry counting and escalation message in govkit/bin/lib/loop-core.mjs, and focused unit and hand integration tests in tests/govkit/loop.test.mjs and tests/govkit-slow/loop-hand.test.mjs.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 83 passed, 0 failed. The new direct escalation assertion first failed against the original policy. An intermediate run exposed that retries were counted across profiles; after correcting that, the proof passed.
+
+## Differs from the task
+The shared decision counts failed attempts per profile, rather than across all profiles, so strong-executor retains its retry after escalation as well as when initially selected. The shared default policy consequently also permits a retry on an escalated profile; its tests were updated.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 113d25bb0
+summary: Handed tasks with a Profile above the worker ceiling are now refused unless the plan carries the exact exception, with a hash check after approval; a coupling warning was added.
+task: 2
+outcome: done
+worker: tasks-20261219020722 · claude-sonnet-5-5
+
+
+## Done
+- `models-core.mjs`: added the shared pure helpers `parseExceptionTuples`, `exceptionCovers` and `taskCeilingProblem`. The file no longer imports `plan.mjs` (it takes `phaseOneRatingsOf` from `ask-composer.mjs` and keeps local factor and rating words), so `plan.mjs` can import it without a cycle.
+- `hand-core.mjs`: the exception parser moved to the shared helper, so launch validation and the plan check use one matcher. The plan's own `- task N: (provider, model, effort) — why` line is accepted alongside the generated lines. Added `exceptionContextOf`, which reads the plan ledger and plan text and gives `preview` (no build approval committed) or `approved` (the committed `plan.exceptions` hash and the current hash).
+- `plan.mjs`: `checkPlan` takes `ceiling`. A handed task (`Where` not "here") whose Profile resolves above the ceiling is refused unless an exact exception for that task, provider, model and effort exists. After approval the committed hash must also match. `planWarnings` warns (non-blocking) for an `executor` task with 4 or more Write files across 2 or more directories.
+- `action.mjs` (`checkPlanWritten`) and `record-cmd.mjs` (`analysePlan`): pass the resolved ceiling and context to `checkPlan`; `action.mjs` passes the named plan to `planWarnings`.
+- Tests: `plan.test.mjs` has four new tests (record submit, reviewFirst and first ask refused; proposed exception allowed and changed scope refused; approved hash required; coupling warning separate from refusal). `execution-exceptions.test.mjs` has three new tests (preview, committed hash then stale, planning-only approval).
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit/execution-exceptions.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+Red-first was not run as a separate step. The new plan tests pass an option that the old `checkPlan` ignores, so they would fail on the old code. Also ran `tests/govkit/code-boundaries.test.mjs` (4 pass) and `tests/govkit/models.test.mjs` (24 pass) because `models-core.mjs` imports changed. The pre-existing uncommitted edits in the worktree (loop files and their tests) were left untouched.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `govkit/bin/lib/hand.mjs` `approvalCoversLaunch` could use `exceptionContextOf`; left as is because `hand.mjs` is read-only for this task.
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 113d25bb0
+summary: Trusted review.smoke_paths and a shared Gate 6 smoke contract (declared, bound, passing, current, reviewed) enforced in advance and in delivery's reviewer choice; the five named test files pass.
+task: 3
+outcome: done
+worker: tasks-20261219021105 · claude-sonnet-5-5
+
+
+## Done
+- `govkit/bin/lib/config.mjs`: `review.smoke_paths` is accepted and validated (a non-empty list of one-line repository paths; no leading `/`, `..`, backslash or wildcard), with `SMOKE_PATHS_DEFAULT` (`bin/`, `cli/`, `govkit/bin/`, `govkit/cards/`, `govkit/rules/`). `trustedSmokePaths(repo, ref)` always returns the default branch's list and names in `weaker` the trusted paths the working branch's own list no longer covers (`weakerSmokePaths`). The header comment documents the setting.
+- `govkit/bin/lib/plan.mjs`: the section parser reads `## Smoke` into `plan.smoke` (`kind`: `proof` with a backticked command and "(Task N)", `not-applicable` with its reason, `invalid`, or `none`). Parser only.
+- `govkit/bin/lib/gates-core.mjs`: pure `underSmokePath`, `smokeInput` (binds the declared command to the named task's Proof, takes the proof's status, and makes a binding from task, command and that task's proof id) and `smokeDecision`. `evaluateGates` adds the reasons `smoke:undeclared`, `unjustified-exemption`, `malformed-declaration`, `unbound-proof`, `mocked-only-proof`, `<status>-proof` (failed, stale, missing), `branch-weakens-smoke-paths:<paths>` and `binding-changed:prior-review-invalidated` to Gate 6 when a changed path is under the trusted smoke paths. It lifts `reviewerMode: 'none'` to `same-context` on an applicable change, and exposes `byGate[6].smoke`. Without `snapshot.smoke` nothing is judged, so callers that never pass it are unchanged.
+- `govkit/bin/lib/advance.mjs`: `buildAdvanceSnapshot` passes the trusted paths, plan declaration, task proof statuses, proof results and proof ids into the snapshot; the delivery review counts as current only while its recorded smoke binding is the binding now.
+- `govkit/bin/lib/deliver-core.mjs`: `freshDecision` takes `smokeTrusted` and builds the same smoke input from the plan, the check (`verdicts`, `proofResults`, `inputs.proofs`) and the last delivery-review entry's recorded proofs, so it applies the same Gate 6 contract. An applicable change can no longer return `none`.
+- `govkit/bin/lib/deliver.mjs`: `needsFresh` passes `trustedSmokePaths(repo)`.
+- Tests: new `tests/govkit/config.test.mjs` (4 tests, including a real temporary git repo for the weaker-branch case, removed in `finally`); `tests/govkit/gates-core.test.mjs` (+4); `tests/govkit/advance.test.mjs` (+1, plus `smoke` and `write` options on `setupOpenPlan`); `tests/govkit-slow/deliver.test.mjs` (+1); `tests/govkit-slow/delivery-gates.test.mjs` (+2).
+
+## Proof observed
+- Command: node --test tests/govkit/config.test.mjs tests/govkit/gates-core.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs
+- Expected: passes with 0 failures.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+Observed: run once after the last edit: 104 tests, 104 pass, 0 fail.
+
+## Differs from the task
+- The advance test (3.9) asserts Gate 6's reasons through `advance(..., {check: true})` and that the real `advance` does not complete. A failing Gate 6 already sends `advance` to dispatch an isolated review, and that dispatch refuses in the test fixture for an unrelated reason, so the refusal text does not carry the smoke reason.
+- The smoke input for `advance` and for `freshDecision` is one shared pure function (`smokeInput` in `gates-core.mjs`), so `deliver-core.mjs` builds its input from the same facts. The tasks named only `gates-core` for the Gate 6 decision.
+- A "mocked-only" proof is detected mechanically only when the `## Smoke` text itself says mocked, stubbed, faked or simulated. Whether the command really exercises the real path stays with the reviewer, who is always required on an applicable change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `complete.mjs` and `deliver.mjs` `annotateReopenedTasks` also call `evaluateGates` and are not given `smoke`, so they do not judge it. `advance` and `needsFresh` do, and Gate 7 still needs the Gate 6 pass. Wire them if the owner wants every gate caller to judge it (`govkit/bin/lib/complete.mjs`, `deliver.mjs`).
+
+## Findings
+- [note] The review-binding is task, command and the task's proof id from the check the last review recorded. It does not record which plan declaration the reviewer saw. If a declaration moves to another task whose proof id is unchanged since the review, the review stays reusable. Recording the binding in the review entry would close that. Not done: it needs a ledger entry format change outside this task's Write list.
+- [note] A plan's `## Smoke` applicability uses the changed paths plus the plan's own Write paths (as the gate snapshot already does), so a plan that lists a path under the smoke paths in a task's Write is held to it even before the file changes.
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 113d25bb0
+summary: Added a structural CLI flag registry guard and omission witnesses.
+task: 4
+outcome: done
+worker: tasks-20261219022209 · openai-codex/gpt-6.1-terra
+
+## Done
+Added tests/govkit/cli-flags.test.mjs to check option lists in allowed and FOLLOW against VALUE and SWITCH, with witnesses removing a conditional option and a follow-up option from the registry.
+
+## Proof observed
+- Command: node --test tests/govkit/cli-flags.test.mjs
+- Expected: passes with 0 failures (including negative witness).
+
+Final run: 2 passed, 0 failed. The first run failed because the witness removed a literal but left an extra comma; corrected the witness and reran the affected proof.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 113d25bb0
+summary: Research answers: are validated at submit and remapped, with projected plan citations, on change-scoped append.
+task: 5
+outcome: done
+worker: tasks-20261219022307 · claude-sonnet-5-5
+
+
+## Done
+- `govkit/bin/lib/records-core.mjs`: pure helpers `parseAnswers`, `openQuestionIds`, `answersProblems`, `remapAnswers`, `remapCitations`. In `answers:`, a bare number is a draft position among the submitted questions and `#<n>` is a persistent entry id. Wrong values are rejected: duplicates, unknown ids, non-questions, already-answered questions, positions out of range.
+- `govkit/bin/lib/record-cmd.mjs`: report submit (`analyseLedger`) validates `answers:` against `research.md` and the question draft's entry count.
+- `govkit/bin/lib/action.mjs`: in the change-scoped append/retry loop, each attempt allocates research numbers from the latest `research.md`. Draft-position `answers:` are remapped to them. After the commit, `#n` citations under "Research relied on" in the plan draft (and the open plan file) move from the numbers projected at route start to the allocated ones.
+- Tests: `tests/govkit/record.test.mjs` (helper cases, submit refusals), `tests/govkit-slow/action-intent.test.mjs` (a competing append moves the question from entry 1 to 3; the report's `answers: 1` is persisted as `3`). `research-standalone.test.mjs` is unchanged and passes.
+
+## Proof observed
+- Command: node --test tests/govkit/record.test.mjs tests/govkit/research-standalone.test.mjs tests/govkit-slow/action-intent.test.mjs
+- Expected: passes with 0 failures.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+- The packet's line references did not match the files, so I placed the code where the behaviour lives. The `answers:` syntax (bare = draft position, `#n` = persistent id) is my design choice, as the packet left it open.
+- Projected-citation remapping is proved only by the pure helper test, not by a route-level test with a stale plan draft.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A route-level test of projected `Research relied on` citations moving after a competing append (action.mjs, plan draft remap).
+
+## Findings
+none

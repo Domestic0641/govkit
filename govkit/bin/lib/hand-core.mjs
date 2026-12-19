@@ -9,6 +9,7 @@ import {isChangeFormat} from './change-artifact.mjs';
 import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {usableSnapshot, changedPaths, currentDeliveryReview, deliveryCorrections} from './deliver-core.mjs';
 import {evaluateTaskExecution} from './gates-core.mjs';
+import {parseExceptionTuples, exceptionCovers} from './models-core.mjs';
 
 const hasTask = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
 export function planCapabilityDeltas(plan) {
@@ -518,18 +519,22 @@ export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null,
     `Read this brief, then start with: govkit start planning ${t.name}, and do what its card says.`].join('\n') + '\n';
 }
 
-// Parse structured execution-exception tuples from `## Execution exceptions` or `## Shown to the owner`.
-// Free-form prose never matches: each tuple must bind task number, provider, model, and effort.
-function parseStructuredExceptions(text) {
-  const out = [];
-  for (const line of String(text ?? '').split('\n')) {
-    const trimmed = line.trim();
-    let m = /^- Exception:[ \t]*task[ \t]+(\d+)[ \t]+on[ \t]+\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
-      ?? /^- task[ \t]+(\d+):[ \t]*\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
-      ?? /^- task[ \t]+(\d+):[ \t]*\(?([a-z0-9._-]+),[ \t]*([^\s,)]+),[ \t]*(minimal|low|medium|high|xhigh)\)?(?:[ \t]*(?:—|-|$))/i.exec(trimmed);
-    if (m) out.push({task: Number(m[1]), provider: m[2].trim(), model: m[3].trim(), effort: m[4].trim().toLowerCase()});
-  }
-  return out;
+// The hash of a plan text's `## Execution exceptions`, in either plan format.
+function exceptionsHashOf(planText) {
+  if (isChangeFormat(planText)) return hashExecutionExceptions(parseChangeSections(planText).plan.exceptions);
+  return hashExecutionExceptions(part(planText, /^## Execution exceptions\s*$/, /^## /) ?? '');
+}
+// What `checkPlan` is given to judge the Profile of handed tasks against the worker ceiling (plan.mjs, models-core.mjs): before any build approval the
+// proposed exact tuples are accepted (`preview`); once the plan ledger holds a build-authorizing approval, its committed `plan.exceptions` hash must match the plan's (`approved`).
+export function exceptionContextOf({ledgerText, planText, slots}) {
+  let entries = [];
+  try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* no usable ledger: preview */ }
+  const ap = [...entries].reverse().find(e => hv(e, 'kind') === 'approval' && !['findings', 'blocked', 'withdrawn'].includes(hv(e, 'route')) && hv(e, 'approved') && !['what is wanted', 'the item'].includes(hv(e, 'approved')) && hv(e, 'authority').trim());
+  let text = '', currentHash = null;
+  try { currentHash = exceptionsHashOf(planText ?? ''); text = isChangeFormat(planText) ? parseChangeSections(planText).plan.exceptions : (part(planText ?? '', /^## Execution exceptions\s*$/, /^## /) ?? ''); } catch { /* unparsable plan: the plan check reports it */ }
+  if (!ap) return {slots, exceptions: {text, phase: 'preview'}};
+  const approvedBody = part(ap.body ?? '', /^## Approved\s*$/, /^## /) ?? '';
+  return {slots, exceptions: {text, phase: 'approved', approvedHash: /^plan\.exceptions:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(approvedBody)?.[1] ?? null, currentHash}};
 }
 
 // Pure structured execution-exception predicate: validates a worker launch exceeding strong-executor against
@@ -575,11 +580,10 @@ export function validateExceptionLaunch({launch, entry, approvalCommit, apTaskHa
 
   const shownBody = part(entry.body ?? '', /^## Shown to the owner\s*$/, /^## /) ?? '';
   const candidates = [
-    ...parseStructuredExceptions(headExceptionsText),
-    ...parseStructuredExceptions(shownBody),
-    ...parseStructuredExceptions(approvedBody),
+    ...parseExceptionTuples(headExceptionsText),
+    ...parseExceptionTuples(shownBody),
+    ...parseExceptionTuples(approvedBody),
   ];
-  const matched = candidates.find(c => c.task === launch.task && c.provider === provider && c.model === model && c.effort === effort);
-  if (!matched) return no(`no structured execution exception covers task ${launch.task} on ${provider} ${model} (${effort})`);
+  if (!exceptionCovers(candidates, {task: launch.task, provider, model, effort})) return no(`no structured execution exception covers task ${launch.task} on ${provider} ${model} (${effort})`);
   return {ok: true, ownerWords, approvalCommit: approvalCommit.trim(), exceptionsHash: approvedExceptionsHash};
 }

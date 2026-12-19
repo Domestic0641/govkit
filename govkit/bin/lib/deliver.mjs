@@ -25,7 +25,7 @@ import {parsePlan, pathsIn, PATH, assignmentOf, pathIn, parseWarmAnchor} from '.
 import {commandsOf, commandsFor, inventoryFailures, formatFailureInventory} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
-import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
+import {readConfig, parseConfig, CONFIG_FILE, trustedSmokePaths} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
@@ -840,7 +840,7 @@ export function needsFresh(repo, {name, es, dc, base, kitRoot = DEFAULT_KIT_ROOT
     since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
     if (since) { const now = changedLines(repo, name, since); moved = now.add + now.del; }
   }
-  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, diffHunks: snapshot.diffHunks, warmAnchor: snapshot.warmAnchor, where: snapshot.where, mixedAuthorship: snapshot.mixedAuthorship, capabilityDeltas: snapshot.capabilityDeltas, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest});
+  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, fileCount, files, was, since, moved, diffHunks: snapshot.diffHunks, warmAnchor: snapshot.warmAnchor, where: snapshot.where, mixedAuthorship: snapshot.mixedAuthorship, capabilityDeltas: snapshot.capabilityDeltas, gatesConfig: gatesLoaded.config, policyDigest: gatesLoaded.digest, smokeTrusted: trustedSmokePaths(repo)});
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {

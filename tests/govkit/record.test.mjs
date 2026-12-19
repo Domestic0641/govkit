@@ -5,7 +5,8 @@ import {join} from 'node:path';
 import {existsSync, mkdirSync, writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {newEntry, validateEntry, dueSections, dueOf} from '../../govkit/bin/lib/records.mjs';
-import {parseLedger, serializeLedger, sectionsOf, answerOf, withoutInstructions, entryDef, dueText, newEntry as newEntryCore, validateEntry as validateEntryCore, appendEntry, listEntries, appendOnly} from '../../govkit/bin/lib/records-core.mjs';
+import {parseLedger, serializeLedger, sectionsOf, answerOf, withoutInstructions, entryDef, dueText, newEntry as newEntryCore, validateEntry as validateEntryCore, appendEntry, listEntries, appendOnly, answersProblems, remapAnswers, remapCitations} from '../../govkit/bin/lib/records-core.mjs';
+import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {KINDS, DELIVERY_SHORT_SECTIONS, fileOf, kindOfFile, submitLine, bad, followName, STILL, plural, countOf, merge as mergeRows, unquoted, idArg, answerCommand, rowLinesFor, recheckTextFrom, headsOfText, sameReviewer, isPlanShort, isDeliveryShort, isShort, validateLedgerEntryWith, reviewerLineFrom, gateNeedsValidation, receiptOfResult, gateRefusal} from '../../govkit/bin/lib/record-core.mjs';
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
@@ -801,4 +802,41 @@ test('completion prefill matches gates-core on protected low-rated vs clean smal
   const draft = prefill(c, {name: 'p1', label: 'plan p1'}, 'completion', blank);
   const section = /## Follow-ups raised\n([\s\S]*?)(?=\n## |$)/.exec(draft)?.[1] ?? '';
   assert.doesNotMatch(section, /\bnone\b/, 'protected low-rated plan is not treated as simple auto-merge');
+}));
+
+// ---- research `answers:` and projected citations
+const LEDGER = [['question', ''], ['report', '1'], ['note', ''], ['question', '']].map(([kind, answers], i) => `entry: ${i + 1}\nkind: ${kind}\n${answers ? `answers: ${answers}\n` : ''}summary: s${i + 1}\n`).join('\n---\n\n');
+
+test('answers: draft positions, persistent ids and every wrong value are told apart', () => {
+  const ok = v => answersProblems(v, {ledgerText: LEDGER, batchQuestions: 2});
+  assert.deepEqual(ok('1, 2'), [], 'positions inside the batch');
+  assert.deepEqual(ok('#4'), [], 'an open recorded question');
+  assert.match(ok('3')[0], /position 3 is not one of the 2 question/);
+  assert.match(ok('#9')[0], /#9 is not an entry/);
+  assert.match(ok('#3')[0], /#3 is a note, not a question/);
+  assert.match(ok('#1')[0], /#1 is a question that a report answers already/);
+  assert.match(ok('1, 1')[0], /names 1 twice/);
+  assert.match(ok('x')[0], /"x", which is not a number/);
+});
+
+test('answers: positions and projected citations are remapped to the allocated numbers', () => {
+  const report = 'entry: 5\nkind: report\nanswers: 1, #4, 2\nsummary: r\n';
+  assert.match(remapAnswers(report, [7, 8]), /^answers: 7, 4, 8$/m);
+  const plan = '## Research relied on\n- #5 and #6 show it\n\n## Tasks\n- #5 stays\n';
+  assert.equal(remapCitations(plan, new Map([[5, 6], [6, 7]])), '## Research relied on\n- #6 and #7 show it\n\n## Tasks\n- #5 stays\n');
+  assert.equal(remapCitations(plan, new Map()), plan);
+});
+
+test('record submit: a report whose answers: is wrong, a note, or already answered is not complete', () => inRepo(repo => {
+  planning(repo);
+  commitRecords({repo, files: [{path: 'research.md', content: LEDGER}], message: 'seed'});
+  recordNew(ctx(repo), {name: 'p1', kind: 'report'});
+  const file = join(intentDir(repo), 'research.report.md');
+  const fill = a => { answer(file, Object.fromEntries(['Answer', 'Repository surfaces', 'External sources', 'What this changes', 'Not checked', 'Supersedes'].map(h => [h, `x ${h}`])), {summary: 'a summary', concerns: 'notes', outcome: 'answered', answers: a}); return recordSubmit(ctx(repo), {name: 'p1', kind: 'report'}); };
+  for (const [a, why] of [['#3', /is a note, not a question/], ['#1', /answers already/], ['#9', /not an entry/]]) {
+    const r = fill(a);
+    assert.equal(r.complete, false, a);
+    assert.match(r.output, why);
+  }
+  assert.equal(fill('#4').complete, true);
 }));

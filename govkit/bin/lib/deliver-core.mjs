@@ -1,6 +1,6 @@
 // Pure delivery decisions and text composition from deliver.mjs. No I/O imports.
 import {VERSION as INPUT_VERSION} from './verification-core.mjs';
-import {evaluateGates} from './gates-core.mjs';
+import {evaluateGates, smokeInput} from './gates-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {parseDeclaration, dispositionLine} from './action-core.mjs';
 import {findingsOf as coreFindingsOf, touchesOf} from './finding-core.mjs';
@@ -342,7 +342,7 @@ export function correctedTasks(es) {
 // carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
 // The delivery reviewer choice from plain facts and Gate 5/6 verdicts against trusted gates.yaml:
 // {missing} when no check is current, else {fresh, mode, ...} where mode is 'isolated', 'same-context', or 'none'.
-export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null, diffHunks = 0, warmAnchor = null, where = null} = {}) {
+export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, fileCount = null, files = null, was = null, since = null, moved = 0, gatesConfig = null, mixedAuthorship = false, capabilityDeltas = [], policyDigest = null, diffHunks = 0, warmAnchor = null, where = null, smokeTrusted = null} = {}) {
   if (!current) return {missing: true, ...(wait ? {wait} : {})};
   if (!gatesConfig) throw new Error(`freshDecision(${name || 'unknown'}): gatesConfig is required`);
   const tasks = (plan?.tasks ?? []).filter(t => t.n !== null);
@@ -364,6 +364,9 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
   const hasWorker = workers.some(w => !/^this session\b|^in-context\b/i.test(w));
   const mixed = Boolean(mixedAuthorship || (hasThisSession && hasWorker));
   const taskWhere = where ?? ((tasks.length === 1 || (tasks.length > 0 && tasks.length < 3 && tasks.every(t => assignmentOf(t, {actions: t.actions}).warmAnchor))) ? (tasks[0].where ?? '') : '');
+  // Smoke, as Gate 6 of `advance` judges it: the trusted paths (`smokeTrusted`: {paths, weaker}), the plan's `## Smoke` declaration and the proof it binds to; the last review's recorded proofs give the binding it read.
+  const lastReview = es.findLast(e => hv(e, 'kind') === 'delivery-review'), lastChecked = lastReview ? recordedCheck(lastReview) : null;
+  const smoke = smokeTrusted ? smokeInput({declaration: plan?.smoke, tasks, taskProofs, proofResults: dc?.proofResults ?? [], proofIds: dc?.inputs?.proofs ?? {}, reviewedProofIds: lastChecked?.inputs?.proofs ?? null, trusted: smokeTrusted}) : undefined;
   const gates = evaluateGates({
     files: touchedFiles, fileCount: count, taskCount: tasks.length, diffLines: lines, diffHunks, warmAnchor, where: taskWhere, ratings, verify, mixedAuthorship: mixed,
     hasWorker,
@@ -376,6 +379,7 @@ export function freshDecision({name = '', plan = null, es = [], dc = null, curre
     reusedProofs: Boolean(dc?.reused),
     projectCheck: {status: projStatus},
     taskProofs,
+    smoke,
     scenarios: [],
   }, gatesConfig);
   const g5 = gates.byGate[5], g6 = gates.byGate[6];

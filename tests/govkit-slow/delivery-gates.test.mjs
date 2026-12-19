@@ -654,3 +654,43 @@ test('execution stop counts anew after passing a task and still requires an answ
   es.push(entry(6, '## Rounds answered\n\n- entry 4\n- entry 5', {kind: 'owner-answer', route: 'corrected'}), ev(7, 2, 'blocked', 'blocked', 'e'));
   assert.equal(finding.roundsSince(ledgerOf(es)).count, 1);
 });
+
+// ---- Smoke: the plan's `## Smoke` declaration against the trusted smoke paths, as Gate 6 of `advance` judges it.
+const SMOKE_CMD = 'test -f bin/tool.mjs';
+const smokePlan = (smoke, write = 'bin/tool.mjs') => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: low: small\nOpenness: low: one way\nReach: low: one file\n\n## Meaning\n\nA thing.\n\n${smoke === null ? '' : `## Smoke\n\n${smoke}\n\n`}## Tasks\n\n### 1. T\n\nRealizes: Notes can be searched\nWrite: \`${write}\`\nRead: \`README.md\`\nVerify: command\n- 1.1 \`${write}\`: change\nProof: \`${SMOKE_CMD}\` passes\nWhere: here: the tool entry\n`);
+const SMOKE_OK = `\`${SMOKE_CMD}\` (Task 1) runs the real tool file`;
+const TRUSTED = {paths: ['bin/', 'cli/'], weaker: []};
+const smokeFresh = (plan, {file = 'bin/tool.mjs', verdict = 'passed', trusted = TRUSTED, es = [], dc = {}} = {}) => {
+  const cfg = readGatesConfigFromText(readFileSync(join(process.cwd(), 'govkit', 'config', 'gates.yaml'), 'utf8')).config;
+  return freshDecision({name: 'p1', plan, es, dc: {flags: [], verdicts: {project: 'passed', tasks: {1: verdict}}, inputs: {proofs: {1: 'a'.repeat(64)}}, ...dc}, current: true, lines: 5, fileCount: 1, files: [file], gatesConfig: cfg, smokeTrusted: trusted});
+};
+
+const reviewEntry = proofId => ({header: [{key: 'kind', value: 'delivery-review'}, {key: 'route', value: 'passed'}], body: `## Mechanical check\n- Checked on: code ${'a'.repeat(40)} · default branch main · project check passed\n- Inputs: version ${INPUT_VERSION} · project ${'b'.repeat(64)} · proof 1 ${proofId.repeat(64).slice(0, 64)}\n- Verdicts: project passed; task 1 passed\n`});
+
+test('smoke cannot be bypassed on a reused check or a no-review route', () => {
+  // The route that would need no review (low rating, in-context, clean check): an applicable CLI change is still reviewed, an undeclared one is isolated.
+  assert.equal(smokeFresh(smokePlan(null, 'docs/a.md'), {file: 'docs/a.md'}).none, true);
+  for (const dc of [{}, {reused: true}]) {
+    const undeclared = smokeFresh(smokePlan(null), {dc});
+    assert.equal(undeclared.mode, 'isolated');
+    assert.ok(undeclared.gates.byGate[6].reasons.includes('smoke:undeclared'));
+    const exempt = smokeFresh(smokePlan('not applicable: reused clean check'), {dc});
+    assert.ok(exempt.gates.byGate[6].reasons.includes('smoke:unjustified-exemption'));
+    const declared = smokeFresh(smokePlan(SMOKE_OK), {dc});
+    assert.notEqual(declared.mode, 'none');
+    assert.equal(declared.none, undefined);
+    assert.equal(declared.gates.byGate[6].reviewerMode, 'same-context');
+  }
+  // A reused result that is not the current proof is refused, never read as a pass.
+  assert.ok(smokeFresh(smokePlan(SMOKE_OK), {verdict: 'stale', dc: {reused: true}}).gates.byGate[6].reasons.includes('smoke:stale-proof'));
+});
+
+test('smoke: a review that read another binding of the smoke proof is invalidated; the same binding is reusable', () => {
+  const same = smokeFresh(smokePlan(SMOKE_OK), {es: [reviewEntry('a')]});
+  assert.equal(same.gates.byGate[6].smoke.reviewReusable, true);
+  assert.deepEqual(same.gates.byGate[6].reasons, []);
+  const moved = smokeFresh(smokePlan(SMOKE_OK), {es: [reviewEntry('c')]});
+  assert.equal(moved.gates.byGate[6].smoke.reviewReusable, false);
+  assert.ok(moved.gates.byGate[6].reasons.includes('smoke:binding-changed:prior-review-invalidated'));
+  assert.equal(moved.mode, 'isolated');
+});

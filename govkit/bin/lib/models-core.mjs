@@ -2,7 +2,7 @@
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {TIERS, TIER_ROLES, WORKERS, TASK_WORKERS, SLOTS, EFFORTS, tierRank, ratingWords} from './profiles.mjs';
-import {FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
+import {phaseOneRatingsOf} from './ask-composer.mjs';
 
 // The profile one automatic step above a failed eligible attempt in the loop: the executor is escalated once to strong-executor,
 // and nothing escalates past `strong-executor`, so null for every other slot (plan mechanical-execution-loop, "Escalation"; docs/hand-over.md).
@@ -90,6 +90,8 @@ export function resolveSlotsFrom(kit, host, project) {
 
 export const coverOf = (roles, role) => Object.entries(UNIT_WORKFLOW).filter(([, w]) => roles[role].workflows.includes(w)).map(([u]) => u);
 
+// The factor and rating words are kept here, not imported from plan.mjs, so that plan.mjs can import this file without a cycle.
+const FACTORS = ['risk', 'openness', 'reach'], RATINGS = ['low', 'middle', 'high'];
 export function phaseOneRatingWords(started) {
   const ratings = phaseOneRatingsOf(started);
   return FACTORS.every(f => RATINGS.includes(ratings?.[f]?.rating)) ? ratingWords(ratings) : null;
@@ -124,6 +126,36 @@ export function exceedsWorkerCeiling(resolved, slots, {unit = 'tasks'} = {}) {
     if (se >= 0 && re <= se) return false;
   }
   return true;
+}
+
+// The `(provider, model, effort)` tuples of a plan's `## Execution exceptions`: `- task N: (provider, model, effort) — why`, the generated
+// `- task N: <slot> (...)` and `- Exception: task N on <slot> (...)` lines. Free-form prose never matches: each tuple binds task, provider, model and effort.
+export function parseExceptionTuples(text) {
+  const out = [];
+  for (const line of String(text ?? '').split('\n')) {
+    const trimmed = line.trim();
+    const m = /^- Exception:[ \t]*task[ \t]+(\d+)[ \t]+on[ \t]+\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
+      ?? /^- task[ \t]+(\d+):[ \t]*\S+[ \t]+\(([^,)]+),[ \t]*([^,)]+),[ \t]*([^,)]+)\)/i.exec(trimmed)
+      ?? /^- task[ \t]+(\d+):[ \t]*\(?([a-z0-9._-]+),[ \t]*([^\s,)]+),[ \t]*(minimal|low|medium|high|xhigh|max)\)?(?:[ \t]*(?:—|-|$))/i.exec(trimmed);
+    if (m) out.push({task: Number(m[1]), provider: m[2].trim(), model: m[3].trim(), effort: m[4].trim().toLowerCase()});
+  }
+  return out;
+}
+// Whether a tuple of the exceptions names exactly this task and resolved (provider, model, effort).
+export const exceptionCovers = (tuples, {task, provider, model, effort}) => tuples.some(c => c.task === task && c.provider === (provider ?? 'pi') && c.model === model && c.effort === String(effort ?? '').toLowerCase());
+
+// The problem, or null, of one handed task whose Profile resolves above the worker ceiling. `exceptions`: {text, phase, approvedHash, currentHash};
+// `preview` accepts a proposed exact tuple (the plan is not yet approved); `approved` also needs the committed approval's exceptions hash to match the plan's.
+export function taskCeilingProblem({task, profile, slots, exceptions = {}}) {
+  const slot = slots?.[profile];
+  if (!slot || !text(slot.model) || !exceedsWorkerCeiling({provider: slot.provider ?? 'pi', model: slot.model, thinking: slot.thinking}, slots)) return null;
+  const tuple = {task, provider: slot.provider ?? 'pi', model: slot.model, effort: slot.thinking};
+  const at = `${tuple.provider}, ${tuple.model}, ${tuple.effort}`;
+  if (!exceptionCovers(parseExceptionTuples(exceptions.text), tuple))
+    return `Profile ${profile} resolves to (${at}), above the worker ceiling (strong-executor); use executor or strong-executor, or add "- task ${task}: (${at}) — <why>" under Execution exceptions`;
+  if (exceptions.phase === 'approved' && !(exceptions.approvedHash && exceptions.approvedHash === exceptions.currentHash))
+    return `Profile ${profile} resolves to (${at}), above the worker ceiling, and the Execution exceptions are not the ones the owner approved (committed plan.exceptions hash ${exceptions.approvedHash ? 'differs' : 'is missing'}); ask the owner again`;
+  return null;
 }
 
 export function standingLine(st) {

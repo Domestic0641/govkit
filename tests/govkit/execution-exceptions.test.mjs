@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {assembleChange} from '../../govkit/bin/lib/change-artifact.mjs';
 import {hashSections, hashExecutionExceptions} from '../../govkit/bin/lib/section-hash.mjs';
-import {validateExceptionLaunch, tasksPacket, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
+import {validateExceptionLaunch, exceptionContextOf, tasksPacket, pinnedProblemOf} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 
@@ -301,4 +301,31 @@ test('validateExceptionLaunch invalidates on task or exception edits without inv
     snapshot: () => emptySnap,
     sha1,
   }), null);
+});
+
+const approvalLedger = body => ['entry: 1', 'kind: approval', 'record: plan-ledger', 'plan: p1', 'action: planning', 'route: plan approved', 'date: 2026-12-17', 'session: s1', 'base: abc1234', 'authority: yes, approved', 'summary: test', 'approved: meaning', '', body].join('\n');
+
+test('exceptionContextOf: no committed approval is a preview of the plan\'s own exception lines', () => {
+  const planText = makeChange();
+  const ctx = exceptionContextOf({ledgerText: '', planText, slots: {}});
+  assert.equal(ctx.exceptions.phase, 'preview');
+  assert.match(ctx.exceptions.text, /task 1: \(pi, claude-bridge\/claude-opus-5-5, high\)/);
+});
+
+test('exceptionContextOf: a committed approval carries its hash, which matches until the exceptions change', () => {
+  const planText = makeChange();
+  const hashes = hashSections(planText);
+  const ledgerText = approvalLedger(['## Approved', 'artifact: plans/p1/change.md', `plan.exceptions: ${hashes.plan.exceptions}`].join('\n'));
+  const fresh = exceptionContextOf({ledgerText, planText, slots: {}}).exceptions;
+  assert.equal(fresh.phase, 'approved');
+  assert.equal(fresh.approvedHash, fresh.currentHash);
+  const stale = exceptionContextOf({ledgerText, planText: makeChange({meaning: basePlanMeaning.replace('high) —', 'xhigh) —')}), slots: {}}).exceptions;
+  assert.notEqual(stale.approvedHash, stale.currentHash, 'an edited exception no longer matches what was approved');
+  const unhashed = exceptionContextOf({ledgerText: approvalLedger('## Approved\nartifact: plans/p1/change.md'), planText, slots: {}}).exceptions;
+  assert.equal(unhashed.approvedHash, null);
+});
+
+test('exceptionContextOf: a planning-only approval does not authorize exceptions', () => {
+  const ledgerText = approvalLedger('## Approved\nartifact: x').replace('approved: meaning', 'approved: what is wanted');
+  assert.equal(exceptionContextOf({ledgerText, planText: makeChange(), slots: {}}).exceptions.phase, 'preview');
 });
