@@ -495,3 +495,13 @@ test('Gate 6 smoke: a review that read another smoke binding is not reusable', (
   assert.deepEqual(moved.reasons, ['smoke:binding-changed:prior-review-invalidated']);
   assert.equal(moved.reviewerMode, 'isolated');
 });
+
+
+test('Gate 6 smoke: negated mock wording passes, but actual mocks still fail', () => {
+  for (const text of ['real, non-mocked', 'real tool, no mocks', 'real tool, no mock', 'real tool without mocks']) {
+    assert.deepEqual(g6(smokeSnap({declaration: {...PROOF_DECL, text}})).reasons.filter(r => r.startsWith('smoke:')), [], text);
+  }
+  for (const text of ['mocked runner', 'no mocks but a stubbed runner']) {
+    assert.deepEqual(g6(smokeSnap({declaration: {...PROOF_DECL, text}})).reasons.filter(r => r.startsWith('smoke:')), ['smoke:mocked-only-proof'], text);
+  }
+});

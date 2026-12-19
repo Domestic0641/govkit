@@ -1984,3 +1984,11 @@ test('planWarnings: four or more files across two or more directories on executo
   assert.deepEqual(planWarnings(task('`a/x.mjs`, `a/y.mjs`, `a/z.mjs`, `a/w.mjs`', 'executor')), []);
   assert.deepEqual(checkPlan(parsePlan(PLAN), planCtx()), [], 'the warning is not a refusal');
 });
+
+
+test('planWarnings: omitted worker profile defaults to executor for coupling warnings', () => {
+  const worker = parsePlan(['# Plan', '', '## Tasks', '', '### 1. T', 'Write: `a/x`, `a/y`, `b/x`, `b/y`', 'Where: a worker'].join('\n'));
+  assert.match(planWarnings(worker)[0], /task 1: Write lists 4 files across 2 directories on executor/);
+  worker.tasks[0].where = 'here: local';
+  assert.deepEqual(planWarnings(worker), []);
+});

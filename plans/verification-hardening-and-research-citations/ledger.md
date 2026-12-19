@@ -976,3 +976,41 @@ No requirement scenarios were added, changed, or removed (`How each scenario is 
 - [corrected] `smokeInput` mocked-only detector false-positives on negated wording such as `"non-mocked"` or `"no mock"` in `## Smoke` · evidence: `govkit/bin/lib/gates-core.mjs:315` tests `/\b(mock|mocked|stub|stubbed|fake|faked|simulated)\b/i` against `d.text`, where `-` is a word boundary so `"real, non-mocked"` (documented in `govkit/docs/action-command.md`) triggers `smoke:mocked-only-proof` and fails Gate 6 · touches: delivery · why: Added Task 9 steps 9.4 and 9.6 to strip negated mock phrases before mocked-only detection in smokeInput with regression test
 - [note] Evidence note 12.1 stands: `smokeInput` binding checks the task's proof ID from the last review's recorded check rather than recording the reviewed `## Smoke` declaration in the review entry itself (would require a ledger format change outside this change's scope).
 - [note] `tests/govkit-slow/hand-packets.test.mjs` `UNIFIED_PLAN()` hardcodes `claude-bridge/claude-fable-5-2` for `high.reviewer` in its `## Execution exceptions`; if that default slot changes, the fixture will need a matching update.
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 713763765
+summary: Corrected loop fixtures, default executor coupling warning and negated smoke wording.
+task: 9
+outcome: done
+worker: tasks-20261219031216 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated loop fixtures and escalation assertion; corrected default-executor coupling detection and negated mock detection; added regression coverage in the six named files.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/plan.test.mjs tests/govkit/gates-core.test.mjs
+- Expected: passes with 0 failures.
+
+Observed exit 0: 271 passed, 0 failed.
+
+## Differs from the task
+The new regression tests were not run red before the fix: the project instruction permits affected tests once and forbids rerunning a failure. The pinned proof was run once after the changes.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

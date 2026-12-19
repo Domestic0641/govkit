@@ -1042,7 +1042,7 @@ export function planWarnings(plan) {
     if (steps > 5) out.push(`${who}: ${steps} steps (more than 5); consider splitting into smaller tasks`);
     // Heuristic coupling: four or more files across two or more directories on the executor are likely to need more than a mechanical worker.
     const dirs = new Set((t.write ?? []).map(x => String(typeof x === 'string' ? x : x.path).split('/').slice(0, -1).join('/')));
-    if (t.profile?.name === 'executor' && writes >= 4 && dirs.size >= 2) out.push(`${who}: Write lists ${writes} files across ${dirs.size} directories on executor; consider strong-executor or splitting`);
+    if ((t.profile?.name === 'executor' || (t.profile == null && !/^here\b/i.test(String(t.where ?? '').trim()))) && writes >= 4 && dirs.size >= 2) out.push(`${who}: Write lists ${writes} files across ${dirs.size} directories on executor; consider strong-executor or splitting`);
   }
   return out;
 }

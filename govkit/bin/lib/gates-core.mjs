@@ -312,7 +312,8 @@ export function smokeInput({declaration = null, tasks = [], taskProofs = [], pro
   const bound = Boolean(task) && commands.includes(d.command), ran = proofResults.find(r => r.task === d.task && r.command === d.command);
   const status = !bound ? 'unbound' : taskProofs.find(t => t.task === d.task)?.status === 'stale' ? 'stale' : ran ? (ran.verdict === 'passed' ? 'passed' : 'failed') : (taskProofs.find(t => t.task === d.task)?.status ?? 'missing');
   const bind = ids => `sha256:${createHash('sha256').update(`${d.task}\n${d.command}\n${ids?.[d.task] ?? ''}`).digest('hex')}`;
-  return {...out, proof: {task: d.task, command: d.command, bound, status, mocked: /\b(mock|mocked|stub|stubbed|fake|faked|simulated)\b/i.test(d.text ?? '')}, binding: bind(proofIds), reviewedBinding: reviewedProofIds ? bind(reviewedProofIds) : null};
+  const smokeText = String(d.text ?? '').replace(/\b(?:non[-\s]+|no\s+|without\s+)(?:mock(?:ed|s)?|stub(?:bed|s)?|fake(?:d|s)?|simulated)\b/gi, '');
+  return {...out, proof: {task: d.task, command: d.command, bound, status, mocked: /\b(mock|mocked|stub|stubbed|fake|faked|simulated)\b/i.test(smokeText)}, binding: bind(proofIds), reviewedBinding: reviewedProofIds ? bind(reviewedProofIds) : null};
 }
 // The Gate 6 verdict on smoke: {applicable, reasons, requiresReview, reviewReusable}. Without `smoke` in the snapshot nothing is judged (callers that decide a
 // delivery always give it).
