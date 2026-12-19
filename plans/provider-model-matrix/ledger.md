@@ -372,3 +372,106 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: provider-model-matrix
+action: delivery-review
+route: findings
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 9ebb702ae
+summary: Delivery matches plan scope, standards, and 3 of 4 scenarios, with one finding: `govkit models provider` does not report the new active selection in its output.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/code-limits.test.mjs` · exit 0 · 1.9 s
+    # Subtest: provider selection sets, clears one, clears all and refuses invalid choices
+    ok 28 - provider selection sets, clears one, clears all and refuses invalid choices
+      ---
+      duration_ms: 0.704484
+      type: 'test'
+      ...
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1858.315151
+- task 2 · `node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 64.3 s
+    # Subtest: CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+    ok 115 - CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+      ---
+      duration_ms: 1980.59784
+      type: 'test'
+      ...
+    1..115
+    # tests 115
+    # suites 0
+    # pass 115
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 64212.106554
+- task 3 · `node --test tests/govkit/provider.test.mjs tests/govkit/code-limits.test.mjs` · exit 0 · 5.2 s
+    # Subtest: CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+    ok 10 - CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+      ---
+      duration_ms: 1768.914769
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5145.521396
+- task 4 · observation: not run by the command · Proof: Inspect `govkit/docs/hand-over.md` and `govkit/docs/action-command.md` against the implemented schema and CLI.
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 9ebb702ae; not run again: the proofs of tasks 1, 2, 3 (--fresh runs everything again).
+- Size: 9 files changed, +382 -68 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 8): Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file, since `tests/govkit/code-limits.test.mjs` does not exist)., task 3 (entry 9): Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 98.7 s (expected 90 s)
+    Time: 98.7 s in the run, against 90 s at growing; 855 tests
+    Test files over 30 s: none
+- Ran long: the project's check took 98.7 s (expected 90 s); it passed, and a follow-up is offered
+- Proof lines: task 1 7d4ca4baaec2; task 2 84df03b9e791; task 3 181698888d3d; task 4 f9e81e4c2c1e
+- Inputs: version 1 · project 18093f0bfa1aec7349e4ae49b7668aee3e40cd2df989673ee69d4ba22e0eae42 · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 dd267eb6ed7312b175b6ccabcbf6d1f59d0d2657da3b2d7179470c37f515895d · proof 2 893e5bfba3b208cab2655d458be7bfa776ebebfc94a0aca1d814c9a1bb9e2ab5 · proof 3 93bcdbca5e81542ee35592fbaad38ae4e69982b20d4823f5a859a308592e3b53 · proof 4 021b966f50b54b58460df2e1a679aeeec8b8305978acc579a538e18abeb2a89e
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 observation
+- Checked on: code ea4ecd66012fcd59e2da677510e5a074301fcc79 · default branch 68126dcc836b2ae1c44e6f3e01506935b22b7467 · project check passed
+flags: proof is an observation only, task 4; differs from the task, task 2; differs from the task, task 3
+
+## Checked
+- Commit `9ebb702ae` (diff range `660fab2f1..9ebb702ae`) against the plan, item `provider-model-matrix` (at `b29e8df9e`), evidence entries 6, 8, 9, and 10, and the mechanical check at `9ebb702ae`.
+- Reviewed all 9 changed code, test, and doc files: `govkit/bin/lib/model-matrix-core.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/govkit.mjs`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `tests/govkit/code-limits.txt`, `tests/govkit/models.test.mjs`, and `tests/govkit/provider.test.mjs`.
+
+## Judgment
+Returned with `findings` (1 open finding on Scenario 2 output).
+
+- **Scope and approvals:** All 9 changed files match task write scopes; no unplanned changes and no actions requiring owner approval were taken (live `~/.config/govkit/model-roles.yaml` was not touched).
+- **Code design, testing, and documentation standards:** `model-matrix-core.mjs` is a clean pure module with no I/O imports and stays within `code-limits.txt` (94 lines vs limit 98); `config.mjs`, `models.mjs`, and `govkit.mjs` remain within their existing limits (verified by `code-boundaries.test.mjs` in the passing 855-test project check). New tests in `models.test.mjs` and `provider.test.mjs` clean up all temp dirs in `finally` and exercise the real `govkit models provider` and `govkit models` CLI paths via `spawnSync` without mocks. `hand-over.md` and `action-command.md` accurately document the schema, precedence, CLI, and comment-stripping rewrite behavior.
+- **Scenarios:**
+  - Scenario 1 (Resolving from a provider matrix): met — verified by unit tests in `models.test.mjs` and host/project layer tests in `provider.test.mjs`.
+  - Scenario 2 (Switching active providers from the CLI): not fully met — `modelsProvider` updates `model-roles.yaml` and refuses invalid input without editing, but returns only `active provider selection updated in ...` without reporting the new active selection (open finding below).
+  - Scenario 3 (Invalid or incomplete provider selection): met — both host and project resolution refuse undefined providers, unknown groups/profiles, and missing targeted slots, naming file, selection, and missing slot.
+  - Scenario 4 (Displaying the active matrix and keeping profile sets working): met — `modelsList` prints active provider selections alongside resolved slots, and `profile_sets`/`active_set` continue to work unchanged (verified in `provider.test.mjs` and `launch.test.mjs`).
+- **Task 2/3 proof note:** Evidence entries 8 and 9 ran `tests/govkit/code-boundaries.test.mjs` because `tests/govkit/code-limits.test.mjs` does not exist; the full project check (`tests/govkit/*.test.mjs`) ran `code-boundaries.test.mjs` and passed.
+
+## Findings
+- [open] `modelsProvider` in `govkit/bin/lib/models.mjs` returns only `active provider selection updated in ${file}\n` instead of reporting the new active selection (or that active providers were cleared), missing Scenario 2 ("and the new active selection is reported"), and the CLI test in `tests/govkit/provider.test.mjs` does not assert the reported selection · evidence: `govkit/bin/lib/models.mjs:233` and `tests/govkit/provider.test.mjs:259-297` · touches: delivery
+- [note] `modelsList` formats active providers as `Active providers (${level}): ${formatActiveProviders(active)} (${level}).`, repeating `(${level})` twice on the same line, and `hostSettings` in `govkit/bin/lib/models.mjs:60` omits `providers` and `active_providers` from its unknown-key error list.
