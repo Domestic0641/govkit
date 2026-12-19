@@ -30,5 +30,5 @@ none
 - seen-in: verification-hardening-and-research-citations
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: Approve
