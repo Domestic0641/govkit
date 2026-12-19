@@ -123,20 +123,26 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 ## Parts affected
 - `govkit/bin/lib/loop.mjs`: set `retries: 0` on `executor` command-proof policy · used by: execution loop
 - `govkit/bin/lib/loop-core.mjs`: update escalation text for direct `executor` -> `strong-executor` escalation · used by: `loop.mjs`
-- `govkit/bin/lib/hand-core.mjs`: share resolved-tuple and exception-hash validation helper for pre-review and launch · used by: `hand.mjs`, `plan.mjs`
-- `govkit/bin/lib/plan.mjs`: parse `## Smoke`, enforce pre-review worker ceiling (distinguishing `forAsk` proposed exceptions from unscoped profiles), emit heuristic coupling warning (4+ files / 2+ dirs on `executor`), and reject any `question` entry in `Research relied on` · used by: `action.mjs`, `record-cmd.mjs`
-- `govkit/bin/lib/record-cmd.mjs`: pass ceiling/preview context to `checkPlan` and validate research report `answers:` against open `question` IDs on submit · used by: `govkit record submit`
-- `govkit/bin/lib/action.mjs`: pass ceiling/`forAsk`/approval context and research entry metadata into `checkPlan`, and remap change-scoped `answers:` draft positions to persistent question IDs on append/retry (`1587–1604`) · used by: `govkit.mjs`
-- `govkit/bin/lib/records-core.mjs`: add pure `answers:` validation and change-scoped append remapping helper (`284–294`) · used by: `record-cmd.mjs`, `action.mjs`
-- `govkit/bin/lib/deliver-core.mjs`: enforce project-agnostic `## Smoke` contract (applicable path detection via `review.smoke_paths`, refusing undeclared/unjustified/stale/failed/no-review bypasses) · used by: `deliver.mjs`, `action.mjs`
-- `govkit/bin/lib/deliver.mjs`: pass changed paths, `review.smoke_paths`, `## Smoke` declaration, and observed proof state into `deliver-core.mjs` · used by: `action.mjs`
+- `govkit/bin/lib/models-core.mjs`: share pure resolved-ceiling and exception-matching helper (no `plan` -> `hand-core` cycle) · used by: `hand.mjs`, `hand-core.mjs`, `plan.mjs`
+- `govkit/bin/lib/hand-core.mjs`: accept the plan's actual `## Execution exceptions` syntax (`:523-583`) and share exception-hash verification · used by: `hand.mjs`, `action.mjs`
+- `govkit/bin/lib/plan.mjs`: parse `## Smoke`, update `checkPlan` (`:1036`) and `planWarnings` (`:1022`) for pre-review worker ceiling (distinguishing `forAsk` / `reviewFirst` / `record submit` / committed launch) and non-blocking heuristic coupling warning (4+ files / 2+ dirs on `executor`), and reject any `question` entry in `Research relied on` · used by: `action.mjs`, `record-cmd.mjs`
+- `govkit/bin/lib/record-cmd.mjs`: pass ceiling/preview context to `checkPlan` (`:561`) and `planWarnings` (`:580`), and validate research report `answers:` against open `question` IDs on submit · used by: `govkit record submit`
+- `govkit/bin/lib/action.mjs`: pass ceiling/`forAsk`/approval context (`:1433,1929,1951`) and research entry metadata (`:1916-1929`) into `checkPlan`/`planWarnings`, and remap both `answers:` draft positions and projected `Research relied on` citations on change-scoped append/retry (`:1587-1604`) · used by: `govkit.mjs`
+- `govkit/bin/lib/records-core.mjs`: add pure `answers:` validation and change-scoped append remapping helper (`:237-294`) · used by: `record-cmd.mjs`, `action.mjs`
+- `govkit/bin/lib/config.mjs`: accept and validate `review.smoke_paths` in trusted `govkit.yaml` (`:120-126`) with defaults and refusal of malformed or weaker branch settings · used by: `deliver.mjs`, `advance.mjs`
+- `govkit/bin/lib/gates-core.mjs`: enforce `## Smoke` requirement in Gate 6 verification decision shared with `advance.mjs` (preventing `reviewerMode: 'none'` bypass on applicable CLI/workflow paths and invalidating reused review evidence when smoke binding changes) · used by: `deliver-core.mjs`, `advance.mjs`
+- `govkit/bin/lib/advance.mjs`: pass trusted `review.smoke_paths`, changed paths, `## Smoke` declaration, and current smoke proof binding into Gate 6 (`:113-127,240,369-381`) · used by: `govkit advance`
+- `govkit/bin/lib/deliver-core.mjs`: enforce project-agnostic `## Smoke` contract in `freshDecision` and readiness checks · used by: `deliver.mjs`, `action.mjs`
+- `govkit/bin/lib/deliver.mjs`: pass changed paths, trusted `review.smoke_paths`, `## Smoke` declaration, and observed proof state into `deliver-core.mjs` · used by: `action.mjs`
 - `govkit/rules/ratings.md`: apply exact Reach + Openness task delegation/decomposition wording and cuts (≤ 2537 B) · used by: planning and plan-review
 - `govkit/cards/delivery-review.md`: apply exact semantic smoke-judgment wording and cuts (≤ 2735 B) · used by: delivery reviewers
 - `govkit/docs/hand-over.md`: update retry/escalation prose to match direct escalation · used by: maintainers and owners
+- `govkit/docs/action-command.md`: document `review.smoke_paths` configuration and `## Smoke` declaration/binding format for project owners and planners · used by: project owners and planners
 - `govkit/text-limits.txt`: lower exact byte ceilings if trimmed kit-text files shrink (no raises) · used by: `node govkit/bin/text-limits.mjs`
 - `new: tests/govkit/cli-flags.test.mjs`: runnable structural test guarding every `allowed` and `FOLLOW` flag in `govkit.mjs` against `VALUE`/`SWITCH` with a negative witness · used by: fast test suite
-- `new: tests/govkit/cli-smoke.test.mjs`: real non-mocked isolated CLI smoke test invoking candidate `govkit/bin/govkit.mjs` in a temp git repo and asserting changed diagnostic output and exit codes · used by: fast test suite and `## Smoke` proof
-- `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: focused unit and integration tests · used by: test suite
+- `new: tests/govkit/cli-smoke.test.mjs`: real non-mocked isolated CLI smoke verification invoking candidate `govkit/bin/govkit.mjs` in a temp git repo and asserting changed diagnostic output and exit codes · used by: fast test suite and `## Smoke` proof
+- `new: tests/govkit/config.test.mjs`: unit tests for `review.smoke_paths` defaults, custom paths, malformed settings, and refusal of weaker branch settings · used by: fast test suite
+- `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: focused unit and integration tests · used by: test suite
 - Evidence read: research reports `#426`, `#427`, `#429` (stopped at budget), `#430` (stopped at budget); research note `#432` (reproducible 20-plan audit + outside-practice check); `capabilities/review.md`; `govkit/rules/ratings.md`; `govkit/cards/delivery-review.md`; `govkit/text-limits.txt`.
 
 ## What changes where
@@ -144,11 +150,11 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 | Part | Where | What changes |
 |---|---|---|
 | Execution loop | `govkit/bin/lib/loop.mjs`, `loop-core.mjs` | `executor` escalates directly to `strong-executor` on first proof failure (`retries: 0`) |
-| Pre-review ceiling & coupling | `govkit/bin/lib/hand-core.mjs`, `plan.mjs`, `action.mjs`, `record-cmd.mjs` | Reuse `hand-core.mjs` ceiling/exception boundary; allow proposed exceptions on `forAsk`, refuse unscoped/unapproved; warn on 4+ files / 2+ dirs `executor` |
-| Smoke verification | `govkit/bin/lib/deliver-core.mjs`, `deliver.mjs`, `plan.mjs` | `## Smoke` declaration + `review.smoke_paths`; refuse undeclared, unjustified, stale, failed, or no-review bypasses |
+| Pre-review ceiling & coupling | `govkit/bin/lib/models-core.mjs`, `hand-core.mjs`, `plan.mjs`, `action.mjs`, `record-cmd.mjs` | Share pure ceiling/exception helper without cycle; support `forAsk` vs `reviewFirst` vs committed launch; warn via `planWarnings` on 4+ files / 2+ dirs `executor` |
+| Smoke verification | `govkit/bin/lib/config.mjs`, `gates-core.mjs`, `advance.mjs`, `deliver-core.mjs`, `deliver.mjs`, `plan.mjs` | Trusted `review.smoke_paths` + `## Smoke` enforced in Gate 6, `advance`, and `deliver-core` |
 | CLI flags | `new: tests/govkit/cli-flags.test.mjs` | Runnable structural guard with negative witness verifying every `allowed` and `FOLLOW` flag is in `VALUE` or `SWITCH` |
-| Research append & citations | `govkit/bin/lib/records-core.mjs`, `record-cmd.mjs`, `action.mjs`, `plan.mjs` | Remap draft-position `answers:` to persistent IDs on change-scoped append/retry; validate open questions on submit; reject any `question` in `Research relied on` |
-| Final wording & CLI smoke | `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/text-limits.txt` | Exact kit-text cuts/additions (≤ current limits) and real isolated CLI smoke run |
+| Research append & citations | `govkit/bin/lib/records-core.mjs`, `record-cmd.mjs`, `action.mjs`, `plan.mjs` | Remap draft-position `answers:` and protect projected `Research relied on` citations on change-scoped append/retry; reject any `question` citation |
+| Final wording & CLI smoke | `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`, `new: tests/govkit/cli-smoke.test.mjs` | Exact kit-text cuts/additions (≤ current limits), user smoke docs, and real isolated CLI smoke verification |
 
 ## Kit text proof
 
@@ -175,15 +181,16 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 
 ### Tests
 - Direct `executor` -> `strong-executor` escalation on first proof failure · prevents wasted weak-model retries · `tests/govkit/loop.test.mjs` and `tests/govkit-slow/loop-hand.test.mjs` · Task 1
-- Pre-review ceiling (proposed exception allowed on `forAsk`, unscoped profile refused, stale/changed scope and unapproved dispatch refused) and 4+ file / 2+ dir `executor` coupling warning · preserves first-approval path while catching invalid/coupled profiles early · `tests/govkit/plan.test.mjs` · Task 2
-- Project-agnostic `## Smoke` gate (undeclared CLI refused, non-CLI not blocked, unjustified exemption, mocked-only/unrelated/stale/failed and no-review bypasses refused, passing current accepted) · closes all smoke bypasses · `tests/govkit-slow/deliver.test.mjs` and `tests/govkit-slow/delivery-gates.test.mjs` · Task 3
+- Pre-review ceiling (record submit, review-before-approval, first ask, changed scope, committed launch using actual exception syntax) and separate `planWarnings` coupling warning on a valid plan · preserves first-approval path while catching invalid/coupled profiles early · `tests/govkit/plan.test.mjs` and `tests/govkit/execution-exceptions.test.mjs` · Task 2
+- Trusted `review.smoke_paths` settings (defaults, custom paths, malformed settings, refusal of weaker branch settings) and project-agnostic `## Smoke` gate shared across `gates-core.mjs`, `advance.mjs`, and `deliver-core.mjs` (undeclared CLI refused, non-CLI allowed, small in-context CLI edit via `advance` with `reviewerMode: 'none'` blocked, reused review invalidated on changed smoke binding, passing current accepted) · closes all smoke bypasses · `tests/govkit/config.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, and `tests/govkit-slow/delivery-gates.test.mjs` · Task 3
 - Runnable CLI flag registry guard with negative witness catching omitted conditional `allowed` and `FOLLOW` flags · prevents silent `unknown option` regressions · `tests/govkit/cli-flags.test.mjs` · Task 4
-- Change-scoped `answers:` draft-position remapping across conflict retries and open-question validation on submit · fixes `answers: 1..N` append bug · `tests/govkit/record.test.mjs` and `tests/govkit/research-standalone.test.mjs` · Task 5
-- `Research relied on` refusal of any `question` entry and verification of fresh review packet contents · prevents silent report omission in `hand.mjs` · `tests/govkit/plan.test.mjs` and `tests/govkit-slow/hand-packets.test.mjs` · Task 6
-- Real non-mocked isolated CLI smoke run of `node govkit/bin/govkit.mjs` asserting changed diagnostic output and exit codes · proves this CLI change itself without mocks · `tests/govkit/cli-smoke.test.mjs` · Task 8
+- Change-scoped `answers:` draft-position remapping and projected `Research relied on` citation protection across conflict retries, plus open-question validation on submit · fixes `answers: 1..N` append bug and competing-entry citation hijacking · `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, and `tests/govkit-slow/action-intent.test.mjs` · Task 5
+- `Research relied on` refusal of any `question` entry and verification that a fresh review packet contains the intended report even after a competing append · prevents silent report omission in `hand.mjs` · `tests/govkit/plan.test.mjs` and `tests/govkit-slow/hand-packets.test.mjs` · Task 6
+- Final real non-mocked isolated CLI smoke verification invoking candidate `node govkit/bin/govkit.mjs` in a temp git repo asserting observable changed diagnostics and exit codes · verifies this CLI change end-to-end without mocks · `tests/govkit/cli-smoke.test.mjs` · Task 8
 
 ### Documentation
 - `govkit/docs/hand-over.md` · maintainers and owners · policy/behaviour · update execution loop retry/escalation description to direct `executor` -> `strong-executor` escalation · Task 7
+- `govkit/docs/action-command.md` · project owners and planners · user guidance · document `review.smoke_paths` in `govkit.yaml` and `## Smoke` declaration/proof binding format before delivery · Task 7
 
 ### 1. Direct executor-to-strong-executor retry escalation
 Realizes: verification-hardening-and-research-citations
@@ -197,37 +204,44 @@ Actions: none
 - 1.4 `tests/govkit-slow/loop-hand.test.mjs`: update loop hand integration pins for direct escalation.
 Proof: `node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: crosses loop policy, core text, and fast/slow test pins
 
-### 2. Pre-review worker ceiling (reusing hand-core boundary) and heuristic coupling warning
+### 2. Pre-review worker ceiling (shared via models-core) and `planWarnings` coupling check
 Realizes: verification-hardening-and-research-citations
-Write: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/plan.test.mjs`
-Read: `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/hand.mjs`
+Write: `govkit/bin/lib/models-core.mjs`, `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`
+Read: `govkit/bin/lib/hand.mjs`
 Verify: command
 Actions: none
-- 2.1 `govkit/bin/lib/hand-core.mjs`: export shared ceiling/exception-scope check (`:537-583`) so pre-review and launch share one validation owner (verifying exact task, exception hash, and resolved tuple on committed authorization, and matching scoped exception shape on preview/`forAsk`).
-- 2.2 `govkit/bin/lib/action.mjs`: pass resolved worker ceiling, `forAsk` preview flag, and recorded approval/exception-hash context into `checkPlan` at `:1433,1929` callers only.
-- 2.3 `govkit/bin/lib/record-cmd.mjs`: pass the same resolved worker ceiling and approval context into `checkPlan` at `:561` caller only.
-- 2.4 `govkit/bin/lib/plan.mjs`: in `checkPlan` task loop (`:1139-1180`) only, refuse unscoped out-of-ceiling handed tasks, allow proposed scoped exceptions on `forAsk`, require committed hash/tuple match after approval, allow `Where: here` judgment tasks, and emit a non-blocking heuristic warning when an `executor` task lists 4+ `Write:` files across 2+ directories.
-- 2.5 `tests/govkit/plan.test.mjs`: prove first-approval `forAsk` allows a proposed scoped exception, unscoped out-of-ceiling fails pre-review, stale/changed scope or unapproved dispatch fails authorization, `Where: here` passes, and a 4+ file / 2+ dir `executor` task emits the coupling warning.
-Proof: `node --test tests/govkit/plan.test.mjs` passes with 0 failures.
+- 2.1 `govkit/bin/lib/models-core.mjs`: add pure resolved-ceiling and exception-matching helper shared by `plan.mjs` and `hand-core.mjs` (avoiding any reverse `plan` -> `hand-core` import cycle).
+- 2.2 `govkit/bin/lib/hand-core.mjs`: in `:523-583`, accept the plan's actual `## Execution exceptions` syntax alongside generated approval lines and reuse the shared helper for exact task, exception-hash, and resolved-tuple authorization.
+- 2.3 `govkit/bin/lib/plan.mjs`: extend `checkPlan` (`:1036` signature and task loop `:1139-1180`) to refuse unscoped out-of-ceiling handed tasks while allowing proposed scoped exceptions during preview (`forAsk`, `reviewFirst`, `record submit`) and requiring committed hash/tuple authorization after approval; emit the non-blocking heuristic coupling warning (4+ `Write:` files across 2+ directories on `executor`) via `planWarnings` (`:1022`) on valid plans.
+- 2.4 `govkit/bin/lib/action.mjs`: pass resolved ceiling, preview/approval context, and exception-hash inputs into `checkPlan` (`:1433,1929`) and `planWarnings` (`:1951`).
+- 2.5 `govkit/bin/lib/record-cmd.mjs`: pass the same resolved ceiling and preview context into `checkPlan` (`:561`) and `planWarnings` (`:580`).
+- 2.6 `tests/govkit/plan.test.mjs`: add red-first tests proving record submit, `reviewFirst`, first ask (`forAsk`), changed scope, and `planWarnings` coupling warning on a valid plan (separately from refusal).
+- 2.7 `tests/govkit/execution-exceptions.test.mjs`: prove committed launch authorization and stale/unapproved rejection using the plan's actual exception syntax.
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/execution-exceptions.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: shares hand-core exception/ceiling boundary across action, record-cmd, and plan
+Profile: strong-executor: coordinates shared ceiling/exception contract across models-core, hand-core, plan, action, and record-cmd without import cycles
 
-### 3. Project-agnostic `## Smoke` verification gate in delivery review
+### 3. Trusted `review.smoke_paths` and Gate 6 / `advance` / `deliver` `## Smoke` enforcement
 Realizes: verification-hardening-and-research-citations
-Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`
+Write: `govkit/bin/lib/config.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/gates-core.mjs`, `govkit/bin/lib/advance.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/deliver.mjs`, `new: tests/govkit/config.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`
 Read: `govkit/bin/lib/action.mjs`, `capabilities/review.md`
 Verify: command
 Actions: none
-- 3.1 `govkit/bin/lib/plan.mjs`: in the section parser only, parse `## Smoke` declaration (bound smoke command/task proof or `not applicable: <reason>`).
-- 3.2 `govkit/bin/lib/deliver-core.mjs`: in `freshDecision` and readiness checks, detect applicable CLI/workflow paths via `review.smoke_paths` (default `bin/`, `cli/`, `govkit/bin/`, `govkit/cards/`, `govkit/rules/`); refuse delivery pass on applicable changes when `## Smoke` is missing, unjustified (`not applicable` on an applicable path), stale, failed, or bound to an unrelated/mocked-only proof; require review of the real changed path even when Gate 6 would otherwise return `mode: 'none'`.
-- 3.3 `govkit/bin/lib/deliver.mjs`: in `:815-846` readiness/review facts only, pass changed paths, `review.smoke_paths`, `## Smoke` declaration, and observed/reused proof state into `deliver-core.mjs`.
-- 3.4 `tests/govkit-slow/deliver.test.mjs`: prove undeclared CLI change refused, non-CLI change not blocked, unjustified exemption/stale/failed/mocked-only bypasses refused, and passing current (or valid reused) smoke evidence accepted.
-- 3.5 `tests/govkit-slow/delivery-gates.test.mjs`: prove no-review (`mode: 'none'`) and reused-check routes cannot bypass smoke verification on applicable CLI/workflow paths.
-Proof: `node --test tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` passes with 0 failures.
+- 3.1 `govkit/bin/lib/config.mjs`: in `:120-126`, accept and validate `review.smoke_paths` (defaults `bin/`, `cli/`, `govkit/bin/`, `govkit/cards/`, `govkit/rules/`), rejecting malformed settings and weaker branch overrides.
+- 3.2 `govkit/bin/lib/plan.mjs`: in the section parser only, parse `## Smoke` declaration (bound smoke proof or `not applicable: <reason>`).
+- 3.3 `govkit/bin/lib/gates-core.mjs`: enforce `## Smoke` applicability, presence, binding, and freshness in the Gate 6 verification decision shared with `advance.mjs`, requiring semantic review of the real changed path on applicable CLI/workflow edits even when Gate 6 would otherwise choose `reviewerMode: 'none'`, and invalidating reused review evidence when smoke binding changes.
+- 3.4 `govkit/bin/lib/advance.mjs`: in `:113-127,240,369-381`, pass trusted `review.smoke_paths`, changed paths, `## Smoke` declaration, and current smoke proof binding into Gate 6 before completion.
+- 3.5 `govkit/bin/lib/deliver-core.mjs`: align `freshDecision` and delivery readiness checks with the shared Gate 6 smoke contract.
+- 3.6 `govkit/bin/lib/deliver.mjs`: in `:815-846`, pass changed paths, trusted `review.smoke_paths`, `## Smoke` declaration, and observed/reused proof state into `deliver-core.mjs`.
+- 3.7 `new: tests/govkit/config.test.mjs`: prove custom `review.smoke_paths`, defaults, malformed settings, and refusal of weaker branch settings.
+- 3.8 `tests/govkit/gates-core.test.mjs`: prove Gate 6 smoke enforcement, `reviewerMode: 'none'` override on applicable CLI edits, and reused-review invalidation on changed smoke binding.
+- 3.9 `tests/govkit/advance.test.mjs`: exercise a small in-context CLI edit through `advance` with a passing check and no review (refused without valid smoke + review), plus non-CLI allowed.
+- 3.10 `tests/govkit-slow/deliver.test.mjs`: prove undeclared CLI change refused, unjustified exemption/stale/failed/mocked-only refused, and passing current smoke evidence accepted.
+- 3.11 `tests/govkit-slow/delivery-gates.test.mjs`: prove reused-check and no-review routes cannot bypass smoke verification on applicable CLI/workflow paths.
+Proof: `node --test tests/govkit/config.test.mjs tests/govkit/gates-core.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: enforces smoke contract across plan parser, deliver-core, deliver, and slow gate tests
+Profile: strong-executor: enforces shared smoke contract across config, gates-core, advance, deliver-core, and deliver
 
 ### 4. Runnable structural CLI flag registry guard with negative witness
 Realizes: verification-hardening-and-research-citations
@@ -239,20 +253,21 @@ Actions: none
 Proof: `node --test tests/govkit/cli-flags.test.mjs` passes with 0 failures (including negative witness).
 Where: a worker
 
-### 5. Change-scoped research `answers:` append remapping and submit validation
+### 5. Change-scoped research `answers:` & projected citation remapping on append/retry
 Realizes: verification-hardening-and-research-citations
-Write: `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`
+Write: `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`
 Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/research-core.mjs`, `govkit/bin/lib/research-store.mjs`
 Verify: command
 Actions: none
-- 5.1 `govkit/bin/lib/records-core.mjs`: in `:237-294` validation and append helpers only, add pure helpers to (a) validate `answers:` against open `question` entry IDs (distinguishing draft positions from explicit persistent IDs and rejecting collisions/non-questions/already-answered IDs) and (b) remap draft-position `answers:` to newly allocated persistent question IDs during append.
-- 5.2 `govkit/bin/lib/record-cmd.mjs`: in `:272-273,376` submit seam only, invoke `answers:` validation on research report submit while preserving standalone remapping.
-- 5.3 `govkit/bin/lib/action.mjs`: in `:1587-1604` change-scoped append/retry loop only, remap draft-position `answers:` to persistent question IDs on each append attempt, revalidating against the latest `records:research.md` on conflict retry.
-- 5.4 `tests/govkit/record.test.mjs`: prove invalid/non-question/already-answered `answers:` fail submit and change-scoped append remaps `answers: 1..N` to persistent question IDs even after a concurrent append.
+- 5.1 `govkit/bin/lib/records-core.mjs`: in `:237-294`, add pure helpers to (a) validate `answers:` against open `question` entry IDs (distinguishing draft positions from explicit persistent IDs and rejecting collisions/non-questions/already-answered IDs) and (b) remap draft-position `answers:` and projected plan citation numbers to newly allocated persistent IDs during append.
+- 5.2 `govkit/bin/lib/record-cmd.mjs`: in `:272-273,376`, invoke `answers:` validation on research report submit while preserving standalone remapping.
+- 5.3 `govkit/bin/lib/action.mjs`: in `:1587-1604` change-scoped append/retry loop, remap draft-position `answers:` and protect projected `Research relied on` citations against stale projections on each retry against the latest `records:research.md`.
+- 5.4 `tests/govkit/record.test.mjs`: prove invalid/non-question/already-answered `answers:` fail submit and change-scoped append remaps `answers: 1..N` and projected citations even when a competing report/note takes the projected number.
 - 5.5 `tests/govkit/research-standalone.test.mjs`: verify standalone research remapping stays green with `answers:` validation enabled.
-Proof: `node --test tests/govkit/record.test.mjs tests/govkit/research-standalone.test.mjs` passes with 0 failures.
+- 5.6 `tests/govkit-slow/action-intent.test.mjs`: pin the shared change-scoped append route (`:204-232,300-314`) verifying persisted `answers:` links after a concurrent append.
+Proof: `node --test tests/govkit/record.test.mjs tests/govkit/research-standalone.test.mjs tests/govkit-slow/action-intent.test.mjs` passes with 0 failures.
 Where: a worker
-Profile: strong-executor: fixes change-scoped append remapping across action, records-core, and record-cmd
+Profile: strong-executor: fixes change-scoped append remapping and projected-citation protection across action, records-core, and record-cmd
 
 ### 6. `Research relied on` explicit report/note citation guard and review packet proof
 Realizes: verification-hardening-and-research-citations
@@ -262,32 +277,33 @@ Verify: command
 Actions: none
 - 6.1 `govkit/bin/lib/action.mjs`: in `:1916-1929` `researchCount` seam only, pass research entry metadata (`entry`, `kind`, `answered`) instead of only an integer count into `checkPlan`.
 - 6.2 `govkit/bin/lib/plan.mjs`: in `checkPlan` citation seam (`:1124-1128`) only, reject citing any `question` entry (answered or unanswered) in `Research relied on`, requiring explicit `report` or `note` citations.
-- 6.3 `tests/govkit/plan.test.mjs`: prove citing either an unanswered or answered `question` fails plan check while citing a `report` or `note` passes.
-- 6.4 `tests/govkit-slow/hand-packets.test.mjs`: prove a fresh review packet built by `hand.mjs` includes the cited report's content.
+- 6.3 `tests/govkit/plan.test.mjs`: add red-first tests proving citing either an unanswered or answered `question` fails plan check while citing a `report` or `note` passes.
+- 6.4 `tests/govkit-slow/hand-packets.test.mjs`: prove a fresh review packet built by `hand.mjs` includes the intended cited report's content even after a competing append.
 Proof: `node --test tests/govkit/plan.test.mjs tests/govkit-slow/hand-packets.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: updates action-to-plan citation metadata contract and verifies fresh review packet contents
 
-### 7. Final kit-text/doc wording and isolated non-mocked CLI smoke proof
+### 7. Final kit-text and user documentation wording
 Realizes: verification-hardening-and-research-citations
-Write: `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/text-limits.txt`
+Write: `govkit/rules/ratings.md`, `govkit/cards/delivery-review.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`
 Read: `govkit/docs/placement.md`
 Verify: command
 Actions: none
-- 7.1 `govkit/rules/ratings.md`: apply the exact cuts and 3 Reach/Openness delegation sentences in `## Kit text proof` (≤ 2537 bytes).
+- 7.1 `govkit/rules/ratings.md`: apply the exact cuts and 3 Reach/Openness delegation sentences in `## Kit text proof` (≤ 2537 bytes), preserving the distinction between cross-seam coupling/openness and uniform single-seam edits.
 - 7.2 `govkit/cards/delivery-review.md`: apply the exact cut in step 4 and semantic smoke-judgment sentence in step 7 per `## Kit text proof` (≤ 2735 bytes).
 - 7.3 `govkit/docs/hand-over.md`: update retry/escalation prose to match direct `executor` -> `strong-executor` escalation.
-- 7.4 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` if bytes decreased; raise no limit.
+- 7.4 `govkit/docs/action-command.md`: document `review.smoke_paths` in `govkit.yaml` and `## Smoke` declaration/proof binding format for project owners and planners.
+- 7.5 `govkit/text-limits.txt`: run `node govkit/bin/text-limits.mjs --lower` if bytes decreased; raise no limit.
 Proof: `node govkit/bin/text-limits.mjs` passes with 0 errors.
 Where: a worker
 Profile: medium.planner: final wording for kit rule, card, and documentation (scoped in Execution exceptions)
 
-### 8. Real non-mocked isolated CLI smoke proof for this change
+### 8. Final real non-mocked isolated CLI smoke verification
 Realizes: verification-hardening-and-research-citations
 Write: `new: tests/govkit/cli-smoke.test.mjs`
 Read: `govkit/bin/govkit.mjs`
 Verify: command
 Actions: none
-- 8.1 `new: tests/govkit/cli-smoke.test.mjs`: invoke candidate `node govkit/bin/govkit.mjs` in an isolated temp git repo (no mocks), asserting observable changed exit codes and diagnostics for (a) refusing a `question` citation in `Research relied on` and (b) pre-review worker ceiling refusal and 4-file/2-dir `executor` coupling warning, cleaning up the temp dir in `finally`.
+- 8.1 `new: tests/govkit/cli-smoke.test.mjs`: invoke candidate `node govkit/bin/govkit.mjs` in an isolated temp git repo (no mocks), verifying end-to-end changed exit codes and diagnostic output for (a) refusing a `question` citation in `Research relied on` and (b) pre-review worker ceiling refusal and 4-file/2-dir `executor` coupling warning, cleaning up the temp dir in `finally`.
 Proof: `node --test tests/govkit/cli-smoke.test.mjs` passes with 0 failures.
 Where: a worker
