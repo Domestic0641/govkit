@@ -279,6 +279,7 @@ Actions: none
 - 6.2 `govkit/bin/lib/plan.mjs`: in `checkPlan` citation seam (`:1124-1128`) only, reject citing any `question` entry (answered or unanswered) in `Research relied on`, requiring explicit `report` or `note` citations.
 - 6.3 `tests/govkit/plan.test.mjs`: add red-first tests proving citing either an unanswered or answered `question` fails plan check while citing a `report` or `note` passes.
 - 6.4 `tests/govkit-slow/hand-packets.test.mjs`: prove a fresh review packet built by `hand.mjs` includes the intended cited report's content even after a competing append.
+- 6.5 `tests/govkit-slow/hand-packets.test.mjs`: update the `UNIFIED_PLAN()` fixture to include an `## Execution exceptions` entry for its Task 2 `high.reviewer` profile so the two `uniform task pin` tests comply with the Task 2 worker-ceiling check.
 Proof: `node --test tests/govkit/plan.test.mjs tests/govkit-slow/hand-packets.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: updates action-to-plan citation metadata contract and verifies fresh review packet contents
