@@ -50,3 +50,30 @@ summary: level: risk middle, reach middle (plan claude-workers-bypass-mode)
 ## Rounds answered
 - risk middle, reach middle · raised: risk: Removes interactive tool-approval prompts for unattended claude workers; actions taken before owner intervention cannot be undone by reverting the launcher, though workers remain scoped to repo/worktree tasks rather than live production systems; reach: Touches cooperating session-launch modules and callers (launch-core.mjs, launch.mjs, hand.mjs, hand-standalone.mjs) plus fast and slow launch tests
 - ratings: sha256:ca5294616bb7c290a1ce5997ef45998ef7cfc3d03990253cce4045de8d994d62
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: claude-workers-bypass-mode
+action: plan-review
+route: findings
+date: 2026-12-19
+session: dc518bd3-bfe2-4704-89fe-6aa1e8d09eec
+authority: none needed
+base: ef8d6a35d
+summary: Correct the risk assessment and caller proof before approval.
+reviewer: independent · openai-codex/gpt-6.2-astra
+level: review
+meaning-unchanged: yes
+
+## Checked
+Reviewed ef8d6a35d against the complete packet, sessions purpose and item, ratings rule, launch adapter, hand-over callers and fast launch tests. No tests run for this plan review.
+
+## Judgment
+Needs correction. Worker-only scope serves the item. One policy owner and two transport checks fit; low openness and middle reach are justified. Both executor tasks have three steps and three write files, with no apparent context-budget issue. Parts affected covers the edits; slow tests are verification only. The item records the behaviour; no separate usage guide is needed.
+
+## Findings
+- [open] Rate risk high unless enforced isolation is evidenced. · evidence: Write lists and always-ask rules instruct workers but do not restrict shell permissions. Removing tool approval can allow irreversible changes beyond the checkout, which the ratings rule explicitly treats as high risk when other projects could be affected. · touches: meaning
+- [open] Prove caller classification at the actual hand-over entry points. · evidence: After the adapter task, a direct startWorker test supplying worker: true already passes before either caller changes; it cannot go red as required or detect a missing opt-in. Capture launch output from ordinary and standalone worker hand-overs and check actual planner launches remain excluded. Keep transport-only assertions in the adapter task. · touches: tasks
