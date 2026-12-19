@@ -278,7 +278,7 @@ route: delivered
 date: 2026-12-19
 session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
 authority: none needed
-base: ddb3dd3ce
+base: e93a26d54
 summary: Wired provider matrix into host/project config, resolution, display, and safe host switch.
 task: 2
 outcome: done
@@ -313,7 +313,7 @@ route: delivered
 date: 2026-12-19
 session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
 authority: none needed
-base: ddb3dd3ce
+base: e93a26d54
 summary: Added govkit models provider CLI subcommand and CLI subprocess tests.
 task: 3
 outcome: done
@@ -348,7 +348,7 @@ route: delivered
 date: 2026-12-19
 session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
 authority: none needed
-base: ddb3dd3ce
+base: e93a26d54
 summary: Documented provider model matrix and govkit models provider CLI in hand-over.md and action-command.md.
 task: 4
 outcome: done
