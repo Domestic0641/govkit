@@ -102,7 +102,7 @@ export function shellQuote(word) { return `'${String(word).replace(/'/g, `'\\''`
 export const shellInvocation = words => Array.from(words ?? [], shellQuote).join(' ');
 
 export function paseoModeFor(provider, {worker = false} = {}) {
-  return worker && provider === 'claude' ? 'bypassPermissions' : null;
+  return worker && provider === 'claude' ? 'auto' : null;
 }
 
 // The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.

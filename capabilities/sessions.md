@@ -311,19 +311,19 @@ Stopping a loop or worker prevents new starts and confirms whether active worker
 
 (plan `execution-safety`)
 
-### Requirement: Claude workers on Paseo start in bypass mode (R15)
-When govkit starts a worker on Paseo with the `claude` provider, it starts the session in `bypassPermissions` mode so the worker runs unattended.
+### Requirement: Claude workers on Paseo start in auto mode (R15)
+When govkit starts a worker on Paseo with the `claude` provider, it starts the session in `auto` mode so the worker runs unattended.
 
 #### Scenario: Claude worker started with finish notice
 - WHEN govkit starts a `claude` worker on Paseo through the local service (`create_agent`)
-- THEN the request sets `settings.modeId` to `bypassPermissions`.
+- THEN the request sets `settings.modeId` to `auto`.
 
 #### Scenario: Claude worker started via Paseo CLI fallback
 - WHEN govkit starts a `claude` worker through `paseo run`
-- THEN the command includes `--mode bypassPermissions`.
+- THEN the command includes `--mode auto`.
 
 #### Scenario: Non-Claude worker is unchanged
 - WHEN govkit starts a worker on Paseo with a provider other than `claude` (such as `pi` or `codex`)
-- THEN neither `settings.modeId` nor `--mode` is set to `bypassPermissions`.
+- THEN neither `settings.modeId` nor `--mode` is set to `auto`.
 
 (plan `claude-workers-bypass-mode`)

@@ -186,7 +186,7 @@ test('Claude change research hand opts its worker into bypass mode', t => inRepo
   hand({repo, kitRoot, env: {XDG_CONFIG_HOME: fake.dir}, launcher: fake.l}, {name: 'p1', unit: 'research'});
   const run = fake.calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--provider') + 1], 'claude');
-  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'bypassPermissions']);
+  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'auto']);
 }));
 
 test('Claude standalone research hand opts its worker into bypass mode', t => inRepo(repo => {
@@ -197,7 +197,7 @@ test('Claude standalone research hand opts its worker into bypass mode', t => in
   handStandaloneResearch({repo, kitRoot, env: {XDG_CONFIG_HOME: fake.dir}, launcher: fake.l}, {questionRaw: 'Question'});
   const run = fake.calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--provider') + 1], 'claude');
-  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'bypassPermissions']);
+  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'auto']);
 }));
 
 test('Claude planner starts and planning handovers omit bypass mode', t => inRepo(repo => {

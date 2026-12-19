@@ -117,7 +117,7 @@ test('the request to the service is pinned: path, caller, headers and the fields
 });
 
 const MODE_CASES = [
-  {provider: 'claude', worker: true, mode: 'bypassPermissions'},
+  {provider: 'claude', worker: true, mode: 'auto'},
   {provider: 'claude', worker: false, mode: null},
   {provider: 'codex', worker: true, mode: null},
   {provider: 'claude-bridge', worker: true, mode: null},
