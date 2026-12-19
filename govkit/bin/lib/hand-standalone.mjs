@@ -97,7 +97,7 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   try {
     writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {
-      child: !!me, notify: tell, workspace: null, cwd: top, primaryResearch: true, title,
+      worker: true, child: !!me, notify: tell, workspace: null, cwd: top, primaryResearch: true, title,
       provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': 'standalone', 'govkit-unit': 'research', 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing in the change worktree. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`,

@@ -12,7 +12,8 @@ import {begin, question} from './hand-shared.mjs';
 import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
 import {sessionNow} from '../../govkit/bin/lib/session.mjs';
 import {exceedsWorkerCeiling} from '../../govkit/bin/lib/models-core.mjs';
-import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {hand, startPlanner} from '../../govkit/bin/lib/hand.mjs';
+import {handStandaloneResearch} from '../../govkit/bin/lib/hand-standalone.mjs';
 import {changeFile, planLedger} from '../../govkit/bin/lib/paths.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {execFileSync} from 'node:child_process';
@@ -174,6 +175,46 @@ test('research ceiling permits a single-hand owner exception', t => inRepo(repo 
   const record = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', result.id, 'hand.json'), 'utf8'));
   assert.equal(record.model, 'other/distinct');
   assert.equal(fake.calls().filter(c => c[0] === 'run').length, 1);
+}));
+
+test('Claude change research hand opts its worker into bypass mode', t => inRepo(repo => {
+  const dir = begin(repo), fake = fakePaseo({'workspace ls': {out: [{id: 'primary', name: 'govkit · primary', cwd: repo}]}, run: {out: {id: 'a1', cwd: repo}}});
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  mkdirSync(join(fake.dir, 'govkit'));
+  writeFileSync(join(fake.dir, 'govkit', 'model-roles.yaml'), 'workers:\n  researcher:\n    provider: claude\n');
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));
+  hand({repo, kitRoot, env: {XDG_CONFIG_HOME: fake.dir}, launcher: fake.l}, {name: 'p1', unit: 'research'});
+  const run = fake.calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--provider') + 1], 'claude');
+  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'bypassPermissions']);
+}));
+
+test('Claude standalone research hand opts its worker into bypass mode', t => inRepo(repo => {
+  const fake = fakePaseo({'workspace ls': {out: [{id: 'primary', name: 'govkit · primary', cwd: repo}]}, run: {out: {id: 'a1', cwd: repo}}});
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  mkdirSync(join(fake.dir, 'govkit'));
+  writeFileSync(join(fake.dir, 'govkit', 'model-roles.yaml'), 'workers:\n  researcher:\n    provider: claude\n');
+  handStandaloneResearch({repo, kitRoot, env: {XDG_CONFIG_HOME: fake.dir}, launcher: fake.l}, {questionRaw: 'Question'});
+  const run = fake.calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--provider') + 1], 'claude');
+  assert.deepEqual(run.slice(run.indexOf('--mode'), run.indexOf('--mode') + 2), ['--mode', 'bypassPermissions']);
+}));
+
+test('Claude planner starts and planning handovers omit bypass mode', t => inRepo(repo => {
+  begin(repo);
+  const fake = fakePaseo({run: {out: {id: 'a1', cwd: repo}}});
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  const ctx = {repo, kitRoot, env: {}, launcher: fake.l};
+  const result = startPlanner(ctx, {t: {name: 'p1', label: 'plan p1'}, wt: repo, provider: 'claude'});
+  assert.equal(result.ok, true, result.why);
+  const brief = join(fake.dir, 'brief'); writeFileSync(brief, 'Continue planning');
+  hand(ctx, {name: 'p1', unit: 'planning', brief, provider: 'claude'});
+  const runs = fake.calls().filter(c => c[0] === 'run');
+  assert.equal(runs.length, 2);
+  for (const run of runs) {
+    assert.equal(run[run.indexOf('--provider') + 1], 'claude');
+    assert.ok(!run.includes('--mode'));
+  }
 }));
 
 test('launcherFor picks the form from the environment', () => {

@@ -10,7 +10,7 @@ import {resolveModels} from './models.mjs';
 import {sessionNow, paseoFor, onPath, run, runJson, LIMIT_MS} from './session.mjs';
 export {paseoFor} from './session.mjs';
 import {readsChanged} from './git-store.mjs';
-import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, NO_NOTICE, CANNOT, operationsOf, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, shellQuote, shellInvocation, createAgentRequest, NOT_SENT, notSent, pidOfRef, refParts} from './launch-core.mjs';
+import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, NO_NOTICE, CANNOT, operationsOf, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, shellQuote, shellInvocation, createAgentRequest, paseoModeFor, NOT_SENT, notSent, pidOfRef, refParts} from './launch-core.mjs';
 export {OPERATIONS, operationsOf, shellQuote, shellInvocation, cronAt, cronOfHour, createAgentRequest, pidOfRef} from './launch-core.mjs';
 
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
@@ -145,7 +145,7 @@ export function hasModel(l, {provider, model}) {
 // local service, as a child of that session and not detached, because a detached worker gives no notice; the answer says `notice: true`. When the
 // service refuses or cannot be reached, the plain start is used and the answer says `notice: false` and why. Without `notify` nothing changes:
 // a worker started from inside a session (`child`) is detached as before.
-export function startWorker(l, {workspace, cwd, primaryResearch = false, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, notify = null, env = process.env}) {
+export function startWorker(l, {workspace, cwd, primaryResearch = false, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, notify = null, worker = false, env = process.env}) {
   if (l.kind === 'paseo') {
     // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
     const uncertain = why => Object.assign(new Error(why), {uncertain: true});
@@ -176,7 +176,7 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
     };
     let noticeWhy = null;
     if (notify) {
-      const made = createWithNotice(l, {env, caller: notify, workspace, title, provider, model, thinking, labels, prompt});
+      const made = createWithNotice(l, {env, caller: notify, workspace, title, provider, model, thinking, labels, prompt, worker});
       if (made.uncertain) throw uncertain(made.why);
       if (made.ref) { checkWhere(made.ref, made.cwd); return {ref: made.ref, kind: 'paseo', notice: true, ...(primaryResearch ? {workspace} : {})}; }
       noticeWhy = made.why;
@@ -186,6 +186,8 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
     // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or none, which is the caller's own.
     if (workspace) args.push('--workspace', workspace);
     args.push('--cwd', cwd, '--title', title, '--provider', provider, '--model', model, '--thinking', thinking);
+    const mode = paseoModeFor(provider, {worker});
+    if (mode) args.push('--mode', mode);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
     const r = runJson(l, args, sessionEnv(env));
@@ -560,10 +562,10 @@ fetch(url, {method: 'POST', headers: {'content-type': 'application/json', accept
   .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null, cause: String(e?.cause?.message ?? '')})));`;
 // {ref, cwd} when the session was made with the notice; {why} when nothing was made (the caller falls back to the plain start); {uncertain: true, why}
 // when a session may have been made, so nothing is started twice.
-function createWithNotice(l, {env, caller, workspace, title, provider, model, thinking, labels, prompt}) {
+function createWithNotice(l, {env, caller, workspace, title, provider, model, thinking, labels, prompt, worker}) {
   const at = serviceAddress(env);
   if (!at.ok) return {why: at.why};
-  const body = JSON.stringify(createAgentRequest({workspace, title, provider, model, thinking, labels, prompt}));
+  const body = JSON.stringify(createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, worker}));
   const r = (l.callService ?? spawnSync)(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'], env: sessionEnv(env)});
   readsChanged();
   if (r.error) return r.error.code === 'ETIMEDOUT' ? {uncertain: true, why: 'the service did not answer in time'} : {why: `the service call could not be made (${firstLine(r.error.message)})`};

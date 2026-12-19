@@ -532,7 +532,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     if (!primaryResearch && stage !== 'intent') ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
     // The launch intent: complete, and written before the prompt can start a worker.
     writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
-    started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
+    started0 = startWorker(l, {worker: true, child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing in the change worktree. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
     ref = started0.ref;
