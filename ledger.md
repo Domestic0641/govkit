@@ -11199,3 +11199,85 @@ Planner: when you say yes, it starts on the high tier's high.planner (antigravit
 - The wanted item is recorded: item 1, Shift mechanical growth guards to warn earlier instead of blocking late (upstream-limit-warnings).
 
 How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+
+---
+
+entry: 102
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-19
+session: b34acb2a-e230-44c3-86ba-73e6cc8d1c83
+authority: Yes
+base: 86de2d9ef
+summary: Intent approved for claude-workers-bypass-mode (start Claude Paseo workers in bypassPermissions mode)
+concerns: claude-workers-bypass-mode (sessions)
+checked: 2026-12-19T03:54:19.774Z
+recorded: 2026-12-19T03:56:43.081Z
+
+
+## Approved
+- item claude-workers-bypass-mode
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Small localized change to Paseo launch arguments for the claude provider only; easily reversible and covered by unit and contract tests
+- Openness: low: Paseo create_agent settings.modeId and paseo run --mode interfaces and bypassPermissions mode ID are already verified from Paseo
+- Reach: low: Affects only launch-core.mjs, launch.mjs, and their tests
+
+### Item 1 of 1: Claude workers start in bypass mode
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Why**
+
+Today, workers launched on Paseo with the `claude` provider start without a mode setting, so they default to prompting for permission and stall on unattended tasks. Automated contract and unit tests cover both Paseo launch paths (local service and CLI fallback) and non-`claude` providers.
+
+**What changes**
+
+- Workers launched on Paseo with the `claude` provider start in bypass mode (`bypassPermissions`) so they run unattended without blocking on permission prompts.
+- Both Paseo launch paths (the local service request with finish notification and the `paseo run` CLI fallback) set bypass mode for `claude` workers.
+- Workers launched with other providers (such as `pi`, `codex`, or `claude-bridge`) do not receive the `claude` bypass mode setting.
+
+**You will see**
+
+- A `claude` worker started by govkit on Paseo runs in `bypassPermissions` mode without pausing for tool permissions.
+- Existing launch contract and unit tests verify the `modeId` / `--mode` argument for `claude` and its absence for other providers.
+
+**Not included**
+
+- Changing permission modes for providers other than `claude`.
+- Making the `claude` permission mode configurable per plan or role.
+
+**Added requirement, in sessions**
+
+#### Requirement: Claude workers on Paseo start in bypass mode
+When govkit starts a worker on Paseo with the `claude` provider, it starts the session in `bypassPermissions` mode so the worker runs unattended.
+
+##### Scenario: Claude worker started with finish notice
+- WHEN govkit starts a `claude` worker on Paseo through the local service (`create_agent`)
+- THEN the request sets `settings.modeId` to `bypassPermissions`.
+
+##### Scenario: Claude worker started via Paseo CLI fallback
+- WHEN govkit starts a `claude` worker through `paseo run`
+- THEN the command includes `--mode bypassPermissions`.
+
+##### Scenario: Non-Claude worker is unchanged
+- WHEN govkit starts a worker on Paseo with a provider other than `claude` (such as `pi` or `codex`)
+- THEN neither `settings.modeId` nor `--mode` is set to `bypassPermissions`.
+
+Planner: when you say yes, it starts on the low tier's low.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the tier follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Claude workers start in bypass mode (claude-workers-bypass-mode).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
