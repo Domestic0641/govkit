@@ -34,7 +34,7 @@ function seedTrustedGates(repo, transform = x => x) {
   return file;
 }
 
-function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', reach = 'low', simple = false, files = ['src/a.js'], modelsLine = 'planner=middle.planner, worker=executor', where = 'a worker', proof = null, smoke = null, write = null, written = false} = {}) {
+function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', reach = 'low', simple = false, files = ['src/a.js'], modelsLine = 'planner=middle.planner, worker=executor', where = 'a worker', proof = null, written = false} = {}) {
   seed(repo);
   seedTrustedGates(repo);
   approveIntent(repo, {name: 'p0'});
@@ -69,8 +69,6 @@ function setupOpenPlan(repo, {name = 'p1', risk = 'middle', openness = 'low', re
   if (proof) {
     plan = plan.replace(/^Proof:.*$/m, proof);
   }
-  if (write) plan = plan.replace(/^Write:.*$/m, `Write: ${write}`).replace(/^- 1\.1 .*$/m, `- 1.1 ${write}: the file is made`).replace(/^- 1\.2 .*\n/m, '');
-  if (smoke) plan = plan.replace('## Simpler alternatives considered', `## Smoke\n\n${smoke}\n\n## Simpler alternatives considered`);
   writeFileSync(planPath, plan);
   const d = draftsIn(wt, name);
   fill(join(d, 'plan-ledger.approval.md'));
@@ -480,44 +478,3 @@ test('advance: 2-task in-context plans preserve where for Gate 6 none eligibilit
   assert.equal(midFresh.mode, 'isolated');
   assert.equal(midFresh.fresh, true);
 }));
-
-test('advance: a small in-context CLI edit with a passing check is refused without a valid smoke declaration and a review; a non-CLI edit is not asked', () => {
-  const cmd = 'test "$(cat bin/tool.mjs)" = "pass"', proof = `Proof: \`${cmd}\` passes when the tool file says pass.`;
-  const cli = {risk: 'low', openness: 'low', reach: 'low', simple: true, files: ['bin/tool.mjs'], write: '`new: bin/tool.mjs`', where: 'here: bin/tool.mjs', proof, written: true};
-  // What Gate 6 says (the dry run), and that the real advance does not complete the change.
-  const refusedReason = wt => {
-    const g = advance(ctx(wt), 'p1', {check: true}).verdict.byGate[6];
-    assert.throws(() => advance(ctx(wt), 'p1'), e => !e.completed);
-    return g.reasons.join(' ') || `mode ${g.reviewerMode}`;
-  };
-  const ready = (opts) => inRepo(repo => {
-    const {wt} = openPlan(repo, {...cli, ...opts});
-    mkdirSync(join(wt, 'bin'), {recursive: true});
-    execute(wt, 'p1', {'bin/tool.mjs': 'pass\n'}, 'no', 'this session');
-    assert.equal(deliverCheckCommand(ctx(wt), {name: 'p1'}).dc.verdicts.tasks[1], 'passed');
-    return refusedReason(wt);
-  });
-  // undeclared
-  assert.match(ready({}), /smoke:undeclared/);
-  // exemption on an applicable path
-  assert.match(ready({smoke: 'not applicable: the edit is small'}), /smoke:unjustified-exemption/);
-  // a proof the task does not hold
-  assert.match(ready({smoke: '`node bin/other.mjs` (Task 1) runs the real tool'}), /smoke:unbound-proof/);
-  // valid and passing, yet the real changed path is still reviewed: Gate 6 asks for the review it would otherwise skip
-  inRepo(repo => {
-    const {wt} = openPlan(repo, {...cli, smoke: `\`${cmd}\` (Task 1) runs the real tool file`});
-    mkdirSync(join(wt, 'bin'), {recursive: true});
-    execute(wt, 'p1', {'bin/tool.mjs': 'pass\n'}, 'no', 'this session');
-    deliverCheckCommand(ctx(wt), {name: 'p1'});
-    assert.equal(refusedReason(wt), 'mode same-context', 'a valid smoke is no reason to fail, but the applicable change is still reviewed, not completed');
-  });
-  // a non-CLI edit with no declaration completes with no review
-  inRepo(repo => {
-    const {wt} = openPlan(repo, {risk: 'low', openness: 'low', reach: 'low', simple: true, files: [], where: 'here: search.txt', proof: 'Proof: `test "$(cat search.txt)" = "pass"` passes when search.txt is pass.', written: true});
-    execute(wt, 'p1', {'search.txt': 'pass\n'}, 'no', 'this session');
-    deliverCheckCommand(ctx(wt), {name: 'p1'});
-    const done = advance(ctx(wt), 'p1');
-    assert.equal(done.completed, true);
-    assert.equal(done.verdict.byGate[6].reviewerMode, 'none');
-  });
-});

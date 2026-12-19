@@ -1260,3 +1260,42 @@ Blocked on `slow-file` guard for `tests/govkit/advance.test.mjs` (43.7 s); retur
 
 ## Findings
 - [corrected] Move the 2 new smoke tests out of `tests/govkit/advance.test.mjs` into `new: tests/govkit/advance-smoke.test.mjs` and revert `tests/govkit/advance.test.mjs` to `main` so `slow-file` does not trigger · evidence: `slow-file` guard on `tests/govkit/advance.test.mjs` (43.7 s) and owner choice 1 · touches: delivery · why: Added Task 10 to move the 2 new smoke tests into new tests/govkit/advance-smoke.test.mjs and revert tests/govkit/advance.test.mjs to main
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 0e67ef596
+summary: Moved smoke coverage to a standalone fast test file and restored the original advance tests to main.
+task: 10
+outcome: done
+worker: tasks-20261219033613 · openai-codex/gpt-6.1-terra
+
+## Done
+- Added tests/govkit/advance-smoke.test.mjs with the existing CLI smoke and non-CLI coverage split into two tests.
+- Restored tests/govkit/advance.test.mjs to main; its diff against main is empty.
+
+## Proof observed
+- Command: node --test tests/govkit/advance-smoke.test.mjs
+- Expected: passes with 0 failures.
+
+Observed: 2 passed, 0 failed; total duration 14.45 seconds.
+
+## Differs from the task
+The additions against main were one combined test, rather than two separate tests; split its CLI and non-CLI behaviors into two tests without dropping cases.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
