@@ -933,7 +933,11 @@ Verify: observation
 Where: a worker
 Profile: high.reviewer: the final wording needs judgment
 `;
-const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+const UNIFIED_PLAN = () => HPLAN().replace(/## Tasks[\s\S]*$/, `## Execution exceptions
+
+- task 2: (pi, claude-bridge/claude-fable-5-2, medium) — the final wording needs judgment
+
+## Tasks
 
 ### Tests
 

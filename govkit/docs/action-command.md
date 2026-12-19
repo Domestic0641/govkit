@@ -760,6 +760,32 @@ notice. What to do by the state the command shows:
   covers what will merge. Neither stands for the other; an owner's word on
   another matter answers neither.
 
+## Smoke proof verification
+
+For project owners and planners. Changes that touch CLI or workflow paths
+require a real, non-mocked end-to-end smoke proof at Gate 6 before delivery
+passes.
+
+- **Configuring applicable paths (`govkit.yaml`).** Project owners may set
+  `review.smoke_paths` in `govkit.yaml` to a non-empty list of repository-relative
+  files or folders (no leading `/`, `..`, backslashes, or wildcards). When
+  omitted, the default paths are `bin/`, `cli/`, `govkit/bin/`,
+  `govkit/cards/`, and `govkit/rules/`. The kit reads `review.smoke_paths`
+  from the trusted default branch; a change branch that weakens or narrows
+  the list is refused at Gate 6.
+- **Declaring `## Smoke` in `# Plan`.** Planners add a `## Smoke` section
+  under `# Plan` naming the real, non-mocked command bound to a task's
+  `Proof:` line and its expected observable output (for example,
+  `` `node --test tests/govkit/cli-smoke.test.mjs` (Task 8): invokes ... ``).
+  Use `not applicable: <reason>` only when no path under `review.smoke_paths`
+  is touched.
+- **Gate 6 enforcement.** When a change touches any path under
+  `review.smoke_paths`, Gate 6 (`deliver-check`, `advance`, and
+  `delivery-review`) refuses delivery if `## Smoke` is missing, marked
+  `not applicable`, stale, failed, or unbound to a passing task proof, and
+  requires a delivery review of the real changed path even when Gate 6 would
+  otherwise skip review.
+
 ## Completion
 
 The route `completion … accepted` applies the requirement changes of the

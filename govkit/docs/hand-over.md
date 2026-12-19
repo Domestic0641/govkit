@@ -589,14 +589,13 @@ A worker dispatched by the loop carries the loop's own identity (`owner:
   mode, approved proof and approved actions), and on a cold retry only bounded
   failure output and the current diff; the full plan, ledger and earlier
   conversation are omitted. Automatic cold retries and escalation are bounded by
-  slot and mode: `executor` on `Verify: command` gets at most one cold
-  retry on `executor` and then at most one escalation to `strong-executor`;
-  `strong-executor` on `Verify: command` gets at most one cold retry on
-  `strong-executor` and no escalation; every difficulty tier slot (`low.planner`
-  through
-  `high.reviewer`), `structural` and `observation` failures, timeouts, and
-  repeated identical failures take zero automatic retries and stop straight to
-  the planner.
+  slot and mode: `executor` on `Verify: command` gets zero cold retries on
+  `executor` and escalates directly to `strong-executor` on first proof
+  failure (at most one escalation); `strong-executor` on `Verify: command`
+  gets at most one cold retry on `strong-executor` and no escalation; every
+  difficulty tier slot (`low.planner` through `high.reviewer`), `structural`
+  and `observation` failures, timeouts, and repeated identical failures take
+  zero automatic retries and stop straight to the planner.
 
 ### Single queued planner wake
 

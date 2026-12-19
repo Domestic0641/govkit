@@ -1,5 +1,5 @@
 start completion whole 3169
-start delivery-review whole 4921
+start delivery-review whole 4909
 start execute whole 3519
 start plan-review whole 5581
 start planning expanded 11105

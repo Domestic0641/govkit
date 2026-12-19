@@ -25,7 +25,7 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks
    - Produces: `plan-ledger` › delivery-review
-4. review `actions-match` · Compare the actions the evidence says were taken (its section "Actions that needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines; one that none of them covers is a finding.
+4. review `actions-match` · Compare actions taken in evidence against planned Actions and owner approvals; any uncovered action is a finding.
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
@@ -37,7 +37,7 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-7. review `criteria-shown` · Check all criteria against evidence, with or without a plan table.
+7. review `criteria-shown` · Check all criteria against evidence, with or without a plan table. When a change affects CLI or workflow behaviour, judge whether the smoke proof genuinely exercises the real changed path without mocks.
    - Of: `read-delivery`
    - Against: `items` › item; `plan` › meaning; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review

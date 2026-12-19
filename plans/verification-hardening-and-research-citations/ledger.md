@@ -663,3 +663,43 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: execute
+route: delivered
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: cd10f4f3d
+summary: Task 6 done: only 6.5 needed an edit; 6.1 to 6.4 were already in the worktree and passed.
+task: 6
+outcome: done
+worker: tasks-20261219023931 · claude-sonnet-5-5
+
+
+## Done
+- 6.1 and 6.2 were already in place, so I changed nothing. `govkit/bin/lib/action.mjs` builds `research` entries with `entry`, `kind` and `answered` and passes them to `checkPlan`. `govkit/bin/lib/plan.mjs` already refuses a cited `question` entry, answered or not.
+- 6.3 was already in place. The `tests/govkit/plan.test.mjs` test "Research relied on cannot cite a question entry…" covers an unanswered question, an answered question, a report and a note. I did not see it fail first, because it was already there.
+- 6.4 was already in place. Test "B" in `tests/govkit-slow/hand-packets.test.mjs` shows that a fresh plan-review packet holds the cited report after a competing append to the research ledger.
+- 6.5 is the only edit I made. In `tests/govkit-slow/hand-packets.test.mjs`, `UNIFIED_PLAN()` now starts with an `## Execution exceptions` section. It has the entry `- task 2: (pi, claude-bridge/claude-fable-5-2, medium) — the final wording needs judgment`. The two `uniform task pin` tests failed on the Task 2 worker-ceiling check before this edit and pass after it.
+
+## Proof observed
+- Command: node --test tests/govkit/plan.test.mjs tests/govkit-slow/hand-packets.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+Yes. 6.1 to 6.4 needed no edits because the worktree already held them, so I have no red-first evidence for 6.3. The 6.5 exception names the model `claude-bridge/claude-fable-5-2` that `high.reviewer` resolves to today. If that slot changes, the fixture needs a matching change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

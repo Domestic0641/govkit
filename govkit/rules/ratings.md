@@ -5,9 +5,6 @@ Summary: Every piece of work that changes the project is rated low, middle or hi
 
 ## The three ratings
 
-Work that adds, changes or removes a requirement is rated by the same questions as
-any other work, asked of what that requirement governs.
-
 **Risk.** Answer three questions. The worst answer is the rating.
 
 - Can the work be undone? Low when reverting it undoes all of it.
@@ -33,7 +30,7 @@ for a part that everything uses. Removing what nothing uses adds no reach.
 
 Rate what starts before Gate 0; make it firm in `# Plan` from Parts affected and approach. A worker or reviewer flags a rating that is too low. Only the owner lowers a rating or overrides a gate. Use `govkit level` to record ratings or overrides.
 
-A fresh reviewer receives the work and its evidence, without the author's summary. The owner can name a fresh or in-context delivery reviewer; record their words.
+The owner can name a fresh or in-context delivery reviewer; record their words.
 
 An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
 
@@ -41,4 +38,4 @@ Keep a task in-context (`Where: here: <boundary>`) only when the exact edit spot
 
 ## Who runs on what
 
-A profile is a model and an effort. See `govkit models`. Default tasks to `executor`; use `strong-executor` only with a stated reason.
+A profile is a model and effort (`govkit models`). Default tasks to `executor` when reach and openness are low (1–3 files in one seam, well-specified transform or test). When a task spans 4+ files, crosses seams, or has open design choices, split it for `executor` or assign `strong-executor` with a reason.
