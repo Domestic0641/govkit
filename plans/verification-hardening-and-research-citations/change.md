@@ -143,6 +143,7 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 - `new: tests/govkit/cli-flags.test.mjs`: runnable structural test guarding every `allowed` and `FOLLOW` flag in `govkit.mjs` against `VALUE`/`SWITCH` with a negative witness · used by: fast test suite
 - `new: tests/govkit/cli-smoke.test.mjs`: real non-mocked isolated CLI smoke verification invoking candidate `govkit/bin/govkit.mjs` in a temp git repo and asserting changed diagnostic output and exit codes · used by: fast test suite and `## Smoke` proof
 - `new: tests/govkit/config.test.mjs`: unit tests for `review.smoke_paths` defaults, custom paths, malformed settings, and refusal of weaker branch settings · used by: fast test suite
+- `new: tests/govkit/advance-smoke.test.mjs`: standalone fast smoke tests for `advance` CLI edit gating (moved out of `tests/govkit/advance.test.mjs` so `advance.test.mjs` stays untouched at `main`) · used by: fast test suite
 - `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: focused unit and integration tests · used by: test suite
 - Evidence read: research reports `#426`, `#427`, `#429` (stopped at budget), `#430` (stopped at budget); research note `#432` (reproducible 20-plan audit + outside-practice check); `capabilities/review.md`; `govkit/rules/ratings.md`; `govkit/cards/delivery-review.md`; `govkit/text-limits.txt`.
 
@@ -324,4 +325,15 @@ Actions: none
 - 9.5 `tests/govkit/plan.test.mjs`: add regression test proving default-executor (`Profile:` omitted) 4+ file / 2+ dir tasks emit the coupling warning.
 - 9.6 `tests/govkit/gates-core.test.mjs`: add regression test proving `"real, non-mocked"` and `"no mocks"` smoke descriptions pass while genuine mocked-only descriptions still fail.
 Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/plan.test.mjs tests/govkit/gates-core.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 10. Move new `advance` smoke tests into standalone fast test file
+Realizes: verification-hardening-and-research-citations
+Write: `new: tests/govkit/advance-smoke.test.mjs`, `tests/govkit/advance.test.mjs`
+Read: `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`
+Verify: command
+Actions: none
+- 10.1 `new: tests/govkit/advance-smoke.test.mjs`: move the 2 new smoke tests added by Task 3 out of `tests/govkit/advance.test.mjs` into this standalone fast test file (must run well under 30 s).
+- 10.2 `tests/govkit/advance.test.mjs`: revert the Task 3 additions back to `main` (`git checkout main -- tests/govkit/advance.test.mjs`) so `tests/govkit/advance.test.mjs` has zero diff against `main`.
+Proof: `node --test tests/govkit/advance-smoke.test.mjs` passes with 0 failures.
 Where: a worker

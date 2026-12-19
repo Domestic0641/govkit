@@ -1259,4 +1259,4 @@ Commit 1558a71ff and owner direction ("1") to move our 2 smoke tests out of `tes
 Blocked on `slow-file` guard for `tests/govkit/advance.test.mjs` (43.7 s); returning to planning to add Task 10 moving our 2 new smoke tests into `new: tests/govkit/advance-smoke.test.mjs` and reverting `tests/govkit/advance.test.mjs` to `main` per owner choice 1.
 
 ## Findings
-- [open] Move the 2 new smoke tests out of `tests/govkit/advance.test.mjs` into `new: tests/govkit/advance-smoke.test.mjs` and revert `tests/govkit/advance.test.mjs` to `main` so `slow-file` does not trigger · evidence: `slow-file` guard on `tests/govkit/advance.test.mjs` (43.7 s) and owner choice 1 · touches: delivery
+- [corrected] Move the 2 new smoke tests out of `tests/govkit/advance.test.mjs` into `new: tests/govkit/advance-smoke.test.mjs` and revert `tests/govkit/advance.test.mjs` to `main` so `slow-file` does not trigger · evidence: `slow-file` guard on `tests/govkit/advance.test.mjs` (43.7 s) and owner choice 1 · touches: delivery · why: Added Task 10 to move the 2 new smoke tests into new tests/govkit/advance-smoke.test.mjs and revert tests/govkit/advance.test.mjs to main
