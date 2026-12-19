@@ -11,7 +11,7 @@ import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, r
 import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, listAt} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateTaskExecution} from './gates-core.mjs';
@@ -707,9 +707,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
       let r, ok, got = null;
       try {
-        // The check is gitless in its snapshot: the touched JS files' line counts at the base go in a file it can read.
-        const bfile = join(tdir, 'code-baseline.json'), kinds = changeKinds(repo, base, head), before = {};
-        for (const f of [...kinds.added, ...kinds.changed].filter(f => /\.m?js$/.test(f))) { const t = readAt(repo, base, f); if (t !== null && t !== undefined) before[f] = countLines(t); }
+        // The check is gitless in its snapshot: every govkit/bin .mjs file's line count at the base go in a file it can read.
+        const bfile = join(tdir, 'code-baseline.json'), before = {};
+        for (const f of listAt(repo, base, 'govkit/bin').filter(f => /\.mjs$/.test(f))) { const t = readAt(repo, base, f); if (t !== null && t !== undefined) before[f] = countLines(t); }
         writeFileSync(bfile, JSON.stringify(before));
         r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile, GOVKIT_CODE_BASELINE: bfile}, clock));
         // The reporter names files where the check actually ran: inside this run's snapshot, never the source worktree.

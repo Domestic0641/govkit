@@ -535,3 +535,48 @@ Verdict: **findings** (3 open delivery findings).
 - [corrected] `projectedLimits` (`govkit/bin/lib/text-size.mjs`) and `fillApproval`'s limit-projection path (`govkit/bin/lib/plan-state.mjs`) have no test coverage, leaving the plan-approval display and recording half of `kit-text` R2 (`A limit is raised`) unexercised and masked by `catch { return null; }` · evidence: `tests/govkit-slow/complete-merge.test.mjs` builds approval entries by hand (`approveWithLimits`), and evidence entry 5 confirms neither `projectedLimits` nor `fillApproval` projection is tested · touches: tasks (the reviewer said delivery) · why: Added Task 7.4-7.5 to resolve projectedLimits cache key to commit SHA and add automated tests for projectedLimits and fillApproval limit projection against a real kit fixture.
 - [note] `projectedLimits` in `govkit/bin/lib/text-size.mjs` keys its in-memory cache on the symbolic `ref` string rather than the resolved commit SHA (`commitOf(repo, ref)`); resolving to the commit SHA would prevent stale cache hits if a ref moves in-process.
 - [note] Task 1 evidence (entry 3) notes that red-then-green was not run separately before writing the core and tests together; all Task 1 tests pass in the mechanical check and cover the planned behaviours.
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: upstream-limit-warnings
+action: execute
+route: delivered
+date: 2026-12-19
+session: 0ff1434e-4e12-4d48-8c7d-40067210126c
+authority: none needed
+base: a044e2738
+summary: Full code baseline, sleep-free loop warning tests, commit-keyed projectedLimits cache, and projectedLimits/fillApproval tests.
+task: 7
+outcome: done
+worker: tasks-20261219044619 · claude-sonnet-5-5
+
+
+## Done
+- 7.1 `govkit/bin/lib/deliver.mjs`: the `GOVKIT_CODE_BASELINE` file is now built from every `govkit/bin/**/*.mjs` file at `base` (via `listAt`), not only added/changed files, so untouched pre-existing over-limit files are `alreadyOver`.
+- 7.2 `tests/govkit/code-boundaries.test.mjs`: new test writes and reads a baseline JSON holding an untouched over-limit file and a file that crossed its limit; checks the first is `alreadyOver`, the second `newlyOver`, and that a baseline missing the untouched file would call it newly over.
+- 7.3 `tests/govkit/loop.test.mjs`: removed every `setTimeout(r, 1300)` sleep. `SLOW_TEST` is now `FAST_TEST` (an instant test); the three warning tests use a committed `times.mjs` proof that writes 1.5 s per file to `GOVKIT_TEST_TIMES` (as the reporter does), counting runs in `runs.log` for the in-context route test. The `worktreeProof` times test uses an instant real `node --test a.test.mjs`.
+- 7.4 `govkit/bin/lib/text-size.mjs`: the `projectedLimits` cache key uses `commitOf(repo, ref) ?? ref`.
+- 7.5 `tests/govkit/text-limits.test.mjs`: three tests on a repository holding a real kit copy with limits set to current sizes: `projectedLimits` gives the exact `file cards/execute.md`, `card execute whole` and `start execute whole` raises (expected sizes measured directly on a copy); a moved ref is re-measured (cache keyed on commit); `fillApproval` writes the matching `kit text limit:` lines in `## Approved` and shows the names and new sizes in `## Shown to the owner`.
+
+## Proof observed
+- Command: node --test tests/govkit/text-limits.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs
+- Expected: passes with 0 failures and no real-clock sleeps.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+Observed: 81 tests, 81 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `deliver.mjs` is covered by `tests/govkit-slow/`; the slow lane was not run (not in this task's Command). The change to the baseline file in `deliverCheck` has no direct test of its own beyond the `checkCodeLines` classification in 7.2.

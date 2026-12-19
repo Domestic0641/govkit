@@ -1366,15 +1366,17 @@ test('recovery retries terminal close without closing a worker still out or unkn
 
 // ---- non-blocking limit warnings after a passing task (plan upstream-limit-warnings, task 5)
 // A project with a copy of the kit text (its limits edited so one file is over and one under), a code-limits list, a 1 s file limit at the growing level,
-// and two real test files that each take longer than that. Only the file the task touched is named: the other is slow too, but not this task's.
-const SLOW_TEST = `import {test} from 'node:test';\ntest('slow', async () => { await new Promise(r => setTimeout(r, 1300)); });\n`;
+// and a proof that reports, as the times reporter does, 1.5 s for each of two test files (scripted, so no test sleeps). Only the file the task touched is named.
+const FAST_TEST = `import {test} from 'node:test';\ntest('fast', () => {});\n`;
+const timesScript = ({count = false} = {}) => `import {writeFileSync, appendFileSync} from 'node:fs';\n${count ? `appendFileSync(new URL('./runs.log', import.meta.url), 'ran\\n');\n` : ''}const files = Object.fromEntries(['a.test.mjs', 'b.test.mjs'].map(f => [new URL('./' + f, import.meta.url).pathname, {seconds: 1.5, tests: 1}]));\nwriteFileSync(process.env.GOVKIT_TEST_TIMES, JSON.stringify({files}));\n`;
 function projectWithLimits(repo) {
   cpSync(kitRoot, join(repo, 'govkit'), {recursive: true, filter: src => !/[\\/]govkit[\\/]bin$/.test(src)});
   const list = join(repo, 'govkit', 'text-limits.txt');
   writeFileSync(list, readFileSync(list, 'utf8').replace(/^file rules\/findings\.md \d+$/m, 'file rules/findings.md 1').replace(/^file rules\/follow-ups\.md \d+$/m, 'file rules/follow-ups.md 99999'));
   mkdirSync(join(repo, 'tests', 'govkit'), {recursive: true}); writeFileSync(join(repo, 'tests', 'govkit', 'code-limits.txt'), '');
   writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["true"]\n  timeout: 30\n  file_limit: 1\n  level: growing\n');
-  for (const f of ['a.test.mjs', 'b.test.mjs']) writeFileSync(join(repo, f), SLOW_TEST);
+  for (const f of ['a.test.mjs', 'b.test.mjs']) writeFileSync(join(repo, f), FAST_TEST);
+  writeFileSync(join(repo, 'times.mjs'), timesScript());
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project limits');
 }
 // A `node --test` proof run inside this test runner would be skipped as recursive: its child runs outside the runner's context.
@@ -1384,7 +1386,7 @@ function touchTasksFiles(repo) {
   writeFileSync(join(repo, 'govkit', 'bin', 'lib', 'big.mjs'), 'x\n'.repeat(401));
   for (const f of ['govkit/rules/findings.md', 'govkit/rules/follow-ups.md', 'a.test.mjs']) writeFileSync(join(repo, f), `${readFileSync(join(repo, f), 'utf8')}\n`);
 }
-const WARNING_PLAN = `# Plan: demo\n\n## Tasks\n\n### 1. Task 1\n\nRealizes: something\nWrite: ${TOUCHED.map(x => `\`${x}\``).join(' ')}\nRead: \`README.md\`\nVerify: command\nProfile: cheap-executor: a small edit\nActions: none\n- 1.1 \`a.test.mjs\`: the file is changed\nProof: \`node --test a.test.mjs b.test.mjs\` shows no failures\nWhere: a worker\n`;
+const WARNING_PLAN = `# Plan: demo\n\n## Tasks\n\n### 1. Task 1\n\nRealizes: something\nWrite: ${TOUCHED.map(x => `\`${x}\``).join(' ')}\nRead: \`README.md\`\nVerify: command\nProfile: cheap-executor: a small edit\nActions: none\n- 1.1 \`a.test.mjs\`: the file is changed\nProof: \`node times.mjs\` shows no failures\nWhere: a worker\n`;
 
 test('a passing loop task prints non-blocking limit warnings for a newly over code file, kit text over and under, and a touched slow test file only', () => inRepo(repo => {
   mkdirSync(join(repo, 'govkit', 'bin', 'lib'), {recursive: true});
@@ -1408,7 +1410,7 @@ test('a passing loop task prints non-blocking limit warnings for a newly over co
 test('a proof with no per-file times gives no time warning, and worktreeProof reports null times for a command it cannot time', () => inRepo(repo => {
   const plain = worktreeProof(repo, {name: 'demo', proof: {command: 'test -f README.md', expected: ''}});
   assert.equal(plain.times, null, 'no reporter wrote a file: no time is attributed to anything');
-  writeFileSync(join(repo, 'a.test.mjs'), SLOW_TEST);
+  writeFileSync(join(repo, 'a.test.mjs'), FAST_TEST);
   const timed = outsideRunner(() => worktreeProof(repo, {name: 'demo', proof: {command: 'node --test a.test.mjs', expected: ''}}));
   assert.deepEqual(Object.keys(timed.times.files), ['a.test.mjs']);
   assert.equal(timed.times.total, null, 'the whole run time is never given to a file');
@@ -1419,15 +1421,14 @@ test('the in-context delivered route warns, without blocking, from the proof it 
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   mkdirSync(join(repo, 'tests', 'govkit'), {recursive: true}); writeFileSync(join(repo, 'tests', 'govkit', 'code-limits.txt'), '');
   writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["true"]\n  timeout: 30\n  file_limit: 1\n  level: growing\n');
-  const counted = `import {appendFileSync} from 'node:fs';\nappendFileSync(new URL('./runs.log', import.meta.url), 'ran\\n');\n${SLOW_TEST}`;
-  writeFileSync(join(repo, 'a.test.mjs'), counted); writeFileSync(join(repo, 'b.test.mjs'), SLOW_TEST);
+  writeFileSync(join(repo, 'a.test.mjs'), FAST_TEST); writeFileSync(join(repo, 'b.test.mjs'), FAST_TEST); writeFileSync(join(repo, 'times.mjs'), timesScript({count: true}));
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project limits');
   start(ctx(repo), {action: 'planning', name: 'p1'});
-  const tasks = `### 1. Add search\n\nRealizes: Notes can be searched\nWrite: \`a.test.mjs\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the find command needs judgment about its wording\n- 1.1 \`a.test.mjs\`: the test file is changed\nProof: \`node --test a.test.mjs b.test.mjs\` shows no failures\nWhere: a worker\nProfile: executor: the wording is judged\n\n### 2. Describe it\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the wording needs judgment\n- 2.1 \`README.md\`: the find command is described\nProof: \`test -f README.md\` shows the file\nWhere: here\n`;
+  const tasks = `### 1. Add search\n\nRealizes: Notes can be searched\nWrite: \`a.test.mjs\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the find command needs judgment about its wording\n- 1.1 \`a.test.mjs\`: the test file is changed\nProof: \`node times.mjs\` shows no failures\nWhere: a worker\nProfile: executor: the wording is judged\n\n### 2. Describe it\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the wording needs judgment\n- 2.1 \`README.md\`: the find command is described\nProof: \`test -f README.md\` shows the file\nWhere: here\n`;
   const wt = buildOpenAndPlan(repo, {plan: PLAN('p1').replace(/### 1\. Add search[\s\S]*$/, tasks)});
   passPlanReview(wt);
   start(ctx(wt), {action: 'execute', name: 'p1'});
-  writeFileSync(join(wt, 'a.test.mjs'), `${counted}\n`);
+  writeFileSync(join(wt, 'a.test.mjs'), `${FAST_TEST}\n`);
   mkdirSync(join(wt, 'govkit', 'bin', 'lib'), {recursive: true}); writeFileSync(join(wt, 'govkit', 'bin', 'lib', 'big.mjs'), 'x\n'.repeat(401));
   writeFileSync(join(wt, 'README.md'), 'Search is described.\n');
   const f = join(draftsIn(wt), 'plan-ledger.evidence.md');

@@ -4,7 +4,7 @@
 import {readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
-import {readAt, listAt} from './git-store.mjs';
+import {readAt, listAt, commitOf} from './git-store.mjs';
 import {load} from './framework.mjs';
 import {renderCard, renderStatic} from './render.mjs';
 import {renderInputs} from './start-inputs.mjs';
@@ -161,13 +161,13 @@ function listAtRef(repo, ref) {
 // there is copied apart, each add row appended to its file and each remove row cut from it, and every `file`, `card` and `start` entry measured
 // before and after. Against the list at `ref`: a limit the planned size goes over is `raised` ({name, from, to} with `to` the planned size), an
 // entry with no line is `added` ({name, size}), a line whose entry is gone is `removed`. An entry the rows leave as it was is left out.
-// Null with no rows or no list at `ref`. Cached by ref and rows.
+// Null with no rows or no list at `ref`. Cached by the commit `ref` names and rows.
 const projections = new Map();
 export function projectedLimits(repo, ref, rows) {
   const edits = (rows ?? []).filter(r => ['add', 'remove'].includes(String(r.change ?? '').trim().toLowerCase()));
   const limits = edits.length ? listAtRef(repo, ref) : null;
   if (!limits) return null;
-  const key = `${repo}\0${ref}\0${JSON.stringify(edits.map(r => [r.file, r.change, r.sentence]))}`;
+  const key = `${repo}\0${commitOf(repo, ref) ?? ref}\0${JSON.stringify(edits.map(r => [r.file, r.change, r.sentence]))}`;
   if (projections.has(key)) return structuredClone(projections.get(key));
   const tmp = mkdtempSync(join(tmpdir(), 'govkit-projected-'));
   try {

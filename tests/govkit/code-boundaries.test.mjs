@@ -1,7 +1,8 @@
 // Structural-contract checks: zero-I/O pure cores (direct and transitive) and no cross-test imports.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {readFileSync, readdirSync, statSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, basename, dirname, resolve, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -150,4 +151,20 @@ test('govkit JS files stay within their ratcheted line limits, with a 400-line c
     ...r.alreadyOver.map(x => `${x.file}: ${x.lines} lines, over its limit ${x.limit}`),
     ...r.stale.map(x => `tests/govkit/code-limits.txt entry "${x.file}" (limit ${x.limit}) has no file`)];
   if (lines.length) t.diagnostic(`code-limits warning:\n${lines.join('\n')}`);
+});
+
+// The baseline file deliver writes holds every govkit/bin .mjs file's line count at the base, so a file the change did not touch that was already over its limit is `alreadyOver`.
+test('a GOVKIT_CODE_BASELINE of all base files classes an untouched over-limit file alreadyOver and a newly crossed one newlyOver', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'code-baseline-'));
+  try {
+    const file = join(dir, 'code-baseline.json');
+    writeFileSync(file, JSON.stringify({'govkit/bin/untouched.mjs': 150, 'govkit/bin/crossed.mjs': 90}));
+    const baseline = new Map(Object.entries(JSON.parse(readFileSync(file, 'utf8'))));
+    const counts = new Map([['govkit/bin/untouched.mjs', 150], ['govkit/bin/crossed.mjs', 120]]);
+    const limits = new Map([['govkit/bin/untouched.mjs', 100], ['govkit/bin/crossed.mjs', 100]]);
+    const r = checkCodeLines({counts, limits, baseline});
+    assert.deepEqual(r.alreadyOver.map(x => x.file), ['govkit/bin/untouched.mjs']);
+    assert.deepEqual(r.newlyOver.map(x => x.file), ['govkit/bin/crossed.mjs']);
+    assert.equal(checkCodeLines({counts, limits, baseline: new Map([['govkit/bin/crossed.mjs', 90]])}).newlyOver.length, 2, 'a baseline that omits the untouched file calls it newly over');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });
