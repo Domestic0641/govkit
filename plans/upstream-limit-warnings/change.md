@@ -247,3 +247,18 @@ Actions: none
 Proof: `node govkit/bin/text-limits.mjs --check` exits 0 and all three documents accurately match implemented R2 and R9 behavior without duplicating policy.
 Where: a worker
 Profile: low.planner: final wording for documentation, AGENTS.md, and tests/TESTING.md per AGENTS.md
+
+### 7. Delivery-review remediation: full code baseline, sleep-free loop tests, and projectedLimits/fillApproval coverage
+Realizes: Kit text cannot grow without the owner's yes; The delivery check shows what the tests cost
+Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/text-size.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/text-limits.test.mjs`, `tests/govkit/code-boundaries.test.mjs`
+Read: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/limit-warnings-core.mjs`, `tests/govkit/limit-warnings.test.mjs`
+Verify: command
+Actions: none
+- 7.1 `govkit/bin/lib/deliver.mjs`: build `GOVKIT_CODE_BASELINE` from all `govkit/bin/**/*.mjs` files at `base` (not only added/changed files), so untouched pre-existing over-limit files are classified as `alreadyOver` rather than `newlyOver` inside `deliverCheck`.
+- 7.2 `tests/govkit/code-boundaries.test.mjs`: add/verify coverage confirming a `GOVKIT_CODE_BASELINE` containing untouched pre-existing over-limit files classifies them as `alreadyOver` while newly-crossed files classify as `newlyOver`.
+- 7.3 `tests/govkit/loop.test.mjs`: remove all `setTimeout(r, 1300)` real-clock sleeps in the new post-proof warning tests (`SLOW_TEST` and the three tests using it), replacing them with instant tests (scripted `GOVKIT_TEST_TIMES` output or instant real `node --test` reporter capture with no sleep).
+- 7.4 `govkit/bin/lib/text-size.mjs`: key `projectedLimits` in-memory cache on the resolved commit SHA (`commitOf(repo, ref) ?? ref`) rather than the symbolic ref string.
+- 7.5 `tests/govkit/text-limits.test.mjs`: add automated tests exercising `projectedLimits(repo, ref, rows)` and `fillApproval`'s limit-projection path against a fixture holding a real kit copy, verifying exact projected `file`, `card`, and `start` limits appear in `## Shown to the owner` and `kit text limit:` lines in `## Approved`.
+Proof: `node --test tests/govkit/text-limits.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs` passes with 0 failures and no real-clock sleeps.
+Where: a worker
+Profile: strong-executor: fixes three delivery-review findings across five files (deliver baseline, sleep-free loop tests, projectedLimits/fillApproval coverage)
