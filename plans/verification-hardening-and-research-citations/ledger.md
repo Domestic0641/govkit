@@ -344,3 +344,35 @@ Unchanged protected sections: Items, Actions that need a yes, Simpler alternativ
 - Preserved the first-approval `forAsk` path for proposed scoped exceptions while reusing `hand-core.mjs` ceiling/hash validation in Task 2.
 - Added change-scoped research `answers:` draft-position append remapping across conflict retries in `action.mjs` and `records-core.mjs` (Task 5).
 - Recorded reproducible 20-plan audit, brief outside-practice check, and stopped-report disclosure in research note `#432`, completed exact per-sentence `## Kit text proof` (with cuts), bounded large gate task reads, and made Task 4 `Verify: command` with a negative witness.
+
+---
+
+entry: 7
+kind: plan-review
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: plan-review
+route: findings
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 5c9e61a91
+summary: Close smoke gate bypasses, protect citation identity on concurrent append and correct task boundaries and proof before execution.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 5c9e61a91, including the actual revised approval (ledger entry 6), all five packet parts, item, purposes, requirements, cited reports and note, change.md, all eight tasks, Tests, Documentation, kit text rows and supplied standards. Checked loop policy, CLI registry, plan checks and warning callers, exception validation, records append, research packet selection, config, delivery readiness, advance and gate decisions, ratings, review card, hand-over docs and affected test seams. No tests run.
+
+## Judgment
+Findings. The reviewed meaning matches the approval, including the metrics deferral, retained re-review rule and one-attempt wording exception. Middle risk and openness and high reach fit reversible local gate changes with bounded choices across many dependent parts. Direct policy escalation, explicit report/note citations and the runnable flag guard with a negative witness are appropriate. The stopped reports were disclosed. The audit supports caution, not a predictor: the 57-task denominator is for file count alone, not the joint directory condition. No task exceeds five steps; the five-file ceiling, smoke and append tasks need re-slicing as below. Named ranges help keep reads under the roughly 60k-token prompt; do not expand to whole modules. Parts covers the stated writes but misses required owners below.
+
+## Findings
+- [open] Wire smoke applicability through the trusted settings owner and document how projects and planners use it. Include config.mjs, settings tests and maintained user guidance in Parts and task boundaries; prove custom paths, defaults, malformed settings and refusal of weaker branch settings. Give planners the declaration format and proof binding before delivery · evidence: config.mjs:120–126 rejects every review key except fresh_delivery_over_lines, contrary to the checked assumption. Task 3 cannot change it. Documentation covers only retries, so a project with src/commands cannot use the promised configuration · touches: tasks
+- [open] Enforce the smoke requirement in the actual verification decision shared with advance, not just reviewer selection. Include gates-core.mjs, advance.mjs and their focused tests as needed. Exercise a small in-context CLI edit through advance with a passing check and no review, plus reused review evidence invalidated by a changed smoke binding. Require current semantic review before completion; separate that judgment from mechanical presence, binding and freshness tests · evidence: advance.mjs:113–127 can select revCheck independently of reviewReadiness, then evaluates gates at 240 and falls through to completion at 369–381 when reviewerMode is none. It never calls freshDecision. Task 3 limits writes to delivery helpers and parser; neither a green mock nor a real invocation is distinguishable from exit status alone · touches: tasks
+- [open] Protect projected plan citations as well as answers on each append attempt. Bind citations to the intended draft entry or refuse stale projections before committing; test a competing report taking the projected number and assert the fresh packet contains the intended report, not merely a report of the right kind · evidence: action.mjs:1916–1929 checks before the retry loop at 1587–1604. Task 5 remaps answers only, task 6 checks kind only, and hand.mjs:236–242 selects by exact number. If a competing note takes the projected report number both kind checks pass while the intended report is omitted · touches: tasks
+- [open] Give the ceiling and warning work access to the actual interfaces and prove both preview and enforcement through real callers. Allow checkPlan signature changes and planWarnings, supply a shared resolved decision without a reverse plan-to-hand-core import, and test record submit, review-before-approval, first ask, changed scope and committed launch using the plan's actual exception syntax. Check the warning on a valid plan separately from refusal · evidence: task 2.4 permits only the task loop, but plan.mjs:1036 destructures inputs and its problems block the plan; non-blocking notes come from planWarnings at 1022 via action.mjs:1951 and record-cmd.mjs:580. hand-core.mjs imports plan.mjs and its parser at 523 does not recognize the prose “Task 7 uses” form without the generated approval line. forAsk is false for reviewFirst at action.mjs:1433 and absent at record-cmd.mjs:561 · touches: tasks
+- [open] Align planned tests with the binding testing standard, “The plan's tests and the executor's.” Put red CLI cases with the ceiling and citation fixes or arrange a demonstrated old-code failure before each fix; keep the final isolated smoke run as verification. Pin the affected research route slow proof and include the needed fixture inputs · evidence: task 8 first writes its regression tests after tasks 2 and 6 have landed; task 5 changes the shared append route covered by tests/govkit-slow/action-intent.test.mjs:204–232,300–314 but names only fast proofs. The standalone remap test is not a change-scoped route test · touches: tasks
+- [open] Keep the delegation rubric consistent with an advisory warning and justify costly assignments by inseparable work rather than file count. Correct the audit attribution and preserve the distinction between task coupling and sheer size · evidence: the ratings row directs splitting or upgrading even a uniform four-file single-seam transform. Research note 432 gives separate marginal counts, not the joint rate claimed in Decisions. The direct retry task specifies a mechanical policy edit and test pins; its reason lists files rather than why executor cannot do it. Reassess that assignment and keep the wording exception separate · touches: tasks
+- [note] Correct the owner-facing mix at the next opportunity: the approval shows zero executors but the flag guard and CLI smoke default to executor. Reach calls for high slots despite the protected medium Models line; the earlier settlement records this discrepancy. Do not manually rewrite protected fields.
