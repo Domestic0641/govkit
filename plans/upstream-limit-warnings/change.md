@@ -262,3 +262,60 @@ Actions: none
 Proof: `node --test tests/govkit/text-limits.test.mjs tests/govkit/loop.test.mjs tests/govkit/code-boundaries.test.mjs` passes with 0 failures and no real-clock sleeps.
 Where: a worker
 Profile: strong-executor: fixes three delivery-review findings across five files (deliver baseline, sleep-free loop tests, projectedLimits/fillApproval coverage)
+
+# Delivery
+
+## Diff summary
+- `- AGENTS.md: +2 -4`
+- `- govkit/bin/lib/action.mjs: +14 -22`
+- `- govkit/bin/lib/complete.mjs: +23 -12`
+- `- govkit/bin/lib/deliver-core.mjs: +2 -3`
+- `- govkit/bin/lib/deliver.mjs: +33 -16`
+- `- govkit/bin/lib/limit-warnings-core.mjs: +86 -0`
+- `- govkit/bin/lib/limit-warnings.mjs: +61 -0`
+- `- govkit/bin/lib/loop-core.mjs: +6 -2`
+- `- govkit/bin/lib/loop.mjs: +5 -0`
+- `- govkit/bin/lib/plan-state.mjs: +37 -3`
+- `- govkit/bin/lib/test-times.mjs: +7 -0`
+- `- govkit/bin/lib/text-size-core.mjs: +7 -4`
+- `- govkit/bin/lib/text-size.mjs: +51 -4`
+- `- govkit/bin/text-limits.mjs: +9 -3`
+- `- govkit/docs/placement.md: +10 -6`
+- `- tests/TESTING.md: +4 -4`
+- `- tests/govkit-slow/complete-merge.test.mjs: +65 -0`
+- `- tests/govkit-slow/deliver-times.test.mjs: +37 -26`
+- `- tests/govkit/code-boundaries.test.mjs: +46 -28`
+- `- tests/govkit/delivery-results.test.mjs: +13 -0`
+- `- tests/govkit/limit-warnings.test.mjs: +60 -0`
+- `- tests/govkit/loop.test.mjs: +86 -2`
+- `- tests/govkit/text-limits.test.mjs: +91 -10`
+
+## What the agent proved
+- task 1: done — Added the pure limit-warnings core, moved the code-boundaries line-limit check onto it with a baseline, and added its tests; the pinned command passes.
+- task 2: done — Task 2 done: text-limits --check now fails only on over, missing or stale; under only warns; --lower --check judges the post-lowering state.
+- task 3: done — Task 3: exact named kit-text limit changes are shown at plan approval and honoured at completion
+- task 4: done — Slow new or changed test files now warn and are offered as one deduplicated follow-up, and no longer block delivery-review; the delivery-check snapshot gets GOVKIT_CODE_BASELINE.
+- task 5: done — Passing loop tasks and the in-context delivered route now print non-blocking limit warnings (newly over code files, kit text over/under/missing/stale, touched slow test files from real per-file timings); two new tests were red without the wiring and green with it.
+- task 6: done — updated size-limit and slow-test documentation in placement.md, AGENTS.md, and tests/TESTING.md
+- task 7: done — Full code baseline, sleep-free loop warning tests, commit-keyed projectedLimits cache, and projectedLimits/fillApproval tests.
+- delivery check: passed
+
+## Human acceptance
+1. upstream-limit-warnings · Kit text cannot grow without the owner's yes · Text over its limit (): no row in the plan
+2. upstream-limit-warnings · Kit text cannot grow without the owner's yes · Text gets smaller (proof): `node govkit/bin/text-limits.mjs --check` and `tests/govkit/text-limits.test.mjs` exit 0 and print a non-blocking warning naming the smaller entry and suggesting `--lower`, and passing tasks (loop or `Where: here`) print the same warning; `over`, `missing`, and `stale` still fail.
+3. upstream-limit-warnings · Kit text cannot grow without the owner's yes · A limit is raised (proof): Exact named `file`, `card`, and `start` limit raises approved at plan approval merge without a second `limit-raised` completion stop (recording the plan-approval owner words); unplanned, excess, unrelated-stage, or moved-base raises still stop and ask the owner by name with old and new sizes.
+4. upstream-limit-warnings · Kit text cannot grow without the owner's yes · A new file of kit text (): no row in the plan
+5. upstream-limit-warnings · The delivery check shows what the tests cost · Each file is timed (): no row in the plan
+6. upstream-limit-warnings · The delivery check shows what the tests cost · The change's cost is shown (): no row in the plan
+7. upstream-limit-warnings · The delivery check shows what the tests cost · A new or changed test file over its limit (proof): Task execution (loop or `Where: here`) prints a non-blocking slow-test warning after the passing proof using per-file timings, and delivery review reports the slow file, auto-offers a deduplicated follow-up, and allows `passed` without blocking.
+8. upstream-limit-warnings · The delivery check shows what the tests cost · An old file over its limit (proof): Delivery check reports the untouched slow test file and auto-offers a deduplicated follow-up without blocking `passed`.
+9. upstream-limit-warnings · The delivery check shows what the tests cost · A new test file over its limit (proof): Replaced by `A new or changed test file over its limit`: no longer blocks delivery review as a finding; warns during execution and auto-offers a follow-up.
+10. upstream-limit-warnings · The delivery check shows what the tests cost · No times reported (proof): Removed as a separate R9 scenario when simplifying R9; existing `test-times.mjs` behavior when no per-file times are reported remains intact and does not block or falsely attribute whole-run time.
+11. upstream-limit-warnings · The delivery check shows what the tests cost · An allowance is still valid (proof): Removed as a separate R9 scenario because slow test files no longer block delivery review and therefore need no blocking-finding allowance to pass.
+12. upstream-limit-warnings · The delivery check shows what the tests cost · Measurements are not comparable (proof): Removed as a separate R9 scenario when simplifying R9; existing `test-times.mjs` comparison reporting remains intact.
+
+## Follow-ups raised
+- none
+
+## What acceptance does
+- Merge change/upstream-limit-warnings into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
