@@ -11037,3 +11037,103 @@ Planner: when you say yes, it starts on the medium tier's medium.planner (antigr
 - The wanted item is recorded: item 1, Enforce plan-review freshness and Phase 1 rating ratchet (plan-review-freshness-and-ratchet).
 
 How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 100
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-19
+session: 743edd9d-39c3-4b5a-b1a7-c9a68e66e2c5
+authority: Yes
+base: 1c478b8c3
+summary: Update verification-hardening-and-research-citations and queue clean-history-and-private-records in pre-freeze sequence
+concerns: verification-hardening-and-research-citations (execution, model-selection, review, research, completion); clean-history-and-private-records (completion, records)
+checked: 2026-12-19T00:22:43.124Z
+recorded: 2026-12-19T00:25:34.452Z
+
+
+## Approved
+- item verification-hardening-and-research-citations
+- item clean-history-and-private-records
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Changes execution loop retry/escalation, plan-check profile ceiling enforcement, delivery review smoke/re-review rules, research citation checks, and completion ROI measurement
+- Openness: middle: Clear outcomes with bounded design choices for retry escalation, rating calibration, non-mocked smoke verification, and ROI metric formatting
+- Reach: middle: Touches execution, model-selection, review, research, and completion across loop-core, ratings, hand, review checks, and measure
+
+### Item 1 of 2: Harden execution reliability, verification checks, research citations, and ROI metrics (updated)
+
+- Title updated from: Harden verification checks, research citations, and cost measurement
+- Capability (updated): execution (existing), model-selection (existing), review (existing), research (existing), completion (existing)
+
+**Why (updated)**
+
+Execution loops still block unnecessarily when a cheap worker fails and retries the same weak model or hits a late runtime profile-ceiling refusal, CLI/workflow changes can pass delivery review on mocked tests alone, research workers can silently omit reports via invalid `answers:` IDs, and cost/ROI measurement misses active worker logs, model prices, and failure metrics.
+
+**What changes (updated)**
+
+- When a task fails on the cheap executor, the execution loop escalates directly to the strong executor on retry instead of repeating the weak model and stopping on the same failure; plan checks refuse task profiles that exceed the worker ceiling before execution begins.
+- Task delegation guidance uses task-level openness and coupling (decompose independent seams for the cheap executor; assign the strong executor when tightly coupled or open), and rating calibration is audited against recent plans to reduce unnecessary over-escalation.
+- CLI and workflow changes require a real, non-mocked end-to-end smoke check before delivery review passes, independent delivery reviews with substantive findings require an independent re-review, and a structural test guards every CLI flag against silent `unknown option` failures.
+- Submitting research validates `answers:` against open question entry IDs and rejects citing unanswered `question` entries in `Research relied on` so review packets never silently drop research reports.
+- `govkit measure` discovers all current host worker logs and prices active models accurately, and every completion automatically records four ROI metrics (owner prompts, worker failure/block rate, escalation/review-finding count, and token/wall-clock cost).
+
+**You will see (updated)**
+
+- A failed cheap-executor task automatically escalates to the strong executor on retry without waking the planner, and invalid task profile ceilings fail at plan check rather than mid-loop.
+- Delivery review on CLI/workflow changes records a real non-mocked smoke run, substantive independent findings receive an independent re-review, and invalid research citations are refused at submit/check time.
+- `govkit measure` and completion records report complete token/cost totals plus worker failure/block rates, owner prompts, and review/escalation counts.
+
+**Not included (updated)**
+
+- Execution loop session/terminal cleanup or lean task packets (delivered in `loop-hygiene-and-lean-packets`).
+- Compact owner asks, sequence saving, or visual explorer (`owner-ux-and-visual-explorer`).
+- Squash-merge on completion or archiving plans to a private records remote (`clean-history-and-private-records`).
+
+**Requirements (updated)**
+
+Updated requirements in none.
+
+### Item 2 of 2: Squash completed changes and keep plans and records private
+
+- Capability: completion (existing), records (existing)
+- Depends on: item 1
+
+**Why**
+
+Merging every intermediate retry, block, and correction commit onto the default branch bloats repository history, and public repositories currently expose internal planning folders and governance records on the public remote.
+
+**What changes**
+
+- Completing a change squash-merges its work into a single clean commit on the default branch by default, while preserving full worker usage, timing, and ROI metrics in the plan's completion record.
+- Projects can configure completion to archive finished plan folders onto the separate `records` branch instead of keeping them on the default branch, while keeping living capability specifications on the default branch.
+- Projects can configure a separate remote (or local-only mode) for publishing the `records` branch, so public repositories push only clean default-branch commits while all plans, items, follow-ups, research, and ledgers stay backed up privately.
+- Stale legacy leftovers from the old kit (`.osgk/` and `.agents/skills/.openspec-target`) are removed from this repository.
+
+**You will see**
+
+- Accepting a change adds one clean commit to the default branch instead of pulling in intermediate retry and correction commits, and `govkit measure` still reports full cost and worker metrics for it.
+- With private-records settings enabled, finished `plans/<name>/` folders live on the `records` branch, `capabilities/` stays on the default branch, and pushing sends `main` to `origin` and `records` only to the configured records remote (or nowhere if local-only).
+
+**Not included**
+
+- Rewriting or squashing historical commits already on `main`.
+- Moving living `capabilities/` specifications off the default branch.
+- Removing `move-from-old-kit` itself (kept until project five finishes migrating, per project rules).
+
+### Follow-ups taken up
+
+- on-retry-move-up-a-profile-tier-instead-20261214 · for model-selection · On retry, move up a profile tier instead of bumping reasoning within a tier · taken up by item verification-hardening-and-research-citations
+
+Planner: when you say yes, it starts on the medium tier's medium.planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach middle (the tier follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Harden execution reliability, verification checks, research citations, and ROI metrics (verification-hardening-and-research-citations); item 2, Squash completed changes and keep plans and records private (clean-history-and-private-records).
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
