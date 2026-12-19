@@ -1299,3 +1299,211 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 24
+kind: delivery-review
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: delivery-review
+route: passed
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: aacc1dd97
+summary: Task 10 moved the new advance smoke coverage into standalone fast file tests/govkit/advance-smoke.test.mjs (14.4 s) and restored tests/govkit/advance.test.mjs to main; all 10 task proofs and the 827-test project check pass with no changed test file over 30 s, so delivery passes.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/loop.test.mjs tests/govkit-slow/loop-hand.test.mjs` · exit 0 · 19.8 s
+    # Subtest: recovery retries terminal close without closing a worker still out or unknown
+    ok 83 - recovery retries terminal close without closing a worker still out or unknown
+      ---
+      duration_ms: 0.714324
+      type: 'test'
+      ...
+    1..83
+    # tests 83
+    # suites 0
+    # pass 83
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 19784.200404
+- task 2 · `node --test tests/govkit/plan.test.mjs tests/govkit/execution-exceptions.test.mjs` · exit 0 · 2.3 s
+    # Subtest: planWarnings: omitted worker profile defaults to executor for coupling warnings
+    ok 234 - planWarnings: omitted worker profile defaults to executor for coupling warnings
+      ---
+      duration_ms: 0.512483
+      type: 'test'
+      ...
+    1..234
+    # tests 234
+    # suites 0
+    # pass 234
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2273.785673
+- task 3 · `node --test tests/govkit/config.test.mjs tests/govkit/gates-core.test.mjs tests/govkit/advance.test.mjs tests/govkit-slow/deliver.test.mjs tests/govkit-slow/delivery-gates.test.mjs` · exit 0 · 70.7 s
+    # Subtest: Gate 6 smoke: negated mock wording passes, but actual mocks still fail
+    ok 104 - Gate 6 smoke: negated mock wording passes, but actual mocks still fail
+      ---
+      duration_ms: 3.270739
+      type: 'test'
+      ...
+    1..104
+    # tests 104
+    # suites 0
+    # pass 104
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 70594.299084
+- task 4 · `node --test tests/govkit/cli-flags.test.mjs` · exit 0 · 0.1 s
+    # Subtest: registry guard detects omissions from conditional and follow-up options
+    ok 2 - registry guard detects omissions from conditional and follow-up options
+      ---
+      duration_ms: 1.870371
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 79.869145
+- task 5 · `node --test tests/govkit/record.test.mjs tests/govkit/research-standalone.test.mjs tests/govkit-slow/action-intent.test.mjs` · exit 0 · 55.9 s
+    # Subtest: a retry after concurrent appends renumbers both entries and remaps answers
+    ok 108 - a retry after concurrent appends renumbers both entries and remaps answers
+      ---
+      duration_ms: 0.745324
+      type: 'test'
+      ...
+    1..108
+    # tests 108
+    # suites 0
+    # pass 108
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 55843.118514
+- task 6 · `node --test tests/govkit/plan.test.mjs tests/govkit-slow/hand-packets.test.mjs` · exit 0 · 63.4 s
+    # Subtest: planWarnings: omitted worker profile defaults to executor for coupling warnings
+    ok 282 - planWarnings: omitted worker profile defaults to executor for coupling warnings
+      ---
+      duration_ms: 0.466203
+      type: 'test'
+      ...
+    1..282
+    # tests 282
+    # suites 0
+    # pass 282
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 63334.139008
+- task 7 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file rules/ratings.md: 2489 bytes, limit 2489
+    file rules/research.md: 1055 bytes, limit 1055
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/code-design.md: 2105 bytes, limit 2105
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/refactoring.md: 1842 bytes, limit 1842
+    file standards/test-operations.md: 3677 bytes, limit 3677
+    file standards/testing.md: 4167 bytes, limit 4167
+    start completion whole: 3169 bytes, limit 3169
+    start delivery-review whole: 4909 bytes, limit 4909
+    start execute whole: 3519 bytes, limit 3519
+    start plan-review whole: 5581 bytes, limit 5581
+    start planning expanded: 11105 bytes, limit 11105
+    start planning intent: 8448 bytes, limit 8448
+- task 8 · `node --test tests/govkit/cli-smoke.test.mjs` · exit 0 · 6.1 s
+    # Subtest: CLI: four files across two directories on executor warns and does not refuse
+    ok 3 - CLI: four files across two directories on executor warns and does not refuse
+      ---
+      duration_ms: 2270.723693
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6038.459486
+- task 9 · `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/plan.test.mjs tests/govkit/gates-core.test.mjs` · exit 0 · 15.9 s
+    # Subtest: planWarnings: omitted worker profile defaults to executor for coupling warnings
+    ok 271 - planWarnings: omitted worker profile defaults to executor for coupling warnings
+      ---
+      duration_ms: 0.457882
+      type: 'test'
+      ...
+    1..271
+    # tests 271
+    # suites 0
+    # pass 271
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15796.059966
+- task 10 · `node --test tests/govkit/advance-smoke.test.mjs` · exit 0 · 14.4 s
+    # Subtest: advance: a non-CLI edit needs no smoke declaration or review
+    ok 2 - advance: a non-CLI edit needs no smoke declaration or review
+      ---
+      duration_ms: 3024.12215
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14343.203519
+
+## Mechanical check
+- Size: 35 files changed, +882 -83 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: tests/govkit/advance.test.mjs, tests/govkit/research-standalone.test.mjs
+- Evidence that differs from the task: task 1 (entry 10): The shared decision counts failed attempts per profile, rather than across all profiles, so strong-executor retains its retry after escalation as well as when initially selected. The shared default policy consequently also permits a retry on an escalated profile; its tests were updated., task 2 (entry 11): Red-first was not run as a separate step. The new plan tests pass an option that the old `checkPlan` ignores, so they would fail on the old code. Also ran `tests/govkit/code-boundaries.test.mjs` (4 pass) and `tests/govkit/models.test.mjs` (24 pass) because `models-core.mjs` imports changed. The pre-existing uncommitted edits in the worktree (loop files and their tests) were left untouched., task 3 (entry 12): - The advance test (3.9) asserts Gate 6's reasons through `advance(..., {check: true})` and that the real `advance` does not complete. A failing Gate 6 already sends `advance` to dispatch an isolated review, and that dispatch refuses in the test fixture for an unrelated reason, so the refusal text does not carry the smoke reason. - The smoke input for `advance` and for `freshDecision` is one shared pure function (`smokeInput` in `gates-core.mjs`), so `deliver-core.mjs` builds its input from the same facts. The tasks named only `gates-core` for the Gate 6 decision. - A "mocked-only" proof is detected mechanically only when the `## Smoke` text itself says mocked, stubbed, faked or simulated. Whether the command really exercises the real path stays with the reviewer, who is always required on an applicable change., task 5 (entry 14): - The packet's line references did not match the files, so I placed the code where the behaviour lives. The `answers:` syntax (bare = draft position, `#n` = persistent id) is my design choice, as the packet left it open. - Projected-citation remapping is proved only by the pure helper test, not by a route-level test with a stale plan draft., task 6 (entry 15): Yes. 6.1 to 6.4 needed no edits because the worktree already held them, so I have no red-first evidence for 6.3. The 6.5 exception names the model `claude-bridge/claude-fable-5-2` that `high.reviewer` resolves to today. If that slot changes, the fixture needs a matching change., task 8 (entry 17): no. The ceiling refusal is the plan check's (`plan written --check`) Profile ceiling check, which runs before review. It is not the `hand` launch refusal., task 9 (entry 19): The new regression tests were not run red before the fix: the project instruction permits affected tests once and forbids rerunning a failure. The pinned proof was run once after the changes., task 10 (entry 23): The additions against main were one combined test, rather than two separate tests; split its CLI and non-CLI behaviors into two tests without dropping cases.
+- Open or note findings in the evidence: 12.1 [note] The review-binding is task, command and the task's proof id from the check the last review recorded. It does not record which plan declaration the reviewer saw. If a declaration moves to another task whose proof id is unchanged since the review, the review stays reusable. Recording the binding in the review entry would close that. Not done: it needs a ledger entry format change outside this task's Write list., 12.2 [note] A plan's `## Smoke` applicability uses the changed paths plus the plan's own Write paths (as the gate snapshot already does), so a plan that lists a path under the smoke paths in a task's Write is held to it even before the file changes.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 93.3 s (expected 90 s)
+    Time: 93.3 s in the run, against 90 s at growing; 827 tests
+    Test files over 30 s: none
+- Ran long: the project's check took 93.3 s (expected 90 s); it passed, and a follow-up is offered
+- Proof lines: task 1 0750a2097c1a; task 2 0dc98db92ff3; task 3 9a074cb50a57; task 4 dfd6c0ff1f5d; task 5 d39a09d3545f; task 6 bc5a3cef8772; task 7 a3069ef2661b; task 8 b5d9ac5288b0; task 9 4b6f52cb7cee; task 10 bc1c24a5d7ca
+- Inputs: version 1 · project 455251e882c93b0b93fce54590ee067982df8b3979ecdfc49a996570c880f29d · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 4883910a479b79e98fb80a7939ad22267c1522aa2f028d94dbab868905a7fbe5 · proof 2 6eb7f6011f8304b95d496cd8e37c0a4cbcc12115a6630537cb9945bc14b4e14c · proof 3 61d0be98830b5ecff89d9da17e8ebb63d80d35fc19fbbe3e3f8505dc598bd1f1 · proof 4 050c3133122081c110a765219e14a5660326409b17c59d2549c17414c8d863c9 · proof 5 1ebafadba3503ace732c5beaa70a211bda9b1341199edcc3339da7359962a5c7 · proof 6 1e8e7f9fd104035e9e03828bd377d491f94f39ab97ba2fdb51519f7166cd4c6f · proof 7 eec08a928667bd1413f7242bb8c561195c8aacb4b6dda34819a4bf4d510c5eff · proof 8 b6287fcf8000de8025747c4ce9765fe014e1ac45570687384e4efea44afade3c · proof 9 6edd0ae8c1ca501cedb89dcb8b358e54e3969e8ea653d673065960ee27fc9301 · proof 10 a65cfc813a0eb49e9386926f4605cdd7bfd180937fe796af6e3103c1d56df16f
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed; task 10 passed
+- Checked on: code 164ce37636ac17ba6acaf886ca057b29158be69a · default branch 1c478b8c3e38e919f1c417da2cd61734d62abd4c · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 5; differs from the task, task 6; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10
+
+## Checked
+Re-review at commit `aacc1dd97` (diff `59774d906..aacc1dd97`, Task 10 edits across `tests/govkit/advance-smoke.test.mjs` and `tests/govkit/advance.test.mjs`), earlier delivery review entry 20 (`7e8bb13cc`), evidence entry 23, updated `plans/verification-hardening-and-research-citations/change.md` (Task 10), mechanical check on `aacc1dd97`, `git diff main -- tests/govkit/advance.test.mjs` (empty), and `govkit/standards/test-operations.md`. Everything unchanged since `59774d906` is unchanged since entry 20.
+
+## Judgment
+Verdict: **passed**.
+
+Task 10 cleanly resolves the entry 20 test-time finding:
+- `tests/govkit/advance-smoke.test.mjs` preserves all five CLI and non-CLI smoke cases previously added by Task 3 (undeclared, unjustified exemption, unbound proof, valid passing CLI smoke still requiring review, and non-CLI completing with `reviewerMode: 'none'`), split cleanly into two tests that pass in 14.4 s (well under the 30 s per-file limit).
+- `tests/govkit/advance.test.mjs` is restored to `main` (empty diff against `main`), so `Test files over 30 s: none` in the mechanical check. Its listing under "Named by a step, and not changed" is expected from reverting Task 3's additions.
+- The project check passes all 827 tests with 0 failures (`93.3 s` against the `90 s` growing target; per `govkit/standards/test-operations.md`, a slow everyday run is reported and offered as a follow-up rather than failed).
+- No unplanned edits were introduced (`Changed outside all task write scopes: none`), no uncovered always-ask actions were taken (`Actions that needed a yes: none` in entry 23), and meaning, scope, kit text, docs, and smoke verification remain as judged in entries 18 and 20.
+
+## Findings
+- [note] Evidence note 12.1 and the `UNIFIED_PLAN()` hardcoded model note from entry 18 stand unchanged.

@@ -337,3 +337,66 @@ Actions: none
 - 10.2 `tests/govkit/advance.test.mjs`: revert the Task 3 additions back to `main` (`git checkout main -- tests/govkit/advance.test.mjs`) so `tests/govkit/advance.test.mjs` has zero diff against `main`.
 Proof: `node --test tests/govkit/advance-smoke.test.mjs` passes with 0 failures.
 Where: a worker
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/lib/action.mjs: +31 -8`
+- `- govkit/bin/lib/advance.mjs: +6 -3`
+- `- govkit/bin/lib/config.mjs: +22 -2`
+- `- govkit/bin/lib/deliver-core.mjs: +6 -2`
+- `- govkit/bin/lib/deliver.mjs: +2 -2`
+- `- govkit/bin/lib/gates-core.mjs: +43 -1`
+- `- govkit/bin/lib/hand-core.mjs: +21 -17`
+- `- govkit/bin/lib/loop-core.mjs: +2 -2`
+- `- govkit/bin/lib/loop.mjs: +1 -1`
+- `- govkit/bin/lib/models-core.mjs: +33 -1`
+- `- govkit/bin/lib/plan.mjs: +27 -1`
+- `- govkit/bin/lib/record-cmd.mjs: +9 -3`
+- `- govkit/bin/lib/records-core.mjs: +49 -0`
+- `- govkit/cards/delivery-review.md: +2 -2`
+- `- govkit/docs/action-command.md: +26 -0`
+- `- govkit/docs/hand-over.md: +7 -8`
+- `- govkit/rules/ratings.md: +2 -5`
+- `- govkit/start-limits.txt: +1 -1`
+- `- govkit/text-limits.txt: +3 -3`
+- `- tests/govkit-slow/action-intent.test.mjs: +15 -0`
+- `- tests/govkit-slow/deliver.test.mjs: +34 -0`
+- `- tests/govkit-slow/delivery-gates.test.mjs: +40 -0`
+- `- tests/govkit-slow/hand-packets.test.mjs: +19 -2`
+- `- tests/govkit-slow/loop-hand.test.mjs: +5 -5`
+- `- tests/govkit/advance-smoke.test.mjs: +114 -0`
+- `- tests/govkit/cli-flags.test.mjs: +52 -0`
+- `- tests/govkit/cli-smoke.test.mjs: +55 -0`
+- `- tests/govkit/config.test.mjs: +47 -0`
+- `- tests/govkit/execution-exceptions.test.mjs: +28 -1`
+- `- tests/govkit/gates-core.test.mjs: +64 -0`
+- `- tests/govkit/loop-cli.test.mjs: +2 -1`
+- `- tests/govkit/loop-integration.test.mjs: +3 -3`
+- `- tests/govkit/loop.test.mjs: +9 -8`
+- `- tests/govkit/plan.test.mjs: +63 -0`
+- `- tests/govkit/record.test.mjs: +39 -1`
+
+## What the agent proved
+- task 1: done — Executor escalates directly and strong-executor retains its retry.
+- task 2: done — Handed tasks with a Profile above the worker ceiling are now refused unless the plan carries the exact exception, with a hash check after approval; a coupling warning was added.
+- task 3: done — Trusted review.smoke_paths and a shared Gate 6 smoke contract (declared, bound, passing, current, reviewed) enforced in advance and in delivery's reviewer choice; the five named test files pass.
+- task 4: done — Added a structural CLI flag registry guard and omission witnesses.
+- task 5: done — Research answers: are validated at submit and remapped, with projected plan citations, on change-scoped append.
+- task 6: done — Task 6 done: only 6.5 needed an edit; 6.1 to 6.4 were already in the worktree and passed.
+- task 7: done — Applied final wording edits to ratings.md, delivery-review.md, hand-over.md, and action-command.md, and lowered text-limits.txt and start-limits.txt.
+- task 8: done — Added tests/govkit/cli-smoke.test.mjs: three real, unmocked CLI runs in scratch git repos covering the question-citation refusal, the worker-ceiling refusal and the executor coupling warning.
+- task 9: done — Corrected loop fixtures, default executor coupling warning and negated smoke wording.
+- task 10: done — Moved smoke coverage to a standalone fast test file and restored the original advance tests to main.
+- delivery check: passed
+
+## Human acceptance
+1. none
+
+## Follow-ups raised
+- print-the-exact-allowed-scope-until-owne-20261219 (offered): Print the exact allowed/scope/until/owner syntax required by test-times.mjs permissionOf() in the slow-file refusal message
+- plan-and-build-govkit-measure-host-log-d-20261219 (open): Plan and build govkit measure host log discovery, verified active model pricing, and completion ROI metrics (strategy-layer observation aligned with objectives)
+- pass-modeid-auto-or-bypasspermissions-in-20261219 (open): Pass modeId (auto or bypassPermissions) in launch-core.mjs when launching headless claude workers on Paseo
+
+## What acceptance does
+- Merge change/verification-hardening-and-research-citations into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
