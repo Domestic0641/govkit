@@ -303,9 +303,10 @@ Profile: medium.planner: final wording for kit rule, card, and documentation (sc
 ### 8. Final real non-mocked isolated CLI smoke verification
 Realizes: verification-hardening-and-research-citations
 Write: `new: tests/govkit/cli-smoke.test.mjs`
-Read: `govkit/bin/govkit.mjs`
+Read: `govkit/bin/govkit.mjs`, `tests/govkit/fixtures.mjs`
 Verify: command
 Actions: none
 - 8.1 `new: tests/govkit/cli-smoke.test.mjs`: invoke candidate `node govkit/bin/govkit.mjs` in an isolated temp git repo (no mocks), verifying end-to-end changed exit codes and diagnostic output for (a) refusing a `question` citation in `Research relied on` and (b) pre-review worker ceiling refusal and 4-file/2-dir `executor` coupling warning, cleaning up the temp dir in `finally`.
 Proof: `node --test tests/govkit/cli-smoke.test.mjs` passes with 0 failures.
 Where: a worker
+Profile: strong-executor: constructing a faithful isolated non-mocked CLI repo fixture with governed planning lifecycle and research ledger
