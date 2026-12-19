@@ -215,12 +215,12 @@ test('host and project matrix layers respect sets and direct overrides and list 
     writeFileSync(join(xdg, 'govkit', 'model-roles.yaml'), matrix + 'profile_sets:\n  chosen:\n    workers:\n      executor:\n        model: set-model\nactive_set: chosen\nworkers:\n  executor:\n    thinking: low\n');
     let p = resolveProfiles({kitRoot: kitDir, repo, env});
     assert.deepEqual([p.executor.provider, p.executor.model, p.executor.thinking], ['bridge', 'matrix-model', 'low']);
-    assert.match(modelsList({...ctx(repo, env), env}).output, /workers: alpha.*host/);
+    assert.match(modelsList({...ctx(repo, env), env}).output, /Active providers \(host\): workers: alpha/);
     writeFileSync(join(repo, 'govkit.yaml'), matrix.replace('matrix-model', 'project-model') + 'workers:\n  executor:\n    thinking: high\n');
     git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'project matrix');
     p = resolveProfiles({kitRoot: kitDir, repo, env});
     assert.deepEqual([p.executor.model, p.executor.thinking, p.executor.modelLevel], ['project-model', 'high', 'project']);
-    assert.match(modelsList({...ctx(repo, env), env}).output, /workers: alpha.*project/);
+    assert.match(modelsList({...ctx(repo, env), env}).output, /Active providers \(project\): workers: alpha/);
   } finally { rmSync(xdg, {recursive: true, force: true}); }
 }));
 
@@ -290,8 +290,10 @@ test('CLI govkit models provider switches groups and profiles, clears selections
     // Switch group (planners) and override individual profile (high.reviewer)
     const r1 = spawnSync(process.execPath, [CLI, 'models', 'provider', 'planners', 'alpha'], {cwd: repo, encoding: 'utf8', env});
     assert.equal(r1.status, 0, r1.stderr);
+    assert.match(r1.stdout, /active providers: planners: alpha/);
     const r2 = spawnSync(process.execPath, [CLI, 'models', 'provider', 'high.reviewer', 'beta'], {cwd: repo, encoding: 'utf8', env});
     assert.equal(r2.status, 0, r2.stderr);
+    assert.match(r2.stdout, /active providers: planners: alpha, high\.reviewer: beta/);
 
     // govkit models displays active providers and resolved slots immediately
     const list = spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env});
@@ -315,10 +317,12 @@ test('CLI govkit models provider switches groups and profiles, clears selections
     // Clear one target, then clear all
     const clrOne = spawnSync(process.execPath, [CLI, 'models', 'provider', 'high.reviewer', 'default'], {cwd: repo, encoding: 'utf8', env});
     assert.equal(clrOne.status, 0, clrOne.stderr);
+    assert.match(clrOne.stdout, /active providers: planners: alpha/);
     assert.doesNotMatch(spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env}).stdout, /high\.reviewer: beta/);
 
     const clrAll = spawnSync(process.execPath, [CLI, 'models', 'provider', 'default'], {cwd: repo, encoding: 'utf8', env});
     assert.equal(clrAll.status, 0, clrAll.stderr);
+    assert.match(clrAll.stdout, /active providers cleared in/);
     assert.doesNotMatch(spawnSync(process.execPath, [CLI, 'models'], {cwd: repo, encoding: 'utf8', env}).stdout, /Active providers/);
   } finally {
     rmSync(xdg, {recursive: true, force: true});

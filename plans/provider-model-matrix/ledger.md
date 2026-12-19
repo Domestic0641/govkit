@@ -495,3 +495,38 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 7
 - entry 11
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: provider-model-matrix
+action: execute
+route: delivered
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 68ed6ee55
+summary: Reported active provider selection and cleared state from modelsProvider, cleaned up modelsList/hostSettings messages, and asserted stdout in CLI tests.
+task: 5
+outcome: done
+worker: this session
+
+## Done
+Updated `govkit/bin/lib/models.mjs` so `modelsProvider` reports the new active provider selection (`active providers: ... (updated <file>)`) or cleared state (`active providers cleared in <file>`), removed the duplicate `(${level})` suffix in `modelsList`, and included `providers, active_providers` in `hostSettings` unknown-key errors. Updated `tests/govkit/provider.test.mjs` to assert `govkit models provider` stdout on set, single-target clear, and clear-all.
+
+## Proof observed
+`node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs`: 15/15 tests passed (exit 0). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

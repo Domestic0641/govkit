@@ -57,7 +57,7 @@ function hostSettings(env, roles) {
     throw new Error(`${file} cannot be read: ${e.code ?? e.message}`);
   }
   const doc = parse(source, file), directProfiles = slotsOf(doc, file), profileSets = {};
-  for (const k of Object.keys(doc)) if (!['version', 'roles', 'tiers', 'workers', 'profile_sets', 'active_set', 'providers', 'active_providers'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, active_set, profile_sets, tiers, workers and roles`);
+  for (const k of Object.keys(doc)) if (!['version', 'roles', 'tiers', 'workers', 'profile_sets', 'active_set', 'providers', 'active_providers'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, active_set, profile_sets, providers, active_providers, tiers, workers and roles`);
   if (doc.profile_sets !== undefined) {
     if (!isMap(doc.profile_sets)) throw new Error(`${file}: profile_sets is not a mapping`);
     for (const [setName, setBlock] of Object.entries(doc.profile_sets)) {
@@ -180,7 +180,7 @@ export function modelsList(ctx, {plan} = {}) {
   const slots = resolveProfiles({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, roles: kit});
   const lines = [plan ? `Models for each role, with the choices of the change ${plan}${ratings ? ` and its ratings (openness ${ratings.openness}, reach ${ratings.reach})` : ' (it has no ratings yet)'}:` : 'Models for each role:'];
   if (projActive || hostActive) lines.push(`Active profile set: ${[projActive ? `${projActive} (project)` : null, hostActive ? `${hostActive} (host)` : null].filter(Boolean).join(', ')}.`);
-  for (const [level, active] of [['project', projectProviders], ['host', hostProviders]]) if (Object.keys(active).length) lines.push(`Active providers (${level}): ${formatActiveProviders(active)} (${level}).`);
+  for (const [level, active] of [['project', projectProviders], ['host', hostProviders]]) if (Object.keys(active).length) lines.push(`Active providers (${level}): ${formatActiveProviders(active)}.`);
   for (const r of Object.values(roles)) {
     const covers = coverOf(roles, r.role), by = r.named.length ? r.named.map(n => `your ${n.field} at the ${n.level} level`).join(' and ') : null;
     const why = r.profile === null ? 'the role has no slot; its model is the kit\'s' : by ? `decided by ${by}${r.named.length < FIELDS.length ? `; the rest by ${r.profileWhy}` : `; the slot it would pick is ${r.profile}`}` : r.profileWhy;
@@ -222,15 +222,16 @@ export function modelsProvider(ctx, {target, provider}) {
   const no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, 'Nothing was changed.');
   const file = hostFile(ctx.env);
   if (!file || !existsSync(file)) throw no('no-host-file', 'the host file does not exist; define providers there first.', 'stop');
-  let content;
+  let content, active;
   try {
     hostSettings(ctx.env, kitRoles(ctx.kitRoot));
     const doc = parse(readFileSync(file, 'utf8'), file), next = applyActiveProvider(doc, target, provider, file);
+    active = next.active_providers;
     content = `# Host choice of models for govkit.\n${renderReadableYaml(next)}`;
     parse(content, file);
   } catch (e) { throw no('unreadable-choice', e.message, 'stop'); }
   writeFileSync(file, content);
-  return {output: `active provider selection updated in ${file}\n`};
+  return {output: active ? `active providers: ${formatActiveProviders(active)} (updated ${file})\n` : `active providers cleared in ${file}\n`};
 }
 
 function planningStarted(repo, plan) {
