@@ -113,3 +113,22 @@ The matrix serves the approved purpose. Keeping sets and using a separate pure r
 - [open] Name affected slow hand-over proof in a task and remove unchanged code reruns from the documentation-only proof. · evidence: tests/govkit-slow/hand-packets.test.mjs exercises model resolution at launch; project slow-lane rule; documentation task reruns two suites after only prose changes · touches: tasks
 - [open] Remove blanket permission to raise existing module limits 'if needed'; plan the seam or return with a measured, justified exception. · evidence: tasks for configuration wiring and CLI dispatch allow limit updates without a bound despite rejecting inlining on size grounds · touches: tasks
 - [open] Complete the brief established-practice comparison required at middle risk/openness, focused on the decision still at issue (unambiguous selection versus clearing). · evidence: research 444 explicitly did not compare external practice; the approved alternatives compare dispatch forms but miss the reserved-name collision · touches: tasks
+
+---
+
+entry: 3
+kind: owner-answer
+record: plan-ledger
+plan: provider-model-matrix
+action: level
+route: raised
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 8760af681
+summary: level: risk high (plan provider-model-matrix)
+
+
+## Rounds answered
+- risk high · raised: risk: Shared-host CLI edits ~/.config/govkit/model-roles.yaml across projects and can launch a more expensive model; reverting this branch restores neither the host file nor spent money
+- ratings: sha256:d9ca700054c4c73a1128f95c17186e2c966abfe76ab8c6d6086bd432726bcb81

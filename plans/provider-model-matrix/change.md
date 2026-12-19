@@ -5,7 +5,7 @@ Items: provider-model-matrix
 - model-selection: Today, switching providers across planners, reviewers, and workers requires duplicating whole `profile_sets` for every combination of providers. Pairing different providers for cross-model planning and review means maintaining combinatorial copies instead of defining each provider's models once.
 
 ## Ratings & models
-Risk: middle: Affects model selection and config validation across all hand-overs, preserves profile_sets and worker ceiling checks, reversible via git
+Risk: high: Affects model selection and config validation across all hand-overs, preserves profile_sets and worker ceiling checks, reversible via git · raised: Shared-host CLI edits ~/.config/govkit/model-roles.yaml across projects and can launch a more expensive model; reverting this branch restores neither the host file nor spent money
 Openness: middle: YAML schema, CLI subcommand, and precedence rules with profile_sets and direct overrides are settled in the plan
 Reach: middle: Touches new model-matrix-core.mjs, config.mjs, models.mjs, govkit.mjs, capabilities/model-selection.md, docs/hand-over.md, and tests
 Models: planner=medium.planner, plan-reviewer=medium.reviewer, delivery-reviewer=medium.planner, worker=executor, live-check=deepseek/deepseek-flash
