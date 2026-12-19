@@ -11137,3 +11137,65 @@ Planner: when you say yes, it starts on the medium tier's medium.planner (antigr
 - The wanted items are recorded, in this order: item 1, Harden execution reliability, verification checks, research citations, and ROI metrics (verification-hardening-and-research-citations); item 2, Squash completed changes and keep plans and records private (clean-history-and-private-records).
 
 How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+
+---
+
+entry: 101
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-19
+session: d9f105d8-d427-4eeb-8f5b-c2552cfe4c3a
+authority: 1
+base: 1c478b8c3
+summary: Approve intent for upstream-limit-warnings (shift mechanical growth guards to warn earlier instead of blocking late)
+concerns: upstream-limit-warnings (kit-text, execution, review)
+checked: 2026-12-19T03:43:24.503Z
+recorded: 2026-12-19T03:44:21.476Z
+
+
+## Approved
+- item upstream-limit-warnings
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Relaxes late hard-stops in completion and delivery-review while preserving growth protection via upstream warnings
+- Openness: low: Exact three guards, failure modes, and upstream warning behavior are settled
+- Reach: high: Touches core govkit library modules (action, complete, deliver, loop) and two capability requirements (kit-text R2, review R9)
+
+### Item 1 of 1: Shift mechanical growth guards to warn earlier instead of blocking late
+
+- Capability: kit-text (existing), execution (existing), review (existing)
+- Depends on: nothing
+
+**Why**
+
+Mechanical guards for code line counts, kit-text byte limits, and per-file test runtimes currently stay silent during planning and execution, then hard-block delivery review or completion. Shifting them to warn earlier on touched files keeps the protection against unmitigated growth without interrupting workflow at the end of a change.
+
+**What changes**
+
+- Task execution warns immediately after a passing proof when files touched by that task exceed code line limits, kit-text byte limits (over or under), or the per-file test time limit.
+- Kit-text limit checks warn rather than fail when text was trimmed and limits can be lowered, while still blocking unapproved growth; planned kit-text growth already approved in the plan does not trigger a second completion stop.
+- Code-surface line-limit warnings highlight newly-over touched files instead of burying them in repo-wide background noise.
+- Slow test files over the per-file runtime limit warn during execution and auto-offer a follow-up at delivery review instead of bouncing the change back as a blocking finding.
+
+**You will see**
+
+- A task that touches an over-limit code file, kit-text file, or slow test file prints a non-blocking warning in its task result immediately after proof passes.
+- Trimming kit text without running `--lower`, or completing a change whose kit-text growth was already approved in the plan, no longer blocks delivery review or completion.
+- A slow test file surfaces a warning and offered follow-up rather than halting delivery review.
+
+**Not included**
+
+- Removing any of the three growth guards or raising existing limits in `code-limits.txt` or `text-limits.txt`.
+- Splitting existing oversized modules or test files (covered by `split-oversized-bin-modules` and `split-oversized-test-files`).
+
+Planner: when you say yes, it starts on the high tier's high.planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness low, reach high (the tier follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Shift mechanical growth guards to warn earlier instead of blocking late (upstream-limit-warnings).
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
