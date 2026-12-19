@@ -95,3 +95,34 @@ None are needed beyond this change's own branch and the project's publishing set
 Say yes to approve and begin.
 ## What changed
 first approval
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: plan-review
+route: findings
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 6972352f5
+summary: Revise the reach rating, gate wiring, citation handling, smoke proof and worker assignments before execution.
+reviewer: independent · openai-codex/gpt-6.2-astra
+level: challenge
+meaning-unchanged: yes
+
+## Checked
+Commit 6972352f5: approval ledger entry 1, plan and item, capability purposes and requirements, cited research reports 426–431, task write sets, Tests, Documentation, kit text proof and supplied standards. Compared plan-check callers in action.mjs and record-cmd.mjs, packet selection in hand.mjs and the reach rubric in ratings.md.
+
+## Judgment
+Findings. Middle risk and openness are defensible: these reversible gates affect workflow decisions, with bounded design alternatives. Reach is not middle. The Parts affected inventory covers the named task writes. The approved threshold for independent re-review should stand; do not implement the contradictory unconditional language in Intent. Host schema samples support parser design, not completeness for every session; explicit unknown coverage is preferable to a false zero. The 20-plan audit supports a warning, not a hard coupling cutoff. Five-file tasks warrant decomposition review; no token estimate establishes a 60k breach.
+
+## Findings
+- [open] Rate reach high and revisit the resulting profile selection through the approval route · evidence: ratings.md calls many parts high; the plan changes five capabilities and gates from task launch through completion, not a few adjacent parts · touches: meaning
+- [open] Close the undeclared-smoke loophole and name a real command proving this CLI change itself. Show a CLI change with no declaration refused, a non-CLI change not blocked, and passing current evidence accepted · evidence: task 4.1 only checks when a proof is declared; every planned Proof runs tests or a text-limit check · touches: tasks
+- [open] Ensure a citation to an answered question cannot silently omit its answering report; prove the contents of a fresh review packet, not just plan validation · evidence: task 7.2 accepts answered questions, while hand.mjs selects ledger entries by the exact cited number. The approved rejection of silent substitution leaves explicit citation of the report as a simpler alternative · touches: tasks
+- [open] Wire resolved ceilings and scoped approval evidence into the actual pre-review check and test that entry point with an unapproved exception as well as an approved one · evidence: task 2 supplies context only in record-cmd.mjs, but action.mjs independently invokes checkPlan for the plan gate; listing an exception is not itself approval · touches: tasks
+- [open] Assign judgment profiles with reasons for final rubric, card, template and documentation wording; separate mechanical edits from judgment or name an authorized route. Split log readers, pricing and metric aggregation where independently provable · evidence: tasks 1, 4 and 9 assign wording to strong-executor, task 3 has no profile and proves only byte size, and task 8 bundles independently testable seams despite the delegation rubric · touches: tasks
+- [open] Reconcile the protected intent and definition of done with the approved exclusion rather than leaving two incompatible acceptance criteria · evidence: Intent requires independent re-review for substantive findings, while the approval explicitly retains the existing threshold and excludes mandatory re-review on small findings · touches: meaning
