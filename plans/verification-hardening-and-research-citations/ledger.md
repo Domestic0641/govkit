@@ -1230,3 +1230,33 @@ summary: the owner answered 2 rounds of findings
 ## Rounds answered
 - entry 18
 - entry 20
+
+---
+
+entry: 22
+kind: delivery-review
+record: plan-ledger
+plan: verification-hardening-and-research-citations
+action: delivery-review
+route: blocked
+date: 2026-12-19
+session: 80f34b95-206e-4d5d-b896-79ce1ab574ce
+authority: none needed
+base: 1558a71ff
+summary: Blocked on slow-file guard for tests/govkit/advance.test.mjs; owner chose option 1 to move the 2 smoke tests into new tests/govkit/advance-smoke.test.mjs.
+reviewer: same context · model unknown
+
+## Proofs run
+the check is running (run 0003-6fe440e8): no result may be recorded until it ends; the next check is at 2026-12-19T03:42:00.000Z
+
+## Mechanical check
+the check is running (run 0003-6fe440e8): no result may be recorded until it ends; the next check is at 2026-12-19T03:42:00.000Z
+
+## Checked
+Commit 1558a71ff and owner direction ("1") to move our 2 smoke tests out of `tests/govkit/advance.test.mjs` into `new: tests/govkit/advance-smoke.test.mjs` and restore `advance.test.mjs` to `main`.
+
+## Judgment
+Blocked on `slow-file` guard for `tests/govkit/advance.test.mjs` (43.7 s); returning to planning to add Task 10 moving our 2 new smoke tests into `new: tests/govkit/advance-smoke.test.mjs` and reverting `tests/govkit/advance.test.mjs` to `main` per owner choice 1.
+
+## Findings
+- [open] Move the 2 new smoke tests out of `tests/govkit/advance.test.mjs` into `new: tests/govkit/advance-smoke.test.mjs` and revert `tests/govkit/advance.test.mjs` to `main` so `slow-file` does not trigger · evidence: `slow-file` guard on `tests/govkit/advance.test.mjs` (43.7 s) and owner choice 1 · touches: delivery
