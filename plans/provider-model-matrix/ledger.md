@@ -530,3 +530,115 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: provider-model-matrix
+action: delivery-review
+route: passed
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: 7c8d2556f
+summary: Re-review passed: Task 5 reports the new active provider selection (or cleared state) from modelsProvider, cleans up modelsList and hostSettings messages, and asserts stdout in CLI tests; all 4 scenarios and mechanical checks pass.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/code-limits.test.mjs` · exit 0 · 3.2 s
+    # Subtest: provider selection sets, clears one, clears all and refuses invalid choices
+    ok 28 - provider selection sets, clears one, clears all and refuses invalid choices
+      ---
+      duration_ms: 0.452123
+      type: 'test'
+      ...
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3165.235689
+- task 2 · `node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` · passed · 122.8 s (expected 120 s)
+    # Subtest: CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+    ok 115 - CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+      ---
+      duration_ms: 2935.319152
+      type: 'test'
+      ...
+    1..115
+    # tests 115
+    # suites 0
+    # pass 115
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 122700.99266
+- task 3 · `node --test tests/govkit/provider.test.mjs tests/govkit/code-limits.test.mjs` · exit 0 · 5.9 s
+    # Subtest: CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+    ok 10 - CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+      ---
+      duration_ms: 2129.63853
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5880.799924
+- task 4 · observation: not run by the command · Proof: Inspect `govkit/docs/hand-over.md` and `govkit/docs/action-command.md` against the implemented schema and CLI.
+- task 5 · `node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 6.2 s
+    # Subtest: CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+    ok 15 - CLI govkit models provider switches groups and profiles, clears selections, and refuses invalid input without editing
+      ---
+      duration_ms: 2053.633501
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6184.700358
+
+## Mechanical check
+- Size: 9 files changed, +387 -68 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 8): Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file, since `tests/govkit/code-limits.test.mjs` does not exist)., task 3 (entry 9): Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 112.3 s (expected 90 s)
+    Time: 112.3 s in the run, against 90 s at growing; 855 tests
+    Test files over 30 s: tests/govkit/advance.test.mjs 42.9 s in the run (old)
+- Ran long: proof `node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-limits.test.mjs tests/govkit-slow/hand-packets.test.mjs` of task 2 took 122.8 s (expected 120 s); the project's check took 112.3 s (expected 90 s); it passed, and a follow-up is offered
+- Proof lines: task 1 7d4ca4baaec2; task 2 84df03b9e791; task 3 181698888d3d; task 4 f9e81e4c2c1e; task 5 6114c7fe2ff2
+- Inputs: version 1 · project da33552995602e6e820d1add202395391f08871845bf4fd3007c22b95079e083 · policy sha256:47879137ad203267aca76a7840f6e8aa8bd315c54b8a7a78dc7f2a4b24b1b58d · proof 1 14a2f569e94e1fad565c9a5236ecfd5fee3fe367dcad61851838f7e65e6e88a5 · proof 2 6254f1a48ea3ad3a339c50412cbcaff957645c607cd6de1bb26c17d9a172ee25 · proof 3 714b48f2cdb4cc15ad11da847f84a4c2b2ca3bb4243621ff1d71dd1d1c3e617f · proof 4 9386f73e61040d0cc66caf798a583bb14149c93460a31e0ebeaf7577651e4b1b · proof 5 44c3680a37e1757266f6b8ca46ba32bed7a578a7428befe05104aaa05cea8482
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 observation; task 5 passed
+- Checked on: code 45426db5c73c8baed297a1c796224d7e53b976fe · default branch 68126dcc836b2ae1c44e6f3e01506935b22b7467 · project check passed
+flags: proof is an observation only, task 4; differs from the task, task 2; differs from the task, task 3
+
+## Checked
+- Re-review at `7c8d2556f` (diff `9ebb702ae..7c8d2556f`), covering Task 5, evidence entry 13, `plans/provider-model-matrix/change.md` at HEAD, the mechanical check at `77e75db58`, and the two earlier findings from entry 11.
+
+## Judgment
+Passed. Task 5 resolves both the open finding and the note from entry 11 without introducing unplanned changes or exceeding `# Intent`:
+- `modelsProvider` in `govkit/bin/lib/models.mjs` now reports `active providers: ${formatActiveProviders(active)} (updated ${file})` when active selections remain and `active providers cleared in ${file}` when cleared, satisfying Scenario 2 ("and the new active selection is reported").
+- `modelsList` no longer repeats `(${level})` on the active-providers line, and `hostSettings` includes `providers, active_providers` in its unknown-key error message.
+- `tests/govkit/provider.test.mjs` asserts the updated `modelsList` format and asserts `govkit models provider` stdout on set, profile override, single-target clear, and clear-all via real CLI subprocesses without mocks.
+- Proof for Task 5 (`node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs`, 15/15) and the full project check (855 tests) passed in the mechanical check; no actions needed a yes.
+- Scenarios 1, 3, and 4 remain satisfied by the unchanged implementation and proofs verified in entry 11 (evidence entries 6, 8, 9, 10) and re-confirmed by the mechanical check.
+
+## Findings
+none

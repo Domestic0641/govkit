@@ -190,3 +190,36 @@ Actions: none
 - 5.2 `tests/govkit/provider.test.mjs`: Assert `govkit models provider` stdout reports the updated active provider selection and cleared state.
 Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs` passes.
 Where: a worker
+
+# Delivery
+
+## Diff summary
+- `- govkit/bin/govkit.mjs: +5 -5`
+- `- govkit/bin/lib/config.mjs: +8 -17`
+- `- govkit/bin/lib/model-matrix-core.mjs: +94 -0`
+- `- govkit/bin/lib/models.mjs: +25 -38`
+- `- govkit/docs/action-command.md: +1 -1`
+- `- govkit/docs/hand-over.md: +69 -6`
+- `- tests/govkit/code-limits.txt: +1 -0`
+- `- tests/govkit/models.test.mjs: +38 -0`
+- `- tests/govkit/provider.test.mjs: +146 -1`
+
+## What the agent proved
+- task 1: done — Added pure provider matrix module govkit/bin/lib/model-matrix-core.mjs, unit tests in tests/govkit/models.test.mjs, and its code-limits.txt entry.
+- task 2: done — Wired provider matrix into host/project config, resolution, display, and safe host switch.
+- task 3: done — Added govkit models provider CLI subcommand and CLI subprocess tests.
+- task 4: done — Documented provider model matrix and govkit models provider CLI in hand-over.md and action-command.md.
+- task 5: done — Reported active provider selection and cleared state from modelsProvider, cleaned up modelsList/hostSettings messages, and asserted stdout in CLI tests.
+- delivery check: passed
+
+## Human acceptance
+1. provider-model-matrix · Providers define a model matrix selectable by group or profile · Resolving from a provider matrix (proof): `govkit models` resolves each slot from the selected provider's `tiers`/`workers` (with `researcher` falling back to `executor`), per-profile overrides winning over groups, and direct overrides winning on top
+2. provider-model-matrix · Providers define a model matrix selectable by group or profile · Switching active providers from the CLI (proof): `govkit models provider <target> <provider>` (or `default` to clear) updates host `model-roles.yaml` and reports the new selection; invalid provider, target, or missing profile refuses without editing the file
+3. provider-model-matrix · Providers define a model matrix selectable by group or profile · Invalid or incomplete provider selection (proof): Model resolution refuses when `active_providers` at host or project level names an undefined provider, unknown group/profile, or provider missing a targeted slot, naming the file, selection, and what is missing
+4. provider-model-matrix · Providers define a model matrix selectable by group or profile · Displaying the active matrix and keeping profile sets working (proof): `govkit models` prints active provider selections (group and per-profile) alongside each resolved slot's provider, model, and effort, while `profile_sets` and `active_set` continue to work unchanged
+
+## Follow-ups raised
+- revising-an-open-plan-to-add-an-executio-20261219 (offered): Revising an open plan to add an Execution exception fails on route planning plan written --owner
+
+## What acceptance does
+- Merge change/provider-model-matrix into main, apply item requirement deltas, publish as policy says, and remove the change branch/worktree.
