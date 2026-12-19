@@ -143,7 +143,7 @@ not applicable: no requirements or scenarios are added, changed, or removed.
 - `new: tests/govkit/cli-flags.test.mjs`: runnable structural test guarding every `allowed` and `FOLLOW` flag in `govkit.mjs` against `VALUE`/`SWITCH` with a negative witness · used by: fast test suite
 - `new: tests/govkit/cli-smoke.test.mjs`: real non-mocked isolated CLI smoke verification invoking candidate `govkit/bin/govkit.mjs` in a temp git repo and asserting changed diagnostic output and exit codes · used by: fast test suite and `## Smoke` proof
 - `new: tests/govkit/config.test.mjs`: unit tests for `review.smoke_paths` defaults, custom paths, malformed settings, and refusal of weaker branch settings · used by: fast test suite
-- `tests/govkit/loop.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: focused unit and integration tests · used by: test suite
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit-slow/loop-hand.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/execution-exceptions.test.mjs`, `tests/govkit/gates-core.test.mjs`, `tests/govkit/advance.test.mjs`, `tests/govkit-slow/deliver.test.mjs`, `tests/govkit-slow/delivery-gates.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/research-standalone.test.mjs`, `tests/govkit-slow/action-intent.test.mjs`, `tests/govkit-slow/hand-packets.test.mjs`: focused unit and integration tests · used by: test suite
 - Evidence read: research reports `#426`, `#427`, `#429` (stopped at budget), `#430` (stopped at budget); research note `#432` (reproducible 20-plan audit + outside-practice check); `capabilities/review.md`; `govkit/rules/ratings.md`; `govkit/cards/delivery-review.md`; `govkit/text-limits.txt`.
 
 ## What changes where
@@ -310,3 +310,18 @@ Actions: none
 Proof: `node --test tests/govkit/cli-smoke.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: strong-executor: constructing a faithful isolated non-mocked CLI repo fixture with governed planning lifecycle and research ledger
+
+### 9. Remediate delivery-review findings (loop test pins, default-executor coupling warning, negated smoke wording)
+Realizes: verification-hardening-and-research-citations
+Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/gates-core.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/gates-core.test.mjs`
+Read: none
+Verify: command
+Actions: none
+- 9.1 `tests/govkit/loop-cli.test.mjs`: add `## Execution exceptions` for `task 1: high.reviewer` in `NONCHEAP` fixture (`:323-342`) so the two tests comply with pre-review worker ceiling enforcement.
+- 9.2 `tests/govkit/loop-integration.test.mjs`: update `:54` to assert `'escalate'` instead of `'retry'` on first `executor` proof failure.
+- 9.3 `govkit/bin/lib/plan.mjs`: in `planWarnings` (`:1045`), treat omitted `Profile:` on non-`here` worker tasks (`t.profile == null`) as defaulting to `'executor'` so the 4+ file / 2+ dir coupling warning fires for default-executor tasks too.
+- 9.4 `govkit/bin/lib/gates-core.mjs`: in `smokeInput` (`:315`), strip negated mock phrases (e.g. `"non-mocked"`, `"no mock"`, `"no mocks"`, `"without mocks"`) before testing for mocked-only wording so `"real, non-mocked"` does not false-positive as `smoke:mocked-only-proof`.
+- 9.5 `tests/govkit/plan.test.mjs`: add regression test proving default-executor (`Profile:` omitted) 4+ file / 2+ dir tasks emit the coupling warning.
+- 9.6 `tests/govkit/gates-core.test.mjs`: add regression test proving `"real, non-mocked"` and `"no mocks"` smoke descriptions pass while genuine mocked-only descriptions still fail.
+Proof: `node --test tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/plan.test.mjs tests/govkit/gates-core.test.mjs` passes with 0 failures.
+Where: a worker
