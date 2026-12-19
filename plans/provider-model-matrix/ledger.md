@@ -266,3 +266,109 @@ Findings: Tasks 2, 3, and 4 have not been executed yet after Task 1 was committe
 
 ## Findings
 - [corrected] Tasks 2, 3, and 4 are not yet delivered. · evidence: only Task 1 has an evidence entry at c1a7acbf9 · touches: delivery · why: Returning to execute to run remaining Tasks 2, 3, and 4 via the execution loop.
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: provider-model-matrix
+action: execute
+route: delivered
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: ddb3dd3ce
+summary: Wired provider matrix into host/project config, resolution, display, and safe host switch.
+task: 2
+outcome: done
+worker: executor + planner verification
+
+## Done
+Wired `providers` and `active_providers` into `govkit/bin/lib/config.mjs` and `govkit/bin/lib/models.mjs` (`hostSettings`, `projectSettings`, `modelsList`, `modelsProvider` with pre-write `parse(content, file)` validation), and added tests in `tests/govkit/provider.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/provider.test.mjs tests/govkit/launch.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit-slow/hand-packets.test.mjs`: 120/120 tests passed (exit 0). passed
+
+## Differs from the task
+Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file, since `tests/govkit/code-limits.test.mjs` does not exist).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: provider-model-matrix
+action: execute
+route: delivered
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: ddb3dd3ce
+summary: Added govkit models provider CLI subcommand and CLI subprocess tests.
+task: 3
+outcome: done
+worker: this session
+
+## Done
+Added `govkit models provider <target> <provider|default>` and `govkit models provider default` dispatch and usage text in `govkit/bin/govkit.mjs`, and added CLI subprocess tests in `tests/govkit/provider.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/provider.test.mjs tests/govkit/code-boundaries.test.mjs`: 15/15 tests passed (exit 0). passed
+
+## Differs from the task
+Ran `tests/govkit/code-boundaries.test.mjs` (the actual code-limits test file).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: provider-model-matrix
+action: execute
+route: delivered
+date: 2026-12-19
+session: a61ff7a9-60b7-4ea6-aa51-19a95f8b22dc
+authority: none needed
+base: ddb3dd3ce
+summary: Documented provider model matrix and govkit models provider CLI in hand-over.md and action-command.md.
+task: 4
+outcome: done
+worker: this session
+
+## Done
+- `govkit/docs/hand-over.md` (owners configuring models, user documentation): Documented `providers` and `active_providers` YAML schema, reserved `default`, precedence with `profile_sets` and direct overrides, `govkit models provider` CLI, and comment-stripping rewrite behavior.
+- `govkit/docs/action-command.md` (CLI reference readers, user documentation): Added `govkit models provider` command-reference row linking to `hand-over.md`.
+
+## Proof observed
+Inspected `govkit/docs/hand-over.md` and `govkit/docs/action-command.md` against `model-matrix-core.mjs`, `models.mjs`, and `govkit.mjs`. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
