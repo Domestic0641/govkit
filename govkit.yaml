@@ -1,6 +1,6 @@
 publication: balanced
 records:
-  remote: none
+  remote: private
 check:
   command: ["node", "--import", "./govkit/examples/everyday-guard.mjs", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/govkit/*.test.mjs"]
   timeout: 15
