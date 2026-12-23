@@ -21,7 +21,7 @@ import {hashSections} from './section-hash.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {evaluateChange} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
-import {today, sessionOf, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
+import {today, sessionOf, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
 import {targetOf, stageOf, changeFolder, checkout, draftDir, readStart, updateStart, autoStart, sha256, collapse, hv, ensureExcluded, shownPath} from './target.mjs';
 import {isIntentYes, setHeader} from './target-core.mjs';
 import {orderOf} from './inputs-core.mjs';
@@ -29,7 +29,7 @@ import {refuse, Refusal, NOTHING_WRITTEN} from './refusal.mjs';
 import {hand as handRaw} from './hand.mjs';
 import {fileCorrectedResearch, stopWatcherOf, afterTakeIn, reviewerLine} from './hand-takein.mjs';
 import {handCheck, outFor} from './hand-workers.mjs';
-import {activeLoopFor, loopLines, readJson, writeJson} from './hand-store.mjs';
+import {activeLoopFor, loopLines, readJson, writeJson, takeLock, changeLockPath} from './hand-store.mjs';
 import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, onlyAtExecute} from './advance-core.mjs';
 import {pendingQueue, loopTasks, loopCommand} from './loop.mjs';
 import {accepted, acceptanceReady, recordWaiver} from './complete.mjs';
@@ -44,6 +44,7 @@ import {exceptionContextOf} from './hand-core.mjs';
 import {didYouMean} from './suggest.mjs';
 import {followUpsOf} from './follow-up.mjs';
 import {strategyProblems, queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
+import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 
 export {Refusal, checkIntakeCaller, handCheck, autoStart};
 // Counted on the default branch from the last `simplify` merge, else from the commit that added `cleanup`; growth leaves out plans and the kit's files.
@@ -126,8 +127,8 @@ export const next = (...a) => inCommand(() => nextRun(...a));
 function nextRun(ctx, {name} = {}) {
   const {repo} = ctx;
   if (name === undefined || name === null) {
-    const lines = itemLines(queuedItems(repo, defaultOrHead(repo)));
-    const out = [...(lines.length ? lines : ['no items queued']), ...directChangeWarnings(repo, ctx.kitRoot), ...reminderOf(repo), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'];
+    const view = queuedItems(repo, defaultOrHead(repo)), lines = itemLines(view), first = firstReady(view);
+    const out = [...(lines.length ? lines : ['no items queued']), ...directChangeWarnings(repo, ctx.kitRoot), ...reminderOf(repo), ...(first ? [`first ready: ${first} (govkit advance ${first})`] : []), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'];
     return {output: out.join('\n') + '\n'};
   }
   const t = targetOf(name), stage = stageOf(repo, t);
@@ -178,8 +179,11 @@ function startRun(ctx, opts = {}) {
     }
   }
   updateStart(dir, prev => ({...(prev ?? {}), action, target: t.label, stage, head, at: new Date().toISOString(), drafts: {...(prev?.drafts ?? {}), ...seededDrafts}, ...(opts.request ? {request: opts.request} : {})}));
-  const artifactPath = stage === 'open' ? join(repo, changeFile(t.name)) : join(dir, 'change.md'), queued = stage === 'open' ? null : queuedChange(repo, t.name);
-  if (action === 'planning' && queued && !existsSync(artifactPath)) writeFileSync(artifactPath, queued.text);
+  const artifactPath = stage === 'open' ? join(repo, changeFile(t.name)) : join(dir, 'change.md');
+  if (action === 'planning' && stage !== 'open') {
+    const rel = takeLock(changeLockPath(repo, `${t.name}.open`), t.label);
+    try { readsChanged(); const q = queuedChange(repo, t.name); if (q && !existsSync(artifactPath)) writeFileSync(artifactPath, q.text); } finally { rel(); }
+  }
   if (action === 'planning' && opts.request && !existsSync(artifactPath)) {
     const seedIntent = templateOf(kitRoot, 'change', 'intent').replace('- <capability and owner intent>', () => `- ${collapse(opts.request)}`);
     mkdirSync(join(artifactPath, '..'), {recursive: true});
@@ -220,7 +224,7 @@ function queuedChange(repo, name) {
   return text !== null && parsePlan(text).intent?.status === 'wanted' ? {text, ledger: readRecord(repo, planLedger(name)) ?? ''} : null;
 }
 // The owner's Intent approval a queued change carries, when it still binds the text (hash-bound, owner's words).
-function queuedYes(queued, text) {
+export function queuedYes(queued, text) {
   const last = (() => { try { return parseLedger(queued.ledger).entries; } catch { return []; } })().findLast(e => hv(e, 'kind') === 'approval');
   return !!last && isIntentYes(last) && !!hv(last, 'authority') && verifyApprovalHashes(last, text).ok;
 }
@@ -259,7 +263,7 @@ function recordSequence(ctx, seq, owner, base) {
   if (fresh.length) commitRecords({repo: ctx.repo, files: fresh, message: `intent approved: ${seq.map(q => q.id).join(', ')} queued`});
   for (const q of seq) rmSync(q.file, {force: true});
 }
-const INTENT_SECTIONS = h => [`intent: ${h.intent}`, `ratings: ${h.ratings}`];
+export const INTENT_SECTIONS = h => [`intent: ${h.intent}`, `ratings: ${h.ratings}`];
 
 function appendLedger(repo, t, entryText) {
   const lpath = join(repo, planLedger(t.name));
@@ -314,7 +318,7 @@ function reviewFacts(ctx, t, unit, ledger = [], text = '') {
 
 const indentLines = s => String(s ?? '').trim().split('\n').map(l => l ? `  ${l}` : '').join('\n');
 // The owner's (or the all-low auto) approval entry, bound to the hashes of the sections it approves.
-function approvalEntry(ctx, t, {text, base, owner, route, approved, summary, sections, shown, prior}) {
+export function approvalEntry(ctx, t, {text, base, owner, route, approved, summary, sections, shown, prior}) {
   const {kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx, nowIso = new Date().toISOString(), hashes = isChangeFormat(text) ? hashSections(text) : null;
   const entry = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route, date: today(), session: sessionOf(env), base, authority: collapse(owner), approved, checked: nowIso, recorded: nowIso, summary});
   const lines = [`artifact: ${changeFile(t.name)}`, ...(hashes ? sections(hashes) : [])].join('\n');
@@ -382,8 +386,10 @@ function intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) {
   const {repo} = ctx, plan = parsePlan(text), withPlan = stage === 'meaning' || plan.barePlanHeading || plan.tasks?.length, queued = queuedChange(repo, t.name), binding = !!queued && queuedYes(queued, text), bad = intentProblems(repo, text, defRef, '', binding);
   if (withPlan) bad.push(...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText: ''}).filter(x => !bad.includes(x)));
   if (bad.length) return {text, bad};
-  return {text, plan, bad, warnings: withPlan ? planWarnings(plan, gatesLoaded.config) : [], done: deliveredIds(repo, defRef), queuedYes: binding, queuedLedger: queued?.ledger,
-    drift: queued ? driftOf(repo, plan, approvalBase(queued.ledger), defRef) : [], seq: attempt(() => sequenceOf(repo, t, dir, defRef, plan))};
+  const seq = attempt(() => sequenceOf(repo, t, dir, defRef, plan)), names = parsePriorities(readRecord(repo, PRIORITIES_FILE) ?? '');
+  const aNotes = [...assessmentNotes(plan.intent?.strategy, names), ...(Array.isArray(seq) ? seq.flatMap(q => assessmentNotes(q.plan.intent?.strategy, names, `change.${q.id}.md: `)) : [])];
+  return {text, plan, bad, warnings: [...(withPlan ? planWarnings(plan, gatesLoaded.config) : []), ...aNotes], done: deliveredIds(repo, defRef), queuedYes: binding, queuedLedger: queued?.ledger,
+    drift: queued ? driftOf(repo, plan, approvalBase(queued.ledger), defRef) : [], seq};
 }
 
 // Advance: read what the milestone needs, let advance-core.mjs decide, apply its effects unless checking.
@@ -393,7 +399,11 @@ function advanceRun(ctx, name, opts = {}) {
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo), gatesLoaded = loadGatesConfig(repo, {kitRoot});
   // Hand-corrected change research is filed before any check reads the plan (Research relied on); the line goes first in the output.
   const fileNow = () => opts.check ? [] : fileCorrectedResearch(ctx, {repo, plan: t.name}), said = (filed, r) => filed.length ? {...r, output: `filed research: ${filed.map(n => `#${n}`).join(', ')}\n${r.output}`} : r;
-  if (stage !== 'open') { const filed = fileNow(), text = readChangeText(repo, t, stage), dir = draftDir(repo, t, stage); return said(filed, applied(ctx, t, decideIntent(t, text ? intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) : {text}, opts), opts, {text, dir})); }
+  if (stage !== 'open') {
+    const rel = opts.check ? null : takeLock(changeLockPath(repo, `${t.name}.open`), t.label);
+    try { if (rel) readsChanged(); const filed = fileNow(), text = readChangeText(repo, t, stage), dir = draftDir(repo, t, stage); return said(filed, applied(ctx, t, decideIntent(t, text ? intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) : {text}, opts), opts, {text, dir})); }
+    finally { rel?.(); }
+  }
   // A merged change's old branch often has no worktree; with --owner an interrupted clean-up is still completed.
   if (!opts.owner && hasAcceptedCompletion(repo, t)) { onlyAtExecute(opts.unchanged); return {output: `${t.label} is finished: its accepted work is in ${def}.\nnext: integrated for ${t.label}\n`, milestone: 'integrated'}; }
   checkout(repo, t, NOTHING_WRITTEN, 'open');

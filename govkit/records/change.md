@@ -22,6 +22,9 @@ Kind: <fix | simplify | addition | portfolio>
 Depth: <light | focused | full>
 Evidence: <what was checked>
 Waived: <the owner's words lowering the minimum depth> (optional)
+Priority: <one of the owner's priorities> (optional)
+Value: <high, middle or low>: <what it delivers or the barrier it removes, and for which objective> (optional)
+Effort: <low, middle or high> (optional)
 
 ## What changes
 > Plain-word bullets of what becomes true in the owner's terms.

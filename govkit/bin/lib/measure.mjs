@@ -33,7 +33,7 @@ export function loadPrices(kitRoot) {
   return {models, date: doc.date == null ? null : String(doc.date), source: doc.source == null ? null : String(doc.source)};
 }
 // The kit's verbs besides `help` (govkit.mjs reads them here), a shell command's call of one, and the tag of a message no owner typed.
-export const VERBS = 'next advance framework start rule standard hotspots items hand loop models deliver-check level measure follow-up finding research install update version release status name'.split(' ');
+export const VERBS = 'next advance framework start rule standard hotspots items assess priorities hand loop models deliver-check level measure follow-up finding research install update version release status name'.split(' ');
 const KIT_CALL = new RegExp(`(?:bin/govkit|govkit\\.mjs)["']?\\s+(${VERBS.join('|')}|help)(?![\\w-])`, 'g');
 const NOT_OWNER = /<(paseo-[a-z-]+|agent-[a-z-]+|system-[a-z-]+|task-notification|local-command-[a-z-]+)\b/;
 const handsIn = text => [...text.matchAll(/\/hand\/([a-z-]+-\d{14}(?:-\d+)?)\//g)].map(m => m[1]);

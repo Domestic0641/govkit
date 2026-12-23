@@ -10,8 +10,9 @@ import {parsePlan, follows, parseRequirements, placeholdersOf, assignmentOf, pat
 import {requirementChanges} from './complete-core.mjs';
 import {isIntentYes} from './target-core.mjs';
 import {orderOf, standardsFor as planStandardsFor} from './inputs-core.mjs';
+import {parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 import {hv} from './target-core.mjs';
-export {levelText, itemLines} from './inputs-core.mjs';
+export {levelText, itemLines, firstReady} from './inputs-core.mjs';
 
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const readWorktreeAt = (repo, _, p) => { try { return readFileSync(join(repo, p), 'utf8'); } catch { return null; } };
@@ -166,7 +167,7 @@ export function queuedItems(repo, ref) {
     states[id] = open.has(id) ? `in progress: plan ${id}` : waiting.length ? `waiting on ${waiting.join(', ')}` : 'ready';
     if (states[id] === 'ready') { const why = staleOf(repo, q.plan, ref, q.base); if (why.length) stale[id] = why; }
   }
-  return {all, wanted, delivered, states, stale, order: orderOf(wanted)};
+  return {all, wanted, delivered, states, stale, order: orderOf(wanted), priorities: parsePriorities(readRecord(repo, PRIORITIES_FILE) ?? '')};
 }
 
 // ---- hand input blocks

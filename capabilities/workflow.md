@@ -214,3 +214,20 @@ The owner may change anything directly; the kit makes a weakened policy visible 
 - THEN `govkit next` names the commit and the files until the next change is accepted, and no command refuses or asks for approval because of it
 
 (plan `testing-and-structure-controls`)
+
+### Requirement: The strategic assessment is recorded with the item (R10)
+The Strategy check of an Intent can record which of the owner's priorities an item belongs to, how far it advances the objectives and what effort it takes, with no stop of its own.
+
+#### Scenario: The Intent yes covers the assessment
+- WHEN an Intent holds an assessment and the owner says yes to it
+- THEN that yes records it, and no other command or question is needed
+
+#### Scenario: A queued item is assessed again
+- WHEN the owner says yes to a new assessment of queued items
+- THEN one command records it with the owner's words, each item's approval binds its new text, and an item whose Intent differs in anything else is refused
+
+#### Scenario: An assessment guides and never blocks
+- WHEN an item has no assessment, or work is started out of turn
+- THEN nothing is refused and no reason is asked for
+
+(plan `priority-groups`)

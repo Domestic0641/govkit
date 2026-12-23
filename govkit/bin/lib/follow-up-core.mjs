@@ -2,6 +2,7 @@
 import {footEntry, titleOf} from './foot.mjs';
 import {NAME} from './paths.mjs';
 import {hv, collapse} from './target-core.mjs';
+import {ASSESSMENT_FORMAT} from './priorities-core.mjs';
 
 export const TARGET_NEW = 'new capability';
 export const STATUSES = ['offered', 'open', 'taken', 'dropped', 'done', 'merged'];
@@ -73,7 +74,7 @@ export function mergedLines(raw) {
 export const listedFollowUps = (list, want) => list.filter(f => (want.for === undefined || f.for === want.for) && (want.status === undefined ? (want.all ? f.status !== 'merged' : f.status === 'open' || f.status === 'offered') : f.status === want.status) && (want.plan === undefined || f.seenIn === want.plan));
 export const followUpListLine = f => `- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · ${f.status} · for ${f.for} · seen in ${f.seenIn} · ${f.summary}`;
 // Strategy check (`## Strategy check` in # Intent): Kind, Depth, Evidence, and an optional Waived line holding the owner's words.
-export const STRATEGY_FORMAT = ['Kind: <fix | simplify | addition | portfolio>', 'Depth: <light | focused | full>', 'Evidence: <what was checked>', "Waived: <the owner's words lowering the minimum depth> (optional)"];
+export const STRATEGY_FORMAT = ['Kind: <fix | simplify | addition | portfolio>', 'Depth: <light | focused | full>', 'Evidence: <what was checked>', "Waived: <the owner's words lowering the minimum depth> (optional)", ...ASSESSMENT_FORMAT];
 const KINDS = ['fix', 'simplify', 'addition', 'portfolio'], DEPTHS = ['light', 'focused', 'full'], real = v => { const s = collapse(v); return s !== '' && !/<[^>]*>/.test(s) && !/^(none|n\/a|tbd|todo|\.{3}|-)$/i.test(s); };
 // Least depth: `full` for portfolio or high openness (a missing or placeholder openness is not high), `focused` for an addition, else `light`.
 export const requiredDepth = (kind, openness) => kind === 'portfolio' || openness === 'high' ? 'full' : kind === 'addition' ? 'focused' : 'light';

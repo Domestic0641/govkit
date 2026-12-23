@@ -44,3 +44,16 @@ Future work, out-of-scope opportunities, and research evidence are recorded on `
 - THEN each entry is committed as its own `research/<n>-<slug>.md` file on `records` tagged by topic/capability, and items cite it one-way by `#n` so downstream workspace planners can read it without parsing a monolithic ledger
 
 (plan `research-records-and-legacy-cleanup`)
+
+### Requirement: Wanted work is listed by what it needs and what it is worth (R4)
+The kit groups wanted items by the owner's named priorities and orders them only by their dependencies and their recorded assessment.
+
+#### Scenario: Work is listed
+- WHEN a priority is named or a wanted item is assessed, and the kit lists wanted items
+- THEN no item waiting to start appears in its group ahead of what it depends on there, better value for the effort otherwise comes first, items with no assessment come after those that have one unless one of those depends on them, and `next` names the first ready item by the same order across all groups
+
+#### Scenario: Written order means nothing
+- WHEN priorities are written down in a different order
+- THEN every list stays the same
+
+(plan `priority-groups`)

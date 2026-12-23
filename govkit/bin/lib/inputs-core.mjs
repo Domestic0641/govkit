@@ -2,6 +2,7 @@
 import {parsePlan, follows} from './plan.mjs';
 import {PATH} from './proof-results.mjs';
 import {hv, collapse} from './target-core.mjs';
+import {parseAssessment, isPrioritized, prioritizedOrder, groupItems} from './priorities-core.mjs';
 
 
 // The line that tells a review worker which review it does and, for a plan review, at which level. '' for any other action.
@@ -23,19 +24,24 @@ export function orderOf(wanted) {
 const touches = plan => (plan.capabilities ?? []).map(c => c.name);
 const summaryOf = plan => collapse(/^- (.*)$/m.exec(plan.intent?.whatChanges ?? '')?.[1] ?? plan.intent?.purpose ?? '') || '(no summary)';
 const itemLine = (id, plan, state) => `- ${id}: ${summaryOf(plan)} — ${state} · touches ${touches(plan).join(', ') || 'nothing'} · depends on ${(plan.intent?.dependsOn ?? []).join(', ') || 'nothing'}`;
+const assessmentText = plan => {
+  const a = parseAssessment(plan?.intent?.strategy);
+  return a.assessed ? ` · value ${a.value}${a.reason ? `: ${a.reason}` : ''} · effort ${a.effort}` : ' · not assessed';
+};
+export function firstReady(view) {
+  if (!isPrioritized(view)) return null;
+  return prioritizedOrder(view.wanted).find(id => view.states[id] === 'ready' && !view.stale[id]) ?? null;
+}
 // The lines of `govkit items`, `next` and the "Now ready" of a completion, from queuedItems: `all` adds the delivered and the not wanted.
 export function itemLines(view, {capability = null, ready = false, all = false} = {}) {
-  const pick = q => !capability || touches(q.plan).includes(capability), out = [];
-  for (const id of view.order) {
-    const q = view.wanted[id], state = view.states[id], why = view.stale[id];
-    if (!pick(q) || (ready && (state !== 'ready' || why))) continue;
-    out.push(itemLine(id, q.plan, why ? `stale: ${why.join('; ')}` : state));
-  }
-  if (all && !ready) for (const id of Object.keys(view.all).sort()) {
-    const q = view.all[id];
-    if (!(id in view.wanted) && pick(q)) out.push(itemLine(id, q.plan, view.delivered.includes(id) ? 'delivered' : q.status || 'no status'));
-  }
-  return out;
+  const grouped = isPrioritized(view), items = {...view.all, ...view.wanted}, isReady = id => view.states[id] === 'ready' && !view.stale[id];
+  const stateOf = id => id in view.wanted ? (view.stale[id] ? `stale: ${view.stale[id].join('; ')}` : view.states[id]) : view.delivered.includes(id) ? 'delivered' : items[id].status || 'no status';
+  const ids = [...(grouped ? prioritizedOrder(view.wanted) : view.order).filter(id => !ready || isReady(id)), ...(all && !ready ? Object.keys(view.all).sort().filter(id => !(id in view.wanted)) : [])]
+    .filter(id => !capability || touches(items[id].plan).includes(capability));
+  const line = id => `${itemLine(id, items[id].plan, stateOf(id))}${grouped ? assessmentText(items[id].plan) : ''}`;
+  if (!grouped) return ids.map(line);
+  return groupItems(ids, items, view.priorities, {includeEmpty: !capability && !ready})
+    .flatMap(g => g.empty ? [`${g.label} (no open work)`] : [g.description ? `${g.label} — ${g.description}` : g.label, ...g.ids.map(line)]);
 }
 
 // The standards that go with a plan: code-design when it changes code or tests, testing when its Tests section is not none,

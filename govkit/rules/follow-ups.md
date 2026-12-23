@@ -15,9 +15,11 @@ Offer follow-ups at acceptance; offer new outside work apart from the Intent. Fi
 
 - `light`: compare open follow-ups and queued items (`govkit follow-up list`, `govkit items`), so work is not duplicated. Never a justification.
 - `focused`: also `govkit hotspots` and the Objectives: whether it recurred, whether an existing mechanism could be simplified instead, and whether it earns its complexity.
-- `full`: all open follow-ups, read together against the code. Score each candidate Pain, Leverage and Effort against the Objectives in AGENTS.md, and treat items over 30 days old as likely stale. Run `govkit measure --recent 7` and compare each change's time, cost and rounds with its scope; friction that repeats is a candidate.
+- `full`: all open follow-ups, read together against the code. Judge each candidate's `Value` and `Effort` against the Objectives in AGENTS.md, and treat items over 30 days old as likely stale. Run `govkit measure --recent 7` and compare each change's time, cost and rounds with its scope; friction that repeats is a candidate.
 
 At `focused` or `full` depth, commit the evidence and cite its `#n` (`govkit rule research`). `Waived:` holds only words the owner gave. Later items of a sequence may cite the first item's `full` review.
+
+Record the result in the check. `Value` is how far the item advances the Objectives, by what it delivers or the barrier it removes; `Effort` is what that takes. Name a `Priority` only if the item fits what it says belongs there. If the evidence changes the values of queued items, propose the new ones in the same stop and record the owner's yes with `govkit assess`. `govkit priorities` names priorities.
 
 ## Strategy review
 
