@@ -1,0 +1,130 @@
+// Shared change snapshot and four-milestone verdict for `govkit advance` and completion.
+import {git, codeId, commitOf} from './git-store.mjs';
+import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
+import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
+import {assignmentOf, pathIn} from './plan.mjs';
+import {reviewedPlan, planReviewCurrent, trailersOf} from './plan-state.mjs';
+import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCovers} from './deliver.mjs';
+import {readRun} from './verification-run.mjs';
+import {projectInputs} from './verification-inputs.mjs';
+import {findingsOf, readLedger} from './finding.mjs';
+import {readStart, draftDir} from './target.mjs';
+import {planText} from './inputs.mjs';
+import {plannedProofs} from './change-artifact.mjs';
+import {waiversOf} from './complete-core.mjs';
+import {hv} from './target-core.mjs';
+import {requirementsFile, REQUIREMENTS_PATH} from './paths.mjs';
+import {BLOCKING} from './deliver-core.mjs';
+
+const PROJECT_OK = ['passed', 'none declared'];
+const lines = text => (text ?? '').split('\n').filter(Boolean);
+const sumNumstat = rows => rows.reduce((s, l) => {
+  const [a, d] = l.split('\t');
+  return s + (Number(a) || 0) + (Number(d) || 0);
+}, 0);
+
+/** Collect git diff stats, hunks, changed/unplanned files, authorship, and warm-anchor usage. */
+function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirty, loopMinTasks = 3}) {
+  const baseTip = (git(repo, ['merge-base', defRef, tip], {soft: true}) ?? '').trim() || defRef;
+  const taskList = (plan?.tasks ?? []).filter(x => x.n !== null);
+  const taskWriteFiles = [...new Set(taskList.flatMap(tk => assignmentOf(tk, {actions: tk.actions}).write ?? []).filter(Boolean))];
+
+  const exclPlan = `:(exclude)plans/${name}`;
+  const diff = (args, from, to = []) => git(repo, ['diff', ...args, '--no-renames', from, ...to, '--', '.', exclPlan], {soft: true}) ?? '';
+  const diffFiles = lines(diff(['--name-only'], baseTip, [tip]));
+  const dirtyFiles = includeDirty
+    ? (git(repo, ['status', '--porcelain', '-z', '-uall', '--no-renames'], {soft: true}) ?? '').split('\0').filter(Boolean)
+      .filter(x => !/^\?\? \.govkit\//.test(x)).map(x => x.slice(3))
+      .filter(p => !p.startsWith(`plans/${name}/`) && !p.startsWith('.govkit/'))
+    : [];
+  const changedFiles = [...new Set([...diffFiles, ...dirtyFiles])];
+  const files = [...new Set([...changedFiles, ...taskWriteFiles])];
+  const unplannedEdits = taskWriteFiles.length ? changedFiles.filter(f => !pathIn(f, taskWriteFiles)) : [];
+
+  const diffLines = sumNumstat(lines(diff(['--numstat'], baseTip, [tip]))) + (includeDirty ? sumNumstat(lines(diff(['--numstat'], tip))) : 0);
+  const diffHunks = countDiffHunks(diff(['--no-color'], baseTip, [tip])) + (includeDirty ? countDiffHunks(diff(['--no-color'], tip)) : 0);
+
+  const evidence = ledger.filter(e => hv(e, 'kind') === 'evidence');
+  const workers = [...new Set(evidence.map(e => Number(hv(e, 'task'))))]
+    .map(n => hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker'))
+    .filter(Boolean);
+  const inSession = w => /^this session\b|^in-context\b/i.test(w);
+  const hasWorker = workers.some(w => !inSession(w));
+
+  const warmAnchors = taskList.map(tk => assignmentOf(tk, {actions: tk.actions}).warmAnchor).filter(Boolean);
+  const where = (taskList.length === 1 || (taskList.length > 0 && taskList.length < loopMinTasks && warmAnchors.length === taskList.length))
+    ? (taskList[0].where ?? '')
+    : '';
+  const r = plan?.ratings ?? {};
+  const risk = r.present ? (r.risk?.rating || 'high') : 'high';
+
+  return {
+    baseTip, taskList, changedFiles, dirtyFiles, files, fileCount: files.length, diffLines, diffHunks, unplannedEdits, where,
+    hasWorker, mixedAuthorship: workers.some(inSession) && hasWorker,
+    usedWarmAnchor: warmAnchors.length > 0, warmAnchor: warmAnchors.length ? risk : null,
+    // The requirements files the branch edits and those the change's Capability blocks change at acceptance (both protected).
+    capabilityDeltas: [...new Set([...lines(git(repo, ['diff', '--name-only', `${baseTip}...${tip}`], {soft: true})).filter(p => REQUIREMENTS_PATH.test(p)),
+      ...(plan?.capabilities ?? []).filter(c => c.ops.length).map(c => requirementsFile(c.name))])],
+  };
+}
+
+// Whether the last delivery review's own reviewer may confirm the corrections instead of a fresh review: its findings are all settled, it was
+// not itself reopened, and no code changed since what it read (committed: `covers`; uncommitted: `dirty`).
+export function confirmsReview({ledger, findings, covers, dirty}) {
+  const review = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'), mine = findings.filter(f => f.entry === review?.number && f.status !== 'note');
+  return mine.length > 0 && mine.every(f => f.status !== 'open') && !/\breopened\b/.test(hv(review, 'reviewer')) && !dirty.length && covers(hv(review, 'base'));
+}
+
+/** The change's snapshot and its four-milestone verdict, from the branch tip, the ledger and the recorded delivery check. */
+export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', includeDirty = false}) {
+  const {repo} = ctx, kitRoot = ctx.kitRoot ?? DEFAULT_KIT_ROOT, gatesLoaded = loadGatesConfig(repo, {kitRoot});
+  const snap = collectGateSnapshot(repo, {name: t.name, plan, tip, defRef, ledger, includeDirty, loopMinTasks: gatesLoaded.config?.thresholds?.execution?.loopMinTasks ?? 4});
+  const r = plan.ratings ?? {};
+  const ratings = r.present ? {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'} : {risk: 'high', openness: 'high', reach: 'high'};
+
+  // The delivery check: the one the delivery review recorded if it still covers this code, else the current held or recorded run.
+  const rev = [...ledger].reverse().find(e => hv(e, 'kind') === 'delivery-review'), revCheck = rev ? recordedCheck(rev) : null;
+  const checkBase = reviewBase(repo, t) ?? snap.baseTip;
+  const held = readStart(draftDir(repo, t, 'open'))?.deliverCheck ?? null;
+  const readiness = tip && checkBase ? reviewReadiness(repo, t, {base: checkBase, held, kitRoot}) : {ready: false, state: 'none'};
+  const recRun = readRun(repo, t.name), expected = tip ? projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)}) : null;
+  const revCurrent = Boolean(revCheck && expected && projectCoverage({...revCheck, code: undefined, onto: undefined}, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
+  const recCheck = revCurrent ? revCheck : (readiness.ready && readiness.dc) ? readiness.dc : revCheck;
+  // Only the default branch moved on since the reviewed check: the merge runs the project's check on the merged code, so it stops nothing.
+  const mainMoved = Boolean(revCheck && !revCurrent && expected?.code && revCheck.code === expected.code && revCheck.onto && expected.onto && !expected.onto.startsWith(revCheck.onto)
+    && (!revCheck.inputs?.policyDigest || revCheck.inputs.policyDigest === gatesLoaded.digest) && PROJECT_OK.includes(revCheck.verdicts?.project) && revCheck.state === revCheck.verdicts?.project);
+  const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc) || mainMoved;
+  const staleRun = Boolean(!readiness.ready && recRun && !BLOCKING.has(recRun.state)) && !mainMoved;
+  const proofState = (check, verdict) => !check ? (staleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : verdict;
+  const projVerdict = recCheck?.verdicts?.project;
+  const taskSource = revCheck?.verdicts ? revCheck : recCheck;
+  // A review of a correction records only the corrected tasks' proofs; the others are read from the ready check of this very code.
+  const taskVerdict = n => taskSource?.verdicts?.tasks?.[n] ?? (readiness.ready ? readiness.dc?.verdicts?.tasks?.[n] : null) ?? 'missing';
+
+  const approvals = ledger.filter(e => hv(e, 'kind') === 'approval'), last = tip ? trailersOf(repo, tip, t.label) : null;
+  // A passed review counts only while it covers the code at the branch tip.
+  const reviewCurrent = last?.action === 'delivery-review' && last?.route === 'passed' && reviewCovers(repo, t.name, last.commit);
+  const findings = findingsOf(readLedger(repo, t.name));
+  const confirm = includeDirty && confirmsReview({ledger, findings, dirty: snap.dirtyFiles, covers: at => Boolean(commitOf(repo, at)) && reviewCovers(repo, t.name, at)});
+  const snapshot = {
+    ...snap, ratings, taskCount: snap.taskList.length,
+    verify: snap.taskList.length === 1 ? (assignmentOf(snap.taskList[0], {actions: snap.taskList[0].actions}).verify || 'command') : 'command',
+    sections: [...(plan.intent ? ['intent'] : []), ...(Object.keys(plan.meaning ?? {}).length ? ['plan.meaning'] : []), ...(snap.taskList.length ? ['plan.tasks'] : [])],
+    records: {
+      intentApproval: approvals.length > 0,
+      planReview: planReviewCurrent(repo, t, {ledger, text: includeDirty ? planText(repo, t.name) : undefined}) || Boolean(reviewedPlan(repo, t)),
+      planApproval: approvals.some(e => hv(e, 'approved') !== 'intent'),
+      ownerApprovalForProtected: Boolean(owner || approvals.some(e => hv(e, 'authority'))),
+      deliveryReview: reviewCurrent,
+      ownerAccepted: Boolean(owner),
+      waiverRequested: waiversOf(ledger).length > 0,
+    },
+    projectCheck: {status: proofState(recCheck, PROJECT_OK.includes(projVerdict) ? 'passed' : (projVerdict || 'failed'))},
+    taskProofs: snap.taskList.map(tk => ({task: tk.n, status: proofState(taskSource, taskVerdict(tk.n))})),
+    ownerShown: plannedProofs(plan.tests?.text).items.some(x => x.kind === 'owner'),
+    openFindings: findings.filter(f => f.status === 'open'),
+    staleProof: Boolean(staleRun || (recCheck && !checkCurrent)), mechanicalFlagged: Boolean(recCheck?.flags?.length),
+    policyDigest: gatesLoaded.digest, priorPolicyDigest: recCheck?.inputs?.policyDigest ?? null,
+  };
+  return {verdict: evaluateMilestones(snapshot, gatesLoaded.config), snapshot, digest: gatesLoaded.digest, readiness, checkCurrent, reviewCurrent, confirm, mainMoved};
+}

@@ -1,0 +1,44 @@
+version: 1
+providers:
+  kit:
+    provider: pi
+    tiers:
+      low:
+        planner:
+          model: claude-bridge/claude-opus-5-5
+          thinking: low
+        reviewer:
+          model: claude-bridge/claude-opus-5-5
+          thinking: medium
+      medium:
+        planner:
+          model: claude-bridge/claude-opus-5-5
+          thinking: medium
+        reviewer:
+          model: claude-bridge/claude-fable-5-2
+          thinking: low
+      high:
+        planner:
+          model: claude-bridge/claude-fable-5-2
+          thinking: low
+        reviewer:
+          model: claude-bridge/claude-fable-5-2
+          thinking: medium
+    workers:
+      executor:
+        model: claude-bridge/claude-haiku-5-5
+        thinking: medium
+      strong-executor:
+        model: claude-bridge/claude-sonnet-5-5
+        thinking: medium
+active_providers:
+  planners: kit
+  reviewers: kit
+  delivery-reviewers: kit
+  workers: kit
+roles:
+  live-check:
+    default:
+      provider: pi
+      model: openrouter/~deepseek/deepseek-flash-latest
+      thinking: low

@@ -1,0 +1,16 @@
+## planning · Write the Plan from approved Intent
+
+**Goal:** Turn approved Intent into a concise, testable plan (design basis, existing-surface check, risks, and cohesive verified slices).
+
+**How to work:**
+- Before proposing a new module, command, setting or dependency, grep for existing owners.
+- Record what you verified, and which decision it settled, under Design basis.
+- Cut the work into 1–5 cohesive slices, each with its kind (`govkit rule ratings`); do not over-specify brittle file allowlists.
+- If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the owner says yes to the Intent alone, add `--intent-only`.
+
+**Finish:**
+- Run `govkit advance <name> --check`. A `note:` never stops the plan; a refusal names something missing that the owner or a worker needs.
+- Present the plan, a one-line routing summary, and any decisions in one stop ending "Say yes to …" (all-low unprotected work goes straight to execution).
+- Run `govkit advance <name>` for a due plan review and for all-low work; with `--owner "<their words>"` to record the owner's yes.
+
+**Rules & Standards:** `govkit rule ratings`, `research`, `findings`, `follow-ups` · `govkit standard code-design`, `testing`.

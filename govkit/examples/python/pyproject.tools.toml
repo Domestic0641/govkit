@@ -1,0 +1,41 @@
+# govkit's Python starter settings: yours once copied. Paste the tables into pyproject.toml, change `app` to your package, `uv lock`.
+# check.py -> tools/check.py; conftest.py -> tests/everyday/conftest.py; dagster/src and dagster/tests -> src and tests.
+# Dagster example only: `uv add dagster==1.12.15`. A new project's layout is src/app/{core,io,defs} and tests/everyday.
+# Duplicate report: npm install --save-dev --save-exact jscpd@5.4.4, then commit package.json and package-lock.json.
+# govkit.yaml: check.command ["uv", "run", "--locked", "python", "tools/check.py"], check.timeout 60 (the everyday budget, seconds).
+# Once, to list today's Ruff breaks: uv run python tools/check.py --start, then commit tools/structure-baseline.json.
+# Existing import cycles: first list each in that contract's ignored_imports ("app.a.x -> app.b.y"), so only new ones fail.
+
+[dependency-groups]
+dev = ["ruff==0.17.8", "import-linter==2.18", "pytest==9.2.0"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "C90", "TID251"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+# Banned calls: add your own, each with the fix in its message.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"os.system".msg = "Use subprocess.run with a list of arguments, in app.io."
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.importlinter]
+root_package = "app"
+
+# Existing breaks go in a contract's `ignored_imports`; a line that matches nothing fails, so that list only shrinks.
+[[tool.importlinter.contracts]]
+name = "Layers point one way"
+type = "layers"
+layers = ["app.defs", "app.io", "app.core"]
+broken_contract_guidance = "Fix: core imports nothing above it, and io imports only core. Move the shared part down, or pass it in."
+
+[[tool.importlinter.contracts]]
+name = "No import cycles"
+type = "acyclic_siblings"
+ancestors = ["app"]
+broken_contract_guidance = "Fix: break the cycle by moving the shared part into a third module that both import."

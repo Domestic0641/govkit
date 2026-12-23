@@ -1,0 +1,41 @@
+publication: balanced
+records:
+  remote: none
+check:
+  command: ["node", "--import", "./govkit/examples/everyday-guard.mjs", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/govkit/*.test.mjs"]
+  timeout: 15
+  exclusive: project
+  feature:
+    command: ["node", "--test", "--test-reporter=spec"]
+    timeout: 120
+    sets:
+      tests/feature/*.test.mjs:
+        - govkit/bin
+        - bin
+        - govkit/config
+        - govkit/records
+        - govkit/examples
+        - tests/govkit/fixtures.mjs
+        - tests/govkit/fake-paseo.mjs
+        - tests/govkit/host-config
+      none:
+        - govkit/docs
+        - govkit/cards
+        - govkit/rules
+        - govkit/standards
+        - govkit/preamble
+        - govkit/design.md
+        - govkit/install-manifest.txt
+        - plans
+        - capabilities
+        - tests/govkit
+        - tests/TESTING.md
+        - README.md
+        - AGENTS.md
+actions:
+  planning:
+    read: ["govkit/docs/placement.md: when a task changes instruction text, place each rule by it"]
+  plan-review:
+    read: ["govkit/docs/placement.md: when instruction text changes, test each rule's place against it"]
+  delivery-review:
+    read: ["govkit/docs/placement.md: when instruction text changes, test each rule's place against it"]

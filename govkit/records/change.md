@@ -1,0 +1,201 @@
+# Change
+
+## Entry kind: intent
+
+```
+# Intent
+Status: wanted
+
+## Purpose
+> Capability supported and practical owner intent.
+- <capability and owner intent>
+
+## Ratings & models
+> Rule `ratings`; each stays `(first guess)` until the plan makes it firm.
+Risk: <low | middle | high> (first guess): <why>
+Openness: <low | middle | high> (first guess): <why>
+Reach: <low | middle | high> (first guess): <why>
+Models: <resolved slots for this path>
+
+## Strategy check
+Kind: <fix | simplify | addition | portfolio>
+Depth: <light | focused | full>
+Evidence: <what was checked>
+Waived: <the owner's words lowering the minimum depth> (optional)
+
+## What changes
+> Plain-word bullets of what becomes true in the owner's terms.
+- <what changes>
+
+## Definition of Done
+> Observable outcomes the owner can look at or run.
+- <observable outcome>
+
+## Not included
+- <what this change will not do>
+
+## Depends on
+> "none", or `- <id>: <reason>` for each item that must be delivered first.
+- none
+
+## Capability deltas
+> One `### Capability: <name>` block per capability touched; acceptance applies them to `capabilities/<name>.md`.
+> Inside a block: `No requirement changes: <why>`, or the groups below (omit unused ones). Write a changed requirement whole.
+
+### Capability: <name>
+
+#### Added requirements
+
+##### Requirement: <name>
+<One plain sentence: what will be true.>
+
+###### Scenario: <short name>
+- WHEN <a situation>
+- THEN <what happens>
+
+#### Changed requirements
+
+##### Requirement: <name> (R<n>)
+<The requirement as it will read, whole: its sentence and every scenario.>
+
+###### Scenario: <short name>
+- WHEN <a situation>
+- THEN <what happens>
+
+#### Removed requirements
+
+##### Requirement: <name> (R<n>)
+Because <the reason>.
+
+## Actions that need a yes
+> Always-ask actions (rule `always` + project rules): what, where, why; or `- none: <why>`.
+- none: <why>
+
+## Follow-ups taken up
+> Each follow-up this change answers, by id, or "none".
+- none
+```
+
+## Entry kind: meaning
+
+```
+# Plan
+
+## Executive summary
+> When: beyond
+> Short plain-sentence bullets: what is built, what it does, what is left out.
+> One bullet `- Code size: <code and tests added and removed, and what for>`; the delivery check and the acceptance ask show it beside the actual figures.
+- <what the owner reviews and approves>
+
+## Decisions
+> When: beyond
+> For an owner decision, put `- **Ask:** <question>` first.
+
+### <decision>
+- **Choice:** <what was chosen>
+- **Why:** <why>
+- **Rejected:** <alternative and why not>
+
+## Simpler alternatives considered
+> When: beyond
+> One to three simpler ways weighed and why not chosen, or why this is simplest.
+- <simpler way and why not chosen>
+
+## Risks and assumptions
+> When: beyond
+> One bullet per assumption and risk, or "none" with reason.
+- Assumes: <taken as true> (checked: <how> | not checked)
+- Risk: <what could go wrong> → <what limits damage>
+
+## Execution exceptions
+> Optional. Worker mix, model/effort exception, scope, reason, retry bounds; or `- none`.
+- none
+
+## Actions that need a yes
+> Always-ask actions (rule `always` + project rules): what, where, why; or `- none: <why>`.
+- none: <why>
+
+## Not included
+> When: beyond
+- <what this change will not do>
+
+## Parts affected
+> One bullet per part: path in backticks (`new: dir/file.ext`), what changes, what uses it.
+> Existing-Surface Check: for any new module, command, setting or dependency, give the outcome that needs it, the `rg` terms searched, the closest existing owner, and why it cannot be extended, simplified or removed instead.
+- `<path>`: <what changes> · used by: <what uses it>
+- Existing-Surface Check: <`rg` terms searched, closest existing owner, reuse-or-replace verdict, or "no new surface">
+- Evidence read: <evidence read, or "none bears on this work", with reason>
+
+## What changes where
+> When: beyond
+> Optional. Table, outline, interface, or schema of what changes where.
+
+| Part | Where | What changes |
+|---|---|---|
+| <part> | <place> | <what changes> |
+
+## Design basis
+> Distilled repo facts verified (with file/symbol citations), external sources checked (for middle/high openness), and which decision each settled.
+- <verified fact or source → decision settled>
+
+## Research relied on
+> When: beyond
+> Each entry relied on (`#n`) and what it settled. "none" is enough only when risk or openness is low.
+- <`#n` and what it settled; or "none: why">
+```
+
+## Entry kind: tasks
+
+```
+## Tasks
+> Add no decision about the meaning and omit none. Prefer 1–5 cohesive slices over micro-tasks; each step names one file (or `(no file)`).
+
+### Tests
+> When: beyond
+> "none" with reason, or one bullet per planned behaviour (`govkit standard testing`): an id, a proof kind (`suite` and its set only when the three conditions hold; `one-off`, `inspect` or `owner` otherwise) and the task that proves it.
+- V<n> [<suite everyday | suite feature | suite live | one-off | inspect | owner>] <behaviour> · <risk> · <proof and expected result> · cheaper: <why nothing cheaper catches it> · task <n>
+
+### Documentation
+> When: beyond
+> "none" with reason, or one bullet per document (`govkit standard documentation`).
+- <file> · <reader> · <kind> · <point> · <task>
+
+### <n>. <task>
+> Realizes: exact requirement names (semicolon-separated).
+> Verify: `command`, `structural`, or `observation`.
+> Actions: approved actions or `none`.
+> Proof: one named fast test or short check (<2m, never a slow suite) and expected result.
+> Budget: when the project caps code size and under 100 lines are spare, a step of each task that adds code states its line budget.
+> Where: `here: <boundary>` (for `complex` or cohesive in-context slices) or `a worker` (Paseo-delegated `standard`/`mechanical` slices).
+> Profile: optional; without it a delegated task runs on `strong-executor`. Always a planner tier when the task writes only agent instructions.
+Realizes: <requirement names, separated by semicolons>
+Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
+Read: <read-only files in backticks, or none>
+Verify: <command | structural | observation>
+Actions: <approved actions, separated by semicolons, or none>
+- <n>.1 <file>: <what becomes true there>
+Proof: <one named test or short check, and expected result>
+Where: <a worker, or here: why>
+Profile: <optional: slot: reason>
+```
+
+## Entry kind: delivery
+
+```
+# Delivery
+
+## Diff summary
+> Concise summary of what changed across the branch.
+- <what changed>
+
+## What the agent proved
+> Concise summary of tests and evidence, flagging real runs vs. mocked tests.
+- <proof run and result>
+
+## Loosened tests and rules
+> "none", or one line for each file the delivery check names as loosened or as a changed rule: - `<file>`: <what makes it right>
+
+## Human acceptance
+> Numbered walkthrough of owner-verified outcomes with how to check and expected result.
+1. <what to check> — <expected result>
+```

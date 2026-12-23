@@ -1,0 +1,230 @@
+// Follow-ups (rules/follow-ups.md): work noticed for another target, one file per follow-up on the records branch. The
+// command writes it (`add`), the owner settles it (`set`), and the reads (`list`, `show`, and the shared `followUpsOf`)
+// serve the inputs of planning and completion's list. A follow-up is for a capability of the default branch, or for a new one.
+// Every write goes through commitRecords, so a follow-up file may only change its `status` and `note` lines once it exists.
+import {newEntry, entryDef, validateEntry} from './records.mjs';
+import {footEntry, setFoot, appendMergedBlock} from './foot.mjs';
+import {readRecord, readRecords, listRecords, commitRecords} from './store.mjs';
+import {git, readsChanged, worktreesOf, ConflictError} from './git-store.mjs';
+import {NAME, CHANGE_PREFIX, changeFile, followUpFile} from './paths.mjs';
+import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
+import {branchOf, hasBranch} from './target.mjs';
+import {today, sessionOf, capabilityNames} from './inputs.mjs';
+import {didYouMean} from './suggest.mjs';
+import {isKitSource, topOf, real, readRecord as readInstallRecord} from './install.mjs';
+import {paseoProjectFolders} from './launch.mjs';
+import {candidatesUnder} from './sweep.mjs';
+import {spawnSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {join, basename} from 'node:path';
+import {homedir} from 'node:os';
+import {TARGET_NEW, STATUSES, MOVES, SECTIONS, text, idOf, followUpOf, sortFollowUps, movesText, targetOf, followUpIdsOf, countsLine, improvementsOf, mergedLines, listedFollowUps, followUpListLine} from './follow-up-core.mjs';
+import {hv, collapse} from './target-core.mjs';
+
+export function followUpsOf(repo, searchable = false) {
+  const paths = listRecords(repo, 'follow-ups').filter(p => NAME.test(idOf(p)));
+  const texts = readRecords(repo, paths), out = [];
+  for (const p of paths) { const f = followUpOf(idOf(p), texts.get(p) ?? '', searchable); if (f) out.push(f); }
+  return sortFollowUps(out);
+}
+export {countsLine} from './follow-up-core.mjs';
+
+const shortOf = (repo, commit) => git(repo, ['rev-parse', '--short', commit], {soft: true})?.trim() || String(commit).slice(0, 7);
+const followUpIds = repo => followUpIdsOf(listRecords(repo, 'follow-ups'));
+// The text of a follow-up on the records branch; a refusal naming the follow-ups there when it has none.
+function followUpText(repo, id, known = followUpIds(repo)) {
+  const raw = NAME.test(id) ? readRecord(repo, followUpFile(id)) : null;
+  if (raw === null) throw refuse('no-such-follow-up', 'retry-safe', `there is no follow-up "${id}"${didYouMean(id, known)}; the follow-ups are ${known.join(', ') || 'none'}.`, NOTHING_WRITTEN);
+  return raw;
+}
+// The follow-up files committed in one commit; a clash with another session is a refusal to run the command again.
+function commitMoves(repo, files, message) {
+  try { return commitRecords({repo, files, message}); } catch (err) {
+    if (err instanceof ConflictError) throw refuse('clash', 'retry-safe', `a follow-up changed on the records branch at the same time (${String(err.message).split('\n')[0]}); run the command again.`, NOTHING_COMMITTED);
+    throw err;
+  }
+}
+// Whether the item is a change: queued on the records branch (its change.md stays there) or with a branch of its own.
+const itemExists = (repo, item) => NAME.test(item) && (readRecord(repo, changeFile(item)) !== null || hasBranch(repo, item));
+
+// The file's text for a new follow-up: its title (the summary), the template's sections with the given words, and the foot that newEntry writes.
+function entryText(kitRoot, header, bodies) {
+  const made = newEntry(kitRoot, 'follow-ups', 'follow-up', header).replace(/^- entry: \?$/m, '- entry: 1');
+  const def = entryDef(kitRoot, 'follow-ups', 'follow-up'), foot = made.slice(made.indexOf('\n## Record\n') + 1);
+  const byHeading = Object.fromEntries(Object.entries(SECTIONS).map(([k, h]) => [h, bodies[k]]));
+  return `# ${header.summary}\n\n${def.sections.map(h => `${h}\n${byHeading[h]}`).join('\n\n')}\n\n${foot}`;
+}
+
+// ---- add
+// The target of a follow-up: a capability with capabilities/<name>.md on the default branch, or `new`. Throws a refusal naming the repair.
+export function checkTarget(repo, value) {
+  const target = targetOf(value);
+  if (!target) throw refuse('no-capability', 'retry-safe', '--for is required: a capability name, or new.', NOTHING_WRITTEN);
+  if (target !== TARGET_NEW && (!NAME.test(target) || !capabilityNames(repo).includes(target)))
+    throw refuse('no-capability', 'retry-safe', `there is no capability ${target} on the default branch (capabilities/${NAME.test(target) ? target : '<name>'}.md); use the name of one, or new when the work is for one that does not exist yet.`, NOTHING_WRITTEN);
+  return target;
+}
+// The plan the follow-up was seen in: given, else the change's branch, else direct work.
+function seenInOf(repo, value) {
+  let seenIn = collapse(value);
+  if (seenIn === '') { const b = branchOf(repo); seenIn = b?.startsWith(CHANGE_PREFIX) ? b.slice(CHANGE_PREFIX.length) : 'direct work'; }
+  if (seenIn !== 'direct work' && !NAME.test(seenIn)) throw refuse('bad-name', 'retry-safe', `--seen-in "${seenIn}" is neither a plan's name nor "direct work".`, NOTHING_WRITTEN);
+  return seenIn;
+}
+// ---- a follow-up for the kit, filed from a project
+// The kit's repositories this host holds: folders under ~/Dev (two levels) and Paseo's projects, in the main checkout. {found: [folders], looked: [text]}.
+function kitCheckouts(env) {
+  const dev = join(env.HOME || homedir(), 'Dev'), looked = [`${dev} (two levels)`], found = new Map();
+  const consider = f => {
+    const top = topOf(f); if (!top || real(top) !== real(f)) return;
+    const main = worktreesOf(top)[0]?.path ?? top;
+    if (isKitSource(main)) found.set(real(main), main);
+  };
+  if (existsSync(dev)) for (const f of candidatesUnder(dev)) consider(f);
+  const paseo = paseoProjectFolders(env);
+  if (paseo.ok) { looked.push("Paseo's projects"); for (const f of paseo.folders) if (existsSync(f)) consider(f); } else looked.push(`Paseo's projects (not readable: ${paseo.why})`);
+  return {found: [...found.values()], looked};
+}
+// The kit's checkout the install record's source names: its origin is the source, or (a kit with no origin, installed from its folder) its folder is.
+const kitFor = (found, source) => source ? found.find(f => { const o = git(f, ['remote', 'get-url', 'origin'], {soft: true})?.trim() || f; return o === source || real(o) === real(source); }) : undefined;
+function addInKit(ctx, opts) {
+  const top = topOf(ctx.repo) ?? ctx.repo, env = ctx.env ?? process.env;
+  if (isKitSource(top)) throw refuse('bad-option', 'retry-safe', '--kit is for a project that has the kit installed; this is the kit itself, so file it here without --kit.', NOTHING_WRITTEN);
+  let source = ''; try { source = readInstallRecord(top)?.source ?? ''; } catch { /* no record: the kit is found by place alone */ }
+  const {found, looked} = kitCheckouts(env);
+  const kit = kitFor(found, source), launcher = kit && join(kit, 'bin', 'govkit');
+  if (!kit) throw refuse('no-kit', 'retry-safe', `the kit's repository${source ? ` (${source})` : ''} was not found; looked in ${looked.join(' and ')}${found.length ? `, and the kit checkouts found there have a different origin` : ''}. Put it under ~/Dev, or add its folder to Paseo's projects, or file the follow-up there with: bin/govkit follow-up add --project ${basename(top)} …`, NOTHING_WRITTEN);
+  const flag = (k, v) => v === undefined || v === '' ? [] : [`--${k}`, String(v)];
+  const args = ['follow-up', 'add', '--for', String(opts.for ?? ''), '--summary', String(opts.summary ?? ''), '--why', String(opts.why ?? ''), '--seen', String(opts.seen ?? ''), ...flag('approach', opts.approach), ...flag('not-checked', opts.notChecked), ...flag('owner', opts.owner), '--project', basename(top)];
+  readsChanged();
+  const r = existsSync(launcher) ? spawnSync(launcher, args, {cwd: kit, encoding: 'utf8', env}) : spawnSync(process.execPath, [join(kit, 'govkit', 'bin', 'govkit.mjs'), ...args], {cwd: kit, encoding: 'utf8', env});
+  if (r.error || r.status !== 0) throw refuse('kit-refused', 'retry-safe', `the kit at ${kit} refused it: ${String(r.stderr || r.stdout || r.error?.message).trim().split('\n')[0]}`, NOTHING_WRITTEN);
+  return {output: `Filed in the kit at ${kit}:\n${r.stdout}`};
+}
+export function add(ctx, opts = {}) {
+  if (opts.kit) return addInKit(ctx, opts);
+  const {repo} = ctx, target = checkTarget(repo, opts.for), summary = text(opts.summary);
+  if (summary === '' || /\n/.test(summary)) throw refuse('bad-summary', 'retry-safe', '--summary is required, and it is one line.', NOTHING_WRITTEN);
+  const why = text(opts.why), seen = text(opts.seen);
+  if (why === '') throw refuse('missing', 'retry-safe', '--why is required: how this bears on the target.', NOTHING_WRITTEN);
+  if (seen === '') throw refuse('missing', 'retry-safe', '--seen is required: what happened, with the commit, file or entry that shows it.', NOTHING_WRITTEN);
+  const project = collapse(opts.project) || 'none';
+  return commitFollowUp(ctx, {target, summary, project, seenIn: project === 'none' ? seenInOf(repo, opts.seenIn) : 'direct work', owner: collapse(opts.owner), bodies: {why, seen, approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'}});
+}
+// The checked follow-up written to the records branch in its own commit: `bodies` {why, seen, approach, notChecked} (and quote), the owner's words (status open) or none (offered).
+export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies, project = 'none'}) {
+  const {repo, kitRoot, env} = ctx, status = owner ? 'open' : 'offered';
+  const slug = summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+  if (slug === '') throw refuse('bad-summary', 'retry-safe', 'the follow-up needs a letter or a digit in its first line, to name it by.', NOTHING_WRITTEN);
+  const stem = `${slug}-${today().replace(/-/g, '')}`, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
+  bodies = {quote: owner ? `"${owner}"` : 'none yet', ...bodies};
+  const header = {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
+    authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, project, 'raised-by': owner ? 'owner' : 'agent', status, note: ''};
+  const problems = validateEntry(kitRoot, footEntry(entryText(kitRoot, header, bodies)));
+  if (problems.length) throw refuse('draft-invalid', 'retry-safe', `${problems[0]}.`, NOTHING_WRITTEN);
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    let id = stem, n = 1;
+    while (readRecord(repo, followUpFile(id)) !== null) id = `${stem}-${++n}`;
+    try {
+      const done = commitRecords({repo, files: [{path: followUpFile(id), content: entryText(kitRoot, header, bodies)}], message: `follow-up: ${id} (${target})`});
+      return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n${status === 'offered' ? `It is offered: ${seenIn === 'direct work' ? 'it was seen outside a plan, so the owner is asked about it at the next planning intent stop, unless a plan asks first' : `the owner is asked about it at the acceptance of plan ${seenIn}`}.\n` : ''}`, id};
+    } catch (e) {
+      if (!(e instanceof ConflictError)) throw e;
+      if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the follow-ups on the records branch at the same time (${String(e.message).split('\n')[0]}); run the command again.`);
+    }
+  }
+}
+
+// ---- the improvements a worker's result names
+// Files each improvement of the returned entries as an offered follow-up of the plan; returns the output lines. A failure to file one is reported, not thrown:
+// the result is already taken.
+export function fileImprovements(ctx, {entries, plan}) {
+  const {repo} = ctx, lines = [], names = capabilityNames(repo);
+  const have = followUpsOf(repo), seenIn = plan && NAME.test(plan) ? plan : 'direct work';
+  for (const e of entries) for (const x of improvementsOf(e.body, have.map(f => f.id))) {
+    if (have.some(f => f.seenIn === seenIn && f.summary === x.summary)) continue;
+    const target = names.includes(x.target) ? x.target : TARGET_NEW;   // the capability the bullet names in its `for:` part, exactly; else new
+    try {
+      if (collapse(x.why) === '') throw refuse('missing', 'retry-safe', `the improvement "${x.summary}" needs a why: how this bears on the target.`, NOTHING_WRITTEN);
+      if (collapse(x.seen) === '') throw refuse('missing', 'retry-safe', `the improvement "${x.summary}" needs a seen: what happened, with the commit, file or entry that shows it.`, NOTHING_WRITTEN);
+      const r = commitFollowUp(ctx, {target: checkTarget(repo, target), summary: x.summary, seenIn, owner: '', bodies: {why: x.why, seen: x.seen, approach: 'none', notChecked: 'none'}});
+      have.push({id: r.id, seenIn, summary: x.summary});
+      lines.push(`filed follow-up: ${r.id} · offered · for ${target === TARGET_NEW ? 'new' : target}: ${x.summary}`);
+    } catch (err) { lines.push(`could not file "${x.summary}": ${String(err.message).split('\n')[0]}`); }
+  }
+  return lines;
+}
+
+// ---- set
+// One or several follow-ups to one status in one commit: `ids`, or `plan` (every follow-up that plan raised that can make the move).
+export function set(ctx, opts = {}) {
+  const {repo} = ctx, status = collapse(opts.status), known = followUpIds(repo), owner = collapse(opts.owner), item = collapse(opts.item), plan = opts.plan === undefined ? undefined : collapse(opts.plan);
+  const ids = plan === undefined ? [...new Set((opts.ids ?? (opts.id === undefined ? [] : [opts.id])).map(collapse))] : followUpsOf(repo).filter(f => f.seenIn === plan && (MOVES[f.status] ?? []).includes(status)).map(f => f.id);
+  if (!ids.length) throw refuse('no-such-follow-up', 'retry-safe', plan === undefined ? 'name a follow-up id, or --plan <name>.' : `plan ${plan} raised no follow-up that can move to ${status || 'no status'} (govkit follow-up list --plan ${plan}).`, NOTHING_WRITTEN);
+  let note;
+  if (status !== 'taken') {
+    if (item) throw refuse('bad-option', 'retry-safe', `--item is for taken only, and this move is to ${status}.`, NOTHING_WRITTEN);
+    if (!owner) throw refuse('needs-owner', 'owner-action', `${status} is decided by the owner; ask them, then pass their words: --owner "<their words>".`, NOTHING_WRITTEN);
+    note = `${status}: ${owner}`;
+  } else {
+    if (!item) throw refuse('needs-item', 'retry-safe', '--item <id> is required for taken: the wanted item that took the follow-up.', NOTHING_WRITTEN);
+    if (!itemExists(repo, item)) {
+      const found = listRecords(repo, 'plans').map(p => /^plans\/([^/]+)\/change\.md$/.exec(p)?.[1]).filter(Boolean);
+      throw refuse('no-such-item', 'retry-safe', `there is no change "${item}" queued on the records branch or open; the queued ones are ${found.join(', ') || 'none'}${didYouMean(item, found)}.`, NOTHING_WRITTEN);
+    }
+    note = `taken: ${item}${owner ? ` (the owner said: ${owner})` : ''}`;
+  }
+  const files = [], lines = [];
+  for (const id of ids) {   // every id is checked before anything is written
+    const raw = followUpText(repo, id, known), e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), allowed = MOVES[cur] ?? [];
+    if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${movesText(allowed)}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
+    files.push({path: followUpFile(id), content: setFoot(setFoot(raw, 'status', status), 'note', note)});
+    lines.push(`follow-up: ${id} · ${status} · for ${hv(e, 'for')}`);
+  }
+  const done = commitMoves(repo, files, `follow-up: ${ids.join(', ')} ${status}`);
+  return {output: `${lines.join('\n')}\ncommit: ${shortOf(repo, done.commit)} on records: ${ids.map(id => `follow-ups/${id}.md`).join(', ')}\n`, id: ids[0], ids, status};
+}
+
+// ---- merge
+// `follow-up merge <id>… --into <kept-id>`: each named duplicate joins the kept follow-up as a `## Merged from <id>` block, and is marked `merged` with the redirect.
+// The owner's words are required: this is their decision about which one to keep, as `set` is theirs. Nothing is written unless every id and the target pass.
+export function merge(ctx, opts = {}) {
+  const {repo} = ctx, into = collapse(opts.into), owner = collapse(opts.owner), known = followUpIds(repo);
+  const ids = [...new Set((opts.ids ?? (opts.id === undefined ? [] : [opts.id])).map(collapse))];
+  if (!ids.length) throw refuse('no-such-follow-up', 'retry-safe', `name the follow-up ids to merge, with --into <kept-id>; the follow-ups are ${known.join(', ') || 'none'}.`, NOTHING_WRITTEN);
+  if (!into) throw refuse('missing', 'retry-safe', '--into <kept-id> is required: the follow-up the others merge into.', NOTHING_WRITTEN);
+  if (!owner) throw refuse('needs-owner', 'owner-action', "a merge is the owner's decision about which one to keep; ask them, then pass their words: --owner \"<their words>\".", NOTHING_WRITTEN);
+  const read = id => followUpText(repo, id, known);
+  const keptRaw = read(into), kept = footEntry(keptRaw) ?? {header: []}, keptStatus = hv(kept, 'status');
+  if (!['open', 'offered', 'taken'].includes(keptStatus)) throw refuse('bad-target', 'stop', `follow-up ${into} is ${keptStatus || 'in no status'}; the one kept is open, offered or taken, not ${keptStatus || 'that'}.`, NOTHING_WRITTEN);
+  const files = [], lines = [];
+  let content = keptRaw;
+  for (const id of ids) {
+    if (id === into) throw refuse('bad-target', 'stop', `follow-up ${into} cannot be merged into itself; name another follow-up to keep.`, NOTHING_WRITTEN);
+    const raw = read(id), e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), allowed = MOVES[cur] ?? [];
+    if (!allowed.includes('merged')) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${movesText(allowed)}, not to merged.`, NOTHING_WRITTEN);
+    files.push({path: followUpFile(id), content: setFoot(setFoot(raw, 'status', 'merged'), 'note', `merged: ${into} (the owner said: ${owner})`)});
+    content = appendMergedBlock(content, id, mergedLines(raw));
+    lines.push(`follow-up: ${id} · merged · into ${into}`);
+  }
+  files.push({path: followUpFile(into), content});
+  const done = commitMoves(repo, files, `follow-up: ${ids.join(', ')} merged into ${into}`);
+  return {output: `${lines.join('\n')}\ncommit: ${shortOf(repo, done.commit)} on records: ${files.map(f => f.path).join(', ')}\n`, id: into, ids, status: 'merged'};
+}
+
+// ---- list and show
+export function list(ctx, opts = {}) {
+  const want = {for: opts.for === undefined ? undefined : targetOf(opts.for), status: opts.status === undefined ? undefined : collapse(opts.status), plan: opts.plan === undefined ? undefined : collapse(opts.plan), all: opts.all === true};
+  if (want.status !== undefined && !STATUSES.includes(want.status)) throw refuse('bad-status', 'retry-safe', `--status is one of ${STATUSES.join(', ')}, not "${want.status}".`, NOTHING_WRITTEN);
+  // A merged follow-up is a redirect to the one that was kept: it is listed only when its status is asked for.
+  const items = listedFollowUps(followUpsOf(ctx.repo), want);
+  const lines = items.map(followUpListLine);
+  return {output: (lines.length ? lines : ['none']).join('\n') + '\n', items};
+}
+export function show(ctx, opts = {}) {
+  const raw = followUpText(ctx.repo, collapse(opts.id));
+  const out = raw.endsWith('\n') ? raw : raw + '\n', e = footEntry(raw);
+  if (!e || hv(e, 'status') !== 'merged') return {output: out};
+  const towards = /^merged: ([a-z0-9][a-z0-9-]*)/.exec(hv(e, 'note'))?.[1];
+  return {output: out + (towards ? `merged: ${towards} (see ${followUpFile(towards)})\n` : 'merged: the note does not name the follow-up kept\n')};
+}

@@ -1,0 +1,30 @@
+name: check
+
+# Runs the check named in govkit.yaml on each push to main.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.11
+      - name: Git identity for the tests
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+      - name: Run the check in govkit.yaml
+        run: |
+          cmd=$(node -e 'const t=require("fs").readFileSync("govkit.yaml","utf8");const m=t.match(/^\s*command:\s*(\[.*\])\s*$/m);process.stdout.write(JSON.parse(m[1]).join(" "))')
+          echo "$cmd"
+          sh -c "$cmd"

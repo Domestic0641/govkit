@@ -1,0 +1,25 @@
+// "Did you mean" for an unknown command or option. Node built-ins only.
+const distance = (a, b) => {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+};
+// The known word nearest to `word`, within edit distance 2 and alone at that distance; null otherwise.
+function nearest(word, known) {
+  let best = null, at = 3, tie = false;
+  for (const k of new Set(known)) {
+    const n = distance(String(word), k);
+    if (n === 0) return null;
+    if (n < at) { best = k; at = n; tie = false; } else if (n === at) tie = true;
+  }
+  return best && !tie ? best : null;
+}
+// The options a usage text names (`--name`).
+const optionsIn = usage => [...new Set(String(usage).match(/--[a-z][a-z0-9-]*/g) ?? [])];
+// " (did you mean <x>?)", or '' when no known word is near. `known` is a list, or a usage text whose options are the list.
+export function didYouMean(word, known) {
+  const n = nearest(word, Array.isArray(known) ? known : optionsIn(known));
+  return n ? ` (did you mean ${n}?)` : '';
+}

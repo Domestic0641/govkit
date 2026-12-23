@@ -1,0 +1,403 @@
+// The delivery check through a real repository (deliver.mjs): typed proof results, kept diagnostics, the time budget and the feature
+// sets. A fake clock or runner stands in where time is read; no real long test.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {writeFileSync, mkdirSync, statSync, readFileSync, rmSync, existsSync, mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, dirname} from 'node:path';
+import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent} from '../../govkit/bin/lib/deliver.mjs';
+import {recordedLines} from '../../govkit/bin/lib/deliver-core.mjs';
+import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
+import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
+import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {git, inRepo, seed, approveIntent, PLAN, built} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, execute} from './flow.mjs';
+
+const T = {name: 'p1', label: 'plan p1'};
+const PROOF = '`test -f search.txt` shows the file';
+const PLAN_WITH_REASON = (plan, file, why = 'test fixture') => `${plan}\n# Delivery\n\n## Loosened tests and rules\n- \`${file}\`: ${why}\n`;
+function buildDelivered(repo, {proof = PROOF, second = null} = {}) {
+  seed(repo);
+  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 360\n`);
+  commit(repo, 'trusted fixture check');
+  approveIntent(repo);
+  const plan = PLAN_WITH_REASON(PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`) + (second ? `\n### 2. Check the second outcome
+
+Realizes: Notes can be searched
+Read: none
+Write: \`README.md\`
+Verify: command
+- 2.1 \`README.md\`: it stays described
+Proof: ${second}
+Where: here: second outcome fixture
+` : ''), 'check-fixture.sh');
+  const wt = openAndPlan(repo, {plan});
+  passPlanReview(wt);
+  execute(wt, 'p1');
+  return wt;
+}
+const delivered = (repo, o = {}) => built(repo, buildDelivered, o);
+const check = (wt, o = {}) => deliverCheck(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, ...o});
+const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
+const FOUR = ['tests/a.test.mjs', 'tests/b.test.mjs', 'tests/c.test.mjs', 'tests/d.test.mjs'];
+
+// A project's check that writes `out` and exits `exit`; the reporter samples are pre-captured and inline.
+function declareOutput(wt, out, {exit = 1} = {}) {
+  writeFileSync(join(wt, 'out.txt'), out);
+  writeFileSync(join(wt, 'check-fixture.sh'), `cat out.txt\nexit ${exit}\n`);
+  commit(wt, 'provide candidate output');
+}
+function declareTimes(wt, files) {
+  const json = JSON.stringify({files: Object.fromEntries(Object.entries(files).map(([f, [seconds, tests]]) => [f, {seconds, tests}]))});
+  writeFileSync(join(wt, 'times.json'), json);
+  writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\n');
+  commit(wt, 'provide candidate measurements');
+}
+
+// ---- result
+// Captured from Node 22 with --test-concurrency=1: synthetic assert.fail('boom')
+// across four files. Normalized the temp path and omitted stack frames and the
+// trailing spec error-object fields; the reporter summaries are unchanged.
+const TAP10 = `TAP version 13
+# Subtest: case 1
+not ok 1 - case 1
+  ---
+  duration_ms: 1.518648
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 2
+not ok 2 - case 2
+  ---
+  duration_ms: 0.210841
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 3
+not ok 3 - case 3
+  ---
+  duration_ms: 0.246001
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 4
+not ok 4 - case 4
+  ---
+  duration_ms: 1.531648
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 5
+not ok 5 - case 5
+  ---
+  duration_ms: 0.228081
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 6
+not ok 6 - case 6
+  ---
+  duration_ms: 0.220441
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 7
+not ok 7 - case 7
+  ---
+  duration_ms: 1.460968
+  type: 'test'
+  location: '/candidate/tests/c.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 8
+not ok 8 - case 8
+  ---
+  duration_ms: 0.238281
+  type: 'test'
+  location: '/candidate/tests/c.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 9
+not ok 9 - case 9
+  ---
+  duration_ms: 1.489008
+  type: 'test'
+  location: '/candidate/tests/d.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 10
+not ok 10 - case 10
+  ---
+  duration_ms: 0.224881
+  type: 'test'
+  location: '/candidate/tests/d.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 277.547764
+`;
+const fakeClock = (...seconds) => () => (seconds.shift() ?? 0) * 1000;
+const tickClock = () => { let t = 0; return () => (t += 1) * 1000; };
+const timedOutRunner = () => ({status: null, signal: 'SIGKILL', error: Object.assign(new Error('spawnSync ETIMEDOUT'), {code: 'ETIMEDOUT'})});
+
+test('result: diagnostics are private, keep every failure the display caps, and say when they cannot be kept', () => inRepo(repo => {
+  const wt = delivered(repo);
+  {
+    const output = TAP10.replace("error: 'boom'", `error: 'EARLIEST-${'x'.repeat(32000)}'`);
+    declareOutput(wt, output);
+    const dc = check(wt);
+    assert.equal(dc.state, 'failed');
+    assert.ok(dc.project.length < output.length / 2);
+    assert.ok(dc.diagnostics?.path, 'no private artifact to retrieve after the run');
+    const path = dc.diagnostics.path;
+    assert.equal(statSync(path).mode & 0o077, 0);
+    const saved = readFileSync(path, 'utf8');
+    assert.match(saved, /EARLIEST/);
+    for (let i = 1; i <= 10; i++) assert.match(saved, new RegExp(`case ${i}\\b`));
+  }
+  {
+    // A failing line far above the last lines of a long run is still shown.
+    declareOutput(wt, `not ok 1 - an early failure\n${'# filler\n'.repeat(40)}`);
+    assert.match(check(wt, {fresh: true}).project, /not ok 1 - an early failure/);
+  }
+  {
+    const common = git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+    const dc = check(wt, {fresh: true});
+    assert.equal(dc.diagnostics.available, true);
+    assert.ok(dc.diagnostics.path.startsWith(common), dc.diagnostics.path);
+    assert.equal(dc.diagnostics.path.includes(`${join('', '.cache', 'govkit', 'diagnostics')}`), false);
+    const blocked = join(common, 'govkit', 'runs');
+    rmSync(blocked, {recursive: true, force: true});
+    writeFileSync(blocked, 'not a folder\n');
+    const unavailable = check(wt, {fresh: true});
+    assert.equal(unavailable.state, 'failed');
+    assert.equal(unavailable.diagnostics.path, null);
+    assert.equal(unavailable.diagnostics.available, false);
+    assert.match(unavailable.diagnostics.why, /could not be kept/);
+  }
+}));
+
+test('result: explicit nonzero expected exit, expected output and per-task failure attribution', () => inRepo(repo => {
+  const wt = delivered(repo, {
+    proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`",
+    second: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`",
+  });
+  const dc = check(wt, {project: false});
+  const r1 = dc.proofResults.find(x => x.task === 1), r2 = dc.proofResults.find(x => x.task === 2);
+  assert.deepEqual([r1.kind, r1.exit, r1.expectedExit, r1.expected, r1.verdict], ['command', 3, 3, 'ok', 'passed']);
+  assert.deepEqual([r2.kind, r2.exit, r2.expectedExit, r2.expected, r2.verdict], ['command', 4, 3, 'ok', 'failed']);
+  assert.ok(!dc.flags.includes('proof failed, task 1'));
+  assert.ok(dc.flags.includes('proof failed, task 2'), 'a differing actual exit cannot pass and is attributed to task 2');
+}));
+
+test('result: slow wrong output stays failed in the display and on reuse', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: "`sh -c 'printf wrong'` exits 0 and prints `right`"});
+  const first = check(wt, {project: false, limit: 0.1, clock: tickClock()});
+  assert.equal(first.proofResults[0].verdict, 'failed');
+  assert.doesNotMatch(first.proofs, /passed · \d/);
+  assert.deepEqual(first.ran, [], 'a wrong result is never a passing-time warning');
+  assert.ok(first.flags.includes('proof failed, task 1'));
+  const again = check(wt, {project: false, limit: 0.1, prior: [first], clock: tickClock()});
+  assert.equal(again.proofResults[0].verdict, 'failed');
+  assert.deepEqual(again.ran, []);
+  assert.ok(again.flags.includes('proof failed, task 1'));
+}));
+
+// ---- where the check runs
+const GIT_PROOF = '`git ls-files --error-unmatch search.txt` lists the file';
+const checkScript = (wt, text) => { writeFileSync(join(wt, 'check-fixture.sh'), text); commit(wt, 'provide the candidate check'); };
+
+test('place: a proof and a project check that use Git pass, on the committed code only', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: GIT_PROOF});
+  checkScript(wt, 'git ls-files --error-unmatch search.txt && grep -q DELIVERED-FILE search.txt && test ! -e untracked.txt\n');
+  writeFileSync(join(wt, 'search.txt'), 'UNSAVED\n'); writeFileSync(join(wt, 'untracked.txt'), 'x\n');
+  const dc = check(wt);
+  assert.deepEqual(dc.verdicts, {project: 'passed', tasks: {1: 'passed'}}, dc.text);
+}));
+
+test('place: no folder or worktree entry is left after a pass, a failure or a timeout', () => inRepo(repo => {
+  const wt = delivered(repo), staleParent = mkdtempSync(join(tmpdir(), 'govkit-unmounted-')), stale = join(staleParent, 'wt');
+  git(repo, 'worktree', 'add', '--detach', stale, 'HEAD');
+  rmSync(staleParent, {recursive: true, force: true});
+  const before = git(repo, 'worktree', 'list', '--porcelain').match(/^worktree .*$/gm);
+  assert.ok(before.some(l => l.endsWith(`${stale}`)), 'unmounted worktree is registered');
+  for (const [state, script, runner] of [['passed', 'exit 0\n', spawnSync], ['failed', 'exit 1\n', spawnSync], ['failed', 'rm .git; exit 1\n', spawnSync], ['timed out', 'exit 0 # stopped\n', timedOutRunner]]) {
+    checkScript(wt, script);
+    let place = null;
+    const dc = check(wt, {spawn: (cmd, args, o) => { place = o.cwd; assert.ok(existsSync(place)); return runner(cmd, args, o); }});
+    assert.equal(dc.state, state);
+    assert.deepEqual([existsSync(place), existsSync(dirname(place))], [false, false], `${state}: ${place} is left`);
+    assert.deepEqual(git(repo, 'worktree', 'list', '--porcelain').match(/^worktree .*$/gm), before, state);
+  }
+}));
+
+test('place: a commit landing before the snapshot is made does not change the tested commit', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: GIT_PROOF});
+  checkScript(wt, 'grep -q DELIVERED-FILE search.txt && ! grep -q LATER-COMMIT search.txt\n');
+  const captured = git(wt, 'rev-parse', 'HEAD').trim();
+  let moved = false;
+  const dc = check(wt, {say: () => {
+    if (moved) return;
+    moved = true;
+    writeFileSync(join(wt, 'search.txt'), 'LATER-COMMIT\n');
+    commit(wt, 'commit during check');
+  }});
+  assert.equal(moved, true);
+  assert.equal(dc.head, captured);
+  assert.notEqual(git(wt, 'rev-parse', 'HEAD').trim(), captured);
+  assert.deepEqual(dc.verdicts, {project: 'passed', tasks: {1: 'passed'}}, dc.text);
+}));
+
+test('place: installed packages load and leave the tree clean, and outlive the check', () => inRepo(repo => {
+  const wt = delivered(repo), dep = join(repo, 'node_modules', 'dep');
+  mkdirSync(dep, {recursive: true}); writeFileSync(join(dep, 'index.js'), 'module.exports = 1;\n');
+  writeFileSync(join(wt, '.gitignore'), 'node_modules/\n');
+  checkScript(wt, 'node -e "require(\'dep\')" && s=$(git status --porcelain) && echo "status: $s" && test -z "$s"\n');
+  const dc = check(wt);
+  assert.equal(dc.state, 'passed', dc.project);
+  assert.ok(existsSync(join(dep, 'index.js')));
+}));
+
+// ---- timing
+test('timing: within the budget only the time is said; over it the overrun reaches the ask and a reused check; a stop at the ceiling fails', () => inRepo(repo => {
+  const wt = delivered(repo);
+  {
+    declareOutput(wt, '', {exit: 0});
+    const dc = check(wt, {tasks: [], clock: fakeClock(0, 37)});
+    assert.deepEqual(dc.times, {total: 37, files: {}});
+    assert.match(dc.project, /passed · 37 s$/);
+  }
+  {
+    declareTimes(wt, {'tests/a.test.mjs': [390, 2]});
+    const dc = check(wt, {tasks: [], clock: fakeClock(0, 400), fresh: true});
+    assert.equal(dc.state, 'passed');
+    const lines = /Over budget: the everyday run took 400 s, budget 360 s.*\n    Slowest: tests\/a\.test\.mjs 390 s/;
+    assert.match(dc.mech, lines);
+    assert.doesNotMatch(dc.mech, /Ran long/, 'the overrun is said once');
+    assert.match(recordedLines([], dc.text), /\n- Over budget: .*\n- Slowest: tests\/a\.test\.mjs 390 s$/);
+    assert.match(check(wt, {tasks: [], prior: [dc]}).mech, lines);
+  }
+  {
+    const hanging = 'check:\n  command: ["sh", "-c", "true"]\n  timeout: 1\n  ceiling: 2\n';
+    writeFileSync(join(repo, 'govkit.yaml'), hanging); commit(repo, 'a small trusted ceiling');
+    const dc = check(wt, {spawn: timedOutRunner, fresh: true});
+    assert.equal(dc.state, 'timed out');
+    assert.ok(dc.flags.includes('project check timed out'));
+  }
+}));
+
+test('the check reports the change from its own diff and its size over budget, and a reused check keeps the lines for review', () => inRepo(repo => {
+  const wt = delivered(repo);
+  {
+    writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo review: a duplicate"]\n  timeout: 60\n');
+    commit(wt, 'check prints a line for review');
+    git(repo, 'merge', '-q', '--ff-only', git(wt, 'rev-parse', 'HEAD').trim());
+    writeFileSync(join(wt, 'b.mjs'), '// eslint-disable\n');
+    writeFileSync(join(wt, 'plans/p1/change.md'), `${readFileSync(join(wt, 'plans/p1/change.md'), 'utf8')}\n- \`b.mjs\`: intentional silencing in fixture\n`);
+    commit(wt, 'a silenced file');
+    const dc = check(wt, {tasks: []});
+    assert.match(dc.mech, /^- Size: 1 file changed · code \+1 -0 .*1 new, 0 removed/m);
+    assert.match(dc.mech, /^- Rules loosened or changed: b\.mjs: silencing comments added 1$/m);
+    assert.match(dc.mech, /\n    For review: a duplicate/);
+    assert.match(check(wt, {tasks: [], prior: [dc]}).mech, /\n    For review: a duplicate/);
+  }
+  {
+    mkdirSync(join(wt, 'govkit/bin'), {recursive: true});
+    writeFileSync(join(wt, 'govkit/bin/big.mjs'), '//\n'.repeat(10000));
+    commit(wt, 'kit code over its budget');
+    assert.match(check(wt, {tasks: []}).mech, /^- Code size: govkit\/bin\/ has \d+ lines, \d+ over its budget of \d+; this change's own growth \+\d+ /m);
+  }
+}));
+
+test('feature sets run after a passing check, add their stop time to the run, and a failing one fails it', () => inRepo(repo => {
+  const wt = delivered(repo);
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["everyday"]\n  timeout: 10\n  feature:\n    command: ["feature"]\n    timeout: 100\n    sets:\n      tests/feature/a:\n        - search.txt\n'); commit(repo, 'a feature set');
+  const ran = [], spawn = (cmd, args) => { ran.push([cmd, ...args].join(' ')); return {status: cmd === 'feature' ? 1 : 0}; };
+  const dc = check(wt, {tasks: [], spawn});
+  assert.deepEqual(ran, ['everyday', 'feature tests/feature/a']);
+  assert.equal(readRun(wt, 'p1').ceiling, 440);
+  assert.equal(dc.state, 'failed');
+  assert.match(dc.project, /\n    Feature set `feature tests\/feature\/a` failed \(exit 1\)/);
+}));
+
+test('acceptance after a correction: a task the last review did not re-check counts only by a full check of this code', () => inRepo(repo => {
+  const wt = delivered(repo, {second: '`test ! -f broken.txt` stays whole'}), ledger = join(wt, 'plans/p1/ledger.md');
+  declareOutput(wt, '', {exit: 0});
+  const add = entry => { writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry)); commit(wt, 'a ledger entry'); };
+  const review = (route, dc) => add(`entry: ?\nkind: delivery-review\nroute: ${route}\nbase: ${dc.head}\n\n## Proofs run\n${dc.proofs}\n\n## Mechanical check\n${dc.mech}\n`);
+  const proofs = () => evaluateChange({repo: wt}, {t: T, plan: parsePlan(readFileSync(join(wt, 'plans/p1/change.md'), 'utf8')), tip: git(wt, 'rev-parse', 'HEAD').trim(), defRef: 'refs/heads/main',
+    ledger: parseLedger(readFileSync(ledger, 'utf8')).entries}).snapshot.taskProofs.map(p => p.status);
+  review('findings', initiateCheck(wt, T).dc);
+  add('entry: ?\nkind: evidence\ntask: 1\noutcome: done\n');
+  const partial = initiateCheck(wt, T).dc;
+  assert.deepEqual(partial.tasks, [1]);
+  // The check of a corrected delivery counts as current, so the review follows it.
+  const ready = reviewReadiness(wt, T);
+  assert.equal(ready.ready, true, ready.why);
+  assert.equal(checkCurrent(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, dc: ready.dc}), true);
+  review('passed', partial);
+  assert.deepEqual(proofs(), ['passed', 'missing'], 'the last review recorded task 1 only');
+  assert.equal(initiateCheck(wt, T).dc.tasks, null, 'with no correction since, the check covers every task');
+  assert.deepEqual(proofs(), ['passed', 'passed']);
+  writeFileSync(join(wt, 'broken.txt'), 'x\n');
+  commit(wt, 'break task 2');
+  assert.notEqual(proofs()[1], 'passed', 'a full check of older code does not count');
+  initiateCheck(wt, T);
+  assert.equal(proofs()[1], 'failed');
+}));

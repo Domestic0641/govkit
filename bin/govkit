@@ -1,0 +1,25 @@
+#!/bin/sh
+# govkit, for the repository that develops govkit.
+# It runs the kit as committed on the default branch, never the files of the checkout or
+# worktree it is called from: a change to the kit must not alter the command that governs
+# that change. The committed tree is unpacked once into a cache folder named by its git id,
+# so the default branch moving (a completed change) is picked up by the next call.
+# To run the code being changed, call it directly: node govkit/bin/govkit.mjs
+set -e
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+branch=${GOVKIT_SELF_BRANCH:-main}
+ref="refs/heads/$branch"
+# The way out when a merged change broke the kit: run it as it was at a named commit (AGENTS.md says when).
+if [ -n "${GOVKIT_SELF_COMMIT:-}" ]; then
+  ref=$GOVKIT_SELF_COMMIT
+  echo "govkit: running the kit as of $ref (GOVKIT_SELF_COMMIT), not the tip of $branch" >&2
+fi
+tree=$(git --git-dir="$common" rev-parse --verify -q "$ref:govkit") || {
+  echo "govkit: no govkit/ folder at $ref" >&2; exit 1; }
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/govkit/self/$tree"
+if [ ! -f "$dir/bin/govkit.mjs" ]; then
+  tmp="$dir.tmp.$$"; mkdir -p "$tmp"
+  git --git-dir="$common" archive "$tree" | tar -x -C "$tmp"
+  mv "$tmp" "$dir" 2>/dev/null || rm -rf "$tmp"
+fi
+exec node "$dir/bin/govkit.mjs" "$@"

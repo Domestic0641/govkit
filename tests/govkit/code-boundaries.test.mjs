@@ -1,0 +1,127 @@
+// Structural-contract checks: zero-I/O pure cores (direct and transitive), no cross-test imports, library acyclicity, test isolation, and module size.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {join, basename, dirname, resolve, relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {specifiersOf, cyclePath, patternViolations, sizeViolations} from '../../govkit/examples/code-boundaries.mjs';
+
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const BIN = join(ROOT, 'govkit', 'bin');
+const LIB = join(BIN, 'lib');
+const TESTS = join(ROOT, 'tests');
+const PURE_MODULES = ['change-artifact.mjs', 'foot.mjs', 'paths.mjs', 'plan.mjs', 'profiles.mjs', 'proof-results.mjs', 'refusal.mjs', 'section-hash.mjs', 'suggest.mjs', 'test-times.mjs', 'yaml.mjs'];
+const ALLOWED_NODE = new Set(['node:crypto', 'node:path']);
+
+
+const BIN_SIZE_PINS = {
+  'govkit/bin/lib/plan.mjs': 552,
+};
+
+const isCoreName = name => name.endsWith('-core.mjs');
+const isPureFile = name => isCoreName(name) || PURE_MODULES.includes(name);
+
+test('pure cores and allowlisted pure modules have a zero-I/O import closure', () => {
+  const cores = readdirSync(LIB).filter(isCoreName).sort();
+  const roots = [...cores, ...PURE_MODULES].map(name => join(LIB, name));
+  const violations = [], seen = new Set(), queue = [...roots];
+  const check = (file, where) => {
+    const source = readFileSync(file, 'utf8');
+    const name = basename(file);
+    if (/\bimport\s*\(/.test(source)) violations.push(`${relative(ROOT, file)} contains a dynamic import()${where}`);
+    if (/\bcreateRequire\b/.test(source)) violations.push(`${relative(ROOT, file)} uses createRequire${where}`);
+    for (const spec of specifiersOf(source)) {
+      if (ALLOWED_NODE.has(spec)) continue;
+      if (!spec.startsWith('./')) { violations.push(`${relative(ROOT, file)} imports disallowed specifier "${spec}"${where}`); continue; }
+      const target = resolve(dirname(file), spec);
+      if (dirname(target) !== LIB || !isPureFile(basename(target))) { violations.push(`${relative(ROOT, file)} imports non-pure module "${spec}"${where}`); continue; }
+      if (!seen.has(target)) { seen.add(target); queue.push(target); }
+    }
+  };
+  for (const root of roots) { seen.add(root); }
+  for (let i = 0; i < queue.length; i++) {
+    const file = queue[i], isRoot = i < roots.length;
+    check(file, isRoot ? '' : ` (transitively via ${relative(ROOT, file)})`);
+  }
+  for (const name of PURE_MODULES) {
+    const file = join(LIB, name);
+    let ok = true; try { ok = statSync(file).isFile(); } catch { ok = false; }
+    if (!ok) violations.push(`allowlisted pure module ${name} is missing`);
+  }
+  assert.deepEqual(violations, []);
+});
+
+function mjsUnder(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    if (statSync(p).isDirectory()) out.push(...mjsUnder(p));
+    else if (entry.endsWith('.mjs')) out.push(p);
+  }
+  return out;
+}
+
+test('no .mjs file under tests/ imports a *.test.mjs file', () => {
+  const violations = [];
+  for (const file of mjsUnder(TESTS)) {
+    const source = readFileSync(file, 'utf8');
+    for (const spec of specifiersOf(source)) {
+      const target = resolve(dirname(file), spec);
+      if (target.endsWith('.test.mjs')) violations.push(`${relative(ROOT, file)} imports test file "${spec}"`);
+    }
+  }
+  assert.deepEqual(violations, []);
+});
+
+test('library acyclicity: govkit/bin/lib modules form an acyclic import graph', () => {
+  const files = readdirSync(LIB).filter(name => name.endsWith('.mjs')).sort().map(name => join(LIB, name));
+  const nodes = new Set(files);
+  const graph = new Map();
+  for (const file of files) {
+    const edges = new Set();
+    for (const spec of specifiersOf(readFileSync(file, 'utf8'))) {
+      if (!spec.startsWith('.')) continue;
+      const target = resolve(dirname(file), spec);
+      if (dirname(target) === LIB && nodes.has(target)) edges.add(target);
+    }
+    graph.set(file, edges);
+  }
+  const cycle = cyclePath(graph);
+  assert.equal(cycle, null, cycle ? `import cycle: ${cycle.map(file => relative(ROOT, file)).join(' -> ')}` : undefined);
+});
+
+const loadFiles = dir => mjsUnder(dir).map(file => ({path: relative(ROOT, file), source: readFileSync(file, 'utf8')}));
+
+test('no test file outside tests/feature/ waits on the real clock', () => {
+  const violations = patternViolations({
+    files: loadFiles(TESTS).filter(f => !f.path.startsWith('tests/feature/')),
+    pattern: /\b(?:setTimeout|setInterval|Atomics\.wait)\s*\(|\bsleep\s+\d/,
+    allow: new Set(),
+    hint: 'pass the time in and use `govkit/examples/clock.mjs` `fakeClock`, or move a case that needs a real process to tests/feature/',
+  });
+  assert.deepEqual(violations, []);
+});
+
+// With paseo on PATH, the kit's command started with the suite's own environment starts or renames real sessions.
+// A heuristic over single-line spawns: each names an env, and no test is handed the whole process.env.
+test('test spawns of the kit command pass an environment, never the whole process.env', () => {
+  const spawnsKit = /\b(?:spawnSync|execFileSync|spawn|execFile)\(\s*process\.execPath,\s*\[\s*(?:KIT|CLI|cli|kitCli|[^\]]*govkit\.mjs)/;
+  const wholeEnv = /\benv\s*[=:]\s*process\.env\s*[,)}]/;
+  const violations = [];
+  for (const {path, source} of loadFiles(TESTS)) source.split('\n').forEach((line, i) => {
+    if (spawnsKit.test(line) && !/\benv\b/.test(line)) violations.push(`${path}:${i + 1} starts the kit command without an env: pass env: NOLAUNCH from tests/govkit/fixtures.mjs, or a fake host's env`);
+    if (wholeEnv.test(line)) violations.push(`${path}:${i + 1} hands the whole process.env to a test: build it from NOLAUNCH in tests/govkit/fixtures.mjs`);
+  });
+  assert.deepEqual(violations, []);
+});
+
+test('govkit/bin modules stay within 450 lines, oversized ones pinned', () => {
+  const files = loadFiles(BIN).map(({path, source}) => ({path, lines: source.split('\n').length - 1}));
+  const violations = sizeViolations({
+    files,
+    ceiling: 450,
+    pins: BIN_SIZE_PINS,
+    hint: 'split the module per code-design rule 4',
+  });
+  assert.deepEqual(violations, []);
+});

@@ -1,0 +1,144 @@
+# review
+
+## Requirements
+
+### Requirement: Fresh delivery review checks actual diff and tests (R1)
+Every non-trivial change is reviewed by a fresh reviewer who reads the real `git diff` and recorded verification proofs against Intent and Plan, not the author's summary, distinguishing mandatory one-time Change Proofs from selective permanent Suite Tests.
+
+#### Scenario: Fresh reviewer inspects diff and check output
+- WHEN a change reaches delivery review
+- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check
+
+#### Scenario: Extra files touched during execution are reviewed
+- WHEN execution touched safe adjacent files beyond the initial task list
+- THEN delivery review evaluates whether those edits stay within approved Intent
+
+#### Scenario: Every planned verification item has recorded proof without bloating the suite
+- WHEN a plan lists verification behaviours tagged as permanent `suite` tests or disposable `one-off`, `inspect`, or `owner` Change Proofs
+- THEN delivery stops mechanically if any planned behaviour lacks a recorded proof in task evidence, permanent suite tests are added only for enduring contracts with credible regression risk, and outcomes depending on external-tool runtime behaviour require a real `one-off` live check and cannot be rated low openness
+
+#### Scenario: The choice of proof is checked both ways
+- WHEN delivery review reads the planned proofs
+- THEN it raises permanent tests that should have been one-time proofs, and lasting behaviour with a believable risk of breaking that was left with only a one-time proof
+
+#### Scenario: Temporary tests are removed
+- WHEN a plan adds temporary tests to hold behaviour still while code moves
+- THEN each is marked with the change or date that ends it, as is any skipped test, and delivery stops when one is past that point
+
+(plan `testing-and-structure-controls`)
+
+### Requirement: Plan review runs only when design risk warrants it (R2)
+Separate plan review runs only for high-risk, high-openness, or protected-surface changes, and reviews design and risks rather than file-level guesses.
+
+#### Scenario: Plan review skipped on low/medium unprotected work
+- WHEN a change is low or medium risk and openness and touches no protected surface
+- THEN it proceeds directly from owner plan approval to execution without a separate plan-review round
+
+#### Scenario: Plan review focuses on design and risks
+- WHEN a plan review runs
+- THEN it checks alignment with Intent, architectural soundness, and key risks without demanding exact line numbers or exhaustive file allowlists
+
+(plan `phase-b-reset`)
+
+### Requirement: Findings settle locally without cascading re-reviews (R3)
+Review findings are fixed directly where raised, rework routes back cleanly with the findings attached and files rework evidence through `advance`, and small corrections do not force unnecessary full plan-review and delivery-review cascades.
+
+#### Scenario: Local fix after delivery finding
+- WHEN delivery review raises a localized finding assigned to a task
+- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks
+
+#### Scenario: A problem written as prose cannot pass
+- WHEN a returned review's findings are neither "none" nor finding lines
+- THEN the review is not recorded as passed
+
+#### Scenario: Two rounds of findings escalate to the owner
+- WHEN a review produces two rounds of open findings without converging
+- THEN the planner stops and asks the owner how to proceed
+
+#### Scenario: A records-only correction is confirmed, not reviewed again
+- WHEN every open delivery finding touches only the change's own records and no code has changed since that review
+- THEN the reviewer who raised the findings is reopened to confirm the corrections, and a full review follows only if it cannot be reopened or does not confirm them; a change to code always gets a fresh review
+
+(plan `trustworthy-gates-and-placed-prose`)
+
+### Requirement: Subtract before cutting a release (R4)
+Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
+
+#### Scenario: Pre-release subtraction pass
+- WHEN preparing a minor release of govkit
+- THEN the top three largest modules/capabilities and top three most-tripped refusals are reviewed with the owner for removal or simplification
+
+(plan `phase-b-reset`)
+
+### Requirement: New code earns its place (R5)
+Every addition is shown to be needed, not duplicative, and in proportion to the function it adds.
+
+#### Scenario: New surface is justified before it is built
+- WHEN a plan adds a module, command, setting or dependency
+- THEN it names the outcome that needs it, the existing code searched, and why extending or simplifying that code would not do; the plan check refuses a new code file without this, delivery stops on a new dependency the plan does not name, and review checks the claim against the code
+
+#### Scenario: Growth is shown beside what it buys
+- WHEN the owner is asked to approve a plan or accept a delivery
+- THEN the ask shows expected or actual growth of code and tests and what was removed, with no fixed quota and without blocking on the total
+
+(plan `testing-and-structure-controls`)
+
+### Requirement: Exact structure rules stop, judgements are shown (R6)
+Each project's exact structure rules run in its own delivery check, in any language, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
+
+#### Scenario: A new break of an exact rule stops delivery
+- WHEN a change adds a forbidden dependency, import cycle, banned pattern or over-complex function that the project's rules cover
+- THEN the delivery check fails and says how to fix it
+
+#### Scenario: Judgements inform the review
+- WHEN a project's tools report duplicate code, unused code or an oversized file in a change
+- THEN the reviewer sees it and decides, and delivery stops only if the project chose to make that limit stop
+
+#### Scenario: Existing breaks only go down
+- WHEN a project switches on a rule its code already breaks
+- THEN the existing cases are listed once, unrelated work is not blocked, and any added exception, silenced warning or loosened rule stops delivery until its reason is recorded, and is shown at review and acceptance
+
+(plan `testing-and-structure-controls`)
+
+### Requirement: Tests are not bent to pass (R7)
+A passing check means the behaviour is right, not that the test was changed to agree with the code.
+
+#### Scenario: A test and the requirement disagree
+- WHEN a worker finds that a test can pass only by being deleted, skipped, loosened or special-cased
+- THEN it stops and reports the conflict, and the test changes only when the approved change calls for it
+
+#### Scenario: Loosened tests are reviewed
+- WHEN a change removes, skips or loosens a test
+- THEN delivery stops until the reason is recorded, and the reviewer is shown it and confirms that what it protected is gone or still protected
+
+(plan `testing-and-structure-controls`)
+
+### Requirement: The everyday test run stays fast (R8)
+The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release.
+
+#### Scenario: A slow kind of test is kept out
+- WHEN an everyday test starts a process, uses the network or sleeps
+- THEN the check fails until it is rewritten, moved to the feature set or removed
+
+#### Scenario: The run goes over its budget
+- WHEN the everyday run takes longer than the project's time budget
+- THEN the owner is shown the overrun and the slowest tests with an offer to trim them, and the run does not fail on time alone unless it hangs
+
+#### Scenario: Slower tests run where they matter
+- WHEN a change touches a folder the project has matched to a feature set
+- THEN that set runs and changes elsewhere do not wait for it, while a change to shared or unlisted code, or a release, runs every feature set
+
+(plan `testing-and-structure-controls`)
+
+### Requirement: Cleanup is offered before bloat builds up (R9)
+Removal is regular work with a trigger, not something the owner has to remember.
+
+#### Scenario: The cleanup trigger is reached
+- WHEN the project's set number of accepted changes or amount of growth has passed since the last cleanup
+- THEN the kit offers one cleanup change naming its likely targets, and other work is not blocked
+
+#### Scenario: A requirement or feature is removed
+- WHEN a change removes a requirement or feature
+- THEN its plan names the code and tests that go with it, and they are removed in the same change
+
+(plan `testing-and-structure-controls`)

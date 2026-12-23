@@ -1,0 +1,153 @@
+# Plan ledger
+
+## Entry kind: approval
+
+```
+<header, as `header.md`>
+summary: <the first bullet of the Executive summary> (written by the command)
+approved: <meaning | revised meaning | what is wanted> (written by the command)
+checked: <time of the check> (written by the command)
+recorded: <time the route recorded the entry> (written by the command)
+
+## Approved
+> (written by the command)
+
+## Shown to the owner
+> (written by the command)
+
+## What changed
+> (written by the command)
+```
+
+## Entry kind: plan-review
+
+```
+<header, as `header.md`>
+reviewer: written by the command: "same context" or "independent", and the model
+level: <check | review | challenge>
+meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
+
+## Checked
+> Name the commit and sources checked.
+
+## Judgment
+> Give the verdict and any exceptions. If needed, add `### Improvements`:
+> `- <what> · why: <why> · seen: <where> · for: <capability>`.
+
+## Findings
+> One line for each: `- [open] <problem, with file and line>` or
+> `- [note] <remark>`; or "none". Other text is refused.
+```
+
+```
+<header, as above; `reviewer: same context · <model>`>
+
+## What was corrected
+> What changed since the last review, and the finding that caused it.
+
+## Checked against
+> Finding, commit, and parts of the plan the correction touches.
+
+## Findings
+> One line for each: `- [open] <problem, with file and line>` or
+> `- [note] <remark>`; or "none". Other text is refused.
+```
+
+## Entry kind: evidence
+
+```
+<header, as `header.md`; separate multiple entries with `---` and blank lines>
+task: <task number>
+outcome: <done | partly done | blocked>
+worker: <hand that did the task and its model; replace "this session" when a worker did it>
+
+## Done
+> What changed, and where. For a document, name its file, reader and point
+> (`govkit standard documentation`).
+
+## Proof observed
+> One line per planned item of the task: `- V<n>: <what was run, read or shown> → <observed result>`.
+> Then the task's check and actual result, ending in `passed`; `not applicable` (why);
+> `not verified` (why — never `passed` if skipped or unable to run); or
+> `waived` (owner's words).
+
+## Differs from the task
+> How and why, or "no" (include any test/proof adjustment, worker split, or
+> proofs to re-run on a corrected delivery).
+
+## Actions that needed a yes
+> Each action taken, as the task lists it: `- <action> · where: <target>`;
+> or "none". An unlisted action stops delivery.
+
+## What could be improved
+> Follow-ups worth offering, or "none".
+
+## Findings
+> One line for each: `- [open] <problem, with file and line>` or
+> `- [note] <remark>`; or "none". Other text is refused.
+```
+
+## Entry kind: delivery-review
+
+```
+<header, as `header.md`>
+reviewer: written by the command: "same context" or "independent", and the model
+
+## Proofs run
+> (written by the command)
+
+## Mechanical check
+> (written by the command)
+
+## Checked
+> Name the commit and sources checked.
+
+## Judgment
+> Give the verdict and any exceptions. If needed, add `### Improvements`:
+> `- <what> · why: <why> · seen: <where> · for: <capability>`.
+> Keep instructions for what the owner must observe.
+
+## Findings
+> One line for each: `- [open] <problem, with file and line>` or
+> `- [note] <remark>`; or "none". Other text is refused.
+```
+
+## Entry kind: owner-answer
+
+```
+<header, as `header.md`>
+
+## Rounds answered
+> (written by the command)
+```
+
+## Entry kind: completion
+
+```
+<header, as `header.md`>
+summary: <outcome and first Executive summary bullet> (written by the command)
+outcome: <accepted | not accepted> (written by the command)
+checked: <time of the check> (written by the command)
+recorded: <time the route recorded the entry> (written by the command)
+
+## Approved
+> (written by the command)
+
+## Shown to the owner
+> (written by the command)
+
+## Scenarios
+> (written by the command)
+
+## Waived
+> (written by the command)
+
+## Follow-ups raised
+> (written by the command)
+
+## Not accepted
+> (written by the command)
+
+## Integrated
+> (written by the command)
+```

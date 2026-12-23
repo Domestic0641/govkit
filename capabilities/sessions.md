@@ -1,0 +1,64 @@
+# sessions
+
+## Requirements
+
+### Requirement: One session owns a change in its own workspace (R1)
+A non-trivial change runs in its own git worktree owned by one planner session; all-low unprotected work may stay in the current session.
+
+#### Scenario: Worktree isolation for non-trivial changes
+- WHEN a change is above all-low or touches a protected surface
+- THEN it runs in a dedicated worktree and branch owned by one planner session
+
+#### Scenario: Session recovery from repository records
+- WHEN a planner session is lost or restarted
+- THEN `govkit next <name>` recovers its exact state from committed records
+
+(plan `phase-b-reset`)
+
+### Requirement: Unattended worker dispatch through one mechanism (R2)
+Every provider starts workers and reviewers through one uniform mechanism in unattended mode, without blocking the calling session.
+
+#### Scenario: Asynchronous hand-over
+- WHEN the planner hands a task, research question, or review via `govkit hand` or `govkit research`
+- THEN the worker launches unattended in the background and the planner's command returns immediately
+
+#### Scenario: Host refusal reported clearly
+- WHEN the host refuses to start a worker session
+- THEN the kit reports the host's exact reason and writes no partial hand-over state
+
+(plan `phase-b-reset`)
+
+### Requirement: Watcher wakes the planner and closes finished workers (R3)
+A lightweight watcher notifies the planner when a worker ends and closes finished worker sessions cleanly.
+
+#### Scenario: Completion wakeup
+- WHEN a handed worker or a whole build finishes
+- THEN the watcher wakes the planner session at once, or as soon as its running turn ends, and closes the worker session while keeping its log readable
+
+#### Scenario: Visible active workers and clean cancellation
+- WHEN workers are running or a change is cancelled
+- THEN active workers can be listed and cancellation closes or accounts for every running worker
+
+(plan `trustworthy-gates-and-placed-prose`)
+
+### Requirement: Worker packets include needed context (R4)
+Every worker packet gives the worker its assignment, relevant plan sections (including referenced Decisions and Documentation), and a short policy-driven card (~20 lines).
+
+#### Scenario: Referenced plan sections included
+- WHEN a task references plan decisions or documentation notes
+- THEN those sections are included in the worker's packet automatically
+
+#### Scenario: Short policy-driven cards
+- WHEN an agent starts an action or receives a hand-over
+- THEN its card is ~15–20 lines generated from the four-milestone policy, with no framework wiring or legacy route lists
+
+(plan `phase-b-reset`)
+
+### Requirement: Research is proportional, inline-first, and parallelizable (R5)
+Research reads the repository directly by default, scales external investigation to `risk` and `openness`, records the distilled design basis inside `# Plan`, and offloads to parallel research workers only when broad sweeps or noisy external comparisons would clutter the planner's context.
+
+#### Scenario: Inline-first repo research and parallel sweeps when needed
+- WHEN planning investigates affected surfaces or external options
+- THEN the planner reads repository files directly (or via read-only native lookups) by default, and uses `govkit research` only for broad parallel sweeps or external comparisons where context isolation helps
+
+(plan `phase-b-reset`)

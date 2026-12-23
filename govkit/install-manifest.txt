@@ -1,0 +1,12 @@
+# The paths of govkit/ that a release holds, one for each line (a folder holds all it contains).
+# Nothing else of govkit/ is released: not docs.
+bin
+cards
+records
+rules
+standards
+preamble
+examples
+config
+design.md
+install-manifest.txt

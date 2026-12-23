@@ -1,0 +1,309 @@
+// Pure hand-over decisions and packet composition. No I/O imports.
+import {parseLedger} from './records-core.mjs';
+import {TASK_SLOTS} from './profiles.mjs';
+import {assignmentOf, pathIn} from './plan.mjs';
+import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {hv, firstLine, setHeader, isIntentYes, INTENT_ONLY} from './target-core.mjs';
+import {findingsOf as coreFindingsOf} from './finding-core.mjs';
+import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
+import {changedPaths, draftOutcomes} from './deliver-core.mjs';
+import {plannedProofs} from './change-artifact.mjs';
+import {evaluateTaskExecution, protectedSurfaceTouched, planScope} from './gates-core.mjs';
+import {parseExceptionTuples, exceptionCovers} from './models-core.mjs';
+
+const hasTask = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
+export const planCapabilityDeltas = plan => planScope(plan).capabilityDeltas;
+export function planRatingsOf(plan) {
+  const r = plan?.ratings ?? {};
+  return {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'};
+}
+function assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  if (!gatesConfig || typeof gatesConfig !== 'object') throw new Error('Task admission requires gatesConfig');
+  if (!Number.isInteger(pendingCount) || pendingCount < 0) throw new Error('Task admission requires a non-negative integer pendingCount');
+  if (reopenedTasks == null || freshWarmTasks == null) throw new Error('Task admission requires reopenedTasks and freshWarmTasks');
+}
+export function admitTaskExecution(task, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
+  const a = assignmentOf(task, {actions: task.actions});
+  return evaluateTaskExecution({where: task.where ?? '', verify: a.verify || 'command', files: a.write, capabilityDeltas: planCapabilityDeltas(plan), ratings: planRatingsOf(plan), pendingCount, taskCount: pendingCount, reopened: hasTask(reopenedTasks, task.n), freshWarmAnchor: hasTask(freshWarmTasks, task.n)}, gatesConfig);
+}
+
+export const TEMPLATE = {research: {id: 'research', entry: 'report'}, tasks: {id: 'plan-ledger', entry: 'evidence'}, 'plan-review': {id: 'plan-ledger', entry: 'plan-review'}, 'delivery-review': {id: 'plan-ledger', entry: 'delivery-review'}};
+export const DRAFT = {research: 'research.report.md', tasks: 'plan-ledger.evidence.md', 'plan-review': 'plan-ledger.plan-review.md', 'delivery-review': 'plan-ledger.delivery-review.md'};
+export const ID = /^(planning|research|tasks|plan-review|delivery-review)-\d{14}(-\d+)?$/;
+export const REVIEWS = ['plan-review', 'delivery-review'];
+export const fence = (body, lang = 'markdown') => { const f = '`'.repeat(Math.max(4, ...[...String(body).matchAll(/`+/g)].map(m => m[0].length + 1))); return [f + lang, String(body).replace(/\n+$/, ''), f]; };
+
+export function normalResult(text) {
+  if (text === null) return null;
+  const trim = ls => { let i = 0, j = ls.length; while (i < j && !ls[i].trim()) i++; while (j > i && !ls[j - 1].trim()) j--; return ls.slice(i, j); };
+  let ls = trim(String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n'));
+  for (let again = true; again && ls.length;) {
+    again = false;
+    if (ls.every(l => !l.trim() || /^>/.test(l))) { ls = trim(ls.map(l => l.replace(/^> ?/, ''))); again = true; }
+    const open = /^(`{3,})[\w+.-]*[ \t]*$/.exec(ls[0] ?? ''), close = ls.length > 1 ? /^(`{3,})[ \t]*$/.exec(ls.at(-1)) : null;
+    if (open && close && close[1].length >= open[1].length) { ls = trim(ls.slice(1, -1)); again = true; }
+  }
+  return ls.length ? ls.join('\n') + '\n' : '';
+}
+
+export const sizeOf = packet => `It is ${packet.replace(/\n$/, '').split('\n').length.toLocaleString('en-US')} lines.`;
+export function numbersOf(s) {
+  if (s == null) return undefined;
+  const parts = String(s).split(',').map(x => x.trim());
+  return !parts.length || parts.some(x => !/^[1-9]\d*$/.test(x)) ? null : [...new Set(parts.map(Number))];
+}
+
+function part(text, from, to) {
+  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => from.test(l));
+  if (i < 0) return null;
+  const j = lines.findIndex((l, k) => k > i && to.test(l));
+  return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
+}
+function taskBlocksOf(text) {
+  let sec = null;
+  try { sec = parseChangeSections(text).plan.tasks || null; } catch { sec = null; }
+  const out = [];
+  if (sec === null) return out;
+  for (const l of sec.split('\n').slice(1)) {
+    const h = /^### (.*)$/.exec(l);
+    if (h) out.push({title: h[1].trim(), lines: [l]}); else if (out.length) out.at(-1).lines.push(l);
+  }
+  return out.map(b => ({title: b.title, text: b.lines.join('\n').trimEnd()}));
+}
+export const taskBlockOf = (text, n) => taskBlocksOf(text).find(x => new RegExp(`^${n}\\.`).test(x.title)) ?? null;
+const findingsOf = text => coreFindingsOf(parseLedger, text);
+
+export function validateResearchProfile({profile, why} = {}) {
+  if (profile == null) return null;
+  const slot = String(profile).trim();
+  if (slot !== 'strong-executor') throw refuse('bad-profile', 'retry-safe', `research accepts only --profile strong-executor, not "${slot}".`, NOTHING_WRITTEN);
+  const reason = String(Array.isArray(why) ? why.join('; ') : why ?? '').trim();
+  if (!reason) throw refuse('bad-profile', 'retry-safe', '--profile strong-executor needs --why "<reason>".', NOTHING_WRITTEN);
+  return {name: 'strong-executor', reason};
+}
+export function researchProfileOf(questions) {
+  for (const raw of Array.isArray(questions) ? questions : [questions]) {
+    const sec = part(String(raw ?? ''), /^## Handed to\s*$/, /^## /);
+    if (!sec) continue;
+    for (const m of sec.matchAll(/^Profile:[ \t]*(\S+?)(?::[ \t]*(.*))?[ \t]*$/gm)) {
+      const slot = m[1].trim(), reason = String(m[2] ?? '').trim();
+      if (slot !== 'strong-executor') throw refuse('bad-profile', 'retry-safe', `research accepts only Profile: strong-executor, not "${slot}".`, NOTHING_WRITTEN);
+      if (!reason) throw refuse('bad-profile', 'retry-safe', 'Profile: strong-executor needs a reason (Profile: strong-executor: <reason>).', NOTHING_WRITTEN);
+      return {name: 'strong-executor', reason};
+    }
+  }
+  return null;
+}
+export function writeResearchProfile(raw, taskProfile) {
+  if (!taskProfile) return raw;
+  const line = `Profile: ${taskProfile.name}: ${taskProfile.reason}`, lines = String(raw).replace(/\n+$/, '').split('\n');
+  const i = lines.findIndex(l => /^## Handed to\s*$/.test(l));
+  if (i < 0) return `${lines.join('\n')}\n\n## Handed to\n${line}`;
+  let j = lines.findIndex((l, k) => k > i && /^## /.test(l)); if (j < 0) j = lines.length;
+  const body = lines.slice(i + 1, j), existing = body.findIndex(l => /^Profile:[ \t]*/.test(l));
+  if (existing >= 0) body[existing] = line; else { while (body.length && !body.at(-1).trim()) body.pop(); body.push(line); }
+  return [...lines.slice(0, i + 1), ...body, ...(j < lines.length ? ['', ...lines.slice(j)] : [])].join('\n');
+}
+
+export function researchPacket({dir, text, questions, file = 'research.question.md'}) {
+  const no = why => refuse('no-questions', 'retry-safe', why, NOTHING_WRITTEN);
+  if (text === null) throw no(`there is no draft ${file} in ${dir}; draft the questions there first.`);
+  let entries;
+  try { const l = parseLedger(normalResult(text)); if (l.title !== '') throw new Error('it holds text before its first entry'); entries = l.entries; } catch (e) { throw no(`${file}: ${firstLine(e)}.`); }
+  if (!entries.length) throw no(`${file} holds no question.`);
+  const picks = questions === undefined ? entries.map((_, i) => i + 1) : questions;
+  if (picks === null) throw no('--questions takes positions like 1,2.');
+  for (const n of picks) if (n > entries.length) throw no(`there is no question ${n}: ${file} holds ${entries.length}.`);
+  return {numbers: picks, inputs: picks.map(n => ({heading: `Question ${n}`, body: fence(entries[n - 1].raw).join('\n')})), taskProfile: researchProfileOf(picks.map(n => entries[n - 1].raw)), concerns: [...new Set(picks.map(n => hv(entries[n - 1], 'concerns')).filter(Boolean))].join(', ')};
+}
+
+// A worker's extra terms: the owner's yes (latest plan approval) when the task has actions, and the planned items it must prove.
+const planApproval = entries => entries.findLast(e => hv(e, 'kind') === 'approval' && !['findings', 'blocked', 'withdrawn'].includes(hv(e, 'route')) && hv(e, 'approved') && !isIntentYes(e) && hv(e, 'authority').trim());
+function proofTerms(plan, task, ledgerText) {
+  let entries = []; try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* none */ }
+  const ap = (task.actions ?? []).length ? planApproval(entries) : null;
+  const items = plannedProofs(plan.tests?.text).items.filter(x => x.task === task.n && x.kind !== 'owner');
+  return [...(ap ? [`- The owner's yes (ledger entry ${ap.number}): "${hv(ap, 'authority').trim()}"`] : []), ...(items.length ? ['- Planned items to prove, each recorded under ## Proof observed as `- V<n>: <what was run, read or shown> → <observed result>`:', ...items.map(x => `  ${x.text}`)] : [])];
+}
+
+const TASK_INTRO = 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding. A safe file you must edit outside Write is kept and listed for delivery review (under `## Extra files` as `- <path>: <reason>`); never touch a protected file, `.git` or anything outside the repository.';
+const UNFINISHED = 'This task was started before and is not finished. Its files are still in the worktree. Build on what is sound and replace what is not. Your result covers the whole task, including what was done before.';
+// What a task whose latest evidence (draft first, then ledger) is not done hands on: the planner's direction, then that entry.
+function earlierInputs(n, drafted, ledger) {
+  const e = draftOutcomes(drafted).latest.get(n) ?? ledger.findLast(x => hv(x, 'kind') === 'evidence' && Number(hv(x, 'task')) === n);
+  if (!e || /^done\b/i.test(hv(e, 'outcome'))) return [];
+  const direction = part(e.body, /^## Direction\s*$/, /^## /)?.split('\n').slice(1).join('\n').trim();
+  return [...(direction ? [{heading: "The planner's direction", body: direction}] : []), {heading: `The earlier result of task ${n}`, body: [UNFINISHED, '', ...fence(e.raw)].join('\n')}];
+}
+// The hand whose session takes a unit up again: the newest returned one of that unit (and task), when it ran on the provider, model and effort
+// chosen now; else null.
+export function handToReopen(hands, {plan, unit, task, role}) {
+  const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)))
+    .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
+  return h?.ref && !String(h.ref).startsWith('pid:') && h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
+}
+export const RESUMED = {tasks: 'You worked on this task earlier in this session, and the planner asks you to continue it. Files may have changed since: read them again before you edit.',
+  'delivery-review': "You raised findings on this change earlier in this session. Only the change's own records changed since; no code did. Check that each correction is true and settles its finding, and check what depends on it. Do not review the rest again. If a correction needed a code change, keep the finding open."};
+// An evidence entry with the planner's direction, as quoted lines, in place of any earlier one.
+export function directedEntry(raw, direction) {
+  const quoted = String(direction).trim().split(/\r?\n/).map(l => (l ? `> ${l}` : '>'));
+  return `${raw.replace(/\n## Direction[ \t]*\n[\s\S]*?(?=\n## |$)/g, '').trimEnd()}\n\n## Direction\n${quoted.join('\n')}\n`;
+}
+export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
+  const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
+  if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
+  if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
+  const have = plan.tasks.map(x => x.n);
+  for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
+  if (tasks.length > 1) throw no(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
+  const one = plan.tasks.find(x => x.n === tasks[0]), block = taskBlockOf(text, one.n);
+  if (admitTaskExecution(one, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${one.n} names its Where line as here: the planner does it, and a hand cannot take that over; hand only the tasks a worker owns, and do this one yourself.`, NOTHING_WRITTEN);
+  if (!block) throw no(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
+  const assignment = {...assignmentOf(one, {actions: one.actions}), commit};
+  const inputs = [{heading: `Task ${one.n}`, body: fence(block.text).join('\n')}, {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...proofTerms(plan, one, ledgerText)].join('\n')}];
+  const taskLower = `${one.realizes.toLowerCase()}\n${block.text.toLowerCase()}`;
+  for (const label of ['What changes where', 'Decisions', 'Documentation']) {
+    if ((label === 'Decisions' ? /\bdecisions?\b/ : new RegExp(`\\b${label.toLowerCase().replace(/ /g, '\\s+')}\\b`)).test(taskLower) && plan.meaning[label]) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
+  }
+  const found = findingsOf(ledgerText);
+  let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
+  const notes = found.filter(f => f.status === 'note' && hv(ledger.find(e => e.number === f.entry) ?? {header: []}, 'kind') === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
+  if (notes.length) inputs.push({heading: 'Notes from the plan review', body: notes.join('\n')});
+  const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
+  const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
+  if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
+  inputs.push(...earlierInputs(one.n, drafted, ledger));
+  return {numbers: tasks, inputs, taskProfile: one.profile, assignment, intro: TASK_INTRO};
+}
+
+export const LOOP_OWNER = 'loop';
+export const isLoopHand = h => h?.owner === LOOP_OWNER;
+export function loopIdentity(loop) {
+  const no = why => refuse('bad-loop-hand', 'retry-safe', `the loop's hand ${why}.`, NOTHING_WRITTEN);
+  if (!loop || typeof loop !== 'object' || Array.isArray(loop)) throw no('needs its run, task, attempt and profile');
+  const {run, task, attempt, profile} = loop, pos = n => Number.isInteger(n) && n > 0;
+  if (typeof run !== 'string' || !run.trim()) throw no('has no run name');
+  if (!pos(task)) throw no(`names task "${task}", and a task is a positive whole number`);
+  if (!pos(attempt)) throw no(`names attempt "${attempt}", and an attempt is a positive whole number`);
+  if (!TASK_SLOTS.includes(profile)) throw no(`runs on "${profile}", which is not a slot; name one of ${TASK_SLOTS.join(', ')}`);
+  return {run, task, attempt, profile};
+}
+// The one rule for files a return changed outside its Write list (workflow R3): a safe, unprotected file is kept and recorded for delivery review;
+// a protected surface, anything under .git or .govkit, plans/ or items/, or a path outside the repository stops the work.
+const listed = paths => `${paths.slice(0, 6).join(', ')}${paths.length > 6 ? ', …' : ''}`;
+export const changedSince = (was, now) => [...new Set([...changedPaths(was, now, 'index'), ...changedPaths(was, now, 'worktree')])];
+export function outsideWrite({changed = [], write = [], gatesConfig = null, capabilityDeltas = []} = {}) {
+  const outside = [...new Set(changed)].filter(p => !pathIn(p, write));
+  if (!outside.length) return {stop: false, extra: []};
+  const unsafe = outside.filter(p => !pathIn(p, [p]));
+  if (unsafe.length) return {stop: true, kind: 'unsafe-target', paths: unsafe, why: `the return touched protected or unsafe paths outside its Write list: ${listed(unsafe)}`};
+  const prot = gatesConfig ? protectedSurfaceTouched(outside, capabilityDeltas, gatesConfig) : null;
+  if (prot?.protected) return {stop: true, kind: 'protected-surface', paths: prot.matchedPaths.length ? prot.matchedPaths : outside, why: `protected surface touched: ${prot.reasons.join('; ')}`};
+  return {stop: false, extra: outside};
+}
+// An evidence entry with its files outside Write listed under `## Extra files`, each with the reason the worker gave or a default one.
+export function withExtraFiles(raw, extra = []) {
+  if (!extra.length || /^## Extra files\s*$/m.test(raw)) return raw;
+  const given = new Map(parseExtraFiles(raw).map(x => [x.path, x.reason]));
+  return `${raw.trimEnd()}\n\n## Extra files\n${extra.map(p => `- ${p}: ${given.get(p) || 'adjacent edit outside the Write list (for delivery review)'}`).join('\n')}\n`;
+}
+
+export const findingLinesOf = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
+export function settledFindings(earlier, last) {
+  const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLinesOf(last).length ? findingLinesOf(last) : ['no finding lines'])];
+  if (earlier.length > 1) settled.push('', `The findings of the earlier entries ${earlier.slice(0, -1).map(e => e.number).join(', ')} were settled before entry ${last.number}.`);
+  return settled;
+}
+export const packetDiffSection = ({from, to, diff}) => ({heading: `Diff since the earlier review (${from}..${to})`, body: diff ? fence(diff, 'diff').join('\n') : 'no changes'});
+
+export const STARTING_MINUTES = {research: 10, 'plan-review': 20, 'delivery-review': 20, tasks: 20, planning: 20};
+export const expectedFrom = ({unit, given}) => given != null ? {minutes: Number(given), source: 'given'} : {minutes: STARTING_MINUTES[unit] ?? 20, source: 'starting figure'};
+export const expectedWords = (unit, e) => e.source === 'given' ? 'as given with the hand-over' : `the starting figure for ${unit}; none recorded, five are needed to measure it`;
+
+export function resultProblem(h, text) {
+  if (text === null) return 'the worker wrote no result file';
+  let ledger;
+  try { ledger = parseLedger(text); } catch (e) { return `the result does not parse as ledger entries: ${firstLine(e)}`; }
+  if (ledger.title !== '') return 'the result holds text before its first entry';
+  const tpl = TEMPLATE[h.unit], want = h.unit === 'tasks' ? h.numbers.length : 1;
+  if (ledger.entries.length !== want) return `the result holds ${ledger.entries.length} entries; ${want} ${want === 1 ? 'was' : 'were'} asked for`;
+  const fields = {kind: tpl.entry, record: tpl.id, ...(tpl.id === 'plan-ledger' ? {plan: h.plan ?? ''} : {}), action: h.action};
+  for (const e of ledger.entries) {
+    for (const [k, v] of Object.entries(fields)) if (hv(e, k) !== v) return `entry ${e.number ?? '?'}: its "${k}" is "${hv(e, k)}", not "${v}"`;
+    if (!hv(e, 'summary')) return `entry ${e.number ?? '?'}: its summary is empty`;
+  }
+  if (h.unit === 'tasks') {
+    const got = ledger.entries.map(e => hv(e, 'task')).sort().join(','), asked = h.numbers.map(String).sort().join(',');
+    if (got !== asked) return `the result is for the tasks ${got}; the tasks asked were ${asked}`;
+  }
+  return null;
+}
+export function resultSummary(text) {
+  const found = findingsOf(text).filter(f => f.status === 'open' || f.status === 'note').map(f => f.line);
+  const did = (/^## (?:Done|Read|Answer)\n+([\s\S]*?)(?=\n## |$)/m.exec(text)?.[1] ?? '').split('\n').filter(x => x.trim()).slice(0, 3);
+  return [...(found.length ? ['findings:', ...found] : ['findings: none']), ...(did.length ? ['did:', ...did.map(x => `  ${x.length > 160 ? x.slice(0, 159) + '…' : x}`)] : [])];
+}
+export function costLine(cost, w) {
+  if (cost) return `cost: ${cost}`;
+  if (!w) return 'cost: not reported by the launcher';
+  const t = w.tokens;
+  return `cost: ${w.cost === null ? `unpriced, no price for ${w.model || 'the model'}` : `$${w.cost.toFixed(2)}`} (from the session log: ${t.input} in, ${t.cacheWrite} cache-write, ${t.cacheRead} cache-read, ${t.output} out)`;
+}
+export function parseExtraFiles(text) {
+  const sec = part(text, /^## Extra files\s*$/, /^## /), out = [];
+  if (!sec) return out;
+  for (const line of sec.split('\n').slice(1)) {
+    const m = /^-\s+([^:]+):\s*(.*)$/.exec(line.trim());
+    if (m) { const p = m[1].trim().replace(/^\.\//, ''); if (p) out.push({path: p, reason: m[2].trim()}); }
+  }
+  return out;
+}
+const approvedHashOf = body => /^plan\.exceptions:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(body)?.[1] ?? null;
+export function exceptionContextOf({ledgerText, planText, slots}) {
+  let entries = []; try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* preview */ }
+  const ap = planApproval(entries);
+  let text = '', currentHash = null;
+  try { text = parseChangeSections(planText ?? '').plan.exceptions; currentHash = hashExecutionExceptions(text); } catch { /* reported by plan check */ }
+  if (!ap) return {slots, exceptions: {text, phase: 'preview'}};
+  return {slots, exceptions: {text, phase: 'approved', approvedHash: approvedHashOf(part(ap.body ?? '', /^## Approved\s*$/, /^## /) ?? ''), currentHash}};
+}
+
+export function validateExceptionLaunch({launch, entry, approvalCommit, apTaskHash, headPlanText} = {}) {
+  const no = why => ({ok: false, why});
+  if (!launch || (launch.unit && launch.unit !== 'tasks')) return no('only task launches can be covered by a plan execution exception');
+  if (!Number.isInteger(launch.task) || launch.task <= 0) return no('launch has no valid task number');
+  if (!launch.taskHash || typeof launch.taskHash !== 'string') return no('launch has no taskHash');
+  const provider = String(launch.provider ?? '').trim(), model = String(launch.model ?? '').trim(), effort = String(launch.effort ?? '').trim().toLowerCase();
+  if (!provider || !model || !effort) return no('launch has no resolved provider, model and effort');
+  if (!entry || typeof entry !== 'object') return no('no approval entry');
+  const kind = hv(entry, 'kind'), route = hv(entry, 'route'), approved = hv(entry, 'approved'), ownerWords = hv(entry, 'authority').trim();
+  if (kind === 'owner-answer' || route === 'single-hand exception' || /^- hand:[ \t]*/m.test(entry.body ?? '')) return no('single-hand exception entries cannot be replayed without fresh --owner words');
+  if (kind !== 'approval') return no(`entry kind "${kind || 'unknown'}" does not authorize execution exceptions`);
+  if (['findings', 'blocked', 'withdrawn'].includes(route)) return no(`route "${route}" does not authorize execution exceptions`);
+  if (!approved || INTENT_ONLY.includes(approved)) return no('planning-only approval does not authorize execution exceptions');
+  if (!ownerWords) return no('approval entry has no owner authority words');
+  if (!approvalCommit || typeof approvalCommit !== 'string' || !approvalCommit.trim()) return no('approval entry has no committed approvalCommit');
+  if (!apTaskHash) return no('task is absent at approval commit');
+  const approvedBody = part(entry.body ?? '', /^## Approved\s*$/, /^## /) ?? '';
+  const approvedExceptionsHash = approvedHashOf(approvedBody);
+  let headSections; try { headSections = parseChangeSections(headPlanText); } catch (e) { return no(`plan at HEAD cannot be parsed: ${firstLine(e)}`); }
+  if (!approvedExceptionsHash) return no('approval entry has no plan.exceptions hash');
+  if (approvedExceptionsHash !== hashExecutionExceptions(headSections.plan.exceptions)) return no('Execution exceptions changed since approval');
+  const headExceptionsText = headSections.plan.exceptions;
+  const shownBody = part(entry.body ?? '', /^## Shown to the owner\s*$/, /^## /) ?? '';
+  const candidates = [...parseExceptionTuples(headExceptionsText), ...parseExceptionTuples(shownBody), ...parseExceptionTuples(approvedBody)];
+  if (!exceptionCovers(candidates, {task: launch.task, provider, model, effort})) return no(`no structured execution exception covers task ${launch.task} on ${provider} ${model} (${effort})`);
+  return {ok: true, ownerWords, approvalCommit: approvalCommit.trim(), exceptionsHash: approvedExceptionsHash};
+}
+
+// Questions ({pos, raw}: their position in the draft) and the reports answering them, numbered from `first` (the first free research number);
+// a report answering handed questions gets an `answers` naming the committed numbers of the positions it answered, or every question when it names none.
+export function prepareResearchCommitEntries(first, questions, reports, {date, session, concerns = 'research', action = 'standalone', route = 'standalone'}) {
+  const prepare = (raw, number) => Object.entries({entry: number, action, route, authority: 'none needed', date, session, concerns: concerns ?? (hv(parseLedger(raw).entries[0] ?? {header: []}, 'concerns') || 'research')})
+    .reduce((text, [key, value]) => setHeader(text, key, String(value)), raw);
+  const numbered = questions.map((q, i) => ({...q, number: first + i}));
+  const answersOf = raw => { const named = String(hv(parseLedger(raw).entries[0] ?? {header: []}, 'answers')).split(/\D+/).filter(Boolean).map(Number), hit = numbered.filter(q => named.includes(q.pos)); return (hit.length ? hit : numbered).map(q => q.number).join(', '); };
+  return {questions: numbered.map(q => prepare(q.raw, q.number)), reports: reports.map((raw, i) => prepare(numbered.length && hv(parseLedger(raw).entries[0] ?? {header: []}, 'kind') === 'report' ? setHeader(raw, 'answers', answersOf(raw)) : raw, first + numbered.length + i))};
+}

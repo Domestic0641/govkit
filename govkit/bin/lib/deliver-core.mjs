@@ -1,0 +1,215 @@
+// Pure delivery decisions and mechanical check formatting. No I/O imports.
+import {parseLedger} from './records-core.mjs';
+import {hv, setHeader} from './target-core.mjs';
+import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {assignmentOf} from './plan.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+import {hashSections} from './section-hash.mjs';
+import {groupWarnings, warningLine} from './test-times.mjs';
+import {codeSizeOf} from './change-report-core.mjs';
+export {tail, kept} from './proof-results.mjs';
+
+// ---- the verification run: its record version (also the input version) and states
+export const VERSION = 1;
+export const TERMINAL = new Set(['passed', 'failed', 'timed out']);
+// States from which nothing may be replaced: the work may still be running, or its stop is not proved.
+export const BLOCKING = new Set(['starting', 'running', 'uncertain']);
+
+export const KNOWN_VERDICTS = new Set(['passed', 'failed', 'timed out', 'observation', 'unknown']);
+const PROJECT_STATES = new Set([...KNOWN_VERDICTS, 'none declared', 'not run']);
+
+export const indent = s => String(s).split('\n').map(l => `    ${l}`).join('\n');
+export const seconds = ms => Math.round(ms / 100) / 10;
+export const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
+export const section = (e, title) => new RegExp(`^## ${title}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(e.body)?.[1].trim() ?? '';
+const list = a => a.length ? a.join(', ') : 'none';
+
+export const expectedMatches = (output, expected) => { const g = String(output ?? '').trim(), w = String(expected ?? '').trim(); return g === w || g.split('\n').pop().trim() === w; };
+function proofCoveredByCheck(spec, command) {
+  if (!spec || !Array.isArray(command) || !command.length) return false;
+  if ((spec.exit ?? null) !== null && spec.exit !== 0) return false;
+  if (spec.expected != null) return false;
+  const text = String(spec.command ?? '').trim();
+  if (!text) return false;
+  if (command.length === 3 && (command[0] === 'sh' || command[0] === '/bin/sh') && command[1] === '-c') return String(command[2]).trim() === text;
+  return command.join(' ') === text && command.every(a => typeof a === 'string' && a !== '' && !/[\s'"\\$`;&|<>()*?[\]{}~#!]/.test(a));
+}
+export function chooseProof({commands = [], prior = null, checkCommand = null, projectState = 'none'} = {}) {
+  if (prior) return {kind: 'reuse', prior};
+  if (!(commands ?? []).length) return {kind: 'observation'};
+  return {kind: 'commands', commands: commands.map(spec => ({spec, action: !proofCoveredByCheck(spec, checkCommand) ? 'run' : projectState === 'passed' ? 'covered' : projectState === 'pending' ? 'defer' : 'run'}))};
+}
+
+export const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
+export const PROJECT_LINE = /^- Project check: .*(?:\n {4}.*)*/m;
+export const TIME_LINE = /^ {4}(Over budget: |Slowest: )/;
+export const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
+export function proofsByTask(text, keys) {
+  const by = new Map();
+  for (const chunk of String(text ?? '').split(/\n(?=- task \d+ · )/)) {
+    const m = /^- task (\d+) · (.*)/.exec(chunk); if (!m) continue;
+    const n = Number(m[1]), line = chunk.split('\n')[0], x = by.get(n) ?? {key: keys.get(n), text: '', results: []};
+    x.text += `${x.text ? '\n' : ''}${chunk}`;
+    if (m[2].startsWith('observation:')) x.results.push({kind: 'observation', command: null, exit: null, expected: null, verdict: 'observation'});
+    else {
+      const command = /^`([^`]+)`/.exec(m[2])?.[1] ?? null, expected = / · expected `([^`]+)`$/.exec(line)?.[1] ?? null;
+      const stopped = / · (hang: stopped at|timed out after) /.test(line), killed = / · (killed by|did not run) /.test(line);
+      const stated = / · exit (\d+) · /.exec(line), exit = stated ? Number(stated[1]) : / · passed · /.test(line) ? 0 : null;
+      x.results.push({kind: 'command', command, exit, expected, verdict: stopped ? 'timed out' : killed ? 'failed' : exit === null ? 'unknown' : exit === 0 ? 'passed' : 'failed'});
+    }
+    by.set(n, x);
+  }
+  return by;
+}
+const flagsOf = mech => /^flags: (.*)$/m.exec(mech)?.[1].split('; ').filter(f => f && f !== 'none') ?? [];
+
+function inputsOfMech(mech) {
+  const m = /^- Inputs: version (\d+) · project ([0-9a-f]{64})(.*)$/m.exec(mech ?? '');
+  if (!m) return null;
+  const policy = /· policy (sha256:[0-9a-f]{64})/.exec(m[3])?.[1] ?? null, proofs = {};
+  for (const x of m[3].matchAll(/· proof (\d+) ([0-9a-f]{64})/g)) proofs[Number(x[1])] = x[2];
+  return {version: Number(m[1]), project: m[2], ...(policy ? {policyDigest: policy} : {}), proofs};
+}
+function verdictsOfMech(mech) {
+  const m = /^- Verdicts: (.*)$/m.exec(mech ?? ''); if (!m) return null;
+  const p = /(?:^|; )project ([^;]+)/.exec(m[1]), project = p ? p[1].trim() : null;
+  if (!PROJECT_STATES.has(project)) return null;
+  const tasks = {};
+  for (const x of m[1].matchAll(/(?:^|; )task (\d+) ([a-z ]+)/g)) { const v = x[2].trim(); if (KNOWN_VERDICTS.has(v)) tasks[Number(x[1])] = v; }
+  return {project, tasks};
+}
+export function recordedCheck(e) {
+  const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
+  if (!m) return null;
+  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech), inputs: inputsOfMech(mech), verdicts: verdictsOfMech(mech), proofResults: [...proofsByTask(section(e, 'Proofs run'), keysOf(mech)).entries()].flatMap(([n, x]) => x.results.map(r => ({...r, task: n})))};
+}
+export function passOfEntries(es) {
+  for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') {
+    const r = recordedCheck(e); if (!r) return null;
+    return r.inputs?.version === VERSION && typeof r.inputs.project === 'string' && r.verdicts?.project === 'passed' && r.state === 'passed'
+      ? {code: r.code, onto: r.onto, at: 'the delivery review', inputs: r.inputs, verdicts: r.verdicts, state: r.state} : null;
+  }
+  return null;
+}
+
+export const termsOf = t => t.fresh
+  ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile, verify: assignmentOf(t, {actions: t.actions}).verify})
+  : [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n');
+
+export function draftEvidenceEntries(text) {
+  try { return parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence' && hv(e, 'summary') !== ''); } catch { return []; }
+}
+export function draftOutcomes(extra = []) {
+  const latest = new Map();
+  for (const e of extra ?? []) { const n = Number(hv(e, 'task')); if (hv(e, 'kind') === 'evidence' && Number.isInteger(n)) latest.set(n, e); }
+  return {latest, done: new Set([...latest].filter(([, e]) => /^done\b/i.test(hv(e, 'outcome'))).map(([n]) => n))};
+}
+export function pendingSelection({tasks = [], delivered = new Map(), entries = [], extra = []} = {}) {
+  const done = new Map(delivered), drafted = draftOutcomes(extra);
+  for (const n of [...done.keys()]) { const e = entries.findLast(x => Number(hv(x, 'task')) === n); if (!e || !/^done\b/i.test(hv(e, 'outcome'))) done.delete(n); }
+  for (const n of drafted.latest.keys()) { if (drafted.done.has(n)) done.set(n, 0); else done.delete(n); }
+  return tasks.filter(x => x.n !== null && !done.has(x.n));
+}
+// The planned items (not `owner`) no `done` evidence entry proves: a `- V<n>: <what> → <result>` line under `## Proof observed` with a real result.
+export function unprovenProofs(planned, entries) {
+  const lines = (entries ?? []).filter(e => hv(e, 'kind') === 'evidence' && /^done\b/i.test(hv(e, 'outcome'))).flatMap(e => section(e, 'Proof observed').split('\n'));
+  const proven = n => lines.some(l => { const r = new RegExp(`^- V${n}:\\s*(.*)$`).exec(l.trim())?.[1].split('→').pop().trim(); return r && !/^(skipped|not run|not verified)\b/i.test(r); });
+  return (planned ?? []).filter(x => x.kind !== 'owner' && !proven(x.id));
+}
+// The reworded tasks (task -> {entry, keep}) said as those that can be kept and those that can only be reopened.
+export function rewordedList(reworded) {
+  const of = keep => [...reworded].filter(([, x]) => x.keep === keep).map(([n]) => n).join(', ') || 'none';
+  return `can be kept (code unchanged): ${of(true)}; can only be reopened (code changed too): ${of(false)}`;
+}
+export const rewordedRefusal = (name, reworded) => refuse('reworded-tasks', 'retry-safe', `task(s) ${[...reworded.keys()].join(', ')} were delivered and then reworded; ${rewordedList(reworded)}. Name those still done under the new wording: govkit advance ${name} --unchanged "<n,…|none>: <why>".`, NOTHING_WRITTEN);
+// The `--unchanged` answer and the reworded tasks as new entries, `done` for those named and reopened for the rest; null if invalid.
+export function unchangedEntries(answer, last, stamp) {
+  const m = /^\s*(none|\d+(?:\s*,\s*\d+)*)\s*:\s*(\S.*?)\s*$/.exec(answer ?? ''), named = !m || m[1] === 'none' ? [] : m[1].split(',').map(Number);
+  if (!m || !last.size || named.some(n => !last.get(n)?.keep)) return null;
+  return [...last].map(([n, {entry: e}]) => Object.entries({...stamp, summary: `reworded task ${n}, ${named.includes(n) ? 'unchanged' : 'to do again'}: ${m[2]}`, outcome: named.includes(n) ? 'done' : 'partly done'}).reduce((t, [k, v]) => setHeader(t, k, v), e.raw));
+}
+export const isManualTask = t => ['observation', 'structural'].includes(assignmentOf(t, {actions: t.actions}).verify);
+export const staleTaskChoice = rows => ({prove: rows.filter(r => r.same && !r.stands && !isManualTask(r.cur)), ask: rows.filter(r => r.same && !r.stands && isManualTask(r.cur))});
+export function recheckEntry({entry, task, result, stamp}) {
+  const ok = result.ok === true, [raw] = unchangedEntries(`${ok ? task.n : 'none'}: proof ${ok ? 'still passes' : 'failed'} after code moved (entry ${entry.number})`, new Map([[task.n, {entry, keep: true}]]), stamp);
+  const note = `Re-check (entry ${entry.number}): ${result.command ? `\`${result.command}\` → ` : ''}${result.verdict}${result.boundedOutput ? `\n${result.boundedOutput}` : ''}`;
+  return /(^## Proof observed\n)/m.test(raw) ? raw.replace(/(^## Proof observed\n)/m, `$1${note}\n`) : `${raw.trimEnd()}\n\n## Proof observed\n${note}\n`;
+}
+export const usableSnapshot = s => !!s && typeof s === 'object' && !Array.isArray(s) && ['index', 'worktree'].every(side => {
+  const m = s[side]; return !!m && typeof m === 'object' && !Array.isArray(m) && Object.entries(m).every(([k, v]) => typeof v === 'string' && k !== '');
+});
+export const changedPaths = (was, now, side) => { const a = was?.[side] ?? {}, b = now?.[side] ?? {}; return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p]).sort(); };
+export const reuseSentence = ({since, notRun}) => `Reused: the code is unchanged since the check at ${String(since).slice(0, 9)}; not run again: ${notRun} (--fresh runs everything again).`;
+
+// The size budget warns and never blocks: a line only when govkit/bin/ is left over budget (head is null when it was not touched).
+export const sizeLine = ({base = 0, head = null, max = null, summary = ''} = {}) => head === null || max === null || head <= max ? ''
+  : `- Code size: govkit/bin/ has ${head} lines, ${head - max} over its budget of ${max}; this change's own growth ${head < base ? '' : '+'}${head - base} · ${codeSizeOf(summary) ?? 'the plan gives no reason'}`;
+// The lines acceptance repeats (the report, the size budget and the everyday overrun), as recorded by the last delivery review, else by the current check's text.
+export function recordedLines(entries, current = '') {
+  const review = entries.findLast(e => hv(e, 'kind') === 'delivery-review'), text = (review ? recordedCheck(review)?.mech : current) ?? '';
+  const times = (PROJECT_LINE.exec(text)?.[0] ?? '').split('\n').filter(l => TIME_LINE.test(l)).map(l => `- ${l.trim()}`);
+  return [...(text.match(/^- (?:(?:Size|New dependencies|Tests removed or loosened|Rules loosened or changed): |Code size: govkit\/bin\/ ).*$/gm) ?? []), ...times].join('\n');
+}
+export function mechanicalCheck({report = [], codeSize = '', reuse = null, unplanned = [], untouched = [], differs = [], found = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {
+  return [...(reuse ? [`- ${reuse}`] : []), ...report, ...(codeSize ? [codeSize] : []),
+    `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`, `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${project}`,
+    ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed`] : []),
+    ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
+    `- Inputs: version ${inputs.version} · project ${inputs.project}${inputs.policyDigest ? ` · policy ${inputs.policyDigest}` : ''}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
+    `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
+    `- Checked on: code ${code} · default branch ${onto} · project check ${state}`, `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
+}
+export const mechanicalCheckDocument = ({name, tasks = null, chosen = [], base = '', head = '', reuse = null, proofs = '', mech = ''}) =>
+  [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofs, '', '## Mechanical check', '', mech, ''].join('\n');
+
+const verdictFlag = (task, verdict) => verdict === 'timed out' ? (task === 'project' ? 'project check timed out' : `proof timed out, task ${task}`)
+  : verdict === 'failed' ? (task === 'project' ? 'project check failed' : `proof failed, task ${task}`)
+  : verdict === 'unknown' ? `proof result unknown, task ${task}`
+  : verdict === 'observation' ? `proof is an observation only, task ${task}` : null;
+export const flagFor = (task, verdict, flags) => { const f = verdictFlag(task, verdict); if (f) flags.push(f); };
+export const fillDelivery = (raw, dc) => !dc ? raw : raw.replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.proofs}\n`).replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.mech}\n`);
+export const sameInputs = (was, now) => !!was && !!now && was.version === now.version && was.project === now.project && (was.policyDigest ?? null) === (now.policyDigest ?? null) && JSON.stringify(was.proofs ?? {}) === JSON.stringify(now.proofs ?? {});
+
+export function projectCoverage(pass, expected, {allowNone = false} = {}) {
+  const got = pass?.inputs, want = expected;
+  if (!pass || typeof pass !== 'object' || !got || typeof got !== 'object' || !want || typeof want !== 'object') return null;
+  if (got.version !== VERSION || want.version !== VERSION || typeof got.project !== 'string' || typeof want.id !== 'string' || got.project !== want.id) return null;
+  if (want.policyDigest && (got.policyDigest ?? null) !== want.policyDigest) return null;
+  const verdict = pass.verdicts?.project;
+  if (!(allowNone ? ['passed', 'none declared'] : ['passed']).includes(verdict) || pass.state !== verdict) return null;
+  if ((pass.code !== undefined && pass.code !== want.code) || (pass.onto !== undefined && pass.onto !== want.onto)) return null;
+  return pass;
+}
+export function correctedTasks(es) {
+  const at = es.findLastIndex(e => hv(e, 'kind') === 'delivery-review');
+  if (at < 0) return null;
+  const n = [...new Set(es.slice(at + 1).filter(e => hv(e, 'kind') === 'evidence').map(e => Number(hv(e, 'task'))).filter(Number.isInteger))].sort((a, b) => a - b);
+  return n.length ? n : null;
+}
+
+export const scopeOf = (project, tasks, chosen, limit) => ({project, tasks: tasks ? chosen.map(t => t.n).sort((a, b) => a - b) : null, limit: limit ?? 120});
+const sameScope = (was, now) => !!was && !!now && was.project === now.project && was.limit === now.limit && JSON.stringify(was.tasks ?? null) === JSON.stringify(now.tasks ?? null);
+function checkSections(text) {
+  const s = String(text ?? ''), at = s.indexOf('\n## Mechanical check\n'), pt = s.indexOf('\n## Proofs run\n');
+  return at < 0 || pt < 0 ? {proofs: '', mech: ''} : {proofs: s.slice(pt + '\n## Proofs run\n'.length, at).replace(/^\n+|\n+$/g, ''), mech: s.slice(at + '\n## Mechanical check\n'.length).replace(/^\n+|\n+$/g, '')};
+}
+export function stateOfVerdicts(verdicts, project) {
+  const vs = Object.values(verdicts.tasks ?? {}), projectOk = ['passed', 'none declared'].includes(verdicts.project) || (verdicts.project === 'not run' && !project);
+  if (projectOk && vs.every(v => v === 'passed' || v === 'observation')) return 'passed';
+  return verdicts.project === 'timed out' || vs.includes('timed out') ? 'timed out' : 'failed';
+}
+export function currentResult(rec, {inputs, request = null} = {}, {keyOf, digest} = {}) {
+  if (!rec || !TERMINAL.has(rec.state) || !request || rec.inputs !== keyOf(inputs) || !sameScope(rec.request, request)) return null;
+  const text = typeof rec.output === 'string' ? rec.output : '';
+  if (!text || rec.digest !== digest(text) || !/^# Mechanical delivery check: plan /m.test(text)) return null;
+  const {proofs, mech} = checkSections(text), verdicts = verdictsOfMech(mech);
+  if (!verdicts || stateOfVerdicts(verdicts, request.project) !== rec.state) return null;
+  const expected = Object.keys(inputs.proofs ?? {});
+  if (!expected.every(n => n in verdicts.tasks) || Object.keys(verdicts.tasks).some(n => !expected.includes(n))) return null;
+  return {state: rec.state, text, verdicts, proofs, mech};
+}
+export function sameReviewBaseArtifact(a, b) {
+  if (a == null || b == null) return false;
+  if (isChangeFormat(a) && isChangeFormat(b)) { try { const ha = hashSections(a), hb = hashSections(b); return ha.intent === hb.intent && ha.plan.meaning === hb.plan.meaning && ha.plan.tasks === hb.plan.tasks; } catch { return false; } }
+  return a === b;
+}

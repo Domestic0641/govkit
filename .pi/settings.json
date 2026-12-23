@@ -1,0 +1,23 @@
+{
+  "packages": [],
+  "extensions": [],
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.1-sol",
+  "defaultThinkingLevel": "low",
+  "defaultTools": [
+    "read",
+    "bash"
+  ],
+  "compaction": {
+    "enabled": true
+  },
+  "retry": {
+    "enabled": false,
+    "provider": {
+      "maxRetries": 0,
+      "timeoutMs": 120000
+    }
+  },
+  "enableInstallTelemetry": false,
+  "enableAnalytics": false
+}

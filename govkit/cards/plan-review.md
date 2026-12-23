@@ -1,0 +1,13 @@
+## plan-review · Check design and risks
+
+**Goal:** Give an independent second look at the plan's design, alignment with Intent, and key risks.
+
+**What to check:**
+- Does the plan achieve the approved Intent without unapproved scope or breaking existing requirements?
+- Are the architecture, module boundaries, and test strategy sound (`govkit standard code-design`, `govkit standard testing`)?
+- Does each Tests item have the right proof kind (a permanent `suite` test only when the three conditions in `testing` hold, in the cheapest set; a `one-off` live check for external-tool runtime behaviour), and does each task's `Write:` cover the code paths its steps and Decisions name, within any line budget?
+- Is each new module, command, setting or dependency justified against the code, and is the expected growth in proportion to what it adds?
+- Could a simpler approach achieve the same outcome?
+- Do not block on exact line numbers or exhaustive per-task file lists—focus on real design defects and missing risks.
+
+**Rules & Standards:** `govkit rule findings`, `ratings` · `govkit standard code-design`, `testing`.

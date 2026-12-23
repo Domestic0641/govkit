@@ -1,0 +1,216 @@
+// Reasons required at plan and delivery (reasons-core.mjs), action rules/read (milestones.mjs, hand.mjs), and direct-change warnings (V16, V17, V23).
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parsePlan, checkPlan, planShown} from '../../govkit/bin/lib/plan.mjs';
+import {planReasons, deliveryReasons, expectedPlace, projectRulesSection} from '../../govkit/bin/lib/reasons-core.mjs';
+import {changeFacts} from '../../govkit/bin/lib/change-report-core.mjs';
+import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
+import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
+import {BEGIN, END, isKitBlockUpdate} from '../../govkit/bin/lib/install-core.mjs';
+import {start} from '../../govkit/bin/lib/milestones.mjs';
+
+const KIT_ROOT = fileURLToPath(new URL('../../govkit', import.meta.url));
+
+const GATES = parseGatesConfig(readFileSync(join(KIT_ROOT, 'config/gates.yaml'), 'utf8'));
+const diffOf = (path, {add = [], del = [], mode = '', start = 1} = {}) =>
+  [`diff --git a/${path} b/${path}`, ...(mode ? [`${mode} file mode 100644`] : []), `--- a/${path}`, `+++ b/${path}`, `@@ -${start} +${start} @@`, ...del.map(l => `-${l}`), ...add.map(l => `+${l}`)].join('\n');
+
+const basePlan = ({extraMeaning = '', parts = '- `govkit/bin/lib/a.mjs`: updates a', tests = '- V1 [suite everyday] Behaviour · risk · proof · cheaper: unit test is cheapest · task 1', write = '`govkit/bin/lib/a.mjs`'} = {}) => parsePlan(`# Intent
+
+Status: draft
+
+## Ratings & models
+Risk: low: small
+Openness: low: clear
+Reach: low: local
+
+# Plan
+
+## Executive summary
+- Code size: +2 -1
+
+## Parts affected
+${parts}
+
+${extraMeaning}
+
+## Tasks
+
+### Tests
+${tests}
+
+### 1. Edit
+Realizes: Behaviour
+Write: ${write}
+Read: none
+Verify: command
+Proof: \`node --test a.test.mjs\` exits 0
+Where: here: a.mjs
+- 1.1 \`govkit/bin/lib/a.mjs\`: change it
+`);
+
+test('V16: placement rules apply only in kit source, check prose place, and highlight always-on and could be stronger', () => {
+  const inst = basePlan({write: '`govkit/cards/planning.md`'});
+  assert.deepEqual(planReasons(inst, {gatesConfig: GATES, kitSource: false}), []);
+  const miss = planReasons(inst, {gatesConfig: GATES, kitSource: true});
+  assert.ok(miss.some(m => /govkit\/cards\/planning\.md.*has no bullet/.test(m)));
+
+  const wrong = basePlan({
+    write: '`govkit/cards/planning.md`',
+    extraMeaning: '## Where each rule sits\n- `govkit/cards/planning.md`: a rule · standard · wrong place',
+  });
+  assert.ok(planReasons(wrong, {gatesConfig: GATES, kitSource: true}).some(m => /expected "card"/.test(m)));
+
+  const badPlace = basePlan({
+    write: '`govkit/cards/planning.md`',
+    extraMeaning: '## Where each rule sits\n- `govkit/cards/planning.md`: a rule · bogus · why',
+  });
+  assert.ok(planReasons(badPlace, {gatesConfig: GATES, kitSource: true}).some(m => /unknown place "bogus"/.test(m)));
+
+  const good = basePlan({
+    write: '`govkit/cards/planning.md`, `AGENTS.md`, `govkit/rules/always.md`, `govkit/rules/findings.md`, `govkit/records/change.md`, `tests/TESTING.md`',
+    extraMeaning: [
+      '## Where each rule sits',
+      '- `govkit/cards/planning.md`: planning rule · card · one action uses it',
+      '- `AGENTS.md`: direct-change notice · always-on · runs before any command',
+      '- `govkit/rules/always.md`: direct-change notice · always-on · runs before any command',
+      '- `govkit/rules/findings.md`: findings check · rule · could be stronger: not automated yet',
+      '- `govkit/records/change.md`: cheaper field · record · shape of a bullet',
+      '- `tests/TESTING.md`: test layout · guide · repo fact',
+    ].join('\n'),
+  });
+  assert.deepEqual(planReasons(good, {gatesConfig: GATES, kitSource: true}), []);
+  const shown = planShown(good);
+  assert.match(shown, /### Rules to notice/);
+  assert.match(shown, /direct-change notice · always-on/);
+  assert.match(shown, /could be stronger: not automated yet/);
+  assert.doesNotMatch(shown, /test layout · guide/);
+  assert.equal(expectedPlace('govkit/standards/testing.md'), 'standard');
+  assert.equal(expectedPlace('govkit/preamble/route.md'), 'always-on');
+  assert.equal(expectedPlace('govkit/design.md'), 'guide');
+});
+
+test('V16: new code needs Existing-Surface Check and suite lines need cheaper:', () => {
+  const newLone = basePlan({parts: '- `new: govkit/bin/lib/foo.mjs`: new helper'});
+  assert.ok(newLone.affected.parts.some(p => p.path === 'govkit/bin/lib/foo.mjs' && p.isNew));
+  assert.ok(planReasons(newLone, {gatesConfig: GATES}).some(m => /Existing-Surface Check/.test(m)));
+  const newNoCheck = basePlan({parts: '- `new: govkit/bin/lib/foo.mjs`: new helper\n- Evidence read: none'});
+  assert.ok(checkPlan(newNoCheck, {gatesConfig: GATES}).some(m => /Existing-Surface Check/.test(m)));
+  const newWithCheck = basePlan({parts: '- `new: govkit/bin/lib/foo.mjs`: new helper\n- Existing-Surface Check: searched lib/, none fits'});
+  assert.deepEqual(planReasons(newWithCheck, {gatesConfig: GATES}), []);
+
+  const noCheaper = basePlan({tests: '- V1 [suite everyday] Behaviour · risk · proof · task 1'});
+  assert.equal(plannedProofs('- V1 [suite everyday] Behaviour · risk · proof · task 1').bad.length, 0);
+  assert.ok(planReasons(noCheaper, {gatesConfig: GATES}).some(m => /V1.*cheaper:/.test(m)));
+
+  const oneOff = basePlan({tests: '- V1 [one-off] Check · risk · proof · task 1'});
+  assert.deepEqual(planReasons(oneOff, {gatesConfig: GATES}), []);
+});
+
+test('V17: delivery refuses loosened tests, silencing, rules, unnamed deps, expired/due until:, unmarked skips, and unplaced instructions', () => {
+  const diff = [
+    diffOf('tests/a.test.mjs', {del: ["test('x', () => {", '  assert.equal(1, 1);', '});'], add: ["test.skip('y', () => {});"]}),
+    diffOf('src/a.mjs', {add: ['const a = 1; // eslint-disable-line']}),
+    diffOf('package.json', {add: ['"foo": "1"']}),
+    diffOf('govkit/cards/planning.md', {add: ['rule']}),
+  ].join('\n');
+  const facts = changeFacts({diff, before: {'package.json': '{"dependencies":{}}'}, after: {'package.json': '{"dependencies":{"foo":"1"}}'}});
+  const testFiles = {
+    'tests/a.test.mjs': "test.skip('y', () => {});\n",
+    'tests/old.test.mjs': '// until: 2026-12-01\ntest.skip("old", () => {});\n',
+    'tests/due.test.mjs': '// until: my-change\ntest("temp", () => {});\n',
+  };
+  const bad = deliveryReasons({plan: basePlan(), planText: 'no deps mentioned', facts, testFiles, today: '2026-12-22', changeName: 'my-change', gatesConfig: GATES, kitSource: true});
+  assert.ok(bad.some(m => /`tests\/a\.test\.mjs`.*Loosened/.test(m)));
+  assert.ok(bad.some(m => /`src\/a\.mjs`.*Loosened/.test(m)));
+  assert.ok(bad.some(m => /`package\.json`|New dependency "foo"/.test(m)));
+  assert.ok(bad.some(m => /Temporary mark expired.*tests\/old\.test\.mjs:1/.test(m)));
+  assert.ok(bad.some(m => /Temporary mark due.*tests\/due\.test\.mjs:1/.test(m)));
+  assert.ok(bad.some(m => /Unmarked skip.*tests\/a\.test\.mjs:1/.test(m)));
+  assert.ok(bad.some(m => /changed instruction file `govkit\/cards\/planning\.md`/.test(m)));
+
+  // Non-kit source ignores instruction file placement.
+  const nonKit = deliveryReasons({plan: basePlan(), planText: 'uses foo', facts, testFiles: {'tests/a.test.mjs': '// until: 2027-01-01\ntest.skip("y", () => {});\n'}, today: '2026-12-22', changeName: 'my-change', gatesConfig: GATES, kitSource: false});
+  assert.ok(!nonKit.some(m => /instruction file/.test(m)));
+  assert.ok(!nonKit.some(m => /Unmarked skip/.test(m)));
+  assert.ok(!nonKit.some(m => /New dependency/.test(m)));
+
+  const answered = parsePlan(`# Intent\n# Plan\n## Where each rule sits\n- \`govkit/cards/planning.md\`: x · card · one action\n# Delivery\n## Loosened tests and rules\n- \`tests/a.test.mjs\`: replaced\n- \`src/a.mjs\`: legacy api\n`);
+  const ok = deliveryReasons({
+    plan: answered,
+    planText: 'uses foo',
+    facts,
+    testFiles: {'tests/a.test.mjs': '// until: 2027-01-01\ntest.skip("y", () => {});\n'},
+    today: '2026-12-22',
+    changeName: 'my-change',
+    gatesConfig: GATES,
+    kitSource: true,
+  });
+  assert.deepEqual(ok, []);
+});
+
+test('an until: mark counts in a comment, not in sample text inside a string', () => {
+  const at = line => deliveryReasons({testFiles: {'tests/a.test.mjs': `${line}\n`}, today: '2026-12-22', changeName: 'my-change'}).length;
+  for (const line of ['// until: 2026-12-01', "test.skip('it', () => {}); // don't keep, until: 2026-12-01", '# until: my-change', ' * until: my-change', "const url = 'http://x'; // until: 2026-12-01"]) assert.equal(at(line), 1, line);
+  for (const line of ["const sample = '// until: 2026-12-01';", 'const until = "until: 2026-12-01";', '// until: 2027-01-01', '// wait until it ends']) assert.equal(at(line), 0, line);
+  const long = `${"a/'b' ".repeat(20_000)}until: 2026-12-01`, from = Date.now();
+  assert.equal(at(long), 0); assert.ok(Date.now() - from < 1000);
+});
+
+test('V9: an action the plan does not list stops delivery and is named; a listed one passes', () => {
+  const plan = {actions: ['push to origin'], tasks: [{n: 1, actions: ['run migration']}]};
+  const ev = (task, body) => ({header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: String(task)}], body});
+  const ok = deliveryReasons({plan, evidence: [ev(1, '## Actions that needed a yes\n- run migration · where: staging\n- push to origin\n- none\n')]});
+  assert.deepEqual(ok, []);
+  const bad = deliveryReasons({plan, evidence: [ev(1, '## Actions that needed a yes\n- delete prod db · where: prod\n- install global tool\n')]});
+  assert.equal(bad.length, 2);
+  assert.match(bad[0], /delete prod db/);
+  assert.match(bad[1], /install global tool/);
+  const loose = deliveryReasons({plan, evidence: [ev(1, '## Actions that needed a yes\ndelete prod db\n1. install global tool\n  a line that goes on\n')]});
+  assert.equal(loose.length, 2, 'a plain or numbered line counts too');
+  for (const only of ['  - delete prod db · where: prod', '  delete prod db', '- none\n  - delete prod db', '* delete prod db']) assert.equal(deliveryReasons({plan, evidence: [ev(1, `## Actions that needed a yes\n${only}\n`)]}).length, 1, only);
+  assert.deepEqual(deliveryReasons({plan, evidence: [ev(1, '## Actions that needed a yes\n- push to origin\n  after the merge\n')]}), [], 'a wrapped line belongs to its item');
+  for (const no of ['none', '- none', 'none: nothing was needed', 'not applicable', 'No.']) assert.deepEqual(deliveryReasons({plan, evidence: [ev(1, `## Actions that needed a yes\n${no}\n`)]}), [], no);
+});
+
+test('no project rules and no read lines give no section', () => {
+  assert.equal(projectRulesSection({rules: [], read: []}), '');
+});
+
+test('V10: only a real kit update silences the warning for AGENTS.md', () => {
+  const sha = s => createHash('sha256').update(s).digest('hex');
+  const blk = body => `${BEGIN}\n${body}\n${END}\n`;
+  const rec = (version, block, pretty = false) => JSON.stringify({version, block: sha(block)}, null, pretty ? 2 : 0);
+  const oldBlock = blk('old rule\nanother old rule');
+  const newBlock = blk('new rule\nanother new rule');
+  const editedBlock = blk('new rule');
+  const beforeAgents = `# Project\nkeep me\n${oldBlock}tail\n`;
+  const afterAgents = `# Project\nkeep me\n${newBlock}tail\n`;
+  const beforeRecord = rec('govkit-v0.5.0', oldBlock);
+  const afterRecord = rec('govkit-v0.6.0', newBlock);
+
+  assert.equal(isKitBlockUpdate({agents: beforeAgents, record: beforeRecord}, {agents: afterAgents, record: afterRecord}), true, 'real replacement');
+  assert.equal(isKitBlockUpdate(
+    {agents: beforeAgents, record: beforeRecord},
+    {agents: `# Project\nkeep me\n${editedBlock}tail\n`, record: rec('govkit-v0.5.0', editedBlock, true)},
+  ), false, 'rule removed inside the block with only a reformatted record');
+  assert.equal(isKitBlockUpdate(
+    {agents: beforeAgents, record: beforeRecord},
+    {agents: `# Project\nkeep me\n${editedBlock}tail\n`, record: afterRecord},
+  ), false, 'block does not match its recorded hash');
+  assert.equal(isKitBlockUpdate(
+    {agents: beforeAgents, record: beforeRecord},
+    {agents: `# Project\n${newBlock}tail\n`, record: afterRecord},
+  ), false, 'rule removed outside the block');
+  assert.equal(isKitBlockUpdate(
+    {agents: '# Project\nkeep me\ntail\n', record: beforeRecord},
+    {agents: afterAgents, record: afterRecord},
+  ), false, 'before text with no kit block');
+  assert.equal(isKitBlockUpdate({agents: beforeAgents, record: null}, {agents: afterAgents, record: afterRecord}), false, 'missing before record');
+  assert.equal(isKitBlockUpdate({agents: beforeAgents, record: beforeRecord}, {agents: afterAgents, record: null}), false, 'missing after record');
+  assert.equal(isKitBlockUpdate({agents: beforeAgents, record: '{bad'}, {agents: afterAgents, record: afterRecord}), false, 'unreadable record');
+});
