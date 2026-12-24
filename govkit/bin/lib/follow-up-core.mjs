@@ -84,6 +84,14 @@ export function strategyProblems(text, openness) {
   if (!out.length && !real(field('Waived')) && DEPTHS.indexOf(depth) < DEPTHS.indexOf(need)) out.push(`Strategy check: ${kind}${openness === 'high' ? ' at high openness' : ''} needs Depth ${need} or deeper, or a Waived line with the owner's words`);
   return out.length ? [...out, `put this under "## Strategy check" in # Intent:\n${STRATEGY_FORMAT.join('\n')}`] : [];
 }
+// The design check: middle or high Openness needs `## Design` in # Intent, not left as the template's lines. `bound`: an item queued with a yes that
+// still binds. `open`, on an open change only: it is checked when the Intent changed since its approval or Openness was low at opening.
+const DESIGN_TEMPLATE = ['- How it works: <in plain words>', '- Options: <the recommended one first, and what speaks against each>', '- What could go wrong: <the main risks>'];
+export function designProblems(design, openness, {bound = false, open = null} = {}) {
+  if (bound || !['middle', 'high'].includes(openness) || (open && !open.intentChanged && open.openedAt !== 'low')) return [];
+  const lines = String(design ?? '').split('\n').map(l => l.trim());
+  return lines.some(Boolean) && !lines.some(l => DESIGN_TEMPLATE.includes(l)) ? [] : ["Openness is middle or high, so the Intent needs `## Design`: how it works, the options and what could go wrong. Agree it with the owner before the plan's detail."];
+}
 // One line when 15 or more follow-ups are open or offered, or the oldest is over 30 days old; '' otherwise. A missing or malformed date adds to the count only.
 export function queueReminder(list, today) {
   const live = list.filter(f => f.status === 'open' || f.status === 'offered'), ages = live.map(f => /^\d{4}-\d\d-\d\d$/.test(f.date ?? '') ? (Date.parse(today) - Date.parse(f.date)) / 864e5 : 0).filter(Number.isFinite), oldest = Math.floor(Math.max(0, ...ages));

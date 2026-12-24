@@ -43,7 +43,7 @@ export function acceptanceProblems(f = {}) {
   if (f.remoteError) { if (f.preview) notes.push(`offline: origin could not be reached (${f.remoteError}); acceptance will fetch and refuse if offline`); else problems.push(`the policy publishes at completion and origin cannot be reached`); }
   if (f.defaultBehind && !f.diverged) problems.push(`origin/${f.def} has commits the local ${f.def} does not; bring local ${f.def} up to date (git pull --ff-only in ${f.primary})`);
   if (!f.merged) {
-    if (!f.reviewed) problems.push(`no review of this plan has passed on its branch; review the plan again: govkit start plan-review ${f.name}`);
+    if (!f.reviewed) problems.push(`no review of this plan has passed on its branch; review the plan again: govkit advance ${f.name}`);
     if (f.staleProof) problems.push(`stale proof: run the delivery check again: govkit deliver-check ${f.name}`);
     if (f.partialCheck) problems.push(`a full check is still due after a partial one; run: govkit deliver-check ${f.name}`);
     if (f.edits?.length) problems.push(`the change's branch edits ${f.edits.join(', ')} directly; requirements change only through the change's Capability blocks`);

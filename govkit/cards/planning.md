@@ -6,7 +6,7 @@
 - Before proposing a new module, command, setting or dependency, grep for existing owners.
 - Record what you verified, and which decision it settled, under Design basis.
 - Cut the work into 1–5 cohesive slices, each with its kind (`govkit rule ratings`); do not over-specify brittle file allowlists.
-- If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the owner says yes to the Intent alone, add `--intent-only`.
+- If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the agreed `## Design` has to change, settle that with the owner first, before you edit the plan's detail. If the owner says yes to the Intent alone, add `--intent-only`.
 
 **Finish:**
 - Run `govkit advance <name> --check`. A `note:` never stops the plan; a refusal names something missing that the owner or a worker needs.

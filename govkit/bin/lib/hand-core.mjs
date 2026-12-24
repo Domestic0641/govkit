@@ -4,7 +4,7 @@ import {TASK_SLOTS} from './profiles.mjs';
 import {assignmentOf, pathIn} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, setHeader, isIntentYes, INTENT_ONLY} from './target-core.mjs';
-import {findingsOf as coreFindingsOf} from './finding-core.mjs';
+import {findingsOf as coreFindingsOf, joinFindings, blockingProblem} from './finding-core.mjs';
 import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {changedPaths, draftOutcomes} from './deliver-core.mjs';
 import {plannedProofs} from './change-artifact.mjs';
@@ -144,6 +144,7 @@ export function handToReopen(hands, {plan, unit, task, role}) {
   return h?.ref && !String(h.ref).startsWith('pid:') && h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
 }
 export const RESUMED = {tasks: 'You worked on this task earlier in this session, and the planner asks you to continue it. Files may have changed since: read them again before you edit.',
+  'plan-review': 'You raised findings on this plan earlier in this session. Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks for one of the four reasons.',
   'delivery-review': "You raised findings on this change earlier in this session. Only the change's own records changed since; no code did. Check that each correction is true and settles its finding, and check what depends on it. Do not review the rest again. If a correction needed a code change, keep the finding open."};
 // An evidence entry with the planner's direction, as quoted lines, in place of any earlier one.
 export function directedEntry(raw, direction) {
@@ -210,7 +211,7 @@ export function withExtraFiles(raw, extra = []) {
   return `${raw.trimEnd()}\n\n## Extra files\n${extra.map(p => `- ${p}: ${given.get(p) || 'adjacent edit outside the Write list (for delivery review)'}`).join('\n')}\n`;
 }
 
-export const findingLinesOf = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
+export const findingLinesOf = e => joinFindings(e.body).split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
 export function settledFindings(earlier, last) {
   const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLinesOf(last).length ? findingLinesOf(last) : ['no finding lines'])];
   if (earlier.length > 1) settled.push('', `The findings of the earlier entries ${earlier.slice(0, -1).map(e => e.number).join(', ')} were settled before entry ${last.number}.`);
@@ -237,6 +238,9 @@ export function resultProblem(h, text) {
   if (h.unit === 'tasks') {
     const got = ledger.entries.map(e => hv(e, 'task')).sort().join(','), asked = h.numbers.map(String).sort().join(',');
     if (got !== asked) return `the result is for the tasks ${got}; the tasks asked were ${asked}`;
+  }
+  if (h.unit === 'plan-review') {
+    for (const f of findingsOf(joinFindings(text))) if (f.status === 'open') { const bad = blockingProblem(f.text); if (bad) return bad; }
   }
   return null;
 }

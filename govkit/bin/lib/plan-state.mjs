@@ -2,7 +2,6 @@
 import {commitOf, git, readAt, planAt, changeAt} from './git-store.mjs';
 import {defaultOrHead, defaultDiverged, planText, holdsFor, completionOfTip} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
-import {isChangeFormat} from './change-artifact.mjs';
 import {parseLedger} from './records-core.mjs';
 import {parsePlan} from './plan.mjs';
 import {protectedSurfaceTouched} from './gates-core.mjs';
@@ -10,33 +9,25 @@ import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {refuse} from './refusal.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
 import {shortOf, stageOf} from './target.mjs';
-import {reviewedPlanRefusal, freshPlanDecision as freshPlanDecisionCore, nextDecision, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
-export {verifyApprovalHashes, followsOf, samePlanSections} from './plan-state-core.mjs';
+import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, sincePlanReview, nextDecision, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
+export {verifyApprovalHashes, followsOf, samePlanSections, sincePlanReview} from './plan-state-core.mjs';
 
 export {planAt as planAtRef};
 export const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
 const ledgerAt = (repo, t, ref = 'HEAD') => { try { return parseLedger(readAt(repo, ref, planLedger(t.name)) ?? '').entries; } catch { return []; } };
-const reviewPassedOn = (repo, ref, t) => trailersWhere(repo, ref, '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label);
 
-// Whether a passed plan review in `ledger` covers `text`, or an approval that followed it still stands.
-export function planReviewCurrent(repo, t, {ledger, text, rev = null} = {}) {
-  const es = ledger ?? ledgerAt(repo, t), last = rev ?? es.findLast(e => hv(e, 'kind') === 'plan-review' && hv(e, 'route') === 'passed');
-  if (!last) return false;
-  const cur = text ?? planText(repo, t.name);
-  if (!cur || !isChangeFormat(cur)) return false;
-  const base = hv(last, 'base'), thenText = base ? planAt(repo, base, t.name) : null;
-  if (thenText && samePlanSections(thenText, cur)) return true;
-  const idx = es.indexOf(last), after = es.slice(idx + 1).findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  return Boolean(after && verifyApprovalHashes(after, cur).ok);
+// When a plan review is due for `t`: 'first' | 'intent' | 'check' | 'second' | 'owner' | null.
+export function planReviewDue(repo, t, {ledger, text} = {}) {
+  const es = ledger ?? ledgerAt(repo, t), last = es.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
+  const cur = text ?? planText(repo, t.name) ?? '', base = last ? hv(last, 'base') : '';
+  return planReviewDueCore({ledger: es, text: cur, thenText: base ? planAt(repo, base, t.name) : null});
 }
-
-// Reads the plan's ledger when no entries are given; see plan-state-core for the rule.
-export const freshPlanDecision = ({repo = null, t = null, es = null, stale = undefined, ...rest} = {}) => {
-  const entries = es ?? (repo && t ? ledgerAt(repo, t) : []);
-  const lastPass = repo && t ? entries.findLast(e => hv(e, 'kind') === 'plan-review' && hv(e, 'route') === 'passed') : null;
-  const isStale = stale !== undefined ? stale : Boolean(lastPass && !planReviewCurrent(repo, t, {ledger: entries, text: rest.nowText, rev: lastPass}));
-  return freshPlanDecisionCore({...rest, es: entries, sourced: Boolean(repo || t), stale: isStale});
-};
+export const planReviewCurrent = (repo, t, opts = {}) => planReviewDue(repo, t, opts) === null;
+// The "Since the plan review" lines for `t`'s Plan ask, reading the plan at the last full independent review.
+export function sinceReviewLines(repo, t, {ledger, text} = {}) {
+  const es = ledger ?? ledgerAt(repo, t), full = es.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')) && hv(e, 'level') !== 'check');
+  return sincePlanReview({ledger: es, reviewedText: full && hv(full, 'base') ? planAt(repo, hv(full, 'base'), t.name) : null, text: text ?? planText(repo, t.name) ?? ''});
+}
 
 export function checkDiverged(repo, tail) {
   const d = defaultDiverged(repo);
@@ -63,8 +54,8 @@ function skipsReviewOnBranch(repo, t) {
 }
 export const writtenPlan = (repo, t) => trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
 export const reviewedPlan = (repo, t) => {
-  const passed = reviewPassedOn(repo, refOf(t), t);
-  if (passed && planReviewCurrent(repo, t)) return passed;
+  const last = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && ['passed', 'findings'].includes(c.route) && c.target === t.label);
+  if (last && planReviewCurrent(repo, t)) return last;
   return skipsReviewOnBranch(repo, t) ? (writtenPlan(repo, t) ?? trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan approved' && c.target === t.label)) : null;
 };
 export const approvalsAt = (repo, t, ref = 'HEAD') => ledgerAt(repo, t, ref).filter(e => hv(e, 'kind') === 'approval');

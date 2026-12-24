@@ -1,12 +1,12 @@
 // Helpers shared by the hand tests, which are split into hand-packets.test.mjs and hand-rereview.test.mjs.
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, chmodSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, chmodSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
 import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLAN, kitRoot, built, TEST_HOST_CONFIG} from './fixtures.mjs';
-import {draftsIn, buildOpenAndPlan, commitDraft} from './flow.mjs';
+import {draftsIn, buildOpenAndPlan, commitDraft, writePlanReviewHand} from './flow.mjs';
 
 export const made = [];
 export const cleanup = () => { for (const d of made) rmSync(d, {recursive: true, force: true}); };
@@ -60,7 +60,7 @@ export const ctx = (repo, extra = {}) => {
 };
 // Fills each entry of a ledger text: empty header lines (not authority), and each section.
 export function fillText(text, extra = {}) {
-  const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · model unknown', concerns: 'none'};
+  const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'independent · model unknown', concerns: 'none'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
     const out = []; let header = true;
     for (const line of piece.split('\n')) {
@@ -111,6 +111,7 @@ export const passReview = wt => {
   start(ctx(wt), {action: 'plan-review', ...P});
   const file = join(drafts(wt), 'plan-ledger.plan-review.md');
   fill(file);
+  writePlanReviewHand(wt, 'p1', readFileSync(file, 'utf8'));
   commitDraft(wt, 'p1', file, 'plan-review', 'passed', 'execute');
 };
 // Planned and reviewed, as a built state copied from plain-data arguments.

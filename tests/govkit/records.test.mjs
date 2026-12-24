@@ -150,15 +150,18 @@ test('appendEntry accepts exactly one entry with no title', () => {
   assert.throws(() => appendEntry('', 'entry: 1\nnot a header\n'));
 });
 
-test('a re-check in the planner\'s context may be the short entry; an independent review keeps the full template', () => {
-  const short = (reviewer, kind = 'plan-review') => {
+test('a re-check in the planner\'s context may be the short entry for delivery reviews only; an independent review keeps the full template', () => {
+  const short = (reviewer, kind = 'delivery-review') => {
     const full = filled('plan-ledger', kind, {plan: 'p', reviewer, 'meaning-unchanged': 'yes'});
     return full.slice(0, full.indexOf('\n\n')) + '\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
   };
+  assert.deepEqual(validateEntry(kit, parsed(short('same context · test', 'delivery-review'))), []);
+  assert.ok(validateEntry(kit, parsed(short('same context · test', 'plan-review'))).some(m => /is not one of the template's headings/.test(m)));
   for (const kind of ['plan-review', 'delivery-review']) {
-    assert.deepEqual(validateEntry(kit, parsed(short('same context · test', kind))), [], kind);
     assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /is not one of the template's headings/.test(m)), kind);
   }
+  const prErr = validateEntry(kit, parsed(short('independent · test', 'plan-review'))).join('\n');
+  assert.doesNotMatch(prErr, /same context/);
   assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'same context · test', 'meaning-unchanged': 'yes'}))), [], 'the full form is still accepted');
   const approval = filled('plan-ledger', 'approval', {plan: 'p', approved: 'meaning', checked: 'c', recorded: 'r'});
   assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');

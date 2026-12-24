@@ -5,7 +5,7 @@ import {milestoneLine} from './gates-core.mjs';
 import {findingsOf, roundsSince} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, isIntentYes, setHeader} from './target-core.mjs';
-import {verifyApprovalHashes} from './plan-state-core.mjs';
+import {verifyApprovalHashes, planReviewDue} from './plan-state-core.mjs';
 import {shownProblems} from './follow-up-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {changeFile} from './paths.mjs';
@@ -47,7 +47,7 @@ export function decideIntent(t, f, {check, owner, unchanged}) {
 }
 
 const idOf = x => x.id ?? `${x.entry}.${x.n}`;
-const openRefusal = (name, found) => refuse('open-findings', 'stop', `${found.length} open finding(s) must be settled before advancing: ${found.map(idOf).join(', ')}. Settle each (govkit finding settle ${name} <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"), or send delivery review findings back: govkit advance ${name} --disposition <entry>.<n>=<task|review>.`, NOTHING_WRITTEN);
+const openRefusal = (name, found, hasPlan = false) => refuse('open-findings', 'stop', `${found.length} open finding(s) must be settled before advancing: ${found.map(idOf).join(', ')}. Settle each (govkit finding settle ${name} <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"), or send delivery review findings back: govkit advance ${name} --disposition <entry>.<n>=<task|review>.${hasPlan ? ' Settle a blocking finding you made smaller as accepted, so that the owner sees it.' : ''}`, NOTHING_WRITTEN);
 // `--disposition <entry>.<n>=<task|review>`, one for each open finding of the last delivery review, as {id: task number or 'review'}.
 function dispositionsOf(t, given, {ledger, plan}, openF) {
   const review = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'), entry = review && hv(review, 'route') === 'findings' ? review.number : NaN;
@@ -58,16 +58,22 @@ function dispositionsOf(t, given, {ledger, plan}, openF) {
   return Object.fromEntries(pairs.map(m => [m[1], m[2] === 'review' ? 'review' : Number(m[2])]));
 }
 
-// Two review rounds of the same kind with findings stop `advance` before anything else, showing both rounds' findings.
-export function decideRounds(t, ledgerText, {check, owner} = {}) {
+// Two review rounds with findings stop `advance` before anything else; plan reviews stop on planReviewDue === 'owner'.
+export function decideRounds(t, ledgerText, {check, owner, text = ''} = {}) {
   if (!ledgerText) return null;
   for (const cycle of ['plan-review', 'delivery-review']) {
     const r = roundsSince(parseLedger, ledgerText, cycle);
-    if (r.count < 2) continue;
+    const stop = cycle === 'plan-review' ? planReviewDue({ledger: ledgerText, text}) === 'owner' : r.count >= 2;
+    if (!stop) continue;
     const allF = findingsOf(parseLedger, ledgerText).filter(x => r.entries.includes(x.entry) && x.status !== 'note');
-    const shown = r.entries.map(n => `- entry ${n}\n${allF.filter(x => x.entry === n).map(x => `  - [${x.status}] ${x.text}`).join('\n') || '  - (no finding lines)'}`).join('\n');
-    if (check) return only({output: `${r.count} ${cycle} rounds ended with findings:\n${shown}\n\n${askLine(t.name)}\n`, check: true, transition: 'owner-answer'});
-    if (!owner) throw refuse('two-rounds', 'owner-action', `${r.count} ${cycle} rounds ended with findings (${r.entries.map(n => `entry ${n}`).join(', ')}). Show the owner what keeps failing and ask how to go on.\n\n${shown}\n\nAsk the owner, then: govkit advance ${t.name} --owner "<their words>"`, NOTHING_WRITTEN);
+    const last = r.entries.at(-1), shown = cycle === 'plan-review'
+      ? (allF.filter(x => x.entry === last).map(x => `- [${x.status}] ${x.text}`).join('\n') || '- (no finding lines)')
+      : r.entries.map(n => `- entry ${n}\n${allF.filter(x => x.entry === n).map(x => `  - [${x.status}] ${x.text}`).join('\n') || '  - (no finding lines)'}`).join('\n');
+    const msg = cycle === 'plan-review'
+      ? `This review still has blocking findings:\n${shown}\nShow the owner what keeps failing and the options, then record their answer.`
+      : `${r.count} ${cycle} rounds ended with findings${check ? '' : ` (${r.entries.map(n => `entry ${n}`).join(', ')})`}:\n${shown}${check ? '' : '\nShow the owner what keeps failing and ask how to go on.'}`;
+    if (check) return only({output: `${msg}\n\n${askLine(t.name)}\n`, check: true, transition: 'owner-answer'});
+    if (!owner) throw refuse('two-rounds', 'owner-action', `${msg}\n\nAsk the owner, then: govkit advance ${t.name} --owner "<their words>"`, NOTHING_WRITTEN);
     return {result: {output: `Recorded the owner's answer for ${cycle} rounds (${r.entries.map(n => `entry ${n}`).join(', ')}).\nNext: govkit advance ${t.name}\n`, transition: 'owner-answer'},
       effects: [{kind: 'owner-answer', cycle, entries: r.entries, owner}, {kind: 'commit', message: `planning: owner answered ${cycle} rounds (${t.label})\n`, paths: [`plans/${t.name}`]}]};
   }
@@ -78,7 +84,7 @@ export function decideRounds(t, ledgerText, {check, owner} = {}) {
 export function guardOpen(t, f, {owner, disposition}) {
   if (!f.text) throw refuse('no-plan-file', 'retry-safe', `${changeFile(t.name)} is missing in the worktree.`, NOTHING_WRITTEN);
   const openF = [...openOf(f.ledgerText), ...(f.draftOpen ?? [])];
-  if (openF.length && !disposition) throw openRefusal(t.name, openF);
+  if (openF.length && !disposition) throw openRefusal(t.name, openF, openF.some(x => f.ledger?.some(e => e.number === x.entry && hv(e, 'kind') === 'plan-review')));
   const disposed = disposition ? dispositionsOf(t, disposition, f, openF) : undefined;
   if (owner) return disposed;
   const r = f.plan?.ratings, rank = v => RATINGS.indexOf(v);
@@ -88,9 +94,9 @@ export function guardOpen(t, f, {owner, disposition}) {
 
 // Which milestone an open change is at: plan, plan-review, execute, deliver-check, delivery-review or accept. The plan stands approved
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
-export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, readiness, confirm, drafted}) {
+export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, readiness, confirm, drafted, reviewPending}) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (!planYes || (isChangeFormat(text) && !verifyApprovalHashes(planYes, text).ok)) return verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview ? 'plan-review' : 'plan';
+  if (!planYes || (isChangeFormat(text) && !verifyApprovalHashes(planYes, text).ok)) return reviewPending || (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) ? 'plan-review' : 'plan';
   const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
   // A confirmation has no code to rework: only drafted evidence still goes through execute.
   if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
@@ -128,7 +134,7 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   if (planning && f.bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.bad)}`, NOTHING_WRITTEN);
   if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});
   if (step === 'plan') {
-    const ask = [planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
+    const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
     if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
     if ((intentChanged || !verdict.allLowUnprotected) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
     return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
@@ -183,20 +189,17 @@ function decideReview(t, unit, r, {trace, base, check, confirm, to}) {
   // A review reads the commit, so corrected records are committed first, with no Govkit- trailers: that is no step of the change.
   const save = {kind: 'commit', message: `${unit}: records corrected (${t.label})\n`, paths: [`plans/${t.name}`], ifChanged: true};
   if (r.returned) {
+    if (r.tamper) throw refuse('review-tampered', 'retry-safe', `${trace}\n${r.tamper}`, NOTHING_WRITTEN);
     if (!r.checked.complete) throw refuse('record-incomplete', 'retry-safe', `${trace}\n${unit} draft is incomplete: ${r.checked.problems.join('; ')}.`, NOTHING_WRITTEN);
-    const hasF = openOf(r.checked.text).length > 0, route = hasF ? 'findings' : 'passed', own = unit === 'plan-review' && Boolean(r.draft) && /^reviewer: same context/m.test(r.checked.text);
+    const hasF = openOf(r.checked.text).length > 0, route = hasF ? 'findings' : 'passed';
     if (check) return only({...base, output: `${trace}\nReady to record ${unit} (${route}).\n`, check: true});
     return {result: {...base, output: `${trace}\nRecorded ${unit} (${route}).\nNext: govkit advance ${t.name}\n`, transition: `${unit}: ${route}`},
-      effects: [...(own ? [save] : []), {kind: 'append', text: setHeader(r.checked.text, 'route', route), atHead: own}, ...(r.draft ? [{kind: 'remove', path: r.draft}] : []), ...(r.hand ? [{kind: 'take-hand', path: r.hand}] : []), {kind: 'commit', message: trailers(t.label, unit, route, to(hasF)), paths: [`plans/${t.name}`]}]};
+      effects: [{kind: 'append', text: setHeader(r.checked.text, 'route', route)}, ...(r.draft ? [{kind: 'remove', path: r.draft}] : []), ...(r.hand ? [{kind: 'take-hand', path: r.hand}] : []), {kind: 'commit', message: trailers(t.label, unit, route, to(hasF)), paths: [`plans/${t.name}`]}]};
   }
-  if (r.recheck) {
-    const msg = `The earlier plan review returned findings; confirm the corrections in ${r.recheck} and run govkit advance ${t.name}.\n`;
-    if (check) return only({...base, output: `${trace}\n${msg}`, check: true});
-    return {result: {...base, output: `${trace}\n${msg}`, transition: 'plan-review: recheck'}, effects: [{kind: 'seed-recheck', path: r.recheck}]};
-  }
-  const staleEff = r.stalePath ? [{kind: 'mark-stale', path: r.stalePath, why: r.staleWhy}] : [];
-  const who = confirm ? 'the reviewer who raised the findings, reopened to confirm the corrections (a fresh reviewer if it cannot be)' : 'a fresh reviewer';
+  const staleEff = r.stalePath ? [{kind: 'mark-stale', path: r.stalePath, why: r.staleWhy}] : [], isConfirm = confirm || r.confirm;
+  if (r.stalePath && r.none) return {result: {...base, output: `${trace}\nnote: ${r.staleWhy}\nno plan review is due; pass --fresh-review with the owner's words if the owner asks for one\n`, check, transition: 'plan-review: stale'}, effects: check ? [] : staleEff};
+  const who = isConfirm ? 'the reviewer who raised the findings, reopened to confirm the corrections (a fresh reviewer if it cannot be)' : 'a fresh reviewer';
   if (check) return only({...base, output: `${trace}\n${r.staleWhy ? `note: ${r.staleWhy}\n` : ''}${unit} will be handed to ${who}.\n`, check: true});
-  if (r.out.length) return only({...base, output: `${trace}\nreused existing ${unit} hand ${r.out[0].id}\n`, handId: r.out[0].id, reused: true});
-  return {result: {...base, output: `${trace}\n`, transition: unit}, effects: [...staleEff, ...(confirm || unit === 'plan-review' ? [save] : []), {kind: 'hand', unit, ...(confirm ? {confirm} : {})}]};
+  if (!r.stalePath && r.out.length) return only({...base, output: `${trace}\nreused existing ${unit} hand ${r.out[0].id}\n`, handId: r.out[0].id, reused: true});
+  return {result: {...base, output: `${trace}\n`, transition: unit}, effects: [...staleEff, ...(isConfirm || unit === 'plan-review' ? [save] : []), {kind: 'hand', unit, ...(isConfirm ? {confirm: true} : {})}]};
 }

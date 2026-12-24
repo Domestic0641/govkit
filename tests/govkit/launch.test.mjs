@@ -396,9 +396,9 @@ test('reopenSession succeeds only once the session has left the archive; a dead 
     const pause = ms => { now += ms; waits++; if (after) f.set({inspect: {out: after}, send: {out: {}}}); };
     return {r: reopenSession(f.l, 'ag1', 'go on', {env: {}, clock: () => now, pause}), f, waits};
   };
-  for (const after of [{Status: 'running'}, {Status: 'idle', UpdatedAt: '2026-12-22T02:00:00.000Z'}]) {
+  for (const [after, reads] of [[{Status: 'running'}, 1], [{Status: 'idle', UpdatedAt: '2026-12-22T02:00:00.000Z'}, 11]]) {
     const {r, f, waits} = run({out: archived}, after);
-    assert.deepEqual([r, waits], [{ok: true}, 1], 'still archived right after the send, reopened one read later');
+    assert.deepEqual([r, waits], [{ok: true}, reads], 'still archived right after the send; running counts at once, idle only when it lasts: the turn may not have begun');
     assert.deepEqual(f.calls().find(c => c[0] === 'send'), ['send', 'ag1', '--behavior', 'queue', '--no-wait', 'go on']);
   }
   const dead = run({out: archived});

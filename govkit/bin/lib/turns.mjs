@@ -17,10 +17,10 @@ export function notifySession(l, session, text, env = process.env) {
   catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 
-const REOPEN_MS = 30_000;
+const REOPEN_MS = 30_000, SETTLED_MS = 10_000;
 const nap = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
-// Gives a closed session a new turn: {ok: true} only once it has left the archive and is running, or idle and changed since. The send's exit
-// code proves neither. Otherwise the session is closed, so that it cannot run beside a fresh one, and {ok: false, why} says why. Never throws.
+// Gives a closed session a new turn: {ok: true} only once it has left the archive and is running, or has stayed idle for a while and changed
+// since: leaving the archive changes it too, moments before the turn begins. The send's exit code proves neither. Otherwise the session is closed, so that it cannot run beside a fresh one, and {ok: false, why} says why. Never throws.
 export function reopenSession(l, ref, text, {env = process.env, clock = () => Date.now(), pause = nap} = {}) {
   const read = () => runJson(l, ['inspect', String(ref), '--json'], env);
   const giveUp = why => { closeSession(l, ref); return {ok: false, why}; };
@@ -29,12 +29,16 @@ export function reopenSession(l, ref, text, {env = process.env, clock = () => Da
   const sent = notifySession(l, ref, text, env);
   if (!sent.ok) return giveUp(sent.why);
   const was = Date.parse(before.json?.UpdatedAt), until = clock() + REOPEN_MS;
+  let idleSince = null;
   for (;;) {
     const r = read(), o = r.ok ? r.json : null;
+    let idle = false;
     if (o && sessionOpenOf(o).state === 'open') {
       const {state} = workerStateOf(o, ref);
-      if (state === 'running' || (state === 'idle' && Date.parse(o.UpdatedAt) > was)) return {ok: true};
+      if (state === 'running') return {ok: true};
+      if (state === 'idle' && Date.parse(o.UpdatedAt) > was) { idle = true; idleSince ??= clock(); if (clock() - idleSince >= SETTLED_MS) return {ok: true}; }
     }
+    if (!idle) idleSince = null;
     if (clock() >= until) return giveUp(`the session did not reopen within ${REOPEN_MS / 1000} s`);
     pause(1_000);
   }

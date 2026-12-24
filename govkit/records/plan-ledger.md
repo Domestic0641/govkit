@@ -23,34 +23,25 @@ recorded: <time the route recorded the entry> (written by the command)
 
 ```
 <header, as `header.md`>
-reviewer: written by the command: "same context" or "independent", and the model
+reviewer: written by the command: "independent", and the model
 level: <check | review | challenge>
 meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
 
 ## Checked
-> Name the commit and sources checked.
+> Name the commit and sources checked. Name each requirement in `capabilities/` that the plan touches, and say whether it
+> stays true; one the plan breaks without changing it is a `requirement` finding.
 
 ## Judgment
 > Give the verdict and any exceptions. If needed, add `### Improvements`:
 > `- <what> · why: <why> · seen: <where> · for: <capability>`.
 
 ## Findings
-> One line for each: `- [open] <problem, with file and line>` or
-> `- [note] <remark>`; or "none". Other text is refused.
-```
-
-```
-<header, as above; `reviewer: same context · <model>`>
-
-## What was corrected
-> What changed since the last review, and the finding that caused it.
-
-## Checked against
-> Finding, commit, and parts of the plan the correction touches.
-
-## Findings
-> One line for each: `- [open] <problem, with file and line>` or
-> `- [note] <remark>`; or "none". Other text is refused.
+> One line for each, or "none". Other text is refused.
+> `- [open] <agreed | requirement | harm | design>: <problem, with file and line> · instead: <what to do>` blocks the plan:
+> agreed, it does something the owner did not agree to; requirement, it breaks one; harm, it does harm that is hard to undo;
+> design, it would miss the goal, or fixing it after the build means redoing much of the work.
+> `- [note] test: <case, with file and line>`: the plan should test it.
+> `- [note] <remark>`: holds nothing up; a preference with no consequence is a note.
 ```
 
 ## Entry kind: evidence

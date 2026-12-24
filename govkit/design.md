@@ -87,14 +87,17 @@ Every governed change progresses through four milestones via `govkit advance <na
 1. **Intent (`intent.md`, main session):** Agree what is wanted—as one item
    or an ordered sequence—after strategic triage (bug fixes and
    simplifications fast-track; *additions* earn their complexity). Rate
-   `risk`, `openness`, and `reach`.
+   `risk`, `openness`, and `reach`. A real design choice is agreed here
+   too, as a short `## Design`; if it changes, it is agreed again first.
 2. **Plan (`planning.md`, change planner):** Write a concise, testable plan
    from the approved Intent—including an Existing-Surface Check for any
    new surface, a compact Design Basis, and cohesive slices tagged by
    kind (`mechanical`, `standard`, `complex`). If planning reveals a
    needed Intent revision, propose it inline so one owner yes covers
    both. Separate `plan-review.md` runs only on high risk, high
-   openness, or protected surfaces.
+   openness, or protected surfaces. A plan gets one full review and one
+   check of the fixes at most (a full one at high risk with high openness
+   or reach) before the owner decides; a changed Intent starts it again.
 3. **Delivered (`execute.md`, `worker.md`, `delivery-review.md`):** Build
    cohesive slices in-context in the change worktree (green checkpoint
    per slice) or delegate `standard`/`mechanical` slices via `govkit` /

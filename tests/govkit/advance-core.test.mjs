@@ -94,13 +94,13 @@ test('# Intent changed since its approval does not refuse in guardOpen; decideOp
 test('V2: two review rounds with findings stop advance; owner words restart count, auto- and non-round answers do not, pass clears it', () => {
   const e = (n, kind, route, extra = '', body = '- [open] still broken\n') => `entry: ${n}\nkind: ${kind}\nroute: ${route}\n${extra}\n\n## Findings\n${body}`;
   const led = (...parts) => `# Plan ledger: p1\n\n---\n\n${parts.join('\n\n---\n\n')}`;
-  const twoPlan = led(e(1, 'plan-review', 'findings'), e(2, 'plan-review', 'findings'));
+  const twoPlan = led(e(1, 'plan-review', 'findings', 'reviewer: independent · m', '- [open] first\n'), e(2, 'plan-review', 'findings', 'reviewer: independent · m', '- [open] second\n'));
   assert.deepEqual(roundsSince(parseLedger, twoPlan, 'plan-review'), {count: 2, entries: [1, 2]});
   assert.deepEqual(roundsSince(parseLedger, twoPlan + '\n\n---\n\n' + e(3, 'approval', 'plan approved', 'authority: auto-approved (all-low unprotected)', 'x'), 'plan-review').count, 2);
   assert.deepEqual(roundsSince(parseLedger, twoPlan + '\n\n---\n\n' + e(3, 'owner-answer', 'single-hand exception', 'authority: yes', '- none: worker exception\n'), 'plan-review').count, 2);
-  assert.deepEqual(roundsSince(parseLedger, twoPlan + '\n\n---\n\n' + e(3, 'plan-review', 'passed'), 'plan-review').count, 0);
+  assert.deepEqual(roundsSince(parseLedger, twoPlan + '\n\n---\n\n' + e(3, 'plan-review', 'passed', 'reviewer: independent · m'), 'plan-review').count, 0);
   assert.deepEqual(roundsSince(parseLedger, twoPlan + '\n\n---\n\n' + e(3, 'owner-answer', 'answered', 'authority: fix both', '- entry 1\n- entry 2\n'), 'plan-review').count, 0);
-  refused('two-rounds', () => decideRounds(t, twoPlan, {}), /entry 1[\s\S]*entry 2/);
+  refused('two-rounds', () => decideRounds(t, twoPlan, {}), /This review still has blocking findings:[\s\S]*second/);
   const ans = decideRounds(t, twoPlan, {owner: 'try a simpler design'});
   assert.deepEqual(ans.effects.map(x => x.kind), ['owner-answer', 'commit']);
   assert.deepEqual(ans.effects[0].entries, [1, 2]);

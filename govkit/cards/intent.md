@@ -5,6 +5,7 @@
 **What to produce:**
 - Plain outcomes, boundaries, dependencies, and any capability requirement deltas.
 - `## Strategy check` at the required depth (`govkit rule follow-ups`). A request for strategy or what to work on next is this same work at `portfolio` / `full` depth; follow "Strategy review" there.
+- `## Design` when more than one design would do or the owner wants to discuss it. Talk it through until the owner is settled; write no plan detail before.
 - Every item with enough basis, so the planning work is saved: later items as `change.<id>.md` beside this draft. The first opens, the rest queue.
 - A `Depends on` link only for a substantive reason: it needs what the earlier item delivers, or both rewrite the same code. Never for caution; guard a shared cap in each item's Definition of Done.
 - Ratings with one-line reasons for the item starting now.

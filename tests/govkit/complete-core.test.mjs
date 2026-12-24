@@ -34,7 +34,7 @@ const cases = [
   ['defaultBehind without diverged', {defaultBehind: true},
     [/origin\/main has commits the local main does not; bring local main up to date \(git pull --ff-only in \/repo\)/], []],
   ['plan not reviewed', {reviewed: false},
-    [/no review of this plan has passed on its branch; review the plan again: govkit start plan-review p1/], []],
+    [/no review of this plan has passed on its branch; review the plan again: govkit advance p1/], []],
   ['stale proof', {staleProof: true},
     [/stale proof: run the delivery check again: govkit deliver-check p1/], []],
   ['partial check', {partialCheck: true},

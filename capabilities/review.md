@@ -36,9 +36,13 @@ Separate plan review runs only for high-risk, high-openness, or protected-surfac
 
 #### Scenario: Plan review focuses on design and risks
 - WHEN a plan review runs
-- THEN it checks alignment with Intent, architectural soundness, and key risks without demanding exact line numbers or exhaustive file allowlists
+- THEN it checks alignment with Intent, architectural soundness, and key risks without demanding exact line numbers or exhaustive file allowlists, and says for each requirement the plan touches whether it stays true
 
-(plan `phase-b-reset`)
+#### Scenario: A finding blocks only for a named reason
+- WHEN a plan reviewer returns a blocking finding
+- THEN it names one of four reasons (not what the owner agreed to, breaks a requirement, harm that is hard to undo, a seriously flawed design) and what to do instead, or the record is refused; any other finding is a case to test or a remark
+
+(plan `review-convergence`)
 
 ### Requirement: Findings settle locally without cascading re-reviews (R3)
 Review findings are fixed directly where raised, rework routes back cleanly with the findings attached and files rework evidence through `advance`, and small corrections do not force unnecessary full plan-review and delivery-review cascades.
@@ -52,14 +56,14 @@ Review findings are fixed directly where raised, rework routes back cleanly with
 - THEN the review is not recorded as passed
 
 #### Scenario: Two rounds of findings escalate to the owner
-- WHEN a review produces two rounds of open findings without converging
+- WHEN delivery review produces two rounds of open findings without converging
 - THEN the planner stops and asks the owner how to proceed
 
 #### Scenario: A records-only correction is confirmed, not reviewed again
 - WHEN every open delivery finding touches only the change's own records and no code has changed since that review
 - THEN the reviewer who raised the findings is reopened to confirm the corrections, and a full review follows only if it cannot be reopened or does not confirm them; a change to code always gets a fresh review
 
-(plan `trustworthy-gates-and-placed-prose`)
+(plan `review-convergence`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
@@ -142,3 +146,28 @@ Removal is regular work with a trigger, not something the owner has to remember.
 - THEN its plan names the code and tests that go with it, and they are removed in the same change
 
 (plan `testing-and-structure-controls`)
+
+### Requirement: Plan review is in proportion to what is left to settle (R10)
+After one full review of the agreed design, only blocking findings lead to another check, and that check happens once before the owner decides.
+
+#### Scenario: Nothing blocks
+- WHEN a plan review has no blocking finding
+- THEN the review is finished, later edits outside the Intent start no new one, and the owner's stop lists the cases the reviewer asked to test and the parts changed since the last full review
+
+#### Scenario: A blocking finding is fixed
+- WHEN the planner has settled the blocking findings of a full review
+- THEN the reviewer who raised them checks the fixes (a fresh reviewer does, given only the fixes, if that session cannot be reopened), or when Risk is high and Openness or Reach is too, a fresh reviewer reads the whole plan, and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
+
+#### Scenario: A blocking finding is left after the check
+- WHEN that check has a blocking finding, whether or not it was corrected before filing
+- THEN the work stops, and no other review starts, until the owner has said how to go on
+
+#### Scenario: The agreed design changes
+- WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent
+- THEN the plan gets one full review again; an edit of the Intent that only fixes a blocking finding gets what a blocking finding calls for instead: the check, or the fresh full review when Risk is high and Openness or Reach is too
+
+#### Scenario: A review is filed as the reviewer wrote it
+- WHEN a plan review is filed that the planner did itself, or whose finding lines were changed other than by settling them
+- THEN it is refused
+
+(plan `review-convergence`)

@@ -23,12 +23,13 @@ import {oneLine} from './level-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded, shownPath, autoStart as targetAutoStart} from './target.mjs';
 import {hv, isIntentYes, firstLine} from './target-core.mjs';
-import {nextOf, reviewedPlan, checkReviewedPlan, planUnapproved, freshPlanDecision, holdsOfDraft} from './plan-state.mjs';
+import {nextOf, reviewedPlan, checkReviewedPlan, planUnapproved, planReviewDue, holdsOfDraft} from './plan-state.mjs';
+import {findingsOf} from './finding.mjs';
 import {ensurePlaceToken, releaseContinuation} from './place-state.mjs';
 import {startWatcher} from './watch.mjs';
 import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, RESUMED, directedEntry, findingLinesOf} from './hand-core.mjs';
 import {MINUTE, writeJson, readText, stamp, hands, checkouts, isOut, noLauncher, takeLock, changeLockPath, timerName, timerRecord, wakePrompt, clockOf} from './hand-store.mjs';
-import {pollWorker, takeIn, closeWorker, stopWatcherOf, clearWakeups} from './hand-takein.mjs';
+import {pollWorker, takeIn, closeWorker, stopWatcherOf, clearWakeups, unfiledPlanReview, latestHandResult} from './hand-takein.mjs';
 export {normalResult, isLoopHand};
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
 const headOf = repo => commitOf(repo, 'HEAD');
@@ -72,17 +73,17 @@ function entryCommit(repo, name, number) {
 const planApproval = ledger => [...ledger].reverse().find(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
 // A review reads the commit: the plan, its research and approval, and for delivery the check, the changed files and the evidence. A re-review
 // after findings reads the earlier review, its findings and the diff since, and is told what is unchanged instead of reading it all again.
-function reviewInputs(repo, t, unit, started, forcedFresh = false) {
+function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   const artifact = changeAt(repo, 'HEAD', t.name), text = artifact?.text ?? '', plan = parsePlan(text), rel = artifact?.path ?? changeFile(t.name), ledger = ledgerAt(repo, t.name), inputs = [];
-  const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
+  const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route')) && (unit !== 'plan-review' || /^independent\b/.test(hv(e, 'reviewer')))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = !!last && commitOf(repo, from) !== null;
-  const prd = unit === 'plan-review' ? freshPlanDecision({repo, t, action: 'plan-review', es: ledger, nowText: text}) : null;
-  const fresh = unit === 'plan-review' && (prd.fresh || forcedFresh), again = known && !fresh;
+  const isCheck = unit === 'plan-review' && due === 'check' && !forcedFresh;
+  const fresh = unit === 'plan-review' && (forcedFresh || ['first', 'intent', 'second'].includes(due)), again = known && !fresh;
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present ? `\n\nThe plan's ratings, each with its reason:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}` : '';
-  const told = levelText(plan, unit);
+  const told = isCheck ? '' : levelText(plan, unit);
   if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told + ratingsTold});
   if (unit === 'plan-review' && !again) {
     const cited = [...new Set(plan.research.cited)], found = new Map(readResearch(repo, cited).map(x => [x.n, x.text]));
@@ -110,7 +111,8 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false) {
       inputs.push(...(evidence.length ? evidence.map(e => ({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence', body: 'none'}]));
     }
   }
-  if (fresh && known) return {numbers: null, inputs, dc, intro: forcedFresh ? 'The owner requested a fresh review. Review everything.' : `A fresh reviewer reviews this plan whole${prd.reason ? `: ${prd.reason}` : ''}. Review everything.`};
+  const WHY = {first: 'this is the first independent plan review due', intent: 'the Intent changed since the last review', second: 'Risk is high and Openness or Reach is too'};
+  if (fresh && known) return {numbers: null, inputs, dc, intro: forcedFresh ? 'The owner requested a fresh review. Review everything.' : `A fresh reviewer reviews this plan whole: ${WHY[due] ?? 'a full review is due'}. Review everything.`};
   if (!again) return {numbers: null, inputs, dc};
   const at = shortRefOf(repo, from), earlierCommit = entryCommit(repo, t.name, last.number);
   const sinceDiff = git(repo, unit === 'plan-review' ? ['diff', from, 'HEAD', '--', rel] : ['diff', from, 'HEAD', '--', '.', `:(exclude)plans/${t.name}`]).trimEnd();
@@ -122,7 +124,7 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false) {
     const added = evidence.filter(e => e.number > last.number);
     lead.push(...(added.length ? added.map(e => ({heading: `Evidence entry ${e.number} (added since)`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence added since', body: 'none'}]));
   }
-  return {numbers: null, inputs: [...lead, ...inputs], dc, bounded: last.number, intro: `This is a re-review. An earlier review read everything at ${at}. Check the corrections made since, and what depends on them; do not review again what is unchanged.`};
+  return {numbers: null, inputs: [...lead, ...inputs], dc, bounded: last.number, intro: isCheck ? 'Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks for one of the four reasons.' : `This is a re-review. An earlier review read everything at ${at}. Check the corrections made since, and what depends on them; do not review again what is unchanged.`};
 }
 // Whether a committed plan approval names this exact task, provider, model and effort as an execution exception (authority).
 function approvalCoversLaunch(repo, t, unit, numbers, role) {
@@ -237,7 +239,22 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     throw no('not-started', `no action was started for ${t.label}; a unit is handed from inside a started action${next ? `; the next action is ${next}: run govkit start ${next} ${t.name}` : ` (govkit start <action> ${t.name})`}.`); }
   const action = UNITS[unit].includes(started.action) ? started.action : UNITS[unit][0];
   if (freshReview !== undefined) { if (unit !== 'plan-review') throw no('no-fresh-review-here', '--fresh-review goes with --unit plan-review.'); oneLine(freshReview, '--fresh-review'); }
-  if (unit === 'plan-review' && freshReview === undefined && !freshPlanDecision({repo, t, action: 'plan-review'}).fresh) throw no('review-in-context', 'a fresh plan reviewer is not due; re-review in context instead, or pass --fresh-review with the owner’s words requesting a fresh review.');
+  const due = unit === 'plan-review' ? planReviewDue(repo, t) : null;
+  if (unit === 'plan-review') {
+    const ledger = ledgerAt(repo, t.name);
+    if (due === 'owner') {
+      const last = ledger.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
+      const lines = last ? findingLinesOf(last).filter(x => !x.startsWith('- [note]')) : [];
+      throw no('two-rounds', `This review still has blocking findings:\n${lines.join('\n') || '- (no finding lines)'}\nShow the owner what keeps failing and the options, then record their answer.\n\ngovkit advance ${t.name} --owner "<their words>"`, 'owner-action');
+    }
+    const waiting = latestHandResult(repo, 'plan-review-', ledger) ?? unfiledPlanReview(repo, t.name, ledger);
+    if (waiting) throw no('review-unfiled', `the plan review ${waiting.id} is back and not filed; run govkit advance ${t.name}`, 'stop');
+    if (freshReview === undefined) {
+      const openF = findingsOf(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').filter(f => f.status === 'open');
+      if (openF.length) throw no('open-findings', `${openF.length} open finding(s) must be settled before advancing: ${openF.map(f => `${f.entry}.${f.n}`).join(', ')}. Settle each (govkit finding settle ${t.name} <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"), or send delivery review findings back: govkit advance ${t.name} --disposition <entry>.<n>=<task|review>. Settle a blocking finding you made smaller as accepted, so that the owner sees it.`, 'stop');
+      if (due === null) throw no('review-in-context', "no plan review is due; pass --fresh-review with the owner's words if the owner asks for one");
+    }
+  }
   if (!l) throw noLauncher('no worker can be started');
   if (minutes !== undefined && !(Number(minutes) > 0)) throw no('bad-minutes', `--minutes takes a number of minutes above zero, not "${minutes}".`);
   if (brief !== undefined) throw no('no-brief-here', '--brief goes with --unit planning: it is the first message of the session the planning is handed on to.');
@@ -270,7 +287,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const directed = direction === undefined ? null : directionOf(repo, t, asked, direction);
     const got = unit === 'research' ? researchInputs(dir, picked)
       : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed)
-      : reviewInputs(repo, t, unit, started, freshReview !== undefined);
+      : reviewInputs(repo, t, unit, started, freshReview !== undefined, due);
     if (got.assignment) {
       ensureExcluded(repo);
       try { got.assignment.snapshot = snapshotOf(repo); } catch (e) { throw no('no-baseline', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, 'stop'); }
@@ -299,7 +316,8 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     if (got.assignment && (directed || (exception && open))) got.assignment.snapshot = snapshotOf(repo);
     const head = headOf(repo);
     if (got.assignment) got.assignment.commit = head;
-    const level = unit === 'plan-review' ? planLevel(planAt(repo, 'HEAD', t.name) ?? '') : '';
+    const isCheck = unit === 'plan-review' && due === 'check' && freshReview === undefined;
+    const level = unit === 'plan-review' ? (isCheck ? 'check' : planLevel(planAt(repo, 'HEAD', t.name) ?? '')) : '';
     const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', '), ...(got.concerns ? {concerns: got.concerns} : {})} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base: shortRefOf(repo, 'HEAD')};
     const tpl = TEMPLATE[unit], holds = holdsOfDraft(repo, t, DRAFT[unit]);
     const skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
@@ -315,11 +333,11 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const me = ownSession(l, env), expected = expectedFrom({unit, given: minutes === undefined ? undefined : Number(minutes)});
     const ws = !primaryResearch && stage !== 'intent' ? ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle}) : {id: null};
     // A direction, or a confirmation, goes back to the session that knows the work when it can; only the start of the worker differs.
-    const prior = (directed && !fresh) || confirm ? handToReopen([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, unit, task: directed?.n, role}) : null;
+    const prior = (directed && !fresh) || confirm || isCheck ? handToReopen([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, unit, task: directed?.n, role}) : null;
     const reopened = prior ? reopenSession(l, prior.ref, `${RESUMED[unit]} ${prompt}`, {env, ...ctx.reopen}) : null;
     const s0 = reopened?.ok ? {ref: prior.ref} : launchWorker(id, folder, () => startWorker(l, {child: !!me, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id}, prompt, logFile, env}));
     if (primaryResearch) ws.id = s0.workspace ?? null;
-    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null, ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
+    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
     const {timer, firstAt} = attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel: timerName(record)});
     const noticeSet = typeof record.watcher?.ref === 'string', timerSet = timer?.ok === true;
     const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !primaryResearch && !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];

@@ -19,7 +19,6 @@ const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, rat
 const readWorktree = (root, rel) => { try { return readFileSync(join(root, rel), 'utf8'); } catch { return null; } };
 const openArtifact = (repo, name) => resolveArtifactAt((_r, p) => readWorktree(repo, p), 'worktree', name);
 const headArtifact = (repo, name) => resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name);
-const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
 
 export function branchRatchetFloor(repo, t, rel) {
   const shas = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean);
@@ -89,9 +88,6 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   const out = rewriteRatings(text, {changes: todo}, (f, old) => stage !== 'open' ? reasons[f] : [old, ownerWords !== undefined ? reasons[f] : `raised: ${reasons[f]}`].filter(Boolean).join(' · '));
   if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating line.`, NOTHING_WRITTEN);
   const after = [];
-  if (stage === 'open') {
-    if (todo.some(c => c.factor === 'openness' && RATINGS.indexOf(c.rating) > Math.max(RATINGS.indexOf(k.openness.rating), 0) && c.rating !== 'low') && reviewPassed(repo, t)) after.push('A re-check of the plan is due before execute.');
-  }
   after.push(standingTextSafe(ctx, t.name, parsePlan(out).ratings));
   return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${todo.map(c => `${c.factor}: ${reasons[c.factor]}`).join('; ')}`, said: `Ratings of ${t.label}: ${todo.map(c => `${c.factor} ${k[c.factor].rating || 'none'} → ${c.rating}`).join(', ')}.`, after});
 }

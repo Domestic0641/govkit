@@ -1,6 +1,6 @@
 // Shared by the completion, hand-over and follow-up tests: a change carried from its opening to the point where completion is next.
 // Builds on fixtures.mjs; every call runs without a launcher unless a test passes one.
-import {existsSync, writeFileSync, readFileSync, rmSync} from 'node:fs';
+import {existsSync, writeFileSync, readFileSync, rmSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -37,10 +37,19 @@ export function commitDraft(wt, name, draftFile, action, routeName, to) {
   readsChanged();
   return {output: `${action}: ${routeName}\n`};
 }
+export function writePlanReviewHand(wt, name, text, {taken = true, state = 'returned', model = 'test', level = 'review', base = null} = {}) {
+  const head = base ?? git(wt, 'rev-parse', '--short', 'HEAD').trim(), id = `plan-review-20261220${String(Date.now()).slice(-6)}`;
+  const dir = join(wt, '.govkit', 'hand', id);
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, 'result.md'), text);
+  writeFileSync(join(dir, 'hand.json'), JSON.stringify({id, unit: 'plan-review', action: 'plan-review', plan: name, target: `plan ${name}`, head, level, model, state, taken, started: new Date().toISOString()}));
+  return {id, dir, head};
+}
 export function passPlanReview(wt, name = 'p1') {
   start(ctx(wt), {action: 'plan-review', name});
   const file = join(draftsIn(wt, name), 'plan-ledger.plan-review.md');
-  fill(file, {extra: {summary: 'PLAN-REVIEW-MARK'}});
+  fill(file, {extra: {summary: 'PLAN-REVIEW-MARK', reviewer: 'independent · test'}});
+  writePlanReviewHand(wt, name, readFileSync(file, 'utf8'));
   return commitDraft(wt, name, file, 'plan-review', 'passed', 'execute');
 }
 export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no', worker = 'w1 · test', actions = 'none') {

@@ -85,6 +85,9 @@ Kind: addition
 Depth: focused
 Evidence: a fixture plan, nothing else to weigh
 
+## Design
+A search over the notes file with grep; an index was weighed and is too big.
+
 ${deltas()}
 # Plan
 

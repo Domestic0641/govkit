@@ -15,11 +15,11 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 
 #### Scenario: Planning may propose Intent updates inline
 - WHEN research or design during Plan reveals a needed adjustment to Intent (scope, wording, or requirements)
-- THEN the planner proposes the Intent change inside the Plan approval ask so the owner's single yes approves both without returning to Intent
+- THEN the planner proposes the Intent change inside the Plan approval ask so the owner's single yes approves both without returning to Intent, except that a changed `## Design` is agreed with the owner first
 
 #### Scenario: A revised Intent can be approved on its own
 - WHEN the owner says yes to a revised Intent alone
-- THEN that yes is recorded for the Intent only, the Plan still needs its own yes, and a plan review counts only for the text it read
+- THEN that yes is recorded for the Intent only, the Plan still needs its own yes, and a plan review counts only for the Intent it read
 
 #### Scenario: One progression command
 - WHEN an agent or owner advances a change
@@ -33,7 +33,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 - WHEN a change's accepted work is in the default branch and its old branch still exists
 - THEN `next` and `status` show it as finished and never ask for its acceptance again
 
-(plan `trustworthy-gates-and-placed-prose`)
+(plan `review-convergence`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
 Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, and protected surfaces cover only governance boundaries.
@@ -231,3 +231,16 @@ The Strategy check of an Intent can record which of the owner's priorities an it
 - THEN nothing is refused and no reason is asked for
 
 (plan `priority-groups`)
+
+### Requirement: A real design choice is agreed before the detail is written (R11)
+When more than one design would do, the owner agrees a short design with the Intent, and the detailed plan follows from it.
+
+#### Scenario: The design is agreed with the Intent
+- WHEN Openness is middle or high and an Intent is put to the owner
+- THEN it holds how the design works, the options and what could go wrong, one yes covers both, and the Intent check refuses it while the design is missing
+
+#### Scenario: The design changes later
+- WHEN a finding or the owner changes the agreed design
+- THEN the owner agrees the new design before the plan's detail is rewritten
+
+(plan `review-convergence`)

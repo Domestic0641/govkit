@@ -7,7 +7,7 @@ import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {SEP} from '../../govkit/bin/lib/records-core.mjs';
-import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, PLAN as FIXTURE_PLAN} from './fixtures.mjs';
+import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN} from './fixtures.mjs';
 import {openAndPlan, passPlanReview} from './flow.mjs';
 
 test('advance --check reports an Intent Depends on item that has no reason', () => inRepo(repo => {
@@ -16,6 +16,25 @@ test('advance --check reports an Intent Depends on item that has no reason', () 
   start(c, {action: 'planning', name: 'first'});
   writeFileSync(join(dir, 'change.md'), INTENT().replace('- none\n\n', '- item-b\n\n'));
   assert.throws(() => advance(c, 'first', {check: true}), e => /Depends on item-b: give a reason/.test(e.message));
+}));
+
+const DESIGN_REFUSAL = /Openness is middle or high, so the Intent needs `## Design`: how it works, the options and what could go wrong\. Agree it with the owner before the plan's detail\./;
+
+test('an open change whose Openness was raised from low needs `## Design`, also with --intent-only; a queued item with a binding yes does not', () => inRepo(repo => {
+  seed(repo);
+  // Queued with middle Openness and no design: the owner's yes still binds, so it is not asked for one.
+  const queued = INTENT().replace('Openness: low', 'Openness: middle');
+  commitRecords({repo, files: [{path: 'plans/alpha/change.md', content: queued}, {path: 'plans/alpha/ledger.md', content: intentLedger('alpha', queued)}], message: 'queued'});
+  start(ctx(repo), {action: 'planning', name: 'alpha'});
+  assert.doesNotMatch(advance(ctx(repo), 'alpha', {check: true}).output, DESIGN_REFUSAL);
+  const plan = FIXTURE_PLAN('Original intent.').replace('Openness: middle', 'Openness: low').replace(/## Design\n[^\n]*\n\n/, '');
+  const wt = openAndPlan(repo, {plan});
+  const lpath = join(wt, 'plans', 'p1', 'ledger.md'), ledger = readFileSync(lpath, 'utf8');
+  writeFileSync(lpath, `${ledger.slice(0, ledger.search(/^entry: /m)).replace(/-+\s*$/, '').trimEnd()}\n`);
+  const cpath = join(wt, 'plans', 'p1', 'change.md');
+  writeFileSync(cpath, plan.replace('Openness: low', 'Openness: middle'));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'raise Openness');
+  for (const intentOnly of [false, true]) assert.throws(() => advance(ctx(wt), 'p1', {check: true, intentOnly}), e => DESIGN_REFUSAL.test(e.message));
 }));
 
 test('a task changed after the plan yes asks the owner again, and their new yes lets workers start', () => inRepo(repo => {
@@ -32,8 +51,6 @@ test('a task changed after the plan yes asks the owner again, and their new yes 
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'correct task 1 proof');
   const t = targetOf('p1');
   assert.throws(() => checkReviewedPlan(wt, t, ''), /plan-moved/);
-  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /will be handed to a fresh reviewer/);
-  passPlanReview(wt, 'p1');
   assert.match(advance(ctx(wt), 'p1', {check: true}).output, /Ask the owner, then:/);
   assert.match(advance(ctx(wt), 'p1', {owner: 'yes, the corrected task'}).output, /Plan approved for plan p1/);
   checkReviewedPlan(wt, t, '');

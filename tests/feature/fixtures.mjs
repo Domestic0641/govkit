@@ -159,7 +159,7 @@ export const edit = (file, from, to) => { writeFileSync(file, read(file).replace
 
 // Fills a ledger draft so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
 export function fill(file, {extra = {}, open = false} = {}) {
-  const out = [], defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
+  const out = [], defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'independent · test', concerns: 'none'};
   let header = true, first = true;
   for (const line of read(file).split('\n')) {
     if (header) {

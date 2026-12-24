@@ -123,9 +123,9 @@ export function seedDuePlanSections(text, holds, templates) {
   const out = add(text, template('meaning').split(/(?=^## )/m).slice(1).filter(b => !b.startsWith('## Entry kind:')), /^## Tasks\s*$/m);
   return /^## Tasks\s*$/m.test(out) ? add(out, template('tasks').split(/(?=^### )/m).slice(1).filter(b => !b.startsWith('### <')), /^### (?:<n>|\d+)\./m) : out;
 }
-export function sharedGuidance(headings = []) {
+export function sharedGuidance(headings = [], kind = null) {
   const out = ['Any section may be answered "not applicable: <why>".'];
-  if (headings.includes('## Findings')) out.push('Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).');
+  if (headings.includes('## Findings') && kind !== 'plan-review') out.push('Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).');
   if (headings.includes('## What could be improved')) out.push('What could be improved: one bullet per follow-up worth offering (what, why, where), or "none".');
   return out;
 }
@@ -145,7 +145,7 @@ export function newEntry({keys, def, templateText}, header = {}, options = {}) {
     for (const l of t.slice(first)) { if (HEADING.test(l)) on = keep.has(l); if (on && !isWhen(l)) out.push(l); }
     t.splice(first, t.length - first, ...out);
   }
-  const shared = sharedGuidance(heads).map(l => `> ${l}`);
+  const shared = sharedGuidance(heads, def.kind).map(l => `> ${l}`);
   if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${shared.join('\n')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
   return `${lines.join('\n')}\n\n${first < 0 ? '' : `${shared.join('\n')}\n\n${t.slice(first).join('\n')}`}\n`;
 }
@@ -166,7 +166,7 @@ export function validateEntry(entry, holds, {keys: headerKeys, def = null, defEr
   if (def.record === 'capability') return out;
   const heads = [], text = {}; let cur = null;
   for (const l of entry.body.split('\n')) { if (HEADING.test(l)) { cur = l; heads.push(l); text[l] = []; } else if (cur) text[cur].push(l); }
-  const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
+  const short = def.kind === 'delivery-review' && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
   const want = short ? SHORT_SECTIONS : sectionsFor(def, holds);
   const tail = def.record === 'follow-ups' && heads.length > want.length ? heads.slice(want.length) : [];
   const merged = tail.length && new Set(tail).size === tail.length && tail.every(h => MERGED_HEADING.test(h)) ? tail : [];
@@ -174,7 +174,7 @@ export function validateEntry(entry, holds, {keys: headerKeys, def = null, defEr
   if (JSON.stringify(heads) !== JSON.stringify(expected)) {
     const extra = heads.filter(h => !expected.includes(h)), missing = want.filter(h => !heads.includes(h));
     const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';
-    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
+    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind === 'delivery-review' ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
   } else for (const h of heads) {
     const ans = answerOf(text[h]);
     if (ans === '') out.push(`${L}: section "${h}" is empty`);

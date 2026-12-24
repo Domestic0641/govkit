@@ -1,5 +1,5 @@
 // Taking back a worker's result: validated and filed into the drafts, the failure of a hand, wake-ups removed, and closing its session.
-import {writeFileSync, lstatSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, writeFileSync, lstatSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseLedger, serializeLedger, newEntry, validateEntry, validateDraft, SEP} from './records.mjs';
 import {commitRecords, researchIndex} from './store.mjs';
@@ -15,7 +15,8 @@ import {loadGatesConfig} from './gates-config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, readStart, updateStart, stageOf, shownPath} from './target.mjs';
 import {setHeader, hv, firstLine} from './target-core.mjs';
-import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, resultSummary, costLine, planCapabilityDeltas, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries} from './hand-core.mjs';
+import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, resultSummary, costLine, planCapabilityDeltas, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries, findingLinesOf} from './hand-core.mjs';
+import {joinFindings} from './finding-core.mjs';
 import {readJson, writeJson, readText, sleep, hands, checkouts, isOut, noLauncher, takeLock, withHandLock, locateHand} from './hand-store.mjs';
 export const stopWatcherOf = h => {
   const ref = h?.watcher?.ref;
@@ -123,6 +124,29 @@ function readReturn(ctx, {repo, h, times}) {
 }
 // The reviewer line of a handed review, at take-in and at direct filing.
 export const reviewerLine = h => `independent${h.resumedFrom ? ', reopened' : ''} · ${h.model}`;
+// Whether an independent plan review of the commit `head` is filed in `ledger`: each filing makes a commit, so no two share one.
+export const reviewFiledAt = (ledger, head) => !!head && ledger.some(e => { const b = hv(e, 'base'); return hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')) && !!b && (head.startsWith(b) || b.startsWith(head)); });
+// The newest result not taken in; one for a plan review already filed (a second hand answered first) no longer counts.
+export function latestHandResult(repo, prefix, ledger = []) {
+  const root = join(repo, HAND);
+  if (!existsSync(root)) return null;
+  for (const d of readdirSync(root).filter(x => x.startsWith(prefix)).sort().reverse()) {
+    const resPath = join(root, d, 'result.md'), hf = join(root, d, 'hand.json');
+    const h = readJson(hf); if (h?.taken || (prefix === 'plan-review-' && reviewFiledAt(ledger, h?.head))) continue;
+    if (existsSync(resPath)) return {id: d, path: resPath, text: readFileSync(resPath, 'utf8')};
+  }
+  return null;
+}
+// The newest returned plan-review hand of `plan` not yet filed in `ledger`, or null.
+export function unfiledPlanReview(repo, plan, ledger = []) {
+  const h = [...hands(checkouts(repo))].filter(x => x.h?.plan === plan && x.h.unit === 'plan-review' && x.h.state === 'returned' && x.h.taken && existsSync(join(x.d, 'result.md')))
+    .sort((a, b) => String(a.h.started).localeCompare(String(b.h.started))).at(-1);
+  const head = h?.h.head || '';
+  if (!h || reviewFiledAt(ledger, head)) return null;
+  const raw = joinFindings(normalResult(readText(join(h.d, 'result.md'))) ?? '');
+  const e = parseLedger(raw).entries[0];
+  return e ? {id: h.h.id, dir: h.d, h: h.h, raw, base: head || hv(e, 'base'), level: h.h.level || hv(e, 'level') || 'review', reviewer: reviewerLine(h.h), findings: findingLinesOf(e)} : null;
+}
 // Takes in a worker's result: validated, then filed into the change's drafts (a review replaces its draft, other units append), or for the loop
 // kept for the loop to prove and file; standalone research is committed on the records branch. A task's files outside Write follow workflow R3.
 export function takeIn(ctx, {repo, folder, file, id, s, came}) {
@@ -130,7 +154,7 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   if (!isOut(h)) return {output: stateLine(h), state: h.state, filed: false};
   stopWatcherOf(h);
-  const text = normalResult(readText(join(folder, 'result.md')));
+  const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
   const usage = h.ref ? usageOf(l, h.ref, {env: ctx.env}) : null, times = h.ref ? workerTimes(l, h.ref) : null;
   const seen = readReturn(ctx, {repo, h, times}), left = seen.left ? {left: seen.left} : {};
   // A resumed hand's session is older than the hand: its minutes count from the hand's own start.
@@ -138,7 +162,8 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   const {why: _w, ...base} = h, after = {...left, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ...(times ? {minutes: Math.max(0, Math.round((times.updated - began) / 6000) / 10)} : {}), came: came ?? 'later', ended: new Date().toISOString()};
   let why = resultProblem(h, text);
   if (!why && h.standalone) { const p = validateEntry(ctx.kitRoot, parseLedger(text).entries[0]); if (p.length) why = `the returned report is invalid: ${p.join('; ')}`; }
-  if (why) return failHand(ctx, {file, h, why, s, extra: left});
+  // A plan review that was read and refused is done with; one that never came may still arrive late.
+  if (why) return failHand(ctx, {file, h, why, s, extra: {...left, ...(raw && h.unit === 'plan-review' ? {taken: true} : {})}});
   if (h.standalone) {
     const questionRaw = readText(join(folder, 'question.md'));
     if (!questionRaw) return failHand(ctx, {file, h, why: 'question.md is missing from the hand folder', s});
@@ -149,7 +174,7 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   }
   const {t, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then ${l && operationsOf(l).wakeup === true ? `run govkit next ${h.plan}` : `run govkit hand wait ${id}`}.`, NOTHING_WRITTEN);
-  if (REVIEWS.includes(h.unit) && git(repo, ['rev-parse', `${h.head}^{tree}`]).trim() !== git(repo, ['rev-parse', 'HEAD^{tree}']).trim()) return failHand(ctx, {file, h, why: "the plan's branch moved since the review was handed; hand it again", s});
+  if (h.unit === 'delivery-review' && git(repo, ['rev-parse', `${h.head}^{tree}`]).trim() !== git(repo, ['rev-parse', 'HEAD^{tree}']).trim()) return failHand(ctx, {file, h, why: "the plan's branch moved since the review was handed; hand it again", s});
   let entries = parseLedger(text).entries;
   if (isLoopHand(h)) {
     const passed = entries.every(saysDone);
@@ -207,7 +232,7 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null} = {}) {
   if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
   if (h.filed === true) { const closed = closeWorker({launcher: ctx.launcher, file}); return {output: [`${id}: already filed`, ...(closed.line ? [closed.line] : [])].join('\n') + '\n', filed: true, closed: closed.closed}; }
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
-  const text = normalResult(readText(join(folder, 'result.md')));
+  const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
   if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
   const {t, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}.`, NOTHING_WRITTEN);

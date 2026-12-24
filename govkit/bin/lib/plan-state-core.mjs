@@ -1,22 +1,74 @@
 // Pure zero-I/O helpers for plan state, review freshness, and draft readiness.
 import {CHANGE_PREFIX, changeFile} from './paths.mjs';
 import {parsePlan, follows} from './plan.mjs';
-import {hv} from './target-core.mjs';
+import {hv, isIntentYes} from './target-core.mjs';
 import {refuse} from './refusal.mjs';
 import {hashSections} from './section-hash.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
-import {parseLedger} from './records-core.mjs';
+import {parseLedger, serializeLedger} from './records-core.mjs';
+import {findingsOf, roundsSince} from './finding-core.mjs';
 
 export const LEDGER_DRAFT = /^(research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
 export const planYesLine = t => `put the reviewed plan to the owner (govkit advance ${t.name} --check prints the ask), then record their yes: govkit advance ${t.name} --owner "<their words>"`;
 
-// A fresh plan reviewer is due for the first independent plan review, or when the plan changed after its last passed review.
-export function freshPlanDecision({action = 'plan-review', es = null, sourced = false, stale = false} = {}) {
-  es = es ?? [];
-  const prior = es.findLastIndex(e => hv(e, 'kind') === action), independent = es.some(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer') ?? ''));
-  const first = (es.length > 0 || sourced) && !independent, changed = Boolean(stale && independent);
-  const fresh = first || changed, why = first ? 'first' : changed ? 'changed' : null;
-  return {fresh, why, reason: first ? 'this is the first independent plan review due' : changed ? 'the plan changed after its last review passed' : '', replaced: false, first, prior};
+const isRealOwner = e => { const a = hv(e, 'authority'); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
+const intentHashIn = e => /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body ?? '')?.[1] ?? null;
+// When a plan review is due, from the ledger and the Intent at the commit it read: 'first' | 'intent' | 'check' | 'second' | 'owner' | null.
+export function planReviewDue({ledger = [], text = '', thenText = null, ratings = null} = {}) {
+  const raw = typeof ledger === 'string' ? ledger : serializeLedger({title: '', entries: ledger});
+  const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
+  const idx = es.findLastIndex(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
+  if (idx < 0) return 'first';
+  const last = es[idx], after = es.slice(idx + 1);
+  if (after.some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e) && (!text || !isChangeFormat(text) || verifyApprovalHashes(e, text).ok))) return null;
+  if (hv(last, 'route') === 'findings') {
+    let prev = null;
+    for (const e of es.slice(0, idx)) if (hv(e, 'kind') === 'approval' && isRealOwner(e)) prev = intentHashIn(e) ?? prev;
+    const answered = after.some(e => {
+      if (!isRealOwner(e)) return false;
+      if (hv(e, 'kind') === 'owner-answer') return new RegExp(`^- entry ${last.number}\\b`, 'm').test(e.body ?? '');
+      if (hv(e, 'kind') !== 'approval') return false;
+      if (!isIntentYes(e)) return true;
+      const h = intentHashIn(e); if (h !== null && h === prev) return false; prev = h ?? prev; return true;
+    });
+    if (!answered) {
+      if (roundsSince(parseLedger, raw, 'plan-review').count >= 2) return 'owner';
+      const r = ratings ?? (text ? parsePlan(text).ratings : null);
+      return !thenText || (r?.risk?.rating === 'high' && (r.openness?.rating === 'high' || r.reach?.rating === 'high')) ? 'second' : 'check';
+    }
+  }
+  return !thenText || !isChangeFormat(thenText) || (text && isChangeFormat(text) && hashSections(thenText).intent !== hashSections(text).intent) ? 'intent' : null;
+}
+// Each `##` section of a change by its part and name: Intent and Plan share some names.
+function sectionMap(text) {
+  const out = new Map(); let part = '', name = null, buf = [], fence = null;
+  const flush = () => { if (name) out.set(name, buf.join('\n').trim()); };
+  for (const l of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
+    if (fence) { if (/^ {0,3}(`+|~+)[ \t]*$/.test(l) && l.trim()[0] === fence[0] && l.trim().length >= fence.length) fence = null; }
+    else {
+      const op = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(l);
+      if (op && (op[1][0] !== '`' || !op[2].includes('`'))) fence = op[1];
+      else { const h = /^ {0,3}##[ \t]+(.+?)[ \t]*$/.exec(l); if (h) { flush(); name = `${part}\n${h[1]}`; buf = []; continue; }
+        const top = /^#[ \t]+(.+?)[ \t]*$/.exec(l); if (top) { flush(); part = top[1]; name = null; continue; } }
+    }
+    if (name) buf.push(l);
+  }
+  flush(); return out;
+}
+// The "Since the plan review" lines for the Plan ask, from the ledger, the plan at the last full review, and the plan now.
+export function sincePlanReview({ledger = [], reviewedText = null, text = ''} = {}) {
+  const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
+  const prs = es.slice(es.findLastIndex(e => hv(e, 'kind') === 'approval' && !isIntentYes(e)) + 1).filter(e => hv(e, 'kind') === 'plan-review');
+  const found = prs.length ? findingsOf(parseLedger, serializeLedger({title: '', entries: prs})) : [];
+  const settled = found.filter(f => f.status === 'accepted' || f.status === 'dropped'), tests = found.filter(f => f.status === 'note' && /^test:\s*/i.test(f.text));
+  const a = reviewedText && text ? sectionMap(reviewedText) : null, b = a ? sectionMap(text) : null;
+  const keys = a ? [...new Set([...a.keys(), ...b.keys()])] : [], nameOf = k => k.split('\n')[1];
+  const changed = keys.filter(k => (a.get(k) ?? '') !== (b.get(k) ?? '')).map(k => keys.some(o => o !== k && nameOf(o) === nameOf(k)) ? `${nameOf(k)} (${k.split('\n')[0]})` : nameOf(k));
+  if (!settled.length && !tests.length && !changed.length) return [];
+  return ['### Since the plan review',
+    ...(settled.length ? ['Blocking findings made smaller or turned down:', ...settled.map(f => `- ${f.entry}.${f.n} [${f.status}] ${f.text}`)] : []),
+    ...(tests.length ? ['Cases the reviewer asked to test:', ...tests.map(f => `- ${f.entry}.${f.n} ${f.text}`), 'Tell the owner which planned test covers it, or why none does.'] : []),
+    ...(changed.length ? [`Changed since the last full review: ${changed.join(', ')}`] : [])];
 }
 
 export function samePlanSections(a, b) {

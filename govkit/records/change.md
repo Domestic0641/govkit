@@ -26,6 +26,13 @@ Priority: <one of the owner's priorities> (optional)
 Value: <high, middle or low>: <what it delivers or the barrier it removes, and for which objective> (optional)
 Effort: <low, middle or high> (optional)
 
+## Design
+> When Openness is middle or high, or the owner asks; otherwise leave it out. About half a page.
+> The owner's yes to the Intent makes it the agreed design.
+- How it works: <in plain words>
+- Options: <the recommended one first, and what speaks against each>
+- What could go wrong: <the main risks>
+
 ## What changes
 > Plain-word bullets of what becomes true in the owner's terms.
 - <what changes>

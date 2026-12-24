@@ -21,7 +21,7 @@ import {hv} from '../../govkit/bin/lib/target-core.mjs';
 import {dispatchResearch} from '../../govkit/bin/lib/research.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
 import {inRepo, ctx, seed, approveIntent, PLAN, INTENT, intentLedger, deltas, git, refused, intentDir, fill} from './fixtures.mjs';
-import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, draftsIn} from './flow.mjs';
+import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, draftsIn, writePlanReviewHand} from './flow.mjs';
 import {inRepo as handRepo, ctx as handCtx, begin, handJson, fakeResearch, writeResult, cleanup} from './hand-shared.mjs';
 
 after(cleanup);
@@ -245,7 +245,7 @@ test('a review result is found until taken, and filing it closes the reviewer se
   try {
     const base = git(wt, 'rev-parse', '--short', 'HEAD').trim();
     mkdirSync(hdir, {recursive: true});
-    writeFileSync(join(hdir, 'result.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${base}\nsummary: found issue\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nFindings.\n\n## Findings\n- [open] issue\n`);
+    writeFileSync(join(hdir, 'result.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${base}\nsummary: found issue\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nFindings.\n\n## Findings\n- [open] design: plan skips guard · instead: add guard\n`);
     writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170000', unit: 'plan-review', taken: true}));
     assert.match(advance(ctx(wt), 'p3', {check: true}).output, /will be handed to a fresh reviewer/);
     writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170000', unit: 'plan-review', taken: false, ref: 'a1', model: 'host/handed-model', wakeups: {ids: ['w1']}}));
@@ -303,7 +303,9 @@ test('V3 & V6: --intent-only binds Intent alone, joint yes binds both, no Plan r
   const ddir = join(wt, draftsDir('v3')); mkdirSync(ddir, {recursive: true});
   const passReview = () => {
     const b = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-    writeFileSync(join(ddir, 'plan-ledger.plan-review.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: v3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${b}\nsummary: ok\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nPassed.\n\n## Findings\nnone\n`);
+    const raw = `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: v3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${b}\nsummary: ok\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nPassed.\n\n## Findings\nnone\n`;
+    writeFileSync(join(ddir, 'plan-ledger.plan-review.md'), raw);
+    writePlanReviewHand(wt, 'v3', raw, {base: b});
     advance(ctx(wt), 'v3');
   };
   passReview();
@@ -323,7 +325,7 @@ test('V3 & V6: --intent-only binds Intent alone, joint yes binds both, no Plan r
   assert.doesNotMatch(planAp.body, /\n### /);
 }));
 
-test('V4: a plan changed after a passed review is reviewed again; an unfiled review of older text is marked stale', () => inRepo(repo => {
+test('V4: an unfiled plan review is filed even after an edit below the Intent', () => inRepo(repo => {
   seed(repo);
   const c = ctx(repo), dir = intentDir(repo, 'v4');
   start(c, {action: 'planning', name: 'v4'});
@@ -336,14 +338,13 @@ test('V4: a plan changed after a passed review is reviewed again; an unfiled rev
   const hdir = join(wt, '.govkit', 'hand', 'plan-review-20261220170001');
   mkdirSync(hdir, {recursive: true});
   writeFileSync(join(hdir, 'result.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: v4\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${oldBase}\nsummary: ok\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nPassed.\n\n## Findings\nnone\n`);
-  writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170001', unit: 'plan-review', head: oldBase, taken: false}));
+  writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170001', unit: 'plan-review', action: 'plan-review', plan: 'v4', head: oldBase, taken: false}));
   writeFileSync(chPath, readFileSync(chPath, 'utf8').replace('A sample.', 'A changed sample.'));
   const chk = advance(ctx(wt), 'v4', {check: true});
-  assert.match(chk.output, /is stale/);
-  assert.match(chk.output, /will be handed to a fresh reviewer/);
+  assert.match(chk.output, /Ready to record plan-review \(passed\)/);
 }));
 
-test("the planner's own re-check of an uncommitted correction covers the corrected plan", () => inRepo(repo => {
+test("the planner's own re-check without an independent hand is refused", () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), plan = join(wt, 'plans', 'p1', 'change.md');
   writeFileSync(plan, readFileSync(plan, 'utf8').replace('Where: here', 'Where: a worker')); git(wt, 'commit', '-qam', 'a worker');
@@ -352,9 +353,7 @@ test("the planner's own re-check of an uncommitted correction covers the correct
   const draft = join(draftsIn(wt, 'p1'), 'plan-ledger.plan-review.md');
   fill(draft, {extra: {summary: 'corrected', reviewer: 'same context · planner', level: 'review'}});
   writeFileSync(plan, readFileSync(plan, 'utf8').replace('- 1.1 ', '- 1.1 corrected: '));
-  assert.match(advance(ctx(wt), 'p1').output, /Recorded plan-review \(passed\)/);
-  assert.equal(git(wt, 'status', '--porcelain'), '');
-  assert.doesNotMatch(advance(ctx(wt), 'p1', {check: true}).output, /handed to a fresh reviewer/);
+  assert.throws(() => advance(ctx(wt), 'p1'), /independent reviewer: remove the draft/);
 }));
 
 // Everything a write could touch: every ref, the status with ignored files, and each file under .govkit/ with its content.
@@ -653,3 +652,17 @@ test('V12: the change that turns records.remote on archives onto the private rem
     });
   }
 });
+
+test('a delivery review that came back but was not taken in is filed by advance', () => inRepo(repo => {
+  const wt = executed(repo), dir = join(wt, '.govkit', 'hand', 'delivery-review-20261224000001'), draft = join(draftsIn(wt, 'p1'), 'plan-ledger.delivery-review.md');
+  initiateCheck(wt, targetOf('p1'), {stored: true});
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  const kept = readFileSync(draft, 'utf8');
+  fill(draft, {extra: {summary: 'came back'}});
+  const result = readFileSync(draft, 'utf8');
+  writeFileSync(draft, kept);
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, 'result.md'), result);
+  writeFileSync(join(dir, 'hand.json'), JSON.stringify({id: 'delivery-review-20261224000001', unit: 'delivery-review', action: 'delivery-review', plan: 'p1', target: 'plan p1', head: git(wt, 'rev-parse', 'HEAD').trim(), model: 'm', state: 'running', taken: false}));
+  assert.equal(advance(ctx(wt), 'p1').transition, 'delivery-review: passed');
+}));
