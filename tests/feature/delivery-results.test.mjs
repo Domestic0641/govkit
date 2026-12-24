@@ -365,6 +365,28 @@ test('the check reports the change from its own diff and its size over budget, a
   }
 }));
 
+test('the check reads moved test files from Git: a move with a dropped test is named once, a whole move is not, and a permanent skip is carried to acceptance', () => inRepo(repo => {
+  const wt = delivered(repo);
+  const one = n => `test('${n}', () => {\n  assert.equal('${n}', '${n}');\n});\n`;
+  const put = (path, text) => { mkdirSync(dirname(join(wt, path)), {recursive: true}); writeFileSync(join(wt, path), text); };
+  put('tests/whole.test.mjs', one('a') + one('b'));
+  put('tests/part.test.mjs', one('c') + one('d') + one('e'));
+  put('tests/stays.test.mjs', one('f'));
+  commit(wt, 'tests before the move');
+  git(repo, 'merge', '-q', '--ff-only', git(wt, 'rev-parse', 'HEAD').trim());
+  mkdirSync(join(wt, 'tests/unit'));
+  git(wt, 'mv', 'tests/whole.test.mjs', 'tests/unit/whole.test.mjs');
+  git(wt, 'mv', 'tests/part.test.mjs', 'tests/unit/part.test.mjs');
+  put('tests/unit/part.test.mjs', one('c') + one('d'));
+  put('tests/stays.test.mjs', `${one('f')}// permanent: no release on Windows\ntest.skip('g', () => {});\n`);
+  put('plans/p1/change.md', `${readFileSync(join(wt, 'plans/p1/change.md'), 'utf8')}\n- \`tests/part.test.mjs\`: e is gone with what it protected\n`);
+  commit(wt, 'move the tests');
+  const dc = check(wt, {tasks: []});
+  assert.match(dc.mech, /^- Tests removed or loosened: tests\/part\.test\.mjs \(file removed\): tests lost 1, changed 0, assertions lost outside tests 0$/m);
+  assert.match(dc.mech, /^- Tests moved whole: 4 tests in 2 files, now in tests\/unit$/m);
+  assert.match(recordedLines([], dc.text), /^- Permanent skips added: tests\/stays\.test\.mjs:5: no release on Windows$/m);
+}));
+
 test('feature sets run after a passing check, add their stop time to the run, and a failing one fails it', () => inRepo(repo => {
   const wt = delivered(repo);
   writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["everyday"]\n  timeout: 10\n  feature:\n    command: ["feature"]\n    timeout: 100\n    sets:\n      tests/feature/a:\n        - search.txt\n'); commit(repo, 'a feature set');

@@ -1,10 +1,8 @@
-// What a change's own diff says, for the reviewer and the owner. Pure: diff and manifest texts in, lines out. The lines inform and fail nothing.
+// What a change's own diff says, for the reviewer and the owner. Pure: diff, manifest and test texts in, lines out. The lines inform and fail nothing.
+import {compareMoves, CASE, ASSERT, SKIP, SILENCE, bare} from './test-moves-core.mjs';
+
 export const CODE = /\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|swift|scala|cs|c|h|cc|cpp|hpp|sh|sql|vue|svelte|css|scss|html)$/;
 export const TEST = /(?:^|\/)(?:tests?|__tests__|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)(?:test_[^/]*|conftest)\.py$|_test\.(?:py|go)$/;
-const CASE = /^\s*(?:(?:test|it)(?:\.\w+)?\s*\(|(?:async\s+)?def\s+test_|func\s+Test)/;
-const ASSERT = /^\s*assert\s|\b(?:assert(?:\.\w+)*|self\.assert\w+|expect|pytest\.(?:raises|warns))\s*\(/;
-const SKIP = /\b(?:test|it|describe|suite|t)\.(?:skip|todo|only|fixme)\b|[{,]\s*(?:skip|todo|only)\s*:|\bpytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|@(?:unittest\.)?(?:skip|expectedFailure)|\bx(?:it|describe|test)\s*\(|\bt\.Skip\w*\(/;
-const SILENCE = /(?:#|\/\/|\/\*)\s*(?:noqa\b|(?:type|pyright|mypy):\s*ignore|ruff:\s*noqa|pylint:\s*disable|eslint-disable|@ts-(?:ignore|expect-error|nocheck)|biome-ignore|(?:istanbul|c8|v8)\s+ignore|nolint|nosec\b|NOSONAR|jscpd:ignore)/;
 // Known tool settings, any file whose name holds baseline, suppressions, allowlist or known-violations, and govkit.yaml.
 const RULES = /(?:^|\/)(?:eslint\.config\.\w+|\.eslintrc(?:\.\w+)?|[jt]sconfig[\w.-]*\.json|\.?ruff\.toml|pyproject\.toml|setup\.cfg|tox\.ini|pytest\.ini|\.?mypy\.ini|\.?pylintrc|pyrightconfig\.json|\.flake8|\.importlinter|biome\.jsonc?|\.jscpd\.json|\.golangci\.ya?ml|\.dependency-cruiser\.\w+|(?:jest|vitest)\.config\.\w+|\.mocharc(?:\.\w+)?|\.(?:c8|nyc)rc(?:\.json)?|knip\.jsonc?|\.pre-commit-config\.yaml)$|(?:baseline|suppressions|allowlist|known-violations)[^/]*$|^govkit\.yaml$/i;
 const MANIFEST = /(?:^|\/)(?:package\.json|pyproject\.toml|requirements[^/]*\.txt)$/;
@@ -25,6 +23,27 @@ function filesOf(diff) {
 }
 export const manifestPaths = diff => filesOf(diff).map(f => f.path).filter(p => MANIFEST.test(p));
 
+const isTest = path => CODE.test(path) && TEST.test(path);
+// The test files of a diff: those gone, those new and those that stay.
+export function testPaths(diff) {
+  const files = filesOf(diff).filter(f => isTest(f.path)), of = state => files.filter(f => f.state === state).map(f => f.path);
+  return {gone: of('removed'), fresh: of('new'), stays: of('')};
+}
+
+// A comment sign that no string holds, then the mark.
+const PERMANENT = /^(?:\s*\*|(?:[^"'`#/]|\/(?![/*])|(["'`])(?:\\.|(?!\1)[^\\])*\1)*(?:\/\/|#|\/\*)).*?\bpermanent:(.*)$/i;
+const COMMENT_ONLY = /^\s*(?:(?:#|\/\/).*|(?:\/\*|\*(?!\/))(?:(?!\*\/).)*(?:\*\/\s*)?)$/;
+const ONLY = /\.only\b|(?:^|[{,])\s*only\s*:/;
+const PLACEHOLDER = /^(?:<[^>]*>|(?:todo|tbd|fixme|xxx+|reason|why|none|n\/a|placeholder)(?!\p{L}))\W*$/iu;
+// The reason of the permanent mark of the skip on `line` of `text`, or null: a comment on that line, or a line above that holds only a comment.
+export function permanentMark(text, line) {
+  const lines = String(text ?? '').split('\n').map(l => l.replace(/\r$/, '')), here = lines[line - 1] ?? '', above = lines[line - 2] ?? '';
+  if (ONLY.test(bare(here))) return null;
+  const m = PERMANENT.exec(here) ?? (COMMENT_ONLY.test(above) ? PERMANENT.exec(above) : null);
+  const reason = m?.[2].replace(/\*\/.*$/, '').trim() ?? '';
+  return /\p{L}{2}/u.test(reason) && !PLACEHOLDER.test(reason) ? reason : null;
+}
+
 // The dependency names a manifest declares; null when it cannot be read.
 function namesIn(path, text) {
   const spec = s => /^\s*([A-Za-z0-9@][\w.-]*)/.exec(s)?.[1].toLowerCase().replace(/[_.]/g, '-');
@@ -40,15 +59,21 @@ function namesIn(path, text) {
   });
 }
 
-const bare = l => l.replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, '$1$1');   // so text inside a string is not read as code
 const count = (lines, re) => lines.filter(l => re.test(bare(l))).length;
 const said = list => list.join('; ') || 'none';
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function movedLine(moved) {
+  const to = [...new Set(moved.map(m => m.to))], folders = [...new Set(to.map(p => p.slice(0, Math.max(0, p.lastIndexOf('/'))) || '.'))].sort();
+  return `- Tests moved whole: ${many(moved.length, 'test')} in ${many(to.length, 'file')}, now in ${folders.join(', ')}`;
+}
 
 // `before` and `after`: the texts of `manifestPaths(diff)`; `command`: the project's check; `plan`: its Code size bullet.
-export function changeFacts({diff = '', before = {}, after = {}, command = [], plan = ''} = {}) {
+// `tests`: the texts of `testPaths(diff)` as {gone, fresh, stays} by path, and Git's `pairs`. A gone or new file with no text here is judged by its lines, as one that stays.
+export function changeFacts({diff = '', before = {}, after = {}, tests: texts = {}, command = [], plan = ''} = {}) {
+  const {gone = {}, fresh = {}, stays = {}, pairs = []} = texts, moves = compareMoves({gone, fresh, pairs});
   const files = filesOf(diff), named = new Set((command ?? []).join(' ').split(/[\s'";&|=]+/).map(w => w.replace(/^\.\//, '')));
   const size = {code: [0, 0], tests: [0, 0], other: [0, 0]}, deps = [], tests = [], rules = [];
-  const newDeps = [], loosened = [], ruleFiles = [], skips = [];
+  const newDeps = [], loosened = [], ruleFiles = [], skips = [], losses = [];
   for (const {path, state, add, del, addAt} of files) {
     const code = CODE.test(path), test = code && TEST.test(path), group = size[test ? 'tests' : code ? 'code' : 'other'];
     group[0] += add.length; group[1] += del.length;
@@ -57,19 +82,36 @@ export function changeFacts({diff = '', before = {}, after = {}, command = [], p
       if (!was || !now) { deps.push(`${path} changed`); newDeps.push({path, names: [], changed: true}); }
       else { const fresh = [...new Set(now.filter(n => !was.includes(n)))]; if (fresh.length) { deps.push(`${fresh.join(', ')} (${path})`); newDeps.push({path, names: fresh}); } }
     } else if (OTHER_MANIFEST.test(path)) { deps.push(`${path} changed`); newDeps.push({path, names: [], changed: true}); }
+    const compared = test && state && Object.hasOwn(state === 'new' ? fresh : gone, path), found = compared ? moves.files[path] : undefined;
+    let quiet = code ? count(add, SILENCE) : 0;
     if (test) {
-      const cases = [count(del, CASE), count(add, CASE)], asserts = [count(del, ASSERT), count(add, ASSERT)], skipN = count(add, SKIP);
-      if (cases[0] > cases[1] || asserts[0] > asserts[1] || skipN) { tests.push(`${path}${state === 'removed' ? ' (file removed)' : ''}: tests -${cases[0]} +${cases[1]}, assertions -${asserts[0]} +${asserts[1]}, skips added ${skipN}`); loosened.push(path); }
-      for (const [n, t] of addAt) if (SKIP.test(bare(t))) skips.push({path, line: n, text: t});
+      const added = compared ? (state === 'new' ? found?.skips ?? [] : []) : addAt.filter(([, t]) => SKIP.test(bare(t))).map(([line, t]) => ({line, text: t}));
+      const text = state === 'new' ? fresh[path] : stays[path];
+      const marked = added.map(k => ({path, line: k.line, text: k.text, permanent: permanentMark(text, k.line)}));
+      skips.push(...marked);
+      const unexplained = marked.some(k => k.permanent === null), gonefile = state === 'removed' ? ' (file removed)' : '';
+      if (compared) {
+        quiet = found?.silences?.length ?? 0;
+        if (state === 'removed' && found) {
+          const {lost, changed, checks} = found;
+          losses.push({path, lost, changed, checks});
+          tests.push(`${path}${gonefile}: tests lost ${lost.length}, changed ${changed.length}, assertions lost outside tests ${checks.length}`); loosened.push(path);
+        } else if (unexplained) { tests.push(`${path}: skips added ${marked.length}`); loosened.push(path); }
+      } else {
+        const cases = [count(del, CASE), count(add, CASE)], asserts = [count(del, ASSERT), count(add, ASSERT)];
+        if (cases[0] > cases[1] || asserts[0] > asserts[1] || unexplained) { tests.push(`${path}${gonefile}: tests -${cases[0]} +${cases[1]}, assertions -${asserts[0]} +${asserts[1]}, skips added ${marked.length}`); loosened.push(path); }
+      }
     }
-    const quiet = code ? count(add, SILENCE) : 0;
     if (quiet) { rules.push(`${path}: silencing comments added ${quiet}`); ruleFiles.push(path); }
     if (RULES.test(path) || named.has(path)) { rules.push(`${path} +${add.length} -${del.length}`); ruleFiles.push(path); }
   }
   const part = k => `${k} +${size[k][0]} -${size[k][1]}`, of = state => files.filter(f => f.state === state).length;
   const lines = [`- Size: ${files.length} file${files.length === 1 ? '' : 's'} changed · ${Object.keys(size).map(part).join(' · ')} · ${of('new')} new, ${of('removed')} removed · plan: ${plan || 'the plan gives none'}`,
     `- New dependencies: ${said(deps)}`, `- Tests removed or loosened: ${said(tests)}`, `- Rules loosened or changed: ${said(rules)}`];
-  return {lines, changed: files.map(f => f.path), newDeps, loosened: [...new Set(loosened)], ruleFiles: [...new Set(ruleFiles)], skips};
+  const permanent = skips.filter(k => k.permanent !== null);
+  if (moves.moved.length) lines.push(movedLine(moves.moved));
+  if (permanent.length) lines.push(`- Permanent skips added: ${said(permanent.map(k => `${k.path}:${k.line}: ${k.permanent}`))}`);
+  return {lines, changed: files.map(f => f.path), newDeps, loosened: [...new Set(loosened)], ruleFiles: [...new Set(ruleFiles)], skips, losses, moved: moves.moved};
 }
 // The `review: ` lines the project's check printed: up to 30, then how many more.
 export function reviewLines(outputs) {

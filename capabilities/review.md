@@ -23,9 +23,9 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 
 #### Scenario: Temporary tests are removed
 - WHEN a plan adds temporary tests to hold behaviour still while code moves
-- THEN each is marked with the change or date that ends it, as is any skipped test, and delivery stops when one is past that point
+- THEN each is marked with the change or date that ends it, and delivery stops when one is past that point
 
-(plan `testing-and-structure-controls`)
+(plan `gate-moves-and-skips`)
 
 ### Requirement: Plan review runs only when design risk warrants it (R2)
 Separate plan review runs only for high-risk, high-openness, or protected-surface changes, and reviews design and risks rather than file-level guesses.
@@ -115,7 +115,15 @@ A passing check means the behaviour is right, not that the test was changed to a
 - WHEN a change removes, skips or loosens a test
 - THEN delivery stops until the reason is recorded, and the reviewer is shown it and confirms that what it protected is gone or still protected
 
-(plan `testing-and-structure-controls`)
+#### Scenario: A moved test is compared, not taken on trust
+- WHEN a change moves tests from a file that is then gone to new files
+- THEN what is unchanged needs no reason and brings its old skips and silencing comments with it, while each test or assertion that is lost or changed on the way is named as loosened, even when others were added
+
+#### Scenario: A skip says when it ends or why it never does
+- WHEN a change adds a skipped test
+- THEN delivery stops unless the skip is marked with the change or date that ends it, or as permanent with its reason, and stops when a skip is past its end; the reviewer is shown every added permanent skip with its reason
+
+(plan `gate-moves-and-skips`)
 
 ### Requirement: The everyday test run stays fast (R8)
 The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release.

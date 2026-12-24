@@ -153,6 +153,55 @@ test('V17: delivery refuses loosened tests, silencing, rules, unnamed deps, expi
   assert.deepEqual(ok, []);
 });
 
+test('a new skip passes as permanent only with its own reason, and is listed with it', () => {
+  const facts = (path, lines, at) => {
+    const diff = [`diff --git a/${path} b/${path}`, `--- a/${path}`, `+++ b/${path}`, `@@ -0,0 +${at} @@`, `+${lines[at - 1]}`].join('\n');
+    return changeFacts({diff, tests: {stays: {[path]: `${lines.join('\n')}\n`}}});
+  };
+  const passes = [
+    ["test.skip('a', () => {}); // permanent: no release on Windows"],
+    ['// permanent: no release on Windows', "test.skip('a', () => {});"],
+    ['/* permanent: no release on Windows */', "test.skip('a', () => {});"],
+    ['# permanent: no release on Windows', '@pytest.mark.skipif(', '    sys.platform == "win32", reason="x")'],
+  ];
+  for (const lines of passes) {
+    const at = lines.findIndex(l => /skip/.test(l) && !/permanent/.test(l)) + 1 || 1, f = facts('tests/a.test.mjs', lines, at);
+    assert.deepEqual(deliveryReasons({facts: f}), [], lines.join(' / '));
+    assert.deepEqual(f.loosened, []);
+    assert.equal(f.lines.at(-1), `- Permanent skips added: tests/a.test.mjs:${at}: no release on Windows`);
+  }
+  const refused = [
+    [["test.skip('a', () => {});"], 1],
+    [["test.skip('a', () => {}); // permanent:"], 1],
+    [["test.skip('a', () => {}); // permanent: <reason>"], 1],
+    [["test.skip('a', () => {}); // permanent: TODO"], 1],
+    [["test.skip('a', () => {}); // permanent: no Windows", "test.skip('b', () => {});"], 2],
+    [["/* permanent: no Windows */ test.skip('a', () => {});", "test.skip('b', () => {});"], 2],
+    [["test.only('a', () => {}); // permanent: the only one that matters"], 1],
+    [["test('a', {only: true}, () => {}); // permanent: the only one that matters"], 1],
+    [["const s = '// permanent: in a string'; test.skip('a', () => {});"], 1],
+    [["test('a', {skip: process.platform === 'win32'}, () => {});"], 1],
+  ];
+  for (const [lines, at] of refused) {
+    const f = facts('tests/a.test.mjs', lines, at), said = deliveryReasons({facts: f});
+    assert.ok(said.some(m => /Unmarked skip.*until:.*permanent: <reason>/.test(m)), lines.join(' / '));
+    assert.deepEqual(f.loosened, ['tests/a.test.mjs']);
+  }
+  const lost = changeFacts({diff: ['diff --git a/tests/a.test.mjs b/tests/a.test.mjs', '@@ -1 +1 @@', "-test('gone', () => {});", "-test('also gone', () => {});", "+test.skip('a', () => {}); // permanent: no Windows"].join('\n'), tests: {stays: {'tests/a.test.mjs': "test.skip('a', () => {}); // permanent: no Windows\n"}}});
+  assert.deepEqual(lost.loosened, ['tests/a.test.mjs']);
+  assert.match(lost.lines.at(-1), /^- Permanent skips added: /);
+});
+
+test('a new file with a permanent and an unmarked skip stays named: one is listed, the other refused', () => {
+  const path = 'tests/new.test.mjs', lines = ["test.skip('a', () => {}); // permanent: no release on Windows", "test.skip('b', () => {});"];
+  const facts = changeFacts({diff: diffOf(path, {mode: 'new', add: lines}), tests: {fresh: {[path]: `${lines.join('\n')}\n`}}});
+  assert.deepEqual(facts.loosened, [path]);
+  assert.ok(facts.lines.includes(`- Permanent skips added: ${path}:1: no release on Windows`));
+  const refused = deliveryReasons({facts}).filter(m => m.startsWith('Unmarked skip'));
+  assert.equal(refused.length, 1);
+  assert.match(refused[0], /tests\/new\.test\.mjs:2/);
+});
+
 test('an until: mark counts in a comment, not in sample text inside a string', () => {
   const at = line => deliveryReasons({testFiles: {'tests/a.test.mjs': `${line}\n`}, today: '2026-12-22', changeName: 'my-change'}).length;
   for (const line of ['// until: 2026-12-01', "test.skip('it', () => {}); // don't keep, until: 2026-12-01", '# until: my-change', ' * until: my-change', "const url = 'http://x'; // until: 2026-12-01"]) assert.equal(at(line), 1, line);

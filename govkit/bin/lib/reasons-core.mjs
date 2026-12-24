@@ -114,11 +114,11 @@ export function deliveryReasons({plan = null, planText = '', facts = null, testF
       else if (changeName && mark === changeName) out.push(`Temporary mark due: \`${path}:${i + 1}\` has \`until: ${changeName}\` (this change); remove the temporary test or skip`);
     });
   }
-  // 4. Added skips must have until: on their line or the line above.
+  // 4. Added skips must have until: on their line or the line above, or a permanent mark as change-report-core.mjs read it.
   for (const s of f.skips ?? []) {
     const lines = String(testFiles?.[s.path] ?? '').split('\n');
     const here = lines[s.line - 1] ?? s.text ?? '', above = s.line >= 2 ? (lines[s.line - 2] ?? '') : '';
-    if (!UNTIL_RE.test(here) && !UNTIL_RE.test(above)) out.push(`Unmarked skip: \`${s.path}:${s.line}\` adds a skip with no \`until: <change name or YYYY-MM-DD>\` on its line or the line above`);
+    if (!s.permanent && !UNTIL_RE.test(here) && !UNTIL_RE.test(above)) out.push(`Unmarked skip: \`${s.path}:${s.line}\` adds a skip with neither mark on its line or the line above: \`until: <change name or YYYY-MM-DD>\` for a skip to be removed then, or \`permanent: <reason>\` for one that is right for good, such as a platform it can never run on (in a comment on its line, or alone on the line above; never on an \`.only\`)`);
   }
   // 5. Placement at delivery (kit source repository only).
   if (kitSource && gatesConfig) {

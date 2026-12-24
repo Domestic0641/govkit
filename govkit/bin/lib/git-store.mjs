@@ -132,6 +132,24 @@ export function readAt(repo, ref, path) {
   return out === null ? null : out.toString('utf8');
 }
 
+// The files at ref:path for many paths in one `cat-file --batch` call, as {path → text}; a path that is missing or no file is left out.
+export function readMany(repo, ref, paths, {soft = false} = {}) {
+  const out = new Map(), listed = paths.filter(p => !p.includes('\n'));   // the batch takes one name a line
+  for (const p of paths.filter(p => p.includes('\n'))) { const text = readAt(repo, ref, p); if (text !== null) out.set(p, text); }
+  if (!listed.length) return out;
+  const buf = git(repo, ['cat-file', '--batch'], {input: listed.map(p => `${ref}:${p}\n`).join(''), raw: true, soft});
+  if (!buf) return out;
+  for (let i = 0, off = 0; i < listed.length && off < buf.length; i++) {
+    const nl = buf.indexOf(10, off); if (nl < 0) break;
+    const m = /^[0-9a-f]+ (blob|tree|commit|tag) (\d+)$/.exec(buf.subarray(off, nl).toString('utf8')); off = nl + 1;
+    if (!m) continue;
+    const len = Number(m[2]);
+    if (m[1] === 'blob') out.set(listed[i], buf.subarray(off, off + len).toString('utf8'));
+    off += len + 1;
+  }
+  return out;
+}
+
 // Every file under dir at ref (paths from the repository root), or [].
 export function listAt(repo, ref, dir) {
   const out = git(repo, ['ls-tree', '-r', '-z', '--name-only', ref, '--', dir], {soft: true});

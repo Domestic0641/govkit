@@ -1,5 +1,5 @@
 // Reading and committing records on the records branch. Nothing here touches a working tree.
-import {git, readsChanged, branchTip, commitOf, defaultResolution, readAt, listAt, commitFiles, ConflictError} from './git-store.mjs';
+import {readsChanged, branchTip, commitOf, defaultResolution, readAt, readMany, listAt, commitFiles, ConflictError} from './git-store.mjs';
 import {readConfig} from './config.mjs';
 import {RECORDS_BRANCH, RESEARCH_DIR, recordOf, researchFile} from './paths.mjs';
 import {appendOnly, parseLedger, serializeLedger} from './records.mjs';
@@ -20,18 +20,8 @@ const changes = (path, old, now) => recordOf(path).record !== 'follow-ups' ? app
 export function readRecord(repo, path, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? readAt(repo, tip, path) : null; }
 export function listRecords(repo, dir, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? listAt(repo, tip, dir) : []; }
 export function readRecords(repo, paths, {remote} = {}) {
-  const tip = tipOf(repo, remote), out = new Map();
-  if (!tip || !paths.length) return out;
-  const buf = git(repo, ['cat-file', '--batch'], {input: paths.map(p => `${tip}:${p}\n`).join(''), raw: true, soft: true});
-  if (!buf) return out;
-  for (let i = 0, off = 0; i < paths.length && off < buf.length; i++) {
-    const nl = buf.indexOf(10, off); if (nl < 0) break;
-    const head = buf.subarray(off, nl).toString('utf8'); off = nl + 1;
-    const m = /^\S+ blob (\d+)$/.exec(head);
-    if (!m) continue;
-    const len = Number(m[1]); out.set(paths[i], buf.subarray(off, off + len).toString('utf8')); off += len + 1;
-  }
-  return out;
+  const tip = tipOf(repo, remote);
+  return tip ? readMany(repo, tip, paths, {soft: true}) : new Map();
 }
 // The research entries as {n, path}, by number: a tree listing, no file is read.
 const researchNumber = path => Number(/^research\/(\d+)-/.exec(path)?.[1]);

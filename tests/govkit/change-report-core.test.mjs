@@ -77,3 +77,18 @@ test('acceptance repeats the report lines and the size budget line, not the line
   const mech = [...changeFacts().lines, "- Code size: govkit/bin/ has 9 lines, 1 over its budget of 8; this change's own growth +1 · why", '- Changed outside all task write scopes: none', '- Project check: `t` passed · 1 s', '    For review: duplicate'].join('\n');
   assert.deepEqual(recordedLines([], mech).split('\n').map(l => l.slice(0, l.indexOf(':'))), ['- Size', '- New dependencies', '- Tests removed or loosened', '- Rules loosened or changed', '- Code size']);
 });
+
+test('the moved-whole and permanent-skip lines appear only when there are any, and acceptance repeats them', () => {
+  const body = "test('adds', () => { assert.equal(1, 1); });\n";
+  const diff = [
+    file('tests/a.test.mjs', {del: [body.trim()], mode: 'deleted'}),
+    file('tests/unit/a.test.mjs', {add: [body.trim()], mode: 'new'}),
+    file('tests/w.test.mjs', {add: ["test.skip('w', () => {}); // permanent: no Windows release"]}),
+  ].join('\n');
+  const facts = changeFacts({diff, tests: {gone: {'tests/a.test.mjs': body}, fresh: {'tests/unit/a.test.mjs': body}, stays: {'tests/w.test.mjs': "test.skip('w', () => {}); // permanent: no Windows release\n"}}});
+  assert.deepEqual(facts.lines.slice(4), ['- Tests moved whole: 1 test in 1 file, now in tests/unit', '- Permanent skips added: tests/w.test.mjs:1: no Windows release']);
+  assert.equal(facts.lines[2], '- Tests removed or loosened: none');
+  assert.deepEqual(facts.loosened, []);
+  assert.deepEqual(recordedLines([], facts.lines.join('\n')).split('\n'), facts.lines);
+  assert.equal(changeFacts().lines.length, 4);
+});
