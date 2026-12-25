@@ -12,8 +12,7 @@ import {join, dirname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {git, isAncestor, listAt} from './git-store.mjs';
-import {COVERS_FORM, namedFiles, missingFile} from './covers-core.mjs';
+import {git, isAncestor} from './git-store.mjs';
 import {splitResearch} from './store.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {defaultBranch, publish, firstLine} from './integrate.mjs';
@@ -109,7 +108,7 @@ const writeAll = (project, files) => {
 const hasLine = (text, line) => text.split('\n').some(l => l.trim() === line);
 const withIgnore = text => hasLine(text, IGNORE) ? null : `${text}${text && !text.endsWith('\n') ? '\n' : ''}${IGNORE}\n`;
 // Said at the end of an install or an update when the settings name neither a check command nor check.none. A notice, never a refusal.
-const NO_CHECK_NOTICE = 'This project names no check: nothing is run before a merge, and no code rule is enforced here. In govkit.yaml, under "check:", name one (a "command:" list) or say why there is none (none: "<why>").';
+const NO_CHECK_NOTICE = 'This project names no check: nothing is run before a merge. In govkit.yaml, under "check:", name one (a "command:" list) or say why there is none (none: "<why>").';
 export const STARTER_NOTICE = 'New in the kit, all optional: govkit.yaml takes check.feature (feature tests) and cleanup (a cleanup offer), and govkit/examples/python/ holds starter files.';
 const hasStarters = paths => paths.some(p => p.startsWith('govkit/examples/python/'));
 const HOOKS_NOTE = 'The project\'s commit hooks were not run for this commit, because it holds only the kit\'s files.';
@@ -226,12 +225,6 @@ export function update({project, version, from}) {
   } finally { rmSync(tmp, {recursive: true, force: true}); }
 }
 
-// Why `check.covers` at `ref` will not do (it is absent, or names a file that ref lacks), or null.
-function uncovered(top, ref, covers) {
-  if (!covers) return 'it has no check.covers';
-  return namedFiles(covers).filter(f => !listAt(top, ref, f).includes(f)).map(missingFile).join('; ') || null;
-}
-
 // The release's own code. Every check and read happens before the first write.
 export function applyUpdate({project, dir, tag, commit, source, env = process.env}) {
   const top = projectTop(project), rec = readRecord(top), none = 'Nothing was changed.';
@@ -261,14 +254,9 @@ export function applyUpdate({project, dir, tag, commit, source, env = process.en
     else if (at.none) problems.push('AGENTS.md has no kit rules block. Restore it from git (the block between the kit\'s two markers).');
     else if (sha256(blockOf(agentsText)) !== rec.block) problems.push('the kit\'s rules block in AGENTS.md was edited. Restore it from git, or move your text outside the two markers, then run the update again.');
   }
-  let config, unsaid = null;   // unsaid: why the settings do not say what the check covers
-  try { config = readConfig(top, `refs/heads/${def.name}`); } catch (e) {
-    if (/malformed: check\.covers(?! goes)/.test(e.message)) unsaid = firstLine(e);
-    else problems.push(`${firstLine(e)}. Fix it, then run the update again.`);
-  }
-  if (config?.check) unsaid = uncovered(top, `refs/heads/${def.name}`, config.check.covers);
-  if (unsaid) problems.push(`govkit.yaml does not say what the check covers (${unsaid}): \`bin/govkit update\` in the project prints the lines to write and commit on the default branch.`);
-  if (problems.length) throw new Refusal(`update-refused (stop): ${problems.join(' ')} ${none}${unsaid ? `\n${COVERS_FORM}` : ''}`);
+  let config;
+  try { config = readConfig(top, `refs/heads/${def.name}`); } catch (e) { problems.push(`${firstLine(e)}. Fix it, then run the update again.`); }
+  if (problems.length) throw new Refusal(`update-refused (stop): ${problems.join(' ')} ${none}`);
 
   const out = [], written = [], dropped = [];
   let committed = false;

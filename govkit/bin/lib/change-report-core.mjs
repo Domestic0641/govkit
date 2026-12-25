@@ -69,9 +69,9 @@ function movedLine(moved) {
 
 // `before` and `after`: the texts of `manifestPaths(diff)`; `command`: the project's check; `plan`: its Code size bullet.
 // `tests`: the texts of `testPaths(diff)` as {gone, fresh, stays} by path, and Git's `pairs`. A gone or new file with no text here is judged by its lines, as one that stays.
-export function changeFacts({diff = '', before = {}, after = {}, tests: texts = {}, command = [], held = [], plan = ''} = {}) {
+export function changeFacts({diff = '', before = {}, after = {}, tests: texts = {}, command = [], plan = ''} = {}) {
   const {gone = {}, fresh = {}, stays = {}, pairs = []} = texts, moves = compareMoves({gone, fresh, pairs});
-  const files = filesOf(diff), named = new Set([...(command ?? []).join(' ').split(/[\s'";&|=]+/).map(w => w.replace(/^\.\//, '')), ...held]);
+  const files = filesOf(diff), named = new Set((command ?? []).join(' ').split(/[\s'";&|=]+/).map(w => w.replace(/^\.\//, '')));
   const size = {code: [0, 0], tests: [0, 0], other: [0, 0]}, deps = [], tests = [], rules = [];
   const newDeps = [], loosened = [], ruleFiles = [], skips = [], losses = [];
   for (const {path, state, add, del, addAt} of files) {

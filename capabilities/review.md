@@ -88,7 +88,7 @@ Every addition is shown to be needed, not duplicative, and in proportion to the 
 (plan `testing-and-structure-controls`)
 
 ### Requirement: Exact structure rules stop, judgements are shown (R6)
-Each project's exact structure rules run in its own delivery check, in any language, its settings say which kinds of rule that check covers and which it does not, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
+Each project's exact structure rules run in its own delivery check, in any language, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
 
 #### Scenario: A new break of an exact rule stops delivery
 - WHEN a change adds a forbidden dependency, import cycle, banned pattern or over-complex function that the project's rules cover
@@ -96,13 +96,13 @@ Each project's exact structure rules run in its own delivery check, in any langu
 
 #### Scenario: Judgements inform the review
 - WHEN a project's tools report duplicate code, unused code or an oversized file in a change
-- THEN the reviewer sees it and decides, and delivery stops only if the project chose to make that limit stop; the reviewer and the owner also see which kinds of rule the project's check covers, and its reason for each it does not
+- THEN the reviewer sees it and decides, and delivery stops only if the project chose to make that limit stop
 
 #### Scenario: Existing breaks only go down
 - WHEN a project switches on a rule its code already breaks
-- THEN the existing cases are listed once, unrelated work is not blocked, and any added exception, silenced warning, loosened rule or other edit of a file the project names as holding a rule stops delivery until its reason is recorded, and is shown at review and acceptance; only the owner's yes lets a project stop covering a kind of rule
+- THEN the existing cases are listed once, unrelated work is not blocked, and any added exception, silenced warning or loosened rule stops delivery until its reason is recorded, and is shown at review and acceptance
 
-(plan `projects-say-what-their-check-covers`)
+(plan `testing-and-structure-controls`)
 
 ### Requirement: Tests are not bent to pass (R7)
 A passing check means the behaviour is right, not that the test was changed to agree with the code.

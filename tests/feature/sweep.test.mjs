@@ -103,45 +103,6 @@ test('an already-current update splits research.md and says so before the Report
   assert.match(lineOf(swept, bad), /: refused: research-split-refused/); assert.match(lineOf(swept, p), /already current/);
 });
 
-test('an update waits, writing nothing, until the settings say what the check covers', () => {
-  const folder = mk('govkit-dev-'), p = project(folder, 'alpha'), next = project(folder, 'beta');
-  const check = 'publication: manual\ncheck:\n  command: ["true"]\n';
-  const kinds = ['forbidden_dependencies', 'import_cycles', 'banned_patterns', 'complex_functions', 'long_files', 'duplicate_code'];
-  const covers = first => `${check}  covers:\n    forbidden_dependencies:${first}\n${kinds.slice(1).map(k => `    ${k}: "not measured"\n`).join('')}`;
-  const settings = (at, text) => { writeFileSync(join(at, 'govkit.yaml'), text); commitAll(at, 'settings'); };
-  const run = (at, version = 'govkit-v0.2.0') => update({project: at, version, from: origin}).output;
-  const refusal = at => {
-    const before = [git(at, 'rev-parse', 'HEAD'), git(at, 'status', '--porcelain')];
-    let message = '';
-    assert.throws(() => run(at), e => { message = e.message; return true; });
-    assert.deepEqual([git(at, 'rev-parse', 'HEAD'), git(at, 'status', '--porcelain')], before, 'nothing was written or committed');
-    const [first, ...form] = message.split('\n');
-    assert.match(first, /govkit\.yaml does not say what the check covers .*`bin\/govkit update` in the project prints.*Nothing was changed\./);
-    assert.equal(form[0], 'check:'); assert.equal(form[1], '  covers:'); assert.equal(form.length, 8);
-    return first;
-  };
-  settings(p, check);
-  assert.match(refusal(p), /it has no check\.covers/);
-  const swept = sweepIn(folder);
-  assert.match(lineOf(swept, p), /: refused: update-refused .*does not say what the check covers.*Nothing was changed\./);
-  assert.match(lineOf(swept, next), /Report: govkit-v0\.1\.0 -> govkit-v0\.2\.0/, 'the next project is still updated');
-  writeFileSync(join(p, 'README.md'), 'uncommitted\n');
-  assert.match(refusal(p), /uncommitted changes \(README\.md\).*does not say what the check covers/);
-  git(p, 'checkout', '-q', '--', 'README.md');
-  settings(p, `${check}  covers:\n    long_files: "not measured"\n`);
-  assert.match(refusal(p), /check\.covers\.import_cycles is left out/);
-  settings(p, covers('\n      - tools/absent.mjs'));
-  assert.match(refusal(p), /names `tools\/absent\.mjs`, which is not a file here/);
-  settings(p, covers('\n      - README.md'));
-  assert.match(run(p), /Updated govkit-v0\.1\.0 to govkit-v0\.2\.0/);
-  settings(p, check);
-  assert.match(refusal(p), /it has no check\.covers/);   // already at the release
-  settings(p, 'check:\n  none: "documents only"\n');
-  assert.doesNotMatch(run(p), /names no check/);
-  settings(p, 'publication: manual\n');
-  assert.match(run(p), /names no check: .*no code rule is enforced here/);
-});
-
 test('V6: update under always leaves merged change branches unpushed when records.remote is set, and pushes them without it', () => {
   for (const [label, recordsLine, expectPushed] of [
     ['with records.remote: none', 'records:\n  remote: none\n', false],

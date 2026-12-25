@@ -82,9 +82,6 @@ the project's repository.
 
 - It runs in the project's main checkout, on the default branch, with nothing
   uncommitted outside `.govkit/`; otherwise it refuses and changes nothing.
-- It also refuses, changing nothing, while the default branch's settings name a
-  check and no `check.covers`, or name there a file that is not on that branch;
-  it prints the lines to write (see "What the check covers").
 - It replaces the kit's files, the launcher and the block, removes the kit
   files the release no longer holds, rewrites `govkit/install.json` and
   commits all of it on the default branch with a message naming both versions.
@@ -207,34 +204,6 @@ merges as before.
 `check.timeout` is the time budget of that run, in seconds. A run over it is
 shown with the slowest tests and does not fail on time alone; only a hang,
 past `check.ceiling`, stops it.
-
-## What the check covers
-
-A project that names a check also says, under `check.covers`, what it covers of
-six kinds: `forbidden_dependencies`, `import_cycles`, `banned_patterns`,
-`complex_functions`, `long_files` and `duplicate_code`. Each kind takes one of
-two forms, a list of the files that enforce it or one line saying why it is not
-covered:
-
-    check:
-      command: ["npm", "test"]
-      covers:
-        forbidden_dependencies:
-          - tools/boundaries.mjs
-        import_cycles:
-          - tools/boundaries.mjs
-        banned_patterns:
-          - eslint.config.js
-        complex_functions: "no tool measures it here; the reviewer judges it"
-        long_files:
-          - eslint.config.js
-        duplicate_code: "no tool looks for it here; the reviewer judges it"
-
-A kind counts as covered only when a new break of it fails the check. A kind
-that a tool only lists for the reviewer is not covered and gets a reason. Name
-files as Git lists them. Each edit of a named file needs a reason. A project can
-write and commit these lines before it updates. The kit cannot tell whether a
-claim is true.
 
 ## Feature tests
 

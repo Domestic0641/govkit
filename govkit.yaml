@@ -11,21 +11,6 @@ check:
   command: ["node", "--import", "./govkit/examples/everyday-guard.mjs", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/govkit/*.test.mjs"]
   timeout: 15
   exclusive: project
-  covers:
-    forbidden_dependencies:
-      - tests/govkit/code-boundaries.test.mjs
-      - govkit/examples/code-boundaries.mjs
-    import_cycles:
-      - tests/govkit/code-boundaries.test.mjs
-      - govkit/examples/code-boundaries.mjs
-    banned_patterns:
-      - tests/govkit/code-boundaries.test.mjs
-      - govkit/examples/code-boundaries.mjs
-    complex_functions: "no tool measures it here; the 450-line limit on a module and the reviewer stand in for it"
-    long_files:
-      - tests/govkit/code-boundaries.test.mjs
-      - govkit/examples/code-boundaries.mjs
-    duplicate_code: "no tool looks for it here; the reviewer judges it by rule 5 of the code-design standard"
   feature:
     command: ["node", "--test", "--test-reporter=spec"]
     timeout: 120

@@ -148,7 +148,7 @@ export const sizeLine = ({base = 0, head = null, max = null, summary = ''} = {})
 export function recordedLines(entries, current = '') {
   const review = entries.findLast(e => hv(e, 'kind') === 'delivery-review'), text = (review ? recordedCheck(review)?.mech : current) ?? '';
   const times = (PROJECT_LINE.exec(text)?.[0] ?? '').split('\n').filter(l => TIME_LINE.test(l)).map(l => `- ${l.trim()}`);
-  return [...(text.match(/^- (?:(?:Size|New dependencies|Tests removed or loosened|Rules loosened or changed|Tests moved whole|Permanent skips added): |Code size: govkit\/bin\/ |Check (?:covers|does not cover) ).*$/gm) ?? []), ...times].join('\n');
+  return [...(text.match(/^- (?:(?:Size|New dependencies|Tests removed or loosened|Rules loosened or changed|Tests moved whole|Permanent skips added): |Code size: govkit\/bin\/ ).*$/gm) ?? []), ...times].join('\n');
 }
 export function mechanicalCheck({report = [], codeSize = '', reuse = null, unplanned = [], untouched = [], differs = [], found = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {
   return [...(reuse ? [`- ${reuse}`] : []), ...report, ...(codeSize ? [codeSize] : []),

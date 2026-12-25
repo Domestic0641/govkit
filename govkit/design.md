@@ -140,7 +140,7 @@ tool sees these, and nobody checks the reviewer.
   recorded cost, time and rework of recent changes with their scope, and
   removing repeated friction competes with new features.
 - **No dual modes or compatibility bridges:** replace and delete together.
-- **Shown, not capped:** growth, loosened tests and rules, and an everyday run over its budget are shown at review and acceptance. Exact structure rules belong to each project's own check; the kit has no analyser. A project says in `check.covers` which kinds its check stops. The kit asks a reason for every edit of a file named there and shows at each acceptance what is not covered. It cannot tell a stricter edit from a looser one, or whether a claim is true.
+- **Shown, not capped:** growth, loosened tests and rules, and an everyday run over its budget are shown at review and acceptance. Exact structure rules belong to each project's own check; the kit has no analyser.
 
 ## What the kit does not guarantee
 
