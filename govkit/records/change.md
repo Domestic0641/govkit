@@ -33,6 +33,11 @@ Effort: <low, middle or high> (optional)
 - Options: <the recommended one first, and what speaks against each>
 - What could go wrong: <the main risks>
 
+## Target shape
+> When Kind is `simplify`; otherwise leave it out. One line for each module the work ends with, one you leave as it is included.
+> `pure` decides and never touches files, processes, the network or the clock. Or `- none: <why no code is restructured>`.
+- `<path>` · <pure | I/O | both: why it stays so> · <what it decides or does>
+
 ## What changes
 > Plain-word bullets of what becomes true in the owner's terms.
 - <what changes>
@@ -105,6 +110,11 @@ Because <the reason>.
 - **Choice:** <what was chosen>
 - **Why:** <why>
 - **Rejected:** <alternative and why not>
+
+## Purity rules
+> When: shape
+> One line for each module the Intent calls pure: the file of the project's own check that holds the rule, and the rule. It comes in task 1 with today's breaks listed; write `already holds:` before a rule that is there.
+- `<module>` · `<file of the check>` · <the rule that stops I/O imports>
 
 ## Simpler alternatives considered
 > When: beyond

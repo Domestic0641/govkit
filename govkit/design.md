@@ -118,6 +118,15 @@ Every governed change progresses through four milestones via `govkit advance <na
    apply requirement deltas, squash-merge cleanly onto the default branch,
    and clean up the worktree.
 
+The shape of restructured code is agreed, held and answered for. A
+cleanup's Intent names the modules the work ends with and which are
+pure, the project's own check keeps I/O out of the pure ones, and the
+delivery review answers for each module; a rule not met is fixed or left
+with the owner's yes. That compels an answer, not a good one. What
+nothing would catch: a false "met" on one owner, deep modules or
+sharing, or on a decision left in a module that is allowed to do I/O. No
+tool sees these, and nobody checks the reviewer.
+
 ## Anti-bloat guardrails
 
 - **Owner-only caps** in protected `govkit/config/gates.yaml`: ≤ 120

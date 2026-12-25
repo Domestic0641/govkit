@@ -19,10 +19,10 @@ const readWorktreeAt = (repo, _, p) => { try { return readFileSync(join(repo, p)
 
 export function standardsFor(text, {tasks} = {}) {
   if (tasks === undefined || text === null) return planStandardsFor(text);
-  const paths = parsePlan(text).tasks.filter(t => tasks.includes(t.n)).flatMap(t => t.write ?? t.steps.map(s => s.file).filter(Boolean)).map(p => typeof p === 'object' ? p.path : p);
+  const whole = parsePlan(text), paths = whole.tasks.filter(t => tasks.includes(t.n)).flatMap(t => t.write ?? t.steps.map(s => s.file).filter(Boolean)).map(p => typeof p === 'object' ? p.path : p);
   const tests = paths.some(p => /(?:^|\/)(?:tests?\/|[^/]*\.(?:test|spec)\.)/i.test(p));
   const docs = paths.some(p => /\.(?:md|txt)$/i.test(p) || /^(?:docs|capabilities)\//.test(p));
-  return planStandardsFor(`# Intent\n\n# Plan\n\n## Tasks\n\n### Tests\n${tests ? '- tests changed' : '- none'}\n\n### Documentation\n${docs ? '- documentation changed' : '- none'}\n\n### 1. Scoped\nWrite: ${paths.map(p => `\`${p}\``).join(', ') || 'none'}\n`);
+  return planStandardsFor(`# Intent\n\n## Strategy check\n${whole.intent?.strategy ?? ''}\n\n## Target shape\n${whole.intent?.targetShape ?? ''}\n\n# Plan\n\n## Tasks\n\n### Tests\n${tests ? '- tests changed' : '- none'}\n\n### Documentation\n${docs ? '- documentation changed' : '- none'}\n\n### 1. Scoped\nWrite: ${paths.map(p => `\`${p}\``).join(', ') || 'none'}\n`);
 }
 
 export function holdsFor(repo, name) {

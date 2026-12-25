@@ -166,5 +166,5 @@ export function pushLines(pub, {def, change, hasRemote = false, recordsRemote = 
 export function simpleReportLines(s, delivered, costed) {
   return ['', '## Report', '', 'Show the owner this report.', '', `Merged ${s.where} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
     'The ratings and any raise since the approval:', ...s.ratings, '', 'The requirement text applied:', ...(appliedText(delivered?.changes ?? []).length ? appliedText(delivered.changes) : ['- none: the change changes no requirement']), '',
-    'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered];
+    'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered, ...(s.shape ? ['', s.shape] : [])];
 }

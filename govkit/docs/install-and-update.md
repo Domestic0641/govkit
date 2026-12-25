@@ -154,6 +154,14 @@ according to `publication` in `govkit.yaml`. When the `records` branch holds a
 `research.md`, the update also commits its split there and does not push it. A
 project without that file gets no commit on `records`, and nothing is wrong.
 
+## Refactors already under way
+
+A cleanup (Kind `simplify`) agrees the modules it ends with before it is built.
+After an update, an open one is asked for this target shape only when its Intent
+is edited; a queued one is asked when it opens, even with its yes already given.
+Each module agreed as pure needs a rule in the project's own check that stops
+I/O imports: the check must be able to hold that rule, and the first task adds it.
+
 ## Updating every project: `update --all`
 
 Run `bin/govkit update --all [--in <folder>]` in the kit's repository. It looks

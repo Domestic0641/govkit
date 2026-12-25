@@ -156,6 +156,10 @@ test('a re-check in the planner\'s context may be the short entry for delivery r
     return full.slice(0, full.indexOf('\n\n')) + '\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
   };
   assert.deepEqual(validateEntry(kit, parsed(short('same context · test', 'delivery-review'))), []);
+  const shaped = short('same context · test').replace('## Findings', '## Shape\nThe answers.\n\n## Findings');
+  assert.deepEqual(validateEntry(kit, parsed(shaped), {shape: true}), []);
+  assert.ok(validateEntry(kit, parsed(short('same context · test')), {shape: true}).some(m => /"## (Proofs run|Shape)" is missing|is not one of/.test(m)), 'an agreed shape is answered in the short form too');
+  assert.ok(validateEntry(kit, parsed(shaped), {shape: false}).length, 'no shape, no section');
   assert.ok(validateEntry(kit, parsed(short('same context · test', 'plan-review'))).some(m => /is not one of the template's headings/.test(m)));
   for (const kind of ['plan-review', 'delivery-review']) {
     assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /is not one of the template's headings/.test(m)), kind);
@@ -168,7 +172,7 @@ test('a re-check in the planner\'s context may be the short entry for delivery r
 });
 
 const PLAN_REVIEW_SECTIONS = ['## Checked', '## Judgment', '## Findings'];
-const DELIVERY_REVIEW_SECTIONS = ['## Proofs run', '## Mechanical check', '## Checked', '## Judgment', '## Findings'];
+const DELIVERY_REVIEW_SECTIONS = ['## Proofs run', '## Mechanical check', '## Checked', '## Shape', '## Judgment', '## Findings'];
 
 test('exception-only review records: absent judgment or nonterminal required mechanical evidence does not validate', () => {
   const heads = text => text.split('\n').filter(l => l.startsWith('## '));

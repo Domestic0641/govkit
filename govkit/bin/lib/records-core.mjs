@@ -166,15 +166,16 @@ export function validateEntry(entry, holds, {keys: headerKeys, def = null, defEr
   if (def.record === 'capability') return out;
   const heads = [], text = {}; let cur = null;
   for (const l of entry.body.split('\n')) { if (HEADING.test(l)) { cur = l; heads.push(l); text[l] = []; } else if (cur) text[cur].push(l); }
-  const short = def.kind === 'delivery-review' && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
-  const want = short ? SHORT_SECTIONS : sectionsFor(def, holds);
+  const brief = holds?.shape === true ? SHORT_SECTIONS.toSpliced(2, 0, '## Shape') : SHORT_SECTIONS;
+  const short = def.kind === 'delivery-review' && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(brief);
+  const want = short ? brief : sectionsFor(def, holds);
   const tail = def.record === 'follow-ups' && heads.length > want.length ? heads.slice(want.length) : [];
   const merged = tail.length && new Set(tail).size === tail.length && tail.every(h => MERGED_HEADING.test(h)) ? tail : [];
   const expected = [...want, ...merged];
   if (JSON.stringify(heads) !== JSON.stringify(expected)) {
     const extra = heads.filter(h => !expected.includes(h)), missing = want.filter(h => !heads.includes(h));
     const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';
-    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind === 'delivery-review' ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
+    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind === 'delivery-review' ? ` (a re-check with "reviewer: same context" holds only: ${brief.join(' | ')})` : ''}`);
   } else for (const h of heads) {
     const ans = answerOf(text[h]);
     if (ans === '') out.push(`${L}: section "${h}" is empty`);

@@ -9,6 +9,8 @@ import {targetOf, stageOf, checkout, draftDir, collapse} from './target.mjs';
 
 import {SETTLES, TOUCHES, findingsOf as coreFindingsOf, withLine, idOf} from './finding-core.mjs';
 import {readLedger} from './records.mjs';
+import {shapeLines} from './shape-core.mjs';
+import {hv} from './target-core.mjs';
 export {readLedger, idOf};
 export const findingsOf = (text, label = null) => coreFindingsOf(parseLedger, text, label);
 
@@ -31,10 +33,16 @@ export function list(ctx, {name}) {
   const found = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(dir)].filter(f => f.status === 'open' || f.status === 'note');
   return {output: (found.length ? found.map(f => `${idOf(f)} ${f.line}`) : ['none']).join('\n') + '\n', found};
 }
-// ---- govkit finding settle <plan> <entry>.<n> [<entry>.<n> …] <corrected|accepted|dropped> --touches <meaning|tasks|delivery> --why "<one line>"
+// ---- govkit finding settle <plan> <entry>.<n> [<entry>.<n> …] <corrected|accepted|dropped> --touches <meaning|tasks|delivery> --why "<one line>" [--owner "<their words>"]
 // Rewrites each named line in the plan's ledger in the worktree, or in the evidence draft; the next route commits it. `why`: one reason for all, or one for each id, in order.
+// Accepting an answer of a delivery review's `## Shape` leaves a rule not met, so it takes the owner's words, kept on the line.
 // A line that is a note or already settled is skipped, and said so; nothing is written when no id can be settled, or one is no finding.
-export function settle(ctx, {name, refs, ref, status, touches, why}) {
+const answersShape = (text, f) => {
+  if (f.entry === EVIDENCE) return false;
+  const e = parseLedger(text).entries.find((x, k) => (x.number ?? k + 1) === f.entry);
+  return !!e && hv(e, 'kind') === 'delivery-review' && shapeLines(e.body).includes(f.line.trim());
+};
+export function settle(ctx, {name, refs, ref, status, touches, why, owner}) {
   const {repo, t, dir} = context(ctx, name), ids = [].concat(refs ?? ref ?? []), whys = [].concat(why ?? []);
   if (!SETTLES.includes(status)) throw refuse('bad-status', 'retry-safe', `a finding is settled as ${SETTLES.join(', ')}, not "${status ?? ''}".`, NOTHING_WRITTEN);
   if (!TOUCHES.includes(touches)) throw refuse('bad-touches', 'retry-safe', `--touches is one of ${TOUCHES.join(', ')}${touches ? `, not "${touches}"` : ''}.`, NOTHING_WRITTEN);
@@ -51,7 +59,13 @@ export function settle(ctx, {name, refs, ref, status, touches, why}) {
     if (!f) throw refuse('no-such-finding', 'retry-safe', `the plan ledger and its evidence draft have no finding ${ref ?? ''}; the findings are ${found.map(idOf).join(', ') || 'none'} (govkit finding list ${t.name}).`, NOTHING_WRITTEN);
     if (f.status !== 'open') { skipped.push(`${ref} is already ${f.status}${f.status === 'note' ? ' (a note needs no settling)' : ''}`); return null; }
     const had = /touches: *([a-z ]+?)(?= · |$)/.exec(f.text)?.[1], claim = had ? f.text.replace(/touches: *[a-z ]+?(?= · |$)/, `touches: ${touches}${had === touches ? '' : ` (the reviewer said ${had})`}`) : `${f.text} · touches: ${touches}`;
-    const now = `- [${status}] ${claim} · why: ${reasons[i]}`;
+    let said = '';
+    if (status === 'accepted' && answersShape(text, f)) {
+      const words = String(owner ?? '').trim();
+      if (!words || /[\r\n<>]/.test(words)) throw refuse('needs-owner', 'owner-action', `finding ${ref} is a rule of the agreed shape that is not met: ask the owner whether to leave it, then pass --owner "<their words>" (one line, with no "<" or ">").`, NOTHING_WRITTEN);
+      said = ` · owner: "${words}"`;
+    }
+    const now = `- [${status}] ${claim} · why: ${reasons[i]}${said}`;
     const k = found.filter(x => (x.entry === EVIDENCE) === (f.entry === EVIDENCE)).indexOf(f);
     if (f.entry === EVIDENCE) drafted = withLine(drafted, k, now); else text = withLine(text, k, now);
     return `${ref}: ${now}`;

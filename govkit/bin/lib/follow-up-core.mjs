@@ -117,6 +117,6 @@ export function cleanupReminder(set, {changes, growth}, targetsOf) {
 }
 // A cut-off list of problems for a refusal message: the first `max` joined, how many were left out, and the format block (an entry containing "put this under", even after a file prefix) always last.
 export function shownProblems(list, max = 8) {
-  const block = list.filter(x => /(^|: )put this under "## Strategy check"/.test(x)), rest = list.filter(x => !block.includes(x));
+  const block = list.filter(x => /(^|: )put this under "## /.test(x)), rest = list.filter(x => !block.includes(x));
   return `${rest.slice(0, max).join('; ')}${rest.length > max ? ` (and ${rest.length - max} more)` : ''}.${block.length ? `\n${block.join('\n')}` : ''}`;
 }

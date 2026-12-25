@@ -6,7 +6,8 @@ import {commitRecords, researchIndex} from './store.mjs';
 import {git, ConflictError, planAt} from './git-store.mjs';
 import {HAND, CHANGE_PREFIX, researchFile, draftsDir} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, worktreeOf} from './inputs.mjs';
+import {checkedReview} from './shape.mjs';
+import {today, sessionOf, primaryTop, worktreeOf, shortRef} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {workerState, lastWords, usageOf, operationsOf, removeWakeup, workerTimes, closeSession, refOwner, pidOfRef} from './launch.mjs';
 import {fileImprovements} from './follow-up.mjs';
@@ -194,7 +195,11 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile);
   let receipt;
   if (REVIEWS.includes(h.unit)) {
-    receipt = validateDraft(ctx.kitRoot, setHeader(entries[0].raw, 'reviewer', reviewerLine(h)).replace(/\n*$/, '\n'));
+    const own = setHeader(entries[0].raw, 'reviewer', reviewerLine(h)).replace(/\n*$/, '\n');
+    if (h.unit === 'delivery-review') receipt = checkedReview(ctx, {repo, name: h.plan, text: setHeader(own, 'base', shortRef(repo, h.head))});
+    else receipt = validateDraft(ctx.kitRoot, own);
+    // Where a shape was agreed, an incomplete review is not put in the drafts for someone else to complete.
+    if (receipt.agreed && !receipt.complete) return failHand(ctx, {file, h, why: `the returned review is incomplete: ${receipt.problems.join('; ')}`, s, extra: {...left, taken: true}});
     writeFileSync(draftPath, receipt.text);
   } else receipt = appendEntries(ctx, {h, dir, started, draftFile, draftPath, entries, id});
   // A change's complete research is committed on the records branch too, so its plan can cite the numbers (Research relied on).

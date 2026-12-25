@@ -8,6 +8,7 @@
 - **New code earns its place:** grep each new module, command, setting and dependency against existing owners, and test the plan's reason for it against the code.
 - **Nothing loosened unseen:** read every test the mechanical check lists as removed, skipped or loosened, and every added exception, silenced warning or changed rule. Confirm that what it protected is gone or still protected.
 - Check against `govkit standard code-design` and `testing`. Judge the growth, and what the check lists for review: duplicate code, unused code, and files that are new or grown past 400 lines.
+- **Answer for the shape:** where the record has `## Shape`, judge the module as it now stands, not whether the plan was followed. A decision left beside I/O is "not met", even when every check passes. No tool tests your answer, and the owner reads it. Where there is no `## Shape` and the diff restructures existing code, raise that as a finding: no shape was agreed.
 - Check that each planned `V<n>` line in the evidence shows the behaviour, that the choice of proof is right both ways, and that temporary tests are gone when the plan says.
 
 **Rules & Standards:** `govkit rule findings`, `follow-ups` · `govkit standard code-design`, `testing`.

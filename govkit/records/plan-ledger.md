@@ -93,6 +93,11 @@ reviewer: written by the command: "same context" or "independent", and the model
 ## Checked
 > Name the commit and sources checked.
 
+## Shape
+> When: shape
+> One line for each module of the Intent's target shape and each judged rule. Read the module whole, not only its diff. Name the place that comes closest to breaking the rule, also when it is met.
+> `[open]` stands before a "not met" and never before a "met". `[note]` stands there only where the owner already agreed to leave it.
+
 ## Judgment
 > Give the verdict and any exceptions. If needed, add `### Improvements`:
 > `- <what> · why: <why> · seen: <where> · for: <capability>`.

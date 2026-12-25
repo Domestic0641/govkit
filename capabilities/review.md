@@ -3,11 +3,11 @@
 ## Requirements
 
 ### Requirement: Fresh delivery review checks actual diff and tests (R1)
-Every non-trivial change is reviewed by a fresh reviewer who reads the real `git diff` and recorded verification proofs against Intent and Plan, not the author's summary, distinguishing mandatory one-time Change Proofs from selective permanent Suite Tests.
+Every non-trivial change is reviewed by a fresh reviewer who reads the real `git diff` and recorded verification proofs against Intent and Plan, not the author's summary, distinguishing mandatory one-time Change Proofs from selective permanent Suite Tests, and who answers for the shape of restructured code module by module.
 
 #### Scenario: Fresh reviewer inspects diff and check output
 - WHEN a change reaches delivery review
-- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check
+- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check; where the Intent agreed a target shape, the review says for each of its modules whether each code-design rule that only a person can judge is met, with the place in the code that comes closest to breaking it, a review that leaves one out is refused, and a rule not met is fixed or left only with the owner's yes, shown at acceptance
 
 #### Scenario: Extra files touched during execution are reviewed
 - WHEN execution touched safe adjacent files beyond the initial task list
@@ -25,7 +25,7 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 - WHEN a plan adds temporary tests to hold behaviour still while code moves
 - THEN each is marked with the change or date that ends it, and delivery stops when one is past that point
 
-(plan `gate-moves-and-skips`)
+(plan `standards-a-project-cannot-drop`)
 
 ### Requirement: Plan review runs only when design risk warrants it (R2)
 Separate plan review runs only for high-risk, high-openness, or protected-surface changes, and reviews design and risks rather than file-level guesses.

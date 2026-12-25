@@ -233,14 +233,14 @@ The Strategy check of an Intent can record which of the owner's priorities an it
 (plan `priority-groups`)
 
 ### Requirement: A real design choice is agreed before the detail is written (R11)
-When more than one design would do, the owner agrees a short design with the Intent, and the detailed plan follows from it.
+When more than one design would do, or code is restructured, the owner agrees a short design or the target shape with the Intent, and the detailed plan follows from it.
 
 #### Scenario: The design is agreed with the Intent
-- WHEN Openness is middle or high and an Intent is put to the owner
-- THEN it holds how the design works, the options and what could go wrong, one yes covers both, and the Intent check refuses it while the design is missing
+- WHEN Openness is middle or high, or the change is a cleanup, and an Intent is put to the owner
+- THEN it holds how the design works, the options and what could go wrong where Openness calls for it, and for a cleanup the modules the code ends with, what each decides and which are pure, or why no code is restructured; one yes covers all of it, the Intent check refuses it while any of it is missing, and the plan names the project's own rule that holds each pure module
 
 #### Scenario: The design changes later
 - WHEN a finding or the owner changes the agreed design
 - THEN the owner agrees the new design before the plan's detail is rewritten
 
-(plan `review-convergence`)
+(plan `standards-a-project-cannot-drop`)

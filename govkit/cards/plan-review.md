@@ -7,6 +7,7 @@
 - Are the architecture, module boundaries, and test strategy sound (`govkit standard code-design`, `govkit standard testing`)?
 - Does each Tests item have the right proof kind (a permanent `suite` test only when the three conditions in `testing` hold, in the cheapest set; a `one-off` live check for external-tool runtime behaviour), and does each task's `Write:` cover the code paths its steps and Decisions name, within any line budget?
 - Is each new module, command, setting or dependency justified against the code, and is the expected growth in proportion to what it adds?
+- Does the change restructure code under a Kind other than `simplify`? Does the target shape leave out a module the tasks restructure, or call one I/O that also decides? Does each purity rule really stop I/O imports?
 - Could a simpler approach achieve the same outcome?
 - Do not block on exact line numbers or exhaustive per-task file lists—focus on real design defects and missing risks.
 

@@ -127,3 +127,14 @@ test('task standards depend on selected writes, not unrelated plan work', () => 
   assert.deepEqual(standardsFor(text, {tasks: []}), []);
 });
 
+test('V11: refactoring is named for a cleanup or an agreed shape, for the whole plan and one task', () => {
+  const base = plan({tasks: freshTask('`src/a.mjs`')});
+  const withIntent = sections => base.replace('Items: a', `Items: a\n\n${sections}`);
+  for (const sections of ['## Strategy check\nKind: simplify', '## Target shape\n- `src/a.mjs` · pure · decides']) {
+    for (const opts of [undefined, {tasks: [1]}]) assert.ok(standardsFor(withIntent(sections), opts).includes('refactoring'), sections);
+  }
+  for (const sections of ['## Strategy check\nKind: fix', '## Target shape\n- none: nothing moves']) {
+    for (const opts of [undefined, {tasks: [1]}]) assert.ok(!standardsFor(withIntent(sections), opts).includes('refactoring'), sections);
+  }
+});
+

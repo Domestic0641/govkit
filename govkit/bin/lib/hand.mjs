@@ -25,7 +25,9 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded, shownPath, autoStart as targetAutoStart} from './target.mjs';
 import {hv, isIntentYes, firstLine} from './target-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, planUnapproved, planReviewDue, holdsOfDraft} from './plan-state.mjs';
+import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
+import {reviewForm} from './shape.mjs';
 import {ensureChangeFolder, ensurePlaceToken, releaseContinuation} from './place-state.mjs';
 import {startWatcher} from './watch.mjs';
 import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, RESUMED, directedEntry, findingLinesOf} from './hand-core.mjs';
@@ -330,13 +332,13 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const isCheck = unit === 'plan-review' && due === 'check' && freshReview === undefined;
     const level = unit === 'plan-review' ? (isCheck ? 'check' : planLevel(planAt(repo, 'HEAD', t.name) ?? '')) : '';
     const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', '), ...(got.concerns ? {concerns: got.concerns} : {})} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base: shortRefOf(repo, 'HEAD')};
-    const tpl = TEMPLATE[unit], holds = holdsOfDraft(repo, t, DRAFT[unit]);
+    const tpl = TEMPLATE[unit], holds = unit === 'delivery-review' ? {...holdsOfDraft(repo, t), shape: shapeAgreed(planAt(repo, 'HEAD', t.name))} : holdsOfDraft(repo, t, DRAFT[unit]);
     const skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
-      .map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
+      .map(e => (got.dc ? fillDelivery(e, got.dc) : e)).map(e => (unit === 'delivery-review' ? reviewForm(repo, t.name, e) : e).replace(/\n+$/, '')).join(SEP) + '\n';
     const ownRules = (() => { try { return projectRulesLines(readConfig(repo, defaultOrHead(repo)).actions?.[action]); } catch { return []; } })();
     if (ownRules.length) got.inputs.push({heading: "This project's own rules", body: ownRules.map(l => `- ${l}`).join('\n')});
     const {packetPath, prompt} = writePacket(ctx, doc, folder, {target: t.label, unit: `${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, workIn: repo, inputs: got.inputs, skeleton, intro: got.intro,
-      notes: [...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []), ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.`, ''] : [])],
+      notes: [...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []), ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.${holds.shape ? ' `## Shape` is always answered whole.' : ''}`, ''] : [])],
       tail: REVIEWS.includes(unit) ? ['Answer every section; each carries its instruction. Write the complete entry to the result file above and end your turn.', ''] : [],
       card: {standards: got.bounded ? [] : named, unit, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']}});
     const wsTitle = primaryResearch ? 'primary checkout' : t.name, logFile = join(folder, 'worker.log');

@@ -1,7 +1,7 @@
 // What acceptance refuses or notes for a change, decided by `acceptanceProblems` from plain facts with no repository.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptanceProblems, pushLines} from '../../govkit/bin/lib/complete-core.mjs';
+import {acceptanceProblems, pushLines, simpleReport, simpleReportLines} from '../../govkit/bin/lib/complete-core.mjs';
 
 const base = (o = {}) => ({
   name: 'p1', branch: 'change/p1', def: 'main', primary: '/repo',
@@ -98,4 +98,11 @@ test('V2: pushLines never tells the owner to push records to origin when records
   assert.doesNotMatch(privMain, /records/);
   assert.doesNotMatch(lines(manual, {recordsOnly: true, hasRemote: true, recordsRemote: 'origin', recordsPrivate: true}), /git push/);
   assert.doesNotMatch(lines(failedPriv, {recordsOnly: true, recordsRemote: 'origin', recordsPrivate: true}), /git push/);
+});
+
+test('V7: the report of an automatic merge ends with what is said of the shape, when something is', () => {
+  const said = simpleReport([], {ratings: [], check: 'passed', offered: [], yes: 'auto-merge', where: 'under auto-merge'});
+  const lines = shape => simpleReportLines({...said, shape}, null, 'cost').join('\n');
+  assert.match(lines('Shape: nobody judged it.'), /Follow-ups the work offered:\n- none\n\nShape: nobody judged it\.$/);
+  assert.match(lines(''), /- none$/);
 });

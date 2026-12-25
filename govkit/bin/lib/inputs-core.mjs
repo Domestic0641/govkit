@@ -1,6 +1,7 @@
 // Pure text/block composition and the lines of the queued changes, for inputs.mjs. No I/O imports.
 import {parsePlan, follows} from './plan.mjs';
 import {PATH} from './proof-results.mjs';
+import {restructures} from './shape-core.mjs';
 import {hv, collapse} from './target-core.mjs';
 import {parseAssessment, isPrioritized, prioritizedOrder, groupItems} from './priorities-core.mjs';
 
@@ -45,7 +46,8 @@ export function itemLines(view, {capability = null, ready = false, all = false} 
 }
 
 // The standards that go with a plan: code-design when it changes code or tests, testing when its Tests section is not none,
-// test-operations when it touches test sets, budgets, broad runs or the project's check, documentation likewise.
+// test-operations when it touches test sets, budgets, broad runs or the project's check, documentation likewise,
+// refactoring when it is a cleanup or its Intent agrees a target shape.
 const DOC_FOLDERS = ['docs', 'capabilities', 'govkit/standards', 'govkit/cards', 'govkit/rules', 'govkit/records'];
 const FOLDER_PATH = /^[\w.@-]+(?:\/[\w.@-]+)*$/;
 function isCodePath(raw) {
@@ -83,5 +85,6 @@ export function standardsFor(text) {
   if (tests) out.push('testing');
   if (planTouchesTestOps(p)) out.push('test-operations');
   if (p.documentation.text.trim() && !p.documentation.none) out.push('documentation');
+  if (restructures(p)) out.push('refactoring');
   return [...new Set(out)];
 }

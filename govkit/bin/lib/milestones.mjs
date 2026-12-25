@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {renderCard, templateOf} from './render.mjs';
 import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, readLedger} from './records.mjs';
-import {git, inCommand, commitOf, readsChanged, readAt} from './git-store.mjs';
+import {git, inCommand, commitOf, readsChanged, readAt, planAt} from './git-store.mjs';
 import {readConfig, CONFIG_FILE} from './config.mjs';
 import {readChangeReport} from './change-report.mjs';
 import {projectRulesSection} from './reasons-core.mjs';
@@ -46,6 +46,8 @@ import {didYouMean} from './suggest.mjs';
 import {citedLines} from './research.mjs';
 import {followUpsOf} from './follow-up.mjs';
 import {citationProblem, evidenceCited, strategyProblems, designProblems,queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
+import {shapeProblems, ruleProblems, shapeAgreed} from './shape-core.mjs';
+import {returnedReview} from './shape.mjs';
 import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 
 export {Refusal, checkIntakeCaller, handCheck, autoStart};
@@ -181,7 +183,7 @@ function startRun(ctx, opts = {}) {
   if (draftKind) {
     const fname = `plan-ledger.${draftKind}.md`, fpath = join(dir, fname);
     if (!existsSync(fpath)) {
-      const content = newEntry(kitRoot, 'plan-ledger', draftKind, {plan: t.name, action, route: 'pending', date: today(), session: sessionOf(ctx.env ?? process.env), base: shortRef(repo, head)});
+      const content = newEntry(kitRoot, 'plan-ledger', draftKind, {plan: t.name, action, route: 'pending', date: today(), session: sessionOf(ctx.env ?? process.env), base: shortRef(repo, head)}, draftKind === 'delivery-review' ? {holds: {shape: shapeAgreed(planAt(repo, 'HEAD', t.name))}} : {});
       writeFileSync(fpath, content);
       seededDrafts[fname] = {path: fpath, sha256: sha256(content)};
     }
@@ -241,7 +243,7 @@ export function queuedYes(queued, text) {
 function intentProblems(repo, text, ref, who = '', skipStrategy = false, open = null) {
   try { hashSections(text); } catch (e) { return [`${who}${e.message}`]; }
   const plan = parsePlan(text);
-  return [...deltaProblems(plan.capabilities), ...staleOf(repo, plan, ref).map(x => `Capability deltas, ${x}`), ...(plan.intent?.dependsLoose ?? []).map(d => `Depends on ${d}: give a reason, \`- ${d}: <why it must come first>\`, or remove it`), ...skipStrategy ? [] : strategyProblems(plan.intent?.strategy, plan.ratings?.openness?.rating, researchIndex(repo).map(x => x.n)), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {bound: skipStrategy, open})].map(x => `${who}${x}`);
+  return [...deltaProblems(plan.capabilities), ...staleOf(repo, plan, ref).map(x => `Capability deltas, ${x}`), ...(plan.intent?.dependsLoose ?? []).map(d => `Depends on ${d}: give a reason, \`- ${d}: <why it must come first>\`, or remove it`), ...skipStrategy ? [] : strategyProblems(plan.intent?.strategy, plan.ratings?.openness?.rating, researchIndex(repo).map(x => x.n)), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {bound: skipStrategy, open}), ...shapeProblems(plan.intent, {open})].map(x => `${who}${x}`);
 }
 // The rest of an ordered sequence, drafted beside the first as change.<id>.md: checked, then put in Depends on order.
 function sequenceOf(repo, t, dir, ref, first) {
@@ -293,7 +295,7 @@ function planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks}) 
   const {repo, kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx;
   const research = readResearch(repo, plan.research.cited).map(x => { let e; try { e = parseLedger(x.text).entries[0]; } catch { /* unreadable */ } return e ? {entry: x.n, kind: hv(e, 'kind')} : null; }).filter(Boolean);
   const bad = checkPlan(plan, {research, placeholders: templatePlaceholders(kitRoot), forAsk: Boolean(asks), format: 'unified-1', gatesConfig: gatesLoaded.config, kitSource: isKitSource(repo), ceiling: exceptionContextOf({ledgerText: asks ? '' : ledgerText, planText: text, slots: resolveProfiles({kitRoot, repo, env})})});
-  return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`)];
+  return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`), ...ruleProblems(plan)];
 }
 
 function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null) {
@@ -316,7 +318,7 @@ function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null) {
     }
     const headed = src ? setHeader(setHeader(joined, 'reviewer', src.reviewer), 'base', src.base && commitOf(repo, src.base) ? shortRef(repo, src.base) : (src.base || hv(parseLedger(joined).entries[0], 'base'))) : joined;
     const fixed = src && unit === 'plan-review' ? setHeader(headed, 'level', src.level || 'review') : headed;
-    return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, checked: validateDraft(kitRoot, fixed)};
+    return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, ...(unit === 'delivery-review' ? returnedReview(ctx, {repo, name: t.name, text: fixed, inDrafts}) : {checked: validateDraft(kitRoot, fixed)})};
   }
   return {returned: false, none: unit === 'plan-review' && due === null, confirm: unit === 'plan-review' && due === 'check', out: outFor(ctx, {target: t.label, action: unit}), ...stale};
 }

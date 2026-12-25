@@ -25,6 +25,7 @@ import {passOfEntries, projectCoverage} from './deliver.mjs';
 import {recordedLines} from './deliver-core.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
+import {parseShape, shapeShown} from './shape-core.mjs';
 import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines} from './complete-core.mjs';
 
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or stop and ask the owner.';
@@ -116,8 +117,9 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   if (!merged) notes.push(...raiseNotes(repo, {name: t.name, tip, kitRoot}));
   const diffFiles = revForAsk?.commit ? (git(repo, ['diff', '--name-only', `${revForAsk.commit}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
-  const ask = [shown, recordedLines(simpleLedger, run?.output), ...notes.map(n => `note: ${n}`)].filter(Boolean).join('\n\n');
-  return {problems, notes, ask, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
+  const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
+  const ask = [shown, recordedLines(simpleLedger, run?.output), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
+  return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
 }
 
 export const accepted = (...a) => inCommand(() => acceptedRun(...a));
@@ -181,7 +183,7 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   if (m.tip && m.tip !== tip) throw refuse('candidate-moved', 'retry-safe', `${branch} moved from ${short(repo, tip)} to ${short(repo, m.tip)} while the merge was built.`, 'Nothing was changed.');
   const autoReport = !owner && acceptance.mode === 'auto-merge' && acceptance.status === 'pass';
   const said = autoReport ? simpleReport(simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: 'auto-merge (Accepted)', where: 'under auto-merge'}) : null;
-  if (said) { said.gate = `Accepted: ${acceptance.mode} (${digest.slice(0, 19)})`; said.diff = gateSnap.changedFiles.length ? diffLines(repo, gateSnap.baseTip, tip, gateSnap.changedFiles) : []; }
+  if (said) { said.shape = ready.shape; said.gate = `Accepted: ${acceptance.mode} (${digest.slice(0, 19)})`; said.diff = gateSnap.changedFiles.length ? diffLines(repo, gateSnap.baseTip, tip, gateSnap.changedFiles) : []; }
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again.`, 'Nothing was changed.');
   if (commitOf(repo, `refs/heads/${branch}`) !== tip) throw refuse('candidate-moved', 'retry-safe', `${branch} moved while the merge was built.`, 'Nothing was changed.');
   if (archive && archived.length) try { commitRecords({repo, files: archived, message: `archive: plan ${t.name}`, remote: archiveRemote, markPrivate: archivePrivate}); } catch (e) { throw refuse('archive-failed', 'stop', `the plan's files could not be committed to ${RECORDS_BRANCH}: ${firstLine(e)}`, 'Nothing was changed.'); }

@@ -39,3 +39,8 @@ function missingOptions(text) {
 test('every allowed and follow-up option is in the CLI flag registry', () => {
   assert.deepEqual(missingOptions(source), []);
 });
+
+test('finding settle takes the owner\'s words', () => {
+  assert.match(declaration(source, 'allowed'), /finding: pos\[0\] === 'settle' \? \['touches', 'why', 'owner'\]/);
+  assert.match(source, /verb === 'finding'\) r = settleFinding\(ctx, \{.*owner: flags\.owner\}\);/);
+});
