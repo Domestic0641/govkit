@@ -3,6 +3,7 @@ import {git, readAt, commitOf, worktreesOf, defaultResolution} from './git-store
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {slotsOf, providersOf, activeProvidersOf, matrixSlotsOf, deliverySlotsOf} from './models-core.mjs';
 import {namedFilesIn} from './gates-core.mjs';
+import {readCovers} from './covers-core.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
@@ -133,6 +134,11 @@ export function parseConfig(text, where = CONFIG_FILE) {
       if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
       out.check = {command: c.command, timeout, ceiling, exclusive};
       if ('feature' in c) out.check.feature = featureOf(c.feature, bad);
+      if ('covers' in c) {
+        const {covers, problems} = readCovers(c.covers);
+        if (problems.length) throw bad(problems.join('; '));
+        out.check.covers = covers;
+      }
     }
   }
   if ('actions' in doc) {

@@ -93,6 +93,8 @@ function actionLines(e) {
 }
 export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = []} = {}) {
   const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
+  // What `check.covers` refuses, as change-report.mjs read it.
+  out.push(...(f.coverProblems ?? []));
   // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
   const answered = loosenedReasons(plan);
   for (const file of new Set([...(f.loosened ?? []), ...(f.ruleFiles ?? [])])) {

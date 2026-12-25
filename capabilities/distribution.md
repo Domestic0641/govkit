@@ -16,13 +16,13 @@
 
 #### Scenario: Installing or updating a hosted project
 - WHEN a project installs or updates to a release tag
-- THEN the kit's managed files and static rules block in `AGENTS.md` are updated without overwriting the project's own rules or files
+- THEN the kit's managed files and static rules block in `AGENTS.md` are updated without overwriting the project's own rules or files; an update of a project that has a check stops with nothing changed until its settings say which kinds of rule that check covers
 
 #### Scenario: Updating every project on the host
 - WHEN the owner runs `govkit update-all`
-- THEN every registered project on the host is updated to the target release
+- THEN every registered project on the host is updated to the target release, and one whose update stops is named with the reason while the others go on
 
-(plan `phase-b-reset`)
+(plan `projects-say-what-their-check-covers`)
 
 ### Requirement: Kit files and project files stay apart (R3)
 Managed kit files live strictly under `govkit/` and the marked static block of `AGENTS.md`, never colliding with project source or rules.
