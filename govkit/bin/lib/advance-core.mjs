@@ -5,7 +5,7 @@ import {milestoneLine} from './gates-core.mjs';
 import {findingsOf, roundsSince} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, isIntentYes, setHeader} from './target-core.mjs';
-import {verifyApprovalHashes, planReviewDue} from './plan-state-core.mjs';
+import {approvalStands, planReviewDue} from './plan-state-core.mjs';
 import {shownProblems} from './follow-up-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {changeFile} from './paths.mjs';
@@ -96,7 +96,7 @@ export function guardOpen(t, f, {owner, disposition}) {
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
 export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, readiness, confirm, drafted, reviewPending}) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (!planYes || (isChangeFormat(text) && !verifyApprovalHashes(planYes, text).ok)) return reviewPending || (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) ? 'plan-review' : 'plan';
+  if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending || (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) ? 'plan-review' : 'plan';
   const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
   // A confirmation has no code to rework: only drafted evidence still goes through execute.
   if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
@@ -132,6 +132,8 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   if (planning && !f.plan.barePlanHeading) return only(say(`The plan is not written yet.\nNext: write # Plan in ${changeFile(t.name)}, then run govkit advance ${t.name} --check\n`, check ? {check: true} : {}));
   const notes = planning ? planWarnings(f.plan, f.gatesConfig).map(w => `note: ${w}`) : [];
   if (planning && f.bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.bad)}`, NOTHING_WRITTEN);
+  // A review that has come back is filed as it is; one not yet started waits for the ratings its files need.
+  if (step === 'delivery-review' && f.ratingProblems?.length && !f.review.returned) throw refuse('rating-below-minimum', 'retry-safe', `${trace}\n${f.ratingProblems.join(' ')}`, NOTHING_WRITTEN);
   if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});
   if (step === 'plan') {
     const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');

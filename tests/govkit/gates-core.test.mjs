@@ -237,3 +237,10 @@ test('V8: an [owner] proof in Tests stops an automatic merge', async () => {
   assert.equal(res.mode, 'owner-accept');
   assert.equal(res.status, 'fail');
 });
+
+test('only all-low work built in the session skips review', () => {
+  const cfg = parseGatesConfig(VALID_YAML);
+  const mode = reach => evaluateMilestones(baseSnapshot({ratings: {risk: 'low', openness: 'low', reach}, where: 'here: this session'}), cfg).milestones.delivered.reviewerMode;
+  assert.equal(mode('high'), 'isolated');
+  assert.equal(mode('low'), 'none');
+});

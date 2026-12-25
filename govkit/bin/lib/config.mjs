@@ -6,7 +6,7 @@ import {slotsOf, providersOf, activeProvidersOf, matrixSlotsOf, deliverySlotsOf}
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
 // `in_place` is still accepted, and ignored: the in-place path was retired, and a project's settings that name it stay readable.
-const TOP = ['publication', 'check', 'actions', 'models', 'tiers', 'workers', 'providers', 'active_providers', 'planning', 'records', 'cleanup', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
+const TOP = ['publication', 'check', 'actions', 'models', 'tiers', 'workers', 'providers', 'active_providers', 'planning', 'records', 'cleanup', 'rating_minimums', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -24,10 +24,32 @@ function featureOf(f, bad) {
   return {command: f.command, timeout, ceiling: timeout * 4, sets: f.sets};
 }
 
+// rating_minimums: under reach or risk, under middle or high, the files and folders that need at least that rating.
+function minimumsOf(m, bad) {
+  const at = 'rating_minimums', filled = v => isMap(v) && Object.keys(v).length > 0, out = {reach: [], risk: []};
+  if (!filled(m)) throw bad(`${at} is not a mapping of reach and risk`);
+  for (const [factor, levels] of Object.entries(m)) {
+    if (!Object.hasOwn(out, factor)) throw bad(`${at}.${factor} is not a setting; ${at} has reach and risk`);
+    if (!filled(levels)) throw bad(`${at}.${factor} is not a mapping of middle and high`);
+    for (const [minimum, paths] of Object.entries(levels)) {
+      const key = `${at}.${factor}.${minimum}`;
+      if (!['middle', 'high'].includes(minimum)) throw bad(`${key} is not a setting; ${at}.${factor} has middle and high`);
+      if (!lines(paths) || !paths.length) throw bad(`${key} is not a list of paths`);
+      for (const path of paths.map(p => p.trim())) {
+        const parts = path.replace(/\\/g, '/').split('/');
+        if (parts[0] === '' || /^[A-Za-z]:/.test(path) || parts.includes('..') || path.includes('*') || parts.every(p => p === '' || p === '.'))
+          throw bad(`${key} holds "${path}"; a path is inside the project, is not the whole of it and has no .. or *`);
+        out[factor].push({path, minimum});
+      }
+    }
+  }
+  return out;
+}
+
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, actions: {}, models: {}, slots: {}, providers: {}, activeProviders: {}, matrixSlots: {}, deliverySlots: {}, planning: {}, records: {archivePlans: false}};
+  const out = {publication: 'manual', check: null, noCheck: null, actions: {}, models: {}, slots: {}, providers: {}, activeProviders: {}, matrixSlots: {}, deliverySlots: {}, planning: {}, records: {archivePlans: false}, ratingMinimums: null};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -88,6 +110,7 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (!set.length || !set.every(([k, n]) => ['changes', 'growth'].includes(k) && Number.isInteger(n) && n > 0)) throw bad('cleanup has changes, growth or both, each a whole number over 0');
     out.cleanup = c;
   }
+  if ('rating_minimums' in doc) out.ratingMinimums = minimumsOf(doc.rating_minimums, bad);
   if ('publication' in doc) {
     if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);
     out.publication = doc.publication;

@@ -11,7 +11,10 @@ import {git, readAt} from './git-store.mjs';
 import {standingText, standing} from './models.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
-import {oneLine, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, ratchetFloorFromHistory} from './level-core.mjs';
+import {oneLine, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, ratchetFloorFromHistory, ownerSet} from './level-core.mjs';
+import {approvalStands, isRealOwner} from './plan-state-core.mjs';
+import {hv, isIntentYes} from './target-core.mjs';
+import {minimumProblems} from './gate-snapshot.mjs';
 export {ratingReasons} from './level-core.mjs';
 
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The tier slot could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
@@ -37,10 +40,24 @@ function refuseLowering(changes, minOf) {
   }
 }
 
-function recordLevelLedger(ctx, t, head, note, out) {
+const APPROVED = [h => h.intent, h => h.plan.meaning, h => h.plan.exceptions, h => h.plan.tasks];
+const ledgerAtHead = (repo, name) => { try { return parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries; } catch { return []; } };
+const planYesOf = entries => entries.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
+
+// Whether an uncommitted plan may still be rated: its ratings are as committed, and no section the owner approved was edited.
+function editAllowsRating(repo, name, committed, text) {
+  if (committed === null) return false;
+  if (committed === text) return true;
+  try {
+    const a = hashSections(committed), b = hashSections(text);
+    return a.ratings === b.ratings && (!planYesOf(ledgerAtHead(repo, name)) || APPROVED.every(part => part(a) === part(b)));
+  } catch { return false; }
+}
+
+function recordLevelLedger(ctx, t, head, note, out, before) {
   const {repo, kitRoot, env} = ctx, isOwner = note.startsWith(OWNER_MARK);
   let raw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'level', route: isOwner ? 'owner-override' : 'raised', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority: isOwner ? note.slice(OWNER_MARK.length).trim() : 'none needed', summary: `level: ${head} (${t.label})`});
-  const lines = [`- ${head}${note}`, `- ratings: ${hashSections(out).ratings}`].join('\n');
+  const lines = [`- ${head}${note}`, `- ratings before: ${before}`, `- ratings: ${hashSections(out).ratings}`].join('\n');
   raw = withoutInstructions(raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (_a, h) => `${h}${lines}\n`));
   const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
   if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the level ledger entry: ${bad[0]}.`, NOTHING_WRITTEN);
@@ -49,30 +66,43 @@ function recordLevelLedger(ctx, t, head, note, out) {
   return lpRel;
 }
 
-function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
+// What the change of rating does to the owner's approval of the plan; nothing is said when the owner has approved none.
+function approvalLine(repo, name, reachOnly, out) {
+  const entries = ledgerAtHead(repo, name), yes = planYesOf(entries);
+  if (!yes || !isRealOwner(yes)) return '';
+  return reachOnly && approvalStands(yes, entries.slice(entries.indexOf(yes) + 1), out) ? " The plan's approval stands." : ' The owner is asked to approve the plan again.';
+}
+
+function finish(ctx, t, stage, file, rel, out, {head, note, said, after = [], before, unfinished, reachOnly}) {
   const {repo} = ctx;
   writeFileSync(file, out);
   if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n${after.map(l => l + '\n').join('')}`};
-  const lpRel = recordLevelLedger(ctx, t, head, note, out);
+  const lpRel = recordLevelLedger(ctx, t, head, note, out, before);
   git(repo, ['add', '--', rel, lpRel]);
   git(repo, ['commit', '-q', '-F', '-', '--', rel, lpRel], {input: `level: ${head} (${t.label})\n\nGovkit-Level: ${head}${note}\nGovkit-Session: ${sessionOf(ctx.env)}\n`});
-  return {output: `${said} Committed on its own; the Meaning's approval is not touched.\n${after.map(l => l + '\n').join('')}`};
+  const along = unfinished ? ' The unfinished text in the plan file was committed with it.' : '';
+  return {output: `${said} Committed on its own.${along}${approvalLine(repo, t.name, reachOnly, out)}\n${after.map(l => l + '\n').join('')}`};
 }
 
 function setRatings(ctx, t, stage, {words, owner, why}) {
   const {repo} = ctx, found = stage === 'open' ? openArtifact(repo, t.name) : resolveDraftIn(draftDir(repo, t, stage));
   if (!found) throw refuse('no-plan-draft', 'retry-safe', `the plan of ${t.label} has no draft to set a rating in.`, NOTHING_WRITTEN);
   const rel = found.path, file = stage === 'open' ? join(repo, rel) : found.path, text = found.text, form = readForm(words);
-  if (stage === 'open') {
-    const head = headArtifact(repo, t.name)?.text ?? null;
-    if (head === null || head !== text) throw refuse('plan-changed', 'stop', `the plan of ${t.label} has uncommitted changes; commit them first.`, NOTHING_WRITTEN);
-  }
+  const committed = stage === 'open' ? headArtifact(repo, t.name)?.text ?? null : null;
+  if (stage === 'open' && !editAllowsRating(repo, t.name, committed, text)) throw refuse('plan-changed', 'stop', `the plan of ${t.label} has uncommitted changes to its ratings or to a section the owner approved; commit them or put them back first.`, NOTHING_WRITTEN);
   const k = parsePlan(text).ratings;
   if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give --owner "<their words>" or --why "<reason>".', NOTHING_WRITTEN);
   const ownerWords = owner === undefined ? undefined : oneLine(owner, '--owner');
   const reasons = ratingReasons(form.changes, why, owner), now = f => RATINGS.indexOf(k[f].rating);
-  const todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating);
   for (const c of form.changes) if (!k[c.factor].line) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no ${LABEL[c.factor]} line.`, NOTHING_WRITTEN);
+  // On an open change the owner's words are recorded also for a rating that stays, unless they already hold it.
+  const held = stage === 'open' && ownerWords !== undefined ? ledgerAtHead(repo, t.name) : null;
+  const todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating || (held && !ownerSet(c.factor, c.rating, k[c.factor].reason, held)));
+  const asked = Object.fromEntries(form.changes.filter(c => c.factor !== 'openness').map(c => [c.factor, c.rating]));
+  if (stage === 'open' && ownerWords === undefined && Object.keys(asked).length) {
+    const low = minimumProblems(repo, {name: t.name, plan: parsePlan(text), asked});
+    if (low.length) throw refuse('rating-below-minimum', 'stop', low.join(' '), NOTHING_WRITTEN);
+  }
   if (ownerWords === undefined) {
     if (stage === 'open') {
       const floor = branchRatchetFloor(repo, t, rel);
@@ -89,7 +119,7 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating line.`, NOTHING_WRITTEN);
   const after = [];
   after.push(standingTextSafe(ctx, t.name, parsePlan(out).ratings));
-  return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${todo.map(c => `${c.factor}: ${reasons[c.factor]}`).join('; ')}`, said: `Ratings of ${t.label}: ${todo.map(c => `${c.factor} ${k[c.factor].rating || 'none'} → ${c.rating}`).join(', ')}.`, after});
+  return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${todo.map(c => `${c.factor}: ${reasons[c.factor]}`).join('; ')}`, said: `Ratings of ${t.label}: ${todo.map(c => `${c.factor} ${k[c.factor].rating || 'none'} → ${c.rating}`).join(', ')}.`, after, before: stage === 'open' ? hashSections(text).ratings : null, unfinished: stage === 'open' && committed !== text, reachOnly: todo.every(c => c.factor === 'reach')});
 }
 
 function setPhaseOneRatings(ctx, t, stage, {words, owner, why}) {

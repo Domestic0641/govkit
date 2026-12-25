@@ -11,7 +11,21 @@ import {findingsOf, roundsSince} from './finding-core.mjs';
 export const LEDGER_DRAFT = /^(research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
 export const planYesLine = t => `put the reviewed plan to the owner (govkit advance ${t.name} --check prints the ask), then record their yes: govkit advance ${t.name} --owner "<their words>"`;
 
-const isRealOwner = e => { const a = hv(e, 'authority'); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
+export const isRealOwner = e => { const a = hv(e, 'authority'); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
+// Whether a plan approval still holds: it binds the text, or the owner gave it and only reach moved since, by recorded `level` steps that
+// join its ratings to those of now. Risk and openness can make a plan review due, so a change of either asks the owner again.
+export function approvalStands(approval, entriesAfter, text) {
+  const v = verifyApprovalHashes(approval, text);
+  if (v.ok) return true;
+  if (!isRealOwner(approval) || v.changed.length !== 1 || v.changed[0] !== 'ratings') return false;
+  let at = v.recorded.ratings;
+  for (const e of entriesAfter.filter(x => hv(x, 'kind') === 'owner-answer' && hv(x, 'action') === 'level')) {
+    const read = label => new RegExp(`^- ${label}: (sha256:[0-9a-f]+)$`, 'm').exec(e.body ?? '')?.[1];
+    if (!/^level: reach (?:low|middle|high) \(/.test(hv(e, 'summary')) || !at || read('ratings before') !== at) return false;
+    at = read('ratings');
+  }
+  return at === v.current.ratings;
+}
 const intentHashIn = e => /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body ?? '')?.[1] ?? null;
 // When a plan review is due, from the ledger and the Intent at the commit it read: 'first' | 'intent' | 'check' | 'second' | 'owner' | null.
 export function planReviewDue({ledger = [], text = '', thenText = null, ratings = null} = {}) {
@@ -20,7 +34,7 @@ export function planReviewDue({ledger = [], text = '', thenText = null, ratings 
   const idx = es.findLastIndex(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
   if (idx < 0) return 'first';
   const last = es[idx], after = es.slice(idx + 1);
-  if (after.some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e) && (!text || !isChangeFormat(text) || verifyApprovalHashes(e, text).ok))) return null;
+  if (after.some((e, i) => hv(e, 'kind') === 'approval' && !isIntentYes(e) && (!text || !isChangeFormat(text) || approvalStands(e, after.slice(i + 1), text)))) return null;
   if (hv(last, 'route') === 'findings') {
     let prev = null;
     for (const e of es.slice(0, idx)) if (hv(e, 'kind') === 'approval' && isRealOwner(e)) prev = intentHashIn(e) ?? prev;

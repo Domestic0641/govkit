@@ -1,9 +1,14 @@
 // Shared change snapshot and four-milestone verdict for `govkit advance` and completion.
-import {git, codeId, commitOf} from './git-store.mjs';
+import {git, codeId, commitOf, readAt} from './git-store.mjs';
+import {defaultOrHead} from './inputs.mjs';
+import {parseLedger} from './records-core.mjs';
+import {ratingProblems} from './level-core.mjs';
+import {CHANGE_PREFIX, planLedger} from './paths.mjs';
 import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn} from './plan.mjs';
-import {reviewedPlan, planReviewCurrent, trailersOf} from './plan-state.mjs';
+import {readConfig} from './config.mjs';
+import {reviewedPlan, planReviewCurrent, trailersOf, defaultName} from './plan-state.mjs';
 import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCovers} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {projectInputs} from './verification-inputs.mjs';
@@ -23,8 +28,8 @@ const sumNumstat = rows => rows.reduce((s, l) => {
   return s + (Number(a) || 0) + (Number(d) || 0);
 }, 0);
 
-/** Collect git diff stats, hunks, changed/unplanned files, authorship, and warm-anchor usage. */
-function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirty, loopMinTasks = 3}) {
+/** The files the plan's tasks write and those the branch changed (with `includeDirty`, also uncommitted), leaving out the plan's own folder. */
+export function changeFiles(repo, {name, plan, tip, defRef, includeDirty}) {
   const baseTip = (git(repo, ['merge-base', defRef, tip], {soft: true}) ?? '').trim() || defRef;
   const taskList = (plan?.tasks ?? []).filter(x => x.n !== null);
   const taskWriteFiles = [...new Set(taskList.flatMap(tk => assignmentOf(tk, {actions: tk.actions}).write ?? []).filter(Boolean))];
@@ -39,6 +44,26 @@ function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirt
     : [];
   const changedFiles = [...new Set([...diffFiles, ...dirtyFiles])];
   const files = [...new Set([...changedFiles, ...taskWriteFiles])];
+  return {baseTip, taskList, taskWriteFiles, diff, dirtyFiles, changedFiles, files};
+}
+
+// Why the reach or risk of `plan` is too low for the files it writes, one text for each; none when the default branch names no minimums.
+// The ledger is read as committed at HEAD. `asked` holds the ratings an agent asks for, which no earlier yes of the owner lets through.
+export function minimumProblems(repo, {name, plan, asked}) {
+  const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
+  const minimums = readConfig(repo, defRef).ratingMinimums;
+  if (!minimums) return [];
+  const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
+  let entries = [];
+  if (!asked) try { entries = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries; } catch { /* none */ }
+  const {files} = changeFiles(repo, {name, plan, tip, defRef, includeDirty: true});
+  const ratings = asked ? Object.fromEntries(Object.entries(asked).map(([factor, rating]) => [factor, {rating}])) : plan?.ratings;
+  return ratingProblems({name, ratings, files, entries, minimums});
+}
+
+/** Collect git diff stats, hunks, changed/unplanned files, authorship, and warm-anchor usage. */
+function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirty, loopMinTasks = 3}) {
+  const {baseTip, taskList, taskWriteFiles, diff, dirtyFiles, changedFiles, files} = changeFiles(repo, {name, plan, tip, defRef, includeDirty});
   const unplannedEdits = taskWriteFiles.length ? changedFiles.filter(f => !pathIn(f, taskWriteFiles)) : [];
 
   const diffLines = sumNumstat(lines(diff(['--numstat'], baseTip, [tip]))) + (includeDirty ? sumNumstat(lines(diff(['--numstat'], tip))) : 0);

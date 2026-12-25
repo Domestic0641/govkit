@@ -95,9 +95,12 @@ Every governed change progresses through four milestones via `govkit advance <na
    kind (`mechanical`, `standard`, `complex`). If planning reveals a
    needed Intent revision, propose it inline so one owner yes covers
    both. Separate `plan-review.md` runs only on high risk, high
-   openness, or protected surfaces. A plan gets one full review and one
-   check of the fixes at most (a full one at high risk with high openness
-   or reach) before the owner decides; a changed Intent starts it again.
+   openness, or protected surfaces. A project's `govkit.yaml` can set the
+   lowest reach or risk of a change that writes a file it names
+   (`rating_minimums`); only the owner's words go below it. A plan gets
+   one full review and one check of the fixes at most (a full one at high
+   risk with high openness or reach) before the owner decides; a changed
+   Intent starts it again.
 3. **Delivered (`execute.md`, `worker.md`, `delivery-review.md`):** Build
    cohesive slices in-context in the change worktree (green checkpoint
    per slice) or delegate `standard`/`mechanical` slices via `govkit` /

@@ -1,6 +1,7 @@
 // Pure rating reason, validation, ratchet, and rewrite helpers. No I/O imports.
 import {FACTORS, RATINGS, parsePlan} from './plan.mjs';
 import {hv, collapse} from './target-core.mjs';
+import {namedFilesIn} from './gates-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
 export const LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'}, OWNER_MARK = ' · set by the owner: ';
@@ -36,10 +37,34 @@ function ratingsRange(lines) {
   return i => i > start && i < end;
 }
 
+// Whether the owner set this rating: a `level` entry with their words names factor and rating together, and the reason carries those words.
+export function ownerSet(factor, rating, reason, entries = []) {
+  return (entries ?? []).some(e => {
+    const authority = hv(e, 'authority').trim();
+    if (hv(e, 'kind') !== 'owner-answer' || hv(e, 'action') !== 'level' || hv(e, 'route') !== 'owner-override' || !authority || /^(none|none needed|agent)\b/i.test(authority)) return false;
+    if (!String(reason ?? '').includes(`set by the owner: ${authority}`)) return false;
+    // Only the list of ratings ahead of the owner's words counts, never the words themselves.
+    return (e.body ?? '').split('\n').some(l => l.startsWith('- ') && l.includes(OWNER_MARK) && l.slice(2, l.indexOf(' · ')).split(', ').includes(`${factor} ${rating}`));
+  });
+}
+
+// What is wrong with a reach or a risk below the minimum of the files written, one text for each such rating. `minimums` is the
+// project's setting, or null. A missing or unknown rating is checkPlan's to report.
+export function ratingProblems({name, ratings = {}, files = [], entries = [], minimums}) {
+  return ['reach', 'risk'].flatMap(factor => {
+    const {rating, reason = ''} = ratings?.[factor] ?? {};
+    if (!RATINGS.includes(rating)) return [];
+    // The highest need first: a file named at two levels keeps the higher one.
+    const above = (minimums?.[factor] ?? []).filter(m => RATINGS.indexOf(m.minimum) > RATINGS.indexOf(rating)).sort((a, b) => RATINGS.indexOf(b.minimum) - RATINGS.indexOf(a.minimum));
+    const needs = above.flatMap(m => namedFilesIn(files, [m.path]).map(file => ({file, minimum: m.minimum})));
+    const hit = [...new Set(needs.map(n => n.file))];
+    if (!hit.length || ownerSet(factor, rating, reason, entries)) return [];
+    const min = needs[0].minimum, more = hit.length > 3 ? ` and ${hit.length - 3} more` : '', one = hit.length === 1;
+    return [`${LABEL[factor]} is ${rating}, but ${hit.slice(0, 3).join(', ')}${more} ${one ? 'needs' : 'need'} a higher one: govkit.yaml sets ${one ? 'its minimum' : 'their highest minimum'} at ${min}. Raise it: govkit level ${name} ${factor} ${min} --why "<reason>". Only the owner can keep it lower: govkit level ${name} ${factor} ${rating} --owner "<their words>".`];
+  });
+}
+
 export function ratchetFloorFromHistory(commits = [], ledgerEntries = [], seedFloor = null) {
-  const ownerOverrides = (ledgerEntries ?? []).filter(e =>
-    hv(e, 'kind') === 'owner-answer' && hv(e, 'action') === 'level' && hv(e, 'route') === 'owner-override' && hv(e, 'authority') && !/^(none|none needed|agent)\b/i.test(hv(e, 'authority').trim())
-  ).map(e => ({authority: hv(e, 'authority').trim(), body: e.body ?? ''}));
   const floor = {};
   const applySeed = src => { if (!src) return; for (const f of FACTORS) { const raw = typeof src[f] === 'string' ? src[f] : src[f]?.rating; if (RATINGS.includes(raw) && (!floor[f] || RATINGS.indexOf(raw) > RATINGS.indexOf(floor[f]))) floor[f] = raw; } };
   applySeed(seedFloor);
@@ -48,7 +73,7 @@ export function ratchetFloorFromHistory(commits = [], ledgerEntries = [], seedFl
     if (!floor[f] || RATINGS.indexOf(r) > RATINGS.indexOf(floor[f])) { floor[f] = r; continue; }
     if (RATINGS.indexOf(r) < RATINGS.indexOf(floor[f])) {
       const reason = c.ratings?.[f]?.reason ?? '';
-      if (ownerOverrides.some(o => reason.includes(`set by the owner: ${o.authority}`) && o.body.includes(`${f} `) && o.body.includes(r))) floor[f] = r;
+      if (ownerSet(f, r, reason, ledgerEntries)) floor[f] = r;
     }
   }
   return floor;

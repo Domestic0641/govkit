@@ -10,7 +10,7 @@ const isStr = v => typeof v === 'string' && v.trim() !== '';
 const isBool = v => typeof v === 'boolean';
 const isStrList = (v, minLen = 0) => Array.isArray(v) && v.length >= minLen && v.every(isStr);
 const tierIdx = t => RATINGS.indexOf(t);
-const normPath = p => String(p ?? '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '');
+const normPath = p => String(p ?? '').replace(/\\/g, '/').split('/').filter(s => s !== '.').join('/').replace(/\/{2,}/g, '/').replace(/^\/+/, '');
 const matchesPrefix = (path, prefix) => (prefix.endsWith('/') ? path.startsWith(prefix) : path === prefix || path.startsWith(`${prefix}/`));
 
 export function parseGatesConfig(doc) {
@@ -52,6 +52,12 @@ export function protectedSurfaceTouched(paths = [], capabilityDeltas = [], confi
   const hasCapabilityDeltas = Boolean(config?.protectedSurfaces?.capabilityDeltasAlwaysProtected && Array.isArray(capabilityDeltas) && capabilityDeltas.length > 0);
   const reasons = [...(matchedPaths.length ? [`protected paths: ${matchedPaths.join(', ')}`] : []), ...(hasCapabilityDeltas ? [`declared capability deltas (${capabilityDeltas.length})`] : [])];
   return {protected: matchedPaths.length > 0 || hasCapabilityDeltas, reasons, matchedPaths, hasCapabilityDeltas};
+}
+
+// The files that count as writing a named one, each once: a named file, a file in a named folder, or a written folder that holds one.
+export function namedFilesIn(files = [], paths = []) {
+  const named = (paths ?? []).map(normPath).filter(Boolean);
+  return [...new Set((files ?? []).map(normPath))].filter(p => p && named.some(n => matchesPrefix(p, n) || matchesPrefix(n, p)));
 }
 
 export function isAllLowUnprotected(input = {}, config) {
@@ -140,7 +146,7 @@ export function evaluateMilestones(snapshot, config) {
   // Delivered: the project check and every task proof pass on the current code, and a delivery review passed where one is due.
   const isolateCommon = ratchet.risk === 'high' || surface.protected || Boolean(s.mixedAuthorship) || Boolean(s.mechanicalFlagged);
   const reviewerMode = ratchet.executionMode === 'in-context' && !s.hasWorker
-    ? (isolateCommon || ratchet.isolated ? 'isolated' : 'none')
+    ? (allLowUnprotected && !isolateCommon && !ratchet.isolated ? 'none' : 'isolated')
     : (isolateCommon || execution.exceedsWorkerBounds ? 'isolated' : 'same-context');
   const taskProofs = Array.isArray(s.taskProofs) ? s.taskProofs : [];
   const delivered = milestone('delivered', 'Delivered', [

@@ -40,8 +40,10 @@ check:
         - AGENTS.md
 actions:
   planning:
+    rules: ["Rate risk high when a change alters what the installed kit refuses, lets through, writes or deletes in other projects."]
     read: ["govkit/docs/placement.md: when a task changes instruction text, place each rule by it"]
   plan-review:
+    rules: ["Rate risk high when a change alters what the installed kit refuses, lets through, writes or deletes in other projects."]
     read: ["govkit/docs/placement.md: when instruction text changes, test each rule's place against it"]
   delivery-review:
     read: ["govkit/docs/placement.md: when instruction text changes, test each rule's place against it"]

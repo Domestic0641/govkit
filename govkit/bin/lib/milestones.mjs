@@ -19,7 +19,7 @@ import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {draftEvidenceEntries} from './deliver-core.mjs';
 import {hashSections} from './section-hash.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {evaluateChange} from './gate-snapshot.mjs';
+import {evaluateChange, minimumProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
@@ -416,11 +416,13 @@ function advanceRun(ctx, name, opts = {}) {
   const prOut = outFor(ctx, {target: t.label, action: 'plan-review'}).length > 0 || Boolean(latestHandResult(repo, 'plan-review-', ledger)) || (existsSync(draftPath) && hv(parseLedger(readFileSync(draftPath, 'utf8')).entries[0] ?? {header: []}, 'summary') !== '');
   const due = text ? planReviewDue(repo, t, {ledger, text}) : null;
   const step = stepOf({text, ledger, last, disposed, ...ev, drafted: draftEvidence(repo, t.name).length > 0, reviewPending: prOut}), f = {verdict: ev.verdict, digest: gatesLoaded.digest, gatesConfig: gatesLoaded.config, plan, def, branch, readiness: ev.readiness, confirm: ev.confirm && !disposed, intentChanged};
+  const tooLow = () => minimumProblems(repo, {name: t.name, plan});
   if (step === 'plan' || step === 'plan-review') {
     const open = {intentChanged, openedAt: parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(t.name)], {soft: true}) ?? '').split('\n')[0], changeFile(t.name)) ?? '').ratings?.openness?.rating};
     if (intentChanged || opts.intentOnly) f.intentBad = intentProblems(repo, text, defRef, '', false, open);
-    if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open})];
+    if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open}), ...tooLow()];
   }
+  if (step === 'delivery-review') f.ratingProblems = tooLow();
   if (step === 'plan') { f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); }
   if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
   if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, due);
@@ -429,7 +431,7 @@ function advanceRun(ctx, name, opts = {}) {
     const recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
     const pending = pendingQueue(repo, t.name), many = ev.verdict.execution.mode === 'worker' && pending.length >= 2, evidence = join(draftDir(repo, t, 'open'), 'plan-ledger.evidence.md');
     let cmd = []; try { cmd = readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { /* none */ }
-    const deliveryProblems = !pending.length ? deliveryProblemsFor(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}) : [];
+    const deliveryProblems = !pending.length ? [...deliveryProblemsFor(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}), ...tooLow()] : [];
     Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck});
     Object.assign(f, {loop: activeLoopFor(repo, {target: t.label, action: 'execute'}), out: outFor(ctx, {target: t.label, action: 'execute'}), pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems});
   }

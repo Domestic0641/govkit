@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {planReviewDue, sincePlanReview} from '../../govkit/bin/lib/plan-state-core.mjs';
+import {planReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {findingsOf, joinFindings, blockingProblem, roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
@@ -80,6 +80,26 @@ test('V1: when a plan review is due, for each ledger', () => {
   assert.equal(due(ledger(pr(1, 'findings', {reviewer: 'same context · planner'}), pr(2, 'findings')), base, base), 'check', 'in-session findings before independent do not trigger owner stop');
   assert.equal(due(ledger(pr(1, 'findings')), base, null), 'second', 'blocked review whose commit is gone');
   assert.equal(due(ledger(pr(1, 'passed')), base, null), 'intent', 'passed review whose commit is gone');
+});
+
+test('V3: an approval stands after recorded changes of reach alone, and after nothing else', () => {
+  const at = o => planWith(o), base = at({reach: 'middle'}), up = at({reach: 'high'}), risky = at({risk: 'high', reach: 'middle'}), both = at({risk: 'high', reach: 'high'});
+  const step = (n, from, to, what, name = 'p1') => ent(n, 'owner-answer', `action: level\nroute: raised\nauthority: none needed\nsummary: level: ${what} (plan ${name})`,
+    `## Rounds answered\n- ${what}\n- ratings before: ${hashSections(from).ratings}\n- ratings: ${hashSections(to).ratings}\n`);
+  const stands = (text, ...after) => approvalStands(ledger(ap(1, base))[0], ledger(ap(1, base), ...after).slice(1), text);
+  assert.equal(stands(base), true);
+  assert.equal(stands(up, step(2, base, up, 'reach high')), true);
+  for (const name of ['risk-fix', 'reach-fix']) assert.equal(stands(up, step(2, base, up, 'reach high', name)), true, name);
+  assert.equal(stands(risky, step(2, base, risky, 'risk high', 'reach-fix')), false, 'risk raised');
+  assert.equal(stands(at({openness: 'high', reach: 'middle'}), step(2, base, at({openness: 'high', reach: 'middle'}), 'openness high')), false, 'openness raised');
+  assert.equal(stands(both, step(2, base, both, 'risk high, reach high')), false, 'risk and reach together');
+  assert.equal(stands(up), false, 'edited by hand');
+  assert.equal(stands(up, step(2, risky, up, 'reach high')), false, 'a hand edit before the step');
+  assert.equal(stands(both, step(2, base, up, 'reach high')), false, 'a hand edit after the step');
+  assert.equal(stands(at({reach: 'high', task: 'Proof: `test -s search.txt` shows the file'}), step(2, base, up, 'reach high')), false, 'another edit of the plan');
+  const auto = ledger(ap(1, base, {authority: 'auto-approved (all-low unprotected)'}), step(2, base, up, 'reach high'));
+  assert.equal(approvalStands(auto[0], auto.slice(1), up), false, 'the kit approved the plan by itself');
+  assert.equal(due(ledger(pr(1, 'findings'), ap(2, base), step(3, base, up, 'reach high')), up, up), null, 'no plan review comes due');
 });
 
 test('V2: blocking form, wrapped finding joining, packet guidance, tamper refusal and old ledgers', () => {

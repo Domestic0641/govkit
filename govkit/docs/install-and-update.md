@@ -257,6 +257,29 @@ number, is refused when the file is read, naming the key, so a mistyped key
 is not passed over. The kit counts nothing: the number is a limit the session
 is told, not one a command enforces. An update leaves the setting alone.
 
+## Files that need a higher rating
+
+A project can name files that need at least a given reach or risk. A change
+that writes one cannot be rated lower without the owner's words. In
+`govkit.yaml`, with `middle` or `high` under `reach` and `risk`:
+
+    rating_minimums:
+      reach:
+        high:
+          - src/core/router.js
+      risk:
+        high:
+          - db/migrations/
+
+End a folder with a slash. A path covers that file, or everything under it
+when it is a folder. The setting is read from the default branch, so a
+change cannot loosen its own minimum, and an update leaves it alone. Another key or level, an empty or
+wrong value, and a path that is absolute, holds `..` or `*` or names the
+whole project are refused, naming the key. Nothing warns when a named file
+is renamed: its entry then does nothing. Use the setting only once the kit
+version that knows it is on the default branch; an earlier one refuses it.
+Choose few files: `govkit rule ratings` says how.
+
 ## Archiving completed plans
 
 By default an accepted plan's folder (`plans/<name>/`) stays on the default
