@@ -8,7 +8,7 @@ import {acceptanceRecord, readRecorded} from '../../govkit/bin/lib/measure.mjs';
 import {fileCorrectedResearch} from '../../govkit/bin/lib/hand-takein.mjs';
 import {advance, start, items, next} from '../../govkit/bin/lib/milestones.mjs';
 import {accepted} from '../../govkit/bin/lib/complete.mjs';
-import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {draftsDir} from '../../govkit/bin/lib/paths.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
@@ -91,6 +91,42 @@ test('records archive: on, the plan folder is on records and gone from main, cap
   const done = completionOf(git(repo, 'show', 'records:plans/p1/ledger.md'));
   assert.deepEqual([hv(done, 'authority'), hv(done, 'outcome')], [OWNER, 'accepted'], "the owner path files its completion entry, on the owner's words");
   assert.ok(deliveredIds(repo, 'main').includes('p1'), 'an archived accepted plan still counts as delivered');
+}));
+
+const ARCHIVE_ON = 'records:\n  archive_plans: true\ncheck:\n  command: ["true"]\n';
+const recordsTip = repo => git(repo, 'for-each-ref', '--format=%(objectname)', 'refs/heads/records').trim();
+
+test('records archive: when main moves or its checkout is dirty at the last step, nothing is filed and the retry is accepted', () => inRepo(repo => {
+  seed(repo); commitOnMain(repo, 'govkit.yaml', ARCHIVE_ON);
+  const wt = checkedAndReviewed(repo), before = recordsTip(repo);
+  commitOnMain(repo, 'first.txt', 'one\n');   // main moved since the check, so the check runs again and `say` is called during the merge
+  let said = 0;
+  assert.throws(() => advance({...ctx(wt), say: () => { if (!said++) commitOnMain(repo, 'other.txt', 'from another session\n'); }}, 'p1', {owner: 'yes'}), /default-moved/);
+  assert.equal(said > 0, true, 'main moved while the merge was built');
+  assert.equal(recordsTip(repo), before, 'nothing is filed when main moved');
+  writeFileSync(join(repo, 'other.txt'), 'not committed\n');
+  assert.throws(() => advance(ctx(wt), 'p1', {owner: 'yes'}), /primary-dirty/);
+  assert.equal(recordsTip(repo), before, 'nothing is filed when the checkout is dirty');
+  git(repo, 'checkout', '-q', '--', 'other.txt');
+  assert.equal(advance(ctx(wt), 'p1', {owner: 'yes'}).transition, 'accepted');
+  assert.equal(parseLedger(git(repo, 'show', 'records:plans/p1/ledger.md')).entries.filter(e => hv(e, 'kind') === 'completion').length, 1);
+}));
+
+test('records archive: a ledger filed by an attempt that never merged is kept and noted, and one that differs is refused', () => inRepo(repo => {
+  seed(repo); commitOnMain(repo, 'govkit.yaml', ARCHIVE_ON);
+  const wt = checkedAndReviewed(repo), path = 'plans/p1/ledger.md', mine = readFileSync(join(wt, path), 'utf8');
+  const early = appendEntry(mine, 'entry: ?\nkind: completion\nrecord: plan-ledger\nplan: p1\nroute: accepted\nsummary: the early attempt\noutcome: accepted\n\nnote: a line of the body\n');
+  const file = content => { if (recordsTip(repo)) git(repo, 'branch', '-D', 'records'); commitRecords({repo, files: [{path, content}], message: 'an earlier attempt'}); };
+  const main = git(repo, 'rev-parse', 'main');
+  file(early.replace('summary: plan approved: p1', 'summary: something else'));
+  assert.throws(() => advance(ctx(wt), 'p1', {owner: 'yes'}), /archive-failed/);
+  assert.equal(git(repo, 'rev-parse', 'main'), main, 'a ledger that differs is not merged over');
+  file(early);
+  assert.equal(advance(ctx(wt), 'p1', {owner: 'yes'}).transition, 'accepted');
+  const all = parseLedger(git(repo, 'show', `records:${path}`)).entries, [first, last] = all.slice(-2);
+  assert.equal(all.length, parseLedger(mine).entries.length + 2);
+  assert.deepEqual([hv(first, 'summary'), hv(first, 'note'), hv(last, 'authority'), last.number], ['the early attempt', 'this attempt was not merged; see the acceptance after it', 'yes', first.number + 1]);
+  assert.match(first.raw, /\n\nnote: a line of the body$/, 'the body is left as it was');
 }));
 
 // A scratch home with the planner's Claude log in the change's worktree folder: one owner message after the request, one kit command.

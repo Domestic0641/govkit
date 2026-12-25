@@ -4,7 +4,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync,
 import {join, dirname, basename, relative} from 'node:path';
 import {git, inCommand, readsChanged, readAt, commitOf, listAt, isAncestor, changeAt} from './git-store.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
-import {commitRecords, RECORDS_PRIVATE, recordsRemoteOf} from './store.mjs';
+import {commitRecords, readRecord, RECORDS_PRIVATE, recordsRemoteOf} from './store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {CHANGE_PREFIX, RECORDS_BRANCH, planLedger, worktreeDir, requirementsFile, REQUIREMENTS_PATH, within} from './paths.mjs';
 import {hashSections} from './section-hash.mjs';
@@ -122,6 +122,18 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
 }
 
+// The ledger to file. An earlier attempt may have filed it before the default branch moved: when `filed` is this ledger with only
+// acceptances after it, those are kept and noted, and this acceptance goes last. Any other difference is left for the store to refuse.
+const NOT_MERGED = 'this attempt was not merged; see the acceptance after it';
+function afterEarlierAttempts(mine, filed) {
+  if (filed === null) return mine;
+  const a = parseLedger(mine).entries, b = parseLedger(filed).entries, own = a.slice(0, -1), extra = b.slice(own.length);
+  const isCompletion = e => !!e && hv(e, 'kind') === 'completion';
+  if (!isCompletion(a.at(-1)) || !extra.length || !extra.every(isCompletion) || own.some((e, i) => e.raw.trimEnd() !== b[i].raw.trimEnd())) return mine;
+  const noted = raw => { const i = raw.indexOf('\n\n'), head = i < 0 ? raw : raw.slice(0, i); return setHeaderLine(head, 'note', NOT_MERGED) + raw.slice(head.length); };
+  return appendEntry(extra.reduce((text, e) => text.replace(e.raw, () => noted(e.raw)), filed), a.at(-1).raw);
+}
+
 export const accepted = (...a) => inCommand(() => acceptedRun(...a));
 function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   const {repo} = ctx, ready = acceptanceReady(ctx, {t, started, owner, preview: false});
@@ -186,6 +198,14 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   if (said) { said.shape = ready.shape; said.gate = `Accepted: ${acceptance.mode} (${digest.slice(0, 19)})`; said.diff = gateSnap.changedFiles.length ? diffLines(repo, gateSnap.baseTip, tip, gateSnap.changedFiles) : []; }
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again.`, 'Nothing was changed.');
   if (commitOf(repo, `refs/heads/${branch}`) !== tip) throw refuse('candidate-moved', 'retry-safe', `${branch} moved while the merge was built.`, 'Nothing was changed.');
+  if (archive && archived.length) {
+    // Filing comes before the default branch moves, so what would stop that move is looked at first: a refusal then leaves nothing filed.
+    readsChanged();
+    const at = commitOf(repo, `refs/heads/${def}`), top = worktreeOf(repo, def);
+    if (at !== m.base) throw refuse('default-moved', 'retry-safe', `${def} is at ${at}, not ${m.base}.`, 'Nothing was changed.');
+    if (top && git(top, ['status', '--porcelain', '--untracked-files=no']).trim()) throw refuse('primary-dirty', 'owner-action', `the default branch's checkout ${top} has uncommitted changes.`, 'Nothing was changed.');
+    archived = archived.map(f => f.path === planLedger(t.name) ? {...f, content: afterEarlierAttempts(f.content, readRecord(repo, f.path, {remote: archiveRemote}))} : f);
+  }
   if (archive && archived.length) try { commitRecords({repo, files: archived, message: `archive: plan ${t.name}`, remote: archiveRemote, markPrivate: archivePrivate}); } catch (e) { throw refuse('archive-failed', 'stop', `the plan's files could not be committed to ${RECORDS_BRANCH}: ${firstLine(e)}`, 'Nothing was changed.'); }
   const a = advance({repo, base: m.base, merge: m.merge});
   if (!a.ok) throw refuse(a.code, a.code === 'default-moved' ? 'retry-safe' : a.code === 'primary-dirty' ? 'owner-action' : 'stop', a.code === 'primary-dirty' ? `the default branch's checkout ${primaryTop(repo)} has uncommitted changes: ${a.detail}.` : a.detail, 'Nothing was changed.');
