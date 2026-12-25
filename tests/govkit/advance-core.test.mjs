@@ -155,7 +155,7 @@ const facts = (o = {}) => ({verdict: verdict(), digest: 'sha256:abc', plan: pars
 test('Plan approved: an invalid plan is refused, the ask needs the owner\'s yes, and all-low unprotected work is approved automatically', () => {
   refused('plan-invalid', () => decideOpen(t, 'plan', facts({bad: ['Tests: missing']}), {}), /Tests: missing/);
   refused('plan-invalid', () => decideOpen(t, 'plan-review', facts({bad: ['Tests: missing']}), {}));
-  assert.match(decideOpen(t, 'plan', facts(), {check: true}).result.output, /^Milestones \[sha256:abc\]: intent agreed pass · .*\n\n### How it will be built[\s\S]*Ask the owner, then: govkit advance p1/);
+  assert.match(decideOpen(t, 'plan', facts(), {check: true}).result.output, /^Milestones \[sha256:abc\]: intent agreed pass · .*\n\n### Decisions for you\n[\s\S]*Build this plan, or a smaller one\?[\s\S]*### How it will be built[\s\S]*Ask the owner, then: govkit advance p1/);
   refused('owner-action', () => decideOpen(t, 'plan', facts(), {}), /Plan approved needs the owner's yes/);
   const auto = decideOpen(t, 'plan', facts({verdict: verdict({allLow: true})}), {});
   assert.deepEqual(auto.effects.map(e => e.kind), ['approve-plan', 'commit']);

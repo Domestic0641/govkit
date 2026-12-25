@@ -547,14 +547,16 @@ test('the plan ask puts the alternatives, exclusions, risks, ratings and the lim
 test('checkPlan accepts a Tests section of none with a reason', () => {
   assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, '- V1 [suite everyday] Search · a missing file · cheapest at unit level · cheaper: no lower layer catches it · task 1', '- none, because no behaviour changes.')), planCtx()), []);
 });
-test('a decision may carry an "Ask" line: the ask on a plan prints those decisions first, each with its question, the choice recommended, the options rejected and the reason; a plan with none prints as before', () => {
+test('the plan ask opens with the choice between the plan and a smaller way, then the decisions that carry an "Ask" line, each with its question, the choice recommended, the options rejected and the reason', () => {
   assert.ok(PLAN.includes(ASKED), 'the fixture holds the decision');
   const d = parsePlan(PLAN).decisions.find(x => x.title === 'How to search'), plan = parsePlan(WITH_ASK()), shown = planShown(plan);
-  assert.deepEqual([parsePlan(PLAN).decisions.map(x => x.ask).join(''), decisionsShown(parsePlan(PLAN))], ['', []]);
-  assert.ok(shown.startsWith('### Decisions for you\n'), shown);
-  for (const part of ['**1. Should search read the notes file each time?**', d.choice, d.rejected, d.why]) assert.ok(shown.includes(part), part);
-  assert.equal(shown.slice(shown.indexOf('### How it will be built')), planShown(parsePlan(PLAN)), 'the rest of the ask is unchanged');
-  assert.equal(shown.split('**1. ').length, 2, 'a decision with no Ask line stays in the plan');
+  const bare = planShown(parsePlan(PLAN)), built = s => s.slice(s.indexOf('### How it will be built'));
+  assert.deepEqual([parsePlan(PLAN).decisions.map(x => x.ask).join(''), decisionsShown({})], ['', []]);
+  for (const s of [shown, bare]) assert.match(s, /^### Decisions for you\n\n.*\n\n\*\*1\. Build this plan, or a smaller one\?\*\*\n\n- Recommended: this plan\n- Smaller way weighed: Reading the file by hand: slower, and no better\.\n/);
+  for (const part of ['**2. Should search read the notes file each time?**', d.choice, d.rejected, d.why]) assert.ok(shown.includes(part), part);
+  assert.equal(built(shown), built(bare), 'the rest of the ask is unchanged');
+  assert.doesNotMatch(built(shown), /Reading the file by hand/, 'the smaller way is asked once');
+  assert.ok(!bare.includes('**2. '), 'a decision with no Ask line stays in the plan');
   assert.deepEqual(checkPlan(plan, planCtx()), []);
   assert.deepEqual(checkPlan(parsePlan(WITH_ASK('')), planCtx()), ['Decisions: "How to search" has an empty Ask; write the question in the owner\'s words, or leave the line out']);
 });

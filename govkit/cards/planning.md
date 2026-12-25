@@ -10,7 +10,7 @@
 
 **Finish:**
 - Run `govkit advance <name> --check`. A `note:` never stops the plan; a refusal names something missing that the owner or a worker needs.
-- Present the plan, a one-line routing summary, and any decisions in one stop ending "Say yes to …" (all-low unprotected work goes straight to execution).
+- Present the plan, a one-line routing summary, and every decision `--check` prints, in one stop ending "Say yes to …" (all-low unprotected work goes straight to execution). Open your own message with the first of them: this plan or a smaller one, and what the smaller one would miss.
 - Run `govkit advance <name>` for a due plan review and for all-low work; with `--owner "<their words>"` to record the owner's yes.
 
 **Rules & Standards:** `govkit rule ratings`, `research`, `findings`, `follow-ups` · `govkit standard code-design`, `testing`.

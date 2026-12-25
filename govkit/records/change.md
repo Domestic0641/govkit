@@ -118,8 +118,8 @@ Because <the reason>.
 
 ## Simpler alternatives considered
 > When: beyond
-> One to three simpler ways weighed and why not chosen, or why this is simplest.
-- <simpler way and why not chosen>
+> One to three simpler ways, the smallest first, or why this is simplest. The owner is asked to choose between them and the plan.
+- <simpler way, what it would miss, and why not chosen>
 
 ## Risks and assumptions
 > When: beyond

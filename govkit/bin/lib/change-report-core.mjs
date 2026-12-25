@@ -4,7 +4,7 @@ import {compareMoves, CASE, ASSERT, SKIP, SILENCE, bare} from './test-moves-core
 export const CODE = /\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|swift|scala|cs|c|h|cc|cpp|hpp|sh|sql|vue|svelte|css|scss|html)$/;
 export const TEST = /(?:^|\/)(?:tests?|__tests__|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)(?:test_[^/]*|conftest)\.py$|_test\.(?:py|go)$/;
 // Known tool settings, any file whose name holds baseline, suppressions, allowlist or known-violations, and govkit.yaml.
-const RULES = /(?:^|\/)(?:eslint\.config\.\w+|\.eslintrc(?:\.\w+)?|[jt]sconfig[\w.-]*\.json|\.?ruff\.toml|pyproject\.toml|setup\.cfg|tox\.ini|pytest\.ini|\.?mypy\.ini|\.?pylintrc|pyrightconfig\.json|\.flake8|\.importlinter|biome\.jsonc?|\.jscpd\.json|\.golangci\.ya?ml|\.dependency-cruiser\.\w+|(?:jest|vitest)\.config\.\w+|\.mocharc(?:\.\w+)?|\.(?:c8|nyc)rc(?:\.json)?|knip\.jsonc?|\.pre-commit-config\.yaml)$|(?:baseline|suppressions|allowlist|known-violations)[^/]*$|^govkit\.yaml$/i;
+const RULES = /(?:^|\/)(?:eslint\.config\.\w+|\.eslintrc(?:\.\w+)?|[jt]sconfig[\w.-]*\.json|\.?ruff\.toml|pyproject\.toml|setup\.cfg|tox\.ini|pytest\.ini|\.?mypy\.ini|\.?pylintrc|pyrightconfig\.json|\.flake8|\.?importlinter(?:\.toml)?|biome\.jsonc?|\.jscpd\.json|\.golangci\.ya?ml|\.dependency-cruiser\.\w+|(?:jest|vitest)\.config\.\w+|\.mocharc(?:\.\w+)?|\.(?:c8|nyc)rc(?:\.json)?|knip\.jsonc?|\.pre-commit-config\.yaml)$|(?:baseline|suppressions|allowlist|known-violations)[^/]*$|^govkit\.yaml$/i;
 const MANIFEST = /(?:^|\/)(?:package\.json|pyproject\.toml|requirements[^/]*\.txt)$/;
 const OTHER_MANIFEST = /(?:^|\/)(?:go\.mod|Cargo\.toml|Gemfile|pom\.xml|build\.gradle(?:\.kts)?|composer\.json|Package\.swift|environment\.ya?ml|setup\.py|Pipfile|[^/]*\.csproj)$/;
 

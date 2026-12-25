@@ -33,6 +33,8 @@ test('a Python change shows the same', () => {
     file('pyproject.toml', {add: ['x']}),
     file('requirements-dev.txt', {add: ['ruff==1']}),
     file('ruff-baseline.json', {add: ['x']}),
+    file('tools/structure/importlinter.toml', {add: ['x'], del: ['y']}),
+    file('.importlinter', {add: ['x']}),
     file('go.mod', {add: ['x']}),
   ];
   const said = report(diff, {
@@ -41,7 +43,7 @@ test('a Python change shows the same', () => {
   });
   assert.equal(said['New dependencies'], 'uvicorn, pytest (pyproject.toml); ruff (requirements-dev.txt); go.mod changed');
   assert.equal(said['Tests removed or loosened'], 'tests/test_a.py: tests -1 +0, assertions -1 +0, skips added 1');
-  assert.equal(said['Rules loosened or changed'], 'pkg/a.py: silencing comments added 2; pyproject.toml +1 -0; ruff-baseline.json +1 -0');
+  assert.equal(said['Rules loosened or changed'], 'pkg/a.py: silencing comments added 2; pyproject.toml +1 -0; ruff-baseline.json +1 -0; tools/structure/importlinter.toml +1 -1; .importlinter +1 -0');
   assert.match(said.Size, /plan: the plan gives none$/);
 });
 

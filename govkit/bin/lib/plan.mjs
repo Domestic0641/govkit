@@ -510,15 +510,15 @@ function workerMixLines(plan, slots = null) {
 
 export function decisionsShown(plan) {
   const mine = (plan?.decisions ?? []).filter(d => String(d.ask ?? '').trim()), one = s => collapse(String(s ?? '').replace(/`/g, ''));
-  if (!mine.length) return [];
-  return [[DECISIONS_HEAD, '', 'A yes to the plan takes the recommended choice of each; say which you want otherwise.', ...mine.flatMap((d, i) => ['', `**${i + 1}. ${one(d.ask)}**`, '', `- Recommended: ${one(d.choice)}`, `- Other options, not recommended: ${one(d.rejected)}`, `- Why: ${one(d.why)}`])].join('\n')];
+  const smaller = (plan?.alternatives ?? []).map(a => `- Smaller way weighed: ${one(a)}`), items = [...(smaller.length ? [['Build this plan, or a smaller one?', '- Recommended: this plan', ...smaller]] : []), ...mine.map(d => [one(d.ask), `- Recommended: ${one(d.choice)}`, `- Other options, not recommended: ${one(d.rejected)}`, `- Why: ${one(d.why)}`])];
+  return items.length ? [[DECISIONS_HEAD, '', 'A yes to the plan takes the recommended choice of each; say which you want otherwise.', ...items.flatMap(([ask, ...lines], i) => ['', `**${i + 1}. ${ask}**`, '', ...lines])].join('\n')] : [];
 }
 
 // The Plan ask (workflow R1): what will be built, the ratings, the actions that need a yes, and the owner's choice.
 export function planShown(plan, {slots = null, intentChanged = false, gatesConfig = null} = {}) {
   const part = label => { const t = partOf(plan?.meaning, label); return t ? ['', `### ${label}`, '', t] : []; }, rules = placementHighlight(plan);
   const mix = workerMixLines(plan, slots), ex = plan?.executionExceptions;
-  const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'), ...part('Simpler alternatives considered'), ...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
+  const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'),...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
     ...(!ex || ex.none || !ex.text?.trim() ? [] : ['', '### Execution exceptions', '', ex.text.trim()]), ...(mix.length ? ['', ...mix] : []), '',
     '### The ratings', '', ...ratingLines(plan.ratings), '', afterYes(plan, gatesConfig)].join('\n');
   const actions = (plan?.actions ?? []).map(a => collapse(String(a).replace(/`/g, ''))).filter(Boolean);
