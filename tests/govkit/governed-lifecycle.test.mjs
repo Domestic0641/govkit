@@ -23,20 +23,21 @@ test('the worker card stays minimal even asked whole, and planning serves the in
   assert.match(planCard, /## planning · Write the Plan from approved Intent/);
 });
 
-test('Plan approved skips plan review for low and medium unprotected work; requires it on high risk/openness or protected surfaces', () => {
+test('Plan approved skips plan review only for all-low unprotected work', () => {
   const snap = (ratings, files = ['src/a.mjs']) => ({
     ratings, files, capabilityDeltas: [], sections: ['intent', 'plan.meaning', 'plan.tasks'],
     records: {changeArtifact: true, planReview: false, planApproval: true, ownerApprovalForProtected: true},
     taskCount: 1, policyDigest: 'sha256:test',
   });
+  const low = {risk: 'low', openness: 'low', reach: 'low'};
   const review = (ratings, files) => evaluateMilestones(snap(ratings, files), REAL_GATES).milestones.plan_approved;
-  assert.equal(review({risk: 'low', openness: 'low', reach: 'low'}).review, 'skipped');
-  assert.equal(review({risk: 'middle', openness: 'middle', reach: 'high'}).review, 'skipped');
-  assert.equal(review({risk: 'middle', openness: 'middle', reach: 'high'}).status, 'pass', 'a skipped review does not hold the plan');
-  assert.equal(review({risk: 'high', openness: 'low', reach: 'low'}).review, 'required');
-  assert.equal(review({risk: 'low', openness: 'high', reach: 'low'}).review, 'required');
-  assert.ok(review({risk: 'low', openness: 'high', reach: 'low'}).reasons.includes('missing-record:planReview'));
-  assert.equal(review({risk: 'low', openness: 'low', reach: 'low'}, ['capabilities/workflow.md']).review, 'required');
+  assert.equal(review(low).review, 'skipped');
+  assert.equal(review(low).status, 'pass', 'a skipped review does not hold the plan');
+  for (const raised of [{risk: 'middle'}, {openness: 'middle'}, {reach: 'middle'}, {reach: 'high'}]) {
+    assert.equal(review({...low, ...raised}).review, 'required', JSON.stringify(raised));
+    assert.ok(review({...low, ...raised}).reasons.includes('missing-record:planReview'));
+  }
+  assert.equal(review(low, ['capabilities/workflow.md']).review, 'required');
 });
 
 test('records archive: config refuses a non-boolean and other keys under records', () => {

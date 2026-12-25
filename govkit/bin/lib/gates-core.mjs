@@ -126,14 +126,14 @@ export function evaluateTaskExecution(task = {}, config) {
 export function evaluateMilestones(snapshot, config) {
   const s = snapshot ?? {}, files = Array.isArray(s.files) ? s.files : [], sections = new Set(Array.isArray(s.sections) ? s.sections : []), rec = s.records ?? {};
   const surface = protectedSurfaceTouched(files, s.capabilityDeltas, config), execution = evaluateTaskExecution({...s, files}, config), ratchet = execution.ratchet;
-  const allLowUnprotected = ratchet.risk === 'low' && ratchet.openness === 'low' && ratchet.reach === 'low' && !surface.protected;
+  const allLowUnprotected = isAllLowUnprotected({ratings: ratchet, files, capabilityDeltas: s.capabilityDeltas}, config);
   const milestone = (id, name, reasons, extra = {}) => ({id, name, status: reasons.length ? 'fail' : 'pass', reasons, ...extra});
 
   // Intent agreed: the owner's yes, recorded against the Intent's hash.
   const intent = milestone('intent_agreed', 'Intent agreed', [...(!sections.has('intent') ? ['missing-section:intent'] : []), ...(!rec.intentApproval ? ['missing-record:intentApproval'] : [])]);
 
   // Plan approved: the owner's yes on the plan (all-low unprotected work is approved automatically), after a plan review where one is due.
-  const planReview = !surface.protected && ratchet.risk !== 'high' && ratchet.openness !== 'high' ? 'skipped' : 'required';
+  const planReview = allLowUnprotected ? 'skipped' : 'required';
   const plan = milestone('plan_approved', 'Plan approved', [
     ...['intent', 'plan.meaning', 'plan.tasks'].filter(sec => !sections.has(sec)).map(sec => `missing-section:${sec}`),
     ...(!RATINGS.includes(s.ratings?.risk) || !RATINGS.includes(s.ratings?.openness) || !RATINGS.includes(s.ratings?.reach) ? ['missing-ratings'] : []),

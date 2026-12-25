@@ -28,11 +28,11 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 (plan `standards-a-project-cannot-drop`)
 
 ### Requirement: Plan review runs only when design risk warrants it (R2)
-Separate plan review runs only for high-risk, high-openness, or protected-surface changes, and reviews design and risks rather than file-level guesses.
+Every plan gets a separate plan review unless risk, openness and reach are all low and no protected surface is touched, and the review reads design and risks rather than file-level guesses.
 
-#### Scenario: Plan review skipped on low/medium unprotected work
-- WHEN a change is low or medium risk and openness and touches no protected surface
-- THEN it proceeds directly from owner plan approval to execution without a separate plan-review round
+#### Scenario: Plan review skipped on low unprotected work
+- WHEN a plan is put forward for the owner's approval
+- THEN it goes to an independent plan review first when any rating is middle or high or a protected surface is touched, and goes on without one only when all three are low and nothing protected is touched; a plan already approved without a review it now needs gets one before any later step, and its delivery review then reads all the work built
 
 #### Scenario: Plan review focuses on design and risks
 - WHEN a plan review runs
@@ -42,7 +42,7 @@ Separate plan review runs only for high-risk, high-openness, or protected-surfac
 - WHEN a plan reviewer returns a blocking finding
 - THEN it names one of four reasons (not what the owner agreed to, breaks a requirement, harm that is hard to undo, a seriously flawed design) and what to do instead, or the record is refused; any other finding is a case to test or a remark
 
-(plan `review-convergence`)
+(plan `restore-plan-review-for-middle-work`)
 
 ### Requirement: Findings settle locally without cascading re-reviews (R3)
 Review findings are fixed directly where raised, rework routes back cleanly with the findings attached and files rework evidence through `advance`, and small corrections do not force unnecessary full plan-review and delivery-review cascades.

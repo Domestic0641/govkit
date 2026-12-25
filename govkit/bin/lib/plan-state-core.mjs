@@ -13,7 +13,7 @@ export const planYesLine = t => `put the reviewed plan to the owner (govkit adva
 
 export const isRealOwner = e => { const a = hv(e, 'authority'); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
 // Whether a plan approval still holds: it binds the text, or the owner gave it and only reach moved since, by recorded `level` steps that
-// join its ratings to those of now. Risk and openness can make a plan review due, so a change of either asks the owner again.
+// join its ratings to those of now. A change of risk or openness asks the owner again; a raised reach can still make a plan review due.
 export function approvalStands(approval, entriesAfter, text) {
   const v = verifyApprovalHashes(approval, text);
   if (v.ok) return true;

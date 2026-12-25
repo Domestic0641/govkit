@@ -74,7 +74,7 @@ milestones:
     summary: The owner agrees what is wanted.
   plan_approved:
     name: Plan approved
-    summary: The plan is written, reviewed when high-risk or protected, and approved by the owner.
+    summary: The plan is written, reviewed unless all three ratings are low and nothing is protected, and approved by the owner.
   delivered:
     name: Delivered
     summary: The work is built, proofs pass, and delivery is reviewed.

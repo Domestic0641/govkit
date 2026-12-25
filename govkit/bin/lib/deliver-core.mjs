@@ -180,8 +180,13 @@ export function projectCoverage(pass, expected, {allowNone = false} = {}) {
   if ((pass.code !== undefined && pass.code !== want.code) || (pass.onto !== undefined && pass.onto !== want.onto)) return null;
   return pass;
 }
+// The delivery reviews a later one may build on: those filed after the first independent plan review, or all when there is none.
+export function standingReviews(entries) {
+  const first = entries.findIndex(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
+  return entries.slice(first + 1).filter(e => hv(e, 'kind') === 'delivery-review');
+}
 export function correctedTasks(es) {
-  const at = es.findLastIndex(e => hv(e, 'kind') === 'delivery-review');
+  const review = standingReviews(es).at(-1), at = review ? es.lastIndexOf(review) : -1;
   if (at < 0) return null;
   const n = [...new Set(es.slice(at + 1).filter(e => hv(e, 'kind') === 'evidence').map(e => Number(hv(e, 'task'))).filter(Number.isInteger))].sort((a, b) => a - b);
   return n.length ? n : null;

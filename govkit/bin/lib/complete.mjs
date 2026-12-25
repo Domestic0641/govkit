@@ -21,7 +21,7 @@ import {hv, firstLine} from './target-core.mjs';
 import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
 import {checkIntakeCaller} from './place-state.mjs';
 import {followUpsOf, set as setFollowUp} from './follow-up.mjs';
-import {passOfEntries, projectCoverage} from './deliver.mjs';
+import {passOfEntries, projectCoverage, reviewBase} from './deliver.mjs';
 import {recordedLines} from './deliver-core.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
@@ -111,11 +111,11 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
     if (mt.status === 1) { conflict = true; conflictFiles = mt.stdout.split('\n').slice(1).filter(Boolean).slice(0, 6); }
   }
   const run = readRun(repo, t.name), partialCheck = Boolean(run?.request?.tasks?.length);
-  const revForAsk = reviewedPlan(repo, t);
+  const askBase = reviewBase(repo, t);
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
   const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview});
   if (!merged) notes.push(...raiseNotes(repo, {name: t.name, tip, kitRoot}));
-  const diffFiles = revForAsk?.commit ? (git(repo, ['diff', '--name-only', `${revForAsk.commit}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
+  const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
   const ask = [shown, recordedLines(simpleLedger, run?.output), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
@@ -172,7 +172,7 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   };
   readsChanged();
   const passes = [started?.projectPass, run?.verdicts?.project === 'passed' ? {...run, at: 'the delivery check'} : null, passOfEntries(simpleLedger)].filter(Boolean); let hit = null;
-  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say, reviewBase: reviewedPlan(repo, t)?.commit ?? null, covered: expected => (hit = passes.find(p => projectCoverage(p, expected)) ?? null)});
+  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say, reviewBase: reviewBase(repo, t), covered: expected => (hit = passes.find(p => projectCoverage(p, expected)) ?? null)});
   if (m.ok && m.check === 'passed' && dir && m.inputs) updateStart(dir, cur => ({...cur, projectPass: {code: m.code, onto: m.base, at: 'an earlier check of this route', state: 'passed', verdicts: {project: 'passed'}, inputs: {version: m.inputs.version, project: m.inputs.id}}}));
   if (m.ok && m.check === 'covered') m.check = `passed at ${hit.at} on this code; not run again`;
   if (!m.ok) {

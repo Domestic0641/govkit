@@ -116,6 +116,18 @@ const verdict = ({review = 'skipped', reviewerMode = 'fresh', accept = 'owner-ac
   milestones: {intent_agreed: {name: 'Intent agreed', status: 'pass'}, plan_approved: {name: 'Plan approved', status: 'fail', review}, delivered: {name: 'Delivered', status: 'fail', reviewerMode}, accepted: {name: 'Accepted', status: 'fail', mode: accept}}});
 const planYes = parseLedger('# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n').entries;
 
+test('V2: an approved plan whose due review is missing goes to plan review from every later step', () => {
+  const text = PLAN(), h = hashSections(text), ledger = parseLedger(`# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n\n## Approved\nintent: ${h.intent}\nratings: ${h.ratings}\nplan.meaning: ${h.plan.meaning}\nplan.tasks: ${h.plan.tasks}\n`).entries;
+  const delivered = {action: 'execute', route: 'delivered'}, passed = {action: 'delivery-review', route: 'passed'};
+  const cases = {execute: {}, 'deliver-check': {last: delivered, checkCurrent: false}, 'delivery-review': {last: delivered}, accept: {last: passed}};
+  const step = (o, review, planReview) => stepOf({text, ledger, last: null, verdict: verdict({review}), snapshot: {records: {planReview}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}, ...o});
+  for (const [expected, o] of Object.entries(cases)) {
+    assert.equal(step(o, 'required', false), 'plan-review', expected);
+    assert.equal(step(o, 'required', true), expected, 'the review made, it goes on');
+    assert.equal(step(o, 'skipped', false), expected, 'no review needed');
+  }
+});
+
 test('stepOf: plan, plan review, execute, delivery check, delivery review and accept', () => {
   const s = (o = {}) => stepOf({ledger: planYes, last: null, verdict: verdict(), snapshot: {records: {planReview: false}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}, ...o});
   assert.equal(s({ledger: []}), 'plan');

@@ -1,14 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
+import {advance, start, next} from '../../govkit/bin/lib/milestones.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {SEP} from '../../govkit/bin/lib/records-core.mjs';
-import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN} from './fixtures.mjs';
-import {openAndPlan, passPlanReview} from './flow.mjs';
+import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {newEntry} from '../../govkit/bin/lib/records.mjs';
+import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN, deltas, fill, read, kitRoot} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, commitDraft, draftsIn} from './flow.mjs';
+import {fake, standInWatcher, writeResult, packetOf, cleanup} from './hand-shared.mjs';
+
+test.after(cleanup);
 
 test('advance --check reports an Intent Depends on item that has no reason', () => inRepo(repo => {
   seed(repo);
@@ -150,3 +155,48 @@ test('the Milestone 2 plan ask shows planWarnings as notes, and only when there 
   const cited = askOf(base.replace('- none needed, because nothing is unknown.', '- #1: what the report found.'), `# Research${SEP}entry: 1\nkind: report\nrecord: research\nsummary: entry 1\n\n`);
   assert.match(cited, /Ask the owner, then:/);
 });
+
+// A plan rated middle that touches nothing protected, approved with no review, its work built by then: in `reviewed` also delivery-reviewed, as the kit allowed before.
+function takeOver(repo, reviewed) {
+  seed(repo);
+  const wt = openAndPlan(repo, {plan: FIXTURE_PLAN('Original intent.').replace(deltas(), deltas({noChange: true})).replace('Where: here', 'Where: a worker')});
+  const c = {...ctx(wt), launcher: fake().l, pollMs: 5, startWatcher: standInWatcher()};
+  const draft = (kind, extra) => {
+    const file = join(draftsIn(wt), `plan-ledger.${kind}.md`);
+    mkdirSync(draftsIn(wt), {recursive: true});
+    writeFileSync(file, newEntry(kitRoot, 'plan-ledger', kind, {plan: 'p1', action: kind === 'evidence' ? 'execute' : kind, route: 'pending', date: '2026-12-20', session: 's1', base: git(wt, 'rev-parse', '--short', 'HEAD').trim()}));
+    fill(file, {extra});
+    writeFileSync(file, read(file).replace('## Actions that needed a yes\nFilled in.', '## Actions that needed a yes\nnone').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno').replace('## Proof observed\nFilled in.', '## Proof observed\n- V1: ran it → passed'));
+    return file;
+  };
+  const evidence = () => draft('evidence', {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'});
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+  if (reviewed) {
+    commitDraft(wt, 'p1', evidence(), 'execute', 'delivered', 'delivery-review');
+    commitDraft(wt, 'p1', draft('delivery-review', {summary: 'OLD-REVIEW'}), 'delivery-review', 'passed', 'completion');
+  }
+  assert.equal(next(c, {name: 'p1'}).milestone, 'plan');
+  const handed = unit => {
+    start(c, {action: unit, name: 'p1'});
+    const out = hand(c, {name: 'p1', unit}), id = /(plan-review|delivery-review)-\d+[\w-]*/.exec(out.handId ?? out.id ?? out.output)[0];
+    writeResult(wt, id, {summary: `${unit} done`, reviewer: 'independent · test', level: 'review'});
+    const result = join(wt, '.govkit', 'hand', id, 'result.md');
+    writeFileSync(result, read(result).replace('## Findings\nFilled in.', '## Findings\nnone'));
+    return id;
+  };
+  handed('plan-review');
+  advance(c, 'p1');
+  assert.doesNotMatch(advance(c, 'p1', {check: true}).output, /Plan approved needs|Ask the owner/);
+  if (!reviewed) evidence();
+  advance(c, 'p1');
+  advance(c, 'p1');
+  const packet = packetOf(wt, handed('delivery-review'));
+  assert.match(packet, /### Range\n\n[0-9a-f]+\.\.[0-9a-f]+/);
+  assert.match(packet, /### Diff stat\n\n(`{3,})[^\n]*\n(?:(?!\1)[\s\S])*search\.txt/);
+  assert.match(packet, /EVIDENCE-MARK/);
+  assert.doesNotMatch(packet, /This is a re-review|Earlier review, by commit|no changes\n/);
+  advance(c, 'p1');
+  assert.match(advance(c, 'p1', {check: true}).output, /search\.txt/);
+}
+
+for (const reviewed of [false, true]) test(`V3: a plan approved with no review is taken over ${reviewed ? 'after its delivery review' : 'with its work uncommitted'}, and all of it is reviewed`, () => inRepo(repo => takeOver(repo, reviewed)));

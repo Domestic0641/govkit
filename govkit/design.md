@@ -37,7 +37,7 @@ It explains and never binds.
 |---|---|
 | `authority` | Owner-only authority, hash-bound approvals, always-ask list, direct-change override, and honest waivers. |
 | `workflow` | Four milestones, risk/openness/reach ratings, narrow protected surfaces, safe adjacent edits, squash-merge, strategic review before additions, and anti-bloat caps. |
-| `review` | Fresh diff+test delivery review, high-risk/protected plan review, local finding settlement, and pre-release subtraction. |
+| `review` | Fresh diff+test delivery review, plan review of all but all-low unprotected work, local finding settlement, and pre-release subtraction. |
 | `sessions` | Worktree ownership, single-mechanism unattended worker dispatch, watcher wakeups (the watcher tells the planner once; the timed check is the net), concise policy-driven cards, and proportional research. |
 | `models` | Two-file model resolution, tier-to-slot mapping, and worker ceiling with stable owner exceptions. |
 | `records` | Single `change.md` + `ledger.md`, clean squash history, and optional private `records` remote. |
@@ -94,9 +94,10 @@ Every governed change progresses through four milestones via `govkit advance <na
    new surface, a compact Design Basis, and cohesive slices tagged by
    kind (`mechanical`, `standard`, `complex`). If planning reveals a
    needed Intent revision, propose it inline so one owner yes covers
-   both. Separate `plan-review.md` runs only on high risk, high
-   openness, or protected surfaces. A project's `govkit.yaml` can set the
-   lowest reach or risk of a change that writes a file it names
+   both. Separate `plan-review.md` runs unless all three ratings are low
+   and no protected surface is touched, also for a plan approved before it
+   was due. A project's `govkit.yaml` can set the lowest reach or
+   risk of a change that writes a file it names
    (`rating_minimums`); only the owner's words go below it. It is the only
    list of files a project keeps; the protected paths are the kit's fixed
    boundary, and `govkit framework gates` shows both. A plan gets

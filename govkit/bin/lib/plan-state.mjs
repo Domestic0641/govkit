@@ -4,7 +4,7 @@ import {defaultOrHead, defaultDiverged, planText, holdsFor, completionOfTip} fro
 import {NAME, CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
 import {parseLedger} from './records-core.mjs';
 import {parsePlan} from './plan.mjs';
-import {protectedSurfaceTouched} from './gates-core.mjs';
+import {isAllLowUnprotected} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {refuse} from './refusal.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
@@ -49,8 +49,10 @@ export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govk
 const isSimpleOnBranch = (repo, t) => followsOf(planAt(repo, refOf(t), t.name))?.path === 'simple';
 function skipsReviewOnBranch(repo, t) {
   const text = planAt(repo, refOf(t), t.name), p = text ? parsePlan(text) : null, r = p?.ratings;
-  if (!p || !r?.present || r.risk?.rating === 'high' || r.openness?.rating === 'high') return false;
-  try { return !protectedSurfaceTouched((p.tasks ?? []).flatMap(x => (x.write ?? []).map(w => typeof w === 'string' ? w : w.path)).filter(Boolean), p.capabilities.some(c => c.ops.length) ? ['delta'] : [], loadGatesConfig(repo, {kitRoot: DEFAULT_KIT_ROOT}).config).protected; } catch { return false; }
+  if (!p || !r?.present) return false;
+  const files = (p.tasks ?? []).flatMap(x => (x.write ?? []).map(w => typeof w === 'string' ? w : w.path)).filter(Boolean);
+  const ratings = {risk: r.risk?.rating, openness: r.openness?.rating, reach: r.reach?.rating};
+  try { return isAllLowUnprotected({ratings, files, capabilityDeltas: p.capabilities.some(c => c.ops.length) ? ['delta'] : []}, loadGatesConfig(repo, {kitRoot: DEFAULT_KIT_ROOT}).config); } catch { return false; }
 }
 export const writtenPlan = (repo, t) => trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
 export const reviewedPlan = (repo, t) => {

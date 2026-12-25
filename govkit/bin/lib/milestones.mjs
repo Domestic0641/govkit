@@ -38,7 +38,7 @@ import {initiateCheck, reviewCovers, rewordedTasks, proveStaleTasks, draftEviden
 import {readRun} from './verification-run.mjs';
 import {renameSession, sameFolder} from './launch.mjs';
 import {branchRatchetFloor} from './level.mjs';
-import {trailersOf, verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, sinceReviewLines} from './plan-state.mjs';
+import {trailersOf, verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, sinceReviewLines, reviewedPlan} from './plan-state.mjs';
 import {SLOT, makePlace, checkPlace, checkIntakeCaller} from './place-state.mjs';
 import {resolveProfiles} from './models.mjs';
 import {exceptionContextOf, findingLinesOf, resultProblem} from './hand-core.mjs';
@@ -120,7 +120,7 @@ function currentMilestone(repo, t, stage) {
   const openF = findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'open');
   if (openF.length) return {stage, milestone: 'findings', openFindings: openF, next: `govkit finding list ${t.name}`};
   const planApproved = ledger.some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (!planApproved) return {stage, milestone: 'plan', next: `govkit advance ${t.name}`};
+  if (!planApproved || !reviewedPlan(repo, t)) return {stage, milestone: 'plan', next: `govkit advance ${t.name}`};
   if (last?.action === 'delivery-review' && last?.route === 'passed' && reviewCovers(repo, t.name, last.commit)) return {stage, milestone: 'accept', next: `govkit advance ${t.name} --owner "<their words>"`};
   if (last?.action === 'delivery-review' && last?.route === 'passed' || last?.action === 'execute' && last?.route === 'delivered') return {stage, milestone: 'verify', next: `govkit advance ${t.name}`};
   return {stage, milestone: 'execute', next: `govkit advance ${t.name}`};

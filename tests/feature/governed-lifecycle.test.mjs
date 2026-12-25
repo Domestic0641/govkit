@@ -224,6 +224,11 @@ test('without gates.yaml on main, a delivered middle-risk plan gets its delivery
   advance(c, 'p3', {owner: 'yes'});
   const wt = join(repo, '.govkit', 'worktrees', 'p3'), chPath = join(wt, 'plans', 'p3', 'change.md');
   writeFileSync(chPath, `${readFileSync(chPath, 'utf8').trimEnd()}\n\n${plan.slice(at)}`);
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'add plan');
+  let early = null;
+  try { early = advance(ctx(wt), 'p3', {owner: 'yes'}).transition; } catch { /* refused */ }
+  assert.notEqual(early, 'plan approved', 'no approval before the plan review');
+  passPlanReview(wt, 'p3');
   assert.equal(advance(ctx(wt), 'p3', {owner: 'yes'}).transition, 'plan approved');
   writeFileSync(join(wt, 'search.txt'), 'found\n');
   mkdirSync(join(wt, draftsDir('p3')), {recursive: true});
@@ -665,4 +670,27 @@ test('a delivery review that came back but was not taken in is filed by advance'
   writeFileSync(join(dir, 'result.md'), result);
   writeFileSync(join(dir, 'hand.json'), JSON.stringify({id: 'delivery-review-20261224000001', unit: 'delivery-review', action: 'delivery-review', plan: 'p1', target: 'plan p1', head: git(wt, 'rev-parse', 'HEAD').trim(), model: 'm', state: 'running', taken: false}));
   assert.equal(advance(ctx(wt), 'p1').transition, 'delivery-review: passed');
+}));
+
+test('V10: an approved all-low plan raised by an uncommitted edit goes to plan review, not to the owner', () => inRepo(repo => {
+  seed(repo);
+  const plan = PLAN().replace('Openness: middle: the owner is asked first', 'Openness: low: a fixture')
+    .replace('Where: here', 'Where: a worker')
+    .replace(/## Capability deltas[\s\S]*?(?=\n# Plan)/, `${deltas({noChange: true})}\n`);
+  const wt = openAndPlan(repo, {plan}), file = join(wt, 'plans', 'p1', 'change.md');
+  const next = () => advance(ctx(wt), 'p1', {check: true}).output;
+  assert.doesNotMatch(next(), /plan.review will be handed|Plan review/i);
+  const raised = {
+    risk: plan.replace('Risk: low', 'Risk: middle'),
+    openness: plan.replace('Openness: low', 'Openness: middle'),
+    reach: plan.replace('Reach: low', 'Reach: middle'),
+    protected: plan.replace('Write: ', 'Write: `capabilities/notes.md`, '),
+  };
+  for (const [what, text] of Object.entries(raised)) {
+    assert.notEqual(text, plan, what);
+    writeFileSync(file, text);
+    const out = next();
+    assert.match(out, /will be handed to a fresh reviewer/, `${what}: ${out}`);
+    assert.doesNotMatch(out, /Ask the owner/, what);
+  }
 }));

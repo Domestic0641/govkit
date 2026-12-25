@@ -1,5 +1,5 @@
 // Shared change snapshot and four-milestone verdict for `govkit advance` and completion.
-import {git, codeId, commitOf, readAt, changeAt} from './git-store.mjs';
+import {git, codeId, commitOf, readAt, changeAt, planAt} from './git-store.mjs';
 import {parseLedger} from './records-core.mjs';
 import {ratingProblems, raisedSince, uncoveredFiles, mostChanged, raiseNote, raiseLine} from './level-core.mjs';
 import {CHANGE_PREFIX, planLedger} from './paths.mjs';
@@ -7,7 +7,7 @@ import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn, parsePlan} from './plan.mjs';
 import {settingsInForce} from './config.mjs';
-import {reviewedPlan, planReviewCurrent, trailersOf} from './plan-state.mjs';
+import {planReviewCurrent, trailersOf} from './plan-state.mjs';
 import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCovers} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {projectInputs} from './verification-inputs.mjs';
@@ -18,7 +18,7 @@ import {plannedProofs} from './change-artifact.mjs';
 import {waiversOf} from './complete-core.mjs';
 import {hv} from './target-core.mjs';
 import {requirementsFile, REQUIREMENTS_PATH} from './paths.mjs';
-import {BLOCKING} from './deliver-core.mjs';
+import {BLOCKING, standingReviews} from './deliver-core.mjs';
 
 const PROJECT_OK = ['passed', 'none declared'];
 const lines = text => (text ?? '').split('\n').filter(Boolean);
@@ -110,7 +110,7 @@ function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirt
 // Whether the last delivery review's own reviewer may confirm the corrections instead of a fresh review: its findings are all settled, it was
 // not itself reopened, and no code changed since what it read (committed: `covers`; uncommitted: `dirty`).
 export function confirmsReview({ledger, findings, covers, dirty}) {
-  const review = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'), mine = findings.filter(f => f.entry === review?.number && f.status !== 'note');
+  const review = standingReviews(ledger).at(-1), mine = findings.filter(f => f.entry === review?.number && f.status !== 'note');
   return mine.length > 0 && mine.every(f => f.status !== 'open') && !/\breopened\b/.test(hv(review, 'reviewer')) && !dirty.length && covers(hv(review, 'base'));
 }
 
@@ -151,7 +151,7 @@ export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', i
     sections: [...(plan.intent ? ['intent'] : []), ...(Object.keys(plan.meaning ?? {}).length ? ['plan.meaning'] : []), ...(snap.taskList.length ? ['plan.tasks'] : [])],
     records: {
       intentApproval: approvals.length > 0,
-      planReview: planReviewCurrent(repo, t, {ledger, text: includeDirty ? planText(repo, t.name) : undefined}) || Boolean(reviewedPlan(repo, t)),
+      planReview: planReviewCurrent(repo, t, {ledger, text: includeDirty ? planText(repo, t.name) : planAt(repo, tip, t.name) ?? ''}),
       planApproval: approvals.some(e => hv(e, 'approved') !== 'intent'),
       ownerApprovalForProtected: Boolean(owner || approvals.some(e => hv(e, 'authority'))),
       deliveryReview: reviewCurrent,

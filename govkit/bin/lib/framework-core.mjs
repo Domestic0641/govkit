@@ -127,7 +127,7 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descr
     `## Gates · Four-milestone policy (${revisionLabel})\n`,
     `### Milestones\n${ms.map(m => `- **${m.name}**: ${m.summary}`).join('\n')}\n`,
     `### Decision rules\n` +
-      `- **Plan review:** skipped for low & medium unprotected work; required on high risk/openness or protected surfaces.\n` +
+      `- **Plan review:** skipped only when risk, openness and reach are all low and no protected surface is touched; required for all other work, also when its plan is already approved.\n` +
       `- **Research inline budget:** <= ${rb.maxLines ?? 400} lines (${(rb.tools ?? []).join(', ')}) when min(risk, openness) <= ${th.research?.inlineMaxMinRiskOpenness ?? 'low'}.\n` +
       `- **Execution mode:** in-context (all-low unprotected, command proof, warm anchor); worker (<= ${ex.workerMaxTasks ?? 2} tasks); serial loop (>= ${ex.loopMinTasks ?? 3} tasks).\n` +
       `- **Isolation bounds:** in-context <= ${di.inContextMaxLines ?? 50} lines / ${di.inContextMaxFiles ?? 2} files / ${di.inContextMaxHunks ?? 3} hunks; worker <= ${di.workerMaxLines ?? 150} lines / ${di.workerMaxFiles ?? 5} files / ${di.workerMaxHunks ?? 12} hunks.\n` +

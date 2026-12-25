@@ -15,6 +15,7 @@ import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, ownSession, operationsOf, setWakeup, sessionThere} from './launch.mjs';
 import {reopenSession} from './turns.mjs';
 import {fillDelivery, snapshotOf, reviewReadiness, checkCurrent, reviewBase, pendingTaskList, draftEvidence} from './deliver.mjs';
+import {standingReviews} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {minimumProblems} from './gate-snapshot.mjs';
 import {instructionTask, isPlannerSlot} from './gates-core.mjs';
@@ -24,7 +25,7 @@ import {oneLine} from './level-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded, shownPath, autoStart as targetAutoStart} from './target.mjs';
 import {hv, isIntentYes, firstLine} from './target-core.mjs';
-import {nextOf, reviewedPlan, checkReviewedPlan, planUnapproved, planReviewDue, holdsOfDraft} from './plan-state.mjs';
+import {nextOf, checkReviewedPlan, planUnapproved, planReviewDue, holdsOfDraft} from './plan-state.mjs';
 import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
 import {reviewForm} from './shape.mjs';
@@ -77,10 +78,10 @@ const planApproval = ledger => [...ledger].reverse().find(e => hv(e, 'kind') ===
 // A review reads the commit: the plan, its research and approval, and for delivery the check, the changed files and the evidence. A re-review
 // after findings reads the earlier review, its findings and the diff since, and is told what is unchanged instead of reading it all again.
 function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null) {
-  const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
+  const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3)).filter(p => unit !== 'plan-review' || p.startsWith(`plans/${t.name}/`));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   const artifact = changeAt(repo, 'HEAD', t.name), text = artifact?.text ?? '', plan = parsePlan(text), rel = artifact?.path ?? changeFile(t.name), ledger = ledgerAt(repo, t.name), inputs = [];
-  const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route')) && (unit !== 'plan-review' || /^independent\b/.test(hv(e, 'reviewer')))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
+  const earlier = (unit === 'delivery-review' ? standingReviews(ledger) : ledger).filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route')) && (unit !== 'plan-review' || /^independent\b/.test(hv(e, 'reviewer')))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = !!last && commitOf(repo, from) !== null;
   const isCheck = unit === 'plan-review' && due === 'check' && !forcedFresh;
   const fresh = unit === 'plan-review' && (forcedFresh || ['first', 'intent', 'second'].includes(due)), again = known && !fresh;
@@ -109,7 +110,7 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null) {
     const files = changedFilesLines(repo, t.name, text);
     inputs.push({heading: 'Changed files', body: files.length ? files.join('\n') : 'none'});
     if (!again) {
-      const base = reviewedPlan(repo, t)?.commit, range = base ? `${shortRefOf(repo, base)}..${shortRefOf(repo, 'HEAD')}` : null;
+      const base = reviewBase(repo, t), range = base ? `${shortRefOf(repo, base)}..${shortRefOf(repo, 'HEAD')}` : null;
       inputs.push({heading: 'Range', body: range ?? 'none (no review of this plan has passed)'}, {heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
       inputs.push(...(evidence.length ? evidence.map(e => ({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence', body: 'none'}]));
     }

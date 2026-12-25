@@ -46,7 +46,8 @@ const ledgerEntries = (text, evidence = true) => { try { return parseLedger(text
 const ledgerCommits = (repo, name) => (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
 const commitOfEntry = (repo, name, commits, number) => commits.find(h => ledgerEntries(readAt(repo, h, planLedger(name)), false).some(x => x.number === number));
 export const reviewBase = (repo, t) => {
-  const written = writtenPlan(repo, t), reviewed = reviewedPlan(repo, t), commit = (reviewed ?? written)?.commit;
+  const written = writtenPlan(repo, t), reviewed = reviewedPlan(repo, t), commit = (reviewed ?? written)?.commit, fork = commit && git(repo, ['merge-base', defaultOrHead(repo), commit], {soft: true})?.trim();
+  if (fork && codeId(repo, t.name, fork) !== codeId(repo, t.name, commit)) return fork; // code built before the review is read too
   if (!commit || !written || written.commit !== commit) return commit ?? null;
   const atCommit = planAt(repo, commit, t.name);
   if (atCommit === null) return commit;

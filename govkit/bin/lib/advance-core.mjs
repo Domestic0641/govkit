@@ -97,7 +97,8 @@ export function guardOpen(t, f, {owner, disposition}) {
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
 export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, readiness, confirm, drafted, reviewPending}) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending || (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) ? 'plan-review' : 'plan';
+  if (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) return 'plan-review';
+  if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending ? 'plan-review' : 'plan';
   const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
   // A confirmation has no code to rework: only drafted evidence still goes through execute.
   if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
