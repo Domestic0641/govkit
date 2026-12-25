@@ -1,12 +1,13 @@
 import test, {after, afterEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync, realpathSync, chmodSync, symlinkSync} from 'node:fs';
+import {mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync, realpathSync, chmodSync, symlinkSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from '../../govkit/bin/lib/integrate.mjs';
 import {makePlace, removePlace, placeToken} from '../../govkit/bin/lib/place-state.mjs';
 import {readConfig} from '../../govkit/bin/lib/config.mjs';
+import {fakePaseo} from '../govkit/fake-paseo.mjs';
 
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), 'kit-integrate-test-')));
 after(() => rmSync(ROOT, {recursive: true, force: true}));
@@ -326,7 +327,6 @@ test('removePlace refuses primary checkout and preserves unrelated primary-check
   const place = makePlace({
     repo: s2.repo, kitRoot, launcher, env: {GOVKIT_SESSION: 'sess-1'},
   }, {name: 'p3', label: 'plan p3'}, {dir: draftDir, started: {action: 'planning', target: 'plan p3'}, items: ['i1'], inSession: true});
-  assert.equal(place.ws, null);
   assert.equal(place.record.inSession, true);
   assert.equal(JSON.parse(readFileSync(join(place.newDir, '.start.json'), 'utf8')).inSession, true);
   assert.ok(placeToken(place.wt));
@@ -352,6 +352,23 @@ test('removePlace refuses primary checkout and preserves unrelated primary-check
   assert.deepEqual(cleaned, {removed: [place4.wt, 'change/p4'], kept: []});
   assert.equal(readFileSync(join(s2.repo, 'feature.txt'), 'utf8'), 'hello\n');
   assert.equal(readFileSync(join(s2.repo, 'unrelated.txt'), 'utf8'), 'keep me\n');
+});
+
+test('opening a change on Paseo makes no workspace; a failed opening leaves the folder as it found it', () => {
+  const s = setup(), paseo = fakePaseo(), ctx = {repo: s.repo, kitRoot: join(process.cwd(), 'govkit'), launcher: paseo.l, env: {}};
+  const open = (name, extra = {}) => {
+    const dir = join(s.repo, '.govkit', 'drafts', `plan-${name}`);
+    write(dir, '.start.json', JSON.stringify({action: 'planning', target: `plan ${name}`, stage: 'intent'}));
+    return makePlace({...ctx, ...extra}, {name, label: `plan ${name}`}, {dir, started: {action: 'planning', target: `plan ${name}`}});
+  };
+  open('p2');
+  assert.deepEqual(paseo.calls(), []);
+  const fail = {afterDrafts: () => { throw new Error('boom during open'); }}, folder = name => join(s.repo, '.govkit', 'worktrees', name);
+  assert.throws(() => open('p3', fail), /open-failed/);
+  assert.equal(existsSync(folder('p3')), false);
+  mkdirSync(folder('p4'), {recursive: true});
+  assert.throws(() => open('p4', fail), /open-failed/);
+  assert.deepEqual(readdirSync(folder('p4')), []);
 });
 
 test('publish: records go to no remote that is origin under another spelling of its address', () => {

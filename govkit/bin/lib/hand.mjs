@@ -1,5 +1,5 @@
 // Worker dispatch: hand a unit to a worker (planning, research, tasks and reviews) and hand a change on to a planner.
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, rmdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
@@ -26,7 +26,7 @@ import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded
 import {hv, isIntentYes, firstLine} from './target-core.mjs';
 import {nextOf, reviewedPlan, checkReviewedPlan, planUnapproved, planReviewDue, holdsOfDraft} from './plan-state.mjs';
 import {findingsOf} from './finding.mjs';
-import {ensurePlaceToken, releaseContinuation} from './place-state.mjs';
+import {ensureChangeFolder, ensurePlaceToken, releaseContinuation} from './place-state.mjs';
 import {startWatcher} from './watch.mjs';
 import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, RESUMED, directedEntry, findingLinesOf} from './hand-core.mjs';
 import {MINUTE, writeJson, readText, stamp, hands, checkouts, isOut, noLauncher, takeLock, changeLockPath, timerName, timerRecord, wakePrompt, clockOf} from './hand-store.mjs';
@@ -200,6 +200,12 @@ function launchWorker(id, folder, start) {
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
 }
+// The change's workspace on `path`. On Paseo a session without one would be untitled, so no id stops the start with the host's reason.
+function workspaceFor(l, repo, path, title) {
+  const ws = ensureWorkspace(l, {repo: primaryTop(repo), path, title});
+  if (l.kind === 'paseo' && !ws.id) throw new Error(`no workspace ${title} on ${path}: ${ws.why ?? 'no id'}`);
+  return ws;
+}
 // Sets the one timed check and the watcher that wakes the handing session when the worker ends (sessions R3).
 function attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel}) {
   const l = ctx.launcher, file = join(folder, 'hand.json'), ops = operationsOf(l);
@@ -336,16 +342,20 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const wsTitle = primaryResearch ? 'primary checkout' : t.name, logFile = join(folder, 'worker.log');
     const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
     const me = ownSession(l, env), expected = expectedFrom({unit, given: minutes === undefined ? undefined : Number(minutes)});
-    const ws = !primaryResearch && stage !== 'intent' ? ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle}) : {id: null};
     // A direction, or a confirmation, goes back to the session that knows the work when it can; only the start of the worker differs.
     const prior = (directed && !fresh) || confirm || isCheck ? handToReopen([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, unit, task: directed?.n, role}) : null;
     const reopened = prior ? reopenSession(l, prior.ref, `${RESUMED[unit]} ${prompt}`, {env, ...ctx.reopen}) : null;
-    const s0 = reopened?.ok ? {ref: prior.ref} : launchWorker(id, folder, () => startWorker(l, {child: !!me, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id}, prompt, logFile, env}));
+    // A resumed session stays in the workspace it was started in.
+    let ws = {id: reopened?.ok ? prior.workspace ?? null : null};
+    const s0 = reopened?.ok ? {ref: prior.ref} : launchWorker(id, folder, () => {
+      if (!primaryResearch) ws = workspaceFor(l, repo, repo, wsTitle);
+      return startWorker(l, {child: !!me, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id}, prompt, logFile, env});
+    });
     if (primaryResearch) ws.id = s0.workspace ?? null;
     const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
     const {timer, firstAt} = attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel: timerName(record)});
     const noticeSet = typeof record.watcher?.ref === 'string', timerSet = timer?.ok === true;
-    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !primaryResearch && !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
+    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
     if (!wait && (noticeSet || timerSet)) {
       return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`, noticeSet ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`, timerSet ? `first check: ${clockOf(firstAt, 'UTC')} UTC (twice the expected time), then every 10 minutes; the one timer: ${timerName(record)} (${timer.ids[0]})` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'})`, `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'} (see govkit rule workers).`].join('\n') + '\n', id};
     }
@@ -380,16 +390,25 @@ function handPlanningOn(ctx, {t, action, brief}) {
   let text; try { text = readFileSync(brief, 'utf8'); } catch (e) { throw refuse('no-brief', 'retry-safe', `the brief ${brief} cannot be read: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   if (!text.trim()) throw refuse('no-brief', 'retry-safe', `the brief ${brief} is empty.`, NOTHING_WRITTEN);
   const role = roleOf(ctx, UNIT_WORKFLOW.planning, {repo, plan: t.name, ratings: ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name)});
-  const {id, folder} = makeHandDir(repo, 'planning'), open = stageOf(repo, t) === 'open', me = ownSession(l, env), handedBy = me?.id ?? sessionOf(env ?? {});
-  let ws = {id: null}, place = null;
-  const s0 = launchWorker(id, folder, () => {
-    if (stageOf(repo, t) !== 'intent') place = ensurePlaceToken(repo);
-    if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: t.name});
-    return startWorker(l, {child: !!me, workspace: ws.id, cwd: repo, title: `planning · ${t.name}`, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: text, logFile: join(folder, 'worker.log')});
-  });
-  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', place, action, target: t.label, plan: t.name, head: headOf(repo), ...roleFields(role, l), ref: s0.ref, workspace: ws.id ?? null, state: 'handed-on', started: new Date().toISOString(), logFile: join(folder, 'worker.log'), handedBy});
+  // Paseo can move neither a session nor its workspace, so before approval the planner starts in the folder the worktree will take.
+  const stage = stageOf(repo, t), seat = l.kind === 'paseo' && stage === 'intent' ? ensureChangeFolder(repo, t.name) : null, cwd = seat?.dir ?? repo;
+  const top = primaryTop(repo), prompt = seat ? `This folder is empty until the Intent is approved. Until then run the kit as \`${top}/bin/govkit\` and read the project's files in \`${top}\`.\n\n${text}` : text;
+  const {id, folder} = makeHandDir(repo, 'planning'), me = ownSession(l, env), handedBy = me?.id ?? sessionOf(env ?? {});
+  let ws = {id: null}, place = null, s0;
+  try {
+    s0 = launchWorker(id, folder, () => {
+      if (stage !== 'intent') place = ensurePlaceToken(repo);
+      ws = workspaceFor(l, repo, cwd, t.name);
+      return startWorker(l, {child: !!me, workspace: ws.id, cwd, title: `planning · ${t.name}`, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt, logFile: join(folder, 'worker.log'), env});
+    });
+  } catch (e) {
+    // A session that may have started keeps its folder.
+    if (seat?.made && !e.message.startsWith('launch-uncertain ')) try { rmdirSync(seat.dir); } catch { /* not empty, or gone */ }
+    throw e;
+  }
+  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', place, action, target: t.label, plan: t.name, head: headOf(repo), ...roleFields(role, l), ref: s0.ref, workspace: ws.id ?? null, folder: cwd, state: 'handed-on', started: new Date().toISOString(), logFile: join(folder, 'worker.log'), handedBy});
   releaseContinuation(ctx, t.name);
-  return {output: [`handed planning on: ${id}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), `Not waited for: the new session owns this change from here, and runs govkit next ${t.name} itself.`].join('\n') + '\n', id};
+  return {output: [`handed planning on: ${id}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), `Not waited for: the new session owns this change from here, and runs govkit next ${t.name} itself.`].join('\n') + '\n', id};
 }
 // The planner this session handed the change to, while it is there: {id, title, ref, workspace, folder}, or null.
 export function plannerHolds(ctx, name) {
@@ -399,7 +418,7 @@ export function plannerHolds(ctx, name) {
     if (!me || me === 'unknown') return null;
     for (const {top: dir, h} of hands(new Set([changeFolderOf(ctx.repo, {name}), primaryTop(ctx.repo)]))) {
       if (h?.unit === 'planning' && h.state === 'handed-on' && h.plan === name && h.handedBy === me && h.ref !== me && sessionThere(l, h.ref))
-        return {id: h.id, title: h.title ?? `planning · ${name}`, ref: h.ref, workspace: h.workspace ?? null, folder: dir};
+        return {id: h.id, title: h.title ?? `planning · ${name}`, ref: h.ref, workspace: h.workspace ?? null, folder: h.folder ?? dir};
     }
   } catch { /* not there */ }
   return null;

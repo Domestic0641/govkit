@@ -9,7 +9,7 @@ import {sessionOf, primaryTop, defaultOrHead, defaultPair, worktreeOf} from './i
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {firstLine} from './target-core.mjs';
 import {updateStart, hasBranch, ensureExcluded} from './target.mjs';
-import {ensureWorkspace, ownSession} from './launch.mjs';
+import {ownSession} from './launch.mjs';
 import {heldBy, remember} from './session.mjs';
 import {LEDGER_DRAFT} from './plan-state-core.mjs';
 import {acceptedCompletionOf, hasAcceptedCompletion} from './plan-state.mjs';
@@ -21,11 +21,6 @@ const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() && read
 const continuationFile = wt => join(wt, '.govkit', 'continuation');
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 
-function workspaceLine(ctx, {path, title}) {
-  if (!ctx.launcher) return null;
-  try { const w = ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path, title}); return w.id ? `workspace: ${title} (${w.id})` : `workspace: not made (${w.why ?? 'no id'})`; }
-  catch (e) { return `workspace: not made (${firstLine(e)})`; }
-}
 export function placeToken(wt) {
   if (!wt) return null;
   try { return readFileSync(continuationFile(wt), 'utf8').trim(); }
@@ -111,9 +106,17 @@ export function checkPlace(ctx, t, dir) {
   }
   return {wt, moved};
 }
+// The change's folder before its place is made: made when it is missing, refused when something is in it. `made` says whether this call made it.
+export function ensureChangeFolder(repo, name) {
+  const dir = join(primaryTop(repo), worktreeDir(name)), made = !existsSync(dir);
+  if (folderTaken(dir)) throw refuse('plan-exists', 'stop', `the folder ${dir} already exists and is not empty.`, NOTHING_WRITTEN);
+  mkdirSync(dir, {recursive: true});
+  return {dir, made};
+}
 export function makePlace(ctx, t, {dir, started, record: extra = {}, inSession = false}) {
   const {repo} = ctx, branch = CHANGE_PREFIX + t.name, {wt, moved} = checkPlace(ctx, t, dir), newDir = join(wt, draftsDir(t.name));
   ensureExcluded(repo);
+  const hadFolder = existsSync(wt);
   let ok = false, created = false;
   try {
     git(repo, ['worktree', 'add', '-q', '--no-track', '-b', branch, wt, defaultOrHead(repo)]);
@@ -126,10 +129,11 @@ export function makePlace(ctx, t, {dir, started, record: extra = {}, inSession =
     ctx.afterDrafts?.(wt); readsChanged(); ok = true;
     rmSync(dir, {recursive: true, force: true});
     if (inSession) bindContinuation(ctx, t, wt);
-    return {wt, newDir, record, ws: inSession ? null : workspaceLine(ctx, {path: wt, title: t.name})};
+    return {wt, newDir, record};
   } catch (e) {
     if (ok) throw e;
     if (created) removePlace(repo, t, wt);
+    if (hadFolder) mkdirSync(wt, {recursive: true});   // a planner may sit in it
     if (e instanceof Refusal) throw e;
     throw refuse('open-failed', 'stop', `${firstLine(e)}; ${created ? 'the branch and the worktree were removed' : 'nothing was created'} and the drafts are as they were.`);
   }

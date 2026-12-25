@@ -3,17 +3,17 @@
 ## Requirements
 
 ### Requirement: One session owns a change in its own workspace (R1)
-A non-trivial change runs in its own git worktree owned by one planner session; all-low unprotected work may stay in the current session.
+A non-trivial change runs in its own git worktree owned by one planner session, and on a host with workspaces every session handed out for it shares one workspace named for the change, except research before Intent approval; all-low unprotected work may stay in the current session, and work with nothing handed out gets no workspace.
 
 #### Scenario: Worktree isolation for non-trivial changes
 - WHEN a change is above all-low or touches a protected surface
-- THEN it runs in a dedicated worktree and branch owned by one planner session
+- THEN it runs in a dedicated worktree and branch owned by one planner session, and its planner, even when handed on before Intent approval, its task workers and its reviewers all start in the one workspace named for it, made at the first hand and reused after
 
 #### Scenario: Session recovery from repository records
 - WHEN a planner session is lost or restarted
 - THEN `govkit next <name>` recovers its exact state from committed records
 
-(plan `phase-b-reset`)
+(plan `one-workspace-per-change`)
 
 ### Requirement: Unattended worker dispatch through one mechanism (R2)
 Every provider starts workers and reviewers through one uniform mechanism in unattended mode, without blocking the calling session.

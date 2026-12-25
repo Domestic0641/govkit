@@ -281,6 +281,8 @@ export function decideIntakeCaller({origin, target = null, hasBranch = false, ha
   if (origin.kind === 'primary') return {allowed: true, mode: 'primary', origin};
   if (origin.kind === 'retired-child') {
     if (hasBranch) return {allowed: false, code: 'retired-reused', reason: `this folder belonged to retired change ${origin.name}, whose branch change/${origin.name} is active again`, origin};
+    // The empty folder of a change not yet opened, where its planner sits: that change is its own.
+    if (!hasReceipt && !verifiedWithdrawal && target === origin.name) return {allowed: true, mode: 'own-change', change: origin.name, origin};
     if (!hasReceipt && !verifiedWithdrawal) return {allowed: false, code: 'retired-unverified', reason: `this folder belonged to ${origin.name}, which has no accepted completion on the default branch`, origin};
     return {allowed: true, mode: 'retired', retiredChange: origin.name, origin};
   }

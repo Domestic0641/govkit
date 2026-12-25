@@ -104,7 +104,8 @@ test('hand refuses launches exceeding strong-executor and accepts structured app
   const p = mkdtempSync(join(tmpdir(), 'govkit-ceiling-'));
   t.after(() => rmSync(p, {recursive: true, force: true}));
   const fake = fakePaseo({
-    'project ls': {out: [{id: 'ws1', name: 'p1', path: wt}]},
+    'project ls': {out: [{id: 'ws1', name: 'p1', path: dir}]},
+    'workspace ls': {out: [{id: 'w1', name: 'p1', cwd: wt}]},
     'agent list': {out: []},
     run: {out: {id: 'a1'}},
     'inspect a1': {out: {id: 'a1', status: 'running', workspacePath: wt}},

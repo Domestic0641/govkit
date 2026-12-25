@@ -1,7 +1,7 @@
 // Plan completion: delivery gate evaluation, squash-merge integration, publishing, and cleanup.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, rmdirSync, statSync} from 'node:fs';
-import {join, dirname, relative} from 'node:path';
+import {join, dirname, basename, relative} from 'node:path';
 import {git, inCommand, readsChanged, readAt, commitOf, listAt, isAncestor, changeAt} from './git-store.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {commitRecords, RECORDS_PRIVATE, recordsRemoteOf} from './store.mjs';
@@ -206,8 +206,8 @@ function removeChange(ctx, t) {
     const drafts = join(wtPath, '.govkit', 'drafts', `plan-${t.name}`);
     if (existsSync(drafts)) { rmSync(drafts, {recursive: true, force: true}); removed.push(drafts); }
     if (cl.removed.includes(wtPath) && !existsSync(wtPath)) { mkdirSync(wtPath, {recursive: true}); emptied = wtPath; }
-    // Folders kept empty for earlier planners go after a week; rmdirSync leaves any folder that is not empty, so live worktrees stay.
-    for (const d of (() => { try { return readdirSync(dirname(wtPath)).map(n => join(dirname(wtPath), n)); } catch { return []; } })()) try { if (d !== wtPath && statSync(d).mtimeMs < Date.now() - 7 * 86_400_000) rmdirSync(d); } catch { /* not empty, or gone */ }
+    // Folders kept empty for earlier planners go after a week, unless drafts show a change still waiting for approval; rmdirSync leaves any folder that is not empty, so live worktrees stay.
+    for (const d of (() => { try { return readdirSync(dirname(wtPath)).map(n => join(dirname(wtPath), n)); } catch { return []; } })()) try { if (d !== wtPath && !existsSync(join(primary, '.govkit', 'drafts', `plan-${basename(d)}`)) && statSync(d).mtimeMs < Date.now() - 7 * 86_400_000) rmdirSync(d); } catch { /* not empty, or gone */ }
   } catch (e) { kept.push(`${branch} (${firstLine(e)})`); }
   return {removed, kept, primary, emptied};
 }

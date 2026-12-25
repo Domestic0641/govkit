@@ -127,7 +127,7 @@ export function setIntegrated(raw, body) {
 }
 // The last lines of a route that ends a change: what stays, and where later commands run.
 export function endLines(t, primary, emptied, intake = null) {
-  const lines = emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close; close nothing yourself`] : [];
+  const lines = emptied ? [`kept: the folder ${emptied}, empty: a session or workspace still on it stays for the owner to read, talk to and close; close nothing yourself`] : [];
   if (emptied && intake?.allowed && intake.mode === 'retired' && intake.retiredChange === t.name) {
     lines.push(`To take another request from this folder, use \`${join(primary, 'bin/govkit')}\` with \`start planning <new-name> --request "<what the owner asks>"\`.`,
       `For general use, run govkit from the main folder: ${primary}.`);

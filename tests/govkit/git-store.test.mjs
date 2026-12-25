@@ -49,6 +49,11 @@ test('intake caller origin: in-memory decisions cover current, retired, same-nam
   assert.equal(nameless.allowed, false);
   assert.equal(nameless.code, 'active-change');
 
+  // The empty folder of a change not yet opened allows that change alone, and nothing once its branch is there again
+  assert.deepEqual(decideIntakeCaller({origin: ret, target: 'old-plan'}), {allowed: true, mode: 'own-change', change: 'old-plan', origin: ret});
+  for (const target of ['new-plan', null]) assert.equal(decideIntakeCaller({origin: ret, target}).code, 'retired-unverified');
+  assert.equal(decideIntakeCaller({origin: ret, target: 'old-plan', hasBranch: true}).code, 'retired-reused');
+
   // Ambiguous origins: worktrees root, invalid name, detached HEAD in worktree, linked non-change worktree
   const wtRoot = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees', top: primary, primary, branch: 'main', worktrees: baseWts});
   assert.equal(wtRoot.kind, 'ambiguous');
