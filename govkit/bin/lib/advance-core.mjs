@@ -29,13 +29,14 @@ export function decideIntent(t, f, {check, owner, unchanged}) {
   if (f.queuedYes && !owner) {
     if (waiting.length) throw waits('is queued and');
     if (f.drift.length) throw refuse('item-stale', 'owner-action', `${t.name} is queued, but what it changes moved on since its approval: ${f.drift.join('; ')}. Revise its Capability deltas and ask the owner again: govkit advance ${t.name} --check.`, NOTHING_WRITTEN);
-    if (check) return only({output: `${t.name} is queued with the owner's Intent approval; govkit advance ${t.name} opens it for planning.\n`, check: true, transition: 'intent'});
-    return {result: {output: ''}, effects: [{kind: 'open-intent', ledger: f.queuedLedger}]};
+    const gap = f.citation ? `note: ${f.citation}. It opens on the approval it already has, but this must be put right once its Intent is edited.\n` : '';
+    if (check) return only({output: `${gap}${t.name} is queued with the owner's Intent approval; govkit advance ${t.name} opens it for planning.\n`, check: true, transition: 'intent'});
+    return {result: {output: gap}, effects: [{kind: 'open-intent', ledger: f.queuedLedger}]};
   }
   if (f.seq.refusal) throw f.seq.refusal;
   const seq = f.seq;
   if (waiting.length) throw waits('opens first, but');
-  const notes = [...f.warnings, ...f.drift.map(d => `moved on since the earlier approval, check the Capability deltas: ${d}`)];
+  const notes = [...f.warnings, ...f.citation ? [f.citation] : [], ...f.drift.map(d => `moved on since the earlier approval, check the Capability deltas: ${d}`)];
   const queuedText = seq.length ? ['', `## Queued after it, in order (only ${t.name} opens now)`, ...seq.flatMap(q => ['', `### ${q.id}`, '', q.text.trim()])] : [];
   const ask = [f.text.trim(), ...queuedText, ...(notes.length ? ['', ...notes.map(w => `note: ${w}`)] : []), '', askLine(t.name)].join('\n') + '\n';
   const shown = [`Intent: ${changeFile(t.name)} (hash-bound in Approved)`, ...queuedText, ...(notes.length ? ['', ...notes.map(w => `note: ${w}`)] : [])].join('\n');
@@ -131,7 +132,9 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   }
   if (planning && !f.plan.barePlanHeading) return only(say(`The plan is not written yet.\nNext: write # Plan in ${changeFile(t.name)}, then run govkit advance ${t.name} --check\n`, check ? {check: true} : {}));
   const notes = planning ? planWarnings(f.plan, f.gatesConfig).map(w => `note: ${w}`) : [];
-  if (planning && f.bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.bad)}`, NOTHING_WRITTEN);
+  // A revised Intent beside a written plan is held to the Intent's own checks as well.
+  const bad = planning ? [...new Set([...(intentChanged ? f.intentBad ?? [] : []), ...f.bad])] : [];
+  if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(bad)}`, NOTHING_WRITTEN);
   // A review that has come back is filed as it is; one not yet started waits for the ratings its files need.
   if (step === 'delivery-review' && f.ratingProblems?.length && !f.review.returned) throw refuse('rating-below-minimum', 'retry-safe', `${trace}\n${f.ratingProblems.join(' ')}`, NOTHING_WRITTEN);
   if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});

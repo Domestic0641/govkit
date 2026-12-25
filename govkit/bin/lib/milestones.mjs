@@ -13,7 +13,7 @@ import {isKitSource} from './install.mjs';
 import {RECORD, isKitBlockUpdate} from './install-core.mjs';
 import {hotspotRanking} from './hotspots.mjs';
 import {NAME, CHANGE_PREFIX, changeFile, planLedger} from './paths.mjs';
-import {readRecord, commitRecords, readResearch} from './store.mjs';
+import {readRecord, commitRecords, readResearch, researchIndex} from './store.mjs';
 import {parsePlan, checkPlan, deltaProblems, planWarnings} from './plan.mjs';
 import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {draftEvidenceEntries} from './deliver-core.mjs';
@@ -43,8 +43,9 @@ import {SLOT, makePlace, checkPlace, checkIntakeCaller} from './place-state.mjs'
 import {resolveProfiles} from './models.mjs';
 import {exceptionContextOf, findingLinesOf, resultProblem} from './hand-core.mjs';
 import {didYouMean} from './suggest.mjs';
+import {citedLines} from './research.mjs';
 import {followUpsOf} from './follow-up.mjs';
-import {strategyProblems, designProblems,queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
+import {citationProblem, evidenceCited, strategyProblems, designProblems,queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
 import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 
 export {Refusal, checkIntakeCaller, handCheck, autoStart};
@@ -156,6 +157,12 @@ function itemsRun(ctx, opts = {}) {
 }
 
 // ---- start
+// What the change cites, for the planner to open, with the note when its Evidence has a gap.
+function citedSection(repo, text) {
+  const plan = parsePlan(text), strategy = plan.intent?.strategy, gap = citationProblem(strategy, researchIndex(repo).map(x => x.n));
+  const lines = [...citedLines(repo, [...evidenceCited(strategy), ...plan.research.cited]), ...gap ? [`note: ${gap}`] : []];
+  return lines.length ? ['', '## Research this change cites', ...lines] : [];
+}
 export const start = (...a) => inCommand(() => startRun(...a));
 function startRun(ctx, opts = {}) {
   const {repo, kitRoot} = ctx, action = opts.action, t = targetOf(opts.name, NOTHING_WRITTEN);
@@ -201,6 +208,7 @@ function startRun(ctx, opts = {}) {
     ...(opts.request ? ['', '## Request', opts.request] : []),
     ...(actionRules(repo, action) ? ['', actionRules(repo, action)] : []),
     ...(openF.length ? ['', '## Open findings', ...openF.map(f => `- ${idOf(f)}: ${f.text}`)] : []),
+    ...(action === 'planning' && text ? citedSection(repo, text) : []),
     ...(text ? ['', '## Current change.md', text.trim()] : []),
   ].join('\n') + '\n';
   const body = card.includes(SLOT) ? card.replace(SLOT, () => inputs) : `${card.trimEnd()}\n\n${inputs}`;
@@ -233,7 +241,7 @@ export function queuedYes(queued, text) {
 function intentProblems(repo, text, ref, who = '', skipStrategy = false, open = null) {
   try { hashSections(text); } catch (e) { return [`${who}${e.message}`]; }
   const plan = parsePlan(text);
-  return [...deltaProblems(plan.capabilities), ...staleOf(repo, plan, ref).map(x => `Capability deltas, ${x}`), ...(plan.intent?.dependsLoose ?? []).map(d => `Depends on ${d}: give a reason, \`- ${d}: <why it must come first>\`, or remove it`), ...skipStrategy ? [] : strategyProblems(plan.intent?.strategy, plan.ratings?.openness?.rating), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {bound: skipStrategy, open})].map(x => `${who}${x}`);
+  return [...deltaProblems(plan.capabilities), ...staleOf(repo, plan, ref).map(x => `Capability deltas, ${x}`), ...(plan.intent?.dependsLoose ?? []).map(d => `Depends on ${d}: give a reason, \`- ${d}: <why it must come first>\`, or remove it`), ...skipStrategy ? [] : strategyProblems(plan.intent?.strategy, plan.ratings?.openness?.rating, researchIndex(repo).map(x => x.n)), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {bound: skipStrategy, open})].map(x => `${who}${x}`);
 }
 // The rest of an ordered sequence, drafted beside the first as change.<id>.md: checked, then put in Depends on order.
 function sequenceOf(repo, t, dir, ref, first) {
@@ -384,7 +392,7 @@ function intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) {
   if (bad.length) return {text, bad};
   const seq = attempt(() => sequenceOf(repo, t, dir, defRef, plan)), names = parsePriorities(readRecord(repo, PRIORITIES_FILE) ?? '');
   const aNotes = [...assessmentNotes(plan.intent?.strategy, names), ...(Array.isArray(seq) ? seq.flatMap(q => assessmentNotes(q.plan.intent?.strategy, names, `change.${q.id}.md: `)) : [])];
-  return {text, plan, bad, warnings: [...(withPlan ? planWarnings(plan, gatesLoaded.config) : []), ...aNotes], done: deliveredIds(repo, defRef), queuedYes: binding, queuedLedger: queued?.ledger,
+  return {text, plan, bad, warnings: [...(withPlan ? planWarnings(plan, gatesLoaded.config) : []), ...aNotes], done: deliveredIds(repo, defRef), queuedYes: binding, citation: binding ? citationProblem(plan.intent?.strategy, researchIndex(repo).map(x => x.n)) : '', queuedLedger: queued?.ledger,
     drift: queued ? driftOf(repo, plan, approvalBase(queued.ledger), defRef) : [], seq};
 }
 

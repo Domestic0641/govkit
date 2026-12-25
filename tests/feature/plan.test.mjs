@@ -37,6 +37,72 @@ test('an open change whose Openness was raised from low needs `## Design`, also 
   for (const intentOnly of [false, true]) assert.throws(() => advance(ctx(wt), 'p1', {check: true, intentOnly}), e => DESIGN_REFUSAL.test(e.message));
 }));
 
+// Depth focused rests on research: `evidence` is the Evidence line.
+const focused = (text, evidence) => text.replace('Depth: light', 'Depth: focused').replace(/^Evidence: .*$/m, `Evidence: ${evidence}`);
+const UNCITED = /Evidence at Depth focused must cite at least one research entry/, MISSING = /Evidence cites #99, not on `records`/;
+const research = (repo, ...numbers) => commitRecords({repo, files: numbers.map(n => ({path: `research/${n}-entry-${n}.md`, content: `# Research${SEP}entry: ${n}\nkind: report\nrecord: research\nsummary: finding ${n}\n\n`})), message: 'research'});
+const commitAll = (wt, message) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', message); };
+
+test('a new Intent and a later item of its sequence are refused for a missing entry and pass with a real one', () => inRepo(repo => {
+  seed(repo);
+  research(repo, 1);
+  const c = ctx(repo), dir = intentDir(repo, 'first');
+  start(c, {action: 'planning', name: 'first'});
+  const check = () => advance(c, 'first', {check: true}).output;
+  writeFileSync(join(dir, 'change.md'), focused(INTENT(), 'read #99'));
+  assert.throws(check, MISSING);
+  writeFileSync(join(dir, 'change.md'), focused(INTENT(), 'read #1'));
+  assert.match(check(), /Ask the owner, then:/);
+  writeFileSync(join(dir, 'change.later.md'), focused(INTENT(), 'read the queue'));
+  assert.throws(check, e => /change\.later\.md: Strategy check: Evidence at Depth focused must cite/.test(e.message));
+  writeFileSync(join(dir, 'change.later.md'), focused(INTENT(), 'read #1'));
+  assert.match(check(), /Queued after it/);
+}));
+
+test('a revised Intent on an open change with a written plan is held to its citations, with and without --intent-only', () => inRepo(repo => {
+  seed(repo);
+  research(repo, 1);
+  const plan = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker'), wt = openAndPlan(repo, {plan}), cpath = join(wt, 'plans', 'p1', 'change.md');
+  for (const [evidence, refusal] of [['read #99', MISSING], ['read #1', null]]) {
+    writeFileSync(cpath, focused(plan, evidence));
+    commitAll(wt, evidence);
+    for (const intentOnly of [false, true]) {
+      const check = () => advance(ctx(wt), 'p1', {check: true, intentOnly});
+      if (refusal) assert.throws(check, refusal); else assert.doesNotThrow(check);
+    }
+  }
+}));
+
+test('a queued item without a citation opens with a note, and is refused once its Intent is edited', () => inRepo(repo => {
+  seed(repo);
+  const queued = focused(INTENT(), 'read the queue');
+  commitRecords({repo, files: [{path: 'plans/alpha/change.md', content: queued}, {path: 'plans/alpha/ledger.md', content: intentLedger('alpha', queued)}], message: 'queued'});
+  start(ctx(repo), {action: 'planning', name: 'alpha'});
+  const note = /^note: Strategy check: Evidence at Depth focused must cite.*It opens on the approval it already has/m;
+  assert.match(advance(ctx(repo), 'alpha', {check: true}).output, note);
+  const opened = advance(ctx(repo), 'alpha', {});
+  assert.match(opened.output, note);
+  writeFileSync(join(opened.worktree, 'plans', 'alpha', 'change.md'), queued.replace('- It works.', '- It works well.'));
+  commitAll(opened.worktree, 'edit the Intent');
+  assert.throws(() => advance(ctx(opened.worktree), 'alpha', {check: true}), UNCITED);
+}));
+
+test('start planning lists what the change cites, once each and in order, with the note; without either there is no heading', () => inRepo(repo => {
+  seed(repo);
+  research(repo, 2, 10);
+  commitRecords({repo, files: [{path: 'research/3-entry-3.md', content: '# Research\n'}], message: 'an entry that cannot be read'});
+  const c = ctx(repo), file = join(intentDir(repo, 'first'), 'change.md');
+  const started = () => start(c, {action: 'planning', name: 'first'}).output;
+  started();
+  writeFileSync(file, INTENT());
+  assert.doesNotMatch(started(), /## Research this change cites/);
+  writeFileSync(file, `${focused(INTENT(), 'read #10, #2 and #99')}\n# Plan\n\n## Research relied on\n\n- #2: again\n- #3: another\n`);
+  const out = started();
+  assert.ok(out.includes(['## Research this change cites', '- #2 · finding 2 · govkit research show 2', '- #3 · the entry cannot be read · govkit research show 3',
+    '- #10 · finding 10 · govkit research show 10', '- #99 · no such entry on records', 'note: Strategy check: Evidence cites #99'].join('\n')), out);
+  assert.ok(out.indexOf('## Research this change cites') < out.indexOf('## Current change.md'));
+}));
+
 test('a task changed after the plan yes asks the owner again, and their new yes lets workers start', () => inRepo(repo => {
   seed(repo);
   approveIntent(repo, {name: 'p0', items: {alpha: {}}});

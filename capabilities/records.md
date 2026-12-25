@@ -43,7 +43,11 @@ Future work, out-of-scope opportunities, and research evidence are recorded on `
 - WHEN a research worker returns or a full/focused strategy or Intent review establishes supporting evidence
 - THEN each entry is committed as its own `research/<n>-<slug>.md` file on `records` tagged by topic/capability, and items cite it one-way by `#n` so downstream workspace planners can read it without parsing a monolithic ledger
 
-(plan `research-records-and-legacy-cleanup`)
+#### Scenario: The evidence behind a decision reaches its planner
+- WHEN an Intent rests on a focused or full strategy check
+- THEN it names at least one research entry that exists, and planning starts with each cited entry's number and summary
+
+(plan `evidence-behind-decisions`)
 
 ### Requirement: Wanted work is listed by what it needs and what it is worth (R4)
 The kit groups wanted items by the owner's named priorities and orders them only by their dependencies and their recorded assessment.

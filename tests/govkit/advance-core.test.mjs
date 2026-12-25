@@ -315,3 +315,22 @@ test('a confirmation skips execute, waits for a ready check, and commits the rec
   assert.equal(effects[1].confirm, true);
   assert.match(decideOpen(t, 'delivery-review', {...f, confirm: false}, {check: true}).result.output, /handed to a fresh reviewer\./);
 });
+
+test('V2: a queued item opens on its yes with the gap in its evidence noted, on the check and on the opening', () => {
+  const queued = o => intent({queuedYes: true, queuedLedger: '# Plan ledger: p1\n', ...o});
+  const gap = /^note: GAP\. It opens on the approval it already has, but this must be put right once its Intent is edited\.$/m;
+  for (const check of [true, false]) {
+    assert.match(decideIntent(t, queued({citation: 'GAP'}), {check}).result.output, gap);
+    assert.doesNotMatch(decideIntent(t, queued({citation: ''}), {check}).result.output, /note:/);
+  }
+  assert.deepEqual(decideIntent(t, queued({citation: 'GAP'}), {}).effects, decideIntent(t, queued(), {}).effects);
+  assert.match(decideIntent(t, queued({citation: 'GAP'}), {check: true, owner: 'yes'}).result.output, /^note: GAP$/m);
+  assert.match(decideIntent(t, queued({citation: 'GAP'}), {owner: 'yes'}).effects[0].shown, /^note: GAP$/m);
+});
+
+test('V2: a revised Intent beside a written plan is refused with its own problems, each once; one that stands is not', () => {
+  const block = 'put this under "## Strategy check" in # Intent:\nKind: <fix>';
+  const f = facts({intentChanged: true, intentBad: ['uncited', 'shared', block], bad: ['shared', 'Tests: missing']});
+  for (const step of ['plan', 'plan-review']) assert.throws(() => decideOpen(t, step, f, {check: true}), e => e.message.includes(`uncited; shared; Tests: missing.\n${block}`), step);
+  assert.doesNotThrow(() => decideOpen(t, 'plan', {...f, intentChanged: false, bad: []}, {check: true}));
+});

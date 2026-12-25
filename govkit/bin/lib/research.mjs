@@ -31,6 +31,18 @@ export function listResearch(repo, opts = {}) {
   return {output: (lines.length ? lines : ['none']).join('\n') + '\n', entries};
 }
 
+// One line for each cited number, lowest first, whether or not the entry is there to read.
+export function citedLines(repo, numbers) {
+  if (!numbers.length) return [];
+  const wanted = [...new Set(numbers)].sort((a, b) => a - b), texts = new Map(readResearch(repo, wanted).map(x => [x.n, x.text]));
+  return wanted.map(n => {
+    if (!texts.has(n)) return `- #${n} · no such entry on records`;
+    let summary = '';
+    try { const e = entryOf(texts.get(n)); summary = e ? hv(e, 'summary') : ''; } catch { /* said below */ }
+    return `- #${n} · ${summary || 'the entry cannot be read'} · govkit research show ${n}`;
+  });
+}
+
 // Full entry text for research entry numbers, as in the ledger; no-such-research for an invalid or missing number or an unreadable file.
 export function showResearch(repo, ids) {
   const known = researchIndex(repo).map(x => x.n), wanted = asList(ids), no = why => refuse('no-such-research', 'retry-safe', why, NOTHING_WRITTEN);

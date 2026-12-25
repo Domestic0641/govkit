@@ -242,23 +242,45 @@ test('follow-up validation accepts merged status, optional raised-by, and traili
   assert.ok(validateEntry(kit, parsed(nonFollowUp)).some(m => /"## Merged from dup-1" is not one of the template's headings/.test(m)));
 });
 
-const SC = (kind, depth, more = '') => `Kind: ${kind}\nDepth: ${depth}\nEvidence: read the queue\n${more}`;
+const SC = (kind, depth, more = '', evidence = 'read the queue') => `Kind: ${kind}\nDepth: ${depth}\nEvidence: ${evidence}\n${more}`;
+const cited = (kind, depth) => SC(kind, depth, '', 'read #1');
 test('strategyProblems: a valid block passes, a deeper depth passes, a shallow one or a placeholder is refused with the exact format, a Waived line lowers the minimum', () => {
   assert.deepEqual(strategyProblems(SC('fix', 'light'), 'low'), []);
-  assert.deepEqual(strategyProblems(SC('fix', 'full'), 'low'), []);
+  assert.deepEqual(strategyProblems(cited('fix', 'full'), 'low', [1]), []);
   const shallow = strategyProblems(SC('addition', 'light'), 'low');
   assert.match(shallow[0], /addition needs Depth focused/);
   assert.match(shallow.at(-1), /Kind: <fix \| simplify \| addition \| portfolio>\nDepth: <light \| focused \| full>\nEvidence: <what was checked>\nWaived: /);
-  assert.match(strategyProblems(SC('fix', 'focused'), 'high')[0], /at high openness needs Depth full/);
+  assert.match(strategyProblems(cited('fix', 'focused'), 'high', [1])[0], /at high openness needs Depth full/);
   assert.equal(strategyProblems(SC('portfolio', 'light', "Waived: yes, a quick look is enough\n"), 'low').length, 0);
   assert.ok(strategyProblems(SC('portfolio', 'light', 'Waived: <the owner\'s words>\n'), 'low').length > 0, 'a placeholder waiver does not lower it');
   for (const re of [/Kind must be/, /Depth must be/, /Evidence must/]) assert.match(strategyProblems('', 'low').join('\n'), re, 'a missing block');
   assert.deepEqual(strategyProblems(SC('fix', 'light'), '<low | middle | high>'), [], 'a placeholder openness is not high');
-  assert.deepEqual(strategyProblems(SC('addition', 'focused'), 'middle'), [], 'a valid focused addition');
-  assert.deepEqual(strategyProblems(SC('addition', 'focused'), undefined), [], 'a missing openness is not high');
+  assert.deepEqual(strategyProblems(cited('addition', 'focused'), 'middle', [1]), [], 'a valid focused addition');
+  assert.deepEqual(strategyProblems(cited('addition', 'focused'), undefined, [1]), [], 'a missing openness is not high');
   assert.ok(strategyProblems(undefined, 'low').length >= 3 && strategyProblems('Kind: <fix | simplify | addition | portfolio>\nDepth: light\nEvidence: <what was checked>', 'low').length >= 2);
   assert.ok(strategyProblems('Kind: fix\nDepth: light\nEvidence: none', 'low').length > 0, 'a placeholder word is not evidence');
 });
+
+test('V1: Evidence at focused or full depth cites research entries that exist; light depth asks for none', () => {
+  const known = [1, 2, 503], found = (depth, evidence, more = '') => strategyProblems(SC('fix', depth, more, evidence), 'low', known).join('\n');
+  for (const depth of ['focused', 'full', 'FOCUSED']) {
+    assert.match(found(depth, 'read the queue'), /must cite at least one research entry as `#<n>`.*govkit rule research/, depth);
+    assert.match(found(depth, 'read #999999'), /cites #999999, .*govkit rule research/, depth);
+    const beside = found(depth, 'read #503 and #999999');
+    assert.match(beside, /cites #999999,/, depth);
+    assert.doesNotMatch(beside, /#503/, depth);
+    assert.equal(found(depth, 'read #1, #2 and #503'), '', depth);
+  }
+  for (const evidence of ['read the queue', 'read #1', 'read #999999']) assert.equal(found('light', evidence), '', evidence);
+  for (const line of ['Value: #1\n', 'Waived: #1\n']) assert.match(found('focused', 'read the queue', line), /must cite/, line);
+  for (const evidence of ['name#1', '#1abc']) assert.match(found('focused', evidence), /must cite/, evidence);
+  for (const evidence of ['seen (#1)', 'seen `#1`']) assert.equal(found('focused', evidence), '', evidence);
+  const both = strategyProblems(SC('fix', 'focused'), 'high', known);
+  assert.match(both[0], /needs Depth full/);
+  assert.match(both[1], /must cite/);
+  assert.match(both.at(-1), /^put this under/);
+});
+
 test('queueReminder: fires at 15 open or offered, or the oldest over 30 days; ignores other statuses and bad dates', () => {
   const f = (status, date = '2000-01-01') => ({status, date}), now = '2026-12-21', fresh = '2026-12-20';
   assert.equal(queueReminder([f('open', fresh)], now), '');

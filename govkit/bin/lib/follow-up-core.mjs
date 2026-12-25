@@ -78,10 +78,23 @@ export const STRATEGY_FORMAT = ['Kind: <fix | simplify | addition | portfolio>',
 const KINDS = ['fix', 'simplify', 'addition', 'portfolio'], DEPTHS = ['light', 'focused', 'full'], real = v => { const s = collapse(v); return s !== '' && !/<[^>]*>/.test(s) && !/^(none|n\/a|tbd|todo|\.{3}|-)$/i.test(s); };
 // Least depth: `full` for portfolio or high openness (a missing or placeholder openness is not high), `focused` for an addition, else `light`.
 export const requiredDepth = (kind, openness) => kind === 'portfolio' || openness === 'high' ? 'full' : kind === 'addition' ? 'focused' : 'light';
-export function strategyProblems(text, openness) {
-  const field = k => new RegExp(`^${k}:[ \\t]*(.*)$`, 'im').exec(text ?? '')?.[1]?.trim() ?? '', kind = field('Kind').toLowerCase(), depth = field('Depth').toLowerCase(), need = requiredDepth(kind, openness);
+const strategyField = (text, k) => new RegExp(`^${k}:[ \\t]*(.*)$`, 'im').exec(text ?? '')?.[1]?.trim() ?? '';
+// The research entries the Evidence line cites as `#<n>`, each once.
+export const evidenceCited = text => [...new Set([...strategyField(text, 'Evidence').matchAll(/(?<!\w)#(\d+)\b/g)].map(m => Number(m[1])))];
+// Focused and full depth rest on research others can find: '' when the citations are sound or none is asked for, else what is wrong.
+export function citationProblem(text, known = []) {
+  const depth = strategyField(text, 'Depth').toLowerCase();
+  if (!['focused', 'full'].includes(depth) || !real(strategyField(text, 'Evidence'))) return '';
+  const cited = evidenceCited(text), have = new Set(known), missing = cited.filter(n => !have.has(n)), how = 'file one as `govkit rule research` says';
+  if (!cited.length) return `Strategy check: Evidence at Depth ${depth} must cite at least one research entry as \`#<n>\`; ${how}`;
+  return missing.length ? `Strategy check: Evidence cites ${missing.map(n => `#${n}`).join(', ')}, not on \`records\` as a research entry; cite entries that are, or ${how}` : '';
+}
+export function strategyProblems(text, openness, known = []) {
+  const field = k => strategyField(text, k), kind = field('Kind').toLowerCase(), depth = field('Depth').toLowerCase(), need = requiredDepth(kind, openness);
   const out = [...KINDS.includes(kind) ? [] : [`Strategy check: Kind must be ${KINDS.join(', ')}`], ...DEPTHS.includes(depth) ? [] : [`Strategy check: Depth must be ${DEPTHS.join(', ')}`], ...real(field('Evidence')) ? [] : ['Strategy check: Evidence must say what was checked']];
   if (!out.length && !real(field('Waived')) && DEPTHS.indexOf(depth) < DEPTHS.indexOf(need)) out.push(`Strategy check: ${kind}${openness === 'high' ? ' at high openness' : ''} needs Depth ${need} or deeper, or a Waived line with the owner's words`);
+  const uncited = citationProblem(text, known);
+  if (uncited) out.push(uncited);
   return out.length ? [...out, `put this under "## Strategy check" in # Intent:\n${STRATEGY_FORMAT.join('\n')}`] : [];
 }
 // The design check: middle or high Openness needs `## Design` in # Intent, not left as the template's lines. `bound`: an item queued with a yes that

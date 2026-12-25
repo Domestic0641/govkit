@@ -81,8 +81,8 @@ Openness: middle: the owner is asked first
 Reach: low: one file
 
 ## Strategy check
-Kind: addition
-Depth: focused
+Kind: fix
+Depth: light
 Evidence: a fixture plan, nothing else to weigh
 
 ## Design
