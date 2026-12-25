@@ -12,7 +12,8 @@ import {DEFAULT_TASK_WORKER} from './profiles.mjs';
 import {levelText, deliveryCriteriaBlock, today, sessionOf, primaryTop, planText, standardsFor, defaultOrHead, shortRef, worktreeOf, changedFilesLines} from './inputs.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
 import {exceedsWorkerCeiling, modelAt} from './models-core.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, ownSession, operationsOf, setWakeup, sessionThere} from './launch.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, ownSession, operationsOf, setWakeup, sessionThere, writePushOff} from './launch.mjs';
+import {accessLine, REVIEW_ACCESS_RULE} from './launch-core.mjs';
 import {reopenSession} from './turns.mjs';
 import {fillDelivery, snapshotOf, reviewReadiness, checkCurrent, reviewBase, pendingTaskList, draftEvidence} from './deliver.mjs';
 import {standingReviews} from './deliver-core.mjs';
@@ -185,7 +186,7 @@ function writeProfileToQuestions(dir, numbers, taskProfile) {
 // Writes the worker's packet (the worker card with its inputs, then the entry to fill) and returns the prompt that points to it.
 function writePacket(ctx, doc, folder, {target, unit, workIn, inputs, skeleton, intro = null, notes = [], tail = [], card = {}}) {
   const resultPath = join(folder, 'result.md');
-  const head = ['# Inputs', '', ...(intro ? [intro, ''] : []), `- Target: ${target}`, `- Unit: ${unit}`, `- Work in: ${workIn}`, '- Commit nothing in the change worktree.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
+  const head = ['# Inputs', '', ...(intro ? [intro, ''] : []), `- Target: ${target}`, `- Unit: ${unit}`, `- Work in: ${workIn}`, '- Commit nothing in the change worktree.', ...(REVIEWS.includes(unit) ? [REVIEW_ACCESS_RULE] : []), `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. The command writes `authority`.', '', '## The unit', '', ...inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
   const result = ['## Result to fill', '', 'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '', ...notes, ...fence(skeleton), '', ...tail].join('\n');
   const body = renderCard(doc, 'worker', ctx.kitRoot, {whole: true, only: [], standards: [], given: [], ...card}).replace('<!-- slot: inputs -->', () => head.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n');
@@ -302,10 +303,12 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const got = unit === 'research' ? researchInputs(dir, picked)
       : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed)
       : reviewInputs(repo, t, unit, started, freshReview !== undefined, due);
-    if (got.assignment) {
+    const review = REVIEWS.includes(unit), baseline = () => {
       ensureExcluded(repo);
-      try { got.assignment.snapshot = snapshotOf(repo); } catch (e) { throw no('no-baseline', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, 'stop'); }
-    }
+      try { return snapshotOf(repo); } catch (e) { throw no('no-baseline', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, 'stop'); }
+    };
+    if (got.assignment) got.assignment.snapshot = baseline();
+    const snapshot = review ? baseline() : null;
     const ratings = ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name);
     const taskProfile = unit === 'research' ? (requestedProfile ?? got.taskProfile ?? null) : looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null;
     // Agent instructions run on a planner tier, never an executor, and that tier needs no ceiling exception.
@@ -352,13 +355,13 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     let ws = {id: reopened?.ok ? prior.workspace ?? null : null};
     const s0 = reopened?.ok ? {ref: prior.ref} : launchWorker(id, folder, () => {
       if (!primaryResearch) ws = workspaceFor(l, repo, repo, wsTitle);
-      return startWorker(l, {child: !!me, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id}, prompt, logFile, env});
+      return startWorker(l, {child: !!me, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id}, prompt, logFile, job: review ? 'review' : 'work', pushOff: writePushOff(repo, folder), env});
     });
     if (primaryResearch) ws.id = s0.workspace ?? null;
-    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
+    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(review ? {snapshot} : {}), ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
     const {timer, firstAt} = attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel: timerName(record)});
     const noticeSet = typeof record.watcher?.ref === 'string', timerSet = timer?.ok === true;
-    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
+    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), accessLine(role.provider, review ? 'review' : 'work'), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
     if (!wait && (noticeSet || timerSet)) {
       return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`, noticeSet ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`, timerSet ? `first check: ${clockOf(firstAt, 'UTC')} UTC (twice the expected time), then every 10 minutes; the one timer: ${timerName(record)} (${timer.ids[0]})` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'})`, `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'} (see govkit rule workers).`].join('\n') + '\n', id};
     }
@@ -377,10 +380,10 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   const skeleton = newEntry(kitRoot, 'research', 'report', {answers: '1', action: 'standalone', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(top, defaultOrHead(top)), concerns}).replace(/\n+$/, '') + '\n';
   const {packetPath, prompt} = writePacket(ctx, doc, folder, {target: 'standalone research', unit: 'research', workIn: top, inputs: [{heading: 'Question 1', body: fence(questionRaw).join('\n')}], skeleton});
   const title = `research · standalone${summary ? ` · ${summary}` : ''}`, me = ownSession(l, env), expected = {minutes: STARTING_MINUTES.research, source: 'starting figure'};
-  const s0 = launchWorker(id, folder, () => startWorker(l, {child: !!me, workspace: null, cwd: top, primaryResearch: true, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': 'standalone', 'govkit-unit': 'research', 'govkit-hand': id}, prompt, logFile, env}));
+  const s0 = launchWorker(id, folder, () => startWorker(l, {child: !!me, workspace: null, cwd: top, primaryResearch: true, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': 'standalone', 'govkit-unit': 'research', 'govkit-hand': id}, prompt, logFile, job: 'work', pushOff: writePushOff(top, folder), env}));
   const record = {id, standalone: true, unit: 'research', action: 'standalone', target: 'standalone research', plan: null, numbers: [1], head: headOf(top), assignment: null, concerns, ...roleFields(role, l), started: new Date().toISOString(), logFile, expected, ref: s0.ref, workspace: s0.workspace ?? null, state: 'running', session: me?.id ?? null};
   attachWakeupAndWatcher(ctx, {repo: top, folder, record, expected, wait, looped: false, me, id, timerLabel: 'check · research · standalone'});
-  const output = [`handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `model: ${role.model} · ${role.thinking}`, `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})`, `packet: ${shownPath(ctx, packetPath)}`, ...(me && !wait ? [typeof record.watcher?.ref === 'string' ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`] : [])].join('\n') + '\n';
+  const output = [`handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `model: ${role.model} · ${role.thinking}`, accessLine(role.provider, 'work'), `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})`, `packet: ${shownPath(ctx, packetPath)}`, ...(me && !wait ? [typeof record.watcher?.ref === 'string' ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`] : [])].join('\n') + '\n';
   if (!wait) return {output, id, state: 'running'};
   const {s, ended} = pollWorker(ctx, s0.ref, timeout);
   if (!ended) return {output: output + `${id}: still running after ${timeout} s (session ${s0.ref})\n`, id, state: 'running'};

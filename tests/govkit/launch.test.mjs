@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {nameCommand, renameLine} from '../../govkit/bin/lib/milestones.mjs';
 import {TEST_HOST_CONFIG} from './fixtures.mjs';
 import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, ownSession, sessionOpen, closeSession, stopSession, setWakeup, removeWakeup, wakeTimes, cronAt, cronOfHour, sameFolder, usageOf} from '../../govkit/bin/lib/launch.mjs';
+import {pushOffText, pushOffEnv} from '../../govkit/bin/lib/launch-core.mjs';
 import {sessionNow} from '../../govkit/bin/lib/session.mjs';
 import {reopenSession} from '../../govkit/bin/lib/turns.mjs';
 import {fakePaseo} from './fake-paseo.mjs';
@@ -410,4 +411,32 @@ test('reopenSession succeeds only once the session has left the archive; a dead 
   const unknown = run({err: 'agent not found\n', code: 1});
   assert.match(unknown.r.why, /not found/);
   assert.ok(!unknown.f.calls().some(c => c[0] === 'send'));
+});
+
+test('the push settings list every address, block first, and let only the temporary folder through', () => {
+  const text = pushOffText({
+    remotes: [{url: ['git@host.invalid:o/kit.git']}, {pushurl: ['/srv/kit.git']}, {url: ['https://user:not-a-real-token@host.invalid/o/kit']}, {pushurl: ['ssh://u:not-a-real-token@host.invalid/k']}],
+    temp: ['/tmp', '/private/tmp/'],
+  });
+  const lines = text.split('\n');
+  assert.equal(lines[0], '[url "govkit-push-is-off://"]');
+  assert.deepEqual(lines.slice(1, 6), ['\tpushInsteadOf = ""', '\tpushInsteadOf = "git@host.invalid:o/kit.git"', '\tpushInsteadOf = "https://"', '\tinsteadOf = "/srv/kit.git"', '\tinsteadOf = "ssh://"']);
+  assert.doesNotMatch(text, /not-a-real-token|user/);
+  for (const address of ['/tmp/', 'file:///tmp/', '/private/tmp/', 'file:///private/tmp/']) assert.ok(text.includes(`[url "${address}"]\n\tpushInsteadOf = "${address}"\n`), address);
+  assert.ok(!lines.includes('\tpushInsteadOf = "/tmp"'), 'a folder whose name only begins the same is not let through');
+});
+
+test('the push settings escape a Windows path and give its file address three slashes', () => {
+  const text = pushOffText({remotes: [{url: ['C:\\srv\\kit']}], temp: ['C:\\Temp', 'C:/Temp/']});
+  assert.ok(text.includes('pushInsteadOf = "C:\\\\srv\\\\kit"'));
+  assert.ok(text.includes('[url "C:\\\\Temp\\\\"]'));
+  assert.ok(text.includes('[url "file:///C:/Temp/"]'));
+});
+
+test('the push values are counted on from the caller\'s own entries for the command line, never for Paseo', () => {
+  assert.deepEqual(pushOffEnv('/h/f', {}), {GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'include.path', GIT_CONFIG_VALUE_0: '/h/f'});
+  assert.deepEqual(pushOffEnv('/h/f', {GIT_CONFIG_COUNT: '2'}), {GIT_CONFIG_COUNT: '3', GIT_CONFIG_KEY_2: 'include.path', GIT_CONFIG_VALUE_2: '/h/f'});
+  const {l, calls} = fakePaseo({run: {out: {agentId: 'ag1'}}});
+  startWorker(l, {workspace: null, cwd: '/r', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', prompt: 'p', job: 'work', pushOff: '/h/f', env: {GIT_CONFIG_COUNT: '2'}});
+  assert.ok(calls()[0].includes('GIT_CONFIG_COUNT=1') && calls()[0].includes('GIT_CONFIG_KEY_0=include.path'));
 });

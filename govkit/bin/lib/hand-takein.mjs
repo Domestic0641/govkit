@@ -12,6 +12,7 @@ import {workerFromLog} from './measure.mjs';
 import {workerState, lastWords, usageOf, operationsOf, removeWakeup, workerTimes, closeSession, refOwner, pidOfRef} from './launch.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {snapshotOf} from './deliver.mjs';
+import {usableSnapshot} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, readStart, updateStart, stageOf, shownPath} from './target.mjs';
@@ -85,6 +86,7 @@ export function handWait(ctx, {id, timeout = 540}) {
   if (!ctx.launcher) throw noLauncher('the worker cannot be read');
   const {s, ended} = pollWorker(ctx, h.ref, timeout);
   if (!ended) return s.state === 'unknown' ? {output: `${id}: unknown: ${s.detail}\nThen: govkit hand wait ${id}\n`, state: 'unknown'} : {output: `${id}: still running after ${timeout} s (session ${h.ref}); wait again: govkit hand wait ${id}\n`, state: 'running'};
+  recordReturn(repo, folder);
   const r = withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s}));
   r.output += afterTakeIn(ctx, {file, filed: r.filed});
   return r;
@@ -148,6 +150,35 @@ export function unfiledPlanReview(repo, plan, ledger = []) {
   const e = parseLedger(raw).entries[0];
   return e ? {id: h.h.id, dir: h.d, h: h.h, raw, base: head || hv(e, 'base'), level: h.h.level || hv(e, 'level') || 'review', reviewer: reviewerLine(h.h), findings: findingLinesOf(e)} : null;
 }
+// The state of the files when a reviewer's session ended, written once in the hand's folder. Never throws; an unreadable state writes nothing.
+export function recordReturn(repo, folder) {
+  try {
+    const h = readJson(join(folder, 'hand.json')), file = join(folder, 'returned.json');
+    if (REVIEWS.includes(h?.unit) && h.snapshot && !existsSync(file)) writeJson(file, snapshotOf(repo));
+  } catch { /* the state is read again when the review is judged */ }
+}
+// Why a review is refused for a changed project, or null. Without a recorded end the state now is used, and a plan review's own plan folder,
+// which its planner may correct before filing, is then left out.
+export function reviewMoved(repo, folder, h) {
+  if (!REVIEWS.includes(h?.unit) || !h.snapshot) return null;
+  try {
+    const recorded = readJson(join(folder, 'returned.json')), ended = usableSnapshot(recorded), now = ended ? recorded : snapshotOf(repo);
+    const paths = changedSince(h.snapshot, now).filter(p => ended || h.unit !== 'plan-review' || !p.startsWith(`plans/${h.plan}/`));
+    return paths.length ? `the project's files changed while the review was out (${paths.slice(0, 6).join(', ')}${paths.length > 6 ? ', …' : ''}), so the review is refused; see what changed with git diff ${h.head}, put back what is not yours, then hand it again` : null;
+  } catch (e) { return `the state of the project's files cannot be read (${firstLine(e)}), so the review is refused; put that right, then hand it again`; }
+}
+// The review this command has just refused, by the command's context: `govkit advance` checks the workers first, and then stops too.
+const refusedNow = new WeakMap();
+// Stops `advance` before it commits or hands anything while a review of the change has come back with the project changed.
+export function stopOnMovedReview(repo, t, ctx) {
+  const stop = why => { throw refuse('review-moved', 'stop', `${why}. Run govkit next ${t.name}.`, NOTHING_WRITTEN); };
+  if (refusedNow.get(ctx)?.plan === t.name) stop(refusedNow.get(ctx).why);
+  for (const {top, d, h} of hands(checkouts(repo))) {
+    if (h?.plan !== t.name || !isOut(h) || !existsSync(join(d, 'result.md'))) continue;
+    const why = reviewMoved(top, d, h);
+    if (why) stop(why);
+  }
+}
 // Takes in a worker's result: validated, then filed into the change's drafts (a review replaces its draft, other units append), or for the loop
 // kept for the loop to prove and file; standalone research is committed on the records branch. A task's files outside Write follow workflow R3.
 export function takeIn(ctx, {repo, folder, file, id, s, came}) {
@@ -155,6 +186,8 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   if (!isOut(h)) return {output: stateLine(h), state: h.state, filed: false};
   stopWatcherOf(h);
+  const moved = reviewMoved(repo, folder, h);
+  if (moved) { refusedNow.set(ctx, {plan: h.plan, why: moved}); return failHand(ctx, {file, h, why: moved, s, extra: {taken: true}}); }
   const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
   const usage = h.ref ? usageOf(l, h.ref, {env: ctx.env}) : null, times = h.ref ? workerTimes(l, h.ref) : null;
   const seen = readReturn(ctx, {repo, h, times}), left = seen.left ? {left: seen.left} : {};

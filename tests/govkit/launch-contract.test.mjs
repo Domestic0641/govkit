@@ -82,6 +82,23 @@ test('every Paseo start is by `paseo run`, sets the mode of its provider, never 
   }
 });
 
+test('a review and a task each start in the mode of their harness, with the push block in the session\'s environment', () => {
+  for (const {provider, mode} of MODE_CASES) {
+    for (const job of ['review', 'work']) {
+      const {l, calls} = fakePaseo();
+      startWorker(l, {...OPTS, provider, job, pushOff: '/h/push-off.gitconfig'});
+      const args = calls()[0], i = args.indexOf('--mode');
+      if (mode) assert.deepEqual(args.slice(i, i + 2), ['--mode', mode], `${provider} ${job}`);
+      else assert.equal(i, -1, `${provider} ${job}`);
+      assert.deepEqual(args.flatMap((a, n) => (a === '--env' ? [args[n + 1]] : [])),
+        ['GIT_CONFIG_COUNT=1', 'GIT_CONFIG_KEY_0=include.path', 'GIT_CONFIG_VALUE_0=/h/push-off.gitconfig'], `${provider} ${job}`);
+    }
+    const {l, calls} = fakePaseo();
+    startWorker(l, {...OPTS, provider});
+    assert.ok(!calls()[0].includes('--env'), `${provider}: a start that names no job passes no values`);
+  }
+});
+
 // ---- waiting and the queued notice
 test('waiting for a worker reads the JSON status, since idle and timeout both exit 0', () => {
   // One wait call is held to a slice under the 60 second process limit: a 540 second budget is not one call, and an idle answer returns at once.

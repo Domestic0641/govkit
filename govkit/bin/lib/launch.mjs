@@ -1,15 +1,15 @@
 // How a session is started. Two forms with the same operations: Paseo, used when its
 // command is present, and the plain command line (`pi -p`, detached, output to a file). Every external call runs through
 // spawnSync with an argument array and a 60 second limit; nothing here prints. The model of a role comes from models.mjs.
-import {homedir} from 'node:os';
+import {homedir, tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
-import {readFileSync, openSync, closeSync, existsSync, realpathSync} from 'node:fs';
+import {readFileSync, openSync, closeSync, existsSync, realpathSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {resolveModels} from './models.mjs';
 import {paseoFor, onPath, run, runJson, recordedModel, LIMIT_MS} from './session.mjs';
 export {paseoFor} from './session.mjs';
-import {readsChanged} from './git-store.mjs';
-import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, CANNOT, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, paseoModeFor, pidOfRef, refParts, has, cannot, firstLine} from './launch-core.mjs';
+import {git, readsChanged} from './git-store.mjs';
+import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, CANNOT, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, paseoModeFor, pushOffText, pushOffEnv, pidOfRef, refParts, has, cannot, firstLine} from './launch-core.mjs';
 export {OPERATIONS, operationsOf, cronAt, cronOfHour, pidOfRef} from './launch-core.mjs';
 
 // Host environment and clock defaults stay in this shell; the core helpers are plain functions of their inputs.
@@ -126,8 +126,21 @@ export function hasModel(l, {provider, model}) {
   return r.json.some(m => (typeof m === 'string' ? m : m?.id ?? m?.model) === model);
 }
 
+// The settings file that switches pushing off for the session of the hand in `folder`, from the project's remotes; returns its path.
+export function writePushOff(repo, folder) {
+  const remotes = git(repo, ['config', '-z', '--list']).split('\0').flatMap(entry => {
+    const m = /^remote\..*\.(url|pushurl)\n([\s\S]+)$/.exec(entry);
+    return m ? [{[m[1]]: [m[2]]}] : [];
+  });
+  const named = tmpdir(), forms = [named, canonicalFolder(named)].map(f => (/[\\/]$/.test(f) ? f : `${f}/`));
+  const temp = process.platform === 'win32' ? forms.flatMap(f => [f.replace(/\\/g, '/'), f.replace(/\//g, '\\')]) : forms;
+  const file = resolve(folder, 'push-off.gitconfig');
+  writeFileSync(file, pushOffText({remotes, temp: [...new Set(temp)]}));
+  return file;
+}
+
 // A worker started from inside a session (`child`) is detached afterwards so it stands on its own.
-export function startWorker(l, {workspace, cwd, primaryResearch = false, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, env = process.env}) {
+export function startWorker(l, {workspace, cwd, primaryResearch = false, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, job = null, pushOff = null, env = process.env}) {
   if (l.kind === 'paseo') {
     // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
     const uncertain = why => Object.assign(new Error(why), {uncertain: true});
@@ -161,8 +174,10 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
     // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or none, which is the caller's own.
     if (workspace) args.push('--workspace', workspace);
     args.push('--cwd', cwd, '--title', String(title).slice(0, 200).replace(/[\uD800-\uDBFF]$/, ''), '--provider', provider, '--model', model, '--thinking', thinking);
-    const mode = paseoModeFor(provider);
+    const mode = paseoModeFor(provider, job);
     if (mode) args.push('--mode', mode);
+    // The session's environment is set by --env alone; the environment of the `paseo run` command does not reach it.
+    if (pushOff) for (const [k, v] of Object.entries(pushOffEnv(pushOff))) args.push('--env', `${k}=${v}`);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
     const r = runJson(l, args, sessionEnvOf(env));
@@ -177,7 +192,8 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
   const fd = openSync(logFile, 'a');
   try {
-    const child = spawn(l.cli, ['-p', '--no-session', '--model', `${model}:${thinking}`, prompt], {cwd, detached: true, stdio: ['ignore', fd, fd], env: sessionEnvOf(env)});
+    const own = sessionEnvOf(env), childEnv = pushOff ? {...own, ...pushOffEnv(pushOff, own)} : own;
+    const child = spawn(l.cli, ['-p', '--no-session', '--model', `${model}:${thinking}`, prompt], {cwd, detached: true, stdio: ['ignore', fd, fd], env: childEnv});
     child.on('error', () => {}); // a missing command shows as no pid below, not as a crash later
     if (!child.pid) throw new Error(`could not start ${l.cli}`);
     child.unref(); readsChanged();

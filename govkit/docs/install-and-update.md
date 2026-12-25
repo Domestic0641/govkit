@@ -405,3 +405,19 @@ is refused naming the key to add. Openness and reach pick the difficulty tier
 Never edit the kit's `config/model-roles.yaml` for this: it holds no model,
 and an update refuses while it is edited. An update leaves `govkit.yaml` and
 the host file alone. Run `bin/govkit help models` for the commands.
+
+## What a session may do
+
+A worker can edit the change's files. A reviewer is told to change none, but
+no start mode stops an edit and still lets a review run checks: an edit is
+found when the review returns, not prevented, and the review is refused.
+
+Pushing with Git is switched off for every worker and reviewer, through
+`push-off.gitconfig` in the hand's folder. The planner's own session is not
+affected. A push fails naming `govkit-push-is-off`.
+
+A test that pushes to an address outside the system's temporary folder fails
+for that reason: let it push to a scratch repository under that folder.
+
+This is a guard against ordinary pushes, not a boundary: a session can undo
+it, or use low-level commands such as `git send-pack`.

@@ -7,6 +7,7 @@ import {HAND} from './paths.mjs';
 import {launcherFor, processRef, workerState} from './launch.mjs';
 import {waitWorker, notifySession} from './turns.mjs';
 import {firstLine} from './launch-core.mjs';
+import {recordReturn} from './hand-takein.mjs';
 
 const HOUR = 3_600_000, SLICE_S = 540;
 const readJson = file => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
@@ -75,6 +76,7 @@ export function runWatcher({l = null, repo, id, clock = () => Date.now(), env = 
     // A wait that did not answer while the worker still runs is tried again after a pause, so a broken wait does not spin.
     if (!outcome) pause(5_000);
   }
+  recordReturn(repo, folder);
   const h = readJson(file), want = wantsNotice(h, ref);
   if (!want.yes) return done({outcome, notified: false, why: want.why});
   const r = notifySession(launcher, h.session, noticeText(h, outcome), env);

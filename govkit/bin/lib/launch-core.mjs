@@ -97,9 +97,47 @@ export function lineZone(first, timeZone) {
   return ['Asia/Kolkata', 'UTC', 'Asia/Kathmandu'].find(z => clockIn(first, z).minute <= 30) ?? timeZone;
 }
 
-// The Paseo permission mode a provider's sessions start in; null where the provider has none to set.
-const PASEO_MODES = {claude: 'auto', antigravity: 'full-access'};
-export const paseoModeFor = provider => PASEO_MODES[provider] ?? null;
+// The Paseo permission mode a session starts in, by harness and then by job; null where the harness has none to set. Both jobs get the same
+// mode: no narrower mode let a review run a check and return (#526).
+const PASEO_MODES = {claude: {review: 'auto', work: 'auto'}, antigravity: {review: 'full-access', work: 'full-access'}};
+export const paseoModeFor = (provider, job) => (Object.hasOwn(PASEO_MODES, provider) ? PASEO_MODES[provider][job ?? 'work'] ?? null : null);
+
+// What a hand-over says of the session's access, and what a review's packet tells the reviewer.
+export const accessLine = (provider, job) => (job === 'review'
+  ? `access: no start mode of ${provider} stops an edit and still lets a review run checks, so an edit is found when the review returns, and the review is refused; pushing with Git is switched off`
+  : 'access: it can edit; pushing with Git is switched off');
+export const REVIEW_ACCESS_RULE = '- Change no file of the project: a review that returns with one changed is refused. Run a check that would write files in a copy under the temporary folder.';
+
+// ---- Pushing switched off: a Git settings file the started session includes. Every push address is sent to a scheme Git cannot use.
+const PUSH_OFF = 'govkit-push-is-off://';
+const quoted = s => `"${String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\t/g, '\\t')}"`;
+// An address that may hold a credential is cut to its scheme: the shorter rule still matches it, and the credential is not copied.
+const withoutCredential = address => {
+  const m = /^((?:[\w.+-]+::)?([a-z][\w.+-]*):\/\/)([^/?#]*)(.*)$/is.exec(address);
+  if (!m) return address;
+  const [, head, scheme, authority, rest] = m, at = authority.lastIndexOf('@');
+  const web = /^(https?|ftps?)$/i.test(scheme);
+  return (web && (at >= 0 || rest.includes('?'))) || (at >= 0 && authority.slice(0, at).includes(':')) ? head : address;
+};
+const slashed = folder => (/[\\/]$/.test(folder) ? folder : `${folder}${folder.includes('\\') ? '\\' : '/'}`);
+const fileUrl = folder => { const p = folder.replace(/\\/g, '/'); return `file://${p.startsWith('/') ? '' : '/'}${p}`; };
+
+// The settings text. `remotes` are {url, pushurl} address lists; `temp` the forms of the temporary folder, whose addresses are let through.
+// The block comes first: of two rules of one length Git takes the first. A `pushurl` ignores `pushInsteadOf`, so it takes `insteadOf`.
+export function pushOffText({remotes = [], temp = []} = {}) {
+  const lines = (key, addresses) => [...new Set(addresses.map(withoutCredential))].map(a => `\t${key} = ${quoted(a)}`);
+  const all = kind => remotes.flatMap(r => r[kind] ?? []).filter(Boolean);
+  const block = [`[url ${quoted(PUSH_OFF)}]`, '\tpushInsteadOf = ""', ...lines('pushInsteadOf', all('url')), ...lines('insteadOf', all('pushurl'))];
+  const folders = temp.filter(f => f && !/^([a-z]:)?[\\/]*$/i.test(f)).map(slashed);
+  const through = [...new Set(folders.flatMap(f => [f, fileUrl(f)]))].flatMap(a => [`[url ${quoted(a)}]`, `\tpushInsteadOf = ${quoted(a)}`]);
+  return [...block, ...through].join('\n') + '\n';
+}
+
+// The environment that makes Git include `file`, counted on from the entries `env` already has.
+export function pushOffEnv(file, env = {}) {
+  const had = Number(env.GIT_CONFIG_COUNT), n = Number.isInteger(had) && had > 0 ? had : 0;
+  return {GIT_CONFIG_COUNT: String(n + 1), [`GIT_CONFIG_KEY_${n}`]: 'include.path', [`GIT_CONFIG_VALUE_${n}`]: file};
+}
 
 // A process reference's parts: {pid, started} or null. `started` is null for a bare reference.
 const REF = /^pid:([1-9]\d*)(?:@(\d+))?$/;

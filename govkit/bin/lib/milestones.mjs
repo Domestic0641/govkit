@@ -28,7 +28,7 @@ import {isIntentYes, setHeader} from './target-core.mjs';
 import {orderOf} from './inputs-core.mjs';
 import {refuse, Refusal, NOTHING_WRITTEN} from './refusal.mjs';
 import {hand as handRaw} from './hand.mjs';
-import {fileCorrectedResearch, stopWatcherOf, afterTakeIn, reviewerLine, unfiledPlanReview, latestHandResult} from './hand-takein.mjs';
+import {fileCorrectedResearch, stopWatcherOf, afterTakeIn, reviewerLine, unfiledPlanReview, latestHandResult, stopOnMovedReview} from './hand-takein.mjs';
 import {handCheck, outFor} from './hand-workers.mjs';
 import {activeLoopFor, loopLines, readJson, writeJson, takeLock, changeLockPath} from './hand-store.mjs';
 import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, onlyAtExecute} from './advance-core.mjs';
@@ -413,6 +413,7 @@ function advanceRun(ctx, name, opts = {}) {
   // A merged change's old branch often has no worktree; with --owner an interrupted clean-up is still completed.
   if (!opts.owner && hasAcceptedCompletion(repo, t)) { onlyAtExecute(opts.unchanged); return {output: `${t.label} is finished: its accepted work is in ${def}.\nnext: integrated for ${t.label}\n`, milestone: 'integrated'}; }
   checkout(repo, t, NOTHING_WRITTEN, 'open');
+  stopOnMovedReview(repo, t, ctx);
   if (opts.waive !== undefined) return recordWaiver(ctx, {t, name: opts.waive, owner: opts.owner, check: Boolean(opts.check)});
   const filed = fileNow();
   const branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`) ?? commitOf(repo, 'HEAD'), text = readChangeText(repo, t, 'open');

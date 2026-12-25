@@ -371,7 +371,11 @@ test('opening a change on Paseo makes no workspace; a failed opening leaves the 
   assert.deepEqual(readdirSync(folder('p4')), []);
 });
 
-test('publish: records go to no remote that is origin under another spelling of its address', () => {
+test('publish: records go to no remote that is origin under another spelling of its address', t => {
+  // A worker's own push block rewrites push addresses; this test reads them as written.
+  const counted = process.env.GIT_CONFIG_COUNT;
+  delete process.env.GIT_CONFIG_COUNT;
+  t.after(() => { if (counted !== undefined) process.env.GIT_CONFIG_COUNT = counted; });
   const s = setup();
   g(s.repo, 'branch', 'records', 'main');
   const bare = join(s.top, 'public.git'), alias = join(s.top, 'alias.git');

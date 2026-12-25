@@ -16,7 +16,7 @@ A non-trivial change runs in its own git worktree owned by one planner session, 
 (plan `one-workspace-per-change`)
 
 ### Requirement: Unattended worker dispatch through one mechanism (R2)
-Every provider starts workers and reviewers through one uniform mechanism in unattended mode, without blocking the calling session.
+Every provider starts workers and reviewers through one uniform mechanism in unattended mode, without blocking the calling session, and each session gets only the access its job needs; this holds for any harness the host uses, on Linux and on Windows without administrator rights.
 
 #### Scenario: Asynchronous hand-over
 - WHEN the planner hands a task, research question, or review via `govkit hand` or `govkit research`
@@ -26,7 +26,11 @@ Every provider starts workers and reviewers through one uniform mechanism in una
 - WHEN the host refuses to start a worker session
 - THEN the kit reports the host's exact reason and writes no partial hand-over state
 
-(plan `phase-b-reset`)
+#### Scenario: Access follows the job
+- WHEN the kit starts a reviewer or a worker
+- THEN a reviewer's change to the project is blocked, or found when the review returns and the review refused; a worker cannot push with an ordinary Git push; and a limit the harness cannot hold is named at the hand-over
+
+(plan `access-by-role`)
 
 ### Requirement: Watcher wakes the planner and closes finished workers (R3)
 A lightweight watcher notifies the planner when a worker ends and closes finished worker sessions cleanly.
@@ -44,15 +48,11 @@ A lightweight watcher notifies the planner when a worker ends and closes finishe
 ### Requirement: Worker packets include needed context (R4)
 Every worker packet gives the worker its assignment, relevant plan sections (including referenced Decisions and Documentation), and a short policy-driven card (~20 lines).
 
-#### Scenario: Referenced plan sections included
-- WHEN a task references plan decisions or documentation notes
-- THEN those sections are included in the worker's packet automatically
-
-#### Scenario: Short policy-driven cards
+#### Scenario: A packet is complete and short
 - WHEN an agent starts an action or receives a hand-over
-- THEN its card is ~15–20 lines generated from the four-milestone policy, with no framework wiring or legacy route lists
+- THEN the plan decisions and documentation notes its task names are included automatically, and its card is ~15–20 lines generated from the four-milestone policy, with no framework wiring or legacy route lists
 
-(plan `phase-b-reset`)
+(plan `access-by-role`)
 
 ### Requirement: Research is proportional, inline-first, and parallelizable (R5)
 Research reads the repository directly by default, scales external investigation to `risk` and `openness`, records the distilled design basis inside `# Plan`, and offloads to parallel research workers only when broad sweeps or noisy external comparisons would clutter the planner's context.
