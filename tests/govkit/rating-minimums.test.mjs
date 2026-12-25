@@ -1,9 +1,9 @@
-// V1, V2: a project's minimum ratings, read from its settings and decided from files, ratings and ledger entries alone.
+// V1, V2 and the raise note: a project's minimum ratings, read from its settings and decided from files, ratings and ledger entries alone.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {namedFilesIn} from '../../govkit/bin/lib/gates-core.mjs';
-import {ratingProblems, ownerSet} from '../../govkit/bin/lib/level-core.mjs';
+import {ratingProblems, ownerSet, raisedSince, uncoveredFiles, mostChanged, raiseNote, raiseLine} from '../../govkit/bin/lib/level-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 
 const YAML = `rating_minimums:
@@ -81,4 +81,33 @@ test('a wrong setting is refused with its key named', () => {
   for (const list of [' []', ' null', ' a.js', ' [3]', ' [""]', ' {}']) refuses(`\n  risk:\n    high:${list}`, 'rating_minimums.risk.high');
   for (const path of ['/etc/x', 'C:/x', '../x', 'a/../b', 'src/*.js', '.', './', '././', './.'])
     refuses(`\n  reach:\n    high:\n      - "${path}"`, 'rating_minimums.reach.high');
+});
+
+const version = (reach, risk, {tasks = 1, openness = 'low', reason = 'why'} = {}) => ({
+  tasks: Array.from({length: tasks}, (_, i) => ({n: i + 1})),
+  ratings: {reach: {rating: reach, reason}, risk: {rating: risk, reason}, openness: {rating: openness, reason}},
+});
+
+test('a raise between the first plan with tasks and the last is named with both levels and the last reason', () => {
+  const raised = raisedSince([version('low', 'low', {tasks: 0}), version('middle', 'middle'), version('middle', 'high'), version('high', 'middle', {reason: 'a <core> file\nchanged'})]);
+  assert.deepEqual(raised.map(r => [r.factor, r.from, r.to]), [['reach', 'middle', 'high']]);
+  assert.equal(raiseLine(raised[0]), '- Rating raised: reach middle → high · a ‹core› file changed');
+  assert.equal(raiseNote(raised[0]), "Reach was raised from middle to high after the plan was first committed (a ‹core› file changed), as read from the plan's commits.");
+  for (const versions of [[], [version('low', 'low', {tasks: 0}), version('high', 'high')], [version('middle', 'middle'), version('high', 'high'), version('middle', 'middle')],
+    [version('high', 'high'), version('low', 'low')], [version('low', 'low'), version('low', 'low', {openness: 'high'})]])
+    assert.deepEqual(raisedSince(versions), []);
+});
+
+test('files that are protected, or covered for that rating at the new level or higher, are left out', () => {
+  const raise = {factor: 'reach', from: 'low', to: 'middle'};
+  const files = ['z.js', 'govkit/bin/x.mjs', 'src/api.js', 'src/core.js', 'lib/x.js', 'db/1.sql'];
+  assert.deepEqual(uncoveredFiles(files, ['govkit/'], minimums, raise), ['z.js', 'db/1.sql']);
+  assert.deepEqual(uncoveredFiles(files, ['govkit/'], minimums, {...raise, to: 'high'}), ['z.js', 'src/api.js', 'db/1.sql']);
+  assert.deepEqual(uncoveredFiles(files, [], null, raise), files);
+});
+
+test('ten uncovered files are named, most changed lines first, and the rest counted', () => {
+  const numstat = Array.from({length: 12}, (_, i) => `${i}\t1\tf${i}.js\0`).join('') + '-\t-\timage.png\0';
+  const note = raiseNote({factor: 'risk', from: 'low', to: 'high', reason: 'r'}, mostChanged(numstat));
+  assert.match(note, /^Risk was raised .*no entry covers: f11\.js, f10\.js, .*, f2\.js and 3 more\. If one of them was the reason/);
 });

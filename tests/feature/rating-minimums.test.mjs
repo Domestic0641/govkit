@@ -1,7 +1,7 @@
 // V4: the minimum ratings a project sets for its own files, in a real repository. No launcher, so no session ever starts.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, hand, start} from '../../govkit/bin/lib/milestones.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -9,8 +9,10 @@ import {minimumProblems} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
-import {inRepo, ctx, git, seed, approveIntent, INTENT, PLAN, refused} from './fixtures.mjs';
-import {draftsIn, passPlanReview, execute} from './flow.mjs';
+import {inspectFramework} from '../../govkit/bin/lib/framework.mjs';
+import {readsChanged} from '../../govkit/bin/lib/git-store.mjs';
+import {inRepo, ctx, git, seed, approveIntent, INTENT, PLAN, refused, kitRoot, route} from './fixtures.mjs';
+import {draftsIn, passPlanReview, execute, passDeliveryReview, buildOpenAndPlan, accept} from './flow.mjs';
 
 const CORE = 'src/core.mjs', STORE = 'db/001.sql';
 const SETTING = `rating_minimums:\n  reach:\n    high:\n      - ${CORE}\n  risk:\n    high:\n      - db/\n`;
@@ -143,4 +145,125 @@ test('a setting on the local default branch counts before it is pushed', () => i
   put(repo, 'govkit.yaml', SETTING);
   commit(repo, 'the setting, not pushed');
   assert.match(minimumProblems(repo, {name: 'p1', plan: PLANNED(), asked: {reach: 'middle'}})[0], REACH);
+}));
+
+const gates = repo => inspectFramework(kitRoot, {repo, slice: 'gates'});
+
+test('the gates table shows the minimums of a local default branch ahead of origin, says when none are set, and fails on malformed settings', () => inRepo(repo => {
+  project(repo, null);
+  const origin = join(repo, '.git', 'test-origin.git');
+  git(repo, 'init', '-q', '--bare', origin);
+  git(repo, 'remote', 'add', 'origin', origin);
+  git(repo, 'push', '-q', 'origin', 'main');
+  git(repo, 'remote', 'set-head', 'origin', 'main');
+  assert.match(gates(repo), /project has set no minimum ratings/);
+  put(repo, 'govkit.yaml', SETTING);
+  commit(repo, 'the setting, not pushed');
+  readsChanged();
+  assert.ok(gates(repo).includes(`| ${CORE} | reach at least high | the project |`));
+  put(repo, 'govkit.yaml', 'nonsense: 1\n');
+  commit(repo, 'a malformed setting');
+  readsChanged();
+  assert.throws(() => gates(repo), e => e.name === 'ConfigError');
+}));
+
+// A commit on the given day of January 2026; `accepted` gives it the trailer of an accepted change.
+function commitOn(repo, day, files, {accepted = false} = {}) {
+  for (const [file, text] of Object.entries(files)) text === null ? rmSync(join(repo, file)) : put(repo, file, text);
+  git(repo, 'add', '-A');
+  const date = `2026-01-${day}T12:00:00Z`, saved = process.env.GIT_COMMITTER_DATE;
+  process.env.GIT_COMMITTER_DATE = date;
+  try { git(repo, 'commit', '-q', '-m', accepted ? `day ${day}\n\nGovkit-Route: accepted` : `day ${day}`); }
+  finally { if (saved === undefined) delete process.env.GIT_COMMITTER_DATE; else process.env.GIT_COMMITTER_DATE = saved; }
+  readsChanged();
+}
+const rowOf = (repo, path) => gates(repo).split('\n').find(l => l.startsWith(`| ${path} |`));
+const minimums = (core, extra = '') => `rating_minimums:\n  reach:\n    ${core}:\n      - ${CORE}\n  risk:\n    high:\n      - db/\n${extra}`;
+
+test('each entry shows since when it is listed and the accepted changes that wrote it since', () => inRepo(repo => {
+  project(repo, null);
+  // The commit that adds the entries writes the file too, and is not counted.
+  commitOn(repo, '02', {'govkit.yaml': minimums('high'), [CORE]: '// 2\n'}, {accepted: true});
+  commitOn(repo, '03', {[CORE]: '// 3\n', 'db/002.sql': '-- 2\n'}, {accepted: true});
+  commitOn(repo, '04', {[CORE]: '// a direct commit\n'});
+  commitOn(repo, '05', {'govkit.yaml': minimums('high', 'publication: manual\n'), [STORE]: '-- 5\n'}, {accepted: true});
+  assert.equal(rowOf(repo, CORE), `| ${CORE} | reach at least high | the project | 2026-01-02 | 1, last 2026-01-03 |`);
+  assert.equal(rowOf(repo, 'db/'), '| db/ | risk at least high | the project | 2026-01-02 | 2, last 2026-01-05 |');
+  const shown = gates(repo);
+  assert.ok(shown.indexOf('These figures say what happened') < shown.indexOf('2026-01-02'));
+
+  // Another level counts from there; so does an entry removed and added again.
+  commitOn(repo, '06', {'govkit.yaml': minimums('middle')});
+  assert.match(rowOf(repo, CORE), /\| 2026-01-06 \| 0 \|$/);
+  commitOn(repo, '07', {'govkit.yaml': 'publication: manual\n'});
+  commitOn(repo, '08', {'govkit.yaml': minimums('middle')});
+  assert.match(rowOf(repo, CORE), /\| 2026-01-08 \| 0 \|$/);
+  assert.match(rowOf(repo, 'db/'), /\| 2026-01-08 \| 0 \|$/);
+
+  commitOn(repo, '09', {[CORE]: null, [STORE]: null}, {accepted: true});
+  assert.match(rowOf(repo, CORE), /\| 1, last 2026-01-09; no such file \|$/);
+  assert.match(rowOf(repo, 'db/'), /\| 1, last 2026-01-09 \|$/);
+  commitOn(repo, '10', {'db/002.sql': null}, {accepted: true});
+  assert.match(rowOf(repo, 'db/'), /\| 2, last 2026-01-10; no such file \|$/);
+
+  // A real fault: the tree of a commit in the history is gone.
+  const tree = git(repo, 'rev-parse', 'HEAD~1^{tree}').trim();
+  rmSync(join(repo, '.git', 'objects', tree.slice(0, 2), tree.slice(2)));
+  readsChanged();
+  assert.match(rowOf(repo, CORE), /\| cannot tell \| cannot tell \|$/);
+}));
+
+// p1 carried to where acceptance is next; `raise(wt)` runs once the plan with its tasks is committed, and `yes` asks for the owner's yes on the plan.
+function toAcceptance(repo, raise, yes) {
+  const wt = buildOpenAndPlan(repo, {plan: PLAN().replace(/^Where: here.*$/m, 'Where: a worker')});
+  raise?.(wt);
+  passPlanReview(wt, 'p1');
+  if (yes) assert.equal(advance(ctx(wt), 'p1', {owner: 'yes, the plan'}).transition, 'plan approved');
+  execute(wt, 'p1');
+  passDeliveryReview(wt, 'p1');
+  return wt;
+}
+const preview = wt => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+const NOTE = /Reach was raised from low to high after the plan was first committed \(.*a core file.*\), as read from the plan's commits\./;
+const revise = wt => {
+  writeFileSync(planFile(wt), read(planFile(wt)).replace(/^Reach: low.*$/m, 'Reach: high: a core file'));
+  commit(wt, 'revised Intent');
+  readsChanged();
+};
+const completionOf = repo => git(repo, 'show', 'main:plans/p1/ledger.md').split(/^entry: /m).at(-1);
+
+test('a reach raised in a revised Intent is noted at acceptance and kept in one line; a comparison that fails gives no note', () => inRepo(repo => {
+  project(repo);
+  const wt = toAcceptance(repo, revise, true), setting = () => git(repo, 'show', 'main:govkit.yaml'), before = setting();
+  const shown = preview(wt);
+  assert.match(shown, NOTE);
+  assert.match(shown, /Files this change wrote that no entry covers: search\.txt\./);
+
+  // A real fault: the tree of the revising commit is gone, so Git cannot walk the plan's history.
+  const revised = git(wt, 'log', '--format=%H', '--grep=^revised Intent$').trim();
+  const tree = git(wt, 'rev-parse', `${revised}^{tree}`).trim(), object = join(repo, '.git', 'objects', tree.slice(0, 2), tree.slice(2)), kept = readFileSync(object);
+  rmSync(object);
+  readsChanged();
+  const without = preview(wt);
+  assert.doesNotMatch(without, /was raised from/);
+  writeFileSync(object, kept);
+  readsChanged();
+
+  accept(wt);
+  assert.deepEqual(completionOf(repo).match(/^- Rating raised: .*$/gm), ['- Rating raised: reach low → high · a core file']);
+  assert.equal(setting(), before);
+}));
+
+test('a reach raised by govkit level is noted at acceptance', () => inRepo(repo => {
+  project(repo);
+  const wt = toAcceptance(repo, w => level(ctx(w), {name: 'p1', words: ['reach', 'high'], why: 'a core file'}));
+  assert.match(preview(wt), NOTE);
+}));
+
+test('a change never raised shows no note and keeps no line', () => inRepo(repo => {
+  project(repo);
+  const wt = toAcceptance(repo);
+  assert.doesNotMatch(preview(wt), /was raised from/);
+  accept(wt);
+  assert.doesNotMatch(completionOf(repo), /Rating raised/);
 }));

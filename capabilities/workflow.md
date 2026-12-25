@@ -36,7 +36,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 (plan `review-convergence`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
-Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, a project's settings may set the lowest reach or risk of a change that writes a file they name, and protected surfaces cover only governance boundaries.
+Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, a project's settings may set the lowest reach or risk of a change that writes a file they name, protected surfaces cover only governance boundaries, and when a change's reach or risk had to be raised the acceptance ask proposes files for those settings, which only the owner's yes can add.
 
 #### Scenario: Fast path for low unprotected work
 - WHEN risk, openness, and reach are all low and no protected surface is touched
@@ -54,7 +54,7 @@ Risk, openness, and reach ratings determine whether work takes the fast path or 
 - WHEN a previously recorded risk, openness, or reach rating is lowered without the owner's words, or reach or risk is below the minimum the project's settings give a file the change writes
 - THEN the kit refuses, before any review is started, and names the file where there is one; ratings may be raised on facts, but only the owner can lower them or go below the minimum
 
-(plan `rating-floors`)
+(plan `one-list-of-files-that-matter`)
 
 ### Requirement: Execution uses two clean paths and surfaces scope instead of aborting (R3)
 A change builds either in-context inside its worktree (checkpointing green after each cohesive slice) or via `govkit` / Paseo-delegated slices, and never aborts on safe adjacent edits outside a guessed file list.

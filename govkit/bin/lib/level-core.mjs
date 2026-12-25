@@ -88,3 +88,37 @@ export function rewriteRatings(text, form, reasonOf) {
   }
   return lines.join('\n');
 }
+
+// Reach or risk that is higher in the last version of the plan with tasks than in the first. `versions`: parsed plans, oldest first.
+export function raisedSince(versions = []) {
+  const planned = versions.filter(v => (v?.tasks ?? []).some(t => t.n !== null));
+  const first = planned[0]?.ratings, last = planned.at(-1)?.ratings;
+  return ['reach', 'risk'].flatMap(factor => {
+    const from = first?.[factor]?.rating, to = last?.[factor]?.rating;
+    return RATINGS.includes(from) && RATINGS.indexOf(to) > RATINGS.indexOf(from) ? [{factor, from, to, reason: last[factor].reason ?? ''}] : [];
+  });
+}
+
+// The changed files that are neither protected nor named by a minimum of the raised factor at the new rating or higher.
+export function uncoveredFiles(files, prefixes, minimums, {factor, to}) {
+  const paths = (minimums?.[factor] ?? []).filter(m => RATINGS.indexOf(m.minimum) >= RATINGS.indexOf(to)).map(m => m.path);
+  const all = namedFilesIn(files, files), known = new Set(namedFilesIn(files, [...(prefixes ?? []), ...paths]));
+  return all.filter(f => !known.has(f));
+}
+
+// The files of `git diff --numstat -z --no-renames`, those with the most changed lines first.
+export const mostChanged = numstat => String(numstat ?? '').split('\0').filter(Boolean)
+  .map(row => { const [added, deleted, ...file] = row.split('\t'); return {file: file.join('\t'), lines: (Number(added) || 0) + (Number(deleted) || 0)}; })
+  .sort((a, b) => b.lines - a.lines).map(x => x.file);
+
+// "<…>" would read as an unfilled placeholder in a record.
+const reasonText = reason => collapse(reason).replace(/</g, '‹').replace(/>/g, '›') || 'no reason given';
+
+export function raiseNote({factor, from, to, reason}, files = []) {
+  const first = `${LABEL[factor]} was raised from ${from} to ${to} after the plan was first committed (${reasonText(reason)}), as read from the plan's commits.`;
+  if (!files.length) return first;
+  const more = files.length > 10 ? ` and ${files.length - 10} more` : '';
+  return `${first} Files this change wrote that no entry covers: ${files.slice(0, 10).join(', ')}${more}. If one of them was the reason, offer it for rating_minimums as a follow-up; nothing is added without the owner's yes (govkit rule ratings). A change that nobody re-rated is not seen here.`;
+}
+
+export const raiseLine = ({factor, from, to, reason}) => `- Rating raised: ${factor} ${from} → ${to} · ${reasonText(reason)}`;

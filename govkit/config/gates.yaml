@@ -1,6 +1,7 @@
 # Govkit four-milestone policy (governing revision).
 # Plain-English overview: govkit framework gates.
 version: 2
+# The kit's fixed boundary, the same in every project. A project's own list is rating_minimums in govkit.yaml.
 protected_surfaces:
   prefixes:
     - .github/

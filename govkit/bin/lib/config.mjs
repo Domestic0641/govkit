@@ -1,7 +1,8 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
-import {readAt, defaultResolution} from './git-store.mjs';
+import {git, readAt, commitOf, worktreesOf, defaultResolution} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {slotsOf, providersOf, activeProvidersOf, matrixSlotsOf, deliverySlotsOf} from './models-core.mjs';
+import {namedFilesIn} from './gates-core.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
@@ -152,3 +153,38 @@ export function readConfig(repo, ref) {
 }
 // The settings as they stand on the default branch, whatever a change's own branch says (a change cannot widen what it is checked against).
 export const readDefaultConfig = repo => readConfig(repo, defaultResolution(repo).ref);
+// The settings in force, as minimum ratings are read: from the local default branch, else the one Git names, else the main
+// checkout's HEAD. A local default branch counts before it is pushed.
+export function settingsInForce(repo) {
+  let ref;
+  try { ref = defaultResolution(repo).ref; } catch { ref = commitOf(worktreesOf(repo)[0]?.path ?? repo, 'HEAD') ?? 'HEAD'; }
+  let name = ref.replace(/^refs\/heads\//, '');
+  for (const r of (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean))
+    if (name.startsWith(`${r}/`) && commitOf(repo, `refs/heads/${name.slice(r.length + 1)}`)) name = name.slice(r.length + 1);
+  const defRef = commitOf(repo, `refs/heads/${name}`) ? `refs/heads/${name}` : ref;
+  return {defRef, config: readConfig(repo, defRef)};
+}
+
+// Whether the settings at one commit hold the entry; no file there holds nothing. A read that fails throws.
+function holdsAt(repo, commit, {factor, path, minimum}) {
+  if (!git(repo, ['ls-tree', commit, '--', CONFIG_FILE])) return false;
+  const text = git(repo, ['cat-file', 'blob', `${commit}:${CONFIG_FILE}`]);
+  // A version from before the setting is not parsed: it may hold settings the kit has since retired.
+  return /^rating_minimums:/m.test(text) && (parseConfig(text).ratingMinimums?.[factor] ?? []).some(m => m.path === path && m.minimum === minimum);
+}
+// What the default branch's history says about one minimum entry ({factor, path, minimum}): since when it has been listed, how
+// many accepted changes wrote its path after that, the date of the last and whether the path is there. null: cannot tell.
+export function entryUse(repo, defRef, entry) {
+  try {
+    const log = (...a) => git(repo, ['log', '--first-parent', '--format=%H %cs', ...a]).split('\n').filter(Boolean).map(l => l.split(' '));
+    let added = null;
+    for (const version of log(defRef, '--', CONFIG_FILE)) {
+      if (!holdsAt(repo, version[0], entry)) break;
+      added = version;
+    }
+    if (!added) return null;
+    const [path] = namedFilesIn([entry.path], [entry.path]);   // the path as Git spells it
+    const changes = log('--grep=^Govkit-Route: accepted$', `${added[0]}..${defRef}`, '--', `:(literal)${path}`);
+    return {since: added[1], changes: changes.length, last: changes[0]?.[1] ?? null, exists: git(repo, ['ls-tree', '-r', '--name-only', defRef, '--', path]) !== ''};
+  } catch { return null; }
+}

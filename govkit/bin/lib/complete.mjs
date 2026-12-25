@@ -9,7 +9,7 @@ import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} 
 import {CHANGE_PREFIX, RECORDS_BRANCH, planLedger, worktreeDir, requirementsFile, REQUIREMENTS_PATH, within} from './paths.mjs';
 import {hashSections} from './section-hash.mjs';
 import {completionShown, parsePlan, parseRequirements} from './plan.mjs';
-import {evaluateChange} from './gate-snapshot.mjs';
+import {evaluateChange, raiseNotes, raiseLines} from './gate-snapshot.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, queuedItems, itemLines, today, sessionOf, shortRef, driftOf, approvalBase} from './inputs.mjs';
 import {policyOf, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
@@ -89,7 +89,7 @@ export function recordWaiver(ctx, {t, name, owner = '', check = false}) {
 
 // One shared acceptance test for both `advance --check` and real acceptance: what is missing never depends on whether the owner has said yes.
 export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = false}) {
-  const {repo} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), last = tip ? trailersOf(repo, tip, t.label) : null;
+  const {repo, kitRoot} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), last = tip ? trailersOf(repo, tip, t.label) : null;
   const found = changeAt(repo, tip, t.name), planText = found?.text ?? '', plan = parsePlan(planText);
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
   let simpleLedger = []; try { simpleLedger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
@@ -113,6 +113,7 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const revForAsk = reviewedPlan(repo, t);
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
   const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview});
+  if (!merged) notes.push(...raiseNotes(repo, {name: t.name, tip, kitRoot}));
   const diffFiles = revForAsk?.commit ? (git(repo, ['diff', '--name-only', `${revForAsk.commit}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const ask = [shown, recordedLines(simpleLedger, run?.output), ...notes.map(n => `note: ${n}`)].filter(Boolean).join('\n\n');
@@ -126,13 +127,14 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   const {verdict, digest, snapshot: gateSnap} = ready.ev, {accepted: acceptance} = verdict.milestones;
   if (ready.problems.length) throw refuse('gate-failed', 'stop', `${ready.problems.join('\n')}\nNothing was changed.`, 'Nothing was changed.');
   const keptRaised = owner ? raisedAll.map(f => f.status === 'offered' ? {...f, status: 'open'} : f) : raisedAll;
-  let completion = null, measured = null;
+  let completion = null, measured = null, raised = [];
   if (!merged) {
     if (!owner && (acceptance.mode !== 'auto-merge' || acceptance.status !== 'pass')) {
       const reasons = Object.values(verdict.milestones).filter(m => m.status === 'fail').flatMap(m => m.reasons);
       throw refuse('gate-failed', 'owner-action', `Accepted needs the owner's yes (mode: ${acceptance.mode}): ${reasons.join(', ') || 'owner acceptance required'}. Nothing was changed.`, 'Nothing was changed.');
     }
     completion = completionEntry(ctx, t, {rows: confirmRows(plan, t.name), raised: keptRaised, waivers, planText, checkedAt: started?.check?.at, owner});
+    raised = raiseLines(repo, {name: t.name, tip, kitRoot: ctx.kitRoot});
     measured = acceptanceRecord(ctx, t, {text: readAt(repo, tip, planLedger(t.name)) ?? '', words: owner});
   }
   let archive = false, archived = [], archiveRemote = 'origin', archivePrivate = false;
@@ -151,7 +153,7 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
     const bad = changes.filter(r => r.problems.length);
     if (bad.length) throw new Error(`the requirement changes cannot be applied: ${bad.map(r => `${r.capability}: ${r.problems.join('; ')}`).join('; ')}`);
     for (const r of changes) if (changeLines(r).length) { const p = join(mdir, requirementsFile(r.capability)); mkdirSync(join(p, '..'), {recursive: true}); writeFileSync(p, r.text); }
-    const lines = deliveredText(changes), body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, ...(lines.length ? lines.map(l => `- ${l}`) : ['- Requirements: no change']), ...(measured?.lines ?? [])].join('\n');
+    const lines = deliveredText(changes), body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, ...(lines.length ? lines.map(l => `- ${l}`) : ['- Requirements: no change']), ...(measured?.lines ?? []), ...raised].join('\n');
     const approvedText = [`artifact: ${found.path}`, `delivery: ${hashSections(planText).delivery}`].join('\n');
     const fillCompletionRaw = raw => {
       let out = setIntegrated(raw, body);

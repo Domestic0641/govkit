@@ -97,7 +97,9 @@ Every governed change progresses through four milestones via `govkit advance <na
    both. Separate `plan-review.md` runs only on high risk, high
    openness, or protected surfaces. A project's `govkit.yaml` can set the
    lowest reach or risk of a change that writes a file it names
-   (`rating_minimums`); only the owner's words go below it. A plan gets
+   (`rating_minimums`); only the owner's words go below it. It is the only
+   list of files a project keeps; the protected paths are the kit's fixed
+   boundary, and `govkit framework gates` shows both. A plan gets
    one full review and one check of the fixes at most (a full one at high
    risk with high openness or reach) before the owner decides; a changed
    Intent starts it again.

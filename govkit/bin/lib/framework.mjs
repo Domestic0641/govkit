@@ -2,7 +2,7 @@
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {parse, ruleSection, recordSections, profileSections, gateSections} from './framework-core.mjs';
-import {readDefaultConfig} from './config.mjs';
+import {settingsInForce, entryUse} from './config.mjs';
 import {describeGates} from './gates-core.mjs';
 import {loadGatesConfig, readGatesConfigFromText} from './gates-config.mjs';
 
@@ -20,6 +20,9 @@ function loadGatesFor(root, repo = null) {
   const loaded = readGatesConfigFromText(readFileSync(p, 'utf8'), p);
   return {config: loaded.config, label: `governing-kit (${loaded.digest.slice(0, 19)})`};
 }
+// The project's minimums, each with what the default branch's history says about it; null when it has set none.
+const withUse = (repo, {defRef, config: {ratingMinimums}}) => ratingMinimums && Object.fromEntries(Object.entries(ratingMinimums)
+  .map(([factor, list]) => [factor, list.map(m => ({...m, use: entryUse(repo, defRef, {factor, ...m})}))]));
 // Each slice's sections under its heading: what `govkit framework <slice>` prints, and, in order, the whole document `parse` reads.
 function sliceSections(root, slice, repo) {
   const read = p => existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : '';
@@ -28,7 +31,9 @@ function sliceSections(root, slice, repo) {
   if (slice === 'records') return ['# Information', ...recordSections(read('records/README.md'))];
   if (slice === 'profiles') return ['# Profiles', ...profileSections(read('config/model-roles.yaml'))];
   const g = loadGatesFor(root, repo);
-  return g ? ['# Gates', ...gateSections(g.config, g.label, describeGates(g.config, repo ? readDefaultConfig(repo) : {}))] : [];
+  if (!g) return [];
+  const inForce = repo ? settingsInForce(repo) : null;
+  return ['# Gates', ...gateSections(g.config, g.label, describeGates(g.config, inForce?.config ?? {}), inForce ? withUse(repo, inForce) : undefined)];
 }
 function assemble(root, {repo = null} = {}) {
   const topics = files(root, 'preamble').map(f => f.text.replace(/^(## [^\n]+)\n/, '$1\n\n**Statement:**\n').trim());

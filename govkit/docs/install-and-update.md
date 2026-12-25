@@ -280,6 +280,15 @@ is renamed: its entry then does nothing. Use the setting only once the kit
 version that knows it is on the default branch; an earlier one refuses it.
 Choose few files: `govkit rule ratings` says how.
 
+`govkit framework gates` shows every entry beside the kit's own protected
+paths: what each asks for, who set it, since when an entry is listed, how many
+accepted changes wrote its file since then, and whether the file is gone. It
+cannot say that an entry is still needed or can go, or that a file is missing
+from the list. When reach or risk was raised after the plan was first
+committed, the acceptance ask says so and names the files the change wrote
+that no entry covers, so you can be offered the one that was the reason.
+Nothing is added without your yes.
+
 ## Archiving completed plans
 
 By default an accepted plan's folder (`plans/<name>/`) stays on the default
