@@ -1,9 +1,10 @@
 // V1, V2: what a target shape and its purity rules are refused for. V5, V7: what a review's answers are refused for, and what the owner is shown.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseShape, shapeProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseShape, shapeProblems, parseRemovals, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {shownProblems} from '../../govkit/bin/lib/follow-up-core.mjs';
+import {outsideWrite} from '../../govkit/bin/lib/hand-core.mjs';
 
 const TEMPLATE = `> When Kind is \`simplify\`; otherwise leave it out.
 > \`pure\` decides and never touches files. Or \`- none: <why no code is restructured>\`.
@@ -288,4 +289,101 @@ test('V2: missedLengths uses integer math (>10% and >50 lines) and lengthsLine f
     assert.deepEqual(missedLengths(noShape, {'search.txt': 200}), [], shape || 'absent');
     assert.equal(lengthsLine(noShape, {'search.txt': 200}), '', shape || 'absent');
   }
+});
+
+const REMOVAL_TEMPLATE = `> Search before reshaping.
+- Searched: \`<command>\` · <folders it covered> · <how many it named, how many nothing uses, and why the rest are in use>
+- By name: <how use through settings, names in text or a scheduler was looked for, and what was found>
+- Unused: \`<path>\` · <what can go> · <evidence that nothing uses it> · <remove | keep: why>
+- Used: \`<path>\` · <feature, option or setting> · <who uses it, and why it may not be worth keeping> · <remove | keep: why>`;
+const SEARCHED = '- Searched: `knip` · `govkit/bin/` · 2 named, 1 unused, 1 in use by CLI';
+const BY_NAME = '- By name: rg for name in govkit/ and tests/; none found';
+const UNUSED = '- Unused: `lib/dead.mjs` · old helper · 0 imports · remove';
+const USED = '- Used: `lib/opt.mjs` · legacy flag · used by tests only · keep: still tested';
+const remIntent = (removals, {kind = 'simplify', shape = PURE, late = false} = {}) => ({strategy: `Kind: ${kind}`, targetShape: shape, removals, removalsLate: late});
+const remRefused = (removals, what, opts) => {
+  const out = removalProblems(remIntent(removals, opts));
+  assert.match(out.join('\n'), what, String(removals));
+  assert.match(out.at(-1), /^put this under "## Removals" in # Intent:\n- Searched: `<command>`[\s\S]*\nor, in place of the last two: - none: <why nothing can go>$/);
+};
+
+test('V1: removals check refuses missing, template, incomplete, late and unknown lines with the form', () => {
+  for (const r of [undefined, '', REMOVAL_TEMPLATE]) remRefused(r, /the Intent needs `## Removals` before its shape/);
+  remRefused(`${BY_NAME}\n${UNUSED}`, /lacks a `Searched` line/);
+  remRefused(`- Searched: knip · lib/ · 0\n${BY_NAME}\n${UNUSED}`, /Searched line lacks a command in backticks/);
+  remRefused(`- Searched: \`knip\` · · 0\n${BY_NAME}\n${UNUSED}`, /Searched line lacks folders/);
+  remRefused(`- Searched: \`knip\` · lib/\n${BY_NAME}\n${UNUSED}`, /Searched line lacks a result/);
+  remRefused(`${SEARCHED}\n${UNUSED}`, /lacks a `By name` line/);
+  remRefused(`${SEARCHED}\n- By name: <empty>\n${UNUSED}`, /By name line lacks/);
+  remRefused(`${SEARCHED}\n${BY_NAME}`, /name each piece that could go, or "none" and why/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- none`, /"none" needs why/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- none: <why nothing can go>`, /"none" needs why/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n${UNUSED}\n- none: nothing`, /keep one of them/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: dead.mjs · old · 0 imports · remove`, /does not give path/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: \`dead.mjs\` · old · · remove`, /does not give evidence/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: \`dead.mjs\` · old · 0 imports`, /does not give `remove` or `keep: <why>`/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Used: \`opt.mjs\` · flag · tests · keep`, /does not give `remove` or `keep: <why>`/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: \`dead.mjs\` · · 0 imports · remove`, /does not give what can go/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: \`dead.mjs\` · old\n- none: nothing`, /keep one of them/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n- Delete: \`dead.mjs\``, /"- Delete: `dead\.mjs`" is none of the four kinds/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\nstray prose`, /"stray prose" is none of the four kinds/);
+  remRefused(`${SEARCHED}\n${BY_NAME}\n${UNUSED}`, /put `## Removals` before `## Target shape`/, {late: true});
+});
+
+test('V1: full removals and "none" with search pass; other Kinds, shape "none", and lone removals are not asked or late', () => {
+  assert.deepEqual(removalProblems(remIntent(`${SEARCHED}\n${BY_NAME}\n${UNUSED}\n${USED}`)), []);
+  assert.deepEqual(removalProblems(remIntent(`${SEARCHED}\n${BY_NAME}\n- none: everything named is called`)), []);
+  assert.deepEqual(parseRemovals(`${SEARCHED}\n${BY_NAME}\n${UNUSED}\n${USED}`).remove, ['lib/dead.mjs']);
+  for (const kind of ['fix', 'addition', 'portfolio']) assert.deepEqual(removalProblems(remIntent('', {kind})), []);
+  assert.deepEqual(removalProblems(remIntent('', {shape: '- none: only names change'})), []);
+  const lone = parsePlan(`# Intent\n\n## Removals\n${SEARCHED}\n${BY_NAME}\n- none: ok\n`);
+  assert.equal(lone.intent.removalsLate, false);
+  const late = parsePlan(`# Intent\n\n## Target shape\n${PURE}\n\n## Removals\n${SEARCHED}\n`);
+  assert.equal(late.intent.removalsLate, true);
+});
+
+test('V1: a command or path of spaces or a placeholder is refused; shell signs in a command are not', () => {
+  for (const command of ['` `', '`<command>`']) remRefused(`- Searched: ${command} · lib/ · 0\n${BY_NAME}\n${UNUSED}`, /lacks a command in backticks/);
+  for (const path of ['` `', '`<path>`']) remRefused(`${SEARCHED}\n${BY_NAME}\n- Unused: ${path} · old · 0 imports · remove`, /does not give path/);
+  assert.deepEqual(removalProblems(remIntent(`- Searched: \`knip --reporter json > report.json\` · lib/ · 0\n${BY_NAME}\n${UNUSED}`)), []);
+});
+
+test('V1: a second removals section is read with the first, so nothing in it is lost', () => {
+  const second = `## Removals\n${UNUSED}\n\n`, two = late => parsePlan(`# Intent\n\n## Strategy check\nKind: simplify\n\n## Removals\n${SEARCHED}\n${BY_NAME}\n- none: ok\n\n${late ? '' : second}## Target shape\n${PURE}\n\n${late ? second : ''}`).intent;
+  for (const late of [true, false]) assert.match(removalProblems(two(late)).join('\n'), /keep one of them/);
+  assert.match(removalProblems(two(true)).join('\n'), /put `## Removals` before/);
+});
+
+test('V2: open change is asked only when Intent was edited; bound queued approval is not asked', () => {
+  assert.deepEqual(removalProblems(remIntent(''), {open: {intentChanged: false}}), []);
+  assert.ok(removalProblems(remIntent(''), {open: {intentChanged: true}}).length);
+  assert.deepEqual(removalProblems(remIntent(''), {bound: true}), []);
+});
+
+test('V3: plan task 1 must write every piece marked remove; exact, folder, ./, keep, no section and no tasks pass', () => {
+  const remPlan = ({shape = PURE, removals = `${SEARCHED}\n${BY_NAME}\n${UNUSED}\n${USED}`, write = '`lib/a.mjs`', tasks = true} = {}) => parsePlan(`# Intent
+${removals === null ? '' : `\n## Removals\n${removals}\n`}
+## Target shape
+${shape}
+
+# Plan
+## Tasks
+${tasks ? `\n### 1. First\nWrite: ${write}\n- 1.1 (no file): done\n` : ''}`);
+  assert.match(removalTaskProblems(remPlan()).join('\n'), /`lib\/dead\.mjs`.*add it to the Write of the first task/);
+  assert.equal(removalTaskProblems(remPlan({removals: `${SEARCHED}\n${BY_NAME}\n${UNUSED}\n${UNUSED}`})).length, 1, 'a file with two pieces is named once');
+  for (const o of [
+    {write: '`lib/dead.mjs`'},
+    {write: '`./lib/dead.mjs`'},
+    {write: '`lib/`'},
+    {removals: `${SEARCHED}\n${BY_NAME}\n${USED}`},
+    {removals: null},
+    {tasks: false},
+    {shape: '- none: only names change'},
+  ]) assert.deepEqual(removalTaskProblems(remPlan(o)), [], JSON.stringify(o));
+  // The worker's return is held to the same path, and a protected one stays refused.
+  const granted = write => remPlan({write}).tasks[0].write.map(p => p.path);
+  assert.deepEqual(outsideWrite({changed: ['lib/dead.mjs'], write: granted('`./lib/dead.mjs`')}), {stop: false, extra: []});
+  for (const bad of ['./.git/x', './../x']) assert.equal(outsideWrite({changed: [bad.slice(2)], write: granted(`\`${bad}\``)}).stop, true, bad);
+  // ruleProblems also accepts ./ before a check file path
+  assert.deepEqual(ruleProblems(plan({rules: rule('`lib/check.mjs`'), write: '`./lib/check.mjs`'})), []);
 });

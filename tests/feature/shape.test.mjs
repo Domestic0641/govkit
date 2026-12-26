@@ -324,3 +324,57 @@ test('V4: a change approved with a shape and no lengths is accepted with no extr
   assert.doesNotMatch(checked.dc.text, /- Expected lengths:/);
   assert.match(advance(ctx(wt), 'p1', {owner: 'yes, merge it'}).output, /merged: /);
 }));
+
+const REMOVALS = `## Removals
+- Searched: \`knip\` · \`.\` · 1 named, 1 unused, 0 in use
+- By name: rg for dead.mjs across repo; no hits
+- Unused: \`dead.mjs\` · old helper · 0 imports · remove`;
+
+test('V4: advance --check enforces removals order and shows them before shape; queued yes opens; task 1 must write remove items', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo), draft = start(c, {action: 'planning', name: 'r1'}).drafts[0];
+  const check = () => { try { return advance(c, 'r1', {check: true}).output; } catch (e) { return e.message; } };
+
+  // 1) Refactor with target shape and no removals is refused
+  writeFileSync(draft, SHAPED);
+  assert.match(check(), /needs `## Removals` before its shape/);
+
+  // 2) Removals after target shape is refused
+  writeFileSync(draft, SHAPED.replace('## Capability deltas', `${REMOVALS}\n\n## Capability deltas`));
+  assert.match(check(), /put `## Removals` before `## Target shape`/);
+
+  // 3) Removals before target shape passes and ask shows removals before shape
+  const good = BARE.replace('## Capability deltas', `${REMOVALS}\n\n## Target shape\n- \`search.mjs\` · I/O · searches the notes\n\n## Capability deltas`);
+  writeFileSync(draft, good);
+  const ask = advance(c, 'r1', {check: true}).output, at = heading => ask.indexOf(`\n${heading}\n`);
+  assert.ok(at('## Removals') > 0 && at('## Removals') < at('## Target shape'), 'the ask shows the removals first');
+
+  // 4) Queued refactor approved without removals opens (bound yes)
+  assert.equal(open(repo, 'q1', SHAPED).transition, 'intent approved');
+
+  // 5) Plan whose task 1 Write omits a piece marked remove is refused by advance --check
+  const wt = open(repo, 'p2', good).worktree;
+  const withPlan = `${good.trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan'))}`;
+  writeFileSync(join(wt, 'plans', 'p2', 'change.md'), withPlan);
+  assert.match((() => { try { return advance(ctx(wt), 'p2', {check: true}).output; } catch (e) { return e.message; } })(), /`dead\.mjs`.*add it to the Write of the first task/);
+}));
+
+test('V4: an open refactor whose Intent was edited shows its removals before the shape again', () => inRepo(repo => {
+  seed(repo);
+  const wt = open(repo, 'p1', SHAPED).worktree;
+  writeFileSync(join(wt, 'plans', 'p1', 'change.md'), SHAPED.replace('## Target shape', `${REMOVALS}\n\n## Target shape`));
+  const said = advance(ctx(wt), 'p1', {check: true}).output;
+  assert.match(said, /a yes approves the revised Intent only\.\n\n### Removals to decide first\n[\s\S]*`dead\.mjs` · old helper[\s\S]*\n### Target shape\n[\s\S]*`search\.mjs`/);
+}));
+
+test('V4: the saved approval of a revised Intent keeps what was shown, whatever signs the search holds', () => inRepo(repo => {
+  seed(repo);
+  const wt = open(repo, 'p1', SHAPED).worktree, search = "`rg 'dead$' lib | sed 's/$&/$1$$/'`";
+  writeFileSync(join(wt, 'plans', 'p1', 'change.md'), SHAPED.replace('## Target shape', () => `${REMOVALS.replace('`knip`', () => search)}\n\n## Target shape`));
+  advance(ctx(wt), 'p1', {owner: 'yes, remove it'});
+  const saved = readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8').split('\n---\n').at(-1);
+  assert.match(saved, /authority: yes, remove it/);
+  assert.ok(saved.includes(`- Searched: ${search} · `), 'the search is saved as it was written');
+  assert.match(saved, /## Shown to the owner\n[\s\S]*### Removals to decide first\n[\s\S]*`dead\.mjs` · old helper[\s\S]*### Target shape\n[\s\S]*`search\.mjs`[\s\S]*\n## What changed\nintent\n/);
+  assert.equal(saved.match(/^## What changed$/gm).length, 1);
+}));

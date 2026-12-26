@@ -91,6 +91,17 @@ test('# Intent changed since its approval does not refuse in guardOpen; decideOp
   assert.deepEqual(noPlan.effects.map(e => e.kind), ['approve-intent', 'commit']);
 });
 
+test('V4: each ask for a revised refactor shows its removals before the shape; an unchanged Intent is not shown again', () => {
+  const text = PLAN().replace('## Capability deltas', '## Removals\n- Unused: `dead.mjs` · old helper · 0 imports · remove\n\n## Target shape\n- `a.mjs` · I/O · reads\n\n## Capability deltas');
+  const f = facts({plan: parsePlan(text), intentChanged: true, intentBad: []}), inOrder = /### Removals to decide first\n[\s\S]*`dead\.mjs`[\s\S]*### Target shape\n[\s\S]*`a\.mjs`/;
+  for (const opts of [{}, {intentOnly: true}]) {
+    assert.match(decideOpen(t, 'plan', f, {...opts, check: true}).result.output, inOrder);
+    refused('owner-action', () => decideOpen(t, 'plan', f, opts), inOrder);
+    assert.match(decideOpen(t, 'plan', f, {...opts, owner: 'yes'}).effects[0].shown, inOrder);
+  }
+  assert.doesNotMatch(decideOpen(t, 'plan', {...f, intentChanged: false}, {check: true}).result.output, /Removals to decide/);
+});
+
 test('V2: two review rounds with findings stop advance; owner words restart count, auto- and non-round answers do not, pass clears it', () => {
   const e = (n, kind, route, extra = '', body = '- [open] still broken\n') => `entry: ${n}\nkind: ${kind}\nroute: ${route}\n${extra}\n\n## Findings\n${body}`;
   const led = (...parts) => `# Plan ledger: p1\n\n---\n\n${parts.join('\n\n---\n\n')}`;

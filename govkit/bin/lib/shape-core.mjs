@@ -4,6 +4,12 @@ import {hv} from './target-core.mjs';
 
 const SHAPE_LINE = '- `<path>` · <pure | I/O | both: why it stays so> · <what it decides or does>';
 const RULE_LINE = '- `<module>` · `<file of the check>` · <the rule that stops I/O imports>';
+const REMOVAL_LINES = [
+  '- Searched: `<command>` · <folders it covered> · <how many it named, how many nothing uses, and why the rest are in use>',
+  '- By name: <how use through settings, names in text or a scheduler was looked for, and what was found>',
+  '- Unused: `<path>` · <what can go> · <evidence that nothing uses it> · <remove | keep: why>',
+  '- Used: `<path>` · <feature, option or setting> · <who uses it, and why it may not be worth keeping> · <remove | keep: why>',
+];
 const HELD = /^already holds:/i;
 const filled = s => Boolean(s) && !/^<[^<>]*>$/.test(s);
 const cleanPath = s => String(s ?? '').trim().replace(/^`|`$/g, '').replace(/^new:\s*/i, '').replace(/^\.\//, '');
@@ -50,6 +56,63 @@ export function shapeProblems(intent, {open = null} = {}) {
   if (!none && !modules.length && !bad.length) out.push('Kind is simplify, so the Intent needs `## Target shape`: each module the work ends with, or "none" and why. Agree it with the owner');
   return out.length ? [...out, `put this under "## Target shape" in # Intent:\n${SHAPE_LINE}\nor: - none: <why no code is restructured>`] : [];
 }
+const ticked = said => filled(/^`([^`]+)`$/.exec(said)?.[1].trim());
+const lacks = pairs => pairs.filter(([ok]) => !ok).map(([, name]) => name).join(', ');
+const fieldsOf = said => said.split('·').map(x => x.trim());
+const isDecision = said => said === 'remove' || (said.startsWith('keep:') && filled(said.slice(5).trim()));
+function readPiece(out, said, line) {
+  const [path, what = '', evidence = '', ...rest] = fieldsOf(said), decision = rest.join(' · ');
+  const miss = lacks([[ticked(path), 'path'], [filled(what), 'what can go'], [filled(evidence), 'evidence'], [isDecision(decision), '`remove` or `keep: <why>`']]);
+  out.pieces += 1;
+  if (miss) out.bad.push(`Removals: "${line}" does not give ${miss}`);
+  else if (decision === 'remove') out.remove.push(cleanPath(path));
+}
+// How each kind of line is read into the result of `parseRemovals`.
+const REMOVAL_KINDS = {
+  searched(out, said) {
+    const [command, folders = '', ...result] = fieldsOf(said), miss = lacks([[ticked(command),'a command in backticks'], [filled(folders), 'folders'], [filled(result.join(' · ')), 'a result']]);
+    out.searched = true;
+    if (miss) out.bad.push(`Removals: Searched line lacks ${miss}`);
+  },
+  'by name'(out, said) {
+    out.byName = true;
+    if (!filled(said)) out.bad.push('Removals: By name line lacks what was looked for and found');
+  },
+  unused: readPiece,
+  used: readPiece,
+  none(out, said) { out.none = true; if (!filled(said)) out.bad.push('Removals: "none" needs why nothing can go'); },
+};
+// {empty, searched, byName, none, pieces: how many are named, remove: the paths that go, bad}. A line left as the template writes it is not filled.
+export function parseRemovals(text) {
+  const lines = bulletsOf(text).filter(line => !REMOVAL_LINES.includes(line)), out = {empty: !lines.length, searched: false, byName: false, none: false, pieces: 0, remove: [], bad: []};
+  for (const line of lines) {
+    const m = /^- (Searched|By name|Unused|Used|none)(?::\s*(.*))?$/i.exec(line);
+    if (m) REMOVAL_KINDS[m[1].toLowerCase()](out, (m[2] ?? '').trim(), line);
+    else out.bad.push(`Removals: "${line}" is none of the four kinds`);
+  }
+  return out;
+}
+const removalsDue = (intent, {open, bound}) => !bound && kindOf(intent) === 'simplify' && (!open || open.intentChanged) && parseShape(intent.targetShape).modules.length > 0;
+// `bound`: an item queued with a yes that still holds. `open`, on an open change only: it is asked when its Intent was edited.
+export function removalProblems(intent, {open = null, bound = false} = {}) {
+  if (!removalsDue(intent, {open, bound})) return [];
+  const r = parseRemovals(intent.removals), out = r.empty ? ['Kind is simplify, so the Intent needs `## Removals` before its shape'] : [...r.bad, ...[
+    [!intent.removalsLate, 'put `## Removals` before `## Target shape`'], [r.searched, 'lacks a `Searched` line'], [r.byName, 'lacks a `By name` line'],
+    [r.none || r.pieces, 'name each piece that could go, or "none" and why'], [!r.none || !r.pieces, 'it says "none" and also names pieces; keep one of them'],
+  ].filter(([ok]) => !ok).map(([, why]) => `Removals: ${why}`)];
+  return out.length ? [...out, `put this under "## Removals" in # Intent:\n${REMOVAL_LINES.join('\n')}\nor, in place of the last two: - none: <why nothing can go>`] : [];
+}
+// What a yes to a revised Intent decides, removals before the shape: for an ask that does not print the Intent itself.
+export const removalsShown = intent => intent?.removals && parseShape(intent.targetShape).modules.length ? [`### Removals to decide first\n\n${intent.removals}\n\n### Target shape\n\n${intent.targetShape}`] : [];
+// The paths that the first task of a plan writes, or null with no task.
+const firstWrites = plan => { const f = plan.tasks?.[0]; return f ? (f.write ?? f.steps.map(s => s.file).filter(Boolean)).map(p => p.path ?? p) : null; };
+const writesPath = (file, written) => !written || written.includes(file) || pathIn(file, written);
+// Every piece marked `remove` goes in the first task.
+export function removalTaskProblems(plan) {
+  if (!parseShape(plan.intent?.targetShape).modules.length) return [];
+  const written = firstWrites(plan);
+  return [...new Set(parseRemovals(plan.intent.removals).remove)].filter(path => !writesPath(path, written)).map(path => `Removals: \`${path}\` is marked remove, so add it to the Write of the first task`);
+}
 const purityRules = plan => bulletsOf(Object.entries(plan?.meaning ?? {}).find(([k]) => k.toLowerCase() === 'purity rules')?.[1]).map(line => line.replace(/^- /, '').split('·').map(x => x.trim()));
 export function pureFilesOf(plan) {
   const pure = parseShape(plan?.intent?.targetShape).modules.filter(m => m.kind === 'pure');
@@ -61,15 +124,14 @@ export function pureFilesOf(plan) {
 export function ruleProblems(plan) {
   const pure = parseShape(plan.intent?.targetShape).modules.filter(m => m.kind === 'pure');
   if (!pure.length) return [];
-  const rules = purityRules(plan);
-  const first = plan.tasks?.[0], written = first && (first.write ?? first.steps.map(s => s.file).filter(Boolean)).map(p => p.path ?? p);
+  const rules = purityRules(plan), written = firstWrites(plan);
   const out = pure.flatMap(({path}) => {
     const rule = rules.find(r => cleanPath(r[0]) === path), who = `Purity rules: \`${path}\``;
     if (!rule) return [`${who} is pure and has no rule`];
     const file = cleanPath(rule[1]), said = rule.slice(2).join(' · '), held = HELD.test(said), words = said.replace(HELD, '').trim();
     if (!filled(file)) return [`${who}: its rule names no file of the check`];
     if (!filled(words)) return [`${who}: its rule has no words${held ? ' after "already holds:"' : ''}`];
-    return held || !written || pathIn(file, written) ? [] : [`${who}: ${file} is not in the Write of the first task; add it there, or write "already holds:" before the rule`];
+    return held || writesPath(file, written) ? [] : [`${who}: ${file} is not in the Write of the first task; add it there, or write "already holds:" before the rule`];
   });
   return out.length ? [...out, `put this under "## Purity rules" in # Plan:\n${RULE_LINE}`] : [];
 }

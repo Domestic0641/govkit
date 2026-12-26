@@ -2,7 +2,7 @@
 
 Use for refactoring, cleanup changes and audits of existing code or tests.
 
-1. **Subtract first.** Measure with `govkit hotspots`, then ask the owner which features, modes and settings can go. Restructure only what is left.
+1. **Subtract first.** Before the shape, search for what can go and write it in the Intent's `## Removals`. `govkit hotspots` shows where to look; the project's dead-code tool, or a search for each name, shows what nothing uses. Read each piece a tool names: it may be used in its own file, by name, in settings or by a scheduler, or only by a test. Add features, modes and settings that are used but may not be worth keeping. The owner decides on each. The first task removes what goes; restructure only what is left. The plan review repeats the search.
 2. **A cleanup is a change of Kind `simplify`.** That Kind restarts the count for the next offer.
 3. **Agree the shape, then set the boundary.** The Intent's `## Target shape` names the modules the work ends with, what each decides or does, and which are pure. Name what you leave mixed, and why. Before moving code, the first slice adds the rule in the project's own check that keeps I/O out of each pure module, naming the pure modules in one place that both the check and the delivery review read.
 4. **Hold behaviour still.** Pin outputs at the boundary with a few temporary tests, move the code, then delete those tests (`testing`).

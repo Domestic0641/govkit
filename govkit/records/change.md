@@ -34,6 +34,14 @@ Effort: <low, middle or high> (optional)
 - Options: <the recommended one first, and what speaks against each>
 - What could go wrong: <the main risks>
 
+## Removals
+> When Kind is `simplify` and code is restructured; otherwise leave it out. What can go, found before the shape is agreed. The owner decides on each piece.
+> One line for each search and each piece. Or, in place of the last two: `- none: <why nothing can go>`. What goes is in the first task.
+- Searched: `<command>` · <folders it covered> · <how many it named, how many nothing uses, and why the rest are in use>
+- By name: <how use through settings, names in text or a scheduler was looked for, and what was found>
+- Unused: `<path>` · <what can go> · <evidence that nothing uses it> · <remove | keep: why>
+- Used: `<path>` · <feature, option or setting> · <who uses it, and why it may not be worth keeping> · <remove | keep: why>
+
 ## Target shape
 > When Kind is `simplify`; otherwise leave it out. One line for each module the work ends with, one you leave as it is included.
 > `pure` decides and never touches files, processes, the network or the clock. Or `- none: <why no code is restructured>`.

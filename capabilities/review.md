@@ -143,17 +143,17 @@ The everyday run holds only in-memory tests that each protect something named; s
 (plan `testing-and-structure-controls`)
 
 ### Requirement: Cleanup is offered before bloat builds up (R9)
-Removal is regular work with a trigger, not something the owner has to remember.
+Removal is regular work with a trigger, not something the owner has to remember, and it comes before code is reshaped.
 
 #### Scenario: The cleanup trigger is reached
 - WHEN the project's set number of accepted changes or amount of growth has passed since the last cleanup
 - THEN the kit offers one cleanup change naming its likely targets, and other work is not blocked
 
 #### Scenario: A requirement or feature is removed
-- WHEN a change removes a requirement or feature
-- THEN its plan names the code and tests that go with it, and they are removed in the same change
+- WHEN a change removes a requirement or feature, or a refactor is about to agree which modules it ends with
+- THEN the plan of a removal names the code and tests that go with it, and they are removed in the same change; the Intent of a refactor is refused until it records what was searched for unused code, what was found with its evidence and what is proposed for removal, which the owner decides before the shape
 
-(plan `testing-and-structure-controls`)
+(plan `remove-before-reshape`)
 
 ### Requirement: Plan review is in proportion to what is left to settle (R10)
 After one full review of the agreed design, only blocking findings lead to another check, and that check happens once before the owner decides.
