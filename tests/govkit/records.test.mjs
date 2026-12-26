@@ -246,23 +246,24 @@ test('follow-up validation accepts merged status, optional raised-by, and traili
   assert.ok(validateEntry(kit, parsed(nonFollowUp)).some(m => /"## Merged from dup-1" is not one of the template's headings/.test(m)));
 });
 
-const SC = (kind, depth, more = '', evidence = 'read the queue') => `Kind: ${kind}\nDepth: ${depth}\nEvidence: ${evidence}\n${more}`;
+const SC = (kind, depth, more = '', evidence = 'read the queue', smallest = 'one line; nothing beyond it') => `Kind: ${kind}\nDepth: ${depth}\nEvidence: ${evidence}\nSmallest: ${smallest}\n${more}`;
 const cited = (kind, depth) => SC(kind, depth, '', 'read #1');
 test('strategyProblems: a valid block passes, a deeper depth passes, a shallow one or a placeholder is refused with the exact format, a Waived line lowers the minimum', () => {
   assert.deepEqual(strategyProblems(SC('fix', 'light'), 'low'), []);
   assert.deepEqual(strategyProblems(cited('fix', 'full'), 'low', [1]), []);
   const shallow = strategyProblems(SC('addition', 'light'), 'low');
   assert.match(shallow[0], /addition needs Depth focused/);
-  assert.match(shallow.at(-1), /Kind: <fix \| simplify \| addition \| portfolio>\nDepth: <light \| focused \| full>\nEvidence: <what was checked>\nWaived: /);
+  assert.match(shallow.at(-1), /Kind: <fix \| simplify \| addition \| portfolio>\nDepth: <light \| focused \| full>\nEvidence: <what was checked>\nSmallest: <the smallest version .*>\nWaived: /);
   assert.match(strategyProblems(cited('fix', 'focused'), 'high', [1])[0], /at high openness needs Depth full/);
   assert.equal(strategyProblems(SC('portfolio', 'light', "Waived: yes, a quick look is enough\n"), 'low').length, 0);
   assert.ok(strategyProblems(SC('portfolio', 'light', 'Waived: <the owner\'s words>\n'), 'low').length > 0, 'a placeholder waiver does not lower it');
-  for (const re of [/Kind must be/, /Depth must be/, /Evidence must/]) assert.match(strategyProblems('', 'low').join('\n'), re, 'a missing block');
+  for (const re of [/Kind must be/, /Depth must be/, /Evidence must/, /Smallest must/]) assert.match(strategyProblems('', 'low').join('\n'), re, 'a missing block');
   assert.deepEqual(strategyProblems(SC('fix', 'light'), '<low | middle | high>'), [], 'a placeholder openness is not high');
   assert.deepEqual(strategyProblems(cited('addition', 'focused'), 'middle', [1]), [], 'a valid focused addition');
   assert.deepEqual(strategyProblems(cited('addition', 'focused'), undefined, [1]), [], 'a missing openness is not high');
   assert.ok(strategyProblems(undefined, 'low').length >= 3 && strategyProblems('Kind: <fix | simplify | addition | portfolio>\nDepth: light\nEvidence: <what was checked>', 'low').length >= 2);
   assert.ok(strategyProblems('Kind: fix\nDepth: light\nEvidence: none', 'low').length > 0, 'a placeholder word is not evidence');
+  for (const left of ['', 'none', '<the smallest version>']) assert.match(strategyProblems(SC('fix', 'light', '', 'read the queue', left), 'low')[0], /^Strategy check: Smallest must name the smallest version/, `"${left}" does not say the smallest version`);
 });
 
 test('V1: Evidence at focused or full depth cites research entries that exist; light depth asks for none', () => {

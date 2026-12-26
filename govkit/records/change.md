@@ -21,6 +21,7 @@ Models: <resolved slots for this path>
 Kind: <fix | simplify | addition | portfolio>
 Depth: <light | focused | full>
 Evidence: <what was checked>
+Smallest: <the smallest version that meets the Purpose; then each thing proposed beyond it, and the owner's words that ask for it, or "nothing beyond it">
 Waived: <the owner's words lowering the minimum depth> (optional)
 Priority: <one of the owner's priorities> (optional)
 Value: <high, middle or low>: <what it delivers or the barrier it removes, and for which objective> (optional)

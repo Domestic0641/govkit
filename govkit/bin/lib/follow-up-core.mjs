@@ -73,8 +73,8 @@ export function mergedLines(raw) {
 // The follow-ups `list` shows for its filters, and one line for each. With no status: open and offered, or all but merged with `all`.
 export const listedFollowUps = (list, want) => list.filter(f => (want.for === undefined || f.for === want.for) && (want.status === undefined ? (want.all ? f.status !== 'merged' : f.status === 'open' || f.status === 'offered') : f.status === want.status) && (want.plan === undefined || f.seenIn === want.plan));
 export const followUpListLine = f => `- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · ${f.status} · for ${f.for} · seen in ${f.seenIn} · ${f.summary}`;
-// Strategy check (`## Strategy check` in # Intent): Kind, Depth, Evidence, and an optional Waived line holding the owner's words.
-export const STRATEGY_FORMAT = ['Kind: <fix | simplify | addition | portfolio>', 'Depth: <light | focused | full>', 'Evidence: <what was checked>', "Waived: <the owner's words lowering the minimum depth> (optional)", ...ASSESSMENT_FORMAT];
+// Strategy check (`## Strategy check` in # Intent): Kind, Depth, Evidence, Smallest, and an optional Waived line holding the owner's words.
+export const STRATEGY_FORMAT = ['Kind: <fix | simplify | addition | portfolio>', 'Depth: <light | focused | full>', 'Evidence: <what was checked>', "Smallest: <the smallest version that meets the Purpose; then each thing proposed beyond it, and the owner's words that ask for it, or \"nothing beyond it\">","Waived: <the owner's words lowering the minimum depth> (optional)", ...ASSESSMENT_FORMAT];
 const KINDS = ['fix', 'simplify', 'addition', 'portfolio'], DEPTHS = ['light', 'focused', 'full'], real = v => { const s = collapse(v); return s !== '' && !/<[^>]*>/.test(s) && !/^(none|n\/a|tbd|todo|\.{3}|-)$/i.test(s); };
 // Least depth: `full` for portfolio or high openness (a missing or placeholder openness is not high), `focused` for an addition, else `light`.
 export const requiredDepth = (kind, openness) => kind === 'portfolio' || openness === 'high' ? 'full' : kind === 'addition' ? 'focused' : 'light';
@@ -91,7 +91,7 @@ export function citationProblem(text, known = []) {
 }
 export function strategyProblems(text, openness, known = []) {
   const field = k => strategyField(text, k), kind = field('Kind').toLowerCase(), depth = field('Depth').toLowerCase(), need = requiredDepth(kind, openness);
-  const out = [...KINDS.includes(kind) ? [] : [`Strategy check: Kind must be ${KINDS.join(', ')}`], ...DEPTHS.includes(depth) ? [] : [`Strategy check: Depth must be ${DEPTHS.join(', ')}`], ...real(field('Evidence')) ? [] : ['Strategy check: Evidence must say what was checked']];
+  const out = [...KINDS.includes(kind) ? [] : [`Strategy check: Kind must be ${KINDS.join(', ')}`], ...DEPTHS.includes(depth) ? [] : [`Strategy check: Depth must be ${DEPTHS.join(', ')}`], ...real(field('Evidence')) ? [] : ['Strategy check: Evidence must say what was checked'], ...real(field('Smallest')) ? [] : ['Strategy check: Smallest must name the smallest version that meets the Purpose, and why anything proposed goes beyond it']];
   if (!out.length && !real(field('Waived')) && DEPTHS.indexOf(depth) < DEPTHS.indexOf(need)) out.push(`Strategy check: ${kind}${openness === 'high' ? ' at high openness' : ''} needs Depth ${need} or deeper, or a Waived line with the owner's words`);
   const uncited = citationProblem(text, known);
   if (uncited) out.push(uncited);

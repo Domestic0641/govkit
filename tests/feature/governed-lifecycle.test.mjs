@@ -30,7 +30,7 @@ const filedResearch = repo => readResearch(repo, researchIndex(repo).map(x => x.
 const approvalsIn = text => parseLedger(text).entries.filter(e => hv(e, 'kind') === 'approval');
 const completionOf = ledger => parseLedger(ledger).entries.filter(e => hv(e, 'kind') === 'completion').at(-1);
 const acceptP1 = wt => accept(wt);
-const STRAT = /## Strategy check\nKind: fix\nDepth: light\nEvidence: a fixture, nothing to weigh\n\n/;
+const STRAT = /## Strategy check\nKind: fix\nDepth: light\nEvidence: a fixture, nothing to weigh\nSmallest: the fixture itself; nothing beyond it\n\n/;
 
 // ---- records R1: queued change.md items on the records branch
 
@@ -320,7 +320,7 @@ test('start planning --request seeds the Strategy check block as a placeholder',
   seed(repo);
   const c = ctx(repo), r = start(c, {action: 'planning', name: 'first', request: 'add tags'});
   const drafted = readFileSync(r.drafts[0], 'utf8');
-  assert.match(drafted, /## Strategy check\n(?:>.*\n)?Kind: <fix \| simplify \| addition \| portfolio>\nDepth: <light \| focused \| full>\nEvidence: <what was checked>\n/);
+  assert.match(drafted, /## Strategy check\n(?:>.*\n)?Kind: <fix \| simplify \| addition \| portfolio>\nDepth: <light \| focused \| full>\nEvidence: <what was checked>\nSmallest: <the smallest version [^\n]*>\n/);
   for (const h of ['## Purpose', '## Ratings & models', '## What changes', '## Definition of Done', '## Capability deltas', '## Actions that need a yes', '## Follow-ups taken up']) assert.ok(drafted.includes(h), `draft Intent has ${h}`);
   assert.match(drafted, /## Purpose[\s\S]*- add tags/);
 }));

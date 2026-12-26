@@ -3,6 +3,7 @@
 **Goal:** Work out with the owner what is wanted, as one item or an ordered sequence of items, and rate what starts now.
 
 **What to produce:**
+- The smallest complete version that meets the owner's purpose, and nothing beyond it unless the owner's own words ask for it. Look first for a fix inside what exists. Say it in `Smallest:`, and tell the owner what it leaves out.
 - Plain outcomes, boundaries, dependencies, and any capability requirement deltas.
 - `## Strategy check` at the required depth (`govkit rule follow-ups`). A request for strategy or what to work on next is this same work at `portfolio` / `full` depth; follow "Strategy review" there.
 - `## Design` when more than one design would do or the owner wants to discuss it. Talk it through until the owner is settled; write no plan detail before.

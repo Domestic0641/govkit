@@ -56,6 +56,7 @@ Reach: low: a fixture
 Kind: fix
 Depth: light
 Evidence: a fixture, nothing to weigh
+Smallest: the fixture itself; nothing beyond it
 
 ## What changes
 - It works.
@@ -84,6 +85,7 @@ Reach: low: one file
 Kind: fix
 Depth: light
 Evidence: a fixture plan, nothing else to weigh
+Smallest: the fixture itself; nothing beyond it
 
 ## Design
 A search over the notes file with grep; an index was weighed and is too big.
