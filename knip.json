@@ -1,0 +1,18 @@
+{
+  "entry": [
+    "govkit/bin/govkit.mjs",
+    "govkit/bin/render.mjs",
+    "govkit/examples/*.mjs",
+    "tools/check.mjs",
+    "tests/**/*.test.mjs"
+  ],
+  "project": [
+    "govkit/bin/**/*.mjs",
+    "tools/**/*.mjs",
+    "tests/**/*.mjs"
+  ],
+  "ignore": [
+    "govkit/examples/python/**",
+    ".govkit/**"
+  ]
+}

@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20.11
+      - name: Install dev tooling
+        run: npm ci
       - name: Git identity for the tests
         run: |
           git config --global user.name ci

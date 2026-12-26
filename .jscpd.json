@@ -1,0 +1,10 @@
+{
+  "minLines": 10,
+  "minTokens": 50,
+  "format": ["javascript"],
+  "ignore": [
+    "node_modules/**",
+    ".govkit/**",
+    "govkit/examples/python/**"
+  ]
+}
