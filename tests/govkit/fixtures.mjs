@@ -11,11 +11,22 @@ const {PI_PROVIDER: _p, PI_MODEL: _m, PI_REASONING_LEVEL: _r, ...PI_FREE} = proc
 const RAW_ENV = Object.fromEntries(Object.entries(PI_FREE).filter(([k]) => !/^(PASEO_|ANTIGRAVITY_|GOVKIT_)/.test(k)));
 const BASE_ENV = {...RAW_ENV, XDG_CONFIG_HOME: TEST_HOST_CONFIG};
 export const NOLAUNCH = {...BASE_ENV, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: TEST_HOST_CONFIG};
+export const CLOSED_ROUTES = () => ({
+  ok: true,
+  routes: [
+    {route: 'private-files', label: 'Private files', status: 'closed', open: [], untested: [], notTried: []},
+    {route: 'machine-control', label: 'Machine control', status: 'closed', open: [], untested: [], notTried: []},
+    {route: 'publishing-credentials', label: 'Publishing credentials', status: 'closed', open: [], untested: [], notTried: []},
+    {route: 'outside-sessions', label: 'Outside sessions', status: 'closed', open: [], untested: [], notTried: []},
+  ],
+  notTried: [],
+});
 export const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({
   repo,
   cwd: repo,
   env: 'XDG_CONFIG_HOME' in env || 'HOME' in env ? env : {...env, XDG_CONFIG_HOME: TEST_HOST_CONFIG},
   kitRoot,
+  tryRoutes: CLOSED_ROUTES,
 });
 // The Capability deltas of a change that adds one requirement to `cap`, or changes R1 of notes when `change`, or changes none when `noChange`.
 export function deltas({cap = 'notes', add = 'Notes can be searched', change = false, noChange = false} = {}) {

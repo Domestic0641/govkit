@@ -31,6 +31,7 @@ import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
 import {reviewForm} from './shape.mjs';
 import {ensureChangeFolder, ensurePlaceToken, releaseContinuation} from './place-state.mjs';
+import {placeGate} from './isolation.mjs';
 import {startWatcher} from './watch.mjs';
 import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, RESUMED, directedEntry, findingLinesOf} from './hand-core.mjs';
 import {MINUTE, writeJson, readText, stamp, hands, checkouts, isOut, noLauncher, takeLock, changeLockPath, timerName, timerRecord, wakePrompt, clockOf} from './hand-store.mjs';
@@ -52,6 +53,7 @@ function roleOf(ctx, workflow, opts) {
   return role;
 }
 const modelLine = role => `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`;
+const placeLines = line => line ? [line] : [];
 function makeHandDir(repo, prefix) {
   ensureExcluded(repo);
   mkdirSync(join(repo, HAND), {recursive: true});
@@ -320,6 +322,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
       if (typeof owner === 'string' && owner.trim()) exception = owner.trim();
       else if (!approvalCoversLaunch(repo, t, unit, got.numbers, role)) throw no('ceiling-exceeded', `${modelAt(role.model, role.thinking, role.provider)} exceeds the worker ceiling (strong-executor): pass --owner "<their words>" for a single-hand exception or record an approval entry in ${planLedger(t.name)} for this exact task and model.`, 'stop');
     }
+    const placeLine = placeGate(ctx, repo);
     if (unit === 'research' && requestedProfile) got.inputs = writeProfileToQuestions(dir, got.numbers, requestedProfile);
     for (const {d, h, s} of stale) { stopWatcherOf(h); writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, wakeups: clearWakeups(l, h).wakeups}); closeWorker({launcher: l, file: join(d, 'hand.json')}); }
     const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name), unit === 'tasks' ? {tasks: got.numbers} : {}) : [];
@@ -361,7 +364,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(review ? {snapshot} : {}), ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(role, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
     const {timer, firstAt} = attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel: timerName(record)});
     const noticeSet = typeof record.watcher?.ref === 'string', timerSet = timer?.ok === true;
-    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), accessLine(role.provider, review ? 'review' : 'work'), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
+    const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...placeLines(placeLine), accessLine(role.provider, review ? 'review' : 'work'), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];
     if (!wait && (noticeSet || timerSet)) {
       return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`, noticeSet ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`, timerSet ? `first check: ${clockOf(firstAt, 'UTC')} UTC (twice the expected time), then every 10 minutes; the one timer: ${timerName(record)} (${timer.ids[0]})` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'})`, `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'} (see govkit rule workers).`].join('\n') + '\n', id};
     }
@@ -375,6 +378,7 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   const doc = load(kitRoot), top = primaryTop(repo);
   let taskProfile; try { taskProfile = researchProfileOf(questionRaw); } catch (e) { throw refuse('bad-profile', 'retry-safe', firstLine(e), NOTHING_WRITTEN); }
   const role = roleOf(ctx, UNIT_WORKFLOW.research, {repo: top, unit: 'research', taskProfile});
+  const placeLine = placeGate(ctx, top);
   const {id, folder} = makeHandDir(top, 'research'), logFile = join(folder, 'worker.log');
   writeFileSync(join(folder, 'question.md'), questionRaw);
   const skeleton = newEntry(kitRoot, 'research', 'report', {answers: '1', action: 'standalone', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(top, defaultOrHead(top)), concerns}).replace(/\n+$/, '') + '\n';
@@ -383,7 +387,7 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   const s0 = launchWorker(id, folder, () => startWorker(l, {child: !!me, workspace: null, cwd: top, primaryResearch: true, title, provider: role.provider, model: role.model, thinking: role.thinking, labels: {'govkit-plan': 'standalone', 'govkit-unit': 'research', 'govkit-hand': id}, prompt, logFile, job: 'work', pushOff: writePushOff(top, folder), env}));
   const record = {id, standalone: true, unit: 'research', action: 'standalone', target: 'standalone research', plan: null, numbers: [1], head: headOf(top), assignment: null, concerns, ...roleFields(role, l), started: new Date().toISOString(), logFile, expected, ref: s0.ref, workspace: s0.workspace ?? null, state: 'running', session: me?.id ?? null};
   attachWakeupAndWatcher(ctx, {repo: top, folder, record, expected, wait, looped: false, me, id, timerLabel: 'check · research · standalone'});
-  const output = [`handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `model: ${role.model} · ${role.thinking}`, accessLine(role.provider, 'work'), `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})`, `packet: ${shownPath(ctx, packetPath)}`, ...(me && !wait ? [typeof record.watcher?.ref === 'string' ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`] : [])].join('\n') + '\n';
+  const output = [`handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `model: ${role.model} · ${role.thinking}`, ...placeLines(placeLine), accessLine(role.provider, 'work'), `expected: ${expected.minutes} minutes (${expectedWords('research', expected)})`, `packet: ${shownPath(ctx, packetPath)}`, ...(me && !wait ? [typeof record.watcher?.ref === 'string' ? 'watcher: started' : `watcher: not started (${record.watcher?.why ?? 'not asked for'})`] : [])].join('\n') + '\n';
   if (!wait) return {output, id, state: 'running'};
   const {s, ended} = pollWorker(ctx, s0.ref, timeout);
   if (!ended) return {output: output + `${id}: still running after ${timeout} s (session ${s0.ref})\n`, id, state: 'running'};
@@ -396,6 +400,7 @@ function handPlanningOn(ctx, {t, action, brief}) {
   let text; try { text = readFileSync(brief, 'utf8'); } catch (e) { throw refuse('no-brief', 'retry-safe', `the brief ${brief} cannot be read: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   if (!text.trim()) throw refuse('no-brief', 'retry-safe', `the brief ${brief} is empty.`, NOTHING_WRITTEN);
   const role = roleOf(ctx, UNIT_WORKFLOW.planning, {repo, plan: t.name, ratings: ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name)});
+  const placeLine = placeGate(ctx, repo);
   // Paseo can move neither a session nor its workspace, so before approval the planner starts in the folder the worktree will take.
   const stage = stageOf(repo, t), seat = l.kind === 'paseo' && stage === 'intent' ? ensureChangeFolder(repo, t.name) : null, cwd = seat?.dir ?? repo;
   const top = primaryTop(repo), prompt = seat ? `This folder is empty until the Intent is approved. Until then run the kit as \`${top}/bin/govkit\` and read the project's files in \`${top}\`.\n\n${text}` : text;
@@ -414,7 +419,7 @@ function handPlanningOn(ctx, {t, action, brief}) {
   }
   writeJson(join(folder, 'hand.json'), {id, unit: 'planning', place, action, target: t.label, plan: t.name, head: headOf(repo), ...roleFields(role, l), ref: s0.ref, workspace: ws.id ?? null, folder: cwd, state: 'handed-on', started: new Date().toISOString(), logFile: join(folder, 'worker.log'), handedBy});
   releaseContinuation(ctx, t.name);
-  return {output: [`handed planning on: ${id}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), `Not waited for: the new session owns this change from here, and runs govkit next ${t.name} itself.`].join('\n') + '\n', id};
+  return {output: [`handed planning on: ${id}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(role), ...placeLines(placeLine), `Not waited for: the new session owns this change from here, and runs govkit next ${t.name} itself.`].join('\n') + '\n', id};
 }
 // The planner this session handed the change to, while it is there: {id, title, ref, workspace, folder}, or null.
 export function plannerHolds(ctx, name) {

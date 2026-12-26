@@ -9,7 +9,7 @@ import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {next, start, hand, advance} from '../../govkit/bin/lib/milestones.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
-import {git, inRepo, seed, approveIntent, fill, PLAN, NOLAUNCH} from './fixtures.mjs';
+import {git, inRepo, seed, approveIntent, fill, PLAN, NOLAUNCH, CLOSED_ROUTES} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 const KIT_ROOT = fileURLToPath(new URL('../../govkit', import.meta.url));
@@ -103,7 +103,7 @@ test('action rules and read lines appear in start output and hand packet; unread
   approveIntent(repo);
   const wt = openAndPlan(repo, {plan: PLAN()});
   const {l} = fake();
-  const hctx = {repo: wt, cwd: wt, kitRoot: KIT_ROOT, env: NOLAUNCH, launcher: l};
+  const hctx = {repo: wt, cwd: wt, kitRoot: KIT_ROOT, env: NOLAUNCH, launcher: l, tryRoutes: CLOSED_ROUTES};
   start(hctx, {action: 'plan-review', name: 'p1'});
   const h = hand(hctx, {name: 'p1', unit: 'plan-review', freshReview: 'yes', wait: false});
   const packet = readFileSync(join(wt, '.govkit/hand', h.id, 'packet.md'), 'utf8');

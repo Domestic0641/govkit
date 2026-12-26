@@ -11,7 +11,8 @@ export const FIELDS = ['provider', 'model', 'thinking'];
 
 export function hostFile(env = {}) {
   if (text(env.XDG_CONFIG_HOME) && isAbsolute(env.XDG_CONFIG_HOME)) return join(env.XDG_CONFIG_HOME, 'govkit', 'model-roles.yaml');
-  return text(env.HOME) ? join(env.HOME, '.config', 'govkit', 'model-roles.yaml') : null;
+  const home = text(env.HOME) ? env.HOME : text(env.USERPROFILE) ? env.USERPROFILE : null;
+  return home ? join(home, '.config', 'govkit', 'model-roles.yaml') : null;
 }
 
 export function parse(source, where) {

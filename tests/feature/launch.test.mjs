@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {plannerTitle, renameLine} from '../../govkit/bin/lib/milestones.mjs';
-import {inRepo, seed, approveIntent, PLAN, TEST_HOST_CONFIG} from './fixtures.mjs';
+import {inRepo, seed, approveIntent, PLAN, TEST_HOST_CONFIG, CLOSED_ROUTES} from './fixtures.mjs';
 import {openAndPlan, passPlanReview} from './flow.mjs';
 import {begin, question} from './hand-shared.mjs';
 import {hand, handStandaloneResearch} from '../../govkit/bin/lib/hand.mjs';
@@ -33,7 +33,7 @@ test('research hand uses executor by default, and only the owner\'s exception pa
   });
   writeHostFixture(xdg);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Question'));
-  const ctx = {repo, kitRoot, env: {XDG_CONFIG_HOME: xdg}, launcher: fake.l};
+  const ctx = {repo, kitRoot, env: {XDG_CONFIG_HOME: xdg}, launcher: fake.l, tryRoutes: CLOSED_ROUTES};
   const options = {name: 'p1', unit: 'research'};
   writeHostFixture(xdg, HOST_FIXTURE + '  worker:\n    default:\n      model: other/distinct\n      thinking: high\n');
   assert.throws(() => hand(ctx, options), /worker ceiling/);
@@ -73,7 +73,7 @@ test('a standalone research hand starts on the provider the host sets', t => inR
   t.after(() => rmSync(xdg, {recursive: true, force: true}));
   const fake = fakePaseo({'workspace ls': {out: [{id: 'primary', name: 'govkit · primary', cwd: repo}]}, run: {out: {id: 'a1', cwd: repo}}});
   writeHostFixture(xdg, HOST_FIXTURE + 'workers:\n  executor:\n    provider: claude\n');
-  handStandaloneResearch({repo, kitRoot, env: {XDG_CONFIG_HOME: xdg}, launcher: fake.l}, {questionRaw: 'Question'});
+  handStandaloneResearch({repo, kitRoot, env: {XDG_CONFIG_HOME: xdg}, launcher: fake.l, tryRoutes: CLOSED_ROUTES}, {questionRaw: 'Question'});
   const run = fake.calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--provider') + 1], 'claude');
 }));
@@ -111,7 +111,7 @@ test('hand refuses launches exceeding strong-executor and accepts structured app
     'inspect a1': {out: {id: 'a1', status: 'running', workspacePath: wt}},
   });
   writeHostFixture(p, HOST_FIXTURE + '  worker:\n    default:\n      model: claude-bridge/claude-opus-5-5\n      thinking: high\n');
-  const ctx = {repo: wt, kitRoot, env: {XDG_CONFIG_HOME: p}, launcher: fake.l};
+  const ctx = {repo: wt, kitRoot, env: {XDG_CONFIG_HOME: p}, launcher: fake.l, tryRoutes: CLOSED_ROUTES};
   const autoStart = (_c, t) => [{action: 'execute', target: t.label}];
 
   assert.throws(() => hand(ctx, {name: 'p1', unit: 'tasks', tasks: '1', autoStart}), /exceeds the worker ceiling/);

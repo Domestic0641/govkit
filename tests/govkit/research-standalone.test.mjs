@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {dispatchResearch} from '../../govkit/bin/lib/research.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {TEST_HOST_CONFIG} from './fixtures.mjs';
+import {TEST_HOST_CONFIG, CLOSED_ROUTES} from './fixtures.mjs';
 import {fakePaseo} from './fake-paseo.mjs';
 import {prepareResearchCommitEntries} from '../../govkit/bin/lib/hand-core.mjs';
 
@@ -59,7 +59,7 @@ test("a change's reports answer the committed numbers of the draft positions the
 test('standalone research refuses --profile without --why or naming another slot', t => {
   const repo = mkdtempSync(join(tmpdir(), 'kit-rs-prof-'));
   t.after(() => rmSync(repo, {recursive: true, force: true}));
-  const x = {repo, kitRoot: join(import.meta.dirname, '../../govkit'), launcher: fakePaseo({}).l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 's1', XDG_CONFIG_HOME: TEST_HOST_CONFIG}};
+  const x = {repo, kitRoot: join(import.meta.dirname, '../../govkit'), launcher: fakePaseo({}).l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 's1', XDG_CONFIG_HOME: TEST_HOST_CONFIG}, tryRoutes: CLOSED_ROUTES};
   const refusedWith = (fn, re) => assert.throws(fn, e => e instanceof Refusal && e.exit === 1 && re.test(e.message));
   refusedWith(() => dispatchResearch(x, {question: 'Missing reason?', profile: 'strong-executor'}), /^bad-profile \(retry-safe\):.*--why/);
   refusedWith(() => dispatchResearch(x, {question: 'Wrong slot?', profile: 'low.planner', why: 'testing'}), /^bad-profile \(retry-safe\):.*strong-executor/);

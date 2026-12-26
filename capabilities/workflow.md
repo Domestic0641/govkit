@@ -174,7 +174,7 @@ Bug fixes and simplifications fast-track, while any new addition requires strate
 (plan `strategy-inside-intent`)
 
 ### Requirement: Each rule of the kit sits in the strongest place that can hold it (R8)
-This binds the kit's own repository and no hosted project. A command does or refuses what it can; what a command cannot do is a field of a record; prose holds only what needs judgement, is said once, and sits where the fewest sessions have to read it.
+This binds the kit's own repository and no hosted project: there the kit neither asks for a rule's place nor shows the placement policy. A command does or refuses what it can; what a command cannot do is a field of a record; prose holds only what needs judgement, is said once, and sits where the fewest sessions have to read it.
 
 #### Scenario: A plan changes instruction text
 - WHEN a plan in the kit's own repository has tasks that add or change text in an instruction file
@@ -184,17 +184,9 @@ This binds the kit's own repository and no hosted project. A command does or ref
 - WHEN a change in the kit's own repository edits an instruction file its plan gives no place for
 - THEN delivery stops until the plan gives it
 
-#### Scenario: Hosted projects are left alone
-- WHEN a hosted project plans a change to its own instruction text
-- THEN the kit neither asks for a rule's place nor shows the placement policy
-
-#### Scenario: Prose goes to the narrowest reader
+#### Scenario: Prose goes to the narrowest reader and can be found
 - WHEN a rule has to be prose
-- THEN it goes in a card if one action needs it, in a standard if one kind of work does, in a shared rule fetched when needed if two or more actions judge by it, and in always-on text only if it must hold before any action or outside them all
-
-#### Scenario: A fetched rule can be found
-- WHEN a rule sits in a standard or a shared rule
-- THEN each card whose action needs it names it, or a command gives it with that action's inputs
+- THEN it goes in a card if one action needs it, in a standard if one kind of work does, in a shared rule fetched when needed if two or more actions judge by it, and in always-on text only if it must hold before any action or outside them all; each card whose action needs a standard or shared rule names it, or a command gives it with that action's inputs
 
 #### Scenario: Reviews test the place
 - WHEN a plan review or delivery review reads such a change
@@ -204,7 +196,7 @@ This binds the kit's own repository and no hosted project. A command does or ref
 - WHEN a rule stays in prose although a command or record could hold it
 - THEN the Plan ask says so and why, and it names every rule added to always-on text
 
-(plan `testing-and-structure-controls`)
+(plan `isolation-check`)
 
 ### Requirement: A direct change that weakens a critical policy warns (R9)
 The owner may change anything directly; the kit makes a weakened policy visible and limits nothing.
