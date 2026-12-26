@@ -27,7 +27,7 @@ import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
 import {parseShape, shapeShown, missedLengths} from './shape-core.mjs';
 import {readExpectedLengths} from './change-report.mjs';
-import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines} from './complete-core.mjs';
+import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines, deliveryReviewNotes} from './complete-core.mjs';
 
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or stop and ask the owner.';
 // Every file under dir, as paths relative to root. A read error is thrown, so nothing is removed unarchived.
@@ -98,7 +98,7 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   let simpleLedger = []; try { simpleLedger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const ev = evaluateChange(ctx, {t, plan, tip, defRef, ledger: simpleLedger, owner}), {delivered, accepted: acceptance} = ev.verdict.milestones;
   const noReviewAllowed = ev.verdict.allLowUnprotected && delivered.status === 'pass' && delivered.reviewerMode === 'none' && last?.action === 'execute' && last?.route === 'delivered';
-  const reviewMissing = (!last || last.action !== 'delivery-review' || last.route !== 'passed') && !noReviewAllowed;
+  const reviewMissing = !ev.reviewCurrent && !noReviewAllowed;
   const dirty = (git(repo, ['status', '--porcelain', '--untracked-files=no']) ?? '').split('\n').filter(Boolean).map(l => l.slice(3));
   const openFinding = findingsOf(readLedger(repo, t.name)).find(f => f.status === 'open') ?? null;
   const policy = policyOf(repo, defRef), remote = fetchStatus(repo, def, policy), merged = hasAcceptedCompletion(repo, t, defRef);
@@ -121,7 +121,7 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
-  const ask = [shown, recordedLines(simpleLedger, run?.output), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
+  const ask = [shown, recordedLines(simpleLedger, run?.output), ...deliveryReviewNotes(simpleLedger, t.name), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
   return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
 }
 

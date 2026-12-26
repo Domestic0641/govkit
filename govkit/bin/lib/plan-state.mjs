@@ -9,7 +9,8 @@ import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {refuse} from './refusal.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
 import {shortOf, stageOf} from './target.mjs';
-import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, sincePlanReview, nextDecision, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
+import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, deliveryReviewDue as deliveryReviewDueCore, sincePlanReview, nextDecision, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
+import {standingReviews} from './deliver-core.mjs';
 export {verifyApprovalHashes, followsOf, samePlanSections, sincePlanReview} from './plan-state-core.mjs';
 
 export {planAt as planAtRef};
@@ -23,6 +24,11 @@ export function planReviewDue(repo, t, {ledger, text} = {}) {
   return planReviewDueCore({ledger: es, text: cur, thenText: base ? planAt(repo, base, t.name) : null});
 }
 export const planReviewCurrent = (repo, t, opts = {}) => planReviewDue(repo, t, opts) === null;
+// When a delivery review is due for `t`: 'first' | 'intent' | 'check' | 'accepted' | 'again'.
+export function deliveryReviewDue(repo, t, {ledger, text} = {}) {
+  const es = ledger ?? ledgerAt(repo, t), base = hv(standingReviews(es).at(-1) ?? {header: []}, 'base');
+  return deliveryReviewDueCore({ledger: es, text: text ?? planText(repo, t.name) ?? '', thenText: base ? planAt(repo, base, t.name) : null});
+}
 // The "Since the plan review" lines for `t`'s Plan ask, reading the plan at the last full independent review.
 export function sinceReviewLines(repo, t, {ledger, text} = {}) {
   const es = ledger ?? ledgerAt(repo, t), full = es.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')) && hv(e, 'level') !== 'check');

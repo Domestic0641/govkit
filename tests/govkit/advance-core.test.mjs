@@ -3,7 +3,6 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen} from '../../govkit/bin/lib/advance-core.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
-import {confirmsReview} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
@@ -308,34 +307,81 @@ test('--unchanged while a loop or worker is out is refused, with and without --c
     refused('bad-unchanged', () => decideOpen(t, 'execute', facts({reworded: reworded(), stamp: {}, ...more}), {unchanged: '1: why', check}), /while a loop or worker is out/);
 });
 
-// ---- a records-only correction is confirmed by the reviewer who raised it
-const confirms = ({reviewer = 'independent · m', findings = ['corrected', 'dropped'], covers = true, dirty = []} = {}) => confirmsReview({ledger: parseLedger(`# L\n\n---\n\nentry: 2\nkind: delivery-review\nbase: abc\nreviewer: ${reviewer}\nroute: findings\n`).entries,
-  findings: findings.map(status => ({entry: 2, status})), covers: at => at === 'abc' && covers, dirty});
+// ---- V3: delivery rounds stop after a check with stopping findings, keep the last round after an answer, and do not stop when all are accepted
+test('V3: delivery rounds stop after a check, stop again after an owner answer, skip accepted-only, and clear on pass', () => {
+  const e = (n, route, body, extra = '') => `entry: ${n}\nkind: delivery-review\nroute: ${route}\nbase: abc\nreviewer: independent · m\n${extra}\n\n## Findings\n${body}`;
+  const ans = (n, ids, owner = 'fix it once more') => `entry: ${n}\nkind: owner-answer\nroute: answered\nauthority: ${owner}\n\n## Rounds answered\n${ids.map(i => `- entry ${i}`).join('\n')}\n`;
+  const led = (...parts) => `# Plan ledger: p1\n\n---\n\n${parts.join('\n\n---\n\n')}`;
+  const two = led(e(1, 'findings', '- [corrected] result: a.mjs:1 bad · instead: fix · why: fixed · elsewhere: b.mjs\n'), e(2, 'findings', '- [open] proof: test weak · instead: tighten\n'));
+  assert.deepEqual(roundsSince(parseLedger, two, 'delivery-review'), {count: 2, entries: [1, 2]});
+  refused('two-rounds', () => decideRounds(t, two, {}), /The check of the fixes still has findings that stop delivery:\n- 2\.1 \[open\] proof: test weak[\s\S]*govkit advance p1 --owner "<their words>"[\s\S]*govkit finding settle p1 <finding id> accepted --touches delivery/);
 
-test('confirmation needs every finding settled, unchanged code and a first review', () => {
-  assert.equal(confirms(), true);
-  assert.equal(confirms({covers: false}), false, 'committed code changed');
-  assert.equal(confirms({dirty: ['src/a.mjs']}), false, 'uncommitted code');
-  assert.equal(confirms({reviewer: 'independent, reopened · m'}), false, 'it confirms once only');
-  assert.equal(confirms({findings: ['corrected', 'open']}), false);
-  assert.equal(confirms({findings: ['note']}), false, 'a note is no finding');
+  const afterAns = led(e(1, 'findings', '- [corrected] first\n'), e(2, 'findings', '- [open] second\n'), ans(3, [1, 2]));
+  assert.deepEqual(roundsSince(parseLedger, afterAns, 'delivery-review'), {count: 1, entries: [2]}, 'owner answer keeps last delivery round');
+  assert.equal(decideRounds(t, afterAns, {}), null);
+
+  const thirdCheck = led(e(1, 'findings', '- [corrected] first\n'), e(2, 'findings', '- [corrected] second\n'), ans(3, [1, 2]), e(4, 'findings', '- [open] third\n'));
+  assert.deepEqual(roundsSince(parseLedger, thirdCheck, 'delivery-review'), {count: 2, entries: [2, 4]}, 'stops again on first check after answer');
+  refused('two-rounds', () => decideRounds(t, thirdCheck, {}), /- 4\.1 \[open\] third/);
+
+  const accepted = led(e(1, 'findings', '- [corrected] first\n'), e(2, 'findings', '- [accepted] second · owner: "leave it"\n'));
+  assert.equal(decideRounds(t, accepted, {}), null, 'does not stop when all stopping findings of last check are accepted');
+
+  const passed = led(e(1, 'findings', '- [corrected] first\n'), e(2, 'findings', '- [corrected] second\n'), ans(3, [1, 2]), e(4, 'passed', 'none\n'));
+  assert.deepEqual(roundsSince(parseLedger, passed, 'delivery-review'), {count: 0, entries: []}, 'pass clears delivery rounds');
+
+  // Finding 3: same-Intent Plan reapproval preserves pending delivery check; all-accepted ends delivery cycle; changed Intent resets both
+  const apEntry = (n, approved, intentHash) => `entry: ${n}\nkind: approval\napproved: ${approved}\nauthority: owner yes\n\n## Approved\nintent: ${intentHash}\n`;
+  const reapprovedSame = led(
+    apEntry(1, 'intent', 'sha256:aaa'),
+    e(2, 'findings', '- [corrected] first\n'),
+    apEntry(3, 'meaning', 'sha256:aaa'),
+    e(4, 'findings', '- [open] second after reapproval\n'),
+  );
+  assert.equal(roundsSince(parseLedger, reapprovedSame, 'plan-review').count, 0, 'plan approval resets plan rounds');
+  assert.deepEqual(roundsSince(parseLedger, reapprovedSame, 'delivery-review'), {count: 2, entries: [2, 4]}, 'same-Intent plan reapproval preserves delivery check count');
+  refused('two-rounds', () => decideRounds(t, reapprovedSame, {}), /second after reapproval/);
+
+  const acceptedCycle = led(
+    apEntry(1, 'intent', 'sha256:aaa'),
+    e(2, 'findings', '- [accepted] first · owner: "keep it"\n'),
+    e(3, 'findings', '- [open] later code change review\n'),
+  );
+  assert.deepEqual(roundsSince(parseLedger, acceptedCycle, 'delivery-review'), {count: 1, entries: [3]}, 'all-accepted ends prior delivery cycle');
+  assert.equal(decideRounds(t, acceptedCycle, {}), null);
+
+  const changedIntent = led(
+    apEntry(1, 'intent', 'sha256:aaa'),
+    e(2, 'findings', '- [corrected] first\n'),
+    apEntry(3, 'intent', 'sha256:bbb'),
+    e(4, 'findings', '- [open] fresh after intent change\n'),
+  );
+  assert.deepEqual(roundsSince(parseLedger, changedIntent, 'delivery-review'), {count: 1, entries: [4]}, 'changed Intent resets delivery rounds');
 });
 
-test('a confirmation skips execute, waits for a ready check, and commits the records before reopening the reviewer', () => {
-  const s = (o = {}) => stepOf({ledger: planYes, last: {action: 'delivery-review', route: 'findings'}, verdict: verdict(), snapshot: {records: {}}, checkCurrent: true, reviewCurrent: false, readiness: {ready: true}, confirm: true, drafted: false, ...o});
-  assert.equal(s(), 'delivery-review');
-  assert.equal(s({readiness: {ready: false}}), 'deliver-check', 'a recorded check with no ready run');
-  assert.equal(s({confirm: false, last: {action: 'execute', route: 'delivered'}, readiness: {ready: false}}), 'deliver-check');
-  assert.equal(s({drafted: true}), 'execute');
-  assert.equal(s({confirm: false}), 'execute');
-  assert.equal(s({disposed: {'2.1': 1}}), 'execute', 'a disposition keeps its route');
-  assert.equal(s({last: {action: 'planning', route: 'plan approved'}}), 'execute');
+test('openRefusal names the elsewhere and owner requirements for delivery findings', () => {
+  refused('open-findings', () => guardOpen(t, open(reviewLedger('delivery-review')), {}), /For a delivery finding, corrected needs `· elsewhere: <where you looked, and what you found>` at the end of --why, and accepted needs --owner "<their words>"\./);
+});
+
+test('accepted delivery findings go straight to acceptance while current, and back to check when stale', () => {
+  const s = (o = {}) => stepOf({ledger: planYes, last: {action: 'delivery-review', route: 'findings'}, verdict: verdict(), snapshot: {records: {}}, checkCurrent: true, reviewCurrent: true, deliveryDue: 'accepted', readiness: {ready: true}, confirm: false, drafted: false, ...o});
+  assert.equal(s(), 'accept', 'accepted and current goes to acceptance');
+  assert.equal(s({last: {action: 'planning', route: 'plan approved'}}), 'execute', 'a plan approved since goes to its tasks first');
+  assert.equal(s({reviewCurrent: false, checkCurrent: false}), 'deliver-check', 'accepted but code changed goes to deliver-check');
+  assert.equal(s({reviewCurrent: false, checkCurrent: true}), 'delivery-review', 'accepted but code changed goes to delivery-review, not execute');
+  assert.equal(s({deliveryDue: 'check', confirm: true, readiness: {ready: true}}), 'delivery-review');
+  assert.equal(s({deliveryDue: 'check', confirm: true, readiness: {ready: false}}), 'deliver-check', 'a recorded check with no ready run');
+  assert.equal(s({deliveryDue: 'check', confirm: false, last: {action: 'execute', route: 'delivered'}, readiness: {ready: false}}), 'deliver-check');
+  assert.equal(s({deliveryDue: 'check', confirm: true, drafted: true}), 'execute');
+  assert.equal(s({deliveryDue: 'check', confirm: false}), 'execute');
+  assert.equal(s({deliveryDue: 'check', confirm: true, disposed: {'2.1': 1}}), 'execute', 'a disposition keeps its route');
+  assert.equal(s({deliveryDue: 'check', confirm: true, last: {action: 'planning', route: 'plan approved'}}), 'execute');
   const f = facts({review: {returned: false, out: []}, confirm: true});
   assert.match(decideOpen(t, 'delivery-review', f, {check: true}).result.output, /reopened to confirm the corrections/);
   const {effects} = decideOpen(t, 'delivery-review', f, {});
   assert.deepEqual(effects.map(e => e.kind), ['commit', 'hand']);
   assert.doesNotMatch(effects[0].message, /Govkit-/);
-  assert.equal(effects[1].confirm, true);
+  assert.equal(effects[1].confirm, undefined);
   assert.match(decideOpen(t, 'delivery-review', {...f, confirm: false}, {check: true}).result.output, /handed to a fresh reviewer\./);
 });
 

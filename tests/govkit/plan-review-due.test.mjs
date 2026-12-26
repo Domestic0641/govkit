@@ -3,11 +3,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {planReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
-import {findingsOf, joinFindings, blockingProblem, roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
+import {planReviewDue, deliveryReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
+import {findingsOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
-import {resultProblem, findingLinesOf} from '../../govkit/bin/lib/hand-core.mjs';
+import {resultProblem, findingLinesOf, tasksPacket} from '../../govkit/bin/lib/hand-core.mjs';
+import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
+import {readFileSync} from 'node:fs';
 import {decideOpen} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
@@ -82,6 +84,34 @@ test('V1: when a plan review is due, for each ledger', () => {
   assert.equal(due(ledger(pr(1, 'passed')), base, null), 'intent', 'passed review whose commit is gone');
 });
 
+test('V1 & V2: delivery blocking reasons and deliveryReviewDue', () => {
+  for (const r of ['agreed', 'requirement', 'result', 'proof', 'design'])
+    assert.equal(blockingProblem(`${r}: a.mjs:1 breaks · instead: fix it`, 'delivery-review'), null, r);
+  assert.match(blockingProblem('harm: a.mjs:1 breaks · instead: fix it', 'delivery-review'), /agreed \| requirement \| result \| proof \| design/);
+  assert.ok(blockingProblem('result: a.mjs:1 breaks', 'delivery-review'), 'no instead:');
+  assert.equal(blockingProblem('harm: a.mjs:1 breaks · instead: fix it'), null, 'plan keeps harm');
+  assert.match(blockingProblem('result: a.mjs:1 breaks · instead: fix it'), /agreed \| requirement \| harm \| design/);
+  assert.match(blockingProblem('proof: a.mjs:1 breaks · instead: fix it'), /agreed \| requirement \| harm \| design/);
+
+  const base = planWith(), revIntent = planWith({intent: 'Revised intent.'});
+  const dr = (n, route, body = '## Findings\nnone\n', baseRef = 'abc') => ent(n, 'delivery-review', `reviewer: independent · m\nroute: ${route}\nbase: ${baseRef}`, body);
+  const dDue = (es, text = base, thenText = base) => deliveryReviewDue({ledger: es, text, thenText});
+
+  assert.equal(dDue([]), 'first');
+  assert.equal(dDue(ledger(dr(1, 'findings'), pr(2, 'passed'))), 'first', 'delivery review before first independent plan review');
+  assert.equal(dDue(ledger(dr(1, 'passed'))), 'again');
+  assert.equal(dDue(ledger(dr(1, 'passed')), revIntent, base), 'intent');
+  assert.equal(dDue(ledger(dr(1, 'passed')), base, null), 'intent');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\nnone\n'))), 'check', 'route: findings with no finding lines');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\n- [open] result: bad · instead: fix\n'))), 'check');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\n- [corrected] result: bad · instead: fix · why: fixed · elsewhere: a.mjs\n'))), 'check');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\n- [accepted] result: bad · instead: fix · why: ok\n'))), 'check', 'accepted without owner words');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\n- [accepted] result: bad · instead: fix · why: ok · owner: "leave it"\n- [note] minor\n'))), 'accepted');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Findings\n- [accepted] result: bad · instead: fix · why: ok · owner: "leave it"\n')), revIntent, base), 'intent', 'intent wins over accepted');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Shape\n- [open] `a.mjs` · one owner: not met · `a.mjs:1` · split\n## Findings\nnone\n'))), 'check', 'open shape answer stops');
+  assert.equal(dDue(ledger(dr(1, 'findings', '## Shape\n- [accepted] `a.mjs` · one owner: not met · `a.mjs:1` · split · why: small · owner: "leave it"\n## Findings\nnone\n'))), 'accepted', 'accepted shape answer');
+});
+
 test('V3: an approval stands after recorded changes of reach alone, and after nothing else', () => {
   const at = o => planWith(o), base = at({reach: 'middle'}), up = at({reach: 'high'}), risky = at({risk: 'high', reach: 'middle'}), both = at({risk: 'high', reach: 'high'});
   const step = (n, from, to, what, name = 'p1') => ent(n, 'owner-answer', `action: level\nroute: raised\nauthority: none needed\nsummary: level: ${what} (plan ${name})`,
@@ -151,4 +181,49 @@ test('V3: "Since the plan review" lists settled accepted/dropped, [note] test:, 
 
   const afterAp = ledger(ap(1, after));
   assert.deepEqual(sincePlanReview({ledger: [...es, ...afterAp], reviewedText: after, text: after}), [], 'nothing since the last plan approval');
+});
+
+test('delivery review entry 10: returned statuses, indented bullets, quoted owner words, and rework notes', () => {
+  // Finding 1: returned delivery review rejects settlement statuses
+  for (const status of ['accepted', 'corrected', 'dropped', 'narrowed', 'rejected']) {
+    const body = `## Findings\n- [${status}] result: a.mjs:1 bad total\n`;
+    const probs = reviewFindingProblems(body, 'delivery-review');
+    assert.equal(probs.length, 1, status);
+    assert.match(probs[0], /only `- \[open\]` or `- \[note\]`/);
+    const res = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: pending\nsummary: ok\n\n${body}`;
+    assert.match(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, res), /only `- \[open\]` or `- \[note\]`/);
+  }
+  assert.deepEqual(reviewFindingProblems('## Shape\n- [accepted] `a.mjs` · one owner: not met · `a.mjs:1` · ok · owner: "yes"\n## Findings\n- [note] minor\n', 'delivery-review'), [], 'Shape excluded from findings validator');
+
+  // Finding 2: indented finding bullets normalized before joining prose, wrapped continuations preserved
+  const indFindings = '## Findings\n- [note] first remark\n  - [open] no reason here\n';
+  assert.equal(findingsOf(parseLedger, `entry: 1\nkind: delivery-review\n\n${indFindings}`).length, 2);
+  assert.match(reviewFindingProblems(indFindings, 'delivery-review')[0], /agreed \| requirement \| result \| proof \| design/);
+  assert.equal(withLine(indFindings, 1, '- [corrected] fixed'), '## Findings\n- [note] first remark\n- [corrected] fixed\n');
+  const indShape = '## Shape\n  - [open] `a.mjs` · one owner: not met · `a.mjs:1` · split\n## Findings\nnone\n';
+  assert.equal(findingsOf(parseLedger, `entry: 1\nkind: delivery-review\n\n${indShape}`)[0].status, 'open');
+  const wrapped = '## Findings\n- [open] result: a.mjs:10 wrapped across\n  two lines · instead: keep it together\n';
+  assert.deepEqual(reviewFindingProblems(wrapped, 'delivery-review'), []);
+
+  // Finding 8: final owner field preserves internal quotes, requires nonblank, rejects unanchored example
+  assert.equal(ownerWordsOf('result: x · why: ok · owner: ""Keep it" for now"'), '"Keep it" for now');
+  assert.equal(ownerAccepted({status: 'accepted', text: 'result: x · why: ok · owner: ""Keep it" for now"'}), true);
+  assert.equal(ownerAccepted({status: 'accepted', text: 'result: x · why: ok · owner: "   "'}), false);
+  assert.equal(ownerAccepted({status: 'accepted', text: 'result: example · owner: "fake" · touches: delivery · why: no owner'}), false);
+
+  assert.equal(ownerWordsOf('result: writes · owner: "fake" · touches: delivery · why: ok · owner: "real"'), 'real', 'the last field, not an example before it');
+  assert.equal(ownerWordsOf('result: writes · owner: "fake" · touches: delivery · why: they said "no"'), '', 'an example is no yes, even when the line ends in a quote');
+
+  // Finding 6: rework packet keeps notes out of "the lines to fix" and its trigger
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kit, 'config', 'gates.yaml'), 'utf8'), 'gates.yaml').config;
+  const planText = PLAN().replace('Where: here', 'Where: a worker'), plan = parsePlan(planText);
+  const pktWith = lText => tasksPacket({text: planText, plan, tasks: [1], commit: 'abc', ledgerText: lText, gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).inputs;
+  const mixed = pktWith('# L\n\n---\n\nentry: 2\nkind: delivery-review\nroute: findings\n\n## Findings\n- [open] result: bad · instead: fix\n- [note] context note\n');
+  assert.match(mixed.find(i => i.heading === 'Delivery review entry 2: the lines to fix').body, /bad/);
+  assert.doesNotMatch(mixed.find(i => i.heading === 'Delivery review entry 2: the lines to fix').body, /context note/);
+  assert.match(mixed.find(i => /notes \(for context only/.test(i.heading)).body, /context note/);
+  const notesOnly = pktWith('# L\n\n---\n\nentry: 2\nkind: delivery-review\nroute: findings\n\n## Findings\n- [accepted] result: bad · instead: fix · why: rare · owner: "keep"\n- [note] shape note\n');
+  assert.equal(notesOnly.find(i => i.heading === 'Before you fix'), undefined);
+  assert.equal(notesOnly.find(i => /the lines to fix/.test(i.heading)), undefined);
+  assert.match(notesOnly.find(i => /notes \(for context only/.test(i.heading)).body, /shape note/);
 });

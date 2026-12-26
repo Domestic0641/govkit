@@ -263,3 +263,22 @@ test('V5: a review refused for its form holds up no retry, by hand or by advance
   assert.equal(handJson(wt, fourth).state, 'stale');
   assert.match(advance(c, 'p1', {check: true}).output, /Say yes to approve/);
 }));
+
+test('a plan check with another model set still goes to a new reviewer', () => inRepo(repo => {
+  const wt = setup(repo, false);
+  withdrawPlanYes(wt);
+  setHighRiskReach(wt);
+  const {l, set, calls} = fake();
+  const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(git(wt, 'rev-parse', '--short', 'HEAD').trim(), {findings: '- [open] design: gap · instead: fix'}));
+  assert.equal(advance(ctx(wt, {launcher: l}), 'p1').transition, 'plan-review: findings');
+  settle(ctx(wt), {name: 'p1', ref: '1.1', status: 'corrected', touches: 'tasks', why: 'fixed'});
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'settle 1.1');
+  const hf = join(wt, '.govkit/hand', h1.id, 'hand.json');
+  writeFileSync(hf, JSON.stringify({...JSON.parse(readFileSync(hf, 'utf8')), model: 'claude-bridge/claude-sonnet-5-5'}));
+  const before = calls().length;
+  const ended = {send: {out: {}}, inspect: {out: {Status: 'idle'}}, archive: {out: {}}, stop: {out: {}}}; set(ended);
+  const h2 = hand(ctx(wt, {launcher: l, reopen: {clock: () => 0, pause: () => set({...ended, inspect: {out: {Status: 'running'}}})}}), {...P, unit: 'plan-review'});
+  assert.equal(handJson(wt, h2.id).resumedFrom, undefined, 'different model starts a fresh plan reviewer');
+  assert.ok(!calls().slice(before).some(c => c[0] === 'send'), 'no send attempted to the earlier model session');
+}));

@@ -1,7 +1,9 @@
 // What acceptance refuses or notes for a change, decided by `acceptanceProblems` from plain facts with no repository.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptanceProblems, pushLines, simpleReport, simpleReportLines} from '../../govkit/bin/lib/complete-core.mjs';
+import {acceptanceProblems, pushLines, simpleReport, simpleReportLines, deliveryReviewNotes} from '../../govkit/bin/lib/complete-core.mjs';
+import {parseShape, shapeShown} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
 const base = (o = {}) => ({
   name: 'p1', branch: 'change/p1', def: 'main', primary: '/repo',
@@ -111,4 +113,124 @@ test('V7: the report of an automatic merge ends with what is said of the shape, 
   const lines = shape => simpleReportLines({...said, shape}, null, 'cost').join('\n');
   assert.match(lines('Shape: nobody judged it.'), /Follow-ups the work offered:\n- none\n\nShape: nobody judged it\.$/);
   assert.match(lines(''), /- none$/);
+});
+
+test('deliveryReviewNotes lists owner-accepted known limits across standing reviews and counts only ## Findings notes', () => {
+  assert.deepEqual(deliveryReviewNotes([], 'p1'), []);
+  const ledger = parseLedger(`# L
+
+---
+
+entry: 1
+kind: delivery-review
+reviewer: independent · m
+route: findings
+
+## Findings
+- [note] stale remark before plan review
+
+---
+
+entry: 2
+kind: plan-review
+reviewer: independent · m
+route: passed
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: delivery-review
+reviewer: independent · m
+route: findings
+
+## Shape
+- [note] \`a.mjs\` · pure decisions, thin I/O: not met · \`a.mjs:1\` · agreed both
+
+## Findings
+- [accepted] result: a.mjs:1 edge case · instead: guard · touches: delivery · why: rare · owner: "leave as limit"
+- [accepted] design: a.mjs:2 no owner · instead: split · touches: delivery · why: ignored
+- [note] round 1 note
+
+---
+
+entry: 4
+kind: delivery-review
+reviewer: independent · m
+route: passed
+
+## Findings
+- [note] round 2 note
+`).entries;
+  const out = deliveryReviewNotes(ledger, 'p1');
+  assert.equal(out.length, 2);
+  assert.equal(out[0], 'Known limits the owner accepted:\n3.2: result: a.mjs:1 edge case · instead: guard · touches: delivery · why: rare · owner: "leave as limit"');
+  assert.equal(out[1], 'Notes from the delivery reviews, which stop nothing: 2 (govkit finding list p1)');
+  for (const line of out.join('\n').split('\n')) assert.doesNotMatch(line, /^- \[/);
+});
+
+test('Note 1 & Finding 7: simpleReport keeps standing-review notes, and joined Shape note retains distinct owner agreements', () => {
+  const ledger = parseLedger(`# L
+
+---
+
+entry: 1
+kind: delivery-review
+reviewer: independent · m
+route: findings
+
+## Findings
+- [note] round 1 note
+
+---
+
+entry: 2
+kind: delivery-review
+reviewer: independent · m
+route: passed
+
+## Findings
+none
+`).entries;
+  const rep = simpleReport(ledger, {ratings: [], check: 'passed', offered: [], yes: 'auto', where: 'auto'});
+  assert.ok(rep.found.some(l => l.includes('round 1 note')), 'round 1 note kept after clean round 2 check');
+
+  const shape = parseShape('- `a.mjs` · pure · decides a\n- `b.mjs` · pure · decides b');
+  const shapeLedger = parseLedger(`# L
+
+---
+
+entry: 1
+kind: delivery-review
+reviewer: independent · m
+route: findings
+
+## Shape
+- [accepted] \`a.mjs\` · one owner: not met · \`a.mjs:1\` · shared · why: ok · owner: "yes A"
+- [accepted] \`b.mjs\` · one owner: not met · \`b.mjs:1\` · shared · why: ok · owner: "yes B"
+
+## Findings
+none
+
+---
+
+entry: 2
+kind: delivery-review
+reviewer: independent · m
+route: passed
+
+## Shape
+- [note] \`a.mjs\`, \`b.mjs\` · one owner: not met · \`a.mjs:1\` · same fault (left by the owner)
+
+## Findings
+none
+`).entries;
+  const shown = shapeShown(shape, shapeLedger);
+  assert.match(shown, /owner's yes: "yes A" \(`a\.mjs` one owner\); left with the owner's yes: "yes B" \(`b\.mjs` one owner\)/);
+  // A pair the owner's words do not cover is never shown under them.
+  const both = parseShape('- `a.mjs` · pure · decides a\n- `b.mjs` · both: small · decides b'), rule = 'pure decisions, thin I/O';
+  const part = parseLedger(`# L\n\n---\n\nentry: 1\nkind: delivery-review\n\n## Shape\n- [accepted] \`a.mjs\` · ${rule}: not met · \`a.mjs:1\` · mixed · why: ok · owner: "yes A"\n\n---\n\nentry: 2\nkind: delivery-review\n\n## Shape\n- [note] \`a.mjs\`, \`b.mjs\` · ${rule}: not met · \`a.mjs:1\` · mixed\n`).entries;
+  assert.match(shapeShown(both, part), /"yes A" \(`a\.mjs` pure decisions, thin I\/O\); agreed in the Intent as doing both \(`b\.mjs` pure decisions, thin I\/O\)/);
 });

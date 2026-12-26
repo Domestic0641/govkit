@@ -8,7 +8,6 @@ import {parseAssessment, isPrioritized, prioritizedOrder, groupItems} from './pr
 
 // The line that tells a review worker which review it does and, for a plan review, at which level. '' for any other action.
 export function levelText(plan, action) {
-  if (action === 'delivery-review') return 'This is the delivery review. Write what you find in the entry.';
   if (action !== 'plan-review') return '';
   return `This is the plan review, at the level ${follows(plan).planReview.level ?? 'review'}. Write what you find in the entry.`;
 }

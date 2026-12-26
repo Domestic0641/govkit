@@ -6,7 +6,7 @@ import {commitOf, planAt} from './git-store.mjs';
 import {parsePlan} from './plan.mjs';
 import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, answerForm, answerProblems} from './shape-core.mjs';
 import {normalResult} from './hand-core.mjs';
-import {joinFindings} from './finding-core.mjs';
+import {joinFindings, reviewFindingProblems} from './finding-core.mjs';
 import {hv} from './target-core.mjs';
 import {hands, checkouts} from './hand-store.mjs';
 import {reviewReadiness} from './deliver.mjs';
@@ -54,11 +54,10 @@ export function reviewForm(repo, name, entry) {
 // `validateDraft` for a delivery review, with the answers on shape judged at the entry's `base` where a shape was agreed.
 export function checkedReview(ctx, {repo, name, text}) {
   const shape = shapeAt(repo, name), agreed = shape.modules.length > 0;
-  const checked = validateDraft(ctx.kitRoot, agreed ? joinFindings(text) : text, {shape: agreed}), entry = agreed ? entryOf(checked.text) : null;
-  if (!entry) return {...checked, agreed};
-  const base = hv(entry, 'base'), places = shapeLines(entry.body).map(l => parseAnswer(l)?.place?.path).filter(p => p && !p.startsWith('/') && !p.split('/').includes('..'));
-  const lines = lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]);
-  const found = answerProblems({shape, body: entry.body, lines, left: leftAnswers(ledgerOf(repo, name)), name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot))});
+  const checked = validateDraft(ctx.kitRoot, joinFindings(text), {shape: agreed}), entry = entryOf(checked.text);
+  const bad = entry ? reviewFindingProblems(entry.body, 'delivery-review') : [];
+  const base = agreed && entry ? hv(entry, 'base') : '', places = agreed && entry ? shapeLines(entry.body).flatMap(parseAnswer).map(a => a.place?.path).filter(p => p && !p.startsWith('/') && !p.split('/').includes('..')) : [];
+  const found = [...bad, ...(agreed && entry ? answerProblems({shape, body: entry.body, lines: lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]), left: leftAnswers(ledgerOf(repo, name)), name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot))}) : [])];
   const problems = [...checked.problems, ...found];
   return {...checked, agreed, complete: !problems.length, problems, rows: [...checked.rows, ...found.map(m => ({name: '(the draft)', status: `wrong: ${m}`, unnamed: true}))]};
 }

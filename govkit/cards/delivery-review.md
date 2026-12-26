@@ -10,5 +10,6 @@
 - Check against `govkit standard code-design` and `testing`. Judge the growth, and what the check lists for review: duplicate code, unused code, and files that are new or grown past 400 lines.
 - **Answer for the shape:** where the record has `## Shape`, judge the module as it now stands, not whether the plan was followed. A decision left beside I/O is "not met", even when every check passes. No tool tests your answer, and the owner reads it. Where there is no `## Shape` and the diff restructures existing code, raise that as a finding: no shape was agreed. Follow the `Pure list:` prompt in `## Shape` when the shape names pure modules.
 - Check that each planned `V<n>` line in the evidence shows the behaviour, that the choice of proof is right both ways, and that temporary tests are gone when the plan says.
+- **Look for each fault elsewhere:** when you find one, search the rest of the change for the same fault, and write it once with every place.
 
 **Rules & Standards:** `govkit rule findings`, `follow-ups` · `govkit standard code-design`, `testing`.

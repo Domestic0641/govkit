@@ -160,6 +160,40 @@ test('V7: the owner is shown each module, each "not met" with their words, or th
   assert.equal(shapeShown(parseShape('- none: nothing moves'), [last]), '');
 });
 
+test('V8: a joined shape line answers each pair, enforces refusals, shows once, and stays agreed per pair', () => {
+  const joined = (mods, rules, {mark = '[open] ', verdict = 'not met', place = '`a.mjs:2`', why = 'shared fault'} = {}) => `- ${mark}${mods} · ${rules}: ${verdict} · ${place} · ${why}`;
+  const rest = ['a.mjs', 'b.mjs'].flatMap(p => [RULES[1], RULES[3]].map(r => answer(p, r)));
+  const ok = [joined('`a.mjs`, `b.mjs`', `${RULES[0]}; ${RULES[2]}`), ...rest];
+  assert.deepEqual(judged(ok), []);
+
+  // Refusals: duplicate across lines, duplicate inside line, unknown module, unknown rule, verdict "met", missing pair.
+  assert.match(judged([...ok, answer('a.mjs', RULES[0], {verdict: 'not met', mark: '[open] '})]).join('\n'), /`a\.mjs` · one owner: answered twice/);
+  assert.match(judged([joined('`a.mjs`, `a.mjs`', RULES[0]), ...complete().filter(l => !l.includes(`\`a.mjs\` · ${RULES[0]}`))]).join('\n'), /`a\.mjs` · one owner: answered twice/);
+  assert.match(judged([joined('`a.mjs`, `z.mjs`', RULES[0]), ...complete().filter(l => !l.includes(`\`a.mjs\` · ${RULES[0]}`))]).join('\n'), /`z\.mjs` · one owner: the target shape does not hold/);
+  assert.match(judged([joined('`a.mjs`, `b.mjs`', `${RULES[0]}; naming`), ...complete().filter(l => !l.includes(RULES[0]))]).join('\n'), /`a\.mjs` · naming: not one of the rules/);
+  assert.match(judged([joined('`a.mjs`, `b.mjs`', RULES[0], {mark: '', verdict: 'met'}), ...complete().filter(l => !l.includes(RULES[0]))]).join('\n'), /a joined line is only for "not met"/);
+  assert.match(judged([joined('`a.mjs`, `b.mjs`', RULES[0]), ...rest]).join('\n'), /`a\.mjs` · deep modules: no answer/);
+
+  // leftAnswers returns every pair from a settled joined line, so a later review can mark each pair [note] and answerForm pre-marks them.
+  const entry = (number, lines) => ({number, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\n${lines.join('\n')}`});
+  const settled = entry(3, [`${joined('`a.mjs`, `b.mjs`', `${RULES[0]}; ${RULES[2]}`, {mark: '[accepted] '})} · touches: delivery · why: fine · owner: "leave both"`, ...rest]);
+  const left = leftAnswers([settled]);
+  assert.deepEqual(left.map(x => [x.path, x.rule, x.owner]), [
+    ['a.mjs', RULES[0], 'leave both'],
+    ['a.mjs', RULES[2], 'leave both'],
+    ['b.mjs', RULES[0], 'leave both'],
+    ['b.mjs', RULES[2], 'leave both'],
+  ]);
+  const later = [joined('`a.mjs`, `b.mjs`', `${RULES[0]}; ${RULES[2]}`, {mark: '[note] '}), ...rest];
+  assert.deepEqual(judged(later, {left}), []);
+  const shown = shapeShown(SHAPE, [settled, entry(5, later)]);
+  assert.match(shown, /- `a\.mjs`: 2 of 4 rules met/);
+  assert.match(shown, /- `b\.mjs`: 2 of 4 rules met/);
+  assert.equal((shown.match(/shared fault/g) ?? []).length, 1);
+  assert.match(shown, /not met: one owner; deep modules · `a\.mjs:2` · shared fault · left with the owner's yes: "leave both"/);
+  assert.match(shown, /not met: one owner; deep modules · see `a\.mjs`/);
+});
+
 test('V3: pureFilesOf, reportedPureOf, pureListOf and shapeLines keep pure-list lines separate from answers', () => {
   const p = plan({shape: '- `src/app/core/orders.py` · pure · computes\n- `src/app/io.py` · I/O · reads', rules: '- `src/app/core/orders.py` · `pyproject.toml` · no fs import'});
   assert.deepEqual(pureFilesOf(p), ['pyproject.toml']);

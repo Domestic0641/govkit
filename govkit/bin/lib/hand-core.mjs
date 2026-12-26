@@ -4,7 +4,7 @@ import {TASK_SLOTS} from './profiles.mjs';
 import {assignmentOf, pathIn} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, setHeader, isIntentYes, INTENT_ONLY} from './target-core.mjs';
-import {findingsOf as coreFindingsOf, joinFindings, blockingProblem} from './finding-core.mjs';
+import {findingsOf as coreFindingsOf, joinFindings, reviewFindingProblems} from './finding-core.mjs';
 import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {changedPaths, draftOutcomes} from './deliver-core.mjs';
 import {plannedProofs} from './change-artifact.mjs';
@@ -137,15 +137,22 @@ function earlierInputs(n, drafted, ledger) {
   return [...(direction ? [{heading: "The planner's direction", body: direction}] : []), {heading: `The earlier result of task ${n}`, body: [UNFINISHED, '', ...fence(e.raw)].join('\n')}];
 }
 // The hand whose session takes a unit up again: the newest returned one of that unit (and task), when it ran on the provider, model and effort
-// chosen now; else null.
-export function handToReopen(hands, {plan, unit, task, role}) {
-  const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)))
+// chosen now; else null. A delivery check gives `base`, the commit its review read, and gets the newest one that read it, whatever it ran on.
+const sameCommit = (a, b) => !!a && !!b && (String(a).startsWith(b) || String(b).startsWith(a));
+export function handToReopen(hands, {plan, unit, task, role, base}) {
+  const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)) && (base === undefined || sameCommit(x.head, base)))
     .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
-  return h?.ref && !String(h.ref).startsWith('pid:') && h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
+  if (!h?.ref || String(h.ref).startsWith('pid:')) return null;
+  if (base !== undefined) return h;
+  return h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
 }
+export const CHECK_INTRO = {
+  'plan-review': 'Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks for one of the four reasons.',
+  'delivery-review': 'Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:` or in any other place, and whether a fix causes a new problem that stops delivery. Do not review the rest again, but report anything you notice that stops delivery for one of the five reasons.',
+};
 export const RESUMED = {tasks: 'You worked on this task earlier in this session, and the planner asks you to continue it. Files may have changed since: read them again before you edit.',
-  'plan-review': 'You raised findings on this plan earlier in this session. Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks for one of the four reasons.',
-  'delivery-review': "You raised findings on this change earlier in this session. Only the change's own records changed since; no code did. Check that each correction is true and settles its finding, and check what depends on it. Do not review the rest again. If a correction needed a code change, keep the finding open."};
+  'plan-review': `You raised findings on this plan earlier in this session. ${CHECK_INTRO['plan-review']}`,
+  'delivery-review': 'You raised findings on this change earlier in this session. Files have changed since: read them again.'};
 // An evidence entry with the planner's direction, as quoted lines, in place of any earlier one.
 export function directedEntry(raw, direction) {
   const quoted = String(direction).trim().split(/\r?\n/).map(l => (l ? `> ${l}` : '>'));
@@ -173,8 +180,11 @@ export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted
   const notes = found.filter(f => f.status === 'note' && hv(ledger.find(e => e.number === f.entry) ?? {header: []}, 'kind') === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
   if (notes.length) inputs.push({heading: 'Notes from the plan review', body: notes.join('\n')});
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
-  const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
-  if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
+  const drLines = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number) : [];
+  const fix = drLines.filter(f => f.status === 'open' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text))).map(f => f.line);
+  const drNotes = drLines.filter(f => f.status === 'note').map(f => f.line);
+  if (fix.length) inputs.push({heading: 'Before you fix', body: 'Look for the same fault in the other places of this change first. Fix every place inside your Write list together. Under `## Done`, say where you looked and what you found, and name any place outside your Write list.'}, {heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
+  if (drNotes.length) inputs.push({heading: `Delivery review entry ${dr.number}: notes (for context only, not to fix)`, body: drNotes.join('\n')});
   inputs.push(...earlierInputs(one.n, drafted, ledger));
   return {numbers: tasks, inputs, taskProfile: one.profile, assignment, intro: TASK_INTRO};
 }
@@ -239,8 +249,9 @@ export function resultProblem(h, text) {
     const got = ledger.entries.map(e => hv(e, 'task')).sort().join(','), asked = h.numbers.map(String).sort().join(',');
     if (got !== asked) return `the result is for the tasks ${got}; the tasks asked were ${asked}`;
   }
-  if (h.unit === 'plan-review') {
-    for (const f of findingsOf(joinFindings(text))) if (f.status === 'open') { const bad = blockingProblem(f.text); if (bad) return bad; }
+  if (REVIEWS.includes(h.unit)) {
+    const bad = reviewFindingProblems(ledger.entries[0].body, h.unit);
+    if (bad.length) return bad[0];
   }
   return null;
 }

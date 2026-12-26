@@ -616,11 +616,15 @@ Where: a worker
   assert.doesNotMatch(tasksPacket({...common, tasks: [2]}).inputs[1].body, /owner's yes|V1/);
 });
 
-test('a tasks packet built after a findings delivery review lists the lines to fix', () => {
+test('V7: a tasks packet built after a findings delivery review tells the worker to look elsewhere and lists the lines to fix', () => {
   const text = PLAN(), ledgerText = 'entry: 3\nkind: delivery-review\nroute: findings\n\n## Findings\n- [open] the search misses accents\n- [dropped] not a defect\n';
-  const body = tasksPacket({text, plan: parsePlan(text), tasks: [1], commit: 'c1', ledgerText, gatesConfig: gatesConfig, pendingCount: 0, reopenedTasks: [1], freshWarmTasks: []})
-    .inputs.find(x => x.heading === 'Delivery review entry 3: the lines to fix').body;
+  const withFindings = tasksPacket({text, plan: parsePlan(text), tasks: [1], commit: 'c1', ledgerText, gatesConfig: gatesConfig, pendingCount: 0, reopenedTasks: [1], freshWarmTasks: []}).inputs;
+  const before = withFindings.find(x => x.heading === 'Before you fix')?.body;
+  assert.equal(before, 'Look for the same fault in the other places of this change first. Fix every place inside your Write list together. Under `## Done`, say where you looked and what you found, and name any place outside your Write list.');
+  const body = withFindings.find(x => x.heading === 'Delivery review entry 3: the lines to fix').body;
   assert.equal(body, '- [open] the search misses accents');
+  const withoutFindings = tasksPacket({text, plan: parsePlan(text), tasks: [1], commit: 'c1', ledgerText: '', gatesConfig: gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: []}).inputs;
+  assert.equal(withoutFindings.find(x => x.heading === 'Before you fix'), undefined);
 });
 
 test('a task the loop hands gets the decisions it cites, and an unfinished one also its direction and earlier result', () => {

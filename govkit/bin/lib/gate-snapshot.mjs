@@ -7,11 +7,12 @@ import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn, parsePlan} from './plan.mjs';
 import {settingsInForce} from './config.mjs';
-import {planReviewCurrent, trailersOf} from './plan-state.mjs';
+import {planReviewCurrent, deliveryReviewDue} from './plan-state.mjs';
 import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCovers} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
+import {ownerAccepted} from './finding-core.mjs';
 import {readStart, draftDir} from './target.mjs';
 import {planText} from './inputs.mjs';
 import {plannedProofs} from './change-artifact.mjs';
@@ -107,13 +108,6 @@ function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirt
   };
 }
 
-// Whether the last delivery review's own reviewer may confirm the corrections instead of a fresh review: its findings are all settled, it was
-// not itself reopened, and no code changed since what it read (committed: `covers`; uncommitted: `dirty`).
-export function confirmsReview({ledger, findings, covers, dirty}) {
-  const review = standingReviews(ledger).at(-1), mine = findings.filter(f => f.entry === review?.number && f.status !== 'note');
-  return mine.length > 0 && mine.every(f => f.status !== 'open') && !/\breopened\b/.test(hv(review, 'reviewer')) && !dirty.length && covers(hv(review, 'base'));
-}
-
 /** The change's snapshot and its four-milestone verdict, from the branch tip, the ledger and the recorded delivery check. */
 export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', includeDirty = false}) {
   const {repo} = ctx, kitRoot = ctx.kitRoot ?? DEFAULT_KIT_ROOT, gatesLoaded = loadGatesConfig(repo, {kitRoot});
@@ -140,23 +134,24 @@ export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', i
   // A review of a correction records only the corrected tasks' proofs; the others are read from the ready check of this very code.
   const taskVerdict = n => taskSource?.verdicts?.tasks?.[n] ?? (readiness.ready ? readiness.dc?.verdicts?.tasks?.[n] : null) ?? 'missing';
 
-  const approvals = ledger.filter(e => hv(e, 'kind') === 'approval'), last = tip ? trailersOf(repo, tip, t.label) : null;
-  // A passed review counts only while it covers the code at the branch tip.
-  const reviewCurrent = last?.action === 'delivery-review' && last?.route === 'passed' && reviewCovers(repo, t.name, last.commit);
-  const findings = findingsOf(readLedger(repo, t.name));
-  const confirm = includeDirty && confirmsReview({ledger, findings, dirty: snap.dirtyFiles, covers: at => Boolean(commitOf(repo, at)) && reviewCovers(repo, t.name, at)});
+  const approvals = ledger.filter(e => hv(e, 'kind') === 'approval'), text = includeDirty ? planText(repo, t.name) : planAt(repo, tip, t.name) ?? '';
+  const deliveryDue = deliveryReviewDue(repo, t, {ledger, text}), lastRev = standingReviews(ledger).at(-1), revBase = lastRev ? hv(lastRev, 'base') : '';
+  const revCovered = Boolean(revBase && commitOf(repo, revBase) && reviewCovers(repo, t.name, revBase));
+  const reviewCurrent = ['again', 'accepted'].includes(deliveryDue) && revCovered;
+  const findings = findingsOf(readLedger(repo, t.name)), confirm = includeDirty && deliveryDue === 'check' && !snap.dirtyFiles.length && revCovered;
+  const acceptedLimit = findings.some(f => ownerAccepted(f) && standingReviews(ledger).some(e => e.number === f.entry));
   const snapshot = {
     ...snap, ratings, taskCount: snap.taskList.length,
     verify: snap.taskList.length === 1 ? (assignmentOf(snap.taskList[0], {actions: snap.taskList[0].actions}).verify || 'command') : 'command',
     sections: [...(plan.intent ? ['intent'] : []), ...(Object.keys(plan.meaning ?? {}).length ? ['plan.meaning'] : []), ...(snap.taskList.length ? ['plan.tasks'] : [])],
     records: {
       intentApproval: approvals.length > 0,
-      planReview: planReviewCurrent(repo, t, {ledger, text: includeDirty ? planText(repo, t.name) : planAt(repo, tip, t.name) ?? ''}),
+      planReview: planReviewCurrent(repo, t, {ledger, text}),
       planApproval: approvals.some(e => hv(e, 'approved') !== 'intent'),
       ownerApprovalForProtected: Boolean(owner || approvals.some(e => hv(e, 'authority'))),
       deliveryReview: reviewCurrent,
       ownerAccepted: Boolean(owner),
-      waiverRequested: waiversOf(ledger).length > 0,
+      waiverRequested: waiversOf(ledger).length > 0 || acceptedLimit,
     },
     projectCheck: {status: proofState(recCheck, PROJECT_OK.includes(projVerdict) ? 'passed' : (projVerdict || 'failed'))},
     taskProofs: snap.taskList.map(tk => ({task: tk.n, status: proofState(taskSource, taskVerdict(tk.n))})),
@@ -165,5 +160,5 @@ export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', i
     staleProof: Boolean(staleRun || (recCheck && !checkCurrent)), mechanicalFlagged: Boolean(recCheck?.flags?.length),
     policyDigest: gatesLoaded.digest, priorPolicyDigest: recCheck?.inputs?.policyDigest ?? null,
   };
-  return {verdict: evaluateMilestones(snapshot, gatesLoaded.config), snapshot, digest: gatesLoaded.digest, readiness, checkCurrent, reviewCurrent, confirm, mainMoved};
+  return {verdict: evaluateMilestones(snapshot, gatesLoaded.config), snapshot, digest: gatesLoaded.digest, readiness, checkCurrent, reviewCurrent, deliveryDue, confirm, mainMoved};
 }

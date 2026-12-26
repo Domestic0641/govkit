@@ -110,9 +110,11 @@ Every governed change progresses through four milestones via `govkit advance <na
    by a fresh independent (ideally cross-provider) delivery reviewer
    inspecting the real `git diff`, test output, and engineering
    standards (`govkit standard code-design`, `testing`). An unfinished
-   task goes back to the same worker when its approach was sound, and a
-   correction to the change's records alone is confirmed by the reviewer
-   who raised it; changed code always gets a fresh review.
+   task goes back to the same worker when its approach was sound, and the
+   reviewer who raised findings checks the fixes once, in code or
+   records; the owner decides on what still stops delivery. A finding the
+   owner accepts as a known limit stops nothing and is shown at
+   acceptance. A changed Intent gets a full review by a fresh reviewer.
 4. **Accepted (`completion.md`):** Present a plain summary; on the owner's
    one-word yes (or narrow all-low unprotected auto-merge exception),
    apply requirement deltas, squash-merge cleanly onto the default branch,

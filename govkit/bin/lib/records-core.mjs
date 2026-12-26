@@ -125,7 +125,7 @@ export function seedDuePlanSections(text, holds, templates) {
 }
 export function sharedGuidance(headings = [], kind = null) {
   const out = ['Any section may be answered "not applicable: <why>".'];
-  if (headings.includes('## Findings') && kind !== 'plan-review') out.push('Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).');
+  if (headings.includes('## Findings') && !['plan-review', 'delivery-review'].includes(kind)) out.push('Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).');
   if (headings.includes('## What could be improved')) out.push('What could be improved: one bullet per follow-up worth offering (what, why, where), or "none".');
   return out;
 }

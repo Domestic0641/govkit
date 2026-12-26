@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {formatFailureInventory, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts} from '../../govkit/bin/lib/deliver-core.mjs';
-import {confirmsReview} from '../../govkit/bin/lib/gate-snapshot.mjs';
+import {deliveryReviewDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
 // Shortened from Node 22 reporter output: the TAP and the spec form of one failure.
@@ -69,20 +69,22 @@ test('timing: measured warnings with the same cause are grouped with every measu
 });
 
 test('V9: only a delivery review filed after the first independent plan review is one to build on', () => {
-  const ledger = (...kinds) => parseLedger(`# L\n\n---\n\n${kinds.map((k, i) => `entry: ${i + 1}\nkind: ${k}\ntask: 1\nbase: abc\nreviewer: independent · m\nroute: findings\n`).join('\n---\n\n')}`).entries;
+  const ledger = (...kinds) => parseLedger(`# L\n\n---\n\n${kinds.map((k, i) => `entry: ${i + 1}\nkind: ${k}\ntask: 1\nbase: abc\nreviewer: independent · m\nroute: findings\n\n## Findings\n- [corrected] result: a.mjs:1 bad · instead: fix · why: fixed · elsewhere: b.mjs\n`).join('\n---\n\n')}`).entries;
   const numbers = es => standingReviews(es).map(e => e.number);
-  const confirms = es => confirmsReview({ledger: es, findings: [{entry: 1, status: 'corrected'}], covers: () => true, dirty: []});
+  const text = '# Intent\n\n## Purpose\nA.\n\n## Not included\nNone.\n\n## Ratings\n- Risk: low\n- Openness: low\n- Reach: low\n\n## Capability deltas\nNone.\n';
+  const due = es => deliveryReviewDue({ledger: es, text, thenText: text});
   const before = ledger('delivery-review', 'plan-review', 'evidence');
   assert.deepEqual(numbers(before), []);
   assert.equal(correctedTasks(before), null);
-  assert.equal(confirms(before), false);
+  assert.equal(due(before), 'first');
   const after = ledger('delivery-review', 'plan-review', 'delivery-review', 'evidence');
   assert.deepEqual(numbers(after), [3]);
   assert.deepEqual(correctedTasks(after), [1]);
+  assert.equal(due(after), 'check');
   const none = ledger('delivery-review', 'evidence');
   assert.deepEqual(numbers(none), [1]);
   assert.deepEqual(correctedTasks(none), [1]);
-  assert.equal(confirms(none), true);
+  assert.equal(due(none), 'check');
 });
 
 test('V1: a task verdict needs every command passed, and worse results win in any order', () => {

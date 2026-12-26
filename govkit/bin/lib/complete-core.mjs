@@ -4,6 +4,9 @@ import {RECORDS_BRANCH} from './paths.mjs';
 import {scenariosOf, applyRequirements, FACTORS, RATINGS} from './plan.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
+import {standingReviews} from './deliver-core.mjs';
+import {findingsOf, joinFindings, ownerAccepted} from './finding-core.mjs';
+import {parseLedger, serializeLedger} from './records-core.mjs';
 
 export const stripOwnerAnnotation = w => String(w ?? '').replace(/\s+/g, ' ').trim().replace(/\s*\[to:[^\]]*\]/gi, '').trim();
 
@@ -105,7 +108,7 @@ export function simpleReport(ledger, {ratings, check, offered, yes, where}) {
     const m = /^## Actions that needed a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? e.raw ?? '');
     return (m ? m[1].split('\n') : []).map(l => l.trim()).filter(l => /^- /.test(l) && !/^- (none|not applicable)\b/i.test(l)).map(l => `- task ${hv(e, 'task') || '?'}: ${l.slice(2)}`);
   });
-  const rev = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1), notes = rev ? rev.body.split('\n').filter(l => /^- \[note\]/.test(l)) : [];
+  const rev = standingReviews(ledger).at(-1), notes = standingReviews(ledger).flatMap(outsideShape).filter(f => f.status === 'note').map(f => f.line);
   return {
     done: done.length ? done : ['- no evidence entry'],
     actions: actions.length ? actions : ['- none was taken'],
@@ -167,6 +170,16 @@ export function pushLines(pub, {def, change, hasRemote = false, recordsRemote = 
   return out;
 }
 
+// Known limits accepted with the owner's words, and the count of [note] lines under ## Findings, across all standing delivery reviews.
+const outsideShape = e => {
+  const lines = joinFindings(/^## Findings\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body)?.[1]).split('\n').map(l => l.trim());
+  return findingsOf(parseLedger, serializeLedger({title: '', entries: [e]})).filter(f => lines.includes(f.line.trim()));
+};
+export function deliveryReviewNotes(ledger, name) {
+  const found = standingReviews(ledger).flatMap(outsideShape), notes = found.filter(f => f.status === 'note').length;
+  const accepted = found.filter(ownerAccepted).map(f => `${f.entry}.${f.n}: ${f.text}`);
+  return [...(accepted.length ? [['Known limits the owner accepted:', ...accepted].join('\n')] : []), ...(notes ? [`Notes from the delivery reviews, which stop nothing: ${notes} (govkit finding list ${name})`] : [])];
+}
 export function simpleReportLines(s, delivered, costed) {
   return ['', '## Report', '', 'Show the owner this report.', '', `Merged ${s.where} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
     'The ratings and any raise since the approval:', ...s.ratings, '', 'The requirement text applied:', ...(appliedText(delivered?.changes ?? []).length ? appliedText(delivered.changes) : ['- none: the change changes no requirement']), '',

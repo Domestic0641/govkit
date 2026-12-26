@@ -10,7 +10,7 @@
 **While building:**
 - Safe adjacent edits carry on and are shown to delivery review; stop only on protected surfaces, unsafe paths, or unapproved always-ask actions.
 - When a task comes back partly done or blocked, settle its findings. If its approach was sound, run `govkit hand <name> --unit tasks --tasks <n> --direction "<what to do next>"`: the same worker continues, or a fresh one if it cannot be reopened. If the approach was wrong, add `--fresh` and say what to do instead. With nothing to add, run `govkit advance <name>`.
-- On delivery findings, fix only what the finding names.
+- On delivery findings, follow `govkit rule findings`.
 - Run affected proofs once (never rerun a failure hoping it passes), then run `govkit advance <name>`.
 
 **Rules:** `govkit rule workers`, `findings`, `follow-ups`.

@@ -103,11 +103,6 @@ test('V6: an incomplete review is not filed; a returned one cannot be changed; a
   for (const owner of [' ', 'a\nb', '<yes>']) refused('needs-owner', () => settle(ctx(wt), {...how, owner}), 'owner-action');
   settle(ctx(wt), {...how, owner: 'yes, leave it'});
   assert.match(ledger(), /- \[accepted\] `search\.txt` · one owner: not met .*· owner: "yes, leave it"/);
-  git(wt, 'commit', '-q', '-am', 'settled');
-
-  const noted = returned(wt, answers('[note] '));
-  assert.equal(noted.out.state, 'returned', noted.out.output);
-  assert.match(advance(noted.c, 'p1').output, /Recorded delivery-review \(passed\)/);
   const ask = advance(ctx(wt), 'p1', {check: true}).output;
   assert.match(ask, /- `search\.txt`: 3 of 4 rules met/);
   assert.match(ask, /not met: one owner .*left with the owner's yes: "yes, leave it"/);
@@ -126,6 +121,35 @@ test('V6: the review of a change with no shape is asked for no section', () => i
   const wt = toReview(repo);
   const {out} = returned(wt, null);
   assert.equal(out.state, 'returned', out.output);
+}));
+
+test('V8: a returned review with a joined shape line is accepted once with the owner\'s words and shown once', () => inRepo(repo => {
+  seed(repo);
+  writeFileSync(join(repo, 'other.txt'), 'other\n');
+  git(repo, 'add', 'other.txt');
+  git(repo, 'commit', '-q', '-m', 'seed other');
+  const two = PLAN()
+    .replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n- `other.txt` · I/O · holds other\n\n## Capability deltas')
+    .replace('## Tasks', '## Expected lengths\n- `search.txt` · 0 → 1\n- `other.txt` · 1 → 1\n\n## Tasks');
+  const wt = openAndPlan(repo, {plan: two});
+  passPlanReview(wt);
+  execute(wt);
+  const lines = [
+    `- [open] \`search.txt\`, \`other.txt\` · ${RULES[0]}; ${RULES[2]}: not met · \`search.txt:1\` · shared fault`,
+    ...['search.txt', 'other.txt'].flatMap(p => [RULES[1], RULES[3]].map(r => `- \`${p}\` · ${r}: met · \`${p}:1\` · ok`)),
+  ];
+  const {out, c} = returned(wt, lines);
+  assert.equal(out.state, 'returned', out.output);
+  assert.match(advance(c, 'p1').output, /Recorded delivery-review \(findings\)/);
+  const ledger = () => readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
+  const ref = `${ledger().match(/^entry: \d+$/gm).length}.1`;
+  settle(ctx(wt), {name: 'p1', refs: [ref], status: 'accepted', touches: 'delivery', why: 'small', owner: 'yes, leave both'});
+  const ask = advance(ctx(wt), 'p1', {check: true}).output;
+  assert.equal((ask.match(/shared fault/g) ?? []).length, 1);
+  assert.match(ask, /- `search\.txt`: 2 of 4 rules met/);
+  assert.match(ask, /not met: one owner; deep modules · `search\.txt:1` · shared fault · left with the owner's yes: "yes, leave both"/);
+  assert.match(ask, /- `other\.txt`: 2 of 4 rules met/);
+  assert.match(ask, /not met: one owner; deep modules · see `search\.txt`/);
 }));
 
 const PURE_PLAN = (modulePath = 'search.txt', checkFile = 'tools/purity.mjs') => PLAN()

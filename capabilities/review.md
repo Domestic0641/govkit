@@ -45,25 +45,25 @@ Every plan gets a separate plan review unless risk, openness and reach are all l
 (plan `restore-plan-review-for-middle-work`)
 
 ### Requirement: Findings settle locally without cascading re-reviews (R3)
-Review findings are fixed directly where raised, rework routes back cleanly with the findings attached and files rework evidence through `advance`, and small corrections do not force unnecessary full plan-review and delivery-review cascades.
+Delivery findings are fixed where raised and checked once by the reviewer who raised them, before the owner decides; small corrections do not start full plan or delivery reviews again.
 
 #### Scenario: Local fix after delivery finding
 - WHEN delivery review raises a localized finding assigned to a task
-- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks
+- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault
 
 #### Scenario: A problem written as prose cannot pass
-- WHEN a returned review's findings are neither "none" nor finding lines
-- THEN the review is not recorded as passed
+- WHEN a returned review's findings are neither "none" nor finding lines, or a blocking delivery finding names no reason (not what was agreed, breaks a requirement, a wrong result in a case that can happen in use, a proof that does not show its claim, a design rule not met)
+- THEN the review is not recorded as passed; any other remark is a note and stops nothing
 
-#### Scenario: Two rounds of findings escalate to the owner
-- WHEN delivery review produces two rounds of open findings without converging
-- THEN the planner stops and asks the owner how to proceed
+#### Scenario: A blocking finding is left after the check
+- WHEN the check of the fixes has a blocking finding
+- THEN the planner stops and asks the owner how to proceed, and a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
 
-#### Scenario: A records-only correction is confirmed, not reviewed again
-- WHEN every open delivery finding touches only the change's own records and no code has changed since that review
-- THEN the reviewer who raised the findings is reopened to confirm the corrections, and a full review follows only if it cannot be reopened or does not confirm them; a change to code always gets a fresh review
+#### Scenario: Corrections are checked by the reviewer who raised them
+- WHEN the blocking findings of a delivery review are corrected, in code or in records
+- THEN the reviewer who raised them is reopened to check the fixes and the other places named; a fresh reviewer does so if that session cannot be reopened, and does a full review if the Intent or the agreed design changed
 
-(plan `review-convergence`)
+(plan `review-convergence-strategy`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.

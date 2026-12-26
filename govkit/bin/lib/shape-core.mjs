@@ -1,6 +1,7 @@
 // The shape of restructured code: reads an Intent's `## Target shape` and a plan's `## Purity rules`, says what is wrong, and judges a review's answers on it. No I/O imports.
 import {parsePlan, pathIn} from './plan.mjs';
 import {hv} from './target-core.mjs';
+import {ownerWordsOf} from './finding-core.mjs';
 
 const SHAPE_LINE = '- `<path>` · <pure | I/O | both: why it stays so> · <what it decides or does>';
 const RULE_LINE = '- `<module>` · `<file of the check>` · <the rule that stops I/O imports>';
@@ -197,16 +198,20 @@ export function reconcilePure({shape, pureFiles = [], missingFiles = [], reporte
     : missingFiles.length ? `Pure list: missing (${missingFiles.join(', ')})` : 'Pure list: none reported';
   return {pureModules, missing: missingFiles, sourceMismatch, uncovered, extra, line, needsFinding: missingFiles.length > 0 || sourceMismatch.length > 0 || uncovered.length > 0};
 }
-// {status, path, rule, verdict, place: {path, from, to} | 'missing' | null, why, owner}, or null for a line of another form.
+// Each (module, rule) pair of a line: {status, path, rule, verdict, place, why, owner, joined, first, ruleText}, or [] for another form.
 export function parseAnswer(line) {
-  const m = /^- (?:\[(\w+)\] )?`([^`]+)`\s*·(.*)$/.exec(String(line).trim());
-  if (!m) return null;
+  const m = /^- (?:\[(\w+)\] )?(`[^`]+`(?:\s*,\s*`[^`]+`)*)\s*·(.*)$/.exec(String(line).trim());
+  if (!m) return [];
+  const paths = [...m[2].matchAll(/`([^`]+)`/g)].map(x => cleanPath(x[1]));
   const [judged = '', said = '', ...rest] = m[3].split('·').map(x => x.trim()), j = /^(.*?):\s*(.*)$/.exec(judged), at = /^`([^`<>]+):(\d+)(?:-(\d+))?`$/.exec(said);
-  return {status: m[1] ?? '', path: cleanPath(m[2]), rule: j?.[1] ?? judged, verdict: j?.[2] ?? '',
+  const rules = (j?.[1] ?? judged).split(';').map(x => x.trim());
+  const base = {status: m[1] ?? '', verdict: j?.[2] ?? '',
     place: said.replace(/^`|`$/g, '') === 'missing' ? 'missing' : at ? {path: at[1].replace(/^\.\//, ''), from: Number(at[2]), to: Number(at[3] ?? at[2])} : null,
-    why: rest.join(' · ').split(/(?:^| · )(?:evidence|touches|why|owner):/)[0].trim(), owner: /.*(?:^| )· owner: "(.*)"$/.exec(m[3])?.[1] ?? ''};
+    why: rest.join(' · ').split(/(?:^| · )(?:evidence|touches|why|owner):/)[0].trim(), owner: ownerWordsOf(m[3]),
+    joined: paths.length > 1 || rules.length > 1, first: paths[0], ruleText: rules.join('; ')};
+  return paths.flatMap(path => rules.map(rule => ({...base, path, rule})));
 }
-const answersIn = body => shapeLines(body).map(parseAnswer).filter(Boolean);
+const answersIn = body => shapeLines(body).flatMap(parseAnswer);
 // The answers the owner agreed to leave: those of `## Shape` in a delivery review, settled as accepted with the owner's words.
 export function leftAnswers(ledger) {
   const left = new Map();
@@ -247,7 +252,7 @@ function oneProblem(a, module, {lines, left, name}) {
   const bad = a.place === 'missing' ? '' : placeProblem(a.place, lines, name);
   if (bad) return bad;
   if (a.status && a.status !== 'open' && a.status !== 'note') return `a review writes "[open]" or "[note]", not "[${a.status}]"`;
-  if (a.verdict === 'met') return a.status ? `"[${a.status}]" never stands before "met"` : '';
+  if (a.verdict === 'met') return a.joined ? 'a joined line is only for "not met"' : a.status ? `"[${a.status}]" never stands before "met"` : '';
   const agreed = left.some(x => x.path === module.path && x.rule === a.rule) || (!gone && module.kind === 'both' && a.rule === RULES[1]);
   if (a.status === 'note') return agreed ? '' : '"[note]" stands only where the owner agreed to leave it: write "[open]"';
   return a.status === 'open' ? '' : '"not met" needs "[open]" before it';
@@ -256,14 +261,17 @@ function oneProblem(a, module, {lines, left, name}) {
 export function answerProblems({shape, body, lines, left = [], name = '', pure = null}) {
   const out = [], seen = new Set(), refused = (a, why) => out.push(`Shape: \`${a.path}\` · ${a.rule}: ${why}`);
   for (const line of shapeLines(body)) {
-    const a = parseAnswer(line), module = shape.modules.find(m => m.path === a?.path);
-    if (!a) out.push(`Shape: "${line.slice(0, 80)}" is not an answer`);
-    else if (!module) refused(a, 'the target shape does not hold this module');
-    else if (!RULES.includes(a.rule)) refused(a, `not one of the rules (${RULES.join('; ')})`);
-    else {
-      const key = keyOf(a.path, a.rule), why = seen.has(key) ? 'answered twice' : oneProblem(a, module, {lines, left, name});
-      seen.add(key);
-      if (why) refused(a, why);
+    const pairs = parseAnswer(line);
+    if (!pairs.length) { out.push(`Shape: "${line.slice(0, 80)}" is not an answer`); continue; }
+    for (const a of pairs) {
+      const module = shape.modules.find(m => m.path === a.path);
+      if (!module) refused(a, 'the target shape does not hold this module');
+      else if (!RULES.includes(a.rule)) refused(a, `not one of the rules (${RULES.join('; ')})`);
+      else {
+        const key = keyOf(a.path, a.rule), why = seen.has(key) ? 'answered twice' : oneProblem(a, module, {lines, left, name});
+        seen.add(key);
+        if (why) refused(a, why);
+      }
     }
   }
   for (const {path} of shape.modules) for (const rule of RULES) if (!seen.has(keyOf(path, rule))) refused({path, rule}, 'no answer');
@@ -280,20 +288,34 @@ export function answerProblems({shape, body, lines, left = [], name = '', pure =
   return out;
 }
 const placeText = p => p === 'missing' || !p ? 'missing' : `\`${p.path}:${p.from}${p.to > p.from ? `-${p.to}` : ''}\``;
+function stateOf(a, shape, left) {
+  const owner = a.owner || left.find(x => x.path === a.path && x.rule === a.rule)?.owner;
+  if (owner) return `left with the owner's yes: "${owner}"`;
+  if (a.status === 'note' && shape.modules.find(m => m.path === a.path)?.kind === 'both') return 'agreed in the Intent as doing both';
+  return a.status === 'open' ? 'open' : `marked ${a.status}`;
+}
+// How the pairs of one answer stand: said once when it is the same for all, else each state with the pairs it covers.
+function statesText(pairs, shape, left) {
+  const by = Map.groupBy(pairs, a => stateOf(a, shape, left));
+  return by.size === 1 ? [...by.keys()][0] : [...by].map(([state, as]) => `${state} (${as.map(a => `\`${a.path}\` ${a.rule}`).join(', ')})`).join('; ');
+}
 // What the owner is shown of the last delivery review's answers, or '' when no shape was agreed. No line starts as a finding does.
 export function shapeShown(shape, ledger) {
   if (!shape.modules.length) return '';
   const review = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'), answers = answersIn(review?.body), left = leftAnswers(ledger);
   if (!answers.length) return 'Shape: nobody judged the shape of the restructured code; no delivery review answered for it.';
   const out = [`Shape, as the last delivery review judged it (entry ${review.number}):`];
-  for (const {path, kind} of shape.modules) {
-    const mine = answers.filter(a => a.path === path), met = mine.filter(a => a.verdict === 'met');
+  for (const {path} of shape.modules) {
+    const mine = answers.filter(a => a.path === path), met = mine.filter(a => a.verdict === 'met'), shown = new Set();
     if (!mine.length) { out.push(`- \`${path}\`: nobody judged it`); continue; }
     out.push(`- \`${path}\`: ${met.length} of ${RULES.length} rules met${met.length ? ` (${met.map(a => `${a.rule} at ${placeText(a.place)}`).join('; ')})` : ''}`);
     for (const a of mine.filter(x => x.verdict !== 'met')) {
-      const owner = a.owner || left.find(x => x.path === path && x.rule === a.rule)?.owner;
-      const state = owner ? `left with the owner's yes: "${owner}"` : a.status === 'note' && kind === 'both' ? 'agreed in the Intent as doing both' : a.status === 'open' ? 'open' : `marked ${a.status}`;
-      out.push(`  - not met: ${a.rule} · ${placeText(a.place)} · ${a.why} · ${state}`);
+      const tag = a.joined ? `${a.first}\0${a.ruleText}` : '';
+      if (tag && shown.has(tag)) continue;
+      if (tag) shown.add(tag);
+      if (a.joined && a.first !== path) { out.push(`  - not met: ${a.ruleText} · see \`${a.first}\``); continue; }
+      const group = a.joined ? answers.filter(x => x.joined && x.first === a.first && x.ruleText === a.ruleText) : [a];
+      out.push(`  - not met: ${a.ruleText} · ${placeText(a.place)} · ${a.why} · ${statesText(group, shape, left)}`);
     }
   }
   const pure = pureListOf(review?.body);

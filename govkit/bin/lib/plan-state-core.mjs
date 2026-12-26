@@ -6,7 +6,8 @@ import {refuse} from './refusal.mjs';
 import {hashSections} from './section-hash.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {parseLedger, serializeLedger} from './records-core.mjs';
-import {findingsOf, roundsSince} from './finding-core.mjs';
+import {findingsOf, roundsSince, allAcceptedInBody} from './finding-core.mjs';
+import {standingReviews} from './deliver-core.mjs';
 
 export const LEDGER_DRAFT = /^(research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
 export const planYesLine = t => `put the reviewed plan to the owner (govkit advance ${t.name} --check prints the ask), then record their yes: govkit advance ${t.name} --owner "<their words>"`;
@@ -27,6 +28,8 @@ export function approvalStands(approval, entriesAfter, text) {
   return at === v.current.ratings;
 }
 const intentHashIn = e => /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body ?? '')?.[1] ?? null;
+// Whether the Intent is another one than at the commit a review read, or that one cannot be read.
+const intentMoved = (thenText, text) => !thenText || !isChangeFormat(thenText) || (text && isChangeFormat(text) && hashSections(thenText).intent !== hashSections(text).intent);
 // When a plan review is due, from the ledger and the Intent at the commit it read: 'first' | 'intent' | 'check' | 'owner' | null.
 export function planReviewDue({ledger = [], text = '', thenText = null} = {}) {
   const raw = typeof ledger === 'string' ? ledger : serializeLedger({title: '', entries: ledger});
@@ -50,7 +53,17 @@ export function planReviewDue({ledger = [], text = '', thenText = null} = {}) {
       return !thenText ? 'intent' : 'check';
     }
   }
-  return !thenText || !isChangeFormat(thenText) || (text && isChangeFormat(text) && hashSections(thenText).intent !== hashSections(text).intent) ? 'intent' : null;
+  return intentMoved(thenText, text) ? 'intent' : null;
+}
+export const allAcceptedByOwner = e => allAcceptedInBody(e?.body);
+// When a delivery review is due, from standing reviews and the Intent at the last one's base: 'first' | 'intent' | 'check' | 'accepted' | 'again'.
+export function deliveryReviewDue({ledger = [], text = '', thenText = null} = {}) {
+  const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
+  const last = standingReviews(es).at(-1);
+  if (!last) return 'first';
+  if (intentMoved(thenText, text)) return 'intent';
+  if (hv(last, 'route') === 'passed') return 'again';
+  return allAcceptedByOwner(last) ? 'accepted' : 'check';
 }
 // Each `##` section of a change by its part and name: Intent and Plan share some names.
 function sectionMap(text) {

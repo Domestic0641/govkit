@@ -49,7 +49,7 @@ export function decideIntent(t, f, {check, owner, unchanged}) {
 }
 
 const idOf = x => x.id ?? `${x.entry}.${x.n}`;
-const openRefusal = (name, found, hasPlan = false) => refuse('open-findings', 'stop', `${found.length} open finding(s) must be settled before advancing: ${found.map(idOf).join(', ')}. Settle each (govkit finding settle ${name} <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"), or send delivery review findings back: govkit advance ${name} --disposition <entry>.<n>=<task|review>.${hasPlan ? ' Settle a blocking finding you made smaller as accepted, so that the owner sees it.' : ''}`, NOTHING_WRITTEN);
+const openRefusal = (name, found, hasPlan = false, hasDelivery = false) => refuse('open-findings', 'stop', `${found.length} open finding(s) must be settled before advancing: ${found.map(idOf).join(', ')}. Settle each (govkit finding settle ${name} <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"), or send delivery review findings back: govkit advance ${name} --disposition <entry>.<n>=<task|review>.${hasPlan ? ' Settle a blocking finding you made smaller as accepted, so that the owner sees it.' : ''}${hasDelivery ? ' For a delivery finding, corrected needs `· elsewhere: <where you looked, and what you found>` at the end of --why, and accepted needs --owner "<their words>".' : ''}`, NOTHING_WRITTEN);
 // `--disposition <entry>.<n>=<task|review>`, one for each open finding of the last delivery review, as {id: task number or 'review'}.
 function dispositionsOf(t, given, {ledger, plan}, openF) {
   const review = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'), entry = review && hv(review, 'route') === 'findings' ? review.number : NaN;
@@ -60,20 +60,31 @@ function dispositionsOf(t, given, {ledger, plan}, openF) {
   return Object.fromEntries(pairs.map(m => [m[1], m[2] === 'review' ? 'review' : Number(m[2])]));
 }
 
+const stoppingLines = (ledgerText, entry, id = () => '') => findingsOf(parseLedger, ledgerText).filter(x => x.entry === entry && x.status !== 'note').map(x => `- ${id(x)}[${x.status}] ${x.text}`).join('\n') || '- (no finding lines)';
+function planStopOf(ledgerText, text) {
+  if (planReviewDue({ledger: ledgerText, text}) !== 'owner') return null;
+  const r = roundsSince(parseLedger, ledgerText, 'plan-review');
+  return {r, msg: `This review still has blocking findings:\n${stoppingLines(ledgerText, r.entries.at(-1))}\nShow the owner what keeps failing and the options, then record their answer.`};
+}
+// The stop after a check of a delivery whose findings are not all accepted, for `advance` and for a review handed directly; else null.
+export function deliveryStopOf(t, ledgerText) {
+  const r = roundsSince(parseLedger, ledgerText, 'delivery-review');
+  if (r.count < 2) return null;
+  const shown = stoppingLines(ledgerText, r.entries.at(-1), x => `${idOf(x)} `);
+  return {r, msg: `The check of the fixes still has findings that stop delivery:\n${shown}\nShow the owner what is left and the options. To fix it once more: govkit advance ${t.name} --owner "<their words>". To leave one as a known limit: govkit finding settle ${t.name} <finding id> accepted --touches delivery --why "<why it can stay>" --owner "<their words>".`};
+}
+// Shared acceptance-step prerequisite: latest route must match a current passed or owner-accepted review.
+export const canAcceptAt = (last, {reviewCurrent, deliveryDue}) => Boolean(reviewCurrent && (
+  (deliveryDue === 'accepted' && ['delivery-review', 'execute'].includes(last?.action)) ||
+  (last?.action === 'delivery-review' && last?.route === 'passed')
+));
 // Two review rounds with findings stop `advance` before anything else; plan reviews stop on planReviewDue === 'owner'.
 export function decideRounds(t, ledgerText, {check, owner, text = ''} = {}) {
   if (!ledgerText) return null;
   for (const cycle of ['plan-review', 'delivery-review']) {
-    const r = roundsSince(parseLedger, ledgerText, cycle);
-    const stop = cycle === 'plan-review' ? planReviewDue({ledger: ledgerText, text}) === 'owner' : r.count >= 2;
+    const stop = cycle === 'plan-review' ? planStopOf(ledgerText, text) : deliveryStopOf(t, ledgerText);
     if (!stop) continue;
-    const allF = findingsOf(parseLedger, ledgerText).filter(x => r.entries.includes(x.entry) && x.status !== 'note');
-    const last = r.entries.at(-1), shown = cycle === 'plan-review'
-      ? (allF.filter(x => x.entry === last).map(x => `- [${x.status}] ${x.text}`).join('\n') || '- (no finding lines)')
-      : r.entries.map(n => `- entry ${n}\n${allF.filter(x => x.entry === n).map(x => `  - [${x.status}] ${x.text}`).join('\n') || '  - (no finding lines)'}`).join('\n');
-    const msg = cycle === 'plan-review'
-      ? `This review still has blocking findings:\n${shown}\nShow the owner what keeps failing and the options, then record their answer.`
-      : `${r.count} ${cycle} rounds ended with findings${check ? '' : ` (${r.entries.map(n => `entry ${n}`).join(', ')})`}:\n${shown}${check ? '' : '\nShow the owner what keeps failing and ask how to go on.'}`;
+    const {r, msg} = stop;
     if (check) return only({output: `${msg}\n\n${askLine(t.name)}\n`, check: true, transition: 'owner-answer'});
     if (!owner) throw refuse('two-rounds', 'owner-action', `${msg}\n\nAsk the owner, then: govkit advance ${t.name} --owner "<their words>"`, NOTHING_WRITTEN);
     return {result: {output: `Recorded the owner's answer for ${cycle} rounds (${r.entries.map(n => `entry ${n}`).join(', ')}).\nNext: govkit advance ${t.name}\n`, transition: 'owner-answer'},
@@ -86,7 +97,7 @@ export function decideRounds(t, ledgerText, {check, owner, text = ''} = {}) {
 export function guardOpen(t, f, {owner, disposition}) {
   if (!f.text) throw refuse('no-plan-file', 'retry-safe', `${changeFile(t.name)} is missing in the worktree.`, NOTHING_WRITTEN);
   const openF = [...openOf(f.ledgerText), ...(f.draftOpen ?? [])];
-  if (openF.length && !disposition) throw openRefusal(t.name, openF, openF.some(x => f.ledger?.some(e => e.number === x.entry && hv(e, 'kind') === 'plan-review')));
+  if (openF.length && !disposition) throw openRefusal(t.name, openF, openF.some(x => f.ledger?.some(e => e.number === x.entry && hv(e, 'kind') === 'plan-review')), openF.some(x => f.ledger?.some(e => e.number === x.entry && hv(e, 'kind') === 'delivery-review')));
   const disposed = disposition ? dispositionsOf(t, disposition, f, openF) : undefined;
   if (owner) return disposed;
   const r = f.plan?.ratings, rank = v => RATINGS.indexOf(v);
@@ -96,17 +107,18 @@ export function guardOpen(t, f, {owner, disposition}) {
 
 // Which milestone an open change is at: plan, plan-review, execute, deliver-check, delivery-review or accept. The plan stands approved
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
-export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, readiness, confirm, drafted, reviewPending}) {
+export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, deliveryDue, readiness, confirm, drafted, reviewPending}) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
   if (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) return 'plan-review';
   if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending ? 'plan-review' : 'plan';
   const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
   // A confirmation has no code to rework: only drafted evidence still goes through execute.
   if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
-  // Delivery findings go back through execute, unless every one is sent to the reviewer again.
-  const rework = last?.action === 'delivery-review' && last?.route === 'findings' && !(disposed && Object.values(disposed).every(v => v === 'review'));
+  // Delivery findings go back through execute, unless accepted or every one is sent to the reviewer again.
+  const accepted = deliveryDue === 'accepted';
+  if (canAcceptAt(last, {reviewCurrent, deliveryDue})) return 'accept';
+  const rework = last?.action === 'delivery-review' && last?.route === 'findings' && !accepted && !(disposed && Object.values(disposed).every(v => v === 'review'));
   if (rework || !((last?.action === 'execute' && last?.route === 'delivered') || last?.action === 'delivery-review')) return 'execute';
-  if (last?.action === 'delivery-review' && last?.route === 'passed' && reviewCurrent) return 'accept';
   if (!checkCurrent) return 'deliver-check';
   return verdict.milestones.delivered.reviewerMode !== 'none' ? review() : 'accept';
 }
@@ -208,5 +220,5 @@ function decideReview(t, unit, r, {trace, base, check, confirm, to}) {
   const who = isConfirm ? 'the reviewer who raised the findings, reopened to confirm the corrections (a fresh reviewer if it cannot be)' : 'a fresh reviewer';
   if (check) return only({...base, output: `${trace}\n${r.staleWhy ? `note: ${r.staleWhy}\n` : ''}${unit} will be handed to ${who}.\n`, check: true});
   if (!r.stalePath && r.out.length) return only({...base, output: `${trace}\nreused existing ${unit} hand ${r.out[0].id}\n`, handId: r.out[0].id, reused: true});
-  return {result: {...base, output: `${trace}\n`, transition: unit}, effects: [...staleEff, ...(isConfirm || unit === 'plan-review' ? [save] : []), {kind: 'hand', unit, ...(isConfirm ? {confirm: true} : {})}]};
+  return {result: {...base, output: `${trace}\n`, transition: unit}, effects: [...staleEff, ...(isConfirm || unit === 'plan-review' ? [save] : []), {kind: 'hand', unit}]};
 }

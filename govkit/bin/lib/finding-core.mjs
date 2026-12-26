@@ -2,14 +2,45 @@
 import {isIntentYes} from './target-core.mjs';
 export const SETTLES = ['corrected', 'accepted', 'dropped'], TOUCHES = ['meaning', 'tasks', 'delivery'];
 export const LINE = /^- \[(open|note|corrected|accepted|narrowed|rejected|dropped)\] ?(.*)$/;
-export const BLOCK_FORM = 'a blocking finding names its reason and what to do instead: `- [open] <agreed | requirement | harm | design>: <problem, with file and line> · instead: <what to do>`';
-export const blockingProblem = t => /^(agreed|requirement|harm|design):\s*\S.*·\s*instead:\s*\S/.test(String(t ?? '').trim()) ? null : BLOCK_FORM;
+const INDENTED_LINE = /^[ \t]+(- \[(?:open|note|corrected|accepted|narrowed|rejected|dropped)\] ?.*)$/;
+const blockForm = reasons => `a blocking finding names its reason and what to do instead: \`- [open] <${reasons.join(' | ')}>: <problem, with file and line> · instead: <what to do>\``;
+const PLAN_REASONS = ['agreed', 'requirement', 'harm', 'design'], DELIVERY_REASONS = ['agreed', 'requirement', 'result', 'proof', 'design'];
+export const blockingProblem = (t, unit = 'plan-review') => {
+  const reasons = unit === 'delivery-review' ? DELIVERY_REASONS : PLAN_REASONS;
+  return new RegExp(`^(${reasons.join('|')}):\\s*\\S.*·\\s*instead:\\s*\\S`).test(String(t ?? '').trim()) ? null : blockForm(reasons);
+};
+// The words of the last field of a finding line, `· owner: "…"`, with any quotes inside them; '' when it is blank or another field follows it.
+export const ownerWordsOf = text => {
+  const words = /^.*·\s*owner:\s*"(.*)"\s*$/.exec(String(text ?? ''))?.[1] ?? '';
+  return words.trim() && !/"\s*·\s*(?:why|touches|evidence|instead):/.test(words) ? words : '';
+};
+// Whether the owner accepted a finding as a known limit: their words stand on its line.
+export const ownerAccepted = f => f.status === 'accepted' && Boolean(ownerWordsOf(f.text));
 export function joinFindings(text) {
   const out = []; let inF = false;
   for (const l of String(text ?? '').split('\n')) {
-    if (LINE.test(l)) { out.push(l); inF = true; } else if (inF && /^\s+\S/.test(l)) out[out.length - 1] += ` ${l.trim()}`; else { out.push(l); inF = false; }
+    const ind = INDENTED_LINE.exec(l);
+    if (LINE.test(l)) { out.push(l); inF = true; }
+    else if (ind) { out.push(ind[1]); inF = true; }
+    else if (inF && /^\s+\S/.test(l)) out[out.length - 1] += ` ${l.trim()}`;
+    else { out.push(l); inF = false; }
   }
   return out.join('\n');
+}
+const bodyFindings = body => {
+  const out = [];
+  for (const line of joinFindings(body).split('\n')) { const m = LINE.exec(line); if (m) out.push({status: m[1], text: m[2], line}); }
+  return out;
+};
+// Whether every stopping finding in an entry body was accepted with the owner's words.
+export const allAcceptedInBody = body => { const s = bodyFindings(body).filter(f => f.status !== 'note'); return s.length > 0 && s.every(ownerAccepted); };
+// What is wrong with the findings of a review as its reviewer returns it. A delivery review's `## Shape` is judged by shape-core.mjs.
+export function reviewFindingProblems(body, unit = 'plan-review') {
+  const delivery = unit === 'delivery-review', text = String(body ?? '');
+  return bodyFindings(delivery ? text.replace(/^## Shape\n[\s\S]*?(?=\n## |(?![\s\S]))/m, '') : text).map(f => {
+    if (f.status === 'open') return blockingProblem(f.text, unit);
+    return delivery && f.status !== 'note' ? `a returned delivery review may write only \`- [open]\` or \`- [note]\`, not \`- [${f.status}]\`` : null;
+  }).filter(Boolean);
 }
 
 // [{entry, n, status, text, line}] for the finding lines of each entry of a ledger text; `entry` is the number, or the file's name for a draft.
@@ -19,12 +50,12 @@ export function findingsOf(parseLedger, text, label = null) {
   let n = 0;
   ledger.entries.forEach((e, k) => {
     if (label === null) n = 0;   // a draft's findings are numbered through all its entries, which share the file's name
-    for (const line of joinFindings(e.body).split('\n')) { const m = LINE.exec(line); if (m) out.push({entry: label ?? e.number ?? k + 1, n: ++n, status: m[1], text: m[2], line}); }
+    for (const f of bodyFindings(e.body)) out.push({entry: label ?? e.number ?? k + 1, n: ++n, ...f});
   });
   return out;
 }
 // The text with the k-th (from 0) of its finding lines replaced by `now`.
-export const withLine = (text, k, now) => { let i = 0; return text.replace(/\r\n/g, '\n').split('\n').map(x => LINE.test(x) && i++ === k ? now : x).join('\n'); };
+export const withLine = (text, k, now) => { let i = 0; return text.replace(/\r\n/g, '\n').split('\n').map(x => (LINE.test(x) || INDENTED_LINE.test(x)) && i++ === k ? now : x).join('\n'); };
 // The rounds since the owner last answered, from a plan ledger's text alone: {count, entries}. A round is a returned review of one kind
 // (plan-review or delivery-review) with findings, since the last pass of that kind or the owner's last real answer. An approval marked
 // `auto-` is not an owner's answer, and neither is an owner-answer that names no round. A ledger that cannot be parsed throws.
@@ -40,18 +71,22 @@ export function roundsSince(parseLedger, text, cycle = null) {
     const authority = get(e, 'authority'), kind = get(e, 'kind'), route = get(e, 'route'), n = e.number ?? k + 1;
     if (REVIEWS.includes(kind)) {
       if (kind === 'plan-review' && /^same context\b/.test(get(e, 'reviewer'))) return;
-      if (route === 'passed') { byCycle[kind] = []; if (lastCycle === kind) lastCycle = null; }
+      if (route === 'passed' || (kind === 'delivery-review' && route === 'findings' && allAcceptedInBody(e.body))) { byCycle[kind] = []; if (lastCycle === kind) lastCycle = null; }
       else if (route === 'findings') { byCycle[kind].push(n); entryCycle.set(n, kind); lastCycle = kind; }
     } else if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && !/^auto-/i.test(authority) && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) {
       if (kind === 'approval') {
         const h = /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body)?.[1] ?? null;
-        const same = isIntentYes(e) && h !== null && h === lastIntent;
+        const sameIntent = h !== null && h === lastIntent, same = isIntentYes(e) && sameIntent;
         if (h !== null) lastIntent = h;
-        if (!same) resetAll();
+        if (!same) { byCycle['plan-review'] = []; if (lastCycle === 'plan-review') lastCycle = null; }
+        if (!sameIntent) { byCycle['delivery-review'] = []; if (lastCycle === 'delivery-review') lastCycle = null; }
       } else if (kind !== 'owner-answer') resetAll();
       else {
         const cited = [...e.body.matchAll(/^- entry (\d+)/gm)].map(m => Number(m[1]));
-        for (const c of new Set(cited.map(id => entryCycle.get(id)).filter(Boolean))) { byCycle[c] = []; if (lastCycle === c) lastCycle = null; }
+        for (const c of new Set(cited.map(id => entryCycle.get(id)).filter(Boolean))) {
+          if (c === 'delivery-review') byCycle[c] = byCycle[c].slice(-1);
+          else { byCycle[c] = []; if (lastCycle === c) lastCycle = null; }
+        }
       }
     }
   });

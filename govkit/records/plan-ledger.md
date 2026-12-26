@@ -97,6 +97,7 @@ reviewer: written by the command: "same context" or "independent", and the model
 > When: shape
 > One line for each module of the Intent's target shape and each judged rule. Read the module whole, not only its diff. Name the place that comes closest to breaking the rule, also when it is met.
 > `[open]` stands before a "not met" and never before a "met". `[note]` stands there only where the owner already agreed to leave it.
+> One fault that breaks several rules or modules is one line in place of theirs: `` - [open] `<path>`, `<path>` · <rule>; <rule>: not met · `<path>:<line>` · <why this place comes closest> ``.
 
 ## Judgment
 > Give the verdict and any exceptions. If needed, add `### Improvements`:
@@ -104,8 +105,12 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Keep instructions for what the owner must observe.
 
 ## Findings
-> One line for each: `- [open] <problem, with file and line>` or
-> `- [note] <remark>`; or "none". Other text is refused.
+> One line for each, or "none". Other text is refused.
+> `- [open] <agreed | requirement | result | proof | design>: <problem, with file and line> · instead: <what to do>` stops delivery:
+> agreed, it is not what the owner agreed to; requirement, it breaks one; result, it gives a wrong result in a case that can happen in use;
+> proof, a proof does not show what it claims; design, a design rule is not met.
+> In a check whose job is to stop something, letting that thing through always stops delivery.
+> `- [note] <remark>`: stops nothing; the owner is told how many there are.
 ```
 
 ## Entry kind: owner-answer

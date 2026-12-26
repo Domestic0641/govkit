@@ -192,7 +192,7 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   stopWatcherOf(h);
   const moved = reviewMoved(repo, folder, h);
   if (moved) { refusedNow.set(ctx, {plan: h.plan, why: moved}); return failHand(ctx, {file, h, why: moved, s, extra: {taken: true}}); }
-  const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
+  const raw = normalResult(readText(join(folder, 'result.md'))), text = REVIEWS.includes(h.unit) && raw ? joinFindings(raw) : raw;
   const usage = h.ref ? usageOf(l, h.ref, {env: ctx.env}) : null, times = h.ref ? workerTimes(l, h.ref) : null;
   const seen = readReturn(ctx, {repo, h, times}), left = seen.left ? {left: seen.left} : {};
   // A resumed hand's session is older than the hand: its minutes count from the hand's own start.
@@ -200,8 +200,8 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   const {why: _w, ...base} = h, after = {...left, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ...(times ? {minutes: Math.max(0, Math.round((times.updated - began) / 6000) / 10)} : {}), came: came ?? 'later', ended: new Date().toISOString()};
   let why = resultProblem(h, text);
   if (!why && h.standalone) { const p = validateEntry(ctx.kitRoot, parseLedger(text).entries[0]); if (p.length) why = `the returned report is invalid: ${p.join('; ')}`; }
-  // A plan review that was read and refused is done with; one that never came may still arrive late.
-  if (why) return failHand(ctx, {file, h, why, s, extra: {...left, ...(raw && h.unit === 'plan-review' ? {taken: true} : {})}});
+  // A review that was read and refused is done with; one that never came may still arrive late.
+  if (why) return failHand(ctx, {file, h, why, s, extra: {...left, ...(raw && REVIEWS.includes(h.unit) ? {taken: true} : {})}});
   if (h.standalone) {
     const questionRaw = readText(join(folder, 'question.md'));
     if (!questionRaw) return failHand(ctx, {file, h, why: 'question.md is missing from the hand folder', s});
@@ -274,7 +274,7 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null} = {}) {
   if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
   if (h.filed === true) { const closed = closeWorker({launcher: ctx.launcher, file}); return {output: [`${id}: already filed`, ...(closed.line ? [closed.line] : [])].join('\n') + '\n', filed: true, closed: closed.closed}; }
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
-  const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
+  const raw = normalResult(readText(join(folder, 'result.md'))), text = REVIEWS.includes(h.unit) && raw ? joinFindings(raw) : raw;
   if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
   const {t, top, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}.`, NOTHING_WRITTEN);
