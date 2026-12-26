@@ -1,5 +1,5 @@
 // Zero-I/O structural-boundary helpers for Node projects. Copy into your project's tests.
-// Equivalents in other languages: Python (`import-linter`, Ruff TID251 banned-api; starter files in `python/`),
+// Equivalents in other languages: Python (`grimp`, Ruff TID251 banned-api; starter files in `python/`),
 // Java (ArchUnit), JS (`dependency-cruiser`; ESLint's `complexity` rule for the complexity limit), Go (the compiler rejects import cycles).
 // For judgements to show the reviewer (print `review: <what>` and exit 0): Knip (unused code), jscpd (duplicate code).
 //

@@ -1,7 +1,7 @@
 // V3: in a real repository, when a cleanup is asked for its target shape. V6: the route of a delivery review that answers for it.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -56,8 +56,8 @@ function returned(wt, lines) {
   const id = hand(c, {name: 'p1', unit: 'delivery-review'}).id, dir = join(wt, '.govkit', 'hand', id);
   const form = /## Result to fill[\s\S]*?\n(`{3,})[a-z]*\n([\s\S]*?)\n\1/.exec(readFileSync(join(dir, 'packet.md'), 'utf8'))[2];
   assert.equal(/^## Shape$/m.test(form), lines !== null, 'the form asks for the shape only where one was agreed');
-  const part = (text, head, body) => text.replace(new RegExp(`(^## ${head}\\n)[\\s\\S]*?(?=\\n## )`, 'm'), (_, h) => `${h}${body}\n`);
-  const kept = head => new RegExp(`^## ${head}\\n([\\s\\S]*?)(?=\\n## )`, 'm').exec(form)[1].split('\n').filter(x => !x.startsWith('>')).join('\n').trim();
+  const part = (text, head, body) => text.replace(new RegExp(`(^## ${head}\\n)[\\s\\S]*?(?=\\n## |(?![\\s\\S]))`, 'm'), (_, h) => `${h}${body}\n`);
+  const kept = head => (new RegExp(`^## ${head}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(form)?.[1] ?? '').split('\n').filter(x => !x.startsWith('>')).join('\n').trim();
   let text = fillText(form, {summary: 'reviewed'});
   for (const head of ['Proofs run', 'Mechanical check']) text = part(text, head, kept(head) || 'passed');
   text = text.replace(/## Findings\nFilled in\./, '## Findings\nnone');
@@ -122,4 +122,117 @@ test('V6: the review of a change with no shape is asked for no section', () => i
   const wt = toReview(repo);
   const {out} = returned(wt, null);
   assert.equal(out.state, 'returned', out.output);
+}));
+
+const PURE_PLAN = (modulePath = 'search.txt', checkFile = 'tools/purity.mjs') => PLAN()
+  .replace('## Capability deltas', `## Target shape\n- \`${modulePath}\` · pure · holds the search\n\n## Capability deltas`)
+  .replace('## Tasks', `## Purity rules\n- \`${modulePath}\` · \`${checkFile}\` · no fs import\n\n## Tasks`)
+  .replace('Write: `search.txt`', `Write: \`search.txt\`, \`${checkFile}\``);
+
+function setCheckScript(wt, scriptLines, checkFile = 'tools/purity.mjs') {
+  mkdirSync(join(wt, 'tools'), {recursive: true});
+  writeFileSync(join(wt, 'tools', 'output.txt'), scriptLines.join('\n') + '\n');
+  if (checkFile) writeFileSync(join(wt, checkFile), '// purity check\n');
+  git(wt, 'add', '-A');
+  git(wt, 'commit', '-q', '-m', 'update check');
+}
+
+function handPure(wt, {extraLines = [], pureLine = null, findings = null, mechOverride = null, mutateForm = null, limit = undefined} = {}) {
+  const {l} = fake(), c = handCtx(wt, {launcher: l});
+  start(c, {action: 'delivery-review', name: 'p1'});
+  const checked = initiateCheck(wt, targetOf('p1'), {stored: true, limit});
+  const id = hand(c, {name: 'p1', unit: 'delivery-review'}).id, dir = join(wt, '.govkit', 'hand', id);
+  const form = /## Result to fill[\s\S]*?\n(`{3,})[a-z]*\n([\s\S]*?)\n\1/.exec(readFileSync(join(dir, 'packet.md'), 'utf8'))[2];
+  const part = (text, head, body) => text.replace(new RegExp(`(^## ${head}\\n)[\\s\\S]*?(?=\\n## |(?![\\s\\S]))`, 'm'), (_, h) => `${h}${body}\n`);
+  const kept = head => (new RegExp(`^## ${head}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(form)?.[1] ?? '').split('\n').filter(x => !x.startsWith('>')).join('\n').trim();
+  let text = fillText(form, {summary: 'reviewed'});
+  text = part(text, 'Proofs run', kept('Proofs run') || 'passed');
+  text = part(text, 'Mechanical check', mechOverride ?? (kept('Mechanical check') || 'passed'));
+  const shapeBody = [
+    pureLine ?? (/^Pure list:.*$/m.exec(form)?.[0] ?? ''),
+    ...extraLines,
+    ...RULES.map(rule => `- \`search.txt\` · ${rule}: met · \`search.txt:1\` · the only line`),
+  ].filter(Boolean).join('\n');
+  text = part(text, 'Shape', mutateForm ? mutateForm(shapeBody, form) : shapeBody);
+  const keptFindings = kept('Findings');
+  text = part(text, 'Findings', findings ?? (keptFindings && keptFindings !== 'none' ? keptFindings : 'none'));
+  writeFileSync(join(dir, 'result.md'), text);
+  return {out: handWait(c, {id, timeout: 1}), c, form, checked};
+}
+
+test('V4: delivery review reconciles pure list, handles overflow, extras, source mismatch, missing check file, tampering, and acceptance display', () => inRepo(repo => {
+  seed(repo);
+  mkdirSync(join(repo, 'tools'), {recursive: true});
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["node", "tools/check.mjs"]\n  timeout: 60\n');
+  writeFileSync(join(repo, 'tools', 'check.mjs'), "import {readFileSync} from 'node:fs'; process.stdout.write(readFileSync('tools/output.txt', 'utf8'));\n");
+  writeFileSync(join(repo, 'tools', 'output.txt'), 'ok\n');
+  writeFileSync(join(repo, 'tools', 'purity.mjs'), '// purity check\n');
+  git(repo, 'add', '-A');
+  git(repo, 'commit', '-q', '-m', 'seed check');
+  const wt = openAndPlan(repo, {plan: PURE_PLAN()});
+  passPlanReview(wt);
+  execute(wt);
+
+  // 1) Overflow >30 moved-break lines preserves pure modules line and strict-superset extra requires disposition or [open] finding
+  setCheckScript(wt, [
+    ...Array.from({length: 32}, (_, i) => `review: moved-break ${i}`),
+    'review: pure modules (tools/purity.mjs): search, extra.mod',
+  ]);
+  const badExtra = handPure(wt, {extraLines: ['- Extra pure: `extra.mod` · <disposition>']});
+  assert.equal(badExtra.out.state, 'failed');
+  assert.match(badExtra.form, /^> Check the reported pure list/m);
+  assert.match(badExtra.form, /^Pure list: tools\/purity\.mjs: search, extra\.mod$/m);
+  assert.match(badExtra.form, /^- Extra pure: `extra\.mod` · <disposition>$/m);
+  assert.match(badExtra.checked.dc.text, /For review: pure modules \(tools\/purity\.mjs\): search, extra\.mod/);
+  assert.match(badExtra.checked.dc.text, /For review: 3 more \(full output: .*output\.log\)/);
+  assert.match(badExtra.out.output, /Extra pure `extra\.mod`/);
+
+  // 2) Substituted first return rewriting Mechanical check and Pure list is refused against stored deliver-check output
+  const sub = handPure(wt, {
+    pureLine: 'Pure list: tools/purity.mjs: search',
+    mechOverride: 'For review: pure modules (tools/purity.mjs): search',
+  });
+  assert.equal(sub.out.state, 'failed');
+  assert.match(sub.out.output, /Pure list: must match the stored delivery check/);
+
+  // 3) Valid pass with filled Extra pure disposition succeeds, later draft edit of Pure list or Extra pure is refused as review-tampered
+  const good = handPure(wt, {extraLines: ['- Extra pure: `extra.mod` · pure helper']});
+  assert.equal(good.out.state, 'returned', good.out.output);
+  const draft = draftOf(wt), taken = readFileSync(draft, 'utf8');
+  writeFileSync(draft, taken.replace('Pure list: tools/purity.mjs: search, extra.mod', 'Pure list: tools/purity.mjs: search'));
+  refused('review-tampered', () => advance(good.c, 'p1', {check: true}));
+  writeFileSync(draft, taken.replace('- Extra pure: `extra.mod` · pure helper', '- Extra pure: `extra.mod` · rewritten'));
+  refused('review-tampered', () => advance(good.c, 'p1', {check: true}));
+  writeFileSync(draft, taken);
+  assert.match(advance(good.c, 'p1').output, /Recorded delivery-review \(passed\)/);
+  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /- Pure list: tools\/purity\.mjs: search, extra\.mod/);
+
+  // 4) Source with trailing section label (e.g. Python [tool.structure].pure) matches its check file cleanly, also when the check ran with another time limit
+  setCheckScript(wt, ['review: pure modules (tools/purity.mjs [tool.structure].pure): search']);
+  const labeled = handPure(wt, {limit: 60});
+  assert.match(labeled.form, /^Pure list: tools\/purity\.mjs \[tool\.structure\]\.pure: search$/m);
+  assert.doesNotMatch(labeled.form, /source mismatches/);
+  assert.equal(labeled.out.state, 'returned', labeled.out.output);
+
+  // 5) Uncovered member in the same check file pre-fills [open] finding and routes cleanly as findings
+  setCheckScript(wt, ['review: pure modules (tools/purity.mjs): other.mod']);
+  const uncovered = handPure(wt, {extraLines: ['- Extra pure: `other.mod` · helper']});
+  assert.match(uncovered.form, /^- \[open\] agreed: pure module uncovered by check report \(search\.txt\)/m);
+  assert.equal(uncovered.out.state, 'returned', uncovered.out.output);
+  assert.match(advance(uncovered.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
+
+  // 6) Source mismatch pre-fills [open] finding and routes cleanly as findings
+  setCheckScript(wt, ['review: pure modules (other.mjs): search']);
+  const mis = handPure(wt);
+  assert.match(mis.form, /^- \[open\] agreed: reported pure-list source mismatches/m);
+  assert.equal(mis.out.state, 'returned', mis.out.output);
+  assert.match(advance(mis.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
+
+  // 7) Missing check file pre-fills [open] finding and routes cleanly as findings
+  rmSync(join(wt, 'tools', 'purity.mjs'));
+  setCheckScript(wt, ['ok'], null);
+  const gone = handPure(wt);
+  assert.match(gone.form, /^- \[open\] agreed: purity check file missing \(tools\/purity\.mjs\)/m);
+  assert.equal(gone.out.state, 'returned', gone.out.output);
+  assert.match(advance(gone.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 }));

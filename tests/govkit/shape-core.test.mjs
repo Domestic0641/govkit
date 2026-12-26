@@ -1,7 +1,7 @@
 // V1, V2: what a target shape and its purity rules are refused for. V5, V7: what a review's answers are refused for, and what the owner is shown.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseShape, shapeProblems, ruleProblems, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseShape, shapeProblems, ruleProblems, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {shownProblems} from '../../govkit/bin/lib/follow-up-core.mjs';
 
@@ -157,4 +157,70 @@ test('V7: the owner is shown each module, each "not met" with their words, or th
   assert.doesNotMatch(shown, /^- \[/m);
   for (const ledger of [[], [entry(1, [])]]) assert.match(shapeShown(SHAPE, ledger), /nobody judged/);
   assert.equal(shapeShown(parseShape('- none: nothing moves'), [last]), '');
+});
+
+test('V3: pureFilesOf, reportedPureOf, pureListOf and shapeLines keep pure-list lines separate from answers', () => {
+  const p = plan({shape: '- `src/app/core/orders.py` · pure · computes\n- `src/app/io.py` · I/O · reads', rules: '- `src/app/core/orders.py` · `pyproject.toml` · no fs import'});
+  assert.deepEqual(pureFilesOf(p), ['pyproject.toml']);
+  assert.deepEqual(reportedPureOf('ok\n    For review: pure modules (pyproject.toml): app.core, app.extra\n'), [{source: 'pyproject.toml', items: ['app.core', 'app.extra']}]);
+  assert.deepEqual(reportedPureOf('For review: pure modules (pyproject.toml): none'), [{source: 'pyproject.toml', items: []}]);
+  const body = `## Shape\nPure list: pyproject.toml: app.core, app.extra\n- Extra pure: \`app.extra\` · helper\n${answer('src/app/core/orders.py', RULES[0])}`;
+  assert.equal(pureListOf(body), 'Pure list: pyproject.toml: app.core, app.extra');
+  assert.equal(shapeLines(body).length, 1);
+});
+
+test('V3: reconcilePure matches package selectors, flags strict-superset extras, source mismatches, missing members, and missing files', () => {
+  const pyShape = parseShape('- `src/app/core/orders.py` · pure · computes');
+  const ok = reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'pyproject.toml', items: ['app.core', 'app.extra']}]});
+  assert.deepEqual(ok.uncovered, []);
+  assert.deepEqual(ok.extra, ['app.extra']);
+  assert.equal(ok.needsFinding, false);
+
+  const prefixed = reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'pyproject.toml [tool.structure].pure', items: ['app.core']}]});
+  assert.deepEqual(prefixed.sourceMismatch, []);
+  assert.equal(prefixed.needsFinding, false);
+  assert.equal(prefixed.line, 'Pure list: pyproject.toml [tool.structure].pure: app.core');
+
+  const bareName = reconcilePure({shape: parseShape('- `src/orders.py` · pure · computes'), pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'pyproject.toml', items: ['orders.py']}]});
+  assert.deepEqual(bareName.uncovered, []);
+  assert.deepEqual(bareName.extra, []);
+
+  const mismatch = reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'other.toml [tool.structure].pure', items: ['app.core']}]});
+  assert.deepEqual(mismatch.sourceMismatch, ['other.toml [tool.structure].pure']);
+  assert.equal(mismatch.needsFinding, true);
+
+  const memberShape = parseShape('- `src/app/core/orders.py:price` · pure · prices');
+  const missingMember = reconcilePure({shape: memberShape, pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'pyproject.toml', items: ['app.core.orders.total']}]});
+  assert.deepEqual(missingMember.uncovered, ['src/app/core/orders.py:price']);
+  assert.deepEqual(missingMember.extra, ['app.core.orders.total']);
+  assert.equal(missingMember.needsFinding, true);
+
+  const missingFile = reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], missingFiles: ['pyproject.toml'], reported: []});
+  assert.equal(missingFile.line, 'Pure list: missing (pyproject.toml)');
+  assert.equal(missingFile.needsFinding, true);
+});
+
+test('V3: answerForm and answerProblems enforce Pure list, Extra pure dispositions, and [open] findings on gaps; shapeShown displays Pure list', () => {
+  const pureShape = parseShape('- `src/app/core/orders.py` · pure · computes');
+  const pyLines = {'src/app/core/orders.py': 10};
+  const pure = {pureFiles: ['pyproject.toml'], missingFiles: [], reported: [{source: 'pyproject.toml', items: ['app.core', 'app.extra']}]};
+  const form = answerForm(pureShape, [], [], pure).join('\n');
+  assert.match(form, /^> Check the reported pure list/m);
+  assert.match(form, /^Pure list: pyproject\.toml: app\.core, app\.extra$/m);
+  assert.match(form, /^- Extra pure: `app\.extra` · <disposition>$/m);
+
+  const ans = RULES.map(rule => answer('src/app/core/orders.py', rule)).join('\n');
+  const run = (extra, findings = 'none') => answerProblems({shape: pureShape, body: `## Shape\n${extra}\n${ans}\n\n## Findings\n${findings}`, lines: pyLines, pure});
+  assert.deepEqual(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · pure helper'), []);
+  assert.deepEqual(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · <disposition>', '- [open] agreed: app.extra is not in Target shape · instead: drop or agree it'), []);
+  assert.match(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · <disposition>').join('\n'), /Extra pure `app\.extra`/);
+  assert.match(run('Pure list: pyproject.toml: app.core').join('\n'), /Pure list: must match the stored delivery check/);
+
+  const gap = {pureFiles: ['pyproject.toml'], missingFiles: ['pyproject.toml'], reported: []};
+  const runGap = findings => answerProblems({shape: pureShape, body: `## Shape\nPure list: missing (pyproject.toml)\n${ans}\n\n## Findings\n${findings}`, lines: pyLines, pure: gap});
+  assert.match(runGap('none').join('\n'), /missing check file.*add an \[open\] finding/);
+  assert.deepEqual(runGap('- [open] agreed: pyproject.toml missing · instead: restore it'), []);
+
+  const entry = {number: 7, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\nPure list: pyproject.toml: app.core\n${ans}`};
+  assert.match(shapeShown(pureShape, [entry]), /- Pure list: pyproject\.toml: app\.core$/m);
 });

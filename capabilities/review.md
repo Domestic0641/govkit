@@ -88,21 +88,21 @@ Every addition is shown to be needed, not duplicative, and in proportion to the 
 (plan `testing-and-structure-controls`)
 
 ### Requirement: Exact structure rules stop, judgements are shown (R6)
-Each project's exact structure rules run in its own delivery check, in any language, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
+Each project's exact structure rules run in its own delivery check, in any language, over every file the project ships, using one list of pure modules shared with the delivery review, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
 
 #### Scenario: A new break of an exact rule stops delivery
-- WHEN a change adds a forbidden dependency, import cycle, banned pattern or over-complex function that the project's rules cover
-- THEN the delivery check fails and says how to fix it
+- WHEN a change adds a forbidden dependency, import cycle (including across top-level roots, through a package's `__init__.py`, or through an existing cycle's import), banned pattern or over-complex function that the project's rules cover, or marks a module as newly pure while it still reaches forbidden I/O
+- THEN the delivery check fails and says how to fix it; and for restructured code with pure modules, the check enforces and reports that single list and the delivery review receives that reported list, answers for each module on it, and flags missing or mismatched coverage
 
 #### Scenario: Judgements inform the review
-- WHEN a project's tools report duplicate code, unused code or an oversized file in a change
+- WHEN a project's tools report duplicate code, unused code, an oversized file or a moved old break in files the change touches
 - THEN the reviewer sees it and decides, and delivery stops only if the project chose to make that limit stop
 
 #### Scenario: Existing breaks only go down
 - WHEN a project switches on a rule its code already breaks
-- THEN the existing cases are listed once, unrelated work is not blocked, and any added exception, silenced warning or loosened rule stops delivery until its reason is recorded, and is shown at review and acceptance
+- THEN existing breaks on the default branch do not block unrelated work, a break not on the default branch stops delivery even if another break of the same rule in the same file was fixed or candidate settings try to change the comparison ref, an unchanged old break in a named function with an identical body may move to another file and is shown to the reviewer, and any added exception, silenced warning or loosened rule stops delivery until its reason is recorded, and is shown at review and acceptance
 
-(plan `testing-and-structure-controls`)
+(plan `refactor-trust`)
 
 ### Requirement: Tests are not bent to pass (R7)
 A passing check means the behaviour is right, not that the test was changed to agree with the code.

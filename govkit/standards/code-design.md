@@ -8,7 +8,7 @@ Use for work that changes code or tests.
 4. **New code earns its place.** Before adding a module, command, setting or dependency, look for code to extend, simplify or remove instead. Growth in proportion to new function is welcome; there is no quota.
 5. **Share what must change together.** Merge copies that have to stay the same. Leave apart code that only looks alike: a shared function that gains a flag for each caller is worse than two copies.
 6. **Exact rules are checks.** The project's own check enforces what a tool can decide without false alarms: forbidden dependencies between parts, import cycles, banned patterns, over-complex functions. Choose a few that follow how the code runs. Each message says how to fix the break.
-7. **Old breaks only shrink.** When a rule is switched on, list its existing breaks once in a committed file.
+7. **Old breaks only shrink.** Compare against the default branch so existing breaks do not block unrelated work, new breaks stop delivery, and fixed breaks cannot come back; if a project keeps a list of exceptions, it only shrinks.
 8. **Removal is whole.** Removing a requirement or feature removes its code, tests, settings and documents in the same change.
 
 Tests that are hard to write or need heavy mocking show a boundary in the wrong place: fix it, and add no test-only hook to shipped code. Rules 1, 2, 3 and 5 are judged by a reader and never by a tool; in a refactor the delivery review answers each of them for each module. A break of this standard is a finding of the review that reads it.

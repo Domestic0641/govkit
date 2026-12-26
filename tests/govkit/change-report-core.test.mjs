@@ -75,6 +75,14 @@ test('review lines are the first 30 the check printed, with a count of the rest'
   assert.equal(lines.at(-1), 'For review: 2 more');
 });
 
+test('V3: review lines pin pure-module lines ahead of the 30-line cap when >30 moved-break notices overflow', () => {
+  const moved = Array.from({length: 35}, (_, i) => `review: moved-break ${i}`).join('\n');
+  const lines = reviewLines([`${moved}\nreview: pure modules (pyproject.toml): app.core, app.utils`], {logPath: '/tmp/run/output.log'});
+  assert.equal(lines[0], 'For review: pure modules (pyproject.toml): app.core, app.utils');
+  assert.equal(lines.length, 31);
+  assert.equal(lines.at(-1), 'For review: 6 more (full output: /tmp/run/output.log)');
+});
+
 test('acceptance repeats the report lines and the size budget line, not the lines for review', () => {
   const mech = [...changeFacts().lines, "- Code size: govkit/bin/ has 9 lines, 1 over its budget of 8; this change's own growth +1 · why", '- Changed outside all task write scopes: none', '- Project check: `t` passed · 1 s', '    For review: duplicate'].join('\n');
   assert.deepEqual(recordedLines([], mech).split('\n').map(l => l.slice(0, l.indexOf(':'))), ['- Size', '- New dependencies', '- Tests removed or loosened', '- Rules loosened or changed', '- Code size']);

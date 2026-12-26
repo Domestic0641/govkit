@@ -113,8 +113,10 @@ export function changeFacts({diff = '', before = {}, after = {}, tests: texts = 
   if (permanent.length) lines.push(`- Permanent skips added: ${said(permanent.map(k => `${k.path}:${k.line}: ${k.permanent}`))}`);
   return {lines, changed: files.map(f => f.path), newDeps, loosened: [...new Set(loosened)], ruleFiles: [...new Set(ruleFiles)], skips, losses, moved: moves.moved};
 }
-// The `review: ` lines the project's check printed: up to 30, then how many more.
-export function reviewLines(outputs) {
+// The `review: ` lines the project's check printed: pure-module lines pinned first, then up to 30 total, then how many more.
+export function reviewLines(outputs, {logPath = null} = {}) {
   const all = outputs.flatMap(o => String(o ?? '').split('\n')).filter(l => l.startsWith('review: ')).map(l => `For review: ${l.slice(8).trim()}`);
-  return all.length > 30 ? [...all.slice(0, 30), `For review: ${all.length - 30} more`] : all;
+  const pure = all.filter(l => l.startsWith('For review: pure modules')), rest = all.filter(l => !l.startsWith('For review: pure modules'));
+  const kept = [...pure, ...rest.slice(0, Math.max(0, 30 - pure.length))];
+  return all.length > kept.length ? [...kept, `For review: ${all.length - kept.length} more${logPath ? ` (full output: ${logPath})` : ''}`] : kept;
 }

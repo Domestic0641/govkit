@@ -50,12 +50,18 @@ export function shapeProblems(intent, {open = null} = {}) {
   if (!none && !modules.length && !bad.length) out.push('Kind is simplify, so the Intent needs `## Target shape`: each module the work ends with, or "none" and why. Agree it with the owner');
   return out.length ? [...out, `put this under "## Target shape" in # Intent:\n${SHAPE_LINE}\nor: - none: <why no code is restructured>`] : [];
 }
+const purityRules = plan => bulletsOf(Object.entries(plan?.meaning ?? {}).find(([k]) => k.toLowerCase() === 'purity rules')?.[1]).map(line => line.replace(/^- /, '').split('·').map(x => x.trim()));
+export function pureFilesOf(plan) {
+  const pure = parseShape(plan?.intent?.targetShape).modules.filter(m => m.kind === 'pure');
+  if (!pure.length) return [];
+  const rules = purityRules(plan);
+  return [...new Set(pure.map(({path}) => cleanPath(rules.find(r => cleanPath(r[0]) === path)?.[1])).filter(filled))];
+}
 // Every module agreed as pure has a rule in the project's own check: in a file task 1 writes, or one that already holds it.
 export function ruleProblems(plan) {
   const pure = parseShape(plan.intent?.targetShape).modules.filter(m => m.kind === 'pure');
   if (!pure.length) return [];
-  const section = Object.entries(plan.meaning ?? {}).find(([k]) => k.toLowerCase() === 'purity rules')?.[1];
-  const rules = bulletsOf(section).map(line => line.replace(/^- /, '').split('·').map(x => x.trim()));
+  const rules = purityRules(plan);
   const first = plan.tasks?.[0], written = first && (first.write ?? first.steps.map(s => s.file).filter(Boolean)).map(p => p.path ?? p);
   const out = pure.flatMap(({path}) => {
     const rule = rules.find(r => cleanPath(r[0]) === path), who = `Purity rules: \`${path}\``;
@@ -69,8 +75,38 @@ export function ruleProblems(plan) {
 }
 export const RULES = ['one owner', 'pure decisions, thin I/O', 'deep modules', 'share what must change together'];
 const keyOf = (path, rule) => `${path} · ${rule}`;
-// The lines of a review's `## Shape` section, continuations joined.
-export const shapeLines = body => bulletsOf(/^## Shape\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(String(body ?? ''))?.[1]);
+const shapeSection = body => /^## Shape\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(String(body ?? ''))?.[1] ?? '';
+const isPureLine = l => /^(?:- )?(?:Pure list|Extra pure):/.test(l);
+// The lines of a review's `## Shape` section, continuations joined, without Pure list / Extra pure lines.
+export const shapeLines = body => bulletsOf(shapeSection(body)).filter(l => !isPureLine(l));
+export const pureListOf = body => bulletsOf(shapeSection(body)).find(l => /^(?:- )?Pure list:/.test(l))?.replace(/^(?:- )?/, '') ?? '';
+export const extraPureOf = body => bulletsOf(shapeSection(body)).filter(l => /^(?:- )?Extra pure:/.test(l));
+const openFindingsOf = body => bulletsOf(/^## Findings\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(String(body ?? ''))?.[1] ?? '').filter(l => /^- \[open\]\s+\S/.test(l));
+// Parses `For review: pure modules (<source>): <items>` from stored deliver-check output or `## Mechanical check`.
+export function reportedPureOf(text) {
+  return [...String(text ?? '').matchAll(/^[ \t]*For review: pure modules \(([^)]*)\):[ \t]*(.*)$/gm)].map(m => ({
+    source: cleanPath(m[1]),
+    items: m[2].split(',').map(x => x.trim().replace(/^`|`$/g, '')).filter(x => x && x.toLowerCase() !== 'none'),
+  }));
+}
+function normSegs(s) {
+  const c = cleanPath(s).replace(/::/g, '/').replace(/:/g, '/').replace(/\.(?:py|[cm]?[jt]sx?|go|rs|java|kt|rb)(?=\/|$)/ig, '');
+  const segs = (c.includes('/') ? c.split('/') : c.split('.')).filter(Boolean);
+  return segs[0] === 'src' ? segs.slice(1) : segs;
+}
+const sourceMatches = (s, pureFiles) => pureFiles.some(f => s === f || s.startsWith(`${f} `));
+const selectorCovers = (sel, mod) => { const a = normSegs(sel), b = normSegs(mod); return a.length > 0 && a.length <= b.length && a.every((x, i) => x === b[i]); };
+// Reconciles agreed pure modules & check files with the check's reported pure-module lines.
+export function reconcilePure({shape, pureFiles = [], missingFiles = [], reported = []} = {}) {
+  const pureModules = (shape?.modules ?? []).filter(m => m.kind === 'pure').map(m => m.path);
+  const items = [...new Set(reported.flatMap(r => r.items ?? []))];
+  const sourceMismatch = [...new Set(reported.map(r => r.source).filter(s => s && !sourceMatches(s, pureFiles)))];
+  const uncovered = pureModules.filter(p => !items.some(sel => selectorCovers(sel, p)));
+  const extra = items.filter(sel => !pureModules.some(p => selectorCovers(sel, p)));
+  const line = reported.length ? `Pure list: ${reported.map(r => `${r.source}: ${r.items.length ? r.items.join(', ') : 'none'}`).join('; ')}`
+    : missingFiles.length ? `Pure list: missing (${missingFiles.join(', ')})` : 'Pure list: none reported';
+  return {pureModules, missing: missingFiles, sourceMismatch, uncovered, extra, line, needsFinding: missingFiles.length > 0 || sourceMismatch.length > 0 || uncovered.length > 0};
+}
 // {status, path, rule, verdict, place: {path, from, to} | 'missing' | null, why, owner}, or null for a line of another form.
 export function parseAnswer(line) {
   const m = /^- (?:\[(\w+)\] )?`([^`]+)`\s*·(.*)$/.exec(String(line).trim());
@@ -89,12 +125,18 @@ export function leftAnswers(ledger) {
   return [...left.values()];
 }
 // The lines a reviewer fills; `absent` names the agreed modules that are not in the code.
-export function answerForm(shape, left = [], absent = []) {
-  return shape.modules.flatMap(({path}) => RULES.map(rule => {
+export function answerForm(shape, left = [], absent = [], pure = null) {
+  const head = [];
+  if (pure?.pureFiles?.length) {
+    const rec = reconcilePure({shape, ...pure});
+    head.push('> Check the reported pure list against ## Target shape and ## Purity rules; fill each Extra pure disposition or add an [open] finding.', rec.line);
+    for (const sel of rec.extra) head.push(`- Extra pure: \`${sel}\` · <disposition>`);
+  }
+  return [...head, ...shape.modules.flatMap(({path}) => RULES.map(rule => {
     const was = left.find(x => x.path === path && x.rule === rule), gone = absent.includes(path);
     const mark = was ? '[note] ' : gone ? '[open] ' : '', verdict = was || gone ? 'not met' : '<met | not met>', place = gone ? '`missing`' : '`<path>:<line>`', why = `<why this place comes closest>${was ? ` (left by the owner in entry ${was.entry})` : ''}`;
     return `- ${mark}\`${path}\` · ${rule}: ${verdict} · ${place} · ${why}`;
-  }));
+  }))];
 }
 // Why a place does not point into the reviewed code, or ''.
 function placeProblem(place, lines, name) {
@@ -121,7 +163,7 @@ function oneProblem(a, module, {lines, left, name}) {
   return a.status === 'open' ? '' : '"not met" needs "[open]" before it';
 }
 // The refusals of a review's `## Shape`. `lines`: the length of each named file at the reviewed commit, or nothing when it is not there.
-export function answerProblems({shape, body, lines, left = [], name = ''}) {
+export function answerProblems({shape, body, lines, left = [], name = '', pure = null}) {
   const out = [], seen = new Set(), refused = (a, why) => out.push(`Shape: \`${a.path}\` · ${a.rule}: ${why}`);
   for (const line of shapeLines(body)) {
     const a = parseAnswer(line), module = shape.modules.find(m => m.path === a?.path);
@@ -135,6 +177,16 @@ export function answerProblems({shape, body, lines, left = [], name = ''}) {
     }
   }
   for (const {path} of shape.modules) for (const rule of RULES) if (!seen.has(keyOf(path, rule))) refused({path, rule}, 'no answer');
+  if (pure?.pureFiles?.length) {
+    const rec = reconcilePure({shape, ...pure}), opens = openFindingsOf(body);
+    if (pureListOf(body) !== rec.line) out.push(`Shape: Pure list: must match the stored delivery check ("${rec.line}")`);
+    const extras = new Map(extraPureOf(body).map(l => { const m = /^(?:- )?Extra pure:\s*`?([^`·]+?)`?\s*·\s*(.*)$/.exec(l); return m ? [m[1].trim(), m[2].trim()] : ['', '']; }));
+    for (const sel of rec.extra) if (!filled(extras.get(sel) ?? '') && !opens.some(f => f.includes(sel))) out.push(`Shape: Extra pure \`${sel}\`: fill its disposition or add an [open] finding`);
+    if (rec.needsFinding && !opens.length) {
+      const why = [rec.missing.length && `missing check file (${rec.missing.join(', ')})`, rec.sourceMismatch.length && `source mismatch (${rec.sourceMismatch.join(', ')})`, rec.uncovered.length && `uncovered pure module (${rec.uncovered.join(', ')})`].filter(Boolean).join('; ');
+      out.push(`Shape: ${why}: add an [open] finding under ## Findings`);
+    }
+  }
   return out;
 }
 const placeText = p => p === 'missing' || !p ? 'missing' : `\`${p.path}:${p.from}${p.to > p.from ? `-${p.to}` : ''}\``;
@@ -154,5 +206,7 @@ export function shapeShown(shape, ledger) {
       out.push(`  - not met: ${a.rule} · ${placeText(a.place)} · ${a.why} · ${state}`);
     }
   }
+  const pure = pureListOf(review?.body);
+  if (pure) out.push(`- ${pure}`);
   return out.join('\n');
 }

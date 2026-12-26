@@ -114,7 +114,7 @@ Because <the reason>.
 
 ## Purity rules
 > When: shape
-> One line for each module the Intent calls pure: the file of the project's own check that holds the rule, and the rule. It comes in task 1 with today's breaks listed; write `already holds:` before a rule that is there.
+> One line for each module the Intent calls pure: the file of the project's own check that holds the rule, and the rule. It comes in task 1 without blocking on old breaks; write `already holds:` before a rule that is there.
 - `<module>` · `<file of the check>` · <the rule that stops I/O imports>
 
 ## Simpler alternatives considered

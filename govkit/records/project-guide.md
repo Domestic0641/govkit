@@ -24,7 +24,7 @@
 
 - Everyday budget: `check.timeout` in `govkit.yaml`.
 - Feature sets and the folders they cover: `check.feature.sets` in `govkit.yaml`.
-- Structure rules, limits and old breaks: `pyproject.toml` and `tools/structure-baseline.json`.
+- Structure rules, limits and pure modules: `pyproject.toml` (`[tool.structure]`).
 - Cleanup: `cleanup` in `govkit.yaml`.
 
 ## Example: an orders table in Dagster

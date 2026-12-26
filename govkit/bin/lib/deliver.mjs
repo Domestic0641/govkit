@@ -364,7 +364,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       times = {total: r.seconds, files: got?.files ?? {}, ...(got?.slowest ? {slowest: got.slowest} : {})}; projectRan = true;
       proj = `\`${c.command.join(' ')}\` ${passes(r) ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${passes(r) ? '' : failure(r)}`;
       const under = passes(r) ? [...(picked ? [`Feature sets: ${picked.why}`] : []), ...sets.map(x => `Feature set \`${x.command}\` ${x.r.ok ? 'passed' : `failed (${how(x.r, c.feature.ceiling)})`} · ${x.r.seconds} s${x.r.ok ? '' : failure(x.r)}`), ...budgetLines({total: times.total, budget: c.timeout, times})] : [];
-      under.push(...reviewLines([r.text, ...sets.map(x => x.r.text)]));
+      under.push(...reviewLines([r.text, ...sets.map(x => x.r.text)], {logPath: diagnostics?.path}));
       proj += under.map(l => `\n    ${l}`).join('');
       state = ok ? 'passed' : ran1.timedOut ? 'timed out' : 'failed';
       if (!ok) flags.push(`project check ${ran1.timedOut ? 'timed out' : 'failed'}`);
