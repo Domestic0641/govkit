@@ -101,9 +101,8 @@ Every governed change progresses through four milestones via `govkit advance <na
    (`rating_minimums`); only the owner's words go below it. It is the only
    list of files a project keeps; the protected paths are the kit's fixed
    boundary, and `govkit framework gates` shows both. A plan gets
-   one full review and one check of the fixes at most (a full one at high
-   risk with high openness or reach) before the owner decides; a changed
-   Intent starts it again.
+   one full review and one check of the fixes at most before the owner
+   decides; a changed Intent starts it again.
 3. **Delivered (`execute.md`, `worker.md`, `delivery-review.md`):** Build
    cohesive slices in-context in the change worktree (green checkpoint
    per slice) or delegate `standard`/`mechanical` slices via `govkit` /

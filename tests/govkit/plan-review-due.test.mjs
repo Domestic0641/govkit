@@ -54,8 +54,8 @@ test('V1: when a plan review is due, for each ledger', () => {
   assert.equal(due(ledger(pr(1, 'findings')), rHigh, rHigh), 'check', 'blocked, only Risk high');
   assert.equal(due(ledger(pr(1, 'findings')), oHigh, oHigh), 'check', 'blocked, only Openness high');
   assert.equal(due(ledger(pr(1, 'findings')), rcHigh, rcHigh), 'check', 'blocked, only Reach high');
-  assert.equal(due(ledger(pr(1, 'findings')), roHigh, roHigh), 'second', 'blocked, Risk + Openness high');
-  assert.equal(due(ledger(pr(1, 'findings')), rrcHigh, rrcHigh), 'second', 'blocked, Risk + Reach high');
+  assert.equal(due(ledger(pr(1, 'findings')), roHigh, roHigh), 'check', 'blocked, Risk + Openness high');
+  assert.equal(due(ledger(pr(1, 'findings')), rrcHigh, rrcHigh), 'check', 'blocked, Risk + Reach high');
 
   assert.equal(due(ledger(pr(1, 'findings')), revIntent, base), 'check', 'blocked, then fixed in Intent');
   assert.equal(due(ledger(ap(1, base, {approved: 'intent'}), pr(2, 'findings'), ap(3, revIntent, {approved: 'intent'})), revIntent, base), 'intent', 'blocked, then yes to changed Intent');
@@ -78,7 +78,7 @@ test('V1: when a plan review is due, for each ledger', () => {
   assert.equal(due(ledger(pr(1, 'findings'), ans(2, [], {route: 'single-hand exception', body: '- none: single-hand execution exception\n'})), base, base), 'check', 'worker exception clears nothing');
   assert.equal(due(ledger(pr(1, 'findings', {reviewer: 'same context · planner'})), base, base), 'first', 'in-session review with findings counts for nothing');
   assert.equal(due(ledger(pr(1, 'findings', {reviewer: 'same context · planner'}), pr(2, 'findings')), base, base), 'check', 'in-session findings before independent do not trigger owner stop');
-  assert.equal(due(ledger(pr(1, 'findings')), base, null), 'second', 'blocked review whose commit is gone');
+  assert.equal(due(ledger(pr(1, 'findings')), base, null), 'intent', 'blocked review whose commit is gone');
   assert.equal(due(ledger(pr(1, 'passed')), base, null), 'intent', 'passed review whose commit is gone');
 });
 

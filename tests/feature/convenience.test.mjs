@@ -99,7 +99,7 @@ test('measure: one line per session from pi logs, cache writes priced, a share b
   const r = measure({repo, cwd: repo, env: {HOME: home}, kitRoot}, {name: 'pl'}).output;
   // sonnet: 2 in + 2.5 cache-write + 0.1 cache-read + 10 out = 14.60 per million of each
   assert.ok(r.includes('planning') && r.includes('1 turns') && r.includes('$14.60') && r.includes('total: $14.60 in 1 session'), r);
-  assert.ok(r.includes('planning 100% ($14.60)') && r.includes('· messages 1 ·') && r.includes('plan-review 1 · delivery-review 0') && r.includes('Time: 10m elapsed'), r);
+  assert.ok(r.includes('planning 100% ($14.60)') && r.includes('· messages 1 ·') && r.includes('plan-review 1 (total) · delivery-review 0') && r.includes('Time: 10m elapsed'), r);
   assert.ok(r.includes('not found: planning session ') && r.includes('bbbbbbbb-1111-2222-3333-444444444444'), 'the session with no log is named, not left out of the total silently');
   // The completion's cost line is the same reading.
   const t = {kind: 'plan', name: 'pl', label: 'plan pl'};
@@ -270,8 +270,11 @@ test('the cleanup offer: absent without the setting, at either figure, restarted
 
 // An accepted change as the default branch records it: a completion commit changing `files` (path: line count), a ledger holding the recorded lines and, unless `plan` is null, its plan.
 const PLAN = '# Intent\nStatus: wanted\n\n## Ratings & models\nRisk: middle: a.\nOpenness: low: b.\nReach: high: c.\n\n# Plan\n\n## Tasks\n\n### 1. One\n\n### 2. Two\n';
-function acceptChange(repo, name, {elapsed = '10m', archived = false, gap = '', files = {}, plan = PLAN} = {}) {
-  const ledger = `# Plan ledger: ${name}\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\nplan: ${name}\nsummary: x\n\n## Integrated\n\n- Cost: about $2.50 at list prices in 1 session${gap}\n- Time: ${elapsed} elapsed, 5m active\n- Owner: stops 1 · messages 0\n- Review rounds: plan-review 1 · delivery-review 1\n`;
+const prEntry = (n, {level, body = 'body'} = {}) => `entry: ${n}\nkind: plan-review\nrecord: plan-ledger\nplan: pl\n${level ? `level: ${level}\n` : ''}summary: x\n\n${body}\n`;
+const CORR_BODY = '## What was corrected\n- fixed\n\n## Checked against\n- plan\n\n## Findings\nnone';
+function acceptChange(repo, name, {elapsed = '10m', archived = false, gap = '', files = {}, plan = PLAN, reviews = 'plan-review 1 · delivery-review 1', extraEntries = []} = {}) {
+  const done = `entry: ${extraEntries.length + 1}\nkind: completion\nrecord: plan-ledger\nplan: ${name}\nsummary: x\n\n## Integrated\n\n- Cost: about $2.50 at list prices in 1 session${gap}\n- Time: ${elapsed} elapsed, 5m active\n- Owner: stops 1 · messages 0\n- Review rounds: ${reviews}\n`;
+  const ledger = `# Plan ledger: ${name}\n\n---\n\n${[...extraEntries, done].join('\n---\n\n')}`;
   const records = [{path: `plans/${name}/ledger.md`, content: ledger}, ...plan === null ? [] : [{path: `plans/${name}/change.md`, content: plan}]];
   const put = ({path, content}) => { mkdirSync(dirname(join(repo, path)), {recursive: true}); writeFileSync(join(repo, path), content); git(repo, 'add', path); };
   if (archived) commitRecords({repo, files: records, message: `archive: plan ${name}`});
@@ -281,17 +284,46 @@ function acceptChange(repo, name, {elapsed = '10m', archived = false, gap = '', 
 }
 const recent = (repo, count) => measure({...ctx(repo), env: {HOME: repo}}, {recent: count}).output.split('\n');
 
+test('measure splits plan-review entries by level and historical 3-heading correction form, falling back to (total) when level is missing', () => inRepo(repo => {
+  const home = scratchHome(), c = {repo, cwd: repo, env: {HOME: home}, kitRoot};
+  const run = entries => {
+    mkdirSync(join(repo, 'plans', 'pl'), {recursive: true});
+    writeFileSync(join(repo, 'plans', 'pl', 'ledger.md'), '# Plan ledger: pl\n\n---\n\n' + entries.join('\n---\n\n'));
+    return {text: measure(c, {name: 'pl'}).output, json: JSON.parse(measure(c, {name: 'pl', json: true}).output)};
+  };
+  const explicit = run([prEntry(1, {level: 'review'}), prEntry(2, {level: 'challenge'}), prEntry(3, {level: 'check'})]);
+  assert.match(explicit.text, /- Review rounds: plan-review 2 · plan-check 1 · delivery-review 0$/m);
+  assert.deepEqual([explicit.json.planReviews, explicit.json.planChecks, explicit.json.reviewEntries], [2, 1, 3]);
+  const hist = run([prEntry(1, {level: 'review'}), prEntry(2, {level: 'review', body: CORR_BODY}), prEntry(3, {level: 'challenge', body: CORR_BODY})]);
+  assert.match(hist.text, /- Review rounds: plan-review 1 · plan-check 2 · delivery-review 0$/m);
+  assert.deepEqual([hist.json.planReviews, hist.json.planChecks], [1, 2]);
+  const missing = run([prEntry(1, {level: 'review'}), prEntry(2)]);
+  assert.match(missing.text, /- Review rounds: plan-review 2 \(total\) · delivery-review 0$/m);
+  assert.deepEqual([missing.json.planReviews, missing.json.planChecks], [2, null]);
+}));
+
 test('the recent list shows each change\'s lines changed outside plans/, its tasks and ratings, and active minutes per 100 lines; an unreadable plan gives scope unknown', () => inRepo(repo => {
   seed(repo);
   acceptChange(repo, 'one', {files: {'a.txt': 30}, gap: ' · not found: worker h1'});
   acceptChange(repo, 'two', {plan: null, files: {'b.txt': 1}});
   acceptChange(repo, 'three', {elapsed: '1h10m', files: {'a.txt': 10, 'c.txt': 5}});
   const out = recent(repo, 3);
-  assert.equal(out[0], 'three: cost $2.50 · elapsed 70m · active 5m · stops 1 · plan-review 1 · delivery-review 1 · scope: 2 files, 25 lines, 2 tasks, risk middle, openness low, reach high · 20 active minutes per 100 lines');
+  assert.equal(out[0], 'three: cost $2.50 · elapsed 70m · active 5m · stops 1 · plan-review 1 (total) · delivery-review 1 · scope: 2 files, 25 lines, 2 tasks, risk middle, openness low, reach high · 20 active minutes per 100 lines');
   assert.ok(out[1].endsWith('· scope unknown · active minutes per 100 lines unknown'), out[1]);
   assert.ok(out[2].startsWith('one: cost $2.50 (incomplete) · '), out[2]);
   assert.ok(out[2].includes('scope: 1 file, 30 lines') && out[2].endsWith('17 active minutes per 100 lines'), out[2]);
   assert.match(out.join('\n'), /direct override leaves no ledger, so it is not listed/);
+}));
+
+test('the recent list splits matching legacy totals using ledger entries while preserving recorded cost/time, and leaves unsplit legacy records as (total)', () => inRepo(repo => {
+  seed(repo);
+  acceptChange(repo, 'split-new', {reviews: 'plan-review 2 · plan-check 1 · delivery-review 1'});
+  acceptChange(repo, 'legacy-matched', {elapsed: '12m', reviews: 'plan-review 3 · delivery-review 1', extraEntries: [prEntry(1, {level: 'review'}), prEntry(2, {level: 'challenge', body: CORR_BODY}), prEntry(3, {level: 'check'})]});
+  acceptChange(repo, 'legacy-missing', {reviews: 'plan-review 2 · delivery-review 1', extraEntries: [prEntry(1, {level: 'review'}), prEntry(2)]});
+  const out = recent(repo, 3);
+  assert.match(out[0], /^legacy-missing: cost \$2\.50 · elapsed 10m · active 5m · stops 1 · plan-review 2 \(total\) · delivery-review 1 /);
+  assert.match(out[1], /^legacy-matched: cost \$2\.50 · elapsed 12m · active 5m · stops 1 · plan-review 1 · plan-check 2 · delivery-review 1 /);
+  assert.match(out[2], /^split-new: cost \$2\.50 · elapsed 10m · active 5m · stops 1 · plan-review 2 · plan-check 1 · delivery-review 1 /);
 }));
 
 test('with accepted plans archived, measure and the recent list read the ledger and the plan from the records branch', () => inRepo(repo => {

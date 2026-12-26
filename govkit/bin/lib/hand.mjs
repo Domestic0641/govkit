@@ -85,7 +85,7 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null) {
   const earlier = (unit === 'delivery-review' ? standingReviews(ledger) : ledger).filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route')) && (unit !== 'plan-review' || /^independent\b/.test(hv(e, 'reviewer')))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = !!last && commitOf(repo, from) !== null;
   const isCheck = unit === 'plan-review' && due === 'check' && !forcedFresh;
-  const fresh = unit === 'plan-review' && (forcedFresh || ['first', 'intent', 'second'].includes(due)), again = known && !fresh;
+  const fresh = unit === 'plan-review' && (forcedFresh || ['first', 'intent'].includes(due)), again = known && !fresh;
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present ? `\n\nThe plan's ratings, each with its reason:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}` : '';
   const told = isCheck ? '' : levelText(plan, unit);
@@ -116,7 +116,7 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null) {
       inputs.push(...(evidence.length ? evidence.map(e => ({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence', body: 'none'}]));
     }
   }
-  const WHY = {first: 'this is the first independent plan review due', intent: 'the Intent changed since the last review', second: 'Risk is high and Openness or Reach is too'};
+  const WHY = {first: 'this is the first independent plan review due', intent: 'the Intent changed since the last review'};
   if (fresh && known) return {numbers: null, inputs, dc, intro: forcedFresh ? 'The owner requested a fresh review. Review everything.' : `A fresh reviewer reviews this plan whole: ${WHY[due] ?? 'a full review is due'}. Review everything.`};
   if (!again) return {numbers: null, inputs, dc};
   const at = shortRefOf(repo, from), earlierCommit = entryCommit(repo, t.name, last.number);

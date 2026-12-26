@@ -174,6 +174,14 @@ const defaultTip = repo => { const local = `refs/heads/${defaultName(repo)}`; re
 const recordAt = (repo, ref, path) => readAt(repo, ref, path) ?? readRecord(repo, path);   // records branch: archived plans
 const entriesOf = text => { try { return parseLedger(text ?? '').entries; } catch { return []; } };   // unreadable ledger: no entries
 const countKind = (entries, kind) => entries.filter(e => hv(e, 'kind') === kind).length;
+const isCheckEntry = e => hv(e, 'level') === 'check' || (/^## What was corrected$/m.test(e.body) && /^## Checked against$/m.test(e.body) && /^## Findings$/m.test(e.body));
+export function planReviewCounts(entries) {
+  const prs = entries.filter(e => hv(e, 'kind') === 'plan-review');
+  if (prs.some(e => !hv(e, 'level'))) return {full: prs.length, checks: null};
+  const checks = prs.filter(isCheckEntry).length;
+  return {full: prs.length - checks, checks};
+}
+const planReviewWords = (full, checks) => checks != null ? `plan-review ${full} · plan-check ${checks}` : full != null ? `plan-review ${full} (total)` : 'plan-review unknown';
 // The sessions of a plan with their cost, and the figures `measure` prints; null when the plan has no ledger.
 function planSessions(ctx, t, given) {
   const top = primaryTop(ctx.repo), home = ctx.env?.HOME ?? homedir(), prices = loadPrices(ctx.kitRoot);
@@ -241,11 +249,11 @@ export function ownerStops(entries, words) {
 }
 // The six lines of one measurement, as `measure` prints them and a completion entry records them.
 function recordLines(m, entries, words, note = '') {
-  const ran = m.rows.length > 0, e = m.effort;
+  const ran = m.rows.length > 0, e = m.effort, pr = planReviewCounts(entries);
   return [`- Cost: ${ran ? `${priced(m)} in ${inSessions(m.rows)}${note}` : 'not recorded (no session log found)'}${m.missing.length ? ` · not found: ${m.missing.join('; ')}` : ''}`,
     `- Time: ${ran ? `${span(m.elapsed)} elapsed, ${span(m.active)} active` : 'not recorded'}`,
     `- Owner: stops ${ownerStops(entries, words)} · messages ${ran ? m.ownerMsgs : 'not counted'} · words shown ${e ? `up to ${n(e.wordsShown)}` : 'not counted'}`,
-    `- Review rounds: plan-review ${countKind(entries, 'plan-review')} · delivery-review ${countKind(entries, 'delivery-review')}`,
+    `- Review rounds: ${planReviewWords(pr.full, pr.checks)} · delivery-review ${countKind(entries, 'delivery-review')}`,
     `- Kit commands: ${e ? `planning/build/review ${phases(e.commands)} · refusals ${refused(e)}` : 'not counted'}${m.notCounted.length ? ` · not counted: ${m.notCounted.join('; ')}` : ''}`,
     `- Tool calls: ${e ? `planning/build/review ${phases(e.toolCalls)} · failures ${e.failures}` : 'not counted'}`];
 }
@@ -261,7 +269,7 @@ export function readRecorded(entry) {
   const figure = (key, re) => { const x = re.exec(line(key)); return x && Number(x[1]); };
   const minutes = kind => { const x = new RegExp(`(?:(\\d+)h)?(\\d+)m ${kind}`).exec(line('Time')); return x && Number(x[1] ?? 0) * 60 + Number(x[2]); };
   return {cost: figure('Cost', /\$([\d.]+)/), partial: /not counting|not found/.test(line('Cost')), elapsed: minutes('elapsed'), active: minutes('active'), stops: figure('Owner', /stops (\d+)/),
-    planReviews: figure('Review rounds', /plan-review (\d+)/), deliveryReviews: figure('Review rounds', /delivery-review (\d+)/)};
+    planReviews: figure('Review rounds', /plan-review (\d+)/), planChecks: figure('Review rounds', /plan-check (\d+)/), deliveryReviews: figure('Review rounds', /delivery-review (\d+)/)};
 }
 
 // The latest accepted changes by the default branch's completion commits, newest first: {name, commit, text (the ledger), plan, recorded (its figures, or null)}.
@@ -293,19 +301,25 @@ const counted = (c, word) => `${n(c)} ${word}${c === 1 ? '' : 's'}`;
 const scopeWords = s => s ? `scope: ${counted(s.files, 'file')}, ${counted(s.lines, 'line')}, ${counted(s.tasks, 'task')}, ${FACTORS.map((f, i) => `${f} ${s.ratings[i]}`).join(', ')}` : 'scope unknown';
 // A change's figures: as recorded at acceptance, else measured now from its ledger and the logs.
 function figuresOf(ctx, {name, text, recorded}) {
-  if (recorded) return {name, ...recorded};
+  if (recorded) {
+    if (recorded.planChecks == null && recorded.planReviews != null && text) {
+      const pr = planReviewCounts(entriesOf(text));
+      if (pr.checks != null && pr.full + pr.checks === recorded.planReviews) return {name, ...recorded, planReviews: pr.full, planChecks: pr.checks};
+    }
+    return {name, ...recorded};
+  }
   const m = text ? planSessions(ctx, {name}, text) : null;
   if (!m) return {name};
-  const minutes = ms => m.rows.length ? Math.round(ms / 60000) : null;
+  const minutes = ms => m.rows.length ? Math.round(ms / 60000) : null, pr = planReviewCounts(m.entries);
   return {name, cost: m.total, partial: m.missing.length > 0 || Object.keys(m.unpriced).length > 0, elapsed: minutes(m.elapsed), active: minutes(m.active), stops: ownerStops(m.entries, ''),
-    planReviews: countKind(m.entries, 'plan-review'), deliveryReviews: countKind(m.entries, 'delivery-review')};
+    planReviews: pr.full, planChecks: pr.checks, deliveryReviews: countKind(m.entries, 'delivery-review')};
 }
 function recentReport(ctx, count) {
   const known = (x, show = String) => x == null ? 'unknown' : show(x), minutes = x => known(x, v => `${v}m`);
   const rows = acceptedChanges(ctx.repo, count).map(change => {
     const c = figuresOf(ctx, change), scope = scopeOf(ctx.repo, change);
     const rate = c.active != null && scope?.lines ? `${Math.round(100 * c.active / scope.lines)} active minutes per 100 lines` : 'active minutes per 100 lines unknown';
-    return `${c.name}: cost ${known(c.cost, usd)}${c.cost != null && c.partial ? ' (incomplete)' : ''} · elapsed ${minutes(c.elapsed)} · active ${minutes(c.active)} · stops ${known(c.stops)} · plan-review ${known(c.planReviews)} · delivery-review ${known(c.deliveryReviews)} · ${scopeWords(scope)} · ${rate}`;
+    return `${c.name}: cost ${known(c.cost, usd)}${c.cost != null && c.partial ? ' (incomplete)' : ''} · elapsed ${minutes(c.elapsed)} · active ${minutes(c.active)} · stops ${known(c.stops)} · ${planReviewWords(c.planReviews, c.planChecks)} · delivery-review ${known(c.deliveryReviews)} · ${scopeWords(scope)} · ${rate}`;
   });
   return {output: [...(rows.length ? rows : ['no accepted changes']), '', 'A direct override leaves no ledger, so it is not listed here.'].join('\n') + '\n'};
 }
@@ -315,8 +329,8 @@ export function measure(ctx, {name, json = false, recent}) {
   if (recent !== undefined) return recentReport(ctx, recent);
   const t = targetOf(name), m = planSessions(ctx, t);
   if (!m) throw refuse('no-such-plan', 'retry-safe', `there is no plan ledger for ${t.name}; measure reads a plan's records.`, NOTHING_WRITTEN);
-  const {prices, rows, total, byRole, unpriced, elapsed, active, ownerMsgs, reviews, missing, shared, effort, notCounted} = m;
-  if (json) return {output: JSON.stringify({plan: t.name, sessions: rows.map(({opening, calls, shown, times, agent, byModel, ...s}) => s), effort, effortNotCounted: notCounted, total, byRole: Object.fromEntries(byRole), unpriced, elapsedMs: elapsed, activeMs: active, ownerMessages: ownerMsgs, reviewEntries: reviews, missing, shared}, null, 2) + '\n'};
+  const {prices, rows, total, byRole, unpriced, elapsed, active, ownerMsgs, reviews, missing, shared, effort, notCounted} = m, pr = planReviewCounts(m.entries);
+  if (json) return {output: JSON.stringify({plan: t.name, sessions: rows.map(({opening, calls, shown, times, agent, byModel, ...s}) => s), effort, effortNotCounted: notCounted, total, byRole: Object.fromEntries(byRole), unpriced, elapsedMs: elapsed, activeMs: active, ownerMessages: ownerMsgs, reviewEntries: reviews, planReviews: pr.full, planChecks: pr.checks, missing, shared}, null, 2) + '\n'};
   const out = [`measure: ${t.name} · prices ${prices.date ?? 'undated'} (at list prices)`, ''];
   for (const s of rows) out.push(`${s.role.padEnd(9)} ${String(s.id).slice(0, 8)} ${String(s.model).replace(/^claude-/, '').padEnd(14)} ${String(s.turns).padStart(4)} turns · ${tokenWords(s.tokens)} · ${usd(s.cost)}`);
   out.push('', `total: ${usd(total)} in ${inSessions(rows)}${Object.keys(unpriced).length ? ' (the models below have no price and are not in it)' : ''}`,

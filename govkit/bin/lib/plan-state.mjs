@@ -16,7 +16,7 @@ export {planAt as planAtRef};
 export const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
 const ledgerAt = (repo, t, ref = 'HEAD') => { try { return parseLedger(readAt(repo, ref, planLedger(t.name)) ?? '').entries; } catch { return []; } };
 
-// When a plan review is due for `t`: 'first' | 'intent' | 'check' | 'second' | 'owner' | null.
+// When a plan review is due for `t`: 'first' | 'intent' | 'check' | 'owner' | null.
 export function planReviewDue(repo, t, {ledger, text} = {}) {
   const es = ledger ?? ledgerAt(repo, t), last = es.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
   const cur = text ?? planText(repo, t.name) ?? '', base = last ? hv(last, 'base') : '';

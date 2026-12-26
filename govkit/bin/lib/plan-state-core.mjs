@@ -27,8 +27,8 @@ export function approvalStands(approval, entriesAfter, text) {
   return at === v.current.ratings;
 }
 const intentHashIn = e => /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body ?? '')?.[1] ?? null;
-// When a plan review is due, from the ledger and the Intent at the commit it read: 'first' | 'intent' | 'check' | 'second' | 'owner' | null.
-export function planReviewDue({ledger = [], text = '', thenText = null, ratings = null} = {}) {
+// When a plan review is due, from the ledger and the Intent at the commit it read: 'first' | 'intent' | 'check' | 'owner' | null.
+export function planReviewDue({ledger = [], text = '', thenText = null} = {}) {
   const raw = typeof ledger === 'string' ? ledger : serializeLedger({title: '', entries: ledger});
   const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
   const idx = es.findLastIndex(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
@@ -47,8 +47,7 @@ export function planReviewDue({ledger = [], text = '', thenText = null, ratings 
     });
     if (!answered) {
       if (roundsSince(parseLedger, raw, 'plan-review').count >= 2) return 'owner';
-      const r = ratings ?? (text ? parsePlan(text).ratings : null);
-      return !thenText || (r?.risk?.rating === 'high' && (r.openness?.rating === 'high' || r.reach?.rating === 'high')) ? 'second' : 'check';
+      return !thenText ? 'intent' : 'check';
     }
   }
   return !thenText || !isChangeFormat(thenText) || (text && isChangeFormat(text) && hashSections(thenText).intent !== hashSections(text).intent) ? 'intent' : null;

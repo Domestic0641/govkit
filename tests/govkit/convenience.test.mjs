@@ -19,6 +19,13 @@ test('a waiver leaves every other scenario for the owner to confirm in the accep
   assert.deepEqual(asked([{name: 'R', owner: 'not now'}]), []);
 });
 
+test('readRecorded parses legacy and split review-round lines', () => {
+  const legacy = readRecorded({body: '- Review rounds: plan-review 1 · delivery-review 1'});
+  const split = readRecorded({body: '- Review rounds: plan-review 1 · plan-check 2 · delivery-review 1'});
+  assert.deepEqual([legacy.planReviews, legacy.planChecks, legacy.deliveryReviews], [1, null, 1]);
+  assert.deepEqual([split.planReviews, split.planChecks, split.deliveryReviews], [1, 2, 1]);
+});
+
 test('a recorded cost that leaves out an unpriced model or a session not found reads as partial', () => {
   const cost = gap => readRecorded({body: `- Cost: about $2.50 at list prices in 1 session${gap}\n- Review rounds: plan-review 1 · delivery-review 1`}).partial;
   assert.deepEqual([cost(''), cost(' (not counting some-model: no price)'), cost(' · not found: worker h1')], [false, true, true]);

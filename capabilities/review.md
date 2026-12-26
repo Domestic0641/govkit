@@ -164,18 +164,18 @@ After one full review of the agreed design, only blocking findings lead to anoth
 
 #### Scenario: A blocking finding is fixed
 - WHEN the planner has settled the blocking findings of a full review
-- THEN the reviewer who raised them checks the fixes (a fresh reviewer does, given only the fixes, if that session cannot be reopened), or when Risk is high and Openness or Reach is too, a fresh reviewer reads the whole plan, and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
+- THEN the reviewer who raised them checks the fixes (a fresh reviewer does, given only the fixes, if that session cannot be reopened), and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
 
 #### Scenario: A blocking finding is left after the check
 - WHEN that check has a blocking finding, whether or not it was corrected before filing
 - THEN the work stops, and no other review starts, until the owner has said how to go on
 
 #### Scenario: The agreed design changes
-- WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent
-- THEN the plan gets one full review again; an edit of the Intent that only fixes a blocking finding gets what a blocking finding calls for instead: the check, or the fresh full review when Risk is high and Openness or Reach is too
+- WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent, or the reviewed base commit is unreadable
+- THEN the plan gets one full review again; an edit of the Intent that only fixes a blocking finding gets the check instead (when the reviewed base commit is readable)
 
 #### Scenario: A review is filed as the reviewer wrote it
 - WHEN a plan review is filed that the planner did itself, or whose finding lines were changed other than by settling them
 - THEN it is refused
 
-(plan `review-convergence`)
+(plan `the-cheap-recheck-is-reachable`)

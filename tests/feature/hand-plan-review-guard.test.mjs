@@ -7,7 +7,8 @@ import {start, advance} from '../../govkit/bin/lib/milestones.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
-import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
+import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {hv} from '../../govkit/bin/lib/target-core.mjs';
 import {git, KIT, NOLAUNCH, seed, approveIntent, PLAN, intentDir} from './fixtures.mjs';
 import {inRepo, ctx, planned, fake, cleanup, P, drafts, packetOf, handJson} from './hand-shared.mjs';
@@ -26,6 +27,15 @@ function withdrawPlanYes(wt) {
   const lpath = join(wt, 'plans/p1/ledger.md'), led = readFileSync(lpath, 'utf8');
   writeFileSync(lpath, `${led.slice(0, led.search(/^entry: /m)).replace(/-+\s*$/, '').trimEnd()}\n`);
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'withdraw plan yes');
+}
+function setHighRiskReach(wt) {
+  commitRecords({repo: wt, files: [{path: 'research/1-entry-1.md', content: `# Research${SEP}entry: 1\nkind: report\nrecord: research\nsummary: finding 1\n\n`}], message: 'research'});
+  const cpath = join(wt, 'plans/p1/change.md');
+  writeFileSync(cpath, readFileSync(cpath, 'utf8')
+    .replace(/^Risk: \w+/m, 'Risk: high')
+    .replace(/^Reach: \w+/m, 'Reach: high')
+    .replace('- none needed, because nothing is unknown.', '- #1: finding 1'));
+  git(wt, 'add', 'plans/p1/change.md'); git(wt, 'commit', '-q', '-m', 'high risk and reach');
 }
 function writeHand(wt, id, base, body, {taken = false, state = 'running', model = 'claude-bridge/claude-opus-5-5', level = 'review', ref = 'a1'} = {}) {
   const dir = join(wt, '.govkit/hand', id);
@@ -62,6 +72,7 @@ test('fresh-review is parsed as a value by the CLI', () => inRepo(repo => {
 test('V4: blocked review -> check (reopen & fresh fallback) -> edit task -> Plan ask -> second block owner stop & direct guards', () => inRepo(repo => {
   const wt = setup(repo, false);
   withdrawPlanYes(wt);
+  setHighRiskReach(wt);
   const {l, set, calls} = fake();
   // First review handed and returned blocked.
   const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
@@ -103,7 +114,8 @@ test('V4: blocked review -> check (reopen & fresh fallback) -> edit task -> Plan
 test('V4: second blocked check stops advance and hand (--fresh-review included) naming only last check findings; owner answer unlocks', () => inRepo(repo => {
   const wt = setup(repo, false);
   withdrawPlanYes(wt);
-  const {l, set} = fake();
+  setHighRiskReach(wt);
+  const {l, set, calls} = fake();
   const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
   const b1 = git(wt, 'rev-parse', '--short', 'HEAD').trim();
   writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(b1, {findings: '- [open] design: FIRST-ONLY · instead: fix first'}));
@@ -111,8 +123,15 @@ test('V4: second blocked check stops advance and hand (--fresh-review included) 
   settle(ctx(wt), {name: 'p1', ref: '1.1', status: 'corrected', touches: 'tasks', why: 'fixed'});
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'fix 1');
   // Reopen fails -> fresh session gets check packet.
+  const callsBefore = calls().length;
   set({send: {code: 1, err: 'gone'}});
   const h2 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  const after = calls().slice(callsBefore);
+  const sendIdx = after.findIndex(c => c[0] === 'send' && c[1] === handJson(wt, h1.id).ref);
+  const runIdx = after.findIndex(c => c[0] === 'run');
+  assert.ok(sendIdx >= 0, 'failed send to original ref was attempted');
+  assert.ok(runIdx > sendIdx, 'new run follows the failed send');
+  assert.equal(handJson(wt, h2.id).resumedFrom, undefined, 'fresh launch has no resumedFrom');
   assert.equal(handJson(wt, h2.id).level, 'check');
   assert.match(packetOf(wt, h2.id), /Check whether these fixes hold/);
   const b2 = git(wt, 'rev-parse', '--short', 'HEAD').trim();

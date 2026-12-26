@@ -154,13 +154,13 @@ test("completion entry: a change accepted on the owner's words records them and 
     assert.match(done.body, /^- Cost: about \$[\d.]+ at list prices in 1 session, up to acceptance$/m);
     assert.match(done.body, /^- Time: 3m elapsed, 3m active$/m);
     assert.match(done.body, /^- Owner: stops \d+ · messages 1 · words shown up to 3$/m);
-    assert.match(done.body, /^- Review rounds: plan-review 1 · delivery-review 1$/m);
+    assert.match(done.body, /^- Review rounds: plan-review 1 · plan-check 0 · delivery-review 1$/m);
     assert.match(done.body, /^- Kit commands: planning\/build\/review 1\/0\/0 · refusals none$/m);
     assert.match(done.body, /^- Tool calls: planning\/build\/review 1\/0\/0 · failures 0$/m);
     assert.match(out, /cost so far: about \$[\d.]+ at list prices in 1 session/, 'the closing line is the same measurement');
     const later = acceptanceRecord({...ctx(repo), env: {HOME: home}}, targetOf('p1'), {text: ledger, words: ''});
     assert.equal(readRecorded(done).stops, readRecorded({body: later.lines.join('\n')}).stops);
-    assert.deepEqual({...readRecorded(done), cost: null, stops: null}, {cost: null, partial: false, elapsed: 3, active: 3, stops: null, planReviews: 1, deliveryReviews: 1});
+    assert.deepEqual({...readRecorded(done), cost: null, stops: null}, {cost: null, partial: false, elapsed: 3, active: 3, stops: null, planReviews: 1, planChecks: 0, deliveryReviews: 1});
   } finally { rmSync(home, {recursive: true, force: true}); }
 }));
 
