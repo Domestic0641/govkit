@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parsePlan, checkPlan, planShown} from '../../govkit/bin/lib/plan.mjs';
-import {planReasons, deliveryReasons, expectedPlace, projectRulesSection} from '../../govkit/bin/lib/reasons-core.mjs';
+import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection} from '../../govkit/bin/lib/reasons-core.mjs';
 import {changeFacts} from '../../govkit/bin/lib/change-report-core.mjs';
 import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
@@ -262,4 +262,138 @@ test('V10: only a real kit update silences the warning for AGENTS.md', () => {
   assert.equal(isKitBlockUpdate({agents: beforeAgents, record: null}, {agents: afterAgents, record: afterRecord}), false, 'missing before record');
   assert.equal(isKitBlockUpdate({agents: beforeAgents, record: beforeRecord}, {agents: afterAgents, record: null}), false, 'missing after record');
   assert.equal(isKitBlockUpdate({agents: beforeAgents, record: '{bad'}, {agents: afterAgents, record: afterRecord}), false, 'unreadable record');
+});
+
+test('V4: recorded tests missing are named once with first task, respect touched files, survive special names, and ignore unrecorded evidence', () => {
+  const special = 'a "q" `b` \nline';
+  const ev = (task, lines) => ({header: [{key: 'kind', value: 'evidence'}, {key: 'outcome', value: 'done'}, {key: 'task', value: String(task)}], body: `## Proof observed\n${lines}\n`});
+  const evidence = [
+    ev(1, `Tests added (written by the command): \`tests/a.test.mjs\` ${JSON.stringify(['gone_one', 'moved_one', 'elsewhere', special])}`),
+    ev(2, `Tests added (written by the command): \`tests/a.test.mjs\` ${JSON.stringify(['gone_one'])}`),
+    ev(3, '- V1: ran → passed'),
+  ];
+  const facts = {changed: ['tests/a.test.mjs', 'tests/b.test.mjs'], losses: [], loosened: [], ruleFiles: [], skips: [], newDeps: []};
+  const testFiles = {
+    'tests/a.test.mjs': "test('kept', () => {});\n",
+    'tests/b.test.mjs': "test('moved_one', () => {});\n",
+    'tests/untouched.test.mjs': "test('elsewhere', () => {});\n",
+  };
+  const bad = deliveryReasons({facts, testFiles, evidence});
+  const gone = bad.filter(m => m.includes('gone_one'));
+  assert.equal(gone.length, 1);
+  assert.match(gone[0], /tests\/a\.test\.mjs.*gone_one.*task 1/);
+  assert.ok(!bad.some(m => m.includes('moved_one')), 'found in another touched test file');
+  assert.ok(bad.some(m => m.includes('elsewhere') && m.includes('task 1')), 'untouched file does not count');
+  assert.ok(bad.some(m => m.includes(special) && m.includes('task 1')), 'special name survives JSON record');
+  assert.deepEqual(deliveryReasons({facts, testFiles, evidence: [ev(3, '- V1: ran → passed')]}), []);
+});
+
+test('V5: in a file that cannot be read, a replacement must still be there by name', () => {
+  const path = 'pkg/a_test.go', testFiles = {[path]: 'func TestNew(t *testing.T) {\n}\n'}, facts = {changed: [path], losses: [{path, lost: ['TestOld'], changed: [], checks: []}], loosened: [path]};
+  const said = name => deliveryReasons({facts, testFiles, plan: parsePlan(`# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- \`${path}\` › TestOld: replaced by \`${path}\` › ${name}\n`)});
+  assert.deepEqual(said('TestNew'), []);
+  assert.match(said('TestInvented').join('\n'), /which is not there.*gone: <why/);
+});
+
+test('V5: lost tests require valid replacement or gone reason; file-level reason only for changed, checks or unmarked skip', () => {
+  const before = "test('old', () => { assert.ok(1); assert.ok(2); });\ntest('stay', () => { assert.ok(3); });\n";
+  const after = "test('stay', () => { assert.ok(3); });\ntest('rep', () => { assert.ok(1); });\ntest.skip('sk', () => {});\n";
+  const diff = diffOf('tests/a.test.mjs', {del: before.trim().split('\n'), add: after.trim().split('\n')});
+  const facts = changeFacts({diff, tests: {staysBefore: {'tests/a.test.mjs': before}, stays: {'tests/a.test.mjs': after}}});
+  const testFiles = {'tests/a.test.mjs': after};
+  const planWith = body => parsePlan(`# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n${body}\n`);
+
+  // No answer: refuses lost test with line to fill.
+  const noAns = deliveryReasons({facts, testFiles});
+  assert.ok(noAns.some(m => m.includes('`tests/a.test.mjs` › old') && m.includes('fill in ## Loosened tests and rules: - `tests/a.test.mjs` › old: replaced by `<file>` › <test>')));
+  // Empty gone: reason, missing replacement, skipped replacement all refused.
+  assert.ok(deliveryReasons({plan: planWith('- `tests/a.test.mjs` › old: gone:   '), facts, testFiles}).some(m => m.includes('old')));
+  assert.ok(deliveryReasons({plan: planWith('- `tests/a.test.mjs` › old: replaced by `tests/a.test.mjs` › missing'), facts, testFiles}).some(m => m.includes('not there')));
+  assert.ok(deliveryReasons({plan: planWith('- `tests/a.test.mjs` › old: replaced by `tests/a.test.mjs` › sk'), facts, testFiles}).some(m => m.includes('skipped')));
+
+  // Valid replacement passes, and no file-level reason is asked when the only loss was the removed test (ignore unmarked skip via until:).
+  const afterNoSkip = "test('stay', () => { assert.ok(3); });\ntest('rep', () => { assert.ok(1); });\n";
+  const factsClean = changeFacts({diff: diffOf('tests/a.test.mjs', {del: before.trim().split('\n'), add: afterNoSkip.trim().split('\n')}), tests: {staysBefore: {'tests/a.test.mjs': before}, stays: {'tests/a.test.mjs': afterNoSkip}}});
+  const okRep = planWith('- `tests/a.test.mjs` › old: replaced by `tests/a.test.mjs` › rep');
+  assert.deepEqual(deliveryReasons({plan: okRep, facts: factsClean, testFiles: {'tests/a.test.mjs': afterNoSkip}}), []);
+  assert.equal(replacedOrGoneLine({plan: okRep, facts: factsClean, testFiles: {'tests/a.test.mjs': afterNoSkip}}), '- Tests replaced or gone: `tests/a.test.mjs` › old: replaced by `tests/a.test.mjs` › rep');
+
+  // File-level gone: passes too.
+  assert.deepEqual(deliveryReasons({plan: planWith('- `tests/a.test.mjs`: gone: feature removed'), facts: factsClean, testFiles: {'tests/a.test.mjs': afterNoSkip}}), []);
+
+  // Staying test with fewer assertions still needs the file-level reason.
+  const lessAfter = "test('stay', () => {});\ntest('rep', () => { assert.ok(1); });\n";
+  const factsLess = changeFacts({diff: diffOf('tests/a.test.mjs', {del: before.trim().split('\n'), add: lessAfter.trim().split('\n')}), tests: {staysBefore: {'tests/a.test.mjs': before}, stays: {'tests/a.test.mjs': lessAfter}}});
+  assert.ok(deliveryReasons({plan: okRep, facts: factsLess, testFiles: {'tests/a.test.mjs': lessAfter}}).some(m => m.startsWith('Loosened tests and rules: `tests/a.test.mjs`')));
+
+  // Unmarked skip still needs the file-level reason.
+  assert.ok(deliveryReasons({plan: okRep, facts, testFiles}).some(m => m.startsWith('Loosened tests and rules: `tests/a.test.mjs`')));
+});
+
+test('V7: planReasons refuses worker task writing under plans/ and allows here task', () => {
+  const workerPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `src/a.mjs`, `plans/p1/ledger.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
+  const bad = planReasons(workerPlan);
+  assert.equal(bad.length, 1);
+  assert.equal(bad[0], 'task 2: a worker cannot write under plans/; leave `plans/p1/ledger.md` out and let the task report its results under ## Proof observed, which the command files');
+
+  const herePlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Record\nWrite: `plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: here: own record\n');
+  assert.deepEqual(planReasons(herePlan), []);
+
+  const mixedPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `Plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
+  assert.equal(planReasons(mixedPlan).length, 1);
+  assert.match(planReasons(mixedPlan)[0], /Plans\/p1\/change\.md/);
+});
+
+test('V5: a skipped replacement is refused also in a file that cannot be read', () => {
+  const jsxPath = 'tests/a.test.jsx';
+  const jsxFiles = {[jsxPath]: "test.skip('new', () => {});\n"};
+  const jsxFacts = {changed: [jsxPath], losses: [{path: jsxPath, lost: ['old'], changed: [], checks: []}], loosened: [jsxPath]};
+  const jsxPlan = parsePlan(`# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- \`${jsxPath}\` › old: replaced by \`${jsxPath}\` › new\n`);
+  assert.ok(deliveryReasons({facts: jsxFacts, testFiles: jsxFiles, plan: jsxPlan}).some(m => m.includes('which is skipped')));
+});
+
+test('V5: the answers of two tests are found in any order when one title begins with the other', () => {
+  const apiPath = 'tests/api.test.mjs';
+  const apiFacts = {changed: [apiPath], losses: [{path: apiPath, lost: ['api', 'api: empty'], changed: [], checks: []}], loosened: [apiPath]};
+  const apiPlan = parsePlan(`# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- \`${apiPath}\` › api: empty: gone: endpoint removed\n- \`${apiPath}\` › api: gone: old api removed\n`);
+  assert.deepEqual(deliveryReasons({facts: apiFacts, testFiles: {[apiPath]: ''}, plan: apiPlan}), []);
+});
+
+test('V2: a recorded proof with the right exit and the wrong output is read back as failed', async () => {
+  const {recordedCheck} = await import('../../govkit/bin/lib/deliver-core.mjs');
+  const hash = '0'.repeat(40);
+  const failedEntry = {
+    header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: 'abc'}],
+    body: [
+      '## Proofs run',
+      '- task 1 · `node -e "console.log(\'wrong\');process.exit(3)"` · exit 3 · 0.1 s · expected exit 3 · expected `right`',
+      '    exit 3 · expected exit 3 · output:',
+      '    wrong',
+      '',
+      '## Mechanical check',
+      '- Proof lines: task 1 111111111111',
+      '- Verdicts: project passed; task 1 failed',
+      `- Checked on: code ${hash} · default branch main · project check passed`,
+    ].join('\n'),
+  };
+  const rcFail = recordedCheck(failedEntry);
+  assert.equal(rcFail.proofResults[0].verdict, 'failed');
+  const twoPassedLines = {...failedEntry, body: failedEntry.body.replace(/^- task 1 .*\n.*\n.*$/m, '- task 1 · `sh a` · exit 0 · 0.1 s\n    ok\n- task 1 · `sh b` · exit 0 · 0.1 s\n    ok')};
+  assert.deepEqual(recordedCheck(twoPassedLines).proofResults.map(r => r.verdict), ['failed', 'failed'], 'a recorded failure stands when no line shows it');
+
+  const passedEntry = {
+    header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: 'abc'}],
+    body: [
+      '## Proofs run',
+      '- task 1 · `node -e "console.log(\'right\');process.exit(3)"` · exit 3 · 0.1 s · expected exit 3 · expected `right`',
+      '    right',
+      '',
+      '## Mechanical check',
+      '- Proof lines: task 1 111111111111',
+      '- Verdicts: project passed; task 1 passed',
+      `- Checked on: code ${hash} · default branch main · project check passed`,
+    ].join('\n'),
+  };
+  const rcPass = recordedCheck(passedEntry);
+  assert.equal(rcPass.proofResults[0].verdict, 'passed');
 });

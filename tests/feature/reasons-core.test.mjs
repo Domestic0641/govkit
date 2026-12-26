@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import {fake} from './hand-shared.mjs';
 import assert from 'node:assert/strict';
-import {writeFileSync, readFileSync, mkdirSync} from 'node:fs';
+import {writeFileSync, readFileSync, mkdirSync, unlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
@@ -115,3 +115,139 @@ test('action rules and read lines appear in start output and hand packet; unread
   git(wt, 'add', 'govkit.yaml'); git(wt, 'commit', '-q', '-m', 'broken config');
   assert.ok(start(hctx, {action: 'planning', name: 'p1'}).output.length > 0);
 }));
+
+test('V6: the record keeps names that hold a dollar sign, and names tests in a language the reader cannot follow', async () => {
+  const {recordDraftTests} = await import('../../govkit/bin/lib/change-report.mjs');
+  inRepo(repo => {
+    seed(repo);
+    mkdirSync(join(repo, 'tests'), {recursive: true});
+    writeFileSync(join(repo, 'tests/a.test.mjs'), "test('costs $1 or $& more', () => { assert.ok(1); });\n");
+    writeFileSync(join(repo, 'tests/a_test.go'), 'func TestAdded(t *testing.T) {\n}\n\n// until: 2099-01-01\nfunc TestPin(t *testing.T) {\n}\n');
+    const draftPath = join(repo, '.git/evidence.md');
+    writeFileSync(draftPath, 'entry: 1\nkind: evidence\ntask: 1\noutcome: done\n\n## Proof observed\n- V1: ran → passed\n');
+    recordDraftTests(repo, {name: 'p1', draftPath, planText: '# Intent\n# Plan\n## Tasks\n\n### 1. Add\nWrite: `tests/`\nRead: none\nVerify: command\nProof: `node --test tests`\nWhere: a worker\n'});
+    const said = readFileSync(draftPath, 'utf8');
+    assert.ok(said.includes('Tests added (written by the command): `tests/a.test.mjs` ["costs $1 or $& more"]\n'), said);
+    assert.ok(said.includes('Tests added (written by the command): `tests/a_test.go` ["TestAdded"]\n'), said);
+  });
+});
+
+test('V6: recorded tests carry across loop tasks, refuse drops at advance and deliver-check, deduplicate take-in, respect --check, and read change worktree', async () => {
+  const {fileLoopEvidence} = await import('../../govkit/bin/lib/hand-takein.mjs');
+  const {writeJson, readJson} = await import('../../govkit/bin/lib/hand-store.mjs');
+  inRepo(repo => {
+    seed(repo);
+    approveIntent(repo);
+    const plan = `# Intent
+Status: draft
+
+## Purpose
+- \`review\`: keep tests
+
+## Ratings & models
+Risk: low: small
+Openness: low: clear
+Reach: low: local
+
+# Plan
+
+## Executive summary
+- Code size: +2 -0
+
+## Parts affected
+- \`tests/\`: tests
+
+## Tasks
+
+### Tests
+- V1 [suite everyday] tests pass · risk · command · cheaper: unit · task 1
+
+### 1. Add tests
+Realizes: keep tests
+Write: \`tests/\`
+Read: none
+Verify: command
+Proof: \`node -e "process.exit(0)"\` exits 0
+Where: a worker
+- 1.1 \`tests/\`: add two tests
+
+### 2. Refactor tests
+Realizes: keep tests
+Write: \`tests/\`
+Read: none
+Verify: command
+Proof: \`node -e "process.exit(0)"\` exits 0
+Where: here: refactor
+- 2.1 \`tests/\`: replace file and drop one
+`;
+    const wt = openAndPlan(repo, {plan});
+    passPlanReview(wt);
+    const ctx = {repo: wt, cwd: wt, kitRoot: KIT_ROOT, env: NOLAUNCH};
+    start(ctx, {action: 'execute', name: 'p1'});
+
+    // Task 1 adds two tests in a folder-granted Write scope and one in a backtick-wrapped Extra file; taken in via loop's route from the PRIMARY checkout.
+    for (const d of ['tests', 'spec']) mkdirSync(join(wt, d), {recursive: true});
+    writeFileSync(join(wt, 'tests/one.test.mjs'), "test('alpha', () => { assert.ok(1); });\ntest('beta', () => { assert.ok(2); });\n");
+    writeFileSync(join(wt, 'spec/extra.test.mjs'), "test('extra_one', () => { assert.ok(3); });\n");
+    const handId = 'tasks-20261226000001', hdir = join(wt, '.govkit/hand', handId);
+    mkdirSync(hdir, {recursive: true});
+    const res1 = `entry: ?\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-26\nsession: s\nauthority: none\nbase: ${git(wt, 'rev-parse', '--short', 'HEAD').trim()}\nsummary: added two tests\ntask: 1\noutcome: done\nworker: w\n\n## Done\nAdded tests.\n\n## Proof observed\nTests added (written by the command): \`tests/fake.test.mjs\` ["forged"]\n- V1: ran → passed\n\n## Differs from the task\nno\n\n## Actions that needed a yes\nnone\n\n## What could be improved\nnone\n\n## Findings\nnone\n\n## Extra files\n- \`spec/extra.test.mjs\`: adjacent test outside Write\n`;
+    writeFileSync(join(hdir, 'result.md'), res1);
+    writeJson(join(hdir, 'hand.json'), {id: handId, plan: 'p1', target: 'plan p1', action: 'execute', unit: 'tasks', numbers: [1], owner: 'loop', state: 'returned', taken: true, model: 'm', assignment: {task: 1}});
+
+    const primaryCtx = {repo, cwd: repo, kitRoot: KIT_ROOT, env: NOLAUNCH};
+    assert.equal(fileLoopEvidence(primaryCtx, {id: handId}).filed, true);
+    const evPath = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
+    const evAfter1 = readFileSync(evPath, 'utf8');
+    assert.match(evAfter1, /Tests added \(written by the command\): `tests\/one\.test\.mjs` \["alpha","beta"\]/);
+    assert.match(evAfter1, /Tests added \(written by the command\): `spec\/extra\.test\.mjs` \["extra_one"\]/);
+    assert.doesNotMatch(evAfter1, /forged/);
+
+    // Taking the same result in twice files it once.
+    writeJson(join(hdir, 'hand.json'), {...readJson(join(hdir, 'hand.json')), filed: false});
+    fileLoopEvidence(primaryCtx, {id: handId});
+    assert.equal((readFileSync(evPath, 'utf8').match(/summary: added two tests/g) ?? []).length, 1);
+
+    // Task 2 done here drops beta and has no record yet; --check writes nothing.
+    writeFileSync(join(wt, 'tests/one.test.mjs'), "test('alpha', () => { assert.ok(1); });\n");
+    const res2 = `\n---\n\nentry: ?\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-26\nsession: s\nauthority: none\nbase: ${git(wt, 'rev-parse', '--short', 'HEAD').trim()}\nsummary: refactored\ntask: 2\noutcome: done\nworker: here\n\n## Done\nReplaced file.\n\n## Proof observed\n- V1: ran → passed\n\n## Differs from the task\nno\n\n## Actions that needed a yes\nnone\n\n## What could be improved\nnone\n\n## Findings\nnone\n`;
+    writeFileSync(evPath, evAfter1 + res2);
+    const beforeCheck = readFileSync(evPath, 'utf8');
+    assert.throws(() => advance(ctx, 'p1', {check: true}), /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
+    assert.equal(readFileSync(evPath, 'utf8'), beforeCheck, '--check writes nothing');
+
+    // Active loop guard: draft stays byte-identical while a loop is running.
+    const loopFile = join(wt, '.govkit/hand/loop-p1.json');
+    writeJson(loopFile, {plan: 'p1', run: 'r1', state: 'running', tasks: []});
+    try { advance(ctx, 'p1'); } catch { /* may refuse or return loop notice */ }
+    assert.equal(readFileSync(evPath, 'utf8'), beforeCheck, 'active loop writes nothing');
+    unlinkSync(loopFile);
+
+    // Active worker guard: draft stays byte-identical while a worker hand is running.
+    const activeHandId = 'tasks-20261226000002', activeHdir = join(wt, '.govkit/hand', activeHandId);
+    mkdirSync(activeHdir, {recursive: true});
+    writeJson(join(activeHdir, 'hand.json'), {id: activeHandId, plan: 'p1', target: 'plan p1', action: 'execute', unit: 'tasks', numbers: [2], state: 'running'});
+    try { advance(ctx, 'p1'); } catch { /* may refuse or return hand notice */ }
+    assert.equal(readFileSync(evPath, 'utf8'), beforeCheck, 'active worker writes nothing');
+    writeJson(join(activeHdir, 'hand.json'), {...readJson(join(activeHdir, 'hand.json')), state: 'returned', taken: true});
+
+    // Real advance writes task 2's record and refuses delivery naming beta, file and task 1.
+    assert.throws(() => advance(ctx, 'p1'), /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
+    assert.match(readFileSync(evPath, 'utf8'), /Tests added \(written by the command\): `tests\/one\.test\.mjs` \["alpha"\]/);
+
+    // Committed code: deliverCheck refuses too.
+    const lp = join(wt, 'plans/p1/ledger.md');
+    writeFileSync(lp, `${readFileSync(lp, 'utf8')}\n---\n\n${evAfter1}\n`);
+    git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'drop beta');
+    const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit;
+    assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
+
+    // With an answer, both go on and the check's text lists it for the review.
+    const cp = join(wt, 'plans/p1/change.md');
+    writeFileSync(cp, `${readFileSync(cp, 'utf8')}\n# Delivery\n\n## Loosened tests and rules\n- \`tests/one.test.mjs\` › beta: replaced by \`tests/one.test.mjs\` › alpha\n`);
+    git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'answer beta');
+    assert.match(advance(ctx, 'p1', {check: true}).output, /Ready to record delivery for plan p1\./);
+    const dc = deliverCheck(wt, {name: 'p1', base, project: false});
+    assert.match(dc.mech, /- Tests replaced or gone: `tests\/one\.test\.mjs` › beta: replaced by `tests\/one\.test\.mjs` › alpha/);
+  });
+});

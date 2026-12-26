@@ -1,7 +1,12 @@
 // Reads a change's own diff, once, for change-report-core.mjs: from `from` (the merge base) to `head`, without its plans folder and the kit's installed files.
-import {git, readAt, readMany, listAt, codeTree} from './git-store.mjs';
-import {changeFacts, manifestPaths, testPaths, CODE, TEST} from './change-report-core.mjs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {git, readAt, readMany, listAt, codeTree, worktreeTree, defaultRef, planAt} from './git-store.mjs';
+import {changeFacts, manifestPaths, testPaths, CODE, TEST, hasTestsAdded, formatTestsAdded, addedTestNames} from './change-report-core.mjs';
 import {expectedLengths, lengthsLine} from './shape-core.mjs';
+import {parsePlan, assignmentOf, pathIn} from './plan.mjs';
+import {parseExtraFiles} from './hand-core.mjs';
+import {parseLedger, serializeLedger} from './records-core.mjs';
+import {hv} from './target-core.mjs';
 
 export function readChangeFacts(repo, {from, head, name, command, plan}) {
   const trees = [codeTree(repo, from), codeTree(repo, head)];
@@ -10,7 +15,7 @@ export function readChangeFacts(repo, {from, head, name, command, plan}) {
   const read = (tree, paths) => Object.fromEntries(readMany(repo, tree, paths));
   const {gone, fresh, stays} = testPaths(diff), manifests = manifestPaths(diff);
   const now = read(trees[1], [...fresh, ...stays]), of = paths => Object.fromEntries(paths.filter(p => Object.hasOwn(now, p)).map(p => [p, now[p]]));
-  const tests = {gone: read(trees[0], gone), fresh: of(fresh), stays: of(stays), pairs: gone.length && fresh.length ? pairsOf(diffOf(['--name-status', '-z', '-M50%', '-l0'])) : []};
+  const tests = {gone: read(trees[0], gone), fresh: of(fresh), stays: of(stays), staysBefore: read(trees[0], stays), pairs: gone.length && fresh.length ? pairsOf(diffOf(['--name-status', '-z', '-M50%', '-l0'])) : []};
   return changeFacts({diff, before: read(trees[0], manifests), after: read(trees[1], manifests), tests, command, plan});
 }
 // Git's [old path, new path] of a `--name-status -z` text.
@@ -43,3 +48,33 @@ function treeLengthAt(repo, ref, path) {
 export const readExpectedLengths = (repo, ref, plan) => Object.fromEntries(expectedLengths(plan).items.map(({path}) => [path, treeLengthAt(repo, ref, path)]));
 // The report's line on expected lengths, or nothing when the plan gives none.
 export const readLengthsLine = (repo, ref, plan) => [lengthsLine(plan, readExpectedLengths(repo, ref, plan))].filter(Boolean);
+const mergeBaseOf = repo => { try { return git(repo, ['merge-base', defaultRef(repo), 'HEAD'], {soft: true})?.trim() || 'HEAD'; } catch { return 'HEAD'; } };
+// The test files of the worktree that differ from the merge base, each as [path, names of the tests added].
+function testsAddedNow(repo) {
+  const base = mergeBaseOf(repo), tree = worktreeTree(repo);
+  const changed = (git(repo, ['diff', '--name-only', '-z', '--no-renames', '--diff-filter=ACMR', base, tree], {soft: true}) ?? '').split('\0').filter(f => f && CODE.test(f) && TEST.test(f));
+  const now = readMany(repo, tree, changed), before = readMany(repo, base, changed);
+  return changed.map(f => [f, addedTestNames(f, now.get(f), before.get(f) ?? '')]);
+}
+function draftOf(path) {
+  if (!path || !existsSync(path)) return null;
+  const text = readFileSync(path, 'utf8');
+  try { return {text, parsed: parseLedger(text)}; } catch { return null; }
+}
+const lacksRecord = e => hv(e, 'kind') === 'evidence' && /^done\b/i.test(hv(e, 'outcome')) && !hasTestsAdded(e.raw);
+const withProofBlock = (raw, block) => /^## Proof observed\n/m.test(raw) ? raw.replace(/^## Proof observed\n/m, h => h + block) : `${raw.trimEnd()}\n\n## Proof observed\n${block}`;
+const grantsOf = (task, e) => [...(task ? assignmentOf(task, {actions: task.actions}).write : []), ...parseExtraFiles(e.raw).map(x => x.path)];
+// Records, in each `done` entry of a drafted evidence file without the record, the test names added under the task's Write list or Extra files.
+export function recordDraftTests(repo, {name, draftPath, planText = null} = {}) {
+  const draft = draftOf(draftPath), todo = draft?.parsed.entries.filter(lacksRecord) ?? [];
+  if (!todo.length) return false;
+  const tasks = parsePlan(planText ?? planAt(repo, 'HEAD', name) ?? '').tasks, added = testsAddedNow(repo);
+  for (const e of todo) {
+    const grants = grantsOf(tasks.find(t => t.n === Number(hv(e, 'task'))), e);
+    e.raw = withProofBlock(e.raw, formatTestsAdded(added.filter(([f]) => pathIn(f, grants))));
+  }
+  const next = serializeLedger(draft.parsed) + '\n';
+  if (next === draft.text) return false;
+  writeFileSync(draftPath, next);
+  return true;
+}

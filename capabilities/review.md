@@ -105,15 +105,15 @@ Each project's exact structure rules run in its own delivery check, in any langu
 (plan `refactor-trust`)
 
 ### Requirement: Tests are not bent to pass (R7)
-A passing check means the behaviour is right, not that the test was changed to agree with the code.
+A passing check means the behaviour is right, not that the test was changed to agree with the code, and what an earlier task of a change proved is still proved when the change is delivered.
 
 #### Scenario: A test and the requirement disagree
 - WHEN a worker finds that a test can pass only by being deleted, skipped, loosened or special-cased
 - THEN it stops and reports the conflict, and the test changes only when the approved change calls for it
 
 #### Scenario: Loosened tests are reviewed
-- WHEN a change removes, skips or loosens a test
-- THEN delivery stops until the reason is recorded, and the reviewer is shown it and confirms that what it protected is gone or still protected
+- WHEN a change removes, skips or loosens a test, or drops one that an earlier task of the same change added
+- THEN delivery stops until each removed or dropped test names the test that replaced it, which must be there, or says why what it protected is gone, and until every other loosening has its reason; the reviewer is shown each answer and confirms that what was protected is gone or still protected
 
 #### Scenario: A moved test is compared, not taken on trust
 - WHEN a change moves tests from a file that is then gone to new files
@@ -123,7 +123,7 @@ A passing check means the behaviour is right, not that the test was changed to a
 - WHEN a change adds a skipped test
 - THEN delivery stops unless the skip is marked with the change or date that ends it, or as permanent with its reason, and stops when a skip is past its end; the reviewer is shown every added permanent skip with its reason
 
-(plan `gate-moves-and-skips`)
+(plan `proof-carries-across-slices`)
 
 ### Requirement: The everyday test run stays fast (R8)
 The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release.

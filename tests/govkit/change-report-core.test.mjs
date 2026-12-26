@@ -102,3 +102,18 @@ test('the moved-whole and permanent-skip lines appear only when there are any, a
   assert.deepEqual(recordedLines([], facts.lines.join('\n')).split('\n'), facts.lines);
   assert.equal(changeFacts().lines.length, 4);
 });
+
+test('V3: a staying file with old text uses compareStays and reports losses; an unreadable one falls back to counts', () => {
+  const before = "test('old', () => { assert.equal(1, 1); });\n";
+  const after = "test('new', () => { assert.equal(2, 2); });\n";
+  const diff = file('tests/s.test.mjs', {del: [before.trim()], add: [after.trim()]});
+  const facts = changeFacts({diff, tests: {staysBefore: {'tests/s.test.mjs': before}, stays: {'tests/s.test.mjs': after}}});
+  assert.deepEqual(facts.losses, [{path: 'tests/s.test.mjs', lost: ['old'], changed: [], checks: []}]);
+  assert.deepEqual(facts.loosened, ['tests/s.test.mjs']);
+  assert.match(facts.lines[2], /tests\/s\.test\.mjs: tests lost 1, changed 0, assertions lost outside tests 0/);
+
+  const unread = changeFacts({diff, tests: {staysBefore: {'tests/s.test.mjs': 'const s = "open\n'}, stays: {'tests/s.test.mjs': after}}});
+  assert.deepEqual(unread.losses, []);
+  assert.deepEqual(unread.loosened, []);
+  assert.equal(unread.lines[2], '- Tests removed or loosened: none');
+});

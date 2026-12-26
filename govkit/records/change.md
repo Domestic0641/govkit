@@ -220,6 +220,8 @@ Profile: <optional: slot: reason>
 
 ## Loosened tests and rules
 > "none", or one line for each file the delivery check names as loosened or as a changed rule: - `<file>`: <what makes it right>
+> For each test that is gone: - `<file>` › <test>: replaced by `<file>` › <test>
+> or - `<file>` › <test>: gone: <why what it protected is gone>. `gone:` on a file's own line answers for all its tests.
 
 ## Human acceptance
 > Numbered walkthrough of owner-verified outcomes with how to check and expected result.

@@ -4,6 +4,8 @@ export const CASE = /^\s*(?:(?:test|it)(?:\.\w+)?\s*\(|(?:async\s+)?def\s+test_|
 export const ASSERT = /^\s*assert\s|\b(?:assert(?:\.\w+)*|self\.assert\w+|expect|pytest\.(?:raises|warns))\s*\(/;
 export const SKIP = /\b(?:test|it|describe|suite|t)\.(?:skip|todo|only|fixme)\b|[{,]\s*(?:skip|todo|only)\s*:|\bpytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|@(?:unittest\.)?(?:skip|expectedFailure)|\bx(?:it|describe|test)\s*\(|\bt\.Skip\w*\(/;
 export const SILENCE = /(?:#|\/\/|\/\*)\s*(?:noqa\b|(?:type|pyright|mypy):\s*ignore|ruff:\s*noqa|pylint:\s*disable|eslint-disable|@ts-(?:ignore|expect-error|nocheck)|biome-ignore|(?:istanbul|c8|v8)\s+ignore|nolint|nosec\b|NOSONAR|jscpd:ignore)/;
+// The mark of a real comment: quoted text before the comment sign is stepped over, so sample text in a string is no mark.
+export const UNTIL_RE = /^(?:\s*\*|(?:[^"'`#/]|\/(?![/*])|(["'`])(?:\\.|(?!\1)[^\\])*\1)*(?:\/\/|#|\/\*)).*?\buntil:\s*(\d{4}-\d{2}-\d{2}|[a-z0-9][a-z0-9-]*)\b/i;
 export const bare = l => l.replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, '$1$1');   // so text inside a string is not read as code
 
 const PY_CHECK = /\bassert\b|\bassert_\w+\s*\(/;
@@ -220,19 +222,67 @@ const poolOf = items => { const pool = new Map(); for (const {text} of items) po
 // The items that no pool holds; each one found is used up, so that one old item excuses no second.
 const beyond = (items, pools) => items.filter(({text}) => { const pool = pools.find(p => p.get(text) > 0); if (pool) pool.set(text, pool.get(text) - 1); return !pool; });
 const lacking = (items, others) => items.length ? beyond(items, [poolOf(others)]) : [];
-const caseNames = text => text.split('\n').filter(l => CASE.test(bare(l))).map(l => /(?:def|func)\s+(\w+)/.exec(l)?.[1] ?? /(["'`])(.*?)\1/.exec(l)?.[2] ?? l.trim());
+const untilAt = (lines, i) => UNTIL_RE.test(lines[i] ?? '') || UNTIL_RE.test(lines[i - 1] ?? '');
+// The tests of a file by its lines alone, for one that cannot be read with certainty.
+export const lineCases = text => { const lines = String(text ?? '').split('\n'); return lines.flatMap((l, i) => CASE.test(bare(l)) ? [{name: /(?:def|func)\s+(\w+)/.exec(l)?.[1] ?? /(["'`])(.*?)\1/.exec(l)?.[2] ?? l.trim(), until: untilAt(lines, i), skipped: SKIP.test(bare(l))}] : []); };
+const markUntil = (text, tests) => { const lines = text.split('\n'), ln = at => text.slice(0, at).split('\n').length - 1; for (const t of tests) t.until = untilAt(lines, ln(t.start)) || t.covers.some(k => untilAt(lines, ln(k.at))); return tests; };
+// The tests in a file (repeats kept), each with whether it is skipped and whether it carries an `until:` mark; null when unreadable.
+export function testCases(path, raw) {
+  const text = String(raw ?? '').replace(/\r\n?/g, '\n'), r = read(path, text);
+  return r ? markUntil(text, r.tests).map(t => ({name: t.name, skipped: t.covers.length > 0, until: t.until})) : null;
+}
+const unixLines = raw => String(raw ?? '').replace(/\r\n?/g, '\n');
+const sameChecks = (x, y) => !lacking(x.checks, y.checks).length && !lacking(y.checks, x.checks).length;
+const noNewSkip = (old, now) => old.covers.length > 0 || now.covers.length === 0;
+// Gives each old test its one namesake (`to`, `from`), the most alike first.
+function pairNamesakes(before, after) {
+  const byName = new Map();
+  for (const t of after) byName.set(t.name, [...byName.get(t.name) ?? [], t]);
+  for (const like of [sameChecks, (x, y) => !lacking(x.checks, y.checks).length, () => true]) for (const t of before) {
+    if (t.to) continue;
+    const u = byName.get(t.name)?.find(x => !x.from && like(t, x));
+    if (u) { t.to = u; u.from = t; }
+  }
+}
+// The names of the old tests with no namesake that were neither renamed in the file nor moved to a peer; `peers` is called only when needed.
+function lostTests(before, after, peers) {
+  const spare = after.filter(x => !x.from);
+  const isRenamed = t => {
+    const u = t.checks.length > 0 && spare.find(x => !x.from && noNewSkip(t, x) && sameChecks(t, x));
+    if (u) u.from = t;
+    return !!u;
+  };
+  const isMoved = t => {
+    const u = peers().find(x => !x.used && x.name === t.name && noNewSkip(t, x) && sameChecks(t, x));
+    if (u) u.used = true;
+    return !!u;
+  };
+  return before.filter(t => !t.to && !t.until && !isRenamed(t) && !isMoved(t)).map(t => t.name);
+}
+// Compares a file that stays, old text against new, against `others` ({path: text}); null when either side cannot be read.
+export function compareStays(path, beforeRaw, afterRaw, others = {}) {
+  const old = unixLines(beforeRaw), b = read(path, old), a = read(path, unixLines(afterRaw));
+  if (!b || !a) return null;
+  markUntil(old, b.tests);
+  pairNamesakes(b.tests, a.tests);
+  let peer = null;
+  const peers = () => (peer ??= Object.entries(others).filter(([p]) => mayRun({path}, {path: p})).flatMap(([p, raw]) => read(p, unixLines(raw))?.tests ?? []));
+  const lost = lostTests(b.tests, a.tests, peers), changed = b.tests.filter(t => t.to && t.checks.length > t.to.checks.length).map(t => t.name);
+  const drop = Math.max(0, b.outside.checks.length - a.outside.checks.length);
+  return {lost, changed, checks: lacking(b.outside.checks, a.outside.checks).slice(0, drop).map(c => c.text)};
+}
 
 // `gone` and `fresh`: {path: text} of the test files that are gone and new; `pairs`: Git's [old path, new path].
 // Returns `files`, by path, only where there is something to name: under an old path `lost` and `changed` (test names, repeats kept) and `checks` (assertions lost outside tests);
 // under a new path `skips` and `silences` ({line, text}); `unreadable` is true when the file was judged by its lines alone. `moved`: the tests that moved whole, {name, from, to}.
 export function compareMoves({gone = {}, fresh = {}, pairs = []} = {}) {
-  const side = texts => Object.entries(texts).map(([path, raw]) => { const text = String(raw ?? '').replace(/\r\n?/g, '\n'); return {path, text, ...(read(path, text) ?? {tests: [], unread: true})}; });
+  const side = texts => Object.entries(texts).map(([path, raw]) => { const text = String(raw ?? '').replace(/\r\n?/g, '\n'), r = read(path, text); if (r) markUntil(text, r.tests); return {path, text, ...(r ?? {tests: [], unread: true})}; });
   const olds = side(gone), news = side(fresh), pairOf = new Map(pairs), files = {}, moved = [];
   const paired = (o, n) => pairOf.get(o.path) === n.path;
   // Another language: only an unchanged file counts as moved.
   for (const first of [true, false]) for (const o of olds) if (o.unread && !o.same && !/^(?:js|\.py)$/.test(familyOf(o.path))) {
     const n = news.find(x => !x.same && x.text === o.text && mayRun(o, x) && (!first || paired(o, x)));
-    if (n) { o.same = n.same = true; for (const name of caseNames(o.text)) moved.push({name, from: o.path, to: n.path}); }
+    if (n) { o.same = n.same = true; for (const {name} of lineCases(o.text)) moved.push({name, from: o.path, to: n.path}); }
   }
   // Each old test and its one counterpart: in the paired file before any other, and the most alike first.
   const byName = new Map();
@@ -250,7 +300,7 @@ export function compareMoves({gone = {}, fresh = {}, pairs = []} = {}) {
   }
   const ends = new Map(news.map(n => [n, poolOf(n.outside?.checks ?? [])]));
   for (const o of olds) if (!o.same) {
-    const lines = o.unread ? o.text.split('\n') : [], lost = o.unread ? caseNames(o.text) : o.tests.filter(t => !t.to).map(t => t.name);
+    const lines = o.unread ? o.text.split('\n') : [], lost = o.unread ? lineCases(o.text).filter(t => !t.until).map(t => t.name) : o.tests.filter(t => !t.to && !t.until).map(t => t.name);
     const changed = o.tests.filter(t => t.to && lacking(t.checks, t.to.checks).length).map(t => t.name);
     const reached = news.filter(n => paired(o, n) || o.tests.some(t => t.to?.file === n)).sort((a, b) => paired(o, b) - paired(o, a));
     const checks = o.unread ? lines.filter(l => ASSERT.test(bare(l))).map(l => l.trim()) : beyond(o.outside.checks, reached.map(n => ends.get(n))).map(c => c.text);

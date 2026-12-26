@@ -1,7 +1,7 @@
 // A moved test is compared with its old self (test-moves-core.mjs; capabilities/review.md R7): what is whole needs no reason, what is lost is named.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {compareMoves} from '../../govkit/bin/lib/test-moves-core.mjs';
+import {compareMoves, compareStays, testCases} from '../../govkit/bin/lib/test-moves-core.mjs';
 
 const A = 'tests/test_a.py', B = 'tests/unit/test_b.py', C = 'tests/unit/test_c.py', J = 'tests/a.test.mjs', K = 'tests/unit/b.test.mjs';
 const text = (...lines) => lines.join('\n') + '\n';
@@ -205,4 +205,69 @@ test('a file in another language counts as moved only when it is unchanged', () 
   assert.deepEqual(move(go, go, at), said({moved: ['TestOne']}));
   assert.deepEqual(move(go, `${go}\n`, at), said({lost: ['TestOne'], skips: [2]}));
   assert.deepEqual(move("it('a', () => {});\n", "it('a', () => { });\n", {from: 'tests/a.test.jsx', to: 'tests/b.test.jsx'}), said({lost: ['a']}));
+});
+
+// V3: tests in a file that stays, testCases, and until: marks
+
+test('V3: testCases lists repeats, skipped, and until: on its line or the line above', () => {
+  const src = text(
+    "test('a', () => { assert.ok(1); });",
+    "test('a', () => { assert.ok(2); });",
+    "test.skip('b', () => {});",
+    '// until: 2027-01-01',
+    "test('c', () => { assert.ok(3); });",
+    "test('d', () => { assert.ok(4); }); // until: my-change",
+  );
+  assert.deepEqual(testCases(J, src), [
+    {name: 'a', skipped: false, until: false},
+    {name: 'a', skipped: false, until: false},
+    {name: 'b', skipped: true, until: false},
+    {name: 'c', skipped: false, until: true},
+    {name: 'd', skipped: false, until: true},
+  ]);
+  assert.equal(testCases(J, 'const s = "open\n'), null);
+});
+
+test('V3: compareStays catches swaps, duplicate loss, fewer assertions in staying tests or helpers, and ignores renames, moves, reworded assertions and until:', () => {
+  const swap = compareStays(J, "test('a', () => { assert.equal(1, 1); });\n", "test('b', () => { assert.equal(2, 2); });\n");
+  assert.deepEqual(swap, {lost: ['a'], changed: [], checks: []});
+
+  const rename = compareStays(J, "test('a', () => { assert.equal(1, 1); });\n", "test('b', () => { assert.equal(1, 1); });\n");
+  assert.deepEqual(rename, {lost: [], changed: [], checks: []});
+
+  const moved = compareStays(J, "test('a', () => { assert.equal(1, 1); });\n", '', {[K]: "test('a', () => { assert.equal(1, 1); });\n"});
+  assert.deepEqual(moved, {lost: [], changed: [], checks: []});
+
+  const until = compareStays(J, "// until: my-change\ntest('temp', () => { assert.equal(1, 1); });\n", '');
+  assert.deepEqual(until, {lost: [], changed: [], checks: []});
+
+  const dup = compareStays(J, "test('a', () => { assert.equal(1, 1); });\ntest('a', () => { assert.equal(2, 2); });\n", "test('a', () => { assert.equal(2, 2); });\n");
+  assert.deepEqual(dup, {lost: ['a'], changed: [], checks: []});
+
+  // Removed test with assertions does not mark rest of file; staying test with fewer assertions does, even beside removed/added tests.
+  const dropWithAssert = compareStays(J, "test('a', () => { assert.ok(1); assert.ok(2); });\ntest('b', () => { assert.ok(3); });\n", "test('b', () => { assert.ok(3); });\n");
+  assert.deepEqual(dropWithAssert, {lost: ['a'], changed: [], checks: []});
+
+  const fewerStay = compareStays(J, "test('a', () => { assert.ok(1); });\ntest('b', () => { assert.ok(2); assert.ok(3); });\n", "test('b', () => { assert.ok(2); });\ntest('c', () => { assert.ok(4); assert.ok(5); });\n");
+  assert.deepEqual(fewerStay, {lost: ['a'], changed: ['b'], checks: []});
+
+  // Reworded assertion in staying test or helper does not mark changed/checks; fewer in helper does.
+  const reword = compareStays(J, "const h = x => { assert.equal(x, 1); };\ntest('a', () => { assert.equal(1, 1); });\n", "const h = x => { assert.equal(x, 2); };\ntest('a', () => { assert.equal(1, 2); });\n");
+  assert.deepEqual(reword, {lost: [], changed: [], checks: []});
+
+  const helperLess = compareStays(J, "const h = x => { assert.ok(x); assert.equal(x, 1); };\n", "const h = x => { assert.ok(x); };\n");
+  assert.equal(helperLess.checks.length, 1);
+
+  // Removed file holding only until: tests names nothing.
+  const removedUntil = compareMoves({gone: {[J]: "// until: 2027-01-01\ntest('temp', () => { assert.ok(1); });\n"}});
+  assert.deepEqual(removedUntil.files, {});
+
+  // Unreadable staying file returns null so change-report-core falls back.
+  assert.equal(compareStays(J, 'const s = "open\n', "test('a', () => {});\n"), null);
+
+  // A skipped test (even with a permanent mark) cannot substitute for an active test on rename or peer move.
+  const renameSkip = compareStays(J, "test('a', () => { assert.equal(1, 1); });\n", "test.skip('b', () => { assert.equal(1, 1); }); // permanent: not run\n");
+  assert.deepEqual(renameSkip, {lost: ['a'], changed: [], checks: []});
+  const moveSkip = compareStays(J, "test('a', () => { assert.equal(1, 1); });\n", '', {[K]: "test.skip('a', () => { assert.equal(1, 1); }); // permanent: not run\n"});
+  assert.deepEqual(moveSkip, {lost: ['a'], changed: [], checks: []});
 });

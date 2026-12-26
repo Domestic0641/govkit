@@ -5,7 +5,7 @@ import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirS
 import {tmpdir} from 'node:os';
 import {join, dirname, isAbsolute, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, listAt, planAt} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, listAt, planAt, worktreeTree} from './git-store.mjs';
 import {projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, keyOf as inputKey, resultDigest} from './verification-run.mjs';
@@ -21,10 +21,10 @@ import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStar
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
 import {readTimes, budgetLines, featureSets} from './test-times.mjs';
-import {tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
+import {tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, taskVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
 import {codeSizeOf, reviewLines} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine} from './change-report.mjs';
-import {deliveryReasons} from './reasons-core.mjs';
+import {deliveryReasons, replacedOrGoneLine} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {removeWorktree} from './integrate.mjs';
 export {recordedCheck, passOfEntries, usableSnapshot, changedPaths, fillDelivery, projectCoverage, rewordedRefusal} from './deliver-core.mjs';
@@ -265,29 +265,26 @@ function codeSizeLine(repo, name, {from, head, changed, summary}) {
   const lines = ref => listAt(repo, ref, 'govkit/bin').filter(f => f.endsWith('.mjs')).reduce((n, f) => n + countLines(readAt(repo, ref, f)), 0);
   return sizeLine({base: lines(from), head: lines(head), max: gatesPolicy(repo).config.max_bin_lines, summary});
 }
-// The working files as a git tree, through a copy of the index, so that neither the index nor the files change.
-function worktreeTree(repo) {
-  const dir = mkdtempSync(join(tmpdir(), 'govkit-worktree-')), env = {GIT_INDEX_FILE: join(dir, 'index')};
-  try { git(repo, ['read-tree', 'HEAD'], {env}); git(repo, ['add', '-A'], {env}); return git(repo, ['write-tree'], {env}).trim(); } finally { rmSync(dir, {recursive: true, force: true}); }
-}
+const evidenceAt = (repo, name, ref, worktree) => [...ledgerEntries(readAt(repo, ref, planLedger(name)) ?? ''), ...(worktree ? draftEvidence(repo, name) : [])];
+const startOf = (repo, commit, base) => git(repo, ['merge-base', defaultOrHead(repo), commit], {soft: true})?.trim() || base;
 // What refuses delivery before a run begins (the commit) or at the end of execute (`worktree`: the files as they stand).
-export function deliveryProblemsFor(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
+function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
   const commit = headOf(repo), head = worktree ? worktreeTree(repo) : commit, text = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
-  if (!text) return [];
-  const start = git(repo, ['merge-base', defaultOrHead(repo), commit], {soft: true})?.trim() || base;
-  const plan = parsePlan(text), facts = readChangeFacts(repo, {from: start, head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
-  const testFiles = readTestFiles(repo, head), today = new Date(clock()).toISOString().slice(0, 10);
-  const gatesConfig = gatesPolicy(repo, kitRoot).config;
-  return deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig, kitSource: isKitSource(repo), evidence: [...ledgerEntries(readAt(repo, head, planLedger(name)) ?? ''), ...(worktree ? draftEvidence(repo, name) : [])]});
+  if (!text) return {reasons: [], facts: null, reviewLine: ''};
+  const plan = parsePlan(text), facts = readChangeFacts(repo, {from: startOf(repo, commit, base), head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
+  const testFiles = readTestFiles(repo, head), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
+  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence});
+  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence})};
 }
+export const deliveryProblemsFor = (repo, opts) => deliveryCheckData(repo, opts).reasons;
 // ---- deliverCheck
 export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, spawn = spawnSync}) {
   const ran = [], all = planTasks(repo, name), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = headOf(repo), code = codeId(repo, name, head), onto = defaultTip(repo), flags = [];
   let c = null, bad = null;
   if (project) try { c = readConfig(repo, trustRef(repo)).check; } catch (e) { bad = firstLine(e); }
-  const reasons = deliveryProblemsFor(repo, {name, base, command: c?.command});
-  if (reasons.length) throw refuse('delivery-reasons', 'retry-safe', reasons.join('\n'), NOTHING_WRITTEN);
+  const checked0 = deliveryCheckData(repo, {name, base, command: c?.command});
+  if (checked0.reasons.length) throw refuse('delivery-reasons', 'retry-safe', checked0.reasons.join('\n'), NOTHING_WRITTEN);
   const inputs = checkInputs(repo, {name, base, tasks, snapshot: code}), scope = scopeOf(project, tasks, chosen, limit);
   const structured = prior.filter(p => p?.inputs && p?.verdicts);
   const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
@@ -371,11 +368,12 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     }
     for (const node of proofNodes) if (node.deferred) { const made = state === 'passed' ? coveredProof(node.task, node.spec) : runProofSpec(node.task, node.spec); node.text = made.text; node.results = made.results; delete node.deferred; }
     const proofs = proofNodes.map(n => n.text), proofResults = proofNodes.flatMap(n => n.results);
-    const verdicts = {project: state, tasks: Object.fromEntries(proofResults.map(x => [x.task, x.verdict]))}, proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
+    const verdicts = {project: state, tasks: taskVerdicts(proofResults)}, proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
     const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, projectPrior && "the project's check"].filter(Boolean).join(' and ');
     const reuse = from ? reuseSentence({since: from.ranAt ?? from.head, notRun: did}) : null;
     const start = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim() || base, plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
-    const report = [...readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)}).lines, ...readLengthsLine(repo, head, plan)];
+    const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)});
+    const report = [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan)];
     const mech = mechanicalCheck({report, codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary}), reuse, unplanned, untouched, differs, found, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
     const text = fullText = mechanicalCheckDocument({name, tasks, chosen, base, head, reuse, proofs: proofsText, mech});
     runState = stateOfVerdicts(verdicts, project);

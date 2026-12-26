@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {formatFailureInventory, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
-import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts} from '../../govkit/bin/lib/deliver-core.mjs';
 import {confirmsReview} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
@@ -83,4 +83,42 @@ test('V9: only a delivery review filed after the first independent plan review i
   assert.deepEqual(numbers(none), [1]);
   assert.deepEqual(correctedTasks(none), [1]);
   assert.equal(confirms(none), true);
+});
+
+test('V1: a task verdict needs every command passed, and worse results win in any order', () => {
+  const verdict = (...vs) => taskVerdicts(vs.map(v => ({task: 1, verdict: v})))[1];
+  assert.equal(verdict('passed', 'passed'), 'passed');
+  assert.equal(verdict('failed', 'passed'), 'failed');
+  assert.equal(verdict('passed', 'failed'), 'failed');
+  assert.equal(verdict('failed', 'timed out'), 'timed out');
+  assert.equal(verdict('timed out', 'failed'), 'timed out');
+  assert.equal(verdict('unknown', 'passed'), 'unknown');
+  assert.equal(verdict('passed', 'unknown'), 'unknown');
+  assert.equal(verdict('unknown', 'failed'), 'failed');
+  assert.equal(verdict('failed', 'unknown'), 'failed');
+  assert.equal(verdict('observation', 'timed out'), 'timed out');
+  assert.equal(verdict('observation', 'failed'), 'failed');
+  assert.equal(verdict('observation', 'unknown'), 'unknown');
+  assert.equal(verdict('observation'), 'observation');
+  assert.equal(verdict('observation', 'passed'), 'passed');
+});
+
+test('V2: proofsByTask judges recorded exits against expected exit, including expected output and slow passes', () => {
+  const one = line => proofsByTask(line, new Map([[1, 'aaaaaaaaaaaa']])).get(1).results[0];
+  assert.deepEqual(
+    [one('- task 1 · `cmd` · exit 3 · 0.1 s · expected exit 3').exit, one('- task 1 · `cmd` · exit 3 · 0.1 s · expected exit 3').verdict],
+    [3, 'passed'],
+  );
+  const okOut = one('- task 1 · `cmd` · exit 3 · 0.1 s · expected exit 3 · expected `ok`\n    ok');
+  assert.deepEqual([okOut.exit, okOut.expectedExit, okOut.expected, okOut.verdict], [3, 3, 'ok', 'passed']);
+  const badExit = one('- task 1 · `cmd` · exit 4 · 0.1 s · expected exit 3');
+  assert.deepEqual([badExit.exit, badExit.expectedExit, badExit.verdict], [4, 3, 'failed']);
+  const badOut = one('- task 1 · `cmd` · exit 4 · 0.1 s · expected exit 3 · expected `ok`\n    ok');
+  assert.deepEqual([badOut.exit, badOut.expectedExit, badOut.expected, badOut.verdict], [4, 3, 'ok', 'failed']);
+  const slow = one('- task 1 · `cmd` · passed · 1.5 s (expected 0.1 s) · expected exit 3');
+  assert.deepEqual([slow.exit, slow.expectedExit, slow.verdict], [3, 3, 'passed']);
+  const slowOut = one('- task 1 · `cmd` · passed · 1.5 s (expected 0.1 s) · expected exit 3 · expected `ok`\n    ok');
+  assert.deepEqual([slowOut.exit, slowOut.expectedExit, slowOut.expected, slowOut.verdict], [3, 3, 'ok', 'passed']);
+  assert.equal(one('- task 1 · `cmd` · exit 0 · 0.1 s').verdict, 'passed');
+  assert.equal(one('- task 1 · `cmd` · exit 1 · 0.1 s').verdict, 'failed');
 });

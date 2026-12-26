@@ -7,7 +7,7 @@ import {renderCard, templateOf} from './render.mjs';
 import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, readLedger} from './records.mjs';
 import {git, inCommand, commitOf, readsChanged, readAt, planAt} from './git-store.mjs';
 import {readConfig, CONFIG_FILE} from './config.mjs';
-import {readChangeReport} from './change-report.mjs';
+import {readChangeReport, recordDraftTests} from './change-report.mjs';
 import {projectRulesSection} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {RECORD, isKitBlockUpdate} from './install-core.mjs';
@@ -438,13 +438,13 @@ function advanceRun(ctx, name, opts = {}) {
   if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
   if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, due);
   if (step === 'execute') {
-    const stamp = {date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')};
-    const recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
+    const stamp = {date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')}, recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
     const pending = pendingQueue(repo, t.name), many = ev.verdict.execution.mode === 'worker' && pending.length >= 2, evidence = join(draftDir(repo, t, 'open'), 'plan-ledger.evidence.md');
+    const loop = activeLoopFor(repo, {target: t.label, action: 'execute'}), out = outFor(ctx, {target: t.label, action: 'execute'});
+    if (!opts.check && !loop && !out.length) { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } }
     let cmd = []; try { cmd = readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { /* none */ }
     const deliveryProblems = !pending.length ? [...deliveryProblemsFor(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}), ...tooLow()] : [];
-    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck});
-    Object.assign(f, {loop: activeLoopFor(repo, {target: t.label, action: 'execute'}), out: outFor(ctx, {target: t.label, action: 'execute'}), pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems});
+    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems});
   }
   return said(filed, applied(ctx, t, decideOpen(t, step, f, opts), opts, {text, prior}));
 }

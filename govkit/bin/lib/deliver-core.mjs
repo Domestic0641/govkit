@@ -54,8 +54,11 @@ export function proofsByTask(text, keys) {
     else {
       const command = /^`([^`]+)`/.exec(m[2])?.[1] ?? null, expected = / · expected `([^`]+)`$/.exec(line)?.[1] ?? null;
       const stopped = / · (hang: stopped at|timed out after) /.test(line), killed = / · (killed by|did not run) /.test(line);
-      const stated = / · exit (\d+) · /.exec(line), exit = stated ? Number(stated[1]) : / · passed · /.test(line) ? 0 : null;
-      x.results.push({kind: 'command', command, exit, expected, verdict: stopped ? 'timed out' : killed ? 'failed' : exit === null ? 'unknown' : exit === 0 ? 'passed' : 'failed'});
+      const stated = / · exit (\d+) · /.exec(line), expExit = / · expected exit (\d+)(?= · |$)/.exec(line), expectedExit = expExit ? Number(expExit[1]) : 0;
+      const exit = stated ? Number(stated[1]) : / · passed · /.test(line) ? expectedExit : null;
+      const output = chunk.split('\n').slice(1).map(l => l.startsWith('    ') ? l.slice(4) : l).join('\n');
+      const outputMismatch = expected !== null && !expectedMatches(output, expected);
+      x.results.push({kind: 'command', command, exit, expected, expectedExit: expExit ? expectedExit : null, verdict: stopped ? 'timed out' : killed ? 'failed' : exit === null ? 'unknown' : exit === expectedExit && !outputMismatch ? 'passed' : 'failed'});
     }
     by.set(n, x);
   }
@@ -81,7 +84,13 @@ function verdictsOfMech(mech) {
 export function recordedCheck(e) {
   const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
   if (!m) return null;
-  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech), inputs: inputsOfMech(mech), verdicts: verdictsOfMech(mech), proofResults: [...proofsByTask(section(e, 'Proofs run'), keysOf(mech)).entries()].flatMap(([n, x]) => x.results.map(r => ({...r, task: n})))};
+  const verdicts = verdictsOfMech(mech);
+  const proofResults = [...proofsByTask(section(e, 'Proofs run'), keysOf(mech)).entries()].flatMap(([n, x]) => {
+    const rv = verdicts?.tasks?.[n];
+    const lostFailure = ['failed', 'timed out', 'unknown'].includes(rv) && x.results.every(r => r.verdict === 'passed'); // a recorded failure is never read back as a pass
+    return x.results.map(r => ({...r, ...(lostFailure ? {verdict: rv} : {}), task: n}));
+  });
+  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech), inputs: inputsOfMech(mech), verdicts, proofResults};
 }
 export function passOfEntries(es) {
   for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') {
@@ -202,6 +211,15 @@ export function stateOfVerdicts(verdicts, project) {
   const vs = Object.values(verdicts.tasks ?? {}), projectOk = ['passed', 'none declared'].includes(verdicts.project) || (verdicts.project === 'not run' && !project);
   if (projectOk && vs.every(v => v === 'passed' || v === 'observation')) return 'passed';
   return verdicts.project === 'timed out' || vs.includes('timed out') ? 'timed out' : 'failed';
+}
+const VERDICT_RANK = ['timed out', 'failed', 'unknown', 'passed', 'observation'];
+export function taskVerdicts(results) {
+  const by = new Map();
+  for (const r of results ?? []) {
+    const v = VERDICT_RANK.includes(r.verdict) ? r.verdict : 'unknown', cur = by.get(r.task);
+    if (!cur || VERDICT_RANK.indexOf(v) < VERDICT_RANK.indexOf(cur)) by.set(r.task, v);
+  }
+  return Object.fromEntries(by);
 }
 export function currentResult(rec, {inputs, request = null} = {}, {keyOf, digest} = {}) {
   if (!rec || !TERMINAL.has(rec.state) || !request || rec.inputs !== keyOf(inputs) || !sameScope(rec.request, request)) return null;

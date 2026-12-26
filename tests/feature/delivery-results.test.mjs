@@ -7,7 +7,7 @@ import {writeFileSync, mkdirSync, statSync, readFileSync, rmSync, existsSync, mk
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent} from '../../govkit/bin/lib/deliver.mjs';
-import {recordedLines} from '../../govkit/bin/lib/deliver-core.mjs';
+import {recordedLines, recordedCheck} from '../../govkit/bin/lib/deliver-core.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -244,6 +244,12 @@ test('result: explicit nonzero expected exit, expected output and per-task failu
   assert.deepEqual([r2.kind, r2.exit, r2.expectedExit, r2.expected, r2.verdict], ['command', 4, 3, 'ok', 'failed']);
   assert.ok(!dc.flags.includes('proof failed, task 1'));
   assert.ok(dc.flags.includes('proof failed, task 2'), 'a differing actual exit cannot pass and is attributed to task 2');
+  const recorded = recordedCheck(parseLedger(appendEntry('# L\n', `entry: ?\nkind: delivery-review\nbase: ${dc.head}\n\n## Proofs run\n${dc.proofs}\n\n## Mechanical check\n${dc.mech}\n`)).entries[0]);
+  const again = check(wt, {project: false, prior: [recorded]});
+  assert.equal(again.proofResults.find(x => x.task === 1).verdict, 'passed');
+  assert.equal(again.proofResults.find(x => x.task === 2).verdict, 'failed');
+  assert.ok(!again.flags.includes('proof failed, task 1'));
+  assert.ok(again.flags.includes('proof failed, task 2'));
 }));
 
 test('result: slow wrong output stays failed in the display and on reuse', () => inRepo(repo => {
@@ -379,7 +385,7 @@ test('the check reads moved test files from Git: a move with a dropped test is n
   git(wt, 'mv', 'tests/part.test.mjs', 'tests/unit/part.test.mjs');
   put('tests/unit/part.test.mjs', one('c') + one('d'));
   put('tests/stays.test.mjs', `${one('f')}// permanent: no release on Windows\ntest.skip('g', () => {});\n`);
-  put('plans/p1/change.md', `${readFileSync(join(wt, 'plans/p1/change.md'), 'utf8')}\n- \`tests/part.test.mjs\`: e is gone with what it protected\n`);
+  put('plans/p1/change.md', `${readFileSync(join(wt, 'plans/p1/change.md'), 'utf8')}\n- \`tests/part.test.mjs\`: gone: e is gone with what it protected\n`);
   commit(wt, 'move the tests');
   const dc = check(wt, {tasks: []});
   assert.match(dc.mech, /^- Tests removed or loosened: tests\/part\.test\.mjs \(file removed\): tests lost 1, changed 0, assertions lost outside tests 0$/m);

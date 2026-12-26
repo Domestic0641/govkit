@@ -260,7 +260,7 @@ export function parseExtraFiles(text) {
   if (!sec) return out;
   for (const line of sec.split('\n').slice(1)) {
     const m = /^-\s+([^:]+):\s*(.*)$/.exec(line.trim());
-    if (m) { const p = m[1].trim().replace(/^\.\//, ''); if (p) out.push({path: p, reason: m[2].trim()}); }
+    if (m) { const p = m[1].trim().replace(/^`([^`]+)`$/, '$1').replace(/^\.\//, ''); if (p) out.push({path: p, reason: m[2].trim()}); }
   }
   return out;
 }

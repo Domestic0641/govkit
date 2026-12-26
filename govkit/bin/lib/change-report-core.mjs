@@ -1,5 +1,31 @@
 // What a change's own diff says, for the reviewer and the owner. Pure: diff, manifest and test texts in, lines out. The lines inform and fail nothing.
-import {compareMoves, CASE, ASSERT, SKIP, SILENCE, bare} from './test-moves-core.mjs';
+import {compareMoves, compareStays, testCases, lineCases, CASE, ASSERT, SKIP, SILENCE, bare} from './test-moves-core.mjs';
+
+export const TESTS_ADDED = 'Tests added (written by the command):';
+const TESTS_ADDED_ESC = TESTS_ADDED.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const TESTS_ADDED_LINE = new RegExp(`^${TESTS_ADDED_ESC}[^\\n]*(?:\\n|$)`, 'gm');
+const TESTS_ADDED_HAS = new RegExp(`^${TESTS_ADDED_ESC}`, 'm');
+const TESTS_ADDED_REC = new RegExp(`^${TESTS_ADDED_ESC} \`([^\`]+)\` (\\[.*\\])$`, 'gm');
+export const stripTestsAdded = raw => String(raw ?? '').replace(TESTS_ADDED_LINE, '');
+export const hasTestsAdded = raw => TESTS_ADDED_HAS.test(String(raw ?? ''));
+export function parseTestsAdded(body) {
+  const out = [];
+  for (const m of String(body ?? '').matchAll(TESTS_ADDED_REC)) {
+    let names; try { names = JSON.parse(m[2]); } catch { continue; }
+    out.push({file: m[1], names: Array.isArray(names) ? names.filter(n => typeof n === 'string') : []});
+  }
+  return out;
+}
+export function formatTestsAdded(entries) {
+  const lines = entries.filter(([, ns]) => ns.length).map(([f, ns]) => `${TESTS_ADDED} \`${f}\` ${JSON.stringify(ns)}`);
+  return `${lines.length ? lines.join('\n') : `${TESTS_ADDED} none`}\n`;
+}
+export function addedTestNames(file, nowText, baseText = '') {
+  const texts = [nowText, baseText ?? ''], read = texts.map(x => testCases(file, x));
+  const [now, was] = read.every(Boolean) ? read : texts.map(lineCases);
+  const base = new Map(); for (const t of was) base.set(t.name, (base.get(t.name) ?? 0) + 1);
+  return now.filter(t => !t.until && ((base.get(t.name) ?? 0) > 0 ? (base.set(t.name, base.get(t.name) - 1), false) : true)).map(t => t.name);
+}
 
 export const CODE = /\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|swift|scala|cs|c|h|cc|cpp|hpp|sh|sql|vue|svelte|css|scss|html)$/;
 export const TEST = /(?:^|\/)(?:tests?|__tests__|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)(?:test_[^/]*|conftest)\.py$|_test\.(?:py|go)$/;
@@ -70,7 +96,7 @@ function movedLine(moved) {
 // `before` and `after`: the texts of `manifestPaths(diff)`; `command`: the project's check; `plan`: its Code size bullet.
 // `tests`: the texts of `testPaths(diff)` as {gone, fresh, stays} by path, and Git's `pairs`. A gone or new file with no text here is judged by its lines, as one that stays.
 export function changeFacts({diff = '', before = {}, after = {}, tests: texts = {}, command = [], plan = ''} = {}) {
-  const {gone = {}, fresh = {}, stays = {}, pairs = []} = texts, moves = compareMoves({gone, fresh, pairs});
+  const {gone = {}, fresh = {}, stays = {}, staysBefore = {}, pairs = []} = texts, moves = compareMoves({gone, fresh, pairs});
   const files = filesOf(diff), named = new Set((command ?? []).join(' ').split(/[\s'";&|=]+/).map(w => w.replace(/^\.\//, '')));
   const size = {code: [0, 0], tests: [0, 0], other: [0, 0]}, deps = [], tests = [], rules = [];
   const newDeps = [], loosened = [], ruleFiles = [], skips = [], losses = [];
@@ -90,10 +116,12 @@ export function changeFacts({diff = '', before = {}, after = {}, tests: texts = 
       const marked = added.map(k => ({path, line: k.line, text: k.text, permanent: permanentMark(text, k.line)}));
       skips.push(...marked);
       const unexplained = marked.some(k => k.permanent === null), gonefile = state === 'removed' ? ' (file removed)' : '';
-      if (compared) {
-        quiet = found?.silences?.length ?? 0;
-        if (state === 'removed' && found) {
-          const {lost, changed, checks} = found;
+      const stayed = !state && Object.hasOwn(stays, path) && Object.hasOwn(staysBefore, path) ? compareStays(path, staysBefore[path], stays[path], {...fresh, ...Object.fromEntries(Object.entries(stays).filter(([p]) => p !== path))}) : null;
+      if (compared || stayed) {
+        if (compared) quiet = found?.silences?.length ?? 0;
+        const loss = stayed ?? (state === 'removed' ? found : null);
+        if (loss && (loss.lost.length || loss.changed.length || loss.checks.length)) {
+          const {lost, changed, checks} = loss;
           losses.push({path, lost, changed, checks});
           tests.push(`${path}${gonefile}: tests lost ${lost.length}, changed ${changed.length}, assertions lost outside tests ${checks.length}`); loosened.push(path);
         } else if (unexplained) { tests.push(`${path}: skips added ${marked.length}`); loosened.push(path); }

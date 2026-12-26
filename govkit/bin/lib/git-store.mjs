@@ -307,3 +307,8 @@ export const isAncestor = (repo, a, b) => git(repo, ['merge-base', '--is-ancesto
 // The change file of `name` at a commit ({path, text}), or null.
 export const changeAt = (repo, ref, name) => resolveArtifactAt((r, path) => readAt(repo, r, path), ref, name);
 export const planAt = (repo, ref, name) => changeAt(repo, ref, name)?.text ?? null;
+// The working files as a git tree, through a copy of the index, so that neither the index nor the files change.
+export function worktreeTree(repo) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-worktree-')), env = {GIT_INDEX_FILE: join(dir, 'index')};
+  try { git(repo, ['read-tree', 'HEAD'], {env}); git(repo, ['add', '-A'], {env}); return git(repo, ['write-tree'], {env}).trim(); } finally { rmSync(dir, {recursive: true, force: true}); }
+}

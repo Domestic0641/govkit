@@ -12,6 +12,8 @@ import {workerFromLog} from './measure.mjs';
 import {workerState, lastWords, usageOf, operationsOf, removeWakeup, workerTimes, closeSession, refOwner, pidOfRef} from './launch.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {snapshotOf} from './deliver.mjs';
+import {stripTestsAdded} from './change-report-core.mjs';
+import {recordDraftTests} from './change-report.mjs';
 import {usableSnapshot} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
@@ -47,7 +49,7 @@ const stateLine = h => `${h.id}: ${h.state}${h.taken ? ' (taken into the drafts)
 function draftsOf(repo, h) {
   const t = targetOf(h.plan, NOTHING_WRITTEN), top = stageOf(repo, t) !== 'intent' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
   const live = !!started && started.action === h.action && started.target === h.target, noteHand = () => updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(h.id) ? now : {...now, hands: [...(now.hands ?? []), h.id]}; });
-  return {t, dir, started, live, noteHand};
+  return {t, top, dir, started, live, noteHand};
 }
 // Records a hand failed with its reason, and gives the lines that say so: the worker's state, its last words and the retry.
 export function failHand(ctx, {file, h, why, s, extra = {}}) {
@@ -94,22 +96,24 @@ export function handWait(ctx, {id, timeout = 540}) {
 // A draft seeded before the update has no sha256 in its record: it is untouched only when it is the blank evidence entry of its own header.
 const isBlank = (kitRoot, cur, e) => !!e && cur === newEntry(kitRoot, 'plan-ledger', 'evidence', Object.fromEntries(['plan', 'action', 'route', 'date', 'session', 'base'].map(k => [k, hv(e, k)])));
 // Appends returned entries to the change's draft under its lock, replacing the template's unfilled entries, and checks the draft's receipt.
-function appendEntries(ctx, {h, dir, started, draftFile, draftPath, entries, id}) {
+function appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries, id}) {
   const unlock = takeLock(join(dir, '.start.drafts.lock'), `the drafts of ${h.target}`);
   try {
     const cur = readText(draftPath);
-    const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(e.raw, 'worker', `${id} · ${h.model}`)})) : entries;
+    const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(stripTestsAdded(e.raw), 'worker', `${id} · ${h.model}`)})) : entries;
     const added = taken.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
     let parsed = null; try { parsed = cur === null ? null : parseLedger(cur); } catch { /* append */ }
     const last = parsed ? parsed.entries.findLastIndex(e => hv(e, 'summary') !== '') : -1;
     const seeded = started.drafts?.[draftFile];
     const untouched = cur === null || (seeded && last < 0 && (seeded.sha256 ? sha256(cur) === seeded.sha256 : isBlank(ctx.kitRoot, cur, parsed?.entries[0])));
     const kept = last >= 0 && last < parsed.entries.length - 1 ? serializeLedger({...parsed, entries: parsed.entries.slice(0, last + 1)}) : cur;
-    let have = []; try { have = kept === null ? [] : parseLedger(kept).entries.map(e => e.raw.trim()); } catch { /* none */ }
-    const written = !untouched && taken.every(e => have.includes(e.raw.trim())) ? kept : (untouched ? added : kept.replace(/\n+$/, '') + SEP + added) + '\n';
+    let have = []; try { have = kept === null ? [] : parseLedger(kept).entries.map(e => stripTestsAdded(e.raw).trim()); } catch { /* none */ }
+    const same = !untouched && taken.every(e => have.includes(stripTestsAdded(e.raw).trim()));
+    const written = same ? kept : (untouched ? added : kept.replace(/\n+$/, '') + SEP + added) + '\n';
     if (written !== cur) writeFileSync(draftPath, written);
     const receipt = validateDraft(ctx.kitRoot, written);
     writeFileSync(draftPath, receipt.text);
+    if (h.unit === 'tasks' && !same) recordDraftTests(top, {name: h.plan, draftPath});
     return receipt;
   } finally { unlock(); }
 }
@@ -206,7 +210,7 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
     writeJson(file, {...base, state: 'returned', taken: true, committedEntries, ...after});
     return {output: [`${id}: returned`, `committed: #${questionNum}, #${reportNum}`, ...resultSummary(text)].join('\n') + '\n', state: 'returned', filed: true, committedEntries};
   }
-  const {t, dir, started, live, noteHand} = draftsOf(repo, h);
+  const {t, top, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then ${l && operationsOf(l).wakeup === true ? `run govkit next ${h.plan}` : `run govkit hand wait ${id}`}.`, NOTHING_WRITTEN);
   if (h.unit === 'delivery-review' && git(repo, ['rev-parse', `${h.head}^{tree}`]).trim() !== git(repo, ['rev-parse', 'HEAD^{tree}']).trim()) return failHand(ctx, {file, h, why: "the plan's branch moved since the review was handed; hand it again", s});
   let entries = parseLedger(text).entries;
@@ -234,7 +238,7 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
     // Where a shape was agreed, an incomplete review is not put in the drafts for someone else to complete.
     if (receipt.agreed && !receipt.complete) return failHand(ctx, {file, h, why: `the returned review is incomplete: ${receipt.problems.join('; ')}`, s, extra: {...left, taken: true}});
     writeFileSync(draftPath, receipt.text);
-  } else receipt = appendEntries(ctx, {h, dir, started, draftFile, draftPath, entries, id});
+  } else receipt = appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries, id});
   // A change's complete research is committed on the records branch too, so its plan can cite the numbers (Research relied on).
   const committed = h.unit === 'research' && receipt.complete ? commitChangeResearch(ctx, {repo, dir, h, entries}) : null;
   noteHand();
@@ -272,7 +276,7 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null} = {}) {
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
   const raw = normalResult(readText(join(folder, 'result.md'))), text = h.unit === 'plan-review' && raw ? joinFindings(raw) : raw;
   if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
-  const {t, dir, started, live, noteHand} = draftsOf(repo, h);
+  const {t, top, dir, started, live, noteHand} = draftsOf(repo, h);
   if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}.`, NOTHING_WRITTEN);
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile);
   const extras = Array.isArray(acceptedExtraFiles) ? acceptedExtraFiles.filter(x => x?.path && x?.reason) : [];
@@ -281,7 +285,7 @@ export function fileLoopEvidence(ctx, {id, acceptedExtraFiles = null} = {}) {
     if (extras.length && !/^## Extra files\s*$/m.test(raw)) raw = `${raw.trimEnd()}\n\n## Extra files\n${extras.map(x => `- ${x.path}: ${x.reason}`).join('\n')}\n`;
     return {...e, raw};
   });
-  const receipt = appendEntries(ctx, {h, dir, started, draftFile, draftPath, entries, id});
+  const receipt = appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries, id});
   noteHand();
   const {awaitingFiling: _f, why: _w, ...base} = h;
   writeJson(file, {...base, filed: true, ...(extras.length ? {acceptedExtraFiles: extras} : {})});

@@ -44,3 +44,5 @@ export function recordOf(path) {
 export const REQUIREMENTS_PATH = /^capabilities\/[^/]+\.md$/;
 // Whether `path` is the folder `dir` or lies under it.
 export const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
+// Whether `path` is the change records' folder or lies under it, in any case: no worker writes there.
+export const isPlansPath = p => /^plans(?:\/|$)/i.test(p);
