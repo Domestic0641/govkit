@@ -9,6 +9,8 @@ import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {lengthAt} from '../../govkit/bin/lib/change-report.mjs';
+import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {inRepo, ctx, seed, PLAN, INTENT, intentLedger, git, fill, refused} from './fixtures.mjs';
@@ -71,7 +73,9 @@ const toReview = (repo, plan) => {
   execute(wt);
   return wt;
 };
-const shaped = () => PLAN().replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n\n## Capability deltas');
+const shaped = () => PLAN()
+  .replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n\n## Capability deltas')
+  .replace('## Tasks', '## Expected lengths\n- `search.txt` · 0 → 1\n\n## Tasks');
 const draftOf = wt => join(draftsIn(wt), 'plan-ledger.delivery-review.md');
 
 test('V6: an incomplete review is not filed; a returned one cannot be changed; a "not met" is left only with the owner\'s words', () => inRepo(repo => {
@@ -126,7 +130,7 @@ test('V6: the review of a change with no shape is asked for no section', () => i
 
 const PURE_PLAN = (modulePath = 'search.txt', checkFile = 'tools/purity.mjs') => PLAN()
   .replace('## Capability deltas', `## Target shape\n- \`${modulePath}\` · pure · holds the search\n\n## Capability deltas`)
-  .replace('## Tasks', `## Purity rules\n- \`${modulePath}\` · \`${checkFile}\` · no fs import\n\n## Tasks`)
+  .replace('## Tasks', `## Purity rules\n- \`${modulePath}\` · \`${checkFile}\` · no fs import\n\n## Expected lengths\n- \`${modulePath}\` · 0 → 1\n\n## Tasks`)
   .replace('Write: `search.txt`', `Write: \`search.txt\`, \`${checkFile}\``);
 
 function setCheckScript(wt, scriptLines, checkFile = 'tools/purity.mjs') {
@@ -235,4 +239,88 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   assert.match(gone.form, /^- \[open\] agreed: purity check file missing \(tools\/purity\.mjs\)/m);
   assert.equal(gone.out.state, 'returned', gone.out.output);
   assert.match(advance(gone.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
+}));
+
+const linesOf = n => Array.from({length: n}, (_, i) => `line ${i + 1}`).join('\n') + '\n';
+function reviewAndCheck(wt, shapeAnswers = answers()) {
+  const checked = initiateCheck(wt, targetOf('p1'), {stored: true});
+  const {out, c} = returned(wt, shapeAnswers);
+  assert.equal(out.state, 'returned', out.output);
+  assert.match(advance(c, 'p1').output, /Recorded delivery-review \(passed\)/);
+  return checked;
+}
+
+test('V4: missed length stops acceptance until waived for that exact length, and stops again if the file grows', () => inRepo(repo => {
+  seed(repo);
+  const plan = shaped()
+    .replace('## Expected lengths\n- `search.txt` · 0 → 1', '## Expected lengths\n- `search.txt` · 0 → 100')
+    .replace(/^Where:.*$/m, 'Where: a worker');
+  const wt = openAndPlan(repo, {plan});
+  assert.match(planShown(parsePlan(plan)), /### Expected lengths[\s\S]*`search\.txt` · 0 → 100/);
+  passPlanReview(wt);
+  execute(wt, 'p1', {'search.txt': linesOf(200)});
+  const checked = reviewAndCheck(wt);
+  assert.match(checked.dc.text, /- Expected lengths: `search\.txt` 0 → 100, now 200 \(miss\)/);
+
+  const ask = advance(ctx(wt), 'p1', {check: true}).output;
+  assert.match(ask, /`search\.txt` was expected to end at about 100 lines and has 200 \(100 over\)/);
+  assert.match(ask, /govkit advance p1 --waive "search\.txt at 200 lines" --owner "<their words>"/);
+
+  refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));
+  refused('bad-waiver', () => advance(ctx(wt), 'p1', {waive: 'search.txt at 150 lines', owner: 'yes accept it'}));
+  assert.match(advance(ctx(wt), 'p1', {waive: 'search.txt at 200 lines', owner: 'accept 200 lines'}).output, /Waived "search\.txt at 200 lines"/);
+
+  // Growing the file after the waiver stops acceptance again.
+  writeFileSync(join(wt, 'search.txt'), linesOf(260));
+  git(wt, 'commit', '-q', '-am', 'grew search.txt');
+  const {out, c} = returned(wt, answers());
+  assert.equal(out.state, 'returned', out.output);
+  advance(c, 'p1');
+  refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));
+  advance(ctx(wt), 'p1', {waive: 'search.txt at 260 lines', owner: 'accept 260 lines'});
+
+  const merged = advance(ctx(wt), 'p1', {owner: 'yes, merge it'});
+  assert.match(merged.output, /merged: /);
+  const ledger = readFileSync(join(repo, 'plans', 'p1', 'ledger.md'), 'utf8');
+  assert.match(ledger, /## Waived[\s\S]*- search\.txt at 260 lines: accept 260 lines/);
+}));
+
+test('V4: a folder module is measured by the lines of all its files while lengthAt still treats the tree as 0', () => inRepo(repo => {
+  seed(repo);
+  mkdirSync(join(repo, 'pkg'), {recursive: true});
+  writeFileSync(join(repo, 'pkg', 'a.mjs'), linesOf(10));
+  git(repo, 'add', '-A');
+  git(repo, 'commit', '-q', '-m', 'seed pkg');
+  const plan = PLAN()
+    .replace('## Capability deltas', '## Target shape\n- `pkg` · I/O · holds the files\n\n## Capability deltas')
+    .replace('## Tasks', '## Expected lengths\n- `pkg` · 10 → 20\n\n## Tasks')
+    .replace('Write: `search.txt`', 'Write: `pkg/a.mjs`, `pkg/b.mjs`');
+  const wt = openAndPlan(repo, {plan});
+  passPlanReview(wt);
+  execute(wt, 'p1', {'pkg/a.mjs': linesOf(40), 'pkg/b.mjs': linesOf(50)});
+  assert.equal(lengthAt(wt, 'HEAD', 'pkg'), 0);
+  const checked = initiateCheck(wt, targetOf('p1'), {stored: true});
+  assert.match(checked.dc.text, /- Expected lengths: `pkg` 10 → 20, now 90 \(miss\)/);
+  assert.match(advance(ctx(wt), 'p1', {waive: 'pkg at 90 lines', owner: 'accept folder'}).output, /Waived "pkg at 90 lines"/);
+}));
+
+test('V4: a change inside the margin and an open shape without lengths are accepted with no extra stop', () => inRepo(repo => {
+  seed(repo);
+  const plan = shaped().replace('## Expected lengths\n- `search.txt` · 0 → 1', '## Expected lengths\n- `search.txt` · 0 → 100');
+  const wt = openAndPlan(repo, {plan});
+  passPlanReview(wt);
+  execute(wt, 'p1', {'search.txt': linesOf(110)});
+  reviewAndCheck(wt);
+  assert.match(advance(ctx(wt), 'p1', {owner: 'yes, merge it'}).output, /merged: /);
+}));
+
+test('V4: a change approved with a shape and no lengths is accepted with no extra stop', () => inRepo(repo => {
+  seed(repo);
+  const noLen = PLAN().replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n\n## Capability deltas');
+  const wt = openAndPlan(repo, {plan: noLen});
+  passPlanReview(wt);
+  execute(wt, 'p1', {'search.txt': linesOf(200)});
+  const checked = reviewAndCheck(wt);
+  assert.doesNotMatch(checked.dc.text, /- Expected lengths:/);
+  assert.match(advance(ctx(wt), 'p1', {owner: 'yes, merge it'}).output, /merged: /);
 }));

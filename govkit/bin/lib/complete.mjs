@@ -25,7 +25,8 @@ import {passOfEntries, projectCoverage, reviewBase} from './deliver.mjs';
 import {recordedLines} from './deliver-core.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
-import {parseShape, shapeShown} from './shape-core.mjs';
+import {parseShape, shapeShown, missedLengths} from './shape-core.mjs';
+import {readExpectedLengths} from './change-report.mjs';
 import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines} from './complete-core.mjs';
 
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or stop and ask the owner.';
@@ -76,8 +77,9 @@ export function recordWaiver(ctx, {t, name, owner = '', check = false}) {
   const branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), plan = parsePlan(changeAt(repo, tip, t.name)?.text ?? '');
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
   const existing = listAt(repo, defRef, 'capabilities').filter(p => REQUIREMENTS_PATH.test(p)).flatMap(p => parseRequirements(readAt(repo, defRef, p) ?? '').requirements.filter(r => !r.removed).map(r => r.name));
-  const valid = validWaiverNames(plan, t.name, existing);
-  if (!valid.includes(name)) throw refuse('bad-waiver', 'retry-safe', `"${name}" is not a requirement or scenario of ${t.name} or a requirement in capabilities/; valid names: ${valid.join(', ') || 'none'}.`, 'Nothing was changed.');
+  const missed = tip ? missedLengths(plan, readExpectedLengths(repo, tip, plan)).map(m => m.waiver) : [];
+  const valid = [...validWaiverNames(plan, t.name, existing), ...missed];
+  if (!valid.includes(name)) throw refuse('bad-waiver', 'retry-safe', `"${name}" is not a requirement, scenario or missed length of ${t.name} or a requirement in capabilities/; valid names: ${valid.join(', ') || 'none'}.`, 'Nothing was changed.');
   if (check) return {output: `Would record the waiver of "${name}" for ${t.label}. Nothing was written.\n`, check: true, transition: 'waived'};
   const raw = withoutInstructions(newEntry(kitRoot, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'waiver', route: 'waived', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority: words, summary: `waived: ${name}`})).replace(/(## Rounds answered\n)[\s\S]*?(?=\n## |$)/, `$1- waived: ${name}\n`);
   const lp = join(repo, planLedger(t.name));
@@ -113,7 +115,8 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const run = readRun(repo, t.name), partialCheck = Boolean(run?.request?.tasks?.length);
   const askBase = reviewBase(repo, t);
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
-  const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview});
+  const missed = tip && !merged ? missedLengths(plan, readExpectedLengths(repo, tip, plan)).filter(m => !waivers.some(w => w.name === m.waiver)) : [];
+  const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview, missed});
   if (!merged) notes.push(...raiseNotes(repo, {name: t.name, tip, kitRoot}));
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));

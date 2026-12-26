@@ -73,6 +73,34 @@ export function ruleProblems(plan) {
   });
   return out.length ? [...out, `put this under "## Purity rules" in # Plan:\n${RULE_LINE}`] : [];
 }
+const LENGTH_LINE = '- `<module>` · <lines today> → <lines expected>';
+const isMiss = (e, a) => a - e > 50 && (a - e) * 10 > e;
+export function expectedLengths(plan) {
+  if (!parseShape(plan?.intent?.targetShape).modules.length) return {items: [], bad: []};
+  const items = [], bad = [], seen = new Set(), num = s => Number(s.replace(/,/g, ''));
+  for (const line of bulletsOf(Object.entries(plan?.meaning ?? {}).find(([k]) => k.toLowerCase() === 'expected lengths')?.[1])) {
+    if (line === LENGTH_LINE) continue;
+    const m = /^- `([^`<>]+)`\s*·\s*(\d{1,3}(?:,\d{3})*|\d+)\s*→\s*(\d{1,3}(?:,\d{3})*|\d+)$/.exec(line);
+    if (!m) { bad.push(`Expected lengths: "${line}" does not give a module, lines today and lines expected`); continue; }
+    const path = cleanPath(m[1]);
+    if (seen.has(path)) bad.push(`Expected lengths: \`${path}\` is named twice`);
+    else { seen.add(path); items.push({path, today: num(m[2]), expected: num(m[3])}); }
+  }
+  return {items, bad};
+}
+// Every module of the target shape has an expected length, with no malformed, repeated or unknown line.
+export function lengthProblems(plan) {
+  const mods = parseShape(plan?.intent?.targetShape).modules;
+  if (!mods.length) return [];
+  const {items, bad} = expectedLengths(plan), names = new Set(mods.map(m => m.path));
+  const out = [...bad, ...items.filter(x => !names.has(x.path)).map(x => `Expected lengths: \`${x.path}\` is not in Target shape`), ...mods.filter(m => !items.some(x => x.path === m.path)).map(m => `Expected lengths: \`${m.path}\` has no expected length`)];
+  return out.length ? [...out, `put this under "## Expected lengths" in # Plan:\n${LENGTH_LINE}`] : [];
+}
+export const missedLengths = (plan, actual = {}) => expectedLengths(plan).items.flatMap(({path, expected}) => typeof actual?.[path] === 'number' && isMiss(expected, actual[path]) ? [{path, expected, actual: actual[path], waiver: `${path} at ${actual[path]} lines`}] : []);
+export function lengthsLine(plan, actual = {}) {
+  const {items} = expectedLengths(plan);
+  return items.length ? `- Expected lengths: ${items.map(({path, today, expected}) => typeof actual?.[path] !== 'number' ? `\`${path}\` ${today} → ${expected} (missing)` : `\`${path}\` ${today} → ${expected}, now ${actual[path]}${isMiss(expected, actual[path]) ? ' (miss)' : ''}`).join('; ')}` : '';
+}
 export const RULES = ['one owner', 'pure decisions, thin I/O', 'deep modules', 'share what must change together'];
 const keyOf = (path, rule) => `${path} · ${rule}`;
 const shapeSection = body => /^## Shape\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(String(body ?? ''))?.[1] ?? '';

@@ -117,6 +117,11 @@ Because <the reason>.
 > One line for each module the Intent calls pure: the file of the project's own check that holds the rule, and the rule. It comes in task 1 without blocking on old breaks; write `already holds:` before a rule that is there.
 - `<module>` · `<file of the check>` · <the rule that stops I/O imports>
 
+## Expected lengths
+> When: shape
+> One line for each module of the Intent's `## Target shape`: its lines today (0 when new) and when the work is done, in whole numbers. Acceptance stops on a module that ends more than 10% and more than 50 lines over.
+- `<module>` · <lines today> → <lines expected>
+
 ## Simpler alternatives considered
 > When: beyond
 > One to three simpler ways, the smallest first, or why this is simplest. The owner is asked to choose between them and the plan.

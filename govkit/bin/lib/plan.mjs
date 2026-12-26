@@ -518,7 +518,7 @@ export function decisionsShown(plan) {
 export function planShown(plan, {slots = null, intentChanged = false, gatesConfig = null} = {}) {
   const part = label => { const t = partOf(plan?.meaning, label); return t ? ['', `### ${label}`, '', t] : []; }, rules = placementHighlight(plan);
   const mix = workerMixLines(plan, slots), ex = plan?.executionExceptions;
-  const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'),...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
+  const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'), ...part('Expected lengths'), ...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
     ...(!ex || ex.none || !ex.text?.trim() ? [] : ['', '### Execution exceptions', '', ex.text.trim()]), ...(mix.length ? ['', ...mix] : []), '',
     '### The ratings', '', ...ratingLines(plan.ratings), '', afterYes(plan, gatesConfig)].join('\n');
   const actions = (plan?.actions ?? []).map(a => collapse(String(a).replace(/`/g, ''))).filter(Boolean);

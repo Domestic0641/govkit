@@ -55,6 +55,12 @@ const cases = [
     [/uncommitted changes: a\.txt/, /open finding: still open/], []],
   ['several merge problems are all reported, in order', {dirty: ['search.txt'], staleProof: true, partialCheck: true, conflict: true, conflictFiles: ['search.txt'], mainMoved: true},
     [/uncommitted changes/, /stale proof/, /a full check is still due/, /merge conflicts with main: search\.txt/], [/main moved since the check/]],
+  ['V3: missed length is a note in preview', {preview: true, missed: [{path: 'lib/a.mjs', expected: 100, actual: 200, waiver: 'lib/a.mjs at 200 lines'}]},
+    [], [/`lib\/a\.mjs` was expected to end at about 100 lines and has 200 \(100 over\)\. Ask the owner whether to accept that length or go on with the work\. To accept, first run: govkit advance p1 --waive "lib\/a\.mjs at 200 lines" --owner "<their words>"/]],
+  ['V3: missed length is a problem at acceptance', {preview: false, missed: [{path: 'lib/a.mjs', expected: 100, actual: 200, waiver: 'lib/a.mjs at 200 lines'}]},
+    [/`lib\/a\.mjs` was expected to end at about 100 lines and has 200 \(100 over\)\. Ask the owner whether to accept that length or go on with the work\. To accept, first run: govkit advance p1 --waive "lib\/a\.mjs at 200 lines" --owner "<their words>"/], []],
+  ['V3: missed length is ignored once merged', {merged: true, missed: [{path: 'lib/a.mjs', expected: 100, actual: 200, waiver: 'lib/a.mjs at 200 lines'}]},
+    [], []],
 ];
 
 test('acceptanceProblems: each missing condition produces the same problem or note for preview and acceptance', () => {

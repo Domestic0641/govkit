@@ -8,5 +8,5 @@ Use for refactoring, cleanup changes and audits of existing code or tests.
 4. **Hold behaviour still.** Pin outputs at the boundary with a few temporary tests, move the code, then delete those tests (`testing`).
 5. **Work in whole slices.** Take one subsystem at a time, with a builder who can hold all of it in context. Commit each slice only when its tests pass, and leave no old path beside the new one.
 6. **Replace slow tests by what they protect.** List it for each old test, then keep, replace or drop it. Break the behaviour on purpose once to see the replacement fail. Delete the old tests in the same slice.
-7. **Separate the goal from the measurement.** State the starting figure and the expected saving. At the first miss, ask the owner whether to accept the result or go on.
+7. **Separate the goal from the measurement.** The plan's `## Expected lengths` gives each module's length today and the length expected. At the first miss, ask the owner whether to accept the result or go on; acceptance stops on a module well over its figure.
 8. **Answer for the shape.** Before delivery, read each module against the four judged rules of `code-design`. Fix what is not met, or ask the owner to leave it. Passing checks do not show that the shape was reached.

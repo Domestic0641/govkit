@@ -2,7 +2,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseLedger, readLedger, validateDraft, withoutInstructions} from './records.mjs';
-import {git, readAt, commitOf, planAt} from './git-store.mjs';
+import {commitOf, planAt} from './git-store.mjs';
 import {parsePlan} from './plan.mjs';
 import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, answerForm, answerProblems} from './shape-core.mjs';
 import {normalResult} from './hand-core.mjs';
@@ -10,6 +10,7 @@ import {joinFindings} from './finding-core.mjs';
 import {hv} from './target-core.mjs';
 import {hands, checkouts} from './hand-store.mjs';
 import {reviewReadiness} from './deliver.mjs';
+import {lengthAt} from './change-report.mjs';
 import {targetOf, draftDir, readStart} from './target.mjs';
 
 const shapeAt = (repo, name, ref = 'HEAD') => parseShape(parsePlan(planAt(repo, ref, name) ?? '').intent?.targetShape);
@@ -28,14 +29,6 @@ function storedCheck(repo, name, kitRoot) {
 const ledgerOf = (repo, name) => { try { return parseLedger(readLedger(repo, name)).entries; } catch { return []; } };
 const entryOf = text => { try { return parseLedger(withoutInstructions(joinFindings(text))).entries[0] ?? null; } catch { return null; } };
 
-// The number of lines of the file at `ref` (0 for a folder), or nothing when it is not there.
-function lengthAt(repo, ref, path) {
-  const type = git(repo, ['cat-file', '-t', `${ref}:${path}`], {soft: true})?.trim();
-  if (type === 'tree') return 0;
-  if (type !== 'blob') return undefined;
-  const text = readAt(repo, ref, path);
-  return text ? text.replace(/\n$/, '').split('\n').length : 0;
-}
 const lengthsAt = (repo, ref, paths) => Object.fromEntries(paths.map(p => [p, lengthAt(repo, ref, p)]));
 
 // The reviewer's form with the lines of the answers in its `## Shape`; unchanged where no shape was agreed. The kit has filled `entry` with the check.

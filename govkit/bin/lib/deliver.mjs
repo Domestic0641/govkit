@@ -23,7 +23,7 @@ import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './pla
 import {readTimes, budgetLines, featureSets} from './test-times.mjs';
 import {tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
 import {codeSizeOf, reviewLines} from './change-report-core.mjs';
-import {readChangeFacts, readTestFiles} from './change-report.mjs';
+import {readChangeFacts, readTestFiles, readLengthsLine} from './change-report.mjs';
 import {deliveryReasons} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {removeWorktree} from './integrate.mjs';
@@ -374,8 +374,8 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const verdicts = {project: state, tasks: Object.fromEntries(proofResults.map(x => [x.task, x.verdict]))}, proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
     const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, projectPrior && "the project's check"].filter(Boolean).join(' and ');
     const reuse = from ? reuseSentence({since: from.ranAt ?? from.head, notRun: did}) : null;
-    const start = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim() || base, summary = parsePlan(planAt(repo, head, name) ?? '').meaning['Executive summary'];
-    const report = readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)}).lines;
+    const start = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim() || base, plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
+    const report = [...readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)}).lines, ...readLengthsLine(repo, head, plan)];
     const mech = mechanicalCheck({report, codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary}), reuse, unplanned, untouched, differs, found, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
     const text = fullText = mechanicalCheckDocument({name, tasks, chosen, base, head, reuse, proofs: proofsText, mech});
     runState = stateOfVerdicts(verdicts, project);

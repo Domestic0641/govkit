@@ -83,9 +83,9 @@ Every addition is shown to be needed, not duplicative, and in proportion to the 
 
 #### Scenario: Growth is shown beside what it buys
 - WHEN the owner is asked to approve a plan or accept a delivery
-- THEN the ask shows expected or actual growth of code and tests and what was removed, with no fixed quota and without blocking on the total
+- THEN the ask shows expected or actual growth of code and tests and what was removed, with no fixed quota and without blocking on the total; where the Intent agreed a target shape, the plan gives each of its modules an expected length, and a module that ends more than 10% and more than 50 lines over it stops acceptance until the owner accepts that length in their own words
 
-(plan `testing-and-structure-controls`)
+(plan `a-missed-prediction-stops`)
 
 ### Requirement: Exact structure rules stop, judgements are shown (R6)
 Each project's exact structure rules run in its own delivery check, in any language, over every file the project ships, using one list of pure modules shared with the delivery review, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.

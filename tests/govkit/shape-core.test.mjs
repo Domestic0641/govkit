@@ -1,7 +1,7 @@
 // V1, V2: what a target shape and its purity rules are refused for. V5, V7: what a review's answers are refused for, and what the owner is shown.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseShape, shapeProblems, ruleProblems, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseShape, shapeProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {shownProblems} from '../../govkit/bin/lib/follow-up-core.mjs';
 
@@ -223,4 +223,69 @@ test('V3: answerForm and answerProblems enforce Pure list, Extra pure dispositio
 
   const entry = {number: 7, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\nPure list: pyproject.toml: app.core\n${ans}`};
   assert.match(shapeShown(pureShape, [entry]), /- Pure list: pyproject\.toml: app\.core$/m);
+});
+
+const lengthPlan = ({shape = PURE, lengths = null} = {}) => parsePlan(`# Intent
+
+## Target shape
+${shape}
+
+# Plan
+${lengths === null ? '' : `\n## Expected lengths\n${lengths}\n`}
+## Tasks
+### 1. First
+Write: \`lib/a.mjs\`
+- 1.1 (no file): done
+`);
+
+test('V1: lengthProblems refuses missing, malformed, repeated and unknown lines with the form; no shape, none and filled pass', () => {
+  const cases = [
+    [null, /`lib\/a\.mjs` has no expected length/],
+    ['- `lib/a.mjs` · 100', /does not give a module, lines today and lines expected/],
+    ['- `lib/a.mjs` · 100 → 120\n- `lib/a.mjs` · 100 → 130', /`lib\/a\.mjs` is named twice/],
+    ['- `lib/a.mjs` · 100 → 120\n- `lib/other.mjs` · 10 → 20', /`lib\/other\.mjs` is not in Target shape/],
+  ];
+  for (const [lengths, what] of cases) {
+    const out = lengthProblems(lengthPlan({lengths}));
+    assert.match(out[0] ?? '', what, String(lengths));
+    assert.match(out.at(-1), /^put this under "## Expected lengths" in # Plan:\n- `<module>` · <lines today> → <lines expected>$/);
+  }
+  for (const o of [
+    {shape: '', lengths: null},
+    {shape: '- none: nothing moves', lengths: null},
+    {lengths: '- `new: ./lib/a.mjs` · 1,000 → 2,700'},
+  ]) assert.deepEqual(lengthProblems(lengthPlan(o)), [], JSON.stringify(o));
+});
+
+test('V2: missedLengths uses integer math (>10% and >50 lines) and lengthsLine formats each case', () => {
+  const p = lengthPlan({shape: '- `a.mjs` · pure · a\n- `b.mjs` · pure · b\n- `c.mjs` · pure · c', lengths: '- `a.mjs` · 2,000 → 2,700\n- `b.mjs` · 100 → 100\n- `c.mjs` · 0 → 0'});
+  assert.deepEqual(missedLengths(p, {'a.mjs': 3030, 'b.mjs': 160, 'c.mjs': 51}), [
+    {path: 'a.mjs', expected: 2700, actual: 3030, waiver: 'a.mjs at 3030 lines'},
+    {path: 'b.mjs', expected: 100, actual: 160, waiver: 'b.mjs at 160 lines'},
+    {path: 'c.mjs', expected: 0, actual: 51, waiver: 'c.mjs at 51 lines'},
+  ]);
+  // Boundaries that are NOT misses: 149 vs 100, exact 50 over, exact 10% over (610 -> 671), shorter, missing, 0 vs 0, 50 vs 0
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 149}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 150}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 610'}), {'lib/a.mjs': 671}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 80}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 50}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 0}), []);
+  assert.equal(lengthsLine(lengthPlan({lengths: null}), {}), '');
+  assert.equal(
+    lengthsLine(p, {'a.mjs': 3030, 'b.mjs': 110, 'c.mjs': 0}),
+    '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100, now 110; `c.mjs` 0 → 0, now 0',
+  );
+  assert.equal(
+    lengthsLine(p, {'a.mjs': 3030}),
+    '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100 (missing); `c.mjs` 0 → 0 (missing)',
+  );
+  // A plan with no agreed modules ignores any filled length rows (absent shape or explicit "none")
+  for (const shape of ['', '- none: nothing moves']) {
+    const noShape = lengthPlan({shape, lengths: '- `search.txt` · 0 → 100'});
+    assert.deepEqual(lengthProblems(noShape), [], shape || 'absent');
+    assert.deepEqual(missedLengths(noShape, {'search.txt': 200}), [], shape || 'absent');
+    assert.equal(lengthsLine(noShape, {'search.txt': 200}), '', shape || 'absent');
+  }
 });

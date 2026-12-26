@@ -84,8 +84,8 @@ test('V3: review lines pin pure-module lines ahead of the 30-line cap when >30 m
 });
 
 test('acceptance repeats the report lines and the size budget line, not the lines for review', () => {
-  const mech = [...changeFacts().lines, "- Code size: govkit/bin/ has 9 lines, 1 over its budget of 8; this change's own growth +1 · why", '- Changed outside all task write scopes: none', '- Project check: `t` passed · 1 s', '    For review: duplicate'].join('\n');
-  assert.deepEqual(recordedLines([], mech).split('\n').map(l => l.slice(0, l.indexOf(':'))), ['- Size', '- New dependencies', '- Tests removed or loosened', '- Rules loosened or changed', '- Code size']);
+  const mech = [...changeFacts().lines, '- Expected lengths: `a.mjs` 10 → 20, now 80 (miss)', "- Code size: govkit/bin/ has 9 lines, 1 over its budget of 8; this change's own growth +1 · why", '- Changed outside all task write scopes: none', '- Project check: `t` passed · 1 s', '    For review: duplicate'].join('\n');
+  assert.deepEqual(recordedLines([], mech).split('\n').map(l => l.slice(0, l.indexOf(':'))), ['- Size', '- New dependencies', '- Tests removed or loosened', '- Rules loosened or changed', '- Expected lengths', '- Code size']);
 });
 
 test('the moved-whole and permanent-skip lines appear only when there are any, and acceptance repeats them', () => {

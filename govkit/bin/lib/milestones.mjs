@@ -46,7 +46,7 @@ import {didYouMean} from './suggest.mjs';
 import {citedLines} from './research.mjs';
 import {followUpsOf} from './follow-up.mjs';
 import {citationProblem, evidenceCited, strategyProblems, designProblems,queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
-import {shapeProblems, ruleProblems, shapeAgreed} from './shape-core.mjs';
+import {shapeProblems, ruleProblems, lengthProblems, shapeAgreed} from './shape-core.mjs';
 import {returnedReview} from './shape.mjs';
 import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 
@@ -295,7 +295,7 @@ function planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks}) 
   const {repo, kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx;
   const research = readResearch(repo, plan.research.cited).map(x => { let e; try { e = parseLedger(x.text).entries[0]; } catch { /* unreadable */ } return e ? {entry: x.n, kind: hv(e, 'kind')} : null; }).filter(Boolean);
   const bad = checkPlan(plan, {research, placeholders: templatePlaceholders(kitRoot), forAsk: Boolean(asks), format: 'unified-1', gatesConfig: gatesLoaded.config, kitSource: isKitSource(repo), ceiling: exceptionContextOf({ledgerText: asks ? '' : ledgerText, planText: text, slots: resolveProfiles({kitRoot, repo, env})})});
-  return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`), ...ruleProblems(plan)];
+  return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`), ...ruleProblems(plan), ...lengthProblems(plan)];
 }
 
 function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null) {

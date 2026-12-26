@@ -49,6 +49,10 @@ export function acceptanceProblems(f = {}) {
     if (f.edits?.length) problems.push(`the change's branch edits ${f.edits.join(', ')} directly; requirements change only through the change's Capability blocks`);
     if (f.drift?.length) problems.push(`the change is stale: ${f.drift.join('; ')}; revise its Capability blocks and have the owner approve the Intent again`);
     if (f.conflict) problems.push(`the merge conflicts with ${f.def}${f.conflictFiles?.length ? `: ${f.conflictFiles.join(', ')}` : ''}`);
+    for (const m of f.missed ?? []) {
+      const msg = `\`${m.path}\` was expected to end at about ${m.expected} lines and has ${m.actual} (${m.actual - m.expected} over). Ask the owner whether to accept that length or go on with the work. To accept, first run: govkit advance ${f.name} --waive "${m.waiver}" --owner "<their words>"`;
+      (f.preview ? notes : problems).push(msg);
+    }
     if (f.mainMoved) notes.push(`${f.def} moved since the check; the check will run again at merge`);
   }
   return {problems, notes};
