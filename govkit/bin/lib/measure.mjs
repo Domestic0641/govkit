@@ -20,8 +20,11 @@ import {hv, firstLine} from './target-core.mjs';
 import {stripOwnerAnnotation} from './complete-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {agentsDir, readAgent, idOfFile} from './session.mjs';
+import {EFFORTS} from './profiles.mjs';
 
 const ROLES = ['planning', 'reviews', 'tasks', 'research', 'other'], KEYS = ['input', 'output', 'cache-read', 'cache-write', 'cache-write-1h'];
+// A model name carries the effort it ran at; a price is per model, the same at every effort. Longest first, so `-xhigh` is not read as `-high`.
+const EFFORT_SUFFIX = new RegExp(`-(${[...EFFORTS].sort((a, b) => b.length - a.length).join('|')})$`);
 const UNIT_ROLE = {planning: 'planning', tasks: 'tasks', research: 'research', 'plan-review': 'reviews', 'delivery-review': 'reviews'};
 // {models: {<name>: {input, output, 'cache-read', 'cache-write'}}, date, source} from config/prices.yaml (dollars per million tokens).
 export function loadPrices(kitRoot) {
@@ -126,7 +129,7 @@ function agentsOf(root, {name, worktree, top, ids}) {
 function priceOf(byModel, prices) {
   let cost = null; const unpriced = {};
   for (const [model, t] of Object.entries(byModel)) {
-    const p = prices.models[model.split('/').at(-1).replace(/-(low|medium|high)$/, '')];
+    const p = prices.models[model.split('/').at(-1).replace(EFFORT_SUFFIX, '')];
     if (!p || KEYS.some(k => typeof p[k] !== 'number')) { unpriced[model] = t; continue; }
     cost += (t.input * p.input + t.output * p.output + t.cacheRead * p['cache-read'] + (t.cacheWrite - t.cacheWrite1h) * p['cache-write'] + t.cacheWrite1h * p['cache-write-1h']) / 1e6;
   }
