@@ -236,7 +236,7 @@ test('Verify and Accept: the delivery check is started, and acceptance needs the
     const old = decideOpen(t, 'deliver-check', facts({readiness: {state}}), {check: true}).result.output;
     assert.ok(old.endsWith(`The last delivery check (${state}) was for older code or settings; run it again: govkit deliver-check p1.\n`), old);
   }
-  assert.deepEqual(kinds(decideOpen(t, 'deliver-check', facts(), {})), ['deliver-check']);
+  assert.deepEqual(decideOpen(t, 'deliver-check', facts(), {}).effects, [{kind: 'commit', message: 'deliver-check: records corrected (plan p1)\n', paths: ['plans/p1'], ifChanged: true}, {kind: 'deliver-check'}]);
   assert.deepEqual(kinds(decideOpen(t, 'delivery-review', facts({review: {...returned('passed', null), hand: '/h/r1'}}), {})), ['append', 'take-hand', 'commit']);
   assert.match(decideOpen(t, 'accept', facts(), {check: true}).result.output, /Ask the owner, then: govkit advance p1/);
   refused('owner-action', () => decideOpen(t, 'accept', facts(), {}), /Accepted needs the owner's yes/);

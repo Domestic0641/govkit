@@ -397,3 +397,27 @@ test('V2: a recorded proof with the right exit and the wrong output is read back
   const rcPass = recordedCheck(passedEntry);
   assert.equal(rcPass.proofResults[0].verdict, 'passed');
 });
+
+test('V1: deliveryReasons checks fix proofs for missing, duplicate, missing patch, test/plans path, and empty reason', () => {
+  const withProofs = body => parsePlan(`# Intent\n# Plan\n# Delivery\n## Proof of fixes\n${body}\n`);
+  const miss = deliveryReasons({fixIds: ['10.9'], plan: withProofs('')});
+  assert.equal(miss[0], 'Proof of fixes: finding 10.9 was corrected and has no proof; under # Delivery, in ## Proof of fixes, write - 10.9: `<command that runs its test>` with a diff block below it that takes out only this correction, or - 10.9: no test: <why this fix needs none>');
+
+  const dup = deliveryReasons({fixIds: ['10.9'], plan: withProofs('- 10.9: no test: one\n- 10.9: no test: two')});
+  assert.match(dup[0], /10\.9.*two entries/);
+
+  const noPatch = deliveryReasons({fixIds: ['10.9'], plan: withProofs('- 10.9: `node --test a.test.mjs`')});
+  assert.match(noPatch[0], /10\.9.*no diff patch/);
+
+  const emptyReason = deliveryReasons({fixIds: ['10.4'], plan: withProofs('- 10.4: no test:   ')});
+  assert.match(emptyReason[0], /10\.4.*empty no test reason/);
+
+  for (const badPath of ['tests/a.test.mjs', 'plans/p1/change.md', 'src/foo.test.js']) {
+    const body = `- 10.9: \`node --test\`\n  \`\`\`diff\n  --- a/${badPath}\n  +++ b/${badPath}\n  @@ -1 +1 @@\n  -a\n  +b\n  \`\`\``;
+    const bad = deliveryReasons({fixIds: ['10.9'], plan: withProofs(body)});
+    assert.match(bad[0], new RegExp(`10\\.9.*${badPath.replace(/\./g, '\\.')}`), badPath);
+  }
+
+  const good = `- 10.9: \`node --test a.test.mjs\`\n  \`\`\`diff\n  --- a/src/a.mjs\n  +++ b/src/a.mjs\n  @@ -1 +1 @@\n  -a\n  +b\n  \`\`\`\n- 10.4: no test: comment only`;
+  assert.deepEqual(deliveryReasons({fixIds: ['10.9', '10.4'], plan: withProofs(good)}), []);
+});

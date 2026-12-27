@@ -1,5 +1,7 @@
 // Pure finding helpers. Ledger parsing is supplied by the caller as `parseLedger` so this module has zero I/O imports.
 import {isIntentYes} from './target-core.mjs';
+import {TEST} from './change-report-core.mjs';
+import {isPlansPath} from './paths.mjs';
 export const SETTLES = ['corrected', 'accepted', 'dropped'], TOUCHES = ['meaning', 'tasks', 'delivery'];
 export const LINE = /^- \[(open|note|corrected|accepted|narrowed|rejected|dropped)\] ?(.*)$/;
 const INDENTED_LINE = /^[ \t]+(- \[(?:open|note|corrected|accepted|narrowed|rejected|dropped)\] ?.*)$/;
@@ -16,9 +18,18 @@ export const ownerWordsOf = text => {
 };
 // Whether the owner accepted a finding as a known limit: their words stand on its line.
 export const ownerAccepted = f => f.status === 'accepted' && Boolean(ownerWordsOf(f.text));
+// Tells for each line of a record, asked in order, whether it is a command's output (`## Proofs run`, `## Mechanical check`), which holds no finding.
+const outputLines = () => {
+  let inside = false;
+  return l => {
+    if (/^(?:## |entry:)/.test(l)) inside = /^## (?:Proofs run|Mechanical check)[ \t]*$/.test(l);
+    return inside;
+  };
+};
 export function joinFindings(text) {
-  const out = []; let inF = false;
+  const out = [], isOutput = outputLines(); let inF = false;
   for (const l of String(text ?? '').split('\n')) {
+    if (isOutput(l)) { out.push(l); inF = false; continue; }
     const ind = INDENTED_LINE.exec(l);
     if (LINE.test(l)) { out.push(l); inF = true; }
     else if (ind) { out.push(ind[1]); inF = true; }
@@ -28,8 +39,8 @@ export function joinFindings(text) {
   return out.join('\n');
 }
 const bodyFindings = body => {
-  const out = [];
-  for (const line of joinFindings(body).split('\n')) { const m = LINE.exec(line); if (m) out.push({status: m[1], text: m[2], line}); }
+  const out = [], isOutput = outputLines();
+  for (const line of joinFindings(body).split('\n')) { const m = isOutput(line) ? null : LINE.exec(line); if (m) out.push({status: m[1], text: m[2], line}); }
   return out;
 };
 // Whether every stopping finding in an entry body was accepted with the owner's words.
@@ -55,7 +66,10 @@ export function findingsOf(parseLedger, text, label = null) {
   return out;
 }
 // The text with the k-th (from 0) of its finding lines replaced by `now`.
-export const withLine = (text, k, now) => { let i = 0; return text.replace(/\r\n/g, '\n').split('\n').map(x => (LINE.test(x) || INDENTED_LINE.test(x)) && i++ === k ? now : x).join('\n'); };
+export function withLine(text, k, now) {
+  const isOutput = outputLines(); let i = 0;
+  return text.replace(/\r\n/g, '\n').split('\n').map(x => !isOutput(x) && (LINE.test(x) || INDENTED_LINE.test(x)) && i++ === k ? now : x).join('\n');
+}
 // The rounds since the owner last answered, from a plan ledger's text alone: {count, entries}. A round is a returned review of one kind
 // (plan-review or delivery-review) with findings, since the last pass of that kind or the owner's last real answer. An approval marked
 // `auto-` is not an owner's answer, and neither is an owner-answer that names no round. A ledger that cannot be parsed throws.
@@ -94,3 +108,49 @@ export function roundsSince(parseLedger, text, cycle = null) {
   return {count: picked.length, entries: picked};
 }
 export const idOf = f => `${f.entry}.${f.n}`;
+
+export const fixesToProve = review => !review || (review.header.find(h => h.key === 'route')?.value ?? '').trim() === 'passed'
+  ? [] : bodyFindings(review.body).map((f, i) => ({...f, id: `${review.number}.${i + 1}`})).filter(f => f.status === 'corrected').map(f => f.id);
+const fenceOpen = line => {
+  const m = /^( *)(`{3,}|~{3,})(.*)$/.exec(line);
+  return m && !(m[2][0] === '`' && m[3].includes('`')) ? {char: m[2][0], length: m[2].length, indent: m[1].length, lang: m[3].trim().toLowerCase()} : null;
+};
+const closesFence = (line, fence) => { const m = /^ *(`+|~+)[ \t]*$/.exec(line); return !!m && m[1][0] === fence.char && m[1].length >= fence.length; };
+function fixProofOf(line) {
+  const m = /^- (\d+\.\d+):[ \t]*(.*)$/.exec(line);
+  if (!m) return null;
+  const noTest = /^no test:[ \t]*(.*)$/i.exec(m[2]);
+  return noTest ? {id: m[1], reason: noTest[1].trim()} : {id: m[1], test: (/^`([^`]+)`/.exec(m[2])?.[1] ?? '').trim(), patch: ''};
+}
+// The entries of `## Proof of fixes`: {id, test, patch} or {id, reason}. A diff block belongs to the entry above it, less its fence's indent.
+export function parseFixProofs(text) {
+  const out = []; let fence = null, buf = [];
+  const keepPatch = () => { const cur = out.at(-1); if (cur && 'test' in cur && fence.lang === 'diff') cur.patch = buf.map(l => `${l}\n`).join(''); };
+  for (const line of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
+    if (!fence) {
+      fence = fenceOpen(line); buf = [];
+      const entry = fence ? null : fixProofOf(line);
+      if (entry) out.push(entry);
+    } else if (closesFence(line, fence)) { keepPatch(); fence = null; }
+    else buf.push(line.slice(Math.min(line.search(/\S|$/), fence.indent)));
+  }
+  return out;
+}
+const patchPaths = patch => [...new Set(String(patch ?? '').split('\n').flatMap(l => {
+  const d = /^diff --git a\/(.+?) b\/(.+)$/.exec(l), h = /^(?:---|\+\+\+) (?:[ab]\/)?(.+)$/.exec(l);
+  return d ? [d[1], d[2]] : h ? [h[1]] : [];
+}).map(p => p.split('\t')[0].trim().replace(/^\.\//, '')).filter(p => p && p !== '/dev/null'))];
+export const isBadFixPath = p => TEST.test(p) || isPlansPath(p);
+export function fixProofProblems(ids, proofs) {
+  return (ids ?? []).flatMap(id => {
+    const found = (proofs ?? []).filter(p => p.id === id);
+    if (!found.length) return [`Proof of fixes: finding ${id} was corrected and has no proof; under # Delivery, in ## Proof of fixes, write - ${id}: \`<command that runs its test>\` with a diff block below it that takes out only this correction, or - ${id}: no test: <why this fix needs none>`];
+    if (found.length > 1) return [`Proof of fixes: finding ${id} has two entries; keep one`];
+    const p = found[0];
+    if ('reason' in p) return p.reason.trim() ? [] : [`Proof of fixes: finding ${id} has an empty no test reason; say why this fix needs none`];
+    if (!p.test.trim()) return [`Proof of fixes: finding ${id} has no test command; write - ${id}: \`<command>\` with a diff block below it`];
+    if (!p.patch.trim()) return [`Proof of fixes: finding ${id} has no diff patch; add a diff block below - ${id}: \`${p.test}\``];
+    const bad = patchPaths(p.patch).filter(isBadFixPath);
+    return bad.length ? [`Proof of fixes: finding ${id} patch touches ${bad.join(', ')} (a test file or under plans/); take out only the fix, not a test or plan record`] : [];
+  });
+}

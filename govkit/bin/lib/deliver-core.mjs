@@ -69,9 +69,9 @@ const flagsOf = mech => /^flags: (.*)$/m.exec(mech)?.[1].split('; ').filter(f =>
 function inputsOfMech(mech) {
   const m = /^- Inputs: version (\d+) · project ([0-9a-f]{64})(.*)$/m.exec(mech ?? '');
   if (!m) return null;
-  const policy = /· policy (sha256:[0-9a-f]{64})/.exec(m[3])?.[1] ?? null, proofs = {};
+  const policy = /· policy (sha256:[0-9a-f]{64})/.exec(m[3])?.[1] ?? null, fixes = /· fixes ([0-9a-f]{64})/.exec(m[3])?.[1] ?? null, proofs = {};
   for (const x of m[3].matchAll(/· proof (\d+) ([0-9a-f]{64})/g)) proofs[Number(x[1])] = x[2];
-  return {version: Number(m[1]), project: m[2], ...(policy ? {policyDigest: policy} : {}), proofs};
+  return {version: Number(m[1]), project: m[2], ...(policy ? {policyDigest: policy} : {}), ...(fixes ? {fixes} : {}), proofs};
 }
 function verdictsOfMech(mech) {
   const m = /^- Verdicts: (.*)$/m.exec(mech ?? ''); if (!m) return null;
@@ -80,6 +80,19 @@ function verdictsOfMech(mech) {
   const tasks = {};
   for (const x of m[1].matchAll(/(?:^|; )task (\d+) ([a-z ]+)/g)) { const v = x[2].trim(); if (KNOWN_VERDICTS.has(v)) tasks[Number(x[1])] = v; }
   return {project, tasks};
+}
+export const fixProofLines = (proofs, tried = []) => {
+  const by = new Map(tried.map(x => [x.id, x]));
+  return (proofs ?? []).map(p => 'reason' in p ? `- Fix with no test: ${p.id} · ${p.reason}` : by.get(p.id)?.text).filter(Boolean);
+};
+export function fixLinesOf(mech) {
+  const out = []; let keep = false;
+  for (const l of String(mech ?? '').split('\n')) {
+    if (/^- Fix (?:proof|with no test): /.test(l)) { out.push(l); keep = true; }
+    else if (keep && l.startsWith('    ')) out[out.length - 1] += `\n${l}`;
+    else keep = false;
+  }
+  return out;
 }
 export function recordedCheck(e) {
   const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
@@ -90,7 +103,7 @@ export function recordedCheck(e) {
     const lostFailure = ['failed', 'timed out', 'unknown'].includes(rv) && x.results.every(r => r.verdict === 'passed'); // a recorded failure is never read back as a pass
     return x.results.map(r => ({...r, ...(lostFailure ? {verdict: rv} : {}), task: n}));
   });
-  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech), inputs: inputsOfMech(mech), verdicts, proofResults};
+  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech), inputs: inputsOfMech(mech), verdicts, proofResults, fixLines: fixLinesOf(mech)};
 }
 export function passOfEntries(es) {
   for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') {
@@ -159,12 +172,12 @@ export function recordedLines(entries, current = '') {
   const times = (PROJECT_LINE.exec(text)?.[0] ?? '').split('\n').filter(l => TIME_LINE.test(l)).map(l => `- ${l.trim()}`);
   return [...(text.match(/^- (?:(?:Size|New dependencies|Tests removed or loosened|Rules loosened or changed|Tests moved whole|Permanent skips added|Expected lengths): |Code size: govkit\/bin\/ ).*$/gm) ?? []), ...times].join('\n');
 }
-export function mechanicalCheck({report = [], codeSize = '', reuse = null, unplanned = [], untouched = [], differs = [], found = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {
+export function mechanicalCheck({report = [], codeSize = '', reuse = null, unplanned = [], untouched = [], differs = [], found = [], fixLines = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {
   return [...(reuse ? [`- ${reuse}`] : []), ...report, ...(codeSize ? [codeSize] : []),
-    `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`, `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${project}`,
+    `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`, `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, ...fixLines, `- Project check: ${project}`,
     ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed`] : []),
     ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
-    `- Inputs: version ${inputs.version} · project ${inputs.project}${inputs.policyDigest ? ` · policy ${inputs.policyDigest}` : ''}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
+    `- Inputs: version ${inputs.version} · project ${inputs.project}${inputs.policyDigest ? ` · policy ${inputs.policyDigest}` : ''}${inputs.fixes ? ` · fixes ${inputs.fixes}` : ''}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
     `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`, `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
 }
@@ -177,7 +190,8 @@ const verdictFlag = (task, verdict) => verdict === 'timed out' ? (task === 'proj
   : verdict === 'observation' ? `proof is an observation only, task ${task}` : null;
 export const flagFor = (task, verdict, flags) => { const f = verdictFlag(task, verdict); if (f) flags.push(f); };
 export const fillDelivery = (raw, dc) => !dc ? raw : raw.replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.proofs}\n`).replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.mech}\n`);
-export const sameInputs = (was, now) => !!was && !!now && was.version === now.version && was.project === now.project && (was.policyDigest ?? null) === (now.policyDigest ?? null) && JSON.stringify(was.proofs ?? {}) === JSON.stringify(now.proofs ?? {});
+const inputsKey = x => JSON.stringify([x.version, x.project, x.policyDigest ?? null, x.fixes ?? null, x.proofs ?? {}]);
+export const sameInputs = (was, now) => !!was && !!now && inputsKey(was) === inputsKey(now);
 
 export function projectCoverage(pass, expected, {allowNone = false} = {}) {
   const got = pass?.inputs, want = expected;

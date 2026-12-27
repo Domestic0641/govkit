@@ -148,7 +148,7 @@ export function handToReopen(hands, {plan, unit, task, role, base}) {
 }
 export const CHECK_INTRO = {
   'plan-review': 'Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks for one of the four reasons.',
-  'delivery-review': 'Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:` or in any other place, and whether a fix causes a new problem that stops delivery. Do not review the rest again, but report anything you notice that stops delivery for one of the five reasons.',
+  'delivery-review': 'Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:` or in any other place, and whether a fix causes a new problem that stops delivery. Do not review the rest again, but report anything you notice that stops delivery for one of the five reasons. For each `Fix proof` in the mechanical check, read its patch under `## Proof of fixes` in the change\'s file: it takes out only that correction, and the test fails for that reason. For each `Fix with no test`, judge the reason.',
 };
 export const RESUMED = {tasks: 'You worked on this task earlier in this session, and the planner asks you to continue it. Files may have changed since: read them again before you edit.',
   'plan-review': `You raised findings on this plan earlier in this session. ${CHECK_INTRO['plan-review']}`,

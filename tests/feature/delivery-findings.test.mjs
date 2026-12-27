@@ -1,18 +1,19 @@
 // V4: settling delivery findings in a real repository, accepting known limits, mixed rounds, all-low stop, and code change after acceptance.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, rmSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, next, start} from '../../govkit/bin/lib/milestones.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
-import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, deliverCheckCommand, initiateCheck, reviewReadiness} from '../../govkit/bin/lib/deliver.mjs';
+import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {stepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {inRepo, ctx, seed, PLAN, deltas, git, refused, kitRoot} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute} from './flow.mjs';
 import {fake, fillText, ctx as handCtx, cleanup, packetOf, handJson} from './hand-shared.mjs';
@@ -41,6 +42,14 @@ function runDeliveryReview(wt, findings, name = 'p1') {
 
 const lastEntry = wt => readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8').match(/^entry: \d+$/gm).length;
 const isClean = wt => git(wt, 'status', '--porcelain', '--untracked-files=no').trim() === '';
+function setFixProofs(wt, body, name = 'p1') {
+  const file = join(wt, 'plans', name, 'change.md');
+  let text = readFileSync(file, 'utf8');
+  if (/^## Proof of fixes\n/m.test(text)) text = text.replace(/^## Proof of fixes\n[\s\S]*?(?=\n## |\n# |(?![\s\S]))/m, () => `## Proof of fixes\n${body}\n`);
+  else if (/^# Delivery\b/m.test(text)) text = `${text.trimEnd()}\n\n## Proof of fixes\n${body}\n`;
+  else text = `${text.trimEnd()}\n\n# Delivery\n\n## Proof of fixes\n${body}\n`;
+  writeFileSync(file, text);
+}
 
 test('V4: corrected needs elsewhere, accepted needs owner and commits, accepted-only goes straight to acceptance, code change re-triggers review', () => inRepo(repo => {
   seed(repo);
@@ -96,6 +105,7 @@ test('V4: corrected accepts meaningful elsewhere containing none; mixed settleme
   settle(ctx(wt), {name: 'p1', refs: [`${entry}.1`], status: 'accepted', touches: 'delivery', why: 'rare', owner: 'keep limit one'});
   assert.equal(isClean(wt), true);
   settle(ctx(wt), {name: 'p1', refs: [`${entry}.2`], status: 'corrected', touches: 'delivery', why: 'tightened · elsewhere: checked complete.mjs, none found'});
+  setFixProofs(wt, `- ${entry}.2: no test: tightened review fixture`);
   git(wt, 'commit', '-q', '-am', 'settled corrected finding');
   assert.match(runDeliveryReview(wt, ['none']).output, /Recorded delivery-review \(passed\)/);
 
@@ -155,7 +165,10 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
 
   // Finding 10: confirm is true only when settled code is unchanged
   assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 glitch · instead: fix it']).output, /Recorded delivery-review \(findings\)/);
-  settle(ctx(wt), {name: 'p1', refs: [`${lastEntry(wt)}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  const e1 = lastEntry(wt);
+  settle(ctx(wt), {name: 'p1', refs: [`${e1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  setFixProofs(wt, `- ${e1}.1: no test: wording fixture`);
+  git(wt, 'commit', '-q', '-am', 'settled corrected finding');
   const checkConfirm = () => {
     const tip = git(wt, 'rev-parse', 'HEAD').trim();
     const planText = readFileSync(join(wt, 'plans', 'p1', 'change.md'), 'utf8');
@@ -163,6 +176,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
     const ev = evaluateChange(ctx(wt), {t: targetOf('p1'), plan: parsePlan(planText), tip, defRef: 'refs/heads/main', ledger: led, includeDirty: true});
     return {confirm: ev.confirm, step: stepOf({text: planText, ledger: led, last: {action: 'delivery-review', route: 'findings'}, ...ev, drafted: false})};
   };
+  initiateCheck(wt, targetOf('p1'), {stored: true});
   assert.deepEqual(checkConfirm(), {confirm: true, step: 'delivery-review'}, 'records-only correction bypasses execute');
   writeFileSync(join(wt, 'search.txt'), 'DIRTY\n');
   assert.deepEqual(checkConfirm(), {confirm: false, step: 'execute'}, 'uncommitted code change goes through execute');
@@ -178,7 +192,9 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
 
   // Owner answers -> authorized next check is allowed and passes
   advance(ctx(wt), 'p1', {owner: 'try one more check'});
-  settle(ctx(wt), {name: 'p1', refs: [`${lastEntry(wt) - 1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  const e2 = lastEntry(wt) - 1;
+  settle(ctx(wt), {name: 'p1', refs: [`${e2}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  setFixProofs(wt, `- ${e2}.1: no test: wording fixture`);
   git(wt, 'commit', '-q', '-am', 'settled after owner answer');
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
@@ -217,7 +233,9 @@ test('V5: delivery check reopens prior reviewer by commit despite another model,
   assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
 
   // Fix code and settle finding
-  settle(ctx(wt), {name: 'p1', refs: [`${lastEntry(wt)}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  const e1 = lastEntry(wt);
+  settle(ctx(wt), {name: 'p1', refs: [`${e1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  setFixProofs(wt, `- ${e1}.1: no test: fixture`);
   writeFileSync(join(wt, 'search.txt'), 'FIXED\n');
   git(wt, 'commit', '-q', '-am', 'fix code');
   start(c, {action: 'delivery-review', name: 'p1'});
@@ -310,7 +328,9 @@ test('V6: card in full packet only, bad reason refused at take-in and unfiled ad
   assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
 
   // Check packet does NOT hold card lines; note-only result is filed as passed
-  settle(ctx(wt), {name: 'p1', refs: [`${lastEntry(wt)}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  const e1 = lastEntry(wt);
+  settle(ctx(wt), {name: 'p1', refs: [`${e1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
+  setFixProofs(wt, `- ${e1}.1: no test: fixture`);
   git(wt, 'commit', '-q', '-am', 'settled');
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
@@ -322,4 +342,230 @@ test('V6: card in full packet only, bad reason refused at take-in and unfiled ad
   writeFileSync(join(wt, '.govkit', 'hand', h4, 'result.md'), fillDeliveryResult(pkt4, ['- [note] minor observation']));
   assert.equal(handWait(c, {id: h4, timeout: 1}).state, 'returned');
   assert.equal(advance(c, 'p1').transition, 'delivery-review: passed');
+}));
+
+function setupFixRepo(repo, {projectCmd = null, extraFiles = {}, findings, settleRefs = null} = {}) {
+  seed(repo);
+  if (projectCmd) {
+    writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ${JSON.stringify(projectCmd)}\n  timeout: 60\n`);
+    git(repo, 'add', 'govkit.yaml');
+    git(repo, 'commit', '-q', '-m', 'seed project check');
+  }
+  const wt = openAndPlan(repo, {plan: PLAN().replace('Where: here', 'Where: a worker')});
+  passPlanReview(wt);
+  execute(wt);
+  for (const [f, text] of Object.entries(extraFiles)) writeFileSync(join(wt, f), text);
+  if (Object.keys(extraFiles).length) { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'seed extra files'); }
+  assert.match(runDeliveryReview(wt, findings).output, /Recorded delivery-review \(findings\)/);
+  const e = lastEntry(wt), refs = (settleRefs ?? findings.map((_, i) => i + 1)).map(i => `${e}.${i}`);
+  settle(ctx(wt), {name: 'p1', refs, status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: search.txt'});
+  return {wt, e, base: git(wt, 'rev-parse', 'HEAD~1').trim(), beforeWt: git(repo, 'worktree', 'list', '--porcelain').match(/^worktree .*$/gm)};
+}
+const worktreesOf = repo => git(repo, 'worktree', 'list', '--porcelain').match(/^worktree .*$/gm);
+const TWO_LINE_FINDINGS = [
+  '- [open] result: search.txt:1 first fault · instead: fix alpha',
+  '- [open] result: search.txt:2 second fault · instead: fix beta',
+  '- [open] design: search.txt:2 comment only · instead: reword',
+];
+const patchAlpha = (e, cmd = "grep -q '^alpha$' search.txt") => `- ${e}.1: \`${cmd}\`\n${['  ```diff', '  --- a/search.txt', '  +++ b/search.txt', '  @@ -1,2 +1,2 @@', '  -alpha', '  +ALPHA', '   beta', '  ```'].join('\n')}`;
+const patchBeta = (e, cmd = "grep -q '^beta$' search.txt") => `- ${e}.2: \`${cmd}\`\n${['  ```diff', '  --- a/search.txt', '  +++ b/search.txt', '  @@ -1,2 +1,2 @@', '   alpha', '  -beta', '  +BETA', '  ```'].join('\n')}`;
+
+test('V3: a weak test stops the check before the project check runs, stays not ready, blocks hand, and leaves no worktree', () => inRepo(repo => {
+  const marker = join(repo, '.git', 'govkit-project-ran');
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    projectCmd: ['sh', '-c', `echo ran > '${marker}'`],
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: TWO_LINE_FINDINGS,
+  });
+  const {l} = fake(), c = handCtx(wt, {launcher: l});
+  setFixProofs(wt, `${patchAlpha(e, 'true')}\n- ${e}.2: no test: skip\n- ${e}.3: no test: comment only`);
+  git(wt, 'commit', '-q', '-am', 'weak proof');
+  rmSync(marker, {force: true});
+  refused('fix-unproven', () => deliverCheck(wt, {name: 'p1', base}), 'retry-safe');
+  assert.equal(existsSync(marker), false, 'project check did not run');
+  assert.equal(reviewReadiness(wt, targetOf('p1')).ready, false);
+  start(c, {action: 'delivery-review', name: 'p1'});
+  refused('check-not-ready', () => hand(c, {name: 'p1', unit: 'delivery-review'}));
+  assert.deepEqual(worktreesOf(repo), beforeWt, 'no temporary worktree left after refusal');
+}));
+
+test('V3: a test that fails with the correction in place stops the check with its own words and leaves the project check unrun', () => inRepo(repo => {
+  const marker = join(repo, '.git', 'govkit-project-ran');
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    projectCmd: ['sh', '-c', `echo ran > '${marker}'`],
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  setFixProofs(wt, patchAlpha(e, 'false'));
+  git(wt, 'commit', '-q', '-am', 'failing test');
+  rmSync(marker, {force: true});
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /does not pass with the correction in place/);
+  assert.equal(existsSync(marker), false, 'project check did not run');
+  assert.deepEqual(worktreesOf(repo), beforeWt);
+}));
+
+test('V3: a patch that does not fit stops the check with its own words and leaves the project check unrun', () => inRepo(repo => {
+  const marker = join(repo, '.git', 'govkit-project-ran');
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    projectCmd: ['sh', '-c', `echo ran > '${marker}'`],
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  setFixProofs(wt, `- ${e}.1: \`true\`\n  \`\`\`diff\n  --- a/search.txt\n  +++ b/search.txt\n  @@ -1 +1 @@\n  -NOPE\n  +YES\n  \`\`\``);
+  git(wt, 'commit', '-q', '-am', 'bad patch');
+  rmSync(marker, {force: true});
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /patch does not apply to the code as it is now; write it again/);
+  assert.equal(existsSync(marker), false, 'project check did not run');
+  assert.deepEqual(worktreesOf(repo), beforeWt);
+}));
+
+test('V3: a fix run stopped for time stops with its own words and leaves no worktree', () => inRepo(repo => {
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  setFixProofs(wt, patchAlpha(e));
+  git(wt, 'commit', '-q', '-am', 'timeout proof');
+  const timedOut = () => ({status: null, signal: 'SIGKILL', error: Object.assign(new Error('ETIMEDOUT'), {code: 'ETIMEDOUT'})});
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base, limit: 1, spawn: timedOut}), /was stopped at 4 s/);
+  assert.deepEqual(worktreesOf(repo), beforeWt, 'no temporary worktree left after timeout');
+}));
+
+test('V3: only the second fix run (with the patch applied) stopped for time is refused and leaves no worktree', () => inRepo(repo => {
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  setFixProofs(wt, patchAlpha(e));
+  git(wt, 'commit', '-q', '-am', 'second run timeout proof');
+  let runs = 0;
+  const secondTimedOut = () => (++runs === 1
+    ? {status: 0, signal: null}
+    : {status: null, signal: 'SIGKILL', error: Object.assign(new Error('ETIMEDOUT'), {code: 'ETIMEDOUT'})});
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base, limit: 1, spawn: secondTimedOut}), /was stopped at 4 s/);
+  assert.equal(runs, 2, 'first run passed and second run was attempted');
+  assert.deepEqual(worktreesOf(repo), beforeWt, 'no temporary worktree left after second-run timeout');
+}));
+
+test('V3: two fixes in one file and one no-test reason run alone, grow the run ceiling, indent failing output, run the project check, and leave no worktree', () => inRepo(repo => {
+  const marker = join(repo, '.git', 'govkit-project-ran');
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    projectCmd: ['sh', '-c', `echo ran > '${marker}'`],
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: TWO_LINE_FINDINGS,
+  });
+  const cmd1 = "grep -q '^alpha$' search.txt || { printf 'pending\\nrunning\\n'; exit 1; }";
+  setFixProofs(wt, [patchAlpha(e, cmd1), patchBeta(e), `- ${e}.3: no test: comment wording only`].join('\n'));
+  git(wt, 'commit', '-q', '-am', 'good proofs');
+  rmSync(marker, {force: true});
+  const limit = 30;
+  const dc = deliverCheck(wt, {name: 'p1', base, limit});
+  assert.equal(dc.state, 'passed', dc.text);
+  assert.equal(readFileSync(marker, 'utf8').trim(), 'ran', 'project check ran once fixes passed');
+  assert.match(dc.mech, new RegExp(`- Fix proof: ${e}\\.1 · .* · passed with the correction`));
+  assert.match(dc.mech, new RegExp(`- Fix proof: ${e}\\.2 · \`grep -q '\\^beta\\$' search\\.txt\` · passed with the correction`));
+  assert.match(dc.mech, new RegExp(`- Fix with no test: ${e}\\.3 · comment wording only`));
+  // Failing run output lines starting with pending/running are indented by four spaces.
+  assert.match(dc.mech, /\n {4}pending\n {4}running(?:\n|$)/);
+  // Ceiling = project ceiling (4 * 60 = 240) + 1 task proof (120) + 2 tested fixes * 2 runs * (4 * 30 = 120) = 840.
+  assert.equal(readRun(wt, 'p1').ceiling, 240 + (limit * 4) + 2 * 2 * (limit * 4));
+  assert.deepEqual(worktreesOf(repo), beforeWt, 'no temporary worktree left after pass');
+}));
+
+test('V3: a test leaving an untracked file or editing a tracked file does not alter the second run or the next fix', () => inRepo(repo => {
+  const {wt, e, base} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0], TWO_LINE_FINDINGS[1]],
+  });
+  // First fix: fails with a clean tree? No: on Run 1 creates untracked `leak.tmp` and edits `search.txt`.
+  // Without reset before patch: `git apply` fails on dirty `search.txt` (or Run 2 sees `leak.tmp` and wrongly passes/fails).
+  // Without reset before next fix: second fix sees `leak.tmp` from the first fix and fails its Run 1.
+  const cmd1 = "if [ -e leak1.tmp ]; then exit 0; fi; if grep -q '^alpha$' search.txt; then echo dirty > leak1.tmp; printf 'hacked\\n' > search.txt; exit 0; fi; echo dirty > leak2.tmp; exit 1";
+  const cmd2 = "test ! -e leak2.tmp && grep -q '^beta$' search.txt";
+  // On Run 2 of fix 1 (after patch takes out alpha), grep fails so echo does not run; on Run 1 of fix 1 it DOES run and pollutes both files.
+  // If reset before patch is missing: patch fails because search.txt has 'hacked', and leak.tmp still exists.
+  // If reset before next fix is missing: fix 2 Run 1 fails because leak.tmp still exists (when patch didn't break it).
+  setFixProofs(wt, [patchAlpha(e, cmd1), patchBeta(e, cmd2)].join('\n'));
+  git(wt, 'commit', '-q', '-am', 'polluting tests');
+  const dc = deliverCheck(wt, {name: 'p1', base});
+  assert.equal(dc.state, 'none declared', dc.text);
+  assert.match(dc.mech, new RegExp(`- Fix proof: ${e}\\.1 · .* · passed with the correction`));
+  assert.match(dc.mech, new RegExp(`- Fix proof: ${e}\\.2 · .* · passed with the correction`));
+}));
+
+test('V3: a quoted plans/ patch that gets past the header check is still refused by git diff --name-only', () => inRepo(repo => {
+  const {wt, e, base, beforeWt} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  const [line1, line2] = readFileSync(join(wt, 'plans', 'p1', 'change.md'), 'utf8').split('\n');
+  const quoted = [
+    `- ${e}.1: \`true\``,
+    '  ```diff',
+    '  diff --git "a/plans/p1/change.md" "b/plans/p1/change.md"',
+    '  --- "a/plans/p1/change.md"',
+    '  +++ "b/plans/p1/change.md"',
+    '  @@ -1,2 +1,2 @@',
+    `  -${line1}`,
+    '  +# Modified',
+    `   ${line2}`,
+    '  ```',
+  ].join('\n');
+  setFixProofs(wt, quoted);
+  git(wt, 'commit', '-q', '-am', 'quoted plans patch');
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /patch touches plans\/p1\/change\.md/);
+  assert.deepEqual(worktreesOf(repo), beforeWt);
+}));
+
+test('V4: after rework evidence is committed, initiateCheck runs fixes twice on first call, still twice on second, and four times after a changed patch', () => inRepo(repo => {
+  const {wt, e} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'FIXED\n'},
+    findings: ['- [open] result: search.txt:1 wrong · instead: fix'],
+  });
+  const countFile = join(wt, '..', '..', 'fix-count.log');
+  const lpath = join(wt, 'plans', 'p1', 'ledger.md');
+  writeFileSync(lpath, appendEntry(readFileSync(lpath, 'utf8'), 'entry: ?\nkind: evidence\ntask: 1\noutcome: done\n'));
+  const count = () => readFileSync(countFile, 'utf8').trim().split('\n').filter(Boolean).length;
+  const cmd = `echo run >> '${countFile}'; grep -q FIXED search.txt`;
+  const patch1 = `- ${e}.1: \`${cmd}\`\n  \`\`\`diff\n  --- a/search.txt\n  +++ b/search.txt\n  @@ -1 +1 @@\n  -FIXED\n  +BROKEN\n  \`\`\``;
+  setFixProofs(wt, patch1);
+  git(wt, 'commit', '-q', '-am', 'rework with proof');
+
+  const first = initiateCheck(wt, targetOf('p1'), {stored: true});
+  assert.equal(first.dc.state, 'none declared');
+  assert.deepEqual(first.dc.tasks, [1], 'correctedTasks is non-null');
+  assert.equal(count(), 2, 'first call runs test twice (with and without fix)');
+
+  const second = initiateCheck(wt, targetOf('p1'), {stored: true});
+  assert.equal(second.dc.state, 'none declared');
+  assert.equal(count(), 2, 'second call reuses stored run without re-running fixes');
+  assert.deepEqual(second.dc.fixLines, first.dc.fixLines);
+
+  setFixProofs(wt, patch1.replace('+BROKEN', '+OTHER'));
+  git(wt, 'commit', '-q', '-am', 'changed patch');
+  const third = initiateCheck(wt, targetOf('p1'), {stored: true});
+  assert.equal(third.dc.state, 'none declared');
+  assert.equal(count(), 4, 'changed patch runs test twice more');
+}));
+
+test('V7: uncommitted fix records refuse deliver-check command; advance commits them, and retries an uncommitted Proof of fixes edit after a refused patch', () => inRepo(repo => {
+  const {wt, e} = setupFixRepo(repo, {
+    extraFiles: {'search.txt': 'alpha\nbeta\n'},
+    findings: [TWO_LINE_FINDINGS[0]],
+  });
+  setFixProofs(wt, `- ${e}.1: \`true\`\n  \`\`\`diff\n  --- a/search.txt\n  +++ b/search.txt\n  @@ -1 +1 @@\n  -NOPE\n  +YES\n  \`\`\``);
+
+  // deliver-check command refuses while records holding due proofs are uncommitted
+  refused('uncommitted-records', () => deliverCheckCommand(ctx(wt), {name: 'p1'}), 'retry-safe');
+  // advance commits plans/p1 and tries the check (which refuses the bad patch)
+  refused('fix-unproven', () => advance(ctx(wt), 'p1'), 'retry-safe');
+  assert.equal(isClean(wt), true, 'advance committed the change folder before trying the check');
+
+  // After the refused patch, edit ## Proof of fixes alone (uncommitted); advance commits and tries it.
+  setFixProofs(wt, `- ${e}.1: no test: wording only`);
+  refused('uncommitted-records', () => deliverCheckCommand(ctx(wt), {name: 'p1'}), 'retry-safe');
+  const step = advance(ctx(wt), 'p1');
+  assert.equal(step.transition, 'deliver-check');
+  assert.equal(isClean(wt), true, 'advance committed the edited Proof of fixes');
+  assert.equal(reviewReadiness(wt, targetOf('p1')).ready, true);
 }));

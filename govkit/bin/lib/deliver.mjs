@@ -1,12 +1,12 @@
 // Mechanical delivery check, worktree proofs, delivered-task freshness, and the check's run record.
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, existsSync, copyFileSync, symlinkSync, readdirSync, realpathSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync, mkdirSync, chmodSync, writeFileSync, existsSync, copyFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, dirname, isAbsolute, resolve} from 'node:path';
+import {join, isAbsolute, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, listAt, planAt, worktreeTree} from './git-store.mjs';
-import {projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
+import {projectInputs, proofInputs, trustRef, fingerprint} from './verification-inputs.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, keyOf as inputKey, resultDigest} from './verification-run.mjs';
 import {withCheckLock, runSets} from './check-lock.mjs';
@@ -15,22 +15,22 @@ import {parsePlan, pathsIn, assignmentOf, pathIn} from './plan.mjs';
 import {commandsFor, formatFailureInventory} from './proof-results.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
+import {fixesToProve, parseFixProofs} from './finding-core.mjs';
 import {readConfig} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
 import {readTimes, budgetLines, featureSets} from './test-times.mjs';
-import {tail, kept, indent, seconds, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, taskVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
+import {indent, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, standingReviews, fixProofLines, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, taskVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
 import {codeSizeOf, reviewLines} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine} from './change-report.mjs';
 import {deliveryReasons, replacedOrGoneLine} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
-import {removeWorktree} from './integrate.mjs';
+import {ARTIFACT_MAX, run, snapshotAt, dropSnapshot, proveFixes} from './proof-run.mjs';
 export {recordedCheck, passOfEntries, usableSnapshot, changedPaths, fillDelivery, projectCoverage, rewordedRefusal} from './deliver-core.mjs';
 const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const TIMES_REPORTER = fileURLToPath(new URL('../../examples/test-times.mjs', import.meta.url));
-const ARTIFACT_MAX = 1 << 20;
 const WORKTREE_PROOF_MAX = 4000;
 const gatesPolicy = (repo, kitRoot = DEFAULT_KIT_ROOT) => loadGatesConfig(repo, {kitRoot});
 const ceilingOf = expected => expected * 4;
@@ -54,30 +54,6 @@ export const reviewBase = (repo, t) => {
   const first = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && sameReviewBaseArtifact(planAt(repo, c.commit, t.name), atCommit), true);
   return first?.commit ?? commit;
 };
-function readAtMost(file, max) {
-  const size = statSync(file).size;
-  if (size <= max) return {text: readFileSync(file, 'utf8'), truncated: false, size};
-  const fd = openSync(file, 'r'), buf = Buffer.alloc(max);
-  try { readSync(fd, buf, 0, max, 0); } finally { closeSync(fd); }
-  return {text: buf.toString('utf8'), truncated: true, size};
-}
-function readEnd(file, max = 65536) {
-  const size = statSync(file).size, from = Math.max(0, size - max), fd = openSync(file, 'r'), buf = Buffer.alloc(size - from);
-  try { readSync(fd, buf, 0, buf.length, from); } finally { closeSync(fd); }
-  return buf.toString('utf8');
-}
-function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now, spawn = spawnSync, expectedExit = null) {
-  const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = clock();
-  try {
-    readsChanged();
-    const r = spawn(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd], ...(env ? {env: {...process.env, ...env}} : {})});
-    readsChanged(); closeSync(fd);
-    const timedOut = r.error?.code === 'ETIMEDOUT', kept0 = readAtMost(out, ARTIFACT_MAX);
-    const text = kept0.text + (r.error && !timedOut ? `\n${r.error.message}` : ''), shown = kept0.truncated ? readEnd(out) : text, took = seconds(clock() - t0);
-    const goodExit = expectedExit === null ? r.status === 0 : r.status === expectedExit;
-    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && took > expected, text, truncated: kept0.truncated, bytes: kept0.size, tail: goodExit && !timedOut ? tail(shown) : kept(shown, timedOut)};
-  } finally { rmSync(dir, {recursive: true, force: true}); }
-}
 // A proof command's verdict: it passes only on its expected exit (0 unless the Proof line states one) and stated output.
 const verdictOf = (r, spec) => r.timedOut ? 'timed out' : (spec.exit == null ? r.code === 0 : r.code === spec.exit) && (spec.expected === null || expectedMatches(r.text, spec.expected)) ? 'passed' : 'failed';
 function withTimesReporter(command) {
@@ -246,19 +222,6 @@ function saveDiagnostics(r, repo, runId) {
   } catch (e) { path = null; why = `the run's output could not be kept: ${firstLine(e)}`; }
   return {path, available: !!path, why, truncated: r.truncated};
 }
-// A temporary worktree of `ref` on no branch, made without the project's checkout hooks; `dropSnapshot` removes it. Installed packages
-// are linked one by one in a real folder, since a link named node_modules is not ignored by the rule `node_modules/`.
-function snapshotAt(repo, ref = 'HEAD') {
-  const dir = join(realpathSync(mkdtempSync(join(tmpdir(), 'govkit-snapshot-'))), 'tree'), into = join(dir, 'node_modules');
-  try {
-    git(repo, ['-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '--detach', dir, ref]);
-    const nm = [resolve(repo, 'node_modules'), ...(commonDir(repo) ? [resolve(commonDir(repo), '..', 'node_modules')] : [])].find(p => existsSync(p));
-    if (nm && !existsSync(into)) try { mkdirSync(into); for (const x of readdirSync(nm)) symlinkSync(join(nm, x), join(into, x)); } catch { /* ok */ }
-    return dir;
-  } catch (e) { dropSnapshot(repo, dir); throw e; }
-}
-const dropSnapshot = (repo, dir) => removeWorktree(repo, dir, dirname(dir));
-
 // The size budget's line: govkit/bin/'s .mjs lines at the merge base and at head, counted only when the change touches it.
 function codeSizeLine(repo, name, {from, head, changed, summary}) {
   if (!changed.some(f => f.startsWith('govkit/bin/'))) return '';
@@ -267,14 +230,20 @@ function codeSizeLine(repo, name, {from, head, changed, summary}) {
 }
 const evidenceAt = (repo, name, ref, worktree) => [...ledgerEntries(readAt(repo, ref, planLedger(name)) ?? ''), ...(worktree ? draftEvidence(repo, name) : [])];
 const startOf = (repo, commit, base) => git(repo, ['merge-base', defaultOrHead(repo), commit], {soft: true})?.trim() || base;
+const fixSpecAt = (repo, name, ref, code) => {
+  const ids = fixesToProve(standingReviews(ledgerEntries(readAt(repo, ref, planLedger(name)) ?? '', false)).at(-1));
+  const proofs = ids.length ? parseFixProofs(parsePlan(readAt(repo, ref, changeFile(name)) ?? planAt(repo, ref, name) ?? '').delivery?.fixProofs ?? '').filter(p => ids.includes(p.id)) : [];
+  return {ids, proofs, id: ids.length ? fingerprint({code, ids, proofs}) : null};
+};
 // What refuses delivery before a run begins (the commit) or at the end of execute (`worktree`: the files as they stand).
 function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
   const commit = headOf(repo), head = worktree ? worktreeTree(repo) : commit, text = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
-  if (!text) return {reasons: [], facts: null, reviewLine: ''};
+  if (!text) return {reasons: [], facts: null, reviewLine: '', fixIds: []};
   const plan = parsePlan(text), facts = readChangeFacts(repo, {from: startOf(repo, commit, base), head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
   const testFiles = readTestFiles(repo, head), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
-  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence});
-  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence})};
+  const fixIds = fixesToProve(standingReviews(ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false)).at(-1));
+  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence, fixIds});
+  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence}), fixIds};
 }
 export const deliveryProblemsFor = (repo, opts) => deliveryCheckData(repo, opts).reasons;
 // ---- deliverCheck
@@ -285,8 +254,10 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   if (project) try { c = readConfig(repo, trustRef(repo)).check; } catch (e) { bad = firstLine(e); }
   const checked0 = deliveryCheckData(repo, {name, base, command: c?.command});
   if (checked0.reasons.length) throw refuse('delivery-reasons', 'retry-safe', checked0.reasons.join('\n'), NOTHING_WRITTEN);
-  const inputs = checkInputs(repo, {name, base, tasks, snapshot: code}), scope = scopeOf(project, tasks, chosen, limit);
+  const fixSpec = fixSpecAt(repo, name, head, code), inputs = checkInputs(repo, {name, base, tasks, snapshot: code, fixId: fixSpec.id}), scope = scopeOf(project, tasks, chosen, limit);
   const structured = prior.filter(p => p?.inputs && p?.verdicts);
+  const fixPrior = fixSpec.id ? structured.find(p => p.inputs.fixes === fixSpec.id && Array.isArray(p.fixLines)) ?? null : null;
+  const testedFixes = !fixPrior ? fixSpec.proofs.filter(p => 'test' in p) : [];
   const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
   const taskCommands = t => t.verify === 'observation' ? [] : commandsFor(t.proof);
   const proofPrior = t => taskCommands(t).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
@@ -297,12 +268,20 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
   // Feature sets follow all of the change's own files, also those written before a later plan review.
   const picked = runCheck && c.feature ? featureSets(own ? [...own].filter(f => !f.startsWith(`plans/${name}/`)) : changed, c.feature.sets) : null, nSets = picked?.run.length ?? 0;
-  const expected = toRun * limit + (runCheck ? c.timeout : 0) + nSets * (c?.feature?.timeout ?? 0), ceiling = toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0) + nSets * (c?.feature?.ceiling ?? 0);
-  if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check", nSets && `${nSets} feature set${nSets === 1 ? '' : 's'}`].filter(Boolean).join(' and ')}: ${expected} s expected, stopped at ${ceiling} s at most`);
+  const expected = toRun * limit + testedFixes.length * 2 * limit + (runCheck ? c.timeout : 0) + nSets * (c?.feature?.timeout ?? 0), ceiling = toRun * ceilingOf(limit) + testedFixes.length * 2 * ceilingOf(limit) + (runCheck ? c.ceiling : 0) + nSets * (c?.feature?.ceiling ?? 0);
+  if (say && (toRun || testedFixes.length || runCheck)) say(`running ${[testedFixes.length && `${testedFixes.length} fix proof${testedFixes.length === 1 ? '' : 's'}`, toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check", nSets && `${nSets} feature set${nSets === 1 ? '' : 's'}`].filter(Boolean).join(' and ')}: ${expected} s expected, stopped at ${ceiling} s at most`);
   const runRec = beginRun(repo, {name, inputs, request: scope, ceiling});
   if (!runRec.started) throw refuse('check-running', 'stop', `the delivery check of ${name} is ${runRec.state} (run ${runRec.id}); it was not replaced.`);
-  let snap = toRun || runCheck ? snapshotAt(repo, head) : null, runState = 'failed', fullText = null;
+  let snap = null, runState = 'failed', fullText = null;
   try {
+    let fixLines = fixPrior ? fixPrior.fixLines : [];
+    if (!fixPrior && fixSpec.proofs.length) {
+      const tried = testedFixes.length ? proveFixes(repo, {ref: head, proofs: testedFixes, limit, clock, spawn}) : [];
+      const badFix = tried.filter(x => !x.ok);
+      if (badFix.length) { fullText = `failed: ${name}\n${badFix.map(x => x.text).join('\n\n')}`; throw refuse('fix-unproven', 'retry-safe', badFix.map(x => x.text).join('\n\n'), NOTHING_WRITTEN); }
+      fixLines = fixProofLines(fixSpec.proofs, tried);
+    }
+    snap = toRun || runCheck ? snapshotAt(repo, head) : null;
     const keys = [], reusedTasks = [], proofNodes = []; let from = null;
     const addReused = n => { if (!reusedTasks.includes(n)) reusedTasks.push(n); };
     const runProofSpec = (t, spec) => {
@@ -374,10 +353,10 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const start = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim() || base, plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
     const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)});
     const report = [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan)];
-    const mech = mechanicalCheck({report, codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary}), reuse, unplanned, untouched, differs, found, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
+    const mech = mechanicalCheck({report, codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary}), reuse, unplanned, untouched, differs, found, fixLines, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
     const text = fullText = mechanicalCheckDocument({name, tasks, chosen, base, head, reuse, proofs: proofsText, mech});
     runState = stateOfVerdicts(verdicts, project);
-    return {head, base, tasks, code, onto, state, ran, times, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, runId: from?.runId ?? null, flags: [...new Set(flags)], proofs: proofsText, proofResults, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
+    return {head, base, tasks, code, onto, state, ran, times, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, runId: from?.runId ?? null, flags: [...new Set(flags)], proofs: proofsText, proofResults, fixLines, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
   } finally {
     if (snap) dropSnapshot(repo, snap);
     try { finishRun(repo, {name, id: runRec.id, state: runState, output: fullText ?? `${runState}: ${name}`, inputs}); } catch { /* ok */ }
@@ -401,15 +380,16 @@ export function reviewReadiness(repo, t, {base = null, held = null, limit = 120,
   if (!current) return {ready: false, state: rec.state, runId: rec.id, why: `the last delivery check of ${name} (run ${rec.id}) is not the completed result for this code (govkit deliver-check ${name})`};
   return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(rec, current, {head, inputs, tasks})};
 }
-function checkInputs(repo, {name, base, tasks = null, kitRoot = DEFAULT_KIT_ROOT, snapshot = null}) {
+function checkInputs(repo, {name, base, tasks = null, kitRoot = DEFAULT_KIT_ROOT, snapshot = null, fixId = undefined}) {
   const chosen = planTasks(repo, name, tasks), code = snapshot ?? codeId(repo, name, 'HEAD');
-  return {version: VERSION, project: projectInputs(repo, {name, base, snapshot: code}).id, policyDigest: gatesPolicy(repo, kitRoot).digest, proofs: Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, snapshot: code}).id]))};
+  const fixes = fixId === undefined ? fixSpecAt(repo, name, 'HEAD', code).id : fixId;
+  return {version: VERSION, project: projectInputs(repo, {name, base, snapshot: code}).id, policyDigest: gatesPolicy(repo, kitRoot).digest, ...(fixes ? {fixes} : {}), proofs: Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, snapshot: code}).id]))};
 }
 export const currentResult = (rec, opts = {}) => currentResultCore(rec, opts, {keyOf: inputKey, digest: resultDigest});
 // A run's published result taken as the check: its timing lines stay in its project line.
 function adoptedCheck(rec, current, {head, inputs, tasks = null}) {
   const {text, mech, proofs} = current, said = (/^flags: (.*)$/m.exec(mech)?.[1] ?? '').trim(), flags = !said || said === 'none' ? [] : said.split('; ').map(x => x.trim()).filter(Boolean), checked = CHECKED.exec(mech);
-  return {head, base: null, tasks, code: checked?.[1] ?? null, onto: checked?.[2] ?? null, state: current.state, ran: [], times: null, reused: true, ranAt: rec.endedAt ?? head, runId: rec.id, flags, proofs, proofResults: [], inputs, verdicts: current.verdicts, diagnostics: rec.outputPath ?? null, project: PROJECT_LINE.exec(mech)?.[0] ?? '- Project check: not run', mech, text};
+  return {head, base: null, tasks, code: checked?.[1] ?? null, onto: checked?.[2] ?? null, state: current.state, ran: [], times: null, reused: true, ranAt: rec.endedAt ?? head, runId: rec.id, flags, proofs, proofResults: [], fixLines: fixLinesOf(mech), inputs, verdicts: current.verdicts, diagnostics: rec.outputPath ?? null, project: PROJECT_LINE.exec(mech)?.[0] ?? '- Project check: not run', mech, text};
 }
 function pendingCheck(repo, name, rec, state = rec?.state) {
   const head = headOf(repo), id = rec?.id ?? null;
@@ -421,26 +401,31 @@ function pendingCheck(repo, name, rec, state = rec?.state) {
 // published result for these very inputs is reused rather than run again.
 export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true, fresh = false, held = null, stored = false} = {}) {
   const name = t.name, dir = (() => { try { return draftDir(repo, t, 'open'); } catch { return null; } })();
-  const chosen = planTasks(repo, name, tasks);
-  const base = reviewBase(repo, t), inputs = checkInputs(repo, {name, base, tasks}), scope = scopeOf(project, tasks, chosen, limit);
+  const es = ledgerEntries(readAt(repo, 'HEAD', planLedger(name)), false), effTasks = tasks === undefined ? correctedTasks(es) : tasks;
+  const chosen = planTasks(repo, name, effTasks);
+  const base = reviewBase(repo, t), inputs = checkInputs(repo, {name, base, tasks: effTasks}), scope = scopeOf(project, effTasks, chosen, limit);
   const cur = recoverRun(repo, {name}), rec = readRun(repo, name);
   if (BLOCKING.has(cur.state)) return {dc: pendingCheck(repo, name, rec ?? {id: cur.id, state: cur.state}, cur.state), running: true, state: cur.state, id: cur.id, output: `the delivery check of ${name} is ${cur.state} (run ${cur.id}); nothing was started or replaced. Run: govkit next ${name} --timed.\n`};
   const current = fresh || !rec ? null : currentResult(rec, {inputs, request: scope}), head = headOf(repo);
   const heldOk = !!(held?.text && current && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, inputs));
-  const es = ledgerEntries(readAt(repo, 'HEAD', planLedger(name)), false);
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
   const prior = [current && (heldOk ? held : adoptedCheck(rec, current, {head, inputs})), ledgered].filter(Boolean);
-  const dc = deliverCheck(repo, {name, base, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say: ctx?.say ?? null, clock: ctx?.clock ?? Date.now, prior: fresh ? [] : prior});
+  const dc = deliverCheck(repo, {name, base, tasks: effTasks, limit, project, say: ctx?.say ?? null, clock: ctx?.clock ?? Date.now, prior: fresh ? [] : prior});
   if (stored && dir) updateStart(dir, c => ({...c, deliverCheck: dc}));
   return {dc, running: false, state: dc.state, output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n')};
 }
 
+function refuseUncommittedProofs(repo, name) {
+  const fixIds = fixesToProve(standingReviews(ledgerEntries(readAt(repo, worktreeTree(repo), planLedger(name)) ?? '', false)).at(-1));
+  if (fixIds.length && git(repo, ['status', '--porcelain', '--', changeFile(name), planLedger(name)], {soft: true})?.trim()) throw refuse('uncommitted-records', 'retry-safe', `change.md or ledger.md of ${name} has edits that are not committed, and the proofs of its fixes are read from the commit; run: govkit advance ${name}`, NOTHING_WRITTEN);
+}
 export const deliverCheckCommand = (...a) => inCommand(() => deliverCheckCommandRun(...a));
 function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh = false}) {
   const {repo} = ctx, t = targetOf(name, NOTHING_WRITTEN), stage = stageOf(repo, t);
   if (stage !== 'open') throw refuse('not-open', 'stop', `the check is of an open change's delivery, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet` : `there is no branch for ${t.label}`}.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  refuseUncommittedProofs(repo, name);
   const st = readStart(draftDir(repo, t, 'open')), stored = st?.action === 'delivery-review' && st.target === t.label;
   const {output, dc, running, state, id} = initiateCheck(repo, t, {ctx, tasks, limit, project, fresh, held: stored ? st.deliverCheck : null, stored});
   return running ? {output, running, state, id} : {output, dc};

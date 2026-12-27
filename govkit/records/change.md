@@ -231,6 +231,14 @@ Profile: <optional: slot: reason>
 > For each test that is gone: - `<file>` › <test>: replaced by `<file>` › <test>
 > or - `<file>` › <test>: gone: <why what it protected is gone>. `gone:` on a file's own line answers for all its tests.
 
+## Proof of fixes
+> Only after a delivery review with findings: one entry for each corrected finding. The delivery check runs the test with the correction, then with the patch applied.
+> - 10.9: `<command that runs the test>`
+>   ```diff
+>   <patch that takes out only this correction, or switches off the safeguard the test should guard>
+>   ```
+> - 10.4: no test: <why this fix needs none>
+
 ## Human acceptance
 > Numbered walkthrough of owner-verified outcomes with how to check and expected result.
 1. <what to check> — <expected result>

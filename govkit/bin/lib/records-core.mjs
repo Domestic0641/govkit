@@ -183,7 +183,7 @@ export function validateEntry(entry, holds, {keys: headerKeys, def = null, defEr
       const verdict = judgmentVerdict(text[h]);
       if (verdict === '') out.push(`${L}: section "${h}" has no verdict before "### Improvements"`);
       else if (hasUnfilledPlaceholder(verdict)) out.push(`${L}: section "${h}" still holds a placeholder: ${verdict.split('\n')[0]}`);
-    } else if (def.kind === 'delivery-review' && h === '## Mechanical check' && /(^|\n)\s*(running|pending|unavailable|not available)\b/i.test(ans)) out.push(`${L}: section "${h}" is not terminal (running, pending or unavailable)`);
+    } else if (def.kind === 'delivery-review' && h === '## Mechanical check' && /(^|\n) {0,3}(running|pending|unavailable|not available)\b/i.test(ans)) out.push(`${L}: section "${h}" is not terminal (running, pending or unavailable)`);
     else if (h === '## Findings' && ['plan-review', 'delivery-review', 'evidence'].includes(def.kind) && !/^none$/i.test(ans)) {
       let inFinding = false;
       for (const fl of text[h]) {

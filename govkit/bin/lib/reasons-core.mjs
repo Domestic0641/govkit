@@ -4,6 +4,7 @@ import {UNTIL_RE, testCases, lineCases} from './test-moves-core.mjs';
 import {isPlansPath} from './paths.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
+import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
 
 export const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
 const PLACE_FMT = '- `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>';
@@ -163,8 +164,9 @@ function actionLines(e) {
   }
   return out.filter(l => !/^(?:none|not applicable)\b|^no\.?$/i.test(l));
 }
-export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = []} = {}) {
+export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = [], fixIds = []} = {}) {
   const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
+  if (fixIds.length) out.push(...fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? '')));
   // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
   const answers = loosenedReasons(plan), lossBy = new Map((f.losses ?? []).map(l => [norm(l.path), l])), rules = new Set((f.ruleFiles ?? []).map(norm));
   for (const file of new Set([...(f.loosened ?? []), ...(f.ruleFiles ?? [])])) {

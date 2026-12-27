@@ -303,7 +303,7 @@ function parseExecutionExceptions(text) {
 function parseDeliverySection(text) {
   const raw = String(text ?? '').trim(); if (!raw) return null;
   const secs = splitSections(raw, '##'), find = re => textOf(secs.find(s => re.test(s.heading)));
-  return {present: true, diffSummary: find(/^Diff summary$/i), proved: find(/^What the agent proved$/i), loosened: find(/^Loosened tests and rules$/i), humanAcceptance: find(/^Human acceptance$/i), followUpsRaised: find(/^Follow-ups raised$/i), whatAcceptanceDoes: find(/^What acceptance does$/i)};
+  return {present: true, diffSummary: find(/^Diff summary$/i), proved: find(/^What the agent proved$/i), loosened: find(/^Loosened tests and rules$/i), fixProofs: find(/^Proof of fixes$/i), humanAcceptance: find(/^Human acceptance$/i), followUpsRaised: find(/^Follow-ups raised$/i), whatAcceptanceDoes: find(/^What acceptance does$/i)};
 }
 
 function assemblePlan({sections, blocks, intent = null, intentActionsRaw = '', intentHash = null, barePlanHeading = false, exceptionsText = null, delivery = null, ratings, capabilities = []}) {

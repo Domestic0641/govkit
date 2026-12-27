@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {planReviewDue, deliveryReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
-import {findingsOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
+import {findingsOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince, fixesToProve, parseFixProofs} from '../../govkit/bin/lib/finding-core.mjs';
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {resultProblem, findingLinesOf, tasksPacket} from '../../govkit/bin/lib/hand-core.mjs';
@@ -226,4 +226,38 @@ test('delivery review entry 10: returned statuses, indented bullets, quoted owne
   assert.equal(notesOnly.find(i => i.heading === 'Before you fix'), undefined);
   assert.equal(notesOnly.find(i => /the lines to fix/.test(i.heading)), undefined);
   assert.match(notesOnly.find(i => /notes \(for context only/.test(i.heading)).body, /shape note/);
+});
+
+test('V1: fixesToProve picks corrected findings of a standing non-passed delivery review, ## Shape included; parseFixProofs strips fence indent', () => {
+  const dr = (n, route, body) => ent(n, 'delivery-review', `reviewer: independent · m\nroute: ${route}\nbase: abc`, body);
+  assert.deepEqual(fixesToProve(null), []);
+  assert.deepEqual(fixesToProve(ledger(dr(4, 'passed', '## Findings\n- [corrected] a · why: w · elsewhere: x\n'))[0]), []);
+  const body = [
+    '## Shape',
+    '- [corrected] `a.mjs` · one owner: not met · `a.mjs:1` · split · why: fixed · elsewhere: all',
+    '- [accepted] `b.mjs` · one owner: not met · `b.mjs:1` · ok · owner: "keep"',
+    '## Findings',
+    '- [corrected] result: c.mjs:2 wrong · instead: fix · why: fixed · elsewhere: all',
+    '- [dropped] design: d.mjs:3 ok · instead: drop · why: agreed',
+    '- [note] minor remark',
+  ].join('\n');
+  assert.deepEqual(fixesToProve(ledger(dr(4, 'findings', body))[0]), ['4.1', '4.3']);
+
+  const text = [
+    '- 4.1: `node --test a.test.mjs`',
+    '  ```diff',
+    '  --- a/src/a.mjs',
+    '  +++ b/src/a.mjs',
+    '  @@ -1,3 +1,3 @@',
+    '   keep',
+    '  -new line',
+    '  +old line',
+    '  ```',
+    '- 4.3: no test: comment wording only',
+  ].join('\n');
+  const parsed = parseFixProofs(text);
+  assert.deepEqual(parsed, [
+    {id: '4.1', test: 'node --test a.test.mjs', patch: '--- a/src/a.mjs\n+++ b/src/a.mjs\n@@ -1,3 +1,3 @@\n keep\n-new line\n+old line\n'},
+    {id: '4.3', reason: 'comment wording only'},
+  ]);
 });

@@ -12,6 +12,7 @@ import {planScope} from '../../govkit/bin/lib/gates-core.mjs';
 import {planCapabilityDeltas} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {draftFindings} from '../../govkit/bin/lib/finding.mjs';
+import {findingsOf, joinFindings, reviewFindingProblems, withLine} from '../../govkit/bin/lib/finding-core.mjs';
 import {NOLAUNCH} from './fixtures.mjs';
 import {requirementsFile, changeFile, planLedger, draftsDir, recordOf, followUpFile, researchFile} from '../../govkit/bin/lib/paths.mjs';
 
@@ -196,6 +197,16 @@ test('exception-only review records: absent judgment or nonterminal required mec
   const nonterminalMech = review('delivery-review').replace('## Mechanical check\nFilled in.\n', '## Mechanical check\npending\n');
   assert.ok(problems(nonterminalMech).some(m => /Mechanical check/i.test(m)), 'nonterminal mechanical evidence is rejected');
 
+  // V8: indented output holding pending, running, ---, ##, and finding lines is accepted and yields no findings; unindented pending is still refused.
+  const indentedOutput = '- Fix proof: 4.1 · `node --test a.test.mjs` · passed with the correction (0.1 s), failed without it (0.1 s)\n    Exit: 1\n    pending\n    running\n    ---\n    ## heading inside output\n    - [open] result: a.mjs:1 wrong\n    - [open] result: a.mjs:1 wrong · instead: fix\n    - [corrected] fixed\n';
+  const mechReview = review('delivery-review').replace('## Mechanical check\nFilled in.\n', `## Mechanical check\n${indentedOutput}`).replace('## Proofs run\nFilled in.\n', `## Proofs run\n    - [open] result: b.mjs:2 wrong\n`);
+  assert.deepEqual(problems(mechReview), []);
+  assert.deepEqual(findingsOf(parseLedger, mechReview), []);
+  assert.deepEqual(reviewFindingProblems(parsed(mechReview).body, 'delivery-review'), []);
+  assert.equal(joinFindings(mechReview), mechReview);
+  const mechWithReal = mechReview.replace('## Findings\nnone\n', '## Findings\n- [open] real finding\n');
+  assert.deepEqual(findingsOf(parseLedger, mechWithReal).map(f => f.text), ['real finding']);
+  assert.match(withLine(mechWithReal, 0, '- [corrected] settled'), /## Mechanical check[\s\S]* {4}- \[open\] result: a\.mjs:1 wrong[\s\S]*## Findings\n- \[corrected\] settled\n/);
 });
 
 test('V1: review and evidence Findings must be none or finding lines with indented continuations; prose is refused by line', () => {

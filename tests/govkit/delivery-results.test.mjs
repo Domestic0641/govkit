@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {formatFailureInventory, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
-import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts, mechanicalCheck, recordedCheck, sameInputs} from '../../govkit/bin/lib/deliver-core.mjs';
 import {deliveryReviewDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
@@ -123,4 +123,25 @@ test('V2: proofsByTask judges recorded exits against expected exit, including ex
   assert.deepEqual([slowOut.exit, slowOut.expectedExit, slowOut.expected, slowOut.verdict], [3, 3, 'ok', 'passed']);
   assert.equal(one('- task 1 · `cmd` · exit 0 · 0.1 s').verdict, 'passed');
   assert.equal(one('- task 1 · `cmd` · exit 1 · 0.1 s').verdict, 'failed');
+});
+
+test('V2: check inputs round-trip fixes, differ when fixes change, and omit fixes when none', () => {
+  const proj = 'a'.repeat(64), f1 = 'b'.repeat(64), f2 = 'c'.repeat(64), code = 'd'.repeat(40);
+  const without = {version: 1, project: proj, proofs: {}};
+  const mechNo = mechanicalCheck({inputs: without, code, onto: 'main', state: 'passed'});
+  assert.doesNotMatch(mechNo, /· fixes /);
+  const recNo = recordedCheck({header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: 'abc'}], body: `## Proofs run\nnone\n\n## Mechanical check\n${mechNo}\n`});
+  assert.equal('fixes' in recNo.inputs, false);
+  assert.equal(sameInputs(without, recNo.inputs), true);
+
+  const withFixes = {version: 1, project: proj, fixes: f1, proofs: {}};
+  const fixLines = ['- Fix proof: 4.1 · `node --test a.test.mjs` · passed with the correction (0.1 s), failed without it (0.1 s)\n    Exit: 1', '- Fix with no test: 4.2 · comment only'];
+  const mechYes = mechanicalCheck({inputs: withFixes, fixLines, code, onto: 'main', state: 'passed'});
+  assert.match(mechYes, new RegExp(`· fixes ${f1}`));
+  const recYes = recordedCheck({header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: 'abc'}], body: `## Proofs run\nnone\n\n## Mechanical check\n${mechYes}\n`});
+  assert.equal(recYes.inputs.fixes, f1);
+  assert.deepEqual(recYes.fixLines, fixLines);
+  assert.equal(sameInputs(withFixes, recYes.inputs), true);
+  assert.equal(sameInputs(withFixes, {...withFixes, fixes: f2}), false);
+  assert.equal(sameInputs(withFixes, without), false);
 });

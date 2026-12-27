@@ -2,7 +2,7 @@
 import {git, codeId, commitOf, readAt, changeAt, planAt} from './git-store.mjs';
 import {parseLedger} from './records-core.mjs';
 import {ratingProblems, raisedSince, uncoveredFiles, mostChanged, raiseNote, raiseLine} from './level-core.mjs';
-import {CHANGE_PREFIX, planLedger} from './paths.mjs';
+import {CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
 import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn, parsePlan} from './plan.mjs';
@@ -12,7 +12,7 @@ import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCover
 import {readRun} from './verification-run.mjs';
 import {projectInputs} from './verification-inputs.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
-import {ownerAccepted} from './finding-core.mjs';
+import {ownerAccepted, fixesToProve} from './finding-core.mjs';
 import {readStart, draftDir} from './target.mjs';
 import {planText} from './inputs.mjs';
 import {plannedProofs} from './change-artifact.mjs';
@@ -119,15 +119,16 @@ export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', i
   const rev = [...ledger].reverse().find(e => hv(e, 'kind') === 'delivery-review'), revCheck = rev ? recordedCheck(rev) : null;
   const checkBase = reviewBase(repo, t) ?? snap.baseTip;
   const held = readStart(draftDir(repo, t, 'open'))?.deliverCheck ?? null;
-  const readiness = tip && checkBase ? reviewReadiness(repo, t, {base: checkBase, held, kitRoot}) : {ready: false, state: 'none'};
+  const dirtyFix = Boolean(includeDirty && fixesToProve(standingReviews(ledger).at(-1)).length && git(repo, ['status', '--porcelain', '--', changeFile(t.name), planLedger(t.name)], {soft: true})?.trim());
+  const readiness = dirtyFix ? {ready: false, state: 'stale', why: `change.md or ledger.md of ${t.name} has uncommitted edits`} : (tip && checkBase ? reviewReadiness(repo, t, {base: checkBase, held, kitRoot}) : {ready: false, state: 'none'});
   const recRun = readRun(repo, t.name), expected = tip ? projectInputs(repo, {name: t.name, base: checkBase, snapshot: codeId(repo, t.name, tip)}) : null;
   const revCurrent = Boolean(revCheck && expected && projectCoverage({...revCheck, code: undefined, onto: undefined}, {...expected, policyDigest: gatesLoaded.digest}, {allowNone: true}));
   const recCheck = revCurrent ? revCheck : (readiness.ready && readiness.dc) ? readiness.dc : revCheck;
   // Only the default branch moved on since the reviewed check: the merge runs the project's check on the merged code, so it stops nothing.
   const mainMoved = Boolean(revCheck && !revCurrent && expected?.code && revCheck.code === expected.code && revCheck.onto && expected.onto && !expected.onto.startsWith(revCheck.onto)
     && (!revCheck.inputs?.policyDigest || revCheck.inputs.policyDigest === gatesLoaded.digest) && PROJECT_OK.includes(revCheck.verdicts?.project) && revCheck.state === revCheck.verdicts?.project);
-  const checkCurrent = revCurrent || Boolean(readiness.ready && readiness.dc) || mainMoved;
-  const staleRun = Boolean(!readiness.ready && recRun && !BLOCKING.has(recRun.state)) && !mainMoved;
+  const checkCurrent = !dirtyFix && (revCurrent || Boolean(readiness.ready && readiness.dc) || mainMoved);
+  const staleRun = Boolean(!readiness.ready && !revCurrent && recRun && !BLOCKING.has(recRun.state)) && !mainMoved;
   const proofState = (check, verdict) => !check ? (staleRun ? 'stale' : 'missing') : !checkCurrent ? 'stale' : verdict;
   const projVerdict = recCheck?.verdicts?.project;
   const taskSource = revCheck?.verdicts ? revCheck : recCheck;

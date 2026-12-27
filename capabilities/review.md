@@ -49,7 +49,7 @@ Delivery findings are fixed where raised and checked once by the reviewer who ra
 
 #### Scenario: Local fix after delivery finding
 - WHEN delivery review raises a localized finding assigned to a task
-- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault
+- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault, and before the review the delivery check shows that the test named for it passes with the correction and fails with only the correction taken out, or shows the reviewer why it needs no test
 
 #### Scenario: A problem written as prose cannot pass
 - WHEN a returned review's findings are neither "none" nor finding lines, or a blocking delivery finding names no reason (not what was agreed, breaks a requirement, a wrong result in a case that can happen in use, a proof that does not show its claim, a design rule not met)
@@ -63,7 +63,7 @@ Delivery findings are fixed where raised and checked once by the reviewer who ra
 - WHEN the blocking findings of a delivery review are corrected, in code or in records
 - THEN the reviewer who raised them is reopened to check the fixes and the other places named; a fresh reviewer does so if that session cannot be reopened, and does a full review if the Intent or the agreed design changed
 
-(plan `review-convergence-strategy`)
+(plan `fixes-prove-themselves`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
