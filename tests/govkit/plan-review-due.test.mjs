@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {planReviewDue, deliveryReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
-import {findingsOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince, fixesToProve, parseFixProofs} from '../../govkit/bin/lib/finding-core.mjs';
+import {findingsOf, blockersOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince, fixesToProve, parseFixProofs} from '../../govkit/bin/lib/finding-core.mjs';
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {resultProblem, findingLinesOf, tasksPacket} from '../../govkit/bin/lib/hand-core.mjs';
@@ -260,4 +260,37 @@ test('V1: fixesToProve picks corrected findings of a standing non-passed deliver
     {id: '4.1', test: 'node --test a.test.mjs', patch: '--- a/src/a.mjs\n+++ b/src/a.mjs\n@@ -1,3 +1,3 @@\n keep\n-new line\n+old line\n'},
     {id: '4.3', reason: 'comment wording only'},
   ]);
+});
+
+test('V4: blockersOf lists plan and delivery review blockers with reason, keeps whole text when none, skips notes, dropped and evidence', () => {
+  const planReview = ent(1, 'plan-review', 'route: findings', [
+    '## Findings',
+    '- [open]   design: a.mjs:1 split it · instead: split',
+    '- [open] result: cross-kind in plan review · instead: fix',
+    '- [note] minor remark',
+    '- [dropped] agreed: turned down · instead: keep',
+  ].join('\n'));
+  const evidence = ent(2, 'evidence', 'outcome: done', '## Findings\n- [open] design: from evidence\n');
+  const deliveryReview = ent(3, 'delivery-review', 'route: findings', [
+    '## Shape',
+    '- [open] `a.mjs` · one owner: not met · `a.mjs:1` · split',
+    '- [corrected] `b.mjs` · pure core: not met · `b.mjs:2` · extract · why: done · elsewhere: none',
+    '## Findings',
+    '- [corrected] result: b.mjs:5 wrong sum · instead: fix · why: fixed · elsewhere: all',
+    '- [open] harm: cross-kind in delivery review · instead: guard',
+    '- [open] src/a.mjs:42 missing null check',
+    '- [note] context note',
+    '- [dropped] proof: dropped one · instead: drop',
+  ].join('\n'));
+  const text = `# Plan ledger: p1\n\n---\n\n${[planReview, evidence, deliveryReview].join('\n\n---\n\n')}`;
+  assert.deepEqual(blockersOf(parseLedger, text), [
+    {id: '1.1', kind: 'plan-review', reason: 'design', text: 'a.mjs:1 split it · instead: split'},
+    {id: '1.2', kind: 'plan-review', reason: 'no reason', text: 'result: cross-kind in plan review · instead: fix'},
+    {id: '3.1', kind: 'delivery-review', reason: 'no reason', text: '`a.mjs` · one owner: not met · `a.mjs:1` · split'},
+    {id: '3.2', kind: 'delivery-review', reason: 'no reason', text: '`b.mjs` · pure core: not met · `b.mjs:2` · extract · why: done · elsewhere: none'},
+    {id: '3.3', kind: 'delivery-review', reason: 'result', text: 'b.mjs:5 wrong sum · instead: fix · why: fixed · elsewhere: all'},
+    {id: '3.4', kind: 'delivery-review', reason: 'no reason', text: 'harm: cross-kind in delivery review · instead: guard'},
+    {id: '3.5', kind: 'delivery-review', reason: 'no reason', text: 'src/a.mjs:42 missing null check'},
+  ]);
+  assert.deepEqual(blockersOf(parseLedger, '---\n\nnot a ledger'), []);
 });

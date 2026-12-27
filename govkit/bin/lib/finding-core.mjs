@@ -108,6 +108,16 @@ export function roundsSince(parseLedger, text, cycle = null) {
   return {count: picked.length, entries: picked};
 }
 export const idOf = f => `${f.entry}.${f.n}`;
+export function blockersOf(parseLedger, text) {
+  let ledger; try { ledger = parseLedger(text); } catch { return []; }
+  const kinds = new Map(ledger.entries.map((e, k) => [e.number ?? k + 1, (e.header.find(h => h.key === 'kind')?.value ?? '').trim()]));
+  return findingsOf(parseLedger, text).flatMap(f => {
+    const kind = kinds.get(f.entry), t = String(f.text ?? '').trim();
+    if (!REVIEWS.includes(kind) || ['note', 'dropped'].includes(f.status)) return [];
+    const reasons = kind === 'delivery-review' ? DELIVERY_REASONS : PLAN_REASONS, m = /^([a-z]+):\s*(.*)$/.exec(t);
+    return [m && reasons.includes(m[1]) ? {id: idOf(f), kind, reason: m[1], text: m[2]} : {id: idOf(f), kind, reason: 'no reason', text: t}];
+  });
+}
 
 export const fixesToProve = review => !review || (review.header.find(h => h.key === 'route')?.value ?? '').trim() === 'passed'
   ? [] : bodyFindings(review.body).map((f, i) => ({...f, id: `${review.number}.${i + 1}`})).filter(f => f.status === 'corrected').map(f => f.id);

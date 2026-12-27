@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parsePlan, checkPlan, planShown} from '../../govkit/bin/lib/plan.mjs';
-import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection} from '../../govkit/bin/lib/reasons-core.mjs';
+import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection, missingProofFiles} from '../../govkit/bin/lib/reasons-core.mjs';
 import {changeFacts} from '../../govkit/bin/lib/change-report-core.mjs';
 import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
@@ -334,7 +334,7 @@ test('V7: planReasons refuses worker task writing under plans/ and allows here t
   const workerPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `src/a.mjs`, `plans/p1/ledger.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
   const bad = planReasons(workerPlan);
   assert.equal(bad.length, 1);
-  assert.equal(bad[0], 'task 2: a worker cannot write under plans/; leave `plans/p1/ledger.md` out and let the task report its results under ## Proof observed, which the command files');
+  assert.equal(bad[0], 'task 2: a worker cannot write `plans/p1/ledger.md` (nothing under .git, .govkit, items/ or plans/); leave it out. A worker reports its results under ## Proof observed, which the command files');
 
   const herePlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Record\nWrite: `plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: here: own record\n');
   assert.deepEqual(planReasons(herePlan), []);
@@ -342,6 +342,28 @@ test('V7: planReasons refuses worker task writing under plans/ and allows here t
   const mixedPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `Plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
   assert.equal(planReasons(mixedPlan).length, 1);
   assert.match(planReasons(mixedPlan)[0], /Plans\/p1\/change\.md/);
+});
+
+test('V1: unwritable paths are refused for workers in any case, allowed for here tasks, and .github/ or src/items/ are allowed', () => {
+  const paths = ['.git/config', '.govkit/hand/x', 'items/a.md', 'plans/p1/ledger.md', 'Items/b.md'];
+  const planWith = (where, list) => parsePlan(`# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 3. Build\nWrite: ${list.map(p => `\`${p}\``).join(', ')}\nRead: none\nVerify: command\nProof: \`node --test\`\nWhere: ${where}\n`);
+  assert.deepEqual(
+    planReasons(planWith('a worker', paths)),
+    paths.map(p => `task 3: a worker cannot write \`${p}\` (nothing under .git, .govkit, items/ or plans/); leave it out. A worker reports its results under ## Proof observed, which the command files`),
+  );
+  assert.deepEqual(planReasons(planWith('here: own record', paths)), []);
+  assert.deepEqual(planReasons(planWith('a worker', ['.github/workflows/ci.yml', 'src/items/a.mjs'])), []);
+});
+
+test('V8: missingProofFiles notes each missing file path once per task, skips new:, existing, globs, top-level files, and observation tasks', () => {
+  const plan = parsePlan(`# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 1. Create\nWrite: \`new: src/created.mjs\`, \`new: src/fresh/\`\nRead: none\nVerify: command\nProof: \`node --test tests/missing.test.mjs ./tests/missing.test.mjs ./tests/prefixed.test.mjs tests/exists.test.mjs src/created.mjs ./src/created.mjs src/fresh/sub.mjs tests/*.test.mjs top.mjs ./top.mjs\` passes\nWhere: a worker\n\n### 2. Observe\nWrite: none\nRead: none\nVerify: observation\nProof: \`check docs/absent.md\` is read by the reviewer\nWhere: a worker\n`);
+  const there = new Set(['tests/exists.test.mjs']);
+  assert.deepEqual(missingProofFiles(plan, p => there.has(p)), [
+    'task 1: Proof names `tests/missing.test.mjs`, which does not exist and which no task marks `new:`; name the right file, or mark it `new:` in the Write list of the task that creates it',
+    'task 1: Proof names `tests/prefixed.test.mjs`, which does not exist and which no task marks `new:`; name the right file, or mark it `new:` in the Write list of the task that creates it',
+  ]);
+  const crossTask = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 1. Check\nWrite: `src/a.mjs`\nVerify: command\nProof: `node --test ./tests/later.test.mjs` passes\nWhere: a worker\n\n### 2. Add\nWrite: `new: tests/later.test.mjs`\nVerify: command\nProof: `node --test tests/later.test.mjs` passes\nWhere: a worker\n');
+  assert.deepEqual(missingProofFiles(crossTask, () => false), []);
 });
 
 test('V5: a skipped replacement is refused also in a file that cannot be read', () => {

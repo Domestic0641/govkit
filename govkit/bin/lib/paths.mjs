@@ -46,3 +46,5 @@ export const REQUIREMENTS_PATH = /^capabilities\/[^/]+\.md$/;
 export const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
 // Whether `path` is the change records' folder or lies under it, in any case: no worker writes there.
 export const isPlansPath = p => /^plans(?:\/|$)/i.test(p);
+// Whether `path` is under .git or .govkit at any depth, or items/ or plans/ at the top, in any case.
+export const isUnwritable = p => /(?:^|\/)\.(?:git|govkit)(?:\/|$)|^items(?:\/|$)/i.test(p) || isPlansPath(p);

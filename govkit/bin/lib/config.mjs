@@ -133,6 +133,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
       if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
       out.check = {command: c.command, timeout, ceiling, exclusive};
       if ('feature' in c) out.check.feature = featureOf(c.feature, bad);
+      if ('plan' in c) {
+        if (!lines(c.plan) || !c.plan.length) throw bad('check.plan is not a list of strings');
+        out.check.plan = c.plan;
+      }
     }
   }
   if ('actions' in doc) {

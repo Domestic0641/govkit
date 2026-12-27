@@ -27,13 +27,13 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 
 #### Scenario: Plan checks stop only for substance
 - WHEN `advance` checks a plan that is not written yet or has only format gaps
-- THEN it names the next step or lists the gaps as notes, and refuses only for a missing decision, reason, task, proof or approval
+- THEN it names the next step or lists the gaps as notes, and refuses only for a missing decision, reason, task, proof or approval, a worker's task that lists a path no worker may write, or a failure of the plan check the project names in its settings
 
 #### Scenario: A change already merged reads as finished
 - WHEN a change's accepted work is in the default branch and its old branch still exists
 - THEN `next` and `status` show it as finished and never ask for its acceptance again
 
-(plan `review-convergence`)
+(plan `plans-pass-first-time`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
 Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, a project's settings may set the lowest reach or risk of a change that writes a file they name, protected surfaces cover only governance boundaries, and when a change's reach or risk had to be raised the acceptance ask proposes files for those settings, which only the owner's yes can add.
@@ -148,9 +148,9 @@ One-off agent mistakes do not become permanent code guards, and friction in rece
 
 #### Scenario: Recent changes weighed in a strategic review
 - WHEN a strategic review runs
-- THEN it compares the recorded cost, time and rework of recent changes with each one's scope, and removing repeated friction competes with new features; no fixed time limit or automatic warning applies
+- THEN it compares the recorded cost, time and rework of recent changes with each one's scope, reads which blocking findings of their plan and delivery reviews repeat, and removing repeated friction competes with new features; no fixed time limit or automatic warning applies
 
-(plan `telemetry-and-measure-v2`)
+(plan `plans-pass-first-time`)
 
 ### Requirement: Strategic review before adding, and batched follow-up triage (R7)
 Bug fixes and simplifications fast-track, while any new addition requires strategic review, follow-ups are reviewed together against the codebase to spot patterns and simplifications, and the owner can ask for that review at any time inside Intent planning.

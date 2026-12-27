@@ -7,6 +7,7 @@ import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn, parsePlan} from './plan.mjs';
 import {settingsInForce} from './config.mjs';
+import {run} from './proof-run.mjs';
 import {planReviewCurrent, deliveryReviewDue} from './plan-state.mjs';
 import {recordedCheck, projectCoverage, reviewReadiness, reviewBase, reviewCovers} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
@@ -27,6 +28,21 @@ const sumNumstat = rows => rows.reduce((s, l) => {
   const [a, d] = l.split('\t');
   return s + (Number(a) || 0) + (Number(d) || 0);
 }, 0);
+
+export function planCheckProblem(label, r) {
+  if (!r.timedOut && r.code === 0 && !r.signal) return null;
+  const shown = String(r.text ?? '').trim().slice(-4000), next = shown ? `\n${shown}` : '';
+  if (r.timedOut) return `the project's plan check (${label}) took over 60 seconds and was stopped:${next}`;
+  if (r.signal) return `the project's plan check (${label}) failed with ${r.signal}:${next}`;
+  if (r.code === null) return `the project's plan check (${label}) could not start: ${shown}`;
+  return `the project's plan check (${label}) failed with exit ${r.code}:${next}`;
+}
+export function planCheckProblems(repo, name) {
+  const cmd = settingsInForce(repo).config.check?.plan;
+  if (!cmd?.length) return [];
+  const msg = planCheckProblem(cmd.join(' '), run(cmd[0], [...cmd.slice(1), changeFile(name)], repo, 60, 60));
+  return msg ? [msg] : [];
+}
 
 /** The files the plan's tasks write and those the branch changed (with `includeDirty`, also uncommitted), leaving out the plan's own folder. */
 export function changeFiles(repo, {name, plan, tip, defRef, includeDirty}) {

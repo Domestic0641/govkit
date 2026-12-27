@@ -353,3 +353,42 @@ test('V11: a merge nobody was asked about leaves the follow-up offered and says 
   assert.match(r.output, new RegExp(`govkit follow-up set ${id} dropped --owner`));
   assert.equal(followUpsOf(repo).find(f => f.id === id).status, 'offered');
 }));
+
+test('V5: the recent list shows blocker counts, descending reason order, cut lines, and unreadable or missing ledgers', () => inRepo(repo => {
+  seed(repo);
+  const putCommit = (name, files = {}) => {
+    for (const [path, content] of Object.entries(files)) { mkdirSync(dirname(join(repo, path)), {recursive: true}); writeFileSync(join(repo, path), content); git(repo, 'add', path); }
+    git(repo, 'commit', '-q', '--allow-empty', '-m', `completion: accepted (plan ${name})\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan ${name}`);
+  };
+  // Clean change first: both counts are 0 without brackets.
+  acceptChange(repo, 'clean');
+  const zero = recent(repo, 1);
+  assert.ok(zero.includes('Blocking findings of plan reviews: 0'), zero.join('\n'));
+  assert.ok(zero.includes('Blocking findings of delivery reviews: 0'), zero.join('\n'));
+
+  // Older change with findings, a newer change with findings, a corrupt ledger, and a missing ledger.
+  const long = 'design: ' + 'x'.repeat(130);
+  acceptChange(repo, 'older', {extraEntries: [
+    prEntry(1, {level: 'review', body: `## Findings\n- [open] design: first\n- [open] requirement: req\n- [note] skip\n`}),
+  ]});
+  acceptChange(repo, 'newer', {extraEntries: [
+    prEntry(1, {level: 'review', body: `## Findings\n- [open] ${long}\n`}),
+    `entry: 2\nkind: delivery-review\nrecord: plan-ledger\nplan: newer\nsummary: x\n\n## Findings\n- [open] result: bad output\n- [open] proof: missing proof\n- [open] result: second bad output\n`,
+  ]});
+  putCommit('corrupt', {'plans/corrupt/ledger.md': '---\n\nnot a ledger'});
+  putCommit('no-ledger');
+
+  const out = recent(repo, 5);
+  const planIdx = out.indexOf('Blocking findings of plan reviews: 3 (design 2, requirement 1)');
+  assert.ok(planIdx > 0, out.join('\n'));
+  assert.ok(out[planIdx + 1].startsWith('- newer 1.1 design: ') && out[planIdx + 1].endsWith('…') && out[planIdx + 1].length === 110, out[planIdx + 1]);
+  assert.equal(out[planIdx + 2], '- older 1.1 design: first');
+  assert.equal(out[planIdx + 3], '- older 1.2 requirement: req');
+  const delIdx = out.indexOf('Blocking findings of delivery reviews: 3 (result 2, proof 1)');
+  assert.ok(delIdx === planIdx + 4, out.join('\n'));
+  assert.equal(out[delIdx + 1], '- newer 2.1 result: bad output');
+  assert.equal(out[delIdx + 2], '- newer 2.2 proof: missing proof');
+  assert.equal(out[delIdx + 3], '- newer 2.3 result: second bad output');
+  assert.ok(out.includes('Not read, no ledger: no-ledger, corrupt'), out.join('\n'));
+  assert.ok(out.indexOf('Not read, no ledger: no-ledger, corrupt') < out.indexOf('A direct override leaves no ledger, so it is not listed here.'), out.join('\n'));
+}));

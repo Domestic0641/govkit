@@ -8,6 +8,7 @@ import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {SEP} from '../../govkit/bin/lib/records-core.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {planCheckProblem} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {newEntry} from '../../govkit/bin/lib/records.mjs';
 import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN, deltas, fill, read, kitRoot} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, commitDraft, draftsIn} from './flow.mjs';
@@ -200,3 +201,75 @@ function takeOver(repo, reviewed) {
 }
 
 for (const reviewed of [false, true]) test(`V3: a plan approved with no review is taken over ${reviewed ? 'after its delivery review' : 'with its work uncommitted'}, and all of it is reviewed`, () => inRepo(repo => takeOver(repo, reviewed)));
+
+const setPlanCheck = (repo, list) => {
+  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["node", "-e", "0"]\n  plan: ${JSON.stringify(list)}\n`);
+  commitAll(repo, 'set check.plan');
+};
+const openUnapproved = (repo, plan = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker')) => {
+  const wt = openAndPlan(repo, {plan}), lpath = join(wt, 'plans', 'p1', 'ledger.md'), ledger = readFileSync(lpath, 'utf8');
+  writeFileSync(lpath, `${ledger.slice(0, ledger.search(/^entry: /m)).replace(/-+\s*$/, '').trimEnd()}\n`);
+  commitAll(wt, 'withdraw plan yes for test');
+  return wt;
+};
+
+test('V9: advance --check shows the missingProofFiles note and still proceeds', () => inRepo(repo => {
+  seed(repo);
+  const plan = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker').replace('Proof: `test -f search.txt` shows the file', 'Proof: `node --test tests/absent.test.mjs` passes');
+  const wt = openUnapproved(repo, plan);
+  passPlanReview(wt, 'p1');
+  const out = advance(ctx(wt), 'p1', {check: true}).output;
+  assert.match(out, /Ask the owner, then:/);
+  assert.match(out, /note: task 1: Proof names `tests\/absent\.test\.mjs`, which does not exist and which no task marks `new:`/);
+}));
+
+test('V3: check.plan stops advance, advance --check, and direct plan-review hand, passes change.md, and reports errors and signals', () => inRepo(repo => {
+  seed(repo);
+  // Failing check prints the last argument and long output (>4000 chars).
+  setPlanCheck(repo, ['node', '-e', 'const fs=require("fs");const f=process.argv.at(-1);console.log("HEAD"+"x".repeat(4100)+"ARG:"+f+":TAIL");process.exit(2)']);
+  const wt = openUnapproved(repo), c = ctx(wt);
+  // Removing check.plan on the change's branch loosens nothing.
+  writeFileSync(join(wt, 'govkit.yaml'), 'publication: manual\n');
+  commitAll(wt, 'remove check.plan on branch');
+  const checkErr = e => {
+    const out = e.message.split('failed with exit 2:\n')[1]?.replace(/\. Nothing was written\.$/, '');
+    assert.ok(out, e.message);
+    assert.equal(out.length, 4000);
+    assert.match(out, /ARG:plans\/p1\/change\.md:TAIL$/);
+    assert.doesNotMatch(out, /HEAD/);
+    return true;
+  };
+  assert.throws(() => advance(c, 'p1'), checkErr);
+  assert.throws(() => advance(c, 'p1', {check: true}), checkErr);
+  start(c, {action: 'plan-review', name: 'p1'});
+  assert.throws(() => hand(c, {name: 'p1', unit: 'plan-review'}), e => /^plan-invalid \(/.test(e.message) && /failed with exit 2:/.test(e.message));
+  // Does not run when the kit's own checks fail (f.bad non-empty).
+  const cpath = join(wt, 'plans', 'p1', 'change.md'), goodPlan = readFileSync(cpath, 'utf8');
+  writeFileSync(cpath, goodPlan.replace(/^Risk:.*$/m, 'Risk: bogus: invalid'));
+  commitAll(wt, 'break plan rating');
+  assert.throws(() => advance(c, 'p1', {check: true}), e => !/failed with exit 2:/.test(e.message));
+  // Does not run on inline Intent edit when f.intentBad fails while f.bad is empty.
+  writeFileSync(cpath, goodPlan.replace('## Strategy check', '## Depends on\n- item-b\n\n## Strategy check'));
+  commitAll(wt, 'break intent depends on');
+  assert.throws(() => advance(c, 'p1', {check: true, intentOnly: true}), e => /Depends on item-b: give a reason/.test(e.message) && !/failed with exit 2:/.test(e.message));
+  writeFileSync(cpath, goodPlan);
+  commitAll(wt, 'restore plan');
+  // A plan already reviewed is still stopped at step === 'plan' before Plan approval.
+  passPlanReview(wt, 'p1');
+  assert.throws(() => advance(c, 'p1', {check: true}), checkErr);
+
+  // Program not found reports could not start.
+  setPlanCheck(repo, ['govkit-no-such-program-xyz']);
+  assert.throws(() => advance(c, 'p1', {check: true}), /the project's plan check \(govkit-no-such-program-xyz\) could not start:/);
+
+  // Signal termination reports failed with <signal>:.
+  setPlanCheck(repo, ['node', '-e', 'process.kill(process.pid,"SIGKILL")']);
+  assert.throws(() => advance(c, 'p1', {check: true}), /failed with SIGKILL:/);
+
+  // Timeout wording helper covers timedOut branch directly.
+  assert.match(planCheckProblem('slow cmd', {timedOut: true, code: null, signal: 'SIGKILL', text: 'partial out'}), /took over 60 seconds and was stopped:\npartial out/);
+
+  // Passing check lets the plan proceed.
+  setPlanCheck(repo, ['node', '-e', 'const fs=require("fs");if(!fs.existsSync(process.argv.at(-1)))process.exit(1)']);
+  assert.match(advance(c, 'p1', {check: true}).output, /Ask the owner, then:/);
+}));

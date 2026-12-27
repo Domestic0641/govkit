@@ -19,7 +19,7 @@ import {fillDelivery, snapshotOf, reviewReadiness, checkCurrent, reviewCovers, r
 import {deliveryStopOf} from './advance-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {minimumProblems} from './gate-snapshot.mjs';
+import {minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
 import {instructionTask, isPlannerSlot} from './gates-core.mjs';
 import {readConfig} from './config.mjs';
 import {projectRulesLines} from './reasons-core.mjs';
@@ -278,6 +278,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
   if (unit === 'plan-review' || unit === 'delivery-review') {
     const low = minimumProblems(repo, {name: t.name, plan: parsePlan(planText(repo, t.name) ?? '')});
     if (low.length) throw no('rating-below-minimum', low.join(' '));
+    if (unit === 'plan-review') { const p = planCheckProblems(repo, t.name); if (p.length) throw no('plan-invalid', p.join('\n')); }
   }
   if (!l) throw noLauncher('no worker can be started');
   if (minutes !== undefined && !(Number(minutes) > 0)) throw no('bad-minutes', `--minutes takes a number of minutes above zero, not "${minutes}".`);

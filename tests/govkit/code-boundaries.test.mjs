@@ -15,7 +15,7 @@ const ALLOWED_NODE = new Set(['node:crypto', 'node:path']);
 
 
 const BIN_SIZE_PINS = {
-  'govkit/bin/lib/plan.mjs': 552,
+  'govkit/bin/lib/plan.mjs': 551,
 };
 
 const isCoreName = name => name.endsWith('-core.mjs');

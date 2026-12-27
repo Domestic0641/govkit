@@ -8,7 +8,7 @@ import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, 
 import {git, inCommand, commitOf, readsChanged, readAt, planAt} from './git-store.mjs';
 import {readConfig, CONFIG_FILE} from './config.mjs';
 import {readChangeReport, recordDraftTests} from './change-report.mjs';
-import {projectRulesSection} from './reasons-core.mjs';
+import {projectRulesSection, missingProofFiles} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {RECORD, isKitBlockUpdate} from './install-core.mjs';
 import {hotspotRanking} from './hotspots.mjs';
@@ -20,7 +20,7 @@ import {draftEvidenceEntries, standingReviews} from './deliver-core.mjs';
 import {hashSections} from './section-hash.mjs';
 import {section} from './complete-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {evaluateChange, minimumProblems} from './gate-snapshot.mjs';
+import {evaluateChange, minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
@@ -87,7 +87,6 @@ function directChangeWarnings(repo, kitRoot = DEFAULT_KIT_ROOT) {
 }
 
 const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
-
 export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const plannerTitle = (ctx, t) => (ctx?.repo && sameFolder(ctx.cwd ?? ctx.repo, changeFolder(ctx.repo, t.name)) ? `planning · ${t.name}` : `main · ${t.name}`);
 export const renameLine = (ctx, t, {phaseOne = false} = {}) => {
@@ -110,7 +109,6 @@ export function nameCommand(ctx, {keyword}) {
   const r = renameSession(ctx.launcher, ref, title, {retiredChange});
   return {output: r?.ok ? `session: renamed to ${title}\n` : `could not name session (${r?.why ?? 'unknown'})\n`, title};
 }
-
 // ---- milestone detection
 function currentMilestone(repo, t, stage) {
   if (stage !== 'open') return {stage, milestone: 'intent', next: `govkit advance ${t.name} --check`};
@@ -432,6 +430,8 @@ function advanceRun(ctx, name, opts = {}) {
     const open = {intentChanged, openedAt: parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(t.name)], {soft: true}) ?? '').split('\n')[0], changeFile(t.name)) ?? '').ratings?.openness?.rating};
     if (intentChanged || opts.intentOnly) f.intentBad = intentProblems(repo, text, defRef, '', false, open);
     if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open}), ...tooLow()];
+    if (plan.barePlanHeading && !f.bad?.length && !f.intentBad?.length) f.bad = planCheckProblems(repo, t.name);
+    f.missingProof = plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [];
   }
   if (step === 'delivery-review') f.ratingProblems = tooLow();
   if (step === 'plan') { f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); }

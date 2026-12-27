@@ -8,6 +8,7 @@ import {StringDecoder} from 'node:string_decoder';
 import {join, basename} from 'node:path';
 import {homedir} from 'node:os';
 import {parseLedger, readLedger} from './records.mjs';
+import {blockersOf} from './finding-core.mjs';
 import {parseReadableYaml} from './yaml.mjs';
 import {primaryTop, defaultOrHead} from './inputs.mjs';
 import {git, readAt, commitOf} from './git-store.mjs';
@@ -314,14 +315,29 @@ function figuresOf(ctx, {name, text, recorded}) {
   return {name, cost: m.total, partial: m.missing.length > 0 || Object.keys(m.unpriced).length > 0, elapsed: minutes(m.elapsed), active: minutes(m.active), stops: ownerStops(m.entries, ''),
     planReviews: pr.full, planChecks: pr.checks, deliveryReviews: countKind(m.entries, 'delivery-review')};
 }
+function blockerLines(changes) {
+  const unread = [], all = [];
+  for (const c of changes) {
+    try { if (!c.text) throw 0; parseLedger(c.text); all.push(...blockersOf(parseLedger, c.text).map(b => ({change: c.name, ...b}))); }
+    catch { unread.push(c.name); }
+  }
+  const cut = s => s.length > 110 ? `${s.slice(0, 109)}…` : s;
+  const lines = [['plan-review', 'plan reviews'], ['delivery-review', 'delivery reviews']].flatMap(([kind, label]) => {
+    const list = all.filter(b => b.kind === kind), counts = {};
+    for (const b of list) counts[b.reason] = (counts[b.reason] ?? 0) + 1;
+    const byReason = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([r, c]) => `${r} ${c}`).join(', ');
+    return [`Blocking findings of ${label}: ${list.length}${list.length ? ` (${byReason})` : ''}`, ...list.map(b => cut(`- ${b.change} ${b.id} ${b.reason}: ${b.text}`))];
+  });
+  return [...lines, ...(unread.length ? [`Not read, no ledger: ${unread.join(', ')}`] : []), ''];
+}
 function recentReport(ctx, count) {
   const known = (x, show = String) => x == null ? 'unknown' : show(x), minutes = x => known(x, v => `${v}m`);
-  const rows = acceptedChanges(ctx.repo, count).map(change => {
+  const changes = acceptedChanges(ctx.repo, count), rows = changes.map(change => {
     const c = figuresOf(ctx, change), scope = scopeOf(ctx.repo, change);
     const rate = c.active != null && scope?.lines ? `${Math.round(100 * c.active / scope.lines)} active minutes per 100 lines` : 'active minutes per 100 lines unknown';
     return `${c.name}: cost ${known(c.cost, usd)}${c.cost != null && c.partial ? ' (incomplete)' : ''} · elapsed ${minutes(c.elapsed)} · active ${minutes(c.active)} · stops ${known(c.stops)} · ${planReviewWords(c.planReviews, c.planChecks)} · delivery-review ${known(c.deliveryReviews)} · ${scopeWords(scope)} · ${rate}`;
   });
-  return {output: [...(rows.length ? rows : ['no accepted changes']), '', 'A direct override leaves no ledger, so it is not listed here.'].join('\n') + '\n'};
+  return {output: [...(rows.length ? rows : ['no accepted changes']), '', ...blockerLines(changes), 'A direct override leaves no ledger, so it is not listed here.'].join('\n') + '\n'};
 }
 
 const tokenWords = t => `in ${n(t.input)} · cache-write ${n(t.cacheWrite)} (1h ${n(t.cacheWrite1h)}) · cache-read ${n(t.cacheRead)} · out ${n(t.output)}`;

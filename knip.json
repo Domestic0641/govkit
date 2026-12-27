@@ -4,6 +4,7 @@
     "govkit/bin/render.mjs",
     "govkit/examples/*.mjs",
     "tools/check.mjs",
+    "tools/plan-check.mjs",
     "tests/**/*.test.mjs"
   ],
   "project": [

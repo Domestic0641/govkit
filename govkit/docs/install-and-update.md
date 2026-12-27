@@ -205,6 +205,24 @@ merges as before.
 shown with the slowest tests and does not fail on time alone; only a hang,
 past `check.ceiling`, stops it.
 
+## The project's plan check
+
+A project can check a plan in its own way before it is reviewed, for a fault
+seen in this project that a search or a count can find. The kit's own plan
+checks run in every project; this command only adds to them:
+
+    check:
+      command: ["npm", "test"]
+      plan: ["node", "tools/plan-check.mjs"]
+
+`govkit advance` runs the command once `# Plan` is written and the kit's own
+checks pass, with `--check` as well, and again when a plan review is handed
+over. It runs in the change's folder and gets the path of the plan's `change.md`
+as its last argument. Exit 0 passes. Any other exit, or more than 60 seconds,
+stops the plan and shows the output, so let the command say what to change. It
+must be fast and write nothing. The setting is read from the default branch, and
+only beside `command`, not beside `none`.
+
 ## Feature tests
 
 Slower tests run only when a folder they cover changes, and all of them at a

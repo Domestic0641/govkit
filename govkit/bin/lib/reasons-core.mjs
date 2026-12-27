@@ -1,7 +1,8 @@
 // Pure checks requiring reasons at plan and delivery: placement, new code, suite cheaper:, loosening, dependencies, and until: marks.
 import {CODE, parseTestsAdded} from './change-report-core.mjs';
 import {UNTIL_RE, testCases, lineCases} from './test-moves-core.mjs';
-import {isPlansPath} from './paths.mjs';
+import {isUnwritable} from './paths.mjs';
+import {commandsFor} from './proof-results.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
 import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
@@ -72,10 +73,19 @@ export function planReasons(plan, {gatesConfig = null, kitSource = false} = {}) 
     if (/^\s*here\b/i.test(t.where ?? '')) continue;
     for (const w of t.write ?? []) {
       const f = norm(typeof w === 'string' ? w : w.path);
-      if (isPlansPath(f)) out.push(`task ${t.n}: a worker cannot write under plans/; leave \`${f}\` out and let the task report its results under ## Proof observed, which the command files`);
+      if (isUnwritable(f)) out.push(`task ${t.n}: a worker cannot write \`${f}\` (nothing under .git, .govkit, items/ or plans/); leave it out. A worker reports its results under ## Proof observed, which the command files`);
     }
   }
   return out;
+}
+
+const PROOF_PATH = /^[\w.@-]+(?:\/[\w.@-]+)+\.[A-Za-z][A-Za-z0-9]*$/;
+const markedNew = (f, created) => created.has(f) || [...created].some(c => f.startsWith(c.endsWith('/') ? c : `${c}/`));
+const proofWords = t => t.verify === 'observation' ? [] : [...new Set(commandsFor(t.proof).flatMap(c => c.command.split(/\s+/).map(norm)).filter(w => PROOF_PATH.test(w)))];
+export function missingProofFiles(plan, isThere) {
+  const created = new Set((plan?.tasks ?? []).flatMap(t => (t.write ?? []).filter(w => w?.isNew).map(w => norm(w.path))));
+  return (plan?.tasks ?? []).flatMap(t => proofWords(t).filter(f => !markedNew(f, created) && !isThere(f))
+    .map(f => `task ${t.n}: Proof names \`${f}\`, which does not exist and which no task marks \`new:\`; name the right file, or mark it \`new:\` in the Write list of the task that creates it`));
 }
 
 const isUntilSkip = (s, testFiles) => { const ls = String(testFiles?.[s.path] ?? '').split('\n'); return UNTIL_RE.test(ls[s.line - 1] ?? s.text ?? '') || (s.line >= 2 && UNTIL_RE.test(ls[s.line - 2] ?? '')); };

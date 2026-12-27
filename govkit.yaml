@@ -11,6 +11,7 @@ check:
   command: ["node", "tools/check.mjs"]
   timeout: 15
   exclusive: project
+  plan: ["node", "tools/plan-check.mjs"]
   feature:
     command: ["node", "--test", "--test-reporter=spec"]
     timeout: 120

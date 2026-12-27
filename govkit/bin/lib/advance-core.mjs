@@ -145,7 +145,7 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
       effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
   }
   if (planning && !f.plan.barePlanHeading) return only(say(`The plan is not written yet.\nNext: write # Plan in ${changeFile(t.name)}, then run govkit advance ${t.name} --check\n`, check ? {check: true} : {}));
-  const notes = planning ? planWarnings(f.plan, f.gatesConfig).map(w => `note: ${w}`) : [];
+  const notes = planning ? [...planWarnings(f.plan, f.gatesConfig), ...(f.missingProof ?? [])].map(w => `note: ${w}`) : [];
   // A revised Intent beside a written plan is held to the Intent's own checks as well.
   const bad = planning ? [...new Set([...(intentChanged ? f.intentBad ?? [] : []), ...f.bad])] : [];
   if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(bad)}`, NOTHING_WRITTEN);

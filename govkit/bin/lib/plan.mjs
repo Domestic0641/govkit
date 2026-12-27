@@ -1,5 +1,5 @@
 // Pure parsers and checks for requirements, a change's capability deltas, and plans. No I/O imports.
-import {NAME, isPlansPath} from './paths.mjs';
+import {NAME, isUnwritable} from './paths.mjs';
 import {collapse} from './target-core.mjs';
 import {TASK_SLOTS, RATINGS, tierRank} from './profiles.mjs';
 import {taskCeilingProblem} from './models-core.mjs';
@@ -341,8 +341,7 @@ export function parsePlan(text) {
 }
 
 const safePath = p => typeof p === 'string' && /^[\w.@-]+(?:\/[\w.@-]+)*\/?$/.test(p) && !/(?:^|\/)\.{1,2}(?:\/|$)/.test(p);
-const protectedPath = p => /(?:^|\/)\.(?:git|govkit)(?:\/|$)|^items(?:\/|$)/i.test(p) || isPlansPath(p);
-export const pathIn = (path, grants) => safePath(path) && !protectedPath(path) && (grants ?? []).some(g => safePath(g) && (path === g || (g.endsWith('/') && path.startsWith(g))));
+export const pathIn = (path, grants) => safePath(path) && !isUnwritable(path) && (grants ?? []).some(g => safePath(g) && (path === g || (g.endsWith('/') && path.startsWith(g))));
 
 // Write and Read are advisory (workflow R3): a task stops only for a Proof with no command or review description; other format gaps are notes.
 function taskProofGaps(t) {

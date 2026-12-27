@@ -42,3 +42,13 @@ test('check.none: accepted with a reason, refused without one or together with a
   for (const [yaml, why] of [['check:\n  none: ""\n', /check\.none is not a reason/], ['check:\n  none:\n', /check\.none is not a reason/], ['check:\n  none: x\n  command: ["a"]\n', /both none and command/], ['check:\n  none: x\n  timeout: 5\n', /check\.timeout goes with check\.command/]])
     assert.throws(() => parseConfig(yaml), why, yaml);
 });
+
+test('V2: check.plan is read as a list of strings, absent when not set, and refused if malformed or beside check.none', () => {
+  const withPlan = parseConfig('check:\n  command: ["a"]\n  plan: ["node", "tools/plan-check.mjs"]\n');
+  assert.deepEqual(withPlan.check.plan, ['node', 'tools/plan-check.mjs']);
+  const withoutPlan = parseConfig('check:\n  command: ["a"]\n');
+  assert.equal('plan' in withoutPlan.check, false);
+  for (const bad of ['check:\n  command: ["a"]\n  plan: []\n', 'check:\n  command: ["a"]\n  plan: "node a"\n', 'check:\n  command: ["a"]\n  plan: [" "]\n', 'check:\n  command: ["a"]\n  plan:\n    - "a\\nb"\n'])
+    assert.throws(() => parseConfig(bad), /check\.plan is not a list of strings/, bad);
+  assert.throws(() => parseConfig('check:\n  none: docs only\n  plan: ["node", "a.mjs"]\n'), /check\.plan goes with check\.command, not with check\.none/);
+});
