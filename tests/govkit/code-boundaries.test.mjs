@@ -5,21 +5,18 @@ import {readFileSync, readdirSync, statSync} from 'node:fs';
 import {join, basename, dirname, resolve, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {specifiersOf, cyclePath, patternViolations, sizeViolations} from '../../govkit/examples/code-boundaries.mjs';
+import {PURE_MODULES, isCoreName, isPureFile} from '../../tools/pure-modules.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const BIN = join(ROOT, 'govkit', 'bin');
 const LIB = join(BIN, 'lib');
 const TESTS = join(ROOT, 'tests');
-const PURE_MODULES = ['change-artifact.mjs', 'foot.mjs', 'paths.mjs', 'plan.mjs', 'profiles.mjs', 'proof-results.mjs', 'refusal.mjs', 'section-hash.mjs', 'suggest.mjs', 'test-times.mjs', 'yaml.mjs'];
 const ALLOWED_NODE = new Set(['node:crypto', 'node:path']);
 
 
 const BIN_SIZE_PINS = {
   'govkit/bin/lib/plan.mjs': 551,
 };
-
-const isCoreName = name => name.endsWith('-core.mjs');
-const isPureFile = name => isCoreName(name) || PURE_MODULES.includes(name);
 
 test('pure cores and allowlisted pure modules have a zero-I/O import closure', () => {
   const cores = readdirSync(LIB).filter(isCoreName).sort();

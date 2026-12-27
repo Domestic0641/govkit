@@ -14,16 +14,17 @@ import {planLedger, changeFile, CHANGE_PREFIX} from './paths.mjs';
 import {parsePlan, pathsIn, assignmentOf, pathIn} from './plan.mjs';
 import {commandsFor, formatFailureInventory} from './proof-results.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
-import {findingsOf, idOf} from './finding.mjs';
 import {fixesToProve, parseFixProofs} from './finding-core.mjs';
 import {readConfig} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
+import {hv, firstLine, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
-import {readTimes, budgetLines, featureSets} from './test-times.mjs';
-import {indent, how, section, expectedMatches, KNOWN_VERDICTS, CHECKED, PROJECT_LINE, keysOf, proofsByTask, recordedCheck, termsOf, draftEvidenceEntries, draftOutcomes, reuseSentence, mechanicalCheck, mechanicalCheckDocument, sizeLine, flagFor, sameInputs, projectCoverage, correctedTasks, standingReviews, fixProofLines, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, chooseProof, sameReviewBaseArtifact, stateOfVerdicts, taskVerdicts, isManualTask, staleTaskChoice, recheckEntry, BLOCKING} from './deliver-core.mjs';
-import {codeSizeOf, reviewLines} from './change-report-core.mjs';
+import {readTimes} from './test-times.mjs';
+import {termsOf, draftEvidenceEntries, draftOutcomes, sizeLine, sameInputs, correctedTasks, standingReviews, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, sameReviewBaseArtifact, isManualTask, staleTaskChoice, recheckEntry, BLOCKING, CHECKED, PROJECT_LINE, recordedCheck} from './deliver-core.mjs';
+import {decideRuns, deferredAction, ceilingOf} from './delivery-choice-core.mjs';
+import {verdictOf, passesRun, selectedProjectRun, fixOutcome, reuseAttribution, runProofNode, coveredProofNode, reusedProofNode, observationProofNode, projectResult, diffFromPlan, assembleReport} from './delivery-report-core.mjs';
+import {codeSizeOf} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine} from './change-report.mjs';
 import {deliveryReasons, replacedOrGoneLine} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
@@ -33,7 +34,6 @@ const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const TIMES_REPORTER = fileURLToPath(new URL('../../examples/test-times.mjs', import.meta.url));
 const WORKTREE_PROOF_MAX = 4000;
 const gatesPolicy = (repo, kitRoot = DEFAULT_KIT_ROOT) => loadGatesConfig(repo, {kitRoot});
-const ceilingOf = expected => expected * 4;
 const countLines = s => String(s ?? '').split('\n').length;
 const proofKey = proof => createHash('sha256').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';
@@ -54,8 +54,6 @@ export const reviewBase = (repo, t) => {
   const first = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && sameReviewBaseArtifact(planAt(repo, c.commit, t.name), atCommit), true);
   return first?.commit ?? commit;
 };
-// A proof command's verdict: it passes only on its expected exit (0 unless the Proof line states one) and stated output.
-const verdictOf = (r, spec) => r.timedOut ? 'timed out' : (spec.exit == null ? r.code === 0 : r.code === spec.exit) && (spec.expected === null || expectedMatches(r.text, spec.expected)) ? 'passed' : 'failed';
 function withTimesReporter(command) {
   const c = String(command ?? '');
   if (!/^node --test(?:\s|$)/.test(c) || /--test-reporter|&&|\|\||[;|`<>]|\$\(|[\r\n]/.test(c)) return c;
@@ -247,120 +245,77 @@ function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KI
 }
 export const deliveryProblemsFor = (repo, opts) => deliveryCheckData(repo, opts).reasons;
 // ---- deliverCheck
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, spawn = spawnSync}) {
-  const ran = [], all = planTasks(repo, name), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
-  const head = headOf(repo), code = codeId(repo, name, head), onto = defaultTip(repo), flags = [];
-  let c = null, bad = null;
-  if (project) try { c = readConfig(repo, trustRef(repo)).check; } catch (e) { bad = firstLine(e); }
+const checkOpts = raw => ({tasks: null, limit: 120, project: true, prior: [], say: null, clock: Date.now, spawn: spawnSync, ...Object.fromEntries(Object.entries(raw ?? {}).filter(([, v]) => v !== undefined))});
+const readCheckConfig = (repo, project) => { if (!project) return {c: null, bad: null}; try { return {c: readConfig(repo, trustRef(repo)).check, bad: null}; } catch (e) { return {c: null, bad: firstLine(e)}; } };
+const changedSinceBase = (repo, name, base, head, own) => git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
+const filterOwn = (own, name) => own ? [...own].filter(f => !f.startsWith(`plans/${name}/`)) : null;
+const makeSnap = (repo, head, plan) => plan.toRun || plan.runCheck ? snapshotAt(repo, head) : null;
+const sayIf = (say, msg) => { if (say && msg) say(msg); };
+const closeRun = (repo, {name, id, state, output, inputs, snap}) => { if (snap) dropSnapshot(repo, snap); try { finishRun(repo, {name, id, state, output: output ?? `${state}: ${name}`, inputs}); } catch { /* ok */ } };
+const runFixes = (repo, {head, fixSpec, fixPrior, testedFixes, opts}) => !fixPrior && fixSpec.proofs.length && testedFixes.length ? proveFixes(repo, {ref: head, proofs: testedFixes, limit: opts.limit, clock: opts.clock, spawn: opts.spawn}) : [];
+const runProofCmd = (snap, task, spec, opts) => runProofNode(task, spec, run('sh', ['-c', spec.command], snap, opts.limit, ceilingOf(opts.limit), null, opts.clock, opts.spawn, spec.exit ?? null), opts.limit, snap);
+function collectProofs(chosen, choices, snap, opts) {
+  const keys = [], proofNodes = [];
+  for (const t of chosen) {
+    const choice = choices.get(t.n); keys.push(`task ${t.n} ${proofKey(t.proof)}`);
+    if (choice.kind === 'reuse') { proofNodes.push(reusedProofNode(t, choice.prior)); continue; }
+    if (choice.kind === 'observation') { proofNodes.push(observationProofNode(t)); continue; }
+    for (const {spec, action} of choice.commands) {
+      if (action === 'run') proofNodes.push(runProofCmd(snap, t, spec, opts));
+      else if (action === 'covered') proofNodes.push(coveredProofNode(t, spec));
+      else proofNodes.push({task: t, spec, deferred: true});
+    }
+  }
+  return {keys, proofNodes};
+}
+function runDeferredProofs(proofNodes, state, snap, opts) {
+  for (const node of proofNodes) if (node.deferred) {
+    Object.assign(node, deferredAction(state) === 'covered' ? coveredProofNode(node.task, node.spec) : runProofCmd(snap, node.task, node.spec, opts), {afterProject: true});
+    delete node.deferred;
+  }
+}
+function executeProjectCheck(repo, snap, c, picked, runId, opts) {
+  const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
+  let r, got = null, sets = [];
+  try {
+    r = withCheckLock(repo, c.exclusive, opts.say, () => {
+      const main = run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, opts.clock, opts.spawn);
+      if (passesRun(main) && picked) sets = runSets(c.feature, picked.run, ([cmd, ...args]) => { const x = run(cmd, args, snap, c.feature.timeout, c.feature.ceiling, null, opts.clock, opts.spawn); return {...x, ok: passesRun(x)}; });
+      return main;
+    });
+    try { got = readTimes(readFileSync(tfile, 'utf8'), snap ?? repo); } catch { /* none */ }
+  } finally { rmSync(tdir, {recursive: true, force: true}); }
+  return {r, got, sets, picked, diagnostics: saveDiagnostics(selectedProjectRun(r, sets), repo, runId), root: snap};
+}
+function reportHeader(repo, {name, base, head, changed, command, checked0}) {
+  const start = startOf(repo, head, base), plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
+  const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command, plan: codeSizeOf(summary)});
+  return {report: [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan)], codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary})};
+}
+export function deliverCheck(repo, rawOpts) {
+  const opts = checkOpts(rawOpts), {name, base} = opts, all = planTasks(repo, name), chosen = planTasks(repo, name, opts.tasks);
+  const head = headOf(repo), code = codeId(repo, name, head), onto = defaultTip(repo), {c, bad} = readCheckConfig(repo, opts.project);
   const checked0 = deliveryCheckData(repo, {name, base, command: c?.command});
   if (checked0.reasons.length) throw refuse('delivery-reasons', 'retry-safe', checked0.reasons.join('\n'), NOTHING_WRITTEN);
-  const fixSpec = fixSpecAt(repo, name, head, code), inputs = checkInputs(repo, {name, base, tasks, snapshot: code, fixId: fixSpec.id}), scope = scopeOf(project, tasks, chosen, limit);
-  const structured = prior.filter(p => p?.inputs && p?.verdicts);
-  const fixPrior = fixSpec.id ? structured.find(p => p.inputs.fixes === fixSpec.id && Array.isArray(p.fixLines)) ?? null : null;
-  const testedFixes = !fixPrior ? fixSpec.proofs.filter(p => 'test' in p) : [];
-  const projectPrior = project && !bad ? structured.find(p => p.inputs.project === inputs.project && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
-  const taskCommands = t => t.verify === 'observation' ? [] : commandsFor(t.proof);
-  const proofPrior = t => taskCommands(t).length ? structured.find(p => p.inputs.proofs?.[t.n] === inputs.proofs[t.n] && (p.inputs.policyDigest ?? null) === (inputs.policyDigest ?? null) && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
-  const projectState = !project || bad ? 'unavailable' : !c ? 'none' : projectPrior ? (projectCoverage(projectPrior, {version: VERSION, id: inputs.project, code, onto, policyDigest: inputs.policyDigest}) ? 'passed' : 'failed') : 'pending';
-  const choices = new Map(chosen.map(t => [t.n, chooseProof({commands: taskCommands(t), prior: proofPrior(t), checkCommand: c?.command ?? null, projectState})]));
-  const toRun = chosen.reduce((n, t) => n + (choices.get(t.n).kind === 'commands' ? choices.get(t.n).commands.filter(x => x.action !== 'covered').length : 0), 0);
-  const runCheck = !projectPrior && project && c;
-  const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
-  // Feature sets follow all of the change's own files, also those written before a later plan review.
-  const picked = runCheck && c.feature ? featureSets(own ? [...own].filter(f => !f.startsWith(`plans/${name}/`)) : changed, c.feature.sets) : null, nSets = picked?.run.length ?? 0;
-  const expected = toRun * limit + testedFixes.length * 2 * limit + (runCheck ? c.timeout : 0) + nSets * (c?.feature?.timeout ?? 0), ceiling = toRun * ceilingOf(limit) + testedFixes.length * 2 * ceilingOf(limit) + (runCheck ? c.ceiling : 0) + nSets * (c?.feature?.ceiling ?? 0);
-  if (say && (toRun || testedFixes.length || runCheck)) say(`running ${[testedFixes.length && `${testedFixes.length} fix proof${testedFixes.length === 1 ? '' : 's'}`, toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check", nSets && `${nSets} feature set${nSets === 1 ? '' : 's'}`].filter(Boolean).join(' and ')}: ${expected} s expected, stopped at ${ceiling} s at most`);
-  const runRec = beginRun(repo, {name, inputs, request: scope, ceiling});
+  const fixSpec = fixSpecAt(repo, name, head, code), inputs = checkInputs(repo, {name, base, tasks: opts.tasks, snapshot: code, fixId: fixSpec.id});
+  const own = ownFiles(repo, head), changed = changedSinceBase(repo, name, base, head, own);
+  const plan = decideRuns({chosen, inputs, prior: opts.prior, fixSpec, project: opts.project, check: c, bad, code, onto, limit: opts.limit, changed, ownFiles: filterOwn(own, name)});
+  sayIf(opts.say, plan.message);
+  const runRec = beginRun(repo, {name, inputs, request: scopeOf(opts.project, opts.tasks, chosen, opts.limit), ceiling: plan.ceiling});
   if (!runRec.started) throw refuse('check-running', 'stop', `the delivery check of ${name} is ${runRec.state} (run ${runRec.id}); it was not replaced.`);
   let snap = null, runState = 'failed', fullText = null;
   try {
-    let fixLines = fixPrior ? fixPrior.fixLines : [];
-    if (!fixPrior && fixSpec.proofs.length) {
-      const tried = testedFixes.length ? proveFixes(repo, {ref: head, proofs: testedFixes, limit, clock, spawn}) : [];
-      const badFix = tried.filter(x => !x.ok);
-      if (badFix.length) { fullText = `failed: ${name}\n${badFix.map(x => x.text).join('\n\n')}`; throw refuse('fix-unproven', 'retry-safe', badFix.map(x => x.text).join('\n\n'), NOTHING_WRITTEN); }
-      fixLines = fixProofLines(fixSpec.proofs, tried);
-    }
-    snap = toRun || runCheck ? snapshotAt(repo, head) : null;
-    const keys = [], reusedTasks = [], proofNodes = []; let from = null;
-    const addReused = n => { if (!reusedTasks.includes(n)) reusedTasks.push(n); };
-    const runProofSpec = (t, spec) => {
-      const r = run('sh', ['-c', spec.command], snap, limit, ceilingOf(limit), null, clock, spawn, spec.exit ?? null), verdict = verdictOf(r, spec), long = verdict === 'passed' && r.seconds > limit;
-      const note = [spec.exit != null ? ` · expected exit ${spec.exit}` : '', spec.expected !== null ? ` · expected \`${spec.expected}\`` : ''].join('');
-      if (long) ran.push({what: `proof \`${spec.command}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
-      if (verdict !== 'passed') flags.push(`proof ${verdict === 'timed out' ? 'timed out' : 'failed'}, task ${t.n}`);
-      const output = verdict === 'passed' ? r.tail : formatFailureInventory(r.text, {exit: r.code, root: snap, truncated: r.truncated || r.timedOut});
-      return {text: `- task ${t.n} · \`${spec.command}\` · ${long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}${note}\n${indent(output || '(no output)')}`, results: [{task: t.n, kind: 'command', command: spec.command, exit: r.code, expected: spec.expected, expectedExit: spec.exit ?? null, verdict, seconds: r.seconds}]};
-    };
-    const coveredProof = (t, spec) => ({text: `- task ${t.n} · \`${spec.command}\` · passed · covered by the project's check`, results: [{task: t.n, kind: 'command', command: spec.command, exit: 0, expected: spec.expected, expectedExit: spec.exit ?? null, verdict: 'passed'}]});
-    for (const t of chosen) {
-      const choice = choices.get(t.n), p = choice.kind === 'reuse' ? choice.prior : null;
-      keys.push(`task ${t.n} ${proofKey(t.proof)}`);
-      if (p) {
-        const v = p.verdicts.tasks[t.n], typed = (p.proofResults ?? []).filter(x => Number(x.task) === t.n);
-        flagFor(t.n, v, flags);
-        proofNodes.push({text: proofsByTask(p.proofs, keysOf(p.mech)).get(t.n)?.text ?? `- task ${t.n} · ${v}`, results: typed.length ? typed.map(x => ({...x, task: t.n})) : [{task: t.n, kind: 'command', command: null, exit: null, expected: null, expectedExit: null, verdict: v}]});
-        addReused(t.n); from ??= p; continue;
-      }
-      if (choice.kind === 'observation') { flags.push(`proof is an observation only, task ${t.n}`); proofNodes.push({text: `- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`, results: [{task: t.n, kind: 'observation', command: null, exit: null, expected: null, expectedExit: null, verdict: 'observation'}]}); continue; }
-      for (const {spec, action} of choice.commands) {
-        if (action === 'run') proofNodes.push(runProofSpec(t, spec));
-        else if (action === 'covered') { addReused(t.n); proofNodes.push(coveredProof(t, spec)); }
-        else proofNodes.push({task: t, spec, deferred: true});
-      }
-    }
-    if (projectPrior) from ??= projectPrior;
-    const named = all.flatMap(t => t.fresh ? assignmentOf(t, {actions: t.actions}).write : t.steps.map(s => s.file).filter(Boolean));
-    const unplanned = changed.filter(f => !pathIn(f, named)), untouched = [...new Set(chosen.flatMap(t => t.steps.map(s => s.file).filter(f => f && !changed.includes(f))))];
-    if (unplanned.length) flags.push(`unplanned file (${unplanned.length})`);
-    const es = ledgerEntries(readAt(repo, 'HEAD', planLedger(name)));
-    const latest = chosen.map(t => es.findLast(e => Number(hv(e, 'task')) === t.n)).filter(Boolean);
-    const differs = latest.filter(e => !/^no\.?$/i.test(section(e, 'Differs from the task'))).map(e => `task ${hv(e, 'task')} (entry ${e.number}): ${collapse(section(e, 'Differs from the task')) || 'not said'}`);
-    for (const e of latest) if (differs.some(d => d.startsWith(`task ${hv(e, 'task')} `))) flags.push(`differs from the task, task ${hv(e, 'task')}`);
-    const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
-    let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null, projectRan = false;
-    if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
-    else if (projectPrior) { times = projectPrior.times ?? null; proj = String(projectPrior.project ?? '').replace(/^- Project check: /, ''); state = projectPrior.verdicts.project; diagnostics = projectPrior.diagnostics ?? null; flagFor('project', state, flags); }
-    else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
-    else if (project) {
-      const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
-      let r, got = null, sets = [];
-      const passes = x => !x.timedOut && x.code === 0;
-      try {
-        r = withCheckLock(repo, c.exclusive, say, () => {
-          const main = run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock, spawn);
-          if (passes(main) && picked) sets = runSets(c.feature, picked.run, ([cmd, ...args]) => { const x = run(cmd, args, snap, c.feature.timeout, c.feature.ceiling, null, clock, spawn); return {...x, ok: passes(x)}; });
-          return main;
-        });
-        try { got = readTimes(readFileSync(tfile, 'utf8'), snap ?? repo); } catch { /* none */ }
-      } finally { rmSync(tdir, {recursive: true, force: true}); }
-      const failedSet = sets.find(x => !x.r.ok)?.r ?? null, ran1 = failedSet ?? r, ok = passes(ran1);
-      const failure = x => `\n${indent(formatFailureInventory(x.text, {exit: x.code, root: snap, truncated: x.truncated || x.timedOut}))}`;
-      diagnostics = saveDiagnostics(ran1, repo, runRec.id);
-      times = {total: r.seconds, files: got?.files ?? {}, ...(got?.slowest ? {slowest: got.slowest} : {})}; projectRan = true;
-      proj = `\`${c.command.join(' ')}\` ${passes(r) ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${passes(r) ? '' : failure(r)}`;
-      const under = passes(r) ? [...(picked ? [`Feature sets: ${picked.why}`] : []), ...sets.map(x => `Feature set \`${x.command}\` ${x.r.ok ? 'passed' : `failed (${how(x.r, c.feature.ceiling)})`} · ${x.r.seconds} s${x.r.ok ? '' : failure(x.r)}`), ...budgetLines({total: times.total, budget: c.timeout, times})] : [];
-      under.push(...reviewLines([r.text, ...sets.map(x => x.r.text)], {logPath: diagnostics?.path}));
-      proj += under.map(l => `\n    ${l}`).join('');
-      state = ok ? 'passed' : ran1.timedOut ? 'timed out' : 'failed';
-      if (!ok) flags.push(`project check ${ran1.timedOut ? 'timed out' : 'failed'}`);
-    }
-    for (const node of proofNodes) if (node.deferred) { const made = state === 'passed' ? coveredProof(node.task, node.spec) : runProofSpec(node.task, node.spec); node.text = made.text; node.results = made.results; delete node.deferred; }
-    const proofs = proofNodes.map(n => n.text), proofResults = proofNodes.flatMap(n => n.results);
-    const verdicts = {project: state, tasks: taskVerdicts(proofResults)}, proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
-    const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, projectPrior && "the project's check"].filter(Boolean).join(' and ');
-    const reuse = from ? reuseSentence({since: from.ranAt ?? from.head, notRun: did}) : null;
-    const start = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim() || base, plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
-    const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command: c?.command, plan: codeSizeOf(summary)});
-    const report = [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan)];
-    const mech = mechanicalCheck({report, codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary}), reuse, unplanned, untouched, differs, found, fixLines, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
-    const text = fullText = mechanicalCheckDocument({name, tasks, chosen, base, head, reuse, proofs: proofsText, mech});
-    runState = stateOfVerdicts(verdicts, project);
-    return {head, base, tasks, code, onto, state, ran, times, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, runId: from?.runId ?? null, flags: [...new Set(flags)], proofs: proofsText, proofResults, fixLines, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
-  } finally {
-    if (snap) dropSnapshot(repo, snap);
-    try { finishRun(repo, {name, id: runRec.id, state: runState, output: fullText ?? `${runState}: ${name}`, inputs}); } catch { /* ok */ }
-  }
+    const fixOut = fixOutcome({name, fixSpec, fixPrior: plan.fixPrior, tried: runFixes(repo, {head, fixSpec, fixPrior: plan.fixPrior, testedFixes: plan.testedFixes, opts})});
+    if (fixOut.error) { fullText = fixOut.fullText; throw fixOut.error; }
+    snap = makeSnap(repo, head, plan);
+    const {keys, proofNodes} = collectProofs(chosen, plan.choices, snap, opts), reuse = reuseAttribution({chosen, choices: plan.choices, projectPrior: plan.projectPrior, head});
+    const diff = diffFromPlan({all, chosen, changed, entries: ledgerEntries(readAt(repo, 'HEAD', planLedger(name)))});
+    const projRes = projectResult({project: opts.project, check: c, bad, projectPrior: plan.projectPrior, runData: plan.runCheck ? executeProjectCheck(repo, snap, c, plan.picked, runRec.id, opts) : null});
+    runDeferredProofs(proofNodes, projRes.state, snap, opts);
+    const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, base, head, changed, command: c?.command, checked0}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
+    fullText = built.text; runState = built.state;
+    return {head, base, tasks: opts.tasks, code, onto, state: projRes.state, ran: built.ran, times: projRes.times, reused: reuse.reused, ranAt: reuse.ranAt, runId: reuse.runId, flags: built.flags, proofs: built.proofs, proofResults: built.proofResults, fixLines: fixOut.fixLines, inputs, verdicts: built.verdicts, diagnostics: projRes.diagnostics, project: `- Project check: ${projRes.proj}`, mech: built.mech, text: built.text};
+  } finally { closeRun(repo, {name, id: runRec.id, state: runState, output: fullText, inputs, snap}); }
 }
 
 // ---- readiness, freshness, and background orchestration
@@ -385,7 +340,7 @@ function checkInputs(repo, {name, base, tasks = null, kitRoot = DEFAULT_KIT_ROOT
   const fixes = fixId === undefined ? fixSpecAt(repo, name, 'HEAD', code).id : fixId;
   return {version: VERSION, project: projectInputs(repo, {name, base, snapshot: code}).id, policyDigest: gatesPolicy(repo, kitRoot).digest, ...(fixes ? {fixes} : {}), proofs: Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, snapshot: code}).id]))};
 }
-export const currentResult = (rec, opts = {}) => currentResultCore(rec, opts, {keyOf: inputKey, digest: resultDigest});
+const currentResult = (rec, opts = {}) => currentResultCore(rec, opts, {keyOf: inputKey, digest: resultDigest});
 // A run's published result taken as the check: its timing lines stay in its project line.
 function adoptedCheck(rec, current, {head, inputs, tasks = null}) {
   const {text, mech, proofs} = current, said = (/^flags: (.*)$/m.exec(mech)?.[1] ?? '').trim(), flags = !said || said === 'none' ? [] : said.split('; ').map(x => x.trim()).filter(Boolean), checked = CHECKED.exec(mech);

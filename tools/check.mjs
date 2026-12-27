@@ -8,6 +8,7 @@ import {join, resolve} from 'node:path';
 import {
   breaksIn, compareBreaks, comparisonCommit, describeAdded, duplicateFindings, longTestFindings, movedFindings, reviewLines, unusedFindings,
 } from './baseline-core.mjs';
+import {pureModulePaths} from './pure-modules.mjs';
 
 const CWD = process.cwd();
 const FOLDERS = ['govkit/bin', 'govkit/examples', 'tools', 'tests'];
@@ -157,6 +158,7 @@ async function main() {
   ], touched);
 
   console.log(`Compared with main at ${base.slice(0, 9)}: ${touched.length} touched files.`);
+  console.log(`review: pure modules (tools/pure-modules.mjs): ${pureModulePaths(CWD).join(', ')}`);
   for (const line of review) console.log(line);
   // Failures last: a delivery report keeps the end.
   for (const {text} of results.toSorted((a, b) => Number(b.ok) - Number(a.ok))) if (text) console.log(text);
