@@ -132,28 +132,94 @@ export function readAt(repo, ref, path) {
   return out === null ? null : out.toString('utf8');
 }
 
-// The files at ref:path for many paths in one `cat-file --batch` call, as {path → text}; a path that is missing or no file is left out.
-export function readMany(repo, ref, paths, {soft = false} = {}) {
-  const out = new Map(), listed = paths.filter(p => !p.includes('\n'));   // the batch takes one name a line
-  for (const p of paths.filter(p => p.includes('\n'))) { const text = readAt(repo, ref, p); if (text !== null) out.set(p, text); }
-  if (!listed.length) return out;
-  const buf = git(repo, ['cat-file', '--batch'], {input: listed.map(p => `${ref}:${p}\n`).join(''), raw: true, soft});
-  if (!buf) return out;
-  for (let i = 0, off = 0; i < listed.length && off < buf.length; i++) {
-    const nl = buf.indexOf(10, off); if (nl < 0) break;
-    const m = /^[0-9a-f]+ (blob|tree|commit|tag) (\d+)$/.exec(buf.subarray(off, nl).toString('utf8')); off = nl + 1;
-    if (!m) continue;
-    const len = Number(m[2]);
-    if (m[1] === 'blob') out.set(listed[i], buf.subarray(off, off + len).toString('utf8'));
+// Parses `git cat-file --batch` output for requested `[{path, oid}]`; throws unless every blob is returned whole with its expected id.
+export function blobTexts(buf, items) {
+  const out = new Map();
+  if (!items.length) return out;
+  if (!buf) throw new GitError(`cat-file returned no output for ${items[0].path}`);
+  for (let i = 0, off = 0; i < items.length; i++) {
+    const {path, oid} = items[i];
+    const nl = buf.indexOf(10, off);
+    if (nl < 0) throw new GitError(`truncated cat-file header for ${path}`);
+    const head = buf.subarray(off, nl).toString('utf8');
+    const m = /^([0-9a-f]+) blob (\d+)$/.exec(head);
+    if (!m) throw new GitError(`unexpected cat-file header for ${path}: ${head}`);
+    if (m[1] !== oid) throw new GitError(`cat-file returned ${m[1]} for ${path}, expected ${oid}`);
+    const len = Number(m[2]); off = nl + 1;
+    if (off + len > buf.length) throw new GitError(`truncated cat-file body for ${path} (expected ${len} bytes, got ${buf.length - off})`);
+    if (off + len >= buf.length || buf[off + len] !== 10) throw new GitError(`missing trailing newline after cat-file body for ${path}`);
+    out.set(path, buf.subarray(off, off + len).toString('utf8'));
     off += len + 1;
   }
   return out;
 }
 
-// Every file under dir at ref (paths from the repository root), or [].
+// Longest common folder prefix shared by `paths` ('' when any path is at root or they share no folder).
+function commonDirOf(paths) {
+  const parts = paths.map(p => p.split('/').slice(0, -1));
+  let prefix = parts[0];
+  for (let i = 1; i < parts.length && prefix.length; i++) {
+    let j = 0;
+    while (j < prefix.length && j < parts[i].length && prefix[j] === parts[i][j]) j++;
+    prefix = prefix.slice(0, j);
+  }
+  return prefix.join('/');
+}
+
+// Parses `git ls-tree -r -z` output into Map<path, {type, oid}>; throws on missing NUL terminators or malformed/partial rows.
+export function treeEntries(out) {
+  const map = new Map();
+  if (!out) return map;
+  if (!out.endsWith('\0')) throw new GitError('truncated ls-tree output: missing trailing NUL terminator');
+  for (const row of out.slice(0, -1).split('\0')) {
+    const m = /^([0-7]+) (blob|tree|commit) ([0-9a-f]{40}|[0-9a-f]{64})\t([\s\S]+)$/.exec(row);
+    if (!m) throw new GitError(`malformed ls-tree row: ${row}`);
+    map.set(m[4], {type: m[2], oid: m[3]});
+  }
+  return map;
+}
+
+// Every entry under `dir` at `ref` as Map<path, {type, oid}>; returns an empty map only when `ref` does not resolve (or is unborn), else throws.
+export function listEntriesAt(repo, ref, dir = '') {
+  const clean = dir.replace(/\/+$/, '');
+  const args = ['ls-tree', '-r', '-z', ref, ...(clean && clean !== '.' ? ['--', `:(literal)${clean}`] : [])];
+  let out;
+  try { out = git(repo, args); } catch (e) {
+    try {
+      git(repo, ['rev-parse', '--verify', '--quiet', ref]);
+    } catch (re) {
+      if (re instanceof GitError && re.status === 1 && !re.stderr) return new Map();
+      throw re;
+    }
+    throw e;
+  }
+  return treeEntries(out);
+}
+
+// Reads the listed blobs in `paths` by object id in one `cat-file --batch` call; leaves out paths absent from `entries` or non-blobs.
+export function readListed(repo, entries, paths) {
+  const want = [...new Set(paths.filter(Boolean))];
+  const items = [];
+  for (const path of want) {
+    const e = entries.get(path);
+    if (e && e.type === 'blob') items.push({path, oid: e.oid});
+  }
+  if (!items.length) return new Map();
+  const buf = git(repo, ['cat-file', '--batch'], {input: items.map(x => `${x.oid}\n`).join(''), raw: true});
+  return blobTexts(buf, items);
+}
+
+// The files at ref:path for many paths: one shared tree listing, then one `cat-file --batch` call by object id.
+// Takes blobs only (no submodules), leaves out paths absent from the listing, and throws unless every listed blob is returned whole.
+export function readMany(repo, ref, paths) {
+  const want = [...new Set(paths.filter(Boolean))];
+  if (!want.length) return new Map();
+  return readListed(repo, listEntriesAt(repo, ref, commonDirOf(want)), want);
+}
+
+// Every file under dir at ref (paths from the repository root), or [] when the ref does not resolve.
 export function listAt(repo, ref, dir) {
-  const out = git(repo, ['ls-tree', '-r', '-z', '--name-only', ref, '--', dir], {soft: true});
-  return out ? out.split('\0').filter(Boolean) : [];
+  return [...listEntriesAt(repo, ref, dir).keys()];
 }
 
 // The default branch (R2b D2.9): the caller's ref; else refs/remotes/<remote>/HEAD; else the branch the primary checkout has

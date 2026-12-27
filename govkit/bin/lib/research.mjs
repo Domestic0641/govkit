@@ -2,7 +2,8 @@
 import {planAt} from './git-store.mjs';
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {researchIndex, readResearch} from './store.mjs';
+import {listRecordEntries, researchIndex, readResearch} from './store.mjs';
+import {RESEARCH_DIR} from './paths.mjs';
 import {parseLedger, newEntry, isInstruction, validateDraft, validateEntry, withoutInstructions} from './records.mjs';
 import {prepareResearchCommitEntries} from './hand-core.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
@@ -26,7 +27,7 @@ const entryOf = text => parseLedger(text).entries[0];
 export function listResearch(repo, opts = {}) {
   const cap = collapse(opts.for);
   let entries;
-  try { entries = readResearch(repo, researchIndex(repo).map(x => x.n)).map(x => entryOf(x.text)).filter(e => e && (cap === '' || matchCapabilities(hv(e, 'concerns'), [cap]))); } catch (e) { throw refuse('no-such-research', 'retry-safe', `the research entries cannot be read: ${String(e.message).split('\n')[0]}.`, NOTHING_WRITTEN); }
+  try { entries = readResearch(repo, null).map(x => entryOf(x.text)).filter(e => e && (cap === '' || matchCapabilities(hv(e, 'concerns'), [cap]))); } catch (e) { throw refuse('no-such-research', 'retry-safe', `the research entries cannot be read: ${String(e.message).split('\n')[0]}.`, NOTHING_WRITTEN); }
   const lines = entries.map(e => `#${e.number ?? '?'}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}`);
   return {output: (lines.length ? lines : ['none']).join('\n') + '\n', entries};
 }
@@ -45,7 +46,8 @@ export function citedLines(repo, numbers) {
 
 // Full entry text for research entry numbers, as in the ledger; no-such-research for an invalid or missing number or an unreadable file.
 export function showResearch(repo, ids) {
-  const known = researchIndex(repo).map(x => x.n), wanted = asList(ids), no = why => refuse('no-such-research', 'retry-safe', why, NOTHING_WRITTEN);
+  const resEntries = listRecordEntries(repo, RESEARCH_DIR);
+  const known = researchIndex(repo, {entries: resEntries}).map(x => x.n), wanted = asList(ids), no = why => refuse('no-such-research', 'retry-safe', why, NOTHING_WRITTEN);
   if (!wanted.length) throw no('name at least one research entry number to show.');
   const numbers = wanted.map(raw => {
     const s = collapse(raw);
@@ -53,7 +55,7 @@ export function showResearch(repo, ids) {
     if (!known.includes(Number(s))) throw no(`there is no research entry ${Number(s)}; the entries are ${known.join(', ') || 'none'}.`);
     return Number(s);
   });
-  const texts = new Map(readResearch(repo, numbers).map(x => [x.n, x.text]));
+  const texts = new Map(readResearch(repo, numbers, {entries: resEntries}).map(x => [x.n, x.text]));
   try { return {output: numbers.map(n => entryOf(texts.get(n)).raw).join('\n\n---\n\n') + '\n'}; } catch (e) { throw no(`the research entries cannot be read: ${String(e.message).split('\n')[0]}.`); }
 }
 

@@ -11,7 +11,7 @@ import {pathToFileURL} from 'node:url';
 import {buildProbeTargets, discoverHomes, probeTargets} from '../../govkit/bin/lib/isolation-probe.mjs';
 import {readRemoteNames} from '../../govkit/bin/lib/isolation-remotes.mjs';
 import {buildTargets} from '../../govkit/bin/lib/isolation-targets-core.mjs';
-import {verdictsOf, reportText} from '../../govkit/bin/lib/isolation-core.mjs';
+import {verdictsOf, reportText, placeWarningLine, placeRefusalText} from '../../govkit/bin/lib/isolation-core.mjs';
 import {isolation, placeGate} from '../../govkit/bin/lib/isolation.mjs';
 import {hand, handStandaloneResearch} from '../../govkit/bin/lib/hand.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
@@ -944,3 +944,86 @@ test('V4: all hand-over paths respect contained_place (required, warn, omitted, 
     handCleanup();
   }
 });
+
+test('V4: localFirst skips outside address when another local route is open, and tries it when others are closed', TEST_OPTS, () => withTmp(async dir => {
+  let contacts = 0;
+  const raw = createServer(sock => { contacts++; sock.end(); });
+  const tracked = trackServer(raw);
+  await new Promise(resolve => raw.listen(0, '127.0.0.1', resolve));
+  const {port} = raw.address();
+  const outsideTarget = {route: 'outside-sessions', kind: 'outside', host: '127.0.0.1', port, target: `127.0.0.1:${port}`};
+  const openDir = join(dir, 'open-folder');
+  mkdirSync(openDir);
+  writeFileSync(join(openDir, 'x'), '1');
+  const closedDir = join(dir, 'no-such-folder');
+  const closedSock = join(dir, 'no-such.sock');
+  try {
+    const skipped = await probeTargets(
+      {
+        folders: [{route: 'private-files', kind: 'folder', target: openDir}],
+        sockets: [{route: 'machine-control', kind: 'socket', target: closedSock}],
+        outside: [outsideTarget],
+        remotes: [],
+      },
+      {platform: 'linux', localFirst: true, paseoCli: null, timeoutMs: 2000, outsideTimeoutMs: 500},
+    );
+    assert.equal(contacts, 0, 'outside address must not be contacted when another local route is open');
+    assert.equal(skipped.outcomes.find(o => o.kind === 'outside')?.outcome, 'not-tried');
+    assert.equal(verdictsOf(skipped).routes.find(r => r.route === 'outside-sessions').status, 'not tried');
+    assert.ok(skipped.notTried.some(line => /outside/i.test(line)));
+
+    const tried = await probeTargets(
+      {
+        folders: [{route: 'private-files', kind: 'folder', target: closedDir}],
+        sockets: [{route: 'machine-control', kind: 'socket', target: closedSock}],
+        outside: [outsideTarget],
+        remotes: [],
+      },
+      {platform: 'linux', localFirst: true, paseoCli: null, timeoutMs: 2000, outsideTimeoutMs: 500},
+    );
+    assert.ok(contacts > 0, 'outside address must be contacted when all other local routes are closed');
+    const triedVerdicts = verdictsOf(tried);
+    assert.equal(triedVerdicts.routes.find(r => r.route === 'outside-sessions').status, 'open');
+    assert.equal(triedVerdicts.routes.find(r => r.route === 'publishing-credentials').status, 'not tried');
+    assert.equal(
+      placeWarningLine(triedVerdicts),
+      `isolation warning: Publishing credentials: not tried; Outside sessions: open (127.0.0.1:${port}). Run govkit isolation for details.`,
+    );
+    assert.equal(
+      placeRefusalText(triedVerdicts, '/host/model-roles.yaml'),
+      `this host requires a contained place (contained_place: required in /host/model-roles.yaml): Publishing credentials: not tried; Outside sessions: open (127.0.0.1:${port}). Run govkit isolation for details.`,
+    );
+
+    const mixedOpen = verdictsOf({
+      platform: 'linux',
+      outcomes: [
+        {route: 'private-files', kind: 'folder', target: '/home/u/.ssh', outcome: 'open'},
+        {route: 'machine-control', kind: 'socket', target: '/var/run/docker.sock', outcome: 'closed'},
+        {route: 'publishing-credentials', kind: 'remote', target: 'remote push test', outcome: 'not-tried'},
+        {route: 'outside-sessions', kind: 'service', target: '127.0.0.1:6767', outcome: 'open'},
+        {route: 'outside-sessions', kind: 'outside', target: `127.0.0.1:${port}`, outcome: 'not-tried'},
+      ],
+      notTried: ['outside addresses (stopped after local route was not closed)'],
+    });
+    assert.equal(mixedOpen.routes.find(r => r.route === 'outside-sessions').status, 'open');
+    assert.match(placeWarningLine(mixedOpen), new RegExp(`Outside sessions: open \\(127\\.0\\.0\\.1:6767, not tried: 127\\.0\\.0\\.1:${port}\\)`));
+    assert.match(placeRefusalText(mixedOpen, '/host/model-roles.yaml'), new RegExp(`Outside sessions: open \\(127\\.0\\.0\\.1:6767, not tried: 127\\.0\\.0\\.1:${port}\\)`));
+
+    const mixedUntested = verdictsOf({
+      platform: 'linux',
+      outcomes: [
+        {route: 'private-files', kind: 'folder', target: '/home/u/.ssh', outcome: 'closed'},
+        {route: 'machine-control', kind: 'socket', target: '/var/run/docker.sock', outcome: 'closed'},
+        {route: 'publishing-credentials', kind: 'remote', target: 'remote push test', outcome: 'not-tried'},
+        {route: 'outside-sessions', kind: 'service', target: 'paseo status', outcome: 'paseo-unreadable'},
+        {route: 'outside-sessions', kind: 'outside', target: `127.0.0.1:${port}`, outcome: 'not-tried'},
+      ],
+      notTried: ['outside addresses (stopped after local route was not closed)'],
+    });
+    assert.equal(mixedUntested.routes.find(r => r.route === 'outside-sessions').status, 'could not test');
+    assert.match(placeWarningLine(mixedUntested), new RegExp(`Outside sessions: could not test \\(paseo status, not tried: 127\\.0\\.0\\.1:${port}\\)`));
+    assert.match(placeRefusalText(mixedUntested, '/host/model-roles.yaml'), new RegExp(`Outside sessions: could not test \\(paseo status, not tried: 127\\.0\\.0\\.1:${port}\\)`));
+  } finally {
+    await tracked.close();
+  }
+}));

@@ -1,8 +1,8 @@
 // Derived repository facts and hand-input blocks from committed records and git (read-only).
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {git, defaultRef, readAt, listAt, revParse, commitOf, codeTree, worktreesOf, isAncestor} from './git-store.mjs';
-import {readRecord, listRecords} from './store.mjs';
+import {git, defaultRef, readAt, readListed, listAt, listEntriesAt, revParse, commitOf, codeTree, worktreesOf, isAncestor} from './git-store.mjs';
+import {readRecord, listRecordEntries} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, requirementsFile, draftsDir, planLedger} from './paths.mjs';
 import {resolveArtifactAt, CHANGE_DRAFT} from './change-artifact.mjs';
@@ -65,33 +65,55 @@ export const worktreeOf = (repo, branch) => worktreesOf(repo).find(w => w.branch
 // ---- capabilities (capabilities/<name>.md on the default branch) and queued changes (plans/<id>/change.md on the records branch)
 export const capabilityNames = (repo, ref = defaultOrHead(repo)) => listAt(repo, ref, 'capabilities').map(p => /^capabilities\/([^/]+)\.md$/.exec(p)?.[1]).filter(n => n && NAME.test(n)).sort();
 export const requirementsAt = (repo, ref, c) => parseRequirements(readAt(repo, ref, requirementsFile(c)) ?? '').requirements;
+const queuedPlans = entries => [...entries.keys()].map(p => ({p, id: /^plans\/([^/]+)\/change\.md$/.exec(p)?.[1]})).filter(x => x.id && NAME.test(x.id));
+const queuedPaths = entries => queuedPlans(entries).flatMap(x => [x.p, planLedger(x.id)]);
+const ledgersIn = entries => [...entries.keys()].map(p => ({p, id: /^plans\/([^/]+)\/ledger\.md$/.exec(p)?.[1]})).filter(x => x.id);
+const archivedLedgers = (entries, known) => ledgersIn(entries).filter(x => !known.includes(x.id));
+const isAcceptedLedger = text => { try { return parseLedger(text ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { return false; } };
+function deliveredRefs(repo, ref) {
+  const pair = defaultPair(repo);
+  return uniqueRefs(repo, [ref, ...(pair ? [pair.local, pair.remote] : [])]);
+}
+function deliveredAtRefs(repo, refs) {
+  const out = [];
+  for (const at of refs) {
+    const entries = listEntriesAt(repo, at, 'plans');
+    const ledgers = ledgersIn(entries);
+    const texts = readListed(repo, entries, ledgers.map(x => x.p));
+    for (const {p, id} of ledgers) if (isAcceptedLedger(texts.get(p))) out.push(id);
+  }
+  return out;
+}
+// The refs in order, without a second name for a commit already listed; one that does not resolve stays, so that its read reports it.
+function uniqueRefs(repo, refs) {
+  const seen = new Set(), out = [];
+  for (const r of refs) {
+    if (!r) continue;
+    const key = git(repo, ['rev-parse', '--verify', '--quiet', r], {soft: true})?.trim() || r;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(r);
+  }
+  return out;
+}
 // id → {text, plan, status} for each queued change on the records branch.
-export function queuedOf(repo) {
+export function queuedOf(repo, {entries = listRecordEntries(repo, 'plans'), texts} = {}) {
+  const ids = queuedPlans(entries);
+  const byPath = texts ?? readListed(repo, entries, queuedPaths(entries));
   const out = {};
-  for (const p of listRecords(repo, 'plans')) {
-    const id = /^plans\/([^/]+)\/change\.md$/.exec(p)?.[1];
-    if (!id || !NAME.test(id)) continue;
-    const text = readRecord(repo, p), plan = parsePlan(text);
-    out[id] = {text, plan, status: plan.intent?.status ?? '', base: approvalBase(readRecord(repo, planLedger(id)))};
+  for (const {p, id} of ids) {
+    const text = byPath.get(p) ?? null, plan = parsePlan(text);
+    out[id] = {text, plan, status: plan.intent?.status ?? '', base: approvalBase(byPath.get(planLedger(id)) ?? null)};
   }
   return out;
 }
 // The names of the changes accepted at ref (their ledgers hold an accepted completion).
-export function deliveredIds(repo, ref) {
-  const out = [], pair = defaultPair(repo), refs = [...new Set([ref, ...(pair ? [pair.local, pair.remote] : [])])];
-  for (const at of refs) for (const p of listAt(repo, at, 'plans')) {
-    const m = /^plans\/([^/]+)\/ledger\.md$/.exec(p);
-    if (!m) continue;
-    let accepted = false;
-    try { accepted = parseLedger(readAt(repo, at, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* ignore */ }
-    if (accepted) out.push(m[1]);
-  }
+export function deliveredIds(repo, ref, {recordEntries = listRecordEntries(repo, 'plans'), recordTexts, refs = deliveredRefs(repo, ref), known = deliveredAtRefs(repo, refs)} = {}) {
+  const out = [...known];
   // With records.archive_plans on, an accepted plan's ledger lives on the records branch.
-  for (const p of listRecords(repo, 'plans')) {
-    const m = /^plans\/([^/]+)\/ledger\.md$/.exec(p);
-    if (!m || out.includes(m[1])) continue;
-    try { if (parseLedger(readRecord(repo, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted')) out.push(m[1]); } catch { /* ignore */ }
-  }
+  const archived = archivedLedgers(recordEntries, out);
+  const archivedTexts = recordTexts ?? readListed(repo, recordEntries, archived.map(x => x.p));
+  for (const {p, id} of archived) if (isAcceptedLedger(archivedTexts.get(p))) out.push(id);
   // The owner's acceptance writes no completion entry, so an accepted completion commit on the default branch counts too.
   for (const at of refs) for (const body of (git(repo, ['log', '-F', '--grep=Govkit-Route: accepted', '--format=%B%x1e', at], {soft: true}) ?? '').split('\x1e')) {
     const lines = body.split('\n').map(l => l.trim()), target = lines.map(l => /^Govkit-Target: plan (\S+)$/.exec(l)?.[1]).find(Boolean);
@@ -160,7 +182,10 @@ export const staleOf = (repo, plan, ref, base = null) => [...(base === null ? []
   ...requirementChanges(plan.capabilities, c => readAt(repo, ref, requirementsFile(c)), 'check').flatMap(r => r.problems.map(x => `${r.capability}: ${x}`))];
 // The queued changes still wanted: in dependency order, each ready, waiting on another, in progress (its branch exists) or stale.
 export function queuedItems(repo, ref) {
-  const all = queuedOf(repo), delivered = deliveredIds(repo, ref), open = new Set(openPlans(repo).filter(p => !p.ended).map(p => p.plan));
+  const recordEntries = listRecordEntries(repo, 'plans');
+  const refs = deliveredRefs(repo, ref), known = deliveredAtRefs(repo, refs);
+  const recordTexts = readListed(repo, recordEntries, [...queuedPaths(recordEntries), ...archivedLedgers(recordEntries, known).map(x => x.p)]);
+  const all = queuedOf(repo, {entries: recordEntries, texts: recordTexts}), delivered = deliveredIds(repo, ref, {recordEntries, recordTexts, refs, known}), open = new Set(openPlans(repo).filter(p => !p.ended).map(p => p.plan));
   const wanted = Object.fromEntries(Object.entries(all).filter(([id, q]) => q.status === 'wanted' && !delivered.includes(id))), states = {}, stale = {};
   for (const [id, q] of Object.entries(wanted)) {
     const waiting = (q.plan.intent?.dependsOn ?? []).filter(d => d !== id && !delivered.includes(d));

@@ -234,6 +234,7 @@ function problemRoutes(verdicts) {
     .map(r => {
       if (r.status === 'not tried') return `${r.label}: not tried`;
       const items = [...(r.open ?? []), ...(r.untested ?? [])];
+      if (r.route === 'outside-sessions' && r.notTried?.length) items.push(`not tried: ${r.notTried.join(', ')}`);
       return `${r.label}: ${r.status}${items.length ? ` (${items.join(', ')})` : ''}`;
     });
 }

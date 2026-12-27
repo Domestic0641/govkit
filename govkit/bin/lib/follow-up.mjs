@@ -4,8 +4,8 @@
 // Every write goes through commitRecords, so a follow-up file may only change its `status` and `note` lines once it exists.
 import {newEntry, entryDef, validateEntry} from './records.mjs';
 import {footEntry, setFoot, appendMergedBlock} from './foot.mjs';
-import {readRecord, readRecords, listRecords, commitRecords} from './store.mjs';
-import {git, readsChanged, worktreesOf, ConflictError} from './git-store.mjs';
+import {readRecord, listRecords, listRecordEntries, commitRecords} from './store.mjs';
+import {git, readsChanged, readListed, worktreesOf, ConflictError} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, changeFile, followUpFile} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {branchOf, hasBranch} from './target.mjs';
@@ -22,8 +22,9 @@ import {TARGET_NEW, STATUSES, MOVES, SECTIONS, text, idOf, followUpOf, sortFollo
 import {hv, collapse} from './target-core.mjs';
 
 export function followUpsOf(repo, searchable = false) {
-  const paths = listRecords(repo, 'follow-ups').filter(p => NAME.test(idOf(p)));
-  const texts = readRecords(repo, paths), out = [];
+  const entries = listRecordEntries(repo, 'follow-ups');
+  const paths = [...entries.keys()].filter(p => NAME.test(idOf(p)));
+  const texts = readListed(repo, entries, paths), out = [];
   for (const p of paths) { const f = followUpOf(idOf(p), texts.get(p) ?? '', searchable); if (f) out.push(f); }
   return sortFollowUps(out);
 }

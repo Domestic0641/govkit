@@ -290,7 +290,6 @@ function buildLocalTasks(targets, svcCtx) {
     ...(targets.sshAgents ?? []).map(item => probeSshAgent(item, timeoutMs)),
     ...(targets.services ?? []).map(item => probeServiceItem(item, svcCtx)),
     ...(targets.paseoHost ?? []).map(item => probeServiceItem(item, svcCtx)),
-    ...(targets.outside ?? []).map(item => probeServiceItem(item, svcCtx)),
   ];
 }
 
@@ -326,12 +325,30 @@ export async function probeTargets(targets, options = {}) {
   const linked = await probeLinkedMachines({answered, paseoCli, env, timeoutMs});
   const outcomes = [...localOutcomes, ...linked, ...unreadablePaseo(answered, paseoCli, options.paseoStatus)];
   const notTried = [];
-  if (options.localFirst && !verdictsOf({platform, outcomes}).ok) {
+  const outsideItems = targets.outside ?? [];
+  const pendingOutside = outsideItems.map(item => ({...item, outcome: 'closed'}));
+  const skipRemote = () => {
     outcomes.push({route: 'publishing-credentials', kind: 'remote', target: 'remote push test', outcome: 'not-tried'});
     notTried.push('remote push test (stopped after local route was not closed)');
     return {platform, outcomes, notTried};
+  };
+  if (options.localFirst) {
+    if (!verdictsOf({platform, outcomes: [...outcomes, ...pendingOutside]}).ok) {
+      for (const item of outsideItems) outcomes.push({...item, outcome: 'not-tried'});
+      if (outsideItems.length > 0) notTried.push('outside addresses (stopped after local route was not closed)');
+      return skipRemote();
+    }
+    const outsideOutcomes = await Promise.all(outsideItems.map(item => probeServiceItem(item, ctx)));
+    outcomes.push(...outsideOutcomes);
+    if (!verdictsOf({platform, outcomes}).ok) return skipRemote();
+    await appendRemoteOutcomes(outcomes, notTried, targets, {remotesError: options.remotesError, repo, env, timeoutMs});
+    return {platform, outcomes, notTried};
   }
-  await appendRemoteOutcomes(outcomes, notTried, targets, {remotesError: options.remotesError, repo, env, timeoutMs});
+  const [outsideOutcomes] = await Promise.all([
+    Promise.all(outsideItems.map(item => probeServiceItem(item, ctx))),
+    appendRemoteOutcomes(outcomes, notTried, targets, {remotesError: options.remotesError, repo, env, timeoutMs}),
+  ]);
+  outcomes.push(...outsideOutcomes);
   return {platform, outcomes, notTried};
 }
 

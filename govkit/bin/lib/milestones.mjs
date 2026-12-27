@@ -7,7 +7,7 @@ import {renderCard, templateOf} from './render.mjs';
 import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, readLedger} from './records.mjs';
 import {git, inCommand, commitOf, readsChanged, readAt, planAt} from './git-store.mjs';
 import {readConfig, CONFIG_FILE} from './config.mjs';
-import {readChangeReport, recordDraftTests} from './change-report.mjs';
+import {codeGrowth, recordDraftTests} from './change-report.mjs';
 import {projectRulesSection, missingProofFiles} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {RECORD, isKitBlockUpdate} from './install-core.mjs';
@@ -62,8 +62,7 @@ function cleanupOf(repo) {
     let since = log('-1', '--grep=^Govkit-Kind: simplify$', def)[0];
     if (!since) for (const c of log(def, '--', CONFIG_FILE)) { if (!has(c)) break; since = c; }
     const changes = log('--grep=^Govkit-Route: accepted$', `${since}..${def}`).length;
-    const size = set.growth && !(changes >= set.changes) ? readChangeReport(repo, {from: since, head: def, name: ''})[0] : '';
-    const growth = [...size.matchAll(/(?:code|tests) \+(\d+) -(\d+)/g)].reduce((n, x) => n + Number(x[1]) - Number(x[2]), 0);
+    const growth = set.growth && !(changes >= set.changes) ? codeGrowth(repo, {from: since, head: def}) : 0;
     const skip = Object.keys(JSON.parse(readAt(repo, def, 'govkit/install.json') ?? '{}').files ?? {});
     return cleanupReminder(set, {changes, growth}, () => hotspotRanking({repo, skip}).code.slice(0, 3).map(x => x.path));
   } catch { return ''; }   // a reminder never stops the command that carries it

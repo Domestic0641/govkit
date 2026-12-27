@@ -3,15 +3,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, commitFiles, readAt, branchTip, ConflictError, GitError, inspectCallerOrigin} from '../../govkit/bin/lib/git-store.mjs';
+import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, commitFiles, readAt, readMany, listAt, branchTip, ConflictError, GitError, inspectCallerOrigin} from '../../govkit/bin/lib/git-store.mjs';
 import {hasAcceptedCompletion} from '../../govkit/bin/lib/plan-state.mjs';
 import {commitRecords, readRecord, readRecords, listRecords} from '../../govkit/bin/lib/store.mjs';
 import {RECORDS_BRANCH} from '../../govkit/bin/lib/paths.mjs';
 import {NOLAUNCH} from './fixtures.mjs';
-import {deliveredIds, openPlans} from '../../govkit/bin/lib/inputs.mjs';
+import {deliveredIds, openPlans, queuedItems} from '../../govkit/bin/lib/inputs.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {readTestFiles} from '../../govkit/bin/lib/change-report.mjs';
 
 const sh = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], {encoding: 'utf8'}).trim();
 // A scratch repository with one commit on main, removed even when the body fails.
@@ -330,4 +332,151 @@ test('V5: with records.remote set, origin/records is never read or built on; wit
   sh(repo, 'update-ref', 'refs/remotes/origin/main', sh(repo, 'rev-list', '--max-parents=0', 'main'));
   sh(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
   assert.equal(readRecord(repo, 'note.md'), 'from private\n', 'a setting not pushed yet still counts');
+}));
+
+const removeObject = (repo, oid) => rmSync(join(repo, '.git', 'objects', oid.slice(0, 2), oid.slice(2)), {force: true});
+
+test('V1: missing blob object throws and names the file; missing paths are left out; missing ref lists nothing', () => scratch(repo => {
+  const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'follow-ups/a.md', content: 'A\n'}, {path: 'follow-ups/b.md', content: 'B\n'}], message: 'seed'}).commit;
+  assert.deepEqual(listAt(repo, 'refs/heads/does-not-exist', 'follow-ups'), []);
+  assert.equal(readMany(repo, 'refs/heads/does-not-exist', ['follow-ups/a.md']).size, 0);
+  assert.deepEqual(listAt(repo, tip, 'no-such-dir'), []);
+  const ok = readMany(repo, tip, ['follow-ups/b.md', 'follow-ups/missing.md', 'no-such-dir/x.md']);
+  assert.equal(ok.size, 1);
+  assert.equal(ok.get('follow-ups/b.md'), 'B\n');
+
+  removeObject(repo, sh(repo, 'rev-parse', `${tip}:follow-ups/a.md`));
+  assert.throws(() => readMany(repo, tip, ['follow-ups/a.md', 'follow-ups/b.md', 'follow-ups/missing.md']), e => e instanceof GitError && /follow-ups\/a\.md/.test(e.message));
+  assert.throws(() => readRecords(repo, ['follow-ups/a.md', 'follow-ups/b.md']), e => e instanceof GitError && /follow-ups\/a\.md/.test(e.message));
+}));
+
+test('V1: missing folder tree object makes listAt and readRecords throw', () => scratch(repo => {
+  const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'dir/x.md', content: 'X\n'}], message: 'seed'}).commit;
+  removeObject(repo, sh(repo, 'rev-parse', `${tip}:dir`));
+  assert.throws(() => listAt(repo, tip, 'dir'), e => e instanceof GitError);
+  assert.throws(() => readRecords(repo, ['dir/x.md']), e => e instanceof GitError);
+  assert.throws(() => readTestFiles(repo, tip), e => e instanceof GitError);
+}));
+
+test('V1: missing root tree or commit object makes listAt, readMany, readRecords, and readTestFiles throw while unborn ref stays empty', () => {
+  const unborn = mkdtempSync(join(tmpdir(), 'kit-git-unborn-'));
+  try {
+    sh(unborn, 'init', '-q', '-b', 'main');
+    assert.deepEqual(listAt(unborn, 'HEAD', 'plans'), []);
+    assert.equal(readMany(unborn, 'HEAD', ['plans/a.md']).size, 0);
+    assert.deepEqual(readTestFiles(unborn, 'HEAD'), {});
+  } finally { rmSync(unborn, {recursive: true, force: true}); }
+
+  return scratch(repo => {
+    const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'dir/x.md', content: 'X\n'}], message: 'seed'}).commit;
+    removeObject(repo, sh(repo, 'rev-parse', `${tip}^{tree}`));
+    assert.throws(() => listAt(repo, tip, 'dir'), e => e instanceof GitError);
+    assert.throws(() => readMany(repo, tip, ['dir/x.md']), e => e instanceof GitError);
+    assert.throws(() => readRecords(repo, ['dir/x.md']), e => e instanceof GitError);
+    assert.throws(() => readTestFiles(repo, tip), e => e instanceof GitError);
+    removeObject(repo, tip);
+    assert.throws(() => listAt(repo, `refs/heads/${RECORDS_BRANCH}`, 'dir'), e => e instanceof GitError, 'a branch whose commit is missing is not an absent branch');
+  });
+});
+
+test('queuedItems lists the records branch plans folder once', () => scratch(repo => {
+  const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'plans/alpha/change.md', content: '# Intent\n\n## Status\nwanted\n'}], message: 'seed'}).commit;
+  const trace = join(repo, '.git', 'plans-calls.log'), before = process.env.GIT_TRACE;
+  process.env.GIT_TRACE = trace;
+  try { queuedItems(repo, 'refs/heads/main'); } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+  const calls = readFileSync(trace, 'utf8').split('\n').filter(l => /built-in: git ls-tree/.test(l) && l.includes(tip));
+  assert.equal(calls.length, 1);
+}));
+
+test('deliveredIds deduplicates ref aliases in a clone with origin/HEAD while keeping distinct tips and read errors', () => scratch(repo => {
+  const src = tmp(), c = join(src, 'c');
+  try {
+    execFileSync('git', ['clone', '-q', repo, c]);
+    sh(c, 'config', 'user.name', 'T'); sh(c, 'config', 'user.email', 't@example.invalid');
+    const localTip = sh(c, 'commit-tree', sh(c, 'rev-parse', 'HEAD^{tree}'), '-p', sh(c, 'rev-parse', 'HEAD'), '-m', 'local only');
+    sh(c, 'update-ref', 'refs/heads/main', localTip);
+    const remoteTip = sh(c, 'rev-parse', 'refs/remotes/origin/main');
+    assert.notEqual(localTip, remoteTip);
+
+    const trace = join(c, '.git', 'alias-calls.log'), before = process.env.GIT_TRACE;
+    process.env.GIT_TRACE = trace;
+    try { inCommand(() => deliveredIds(c, 'main')); } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+    const lsTrees = readFileSync(trace, 'utf8').split('\n').filter(l => /built-in: git ls-tree/.test(l) && l.includes(':(literal)plans'));
+    // One listing for main (deduped with refs/heads/main) and one for distinct refs/remotes/origin/main
+    assert.equal(lsTrees.length, 2, lsTrees.join('\n'));
+    assert.equal(lsTrees.filter(l => l.includes('refs/remotes/origin/main')).length, 1);
+
+    // A broken ref whose commit object is missing still throws a GitError
+    removeObject(c, localTip);
+    assert.throws(() => deliveredIds(c, 'main'), e => e instanceof GitError);
+  } finally { rmSync(src, {recursive: true, force: true}); }
+}));
+
+test('queuedItems reads the union of required records paths once when a plan ledger is needed by both readers', () => scratch(repo => {
+  const change = '# Intent\n\n## Status\nwanted\n';
+  const ledger = '# Ledger\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\nplan: alpha\naction: completion\noutcome: accepted\ndate: 2026-12-01\nsummary: done\n';
+  commitFiles({
+    repo,
+    branch: RECORDS_BRANCH,
+    files: [
+      {path: 'plans/alpha/change.md', content: change},
+      {path: 'plans/alpha/ledger.md', content: ledger},
+      {path: 'plans/alpha/notes.md', content: 'excluded note\n'},
+      {path: 'plans/BAD_NAME/change.md', content: 'excluded bad name\n'},
+    ],
+    message: 'seed',
+  });
+  const trace = join(repo, '.git', 'union-calls.log'), before = process.env.GIT_TRACE;
+  process.env.GIT_TRACE = trace;
+  let res;
+  try { res = inCommand(() => queuedItems(repo, 'refs/heads/main')); } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+  assert.ok(res.all.alpha);
+  assert.deepEqual(res.delivered, ['alpha']);
+  assert.deepEqual(res.wanted, {});
+  const batches = readFileSync(trace, 'utf8').split('\n').filter(l => /built-in: git cat-file --batch/.test(l));
+  assert.equal(batches.length, 1, batches.join('\n'));
+}));
+
+test('queuedItems skips an archived records ledger already accepted on main while keeping one records batch and strict failures for required blobs', () => scratch(repo => {
+  const acceptedLedger = name => `# Ledger\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\nplan: ${name}\naction: completion\noutcome: accepted\ndate: 2026-12-01\nsummary: done\n`;
+  mkdirSync(join(repo, 'plans', 'already-done'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'already-done', 'ledger.md'), acceptedLedger('already-done'));
+  sh(repo, 'add', 'plans/already-done/ledger.md');
+  sh(repo, 'commit', '-q', '-m', 'accept already-done');
+
+  const tip = commitFiles({
+    repo,
+    branch: RECORDS_BRANCH,
+    files: [
+      {path: 'plans/already-done/ledger.md', content: `${acceptedLedger('already-done')}\narchived copy\n`},
+      {path: 'plans/beta/change.md', content: '# Intent\n\nStatus: wanted\n'},
+      {path: 'plans/beta/ledger.md', content: '# Ledger\n'},
+    ],
+    message: 'seed',
+  }).commit;
+  removeObject(repo, sh(repo, 'rev-parse', `${tip}:plans/already-done/ledger.md`));
+
+  const trace = join(repo, '.git', 'excluded-ledger-calls.log'), before = process.env.GIT_TRACE;
+  process.env.GIT_TRACE = trace;
+  let res;
+  try { res = inCommand(() => queuedItems(repo, 'refs/heads/main')); } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+  assert.deepEqual(res.delivered, ['already-done']);
+  assert.ok(res.wanted.beta);
+  // One batch for main's plans ledgers and one shared batch for the records branch (never reading the excluded archived ledger)
+  const batches = readFileSync(trace, 'utf8').split('\n').filter(l => /built-in: git cat-file --batch/.test(l));
+  assert.equal(batches.length, 2, batches.join('\n'));
+  assert.deepEqual(deliveredIds(repo, 'refs/heads/main'), ['already-done']);
+
+  removeObject(repo, sh(repo, 'rev-parse', `${tip}:plans/beta/ledger.md`));
+  assert.throws(() => queuedItems(repo, 'refs/heads/main'), e => e instanceof GitError && /plans\/beta\/ledger\.md/.test(e.message));
+}));
+
+test('a reader lists the records once and reads by the ids of that listing, also outside a command', () => scratch(repo => {
+  commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'follow-ups/a.md', content: 'A\n'}], message: 'seed'});
+  const trace = join(repo, '.git', 'calls.log'), before = process.env.GIT_TRACE;
+  process.env.GIT_TRACE = trace;
+  try { followUpsOf(repo); } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+  const calls = readFileSync(trace, 'utf8').split('\n');
+  assert.equal(calls.filter(l => /built-in: git ls-tree/.test(l)).length, 1);
+  assert.equal(calls.filter(l => /built-in: git cat-file --batch/.test(l)).length, 1);
 }));

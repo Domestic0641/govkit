@@ -1,5 +1,5 @@
 // Reading and committing records on the records branch. Nothing here touches a working tree.
-import {readsChanged, branchTip, commitOf, defaultResolution, readAt, readMany, listAt, commitFiles, ConflictError} from './git-store.mjs';
+import {readsChanged, branchTip, commitOf, defaultResolution, readAt, readMany, readListed, listAt, listEntriesAt, commitFiles, ConflictError} from './git-store.mjs';
 import {readConfig} from './config.mjs';
 import {RECORDS_BRANCH, RESEARCH_DIR, recordOf, researchFile} from './paths.mjs';
 import {appendOnly, parseLedger, serializeLedger} from './records.mjs';
@@ -18,17 +18,21 @@ const recordsSettings = repo => {
 const tipOf = (repo, remote) => branchTip(repo, RECORDS_BRANCH, {remote: remote !== undefined ? remote : recordsRemoteOf(recordsSettings(repo))}).tip;
 const changes = (path, old, now) => recordOf(path).record !== 'follow-ups' ? appendOnly(old, now ?? '') : old === '' ? [] : footChanges(old, now ?? '');
 export function readRecord(repo, path, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? readAt(repo, tip, path) : null; }
-export function listRecords(repo, dir, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? listAt(repo, tip, dir) : []; }
+export function listRecordEntries(repo, dir, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? listEntriesAt(repo, tip, dir) : new Map(); }
+export function listRecords(repo, dir, opts) { return [...listRecordEntries(repo, dir, opts).keys()]; }
 export function readRecords(repo, paths, {remote} = {}) {
   const tip = tipOf(repo, remote);
-  return tip ? readMany(repo, tip, paths, {soft: true}) : new Map();
+  return tip ? readMany(repo, tip, paths) : new Map();
 }
 // The research entries as {n, path}, by number: a tree listing, no file is read.
 const researchNumber = path => Number(/^research\/(\d+)-/.exec(path)?.[1]);
-export const researchIndex = (repo, opts) => listRecords(repo, RESEARCH_DIR, opts).filter(p => recordOf(p)).map(path => ({n: researchNumber(path), path})).sort((a, b) => a.n - b.n);
-// The research entries numbered `numbers` that exist, as {n, path, text}, in one read.
+const researchItemsOf = entries => [...entries.keys()].filter(p => recordOf(p)).map(path => ({n: researchNumber(path), path})).sort((a, b) => a.n - b.n);
+export const researchIndex = (repo, opts) => researchItemsOf(opts?.entries ?? listRecordEntries(repo, RESEARCH_DIR, opts));
+// The research entries numbered `numbers` (or all when `numbers` is null) that exist, as {n, path, text}, in one read.
 export function readResearch(repo, numbers, opts) {
-  const found = researchIndex(repo, opts).filter(x => numbers.includes(x.n)), texts = readRecords(repo, found.map(x => x.path), opts);
+  const entries = opts?.entries ?? listRecordEntries(repo, RESEARCH_DIR, opts);
+  const found = researchItemsOf(entries).filter(x => numbers === null || numbers.includes(x.n));
+  const texts = readListed(repo, entries, found.map(x => x.path));
   return found.map(x => ({...x, text: texts.get(x.path) ?? ''}));
 }
 // Commits files ({path, content}) to the records branch. A ledger that already exists may only grow (see appendOnly).

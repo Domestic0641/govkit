@@ -1,7 +1,7 @@
 // Where a caller stands and whether it may take intake: plain decisions. Git is read and written in tests/feature/git-store.test.mjs.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyCallerOrigin, decideIntakeCaller} from '../../govkit/bin/lib/git-store.mjs';
+import {classifyCallerOrigin, decideIntakeCaller, blobTexts, treeEntries, GitError} from '../../govkit/bin/lib/git-store.mjs';
 
 test('intake caller origin: in-memory decisions cover current, retired, same-name reused, active and ambiguous origins', () => {
   const primary = '/repo';
@@ -70,4 +70,55 @@ test('intake caller origin: in-memory decisions cover current, retired, same-nam
   const linked = classifyCallerOrigin({cwd: '/other-wt', top: '/other-wt', primary, branch: 'feature', worktrees: [...baseWts, {path: '/other-wt', branch: 'feature'}]});
   assert.equal(linked.kind, 'ambiguous');
   assert.equal(decideIntakeCaller({origin: linked, target: 'new-plan'}).allowed, false);
+});
+
+test('V2: blobTexts parses complete answers and throws on truncated header, truncated body, missing trailing newline, or wrong id', () => {
+  const oidA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+  const oidB = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+  const textA = 'café\n', textB = 'ok';
+  const bufA = Buffer.from(textA, 'utf8'), bufB = Buffer.from(textB, 'utf8');
+  const full = Buffer.concat([
+    Buffer.from(`${oidA} blob ${bufA.length}\n`), bufA, Buffer.from('\n'),
+    Buffer.from(`${oidB} blob ${bufB.length}\n`), bufB, Buffer.from('\n'),
+  ]);
+  const items = [{path: 'a.md', oid: oidA}, {path: 'b.md', oid: oidB}];
+
+  const got = blobTexts(full, items);
+  assert.deepEqual([...got.entries()], [['a.md', textA], ['b.md', textB]]);
+  assert.equal(blobTexts(Buffer.alloc(0), []).size, 0);
+
+  // truncated header
+  assert.throws(() => blobTexts(Buffer.from(`${oidA} blob 5`), [items[0]]), e => e instanceof GitError && /header/.test(e.message));
+  // truncated body
+  assert.throws(() => blobTexts(Buffer.from(`${oidA} blob 10\nabc`), [items[0]]), e => e instanceof GitError && /body/.test(e.message));
+  // missing trailing newline
+  assert.throws(() => blobTexts(Buffer.from(`${oidA} blob 3\nabc`), [items[0]]), e => e instanceof GitError && /newline/.test(e.message));
+  // wrong object id
+  assert.throws(() => blobTexts(Buffer.from(`${oidB} blob 2\nok\n`), [items[0]]), e => e instanceof GitError && /expected/.test(e.message));
+  // unexpected header (missing or non-blob)
+  assert.throws(() => blobTexts(Buffer.from(`${oidA} missing\n`), [items[0]]), e => e instanceof GitError && /unexpected/.test(e.message));
+  assert.throws(() => blobTexts(Buffer.from(`${oidA} tree 0\n\n`), [items[0]]), e => e instanceof GitError && /unexpected/.test(e.message));
+});
+
+test('treeEntries validates NUL-terminated ls-tree rows and throws on cuts in header, path, or final terminator', () => {
+  const oidA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+  const oidB = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+  const good = `100644 blob ${oidA}\tplans/p/ledger.md\x00040000 tree ${oidB}\tplans/p\0`;
+  const got = treeEntries(good);
+  assert.deepEqual([...got.entries()], [
+    ['plans/p/ledger.md', {type: 'blob', oid: oidA}],
+    ['plans/p', {type: 'tree', oid: oidB}],
+  ]);
+  assert.equal(treeEntries('').size, 0);
+
+  // cut in header
+  assert.throws(() => treeEntries('100644 bl\0'), e => e instanceof GitError && /malformed/.test(e.message));
+  // cut in oid
+  assert.throws(() => treeEntries(`100644 blob ${oidA.slice(0, 10)}\0`), e => e instanceof GitError && /malformed/.test(e.message));
+  // cut in path (missing tab / truncated row)
+  assert.throws(() => treeEntries(`100644 blob ${oidA}\0`), e => e instanceof GitError && /malformed/.test(e.message));
+  // missing final NUL terminator
+  assert.throws(() => treeEntries(`100644 blob ${oidA}\tplans/p/ledger.md`), e => e instanceof GitError && /NUL/.test(e.message));
+  // empty row (double NUL)
+  assert.throws(() => treeEntries(`100644 blob ${oidA}\tplans/p/ledger.md\0\0`), e => e instanceof GitError && /malformed/.test(e.message));
 });

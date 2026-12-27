@@ -354,3 +354,24 @@ test('only whole-line anchored closing answers close a remote; substring matches
     assert.equal(classifyPushResult({status: 128, stderr: substring}), 'unknown', `substring: ${substring}`);
   }
 });
+
+test('mixed publishing and outside routes: only outside sessions append skipped targets in warning and refusal lines', () => {
+  const raw = {
+    platform: 'linux',
+    outcomes: [
+      {route: 'private-files', kind: 'folder', target: '/home/u/.ssh', outcome: 'closed'},
+      {route: 'machine-control', kind: 'socket', target: '/var/run/docker.sock', outcome: 'closed'},
+      {route: 'publishing-credentials', kind: 'token-env', target: 'GH_TOKEN', outcome: 'could-not-test'},
+      {route: 'publishing-credentials', kind: 'remote', target: 'remote push test', outcome: 'not-tried'},
+      {route: 'outside-sessions', kind: 'service', target: '127.0.0.1:6767', outcome: 'open'},
+      {route: 'outside-sessions', kind: 'outside', target: 'host.docker.internal:6767', outcome: 'not-tried'},
+    ],
+    notTried: ['outside addresses (stopped after local route was not closed)', 'remote push test (stopped after local route was not closed)'],
+  };
+  const v = verdictsOf(raw);
+  for (const text of [placeWarningLine(v), placeRefusalText(v, 'host.yaml')]) {
+    assert.ok(text.includes('Publishing credentials: could not test (GH_TOKEN)'), text);
+    assert.ok(!text.includes('not tried: remote push test'), text);
+    assert.ok(text.includes('Outside sessions: open (127.0.0.1:6767, not tried: host.docker.internal:6767)'), text);
+  }
+});
