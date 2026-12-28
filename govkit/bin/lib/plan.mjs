@@ -272,7 +272,7 @@ function parseTask(b) {
 const partWord = w => { const p = w.replace(/^\.\//, ''); return p.endsWith('/') ? /^[\w.@-]+(?:\/[\w.@-]+)*\/$/.test(p) : PATH.test(p); };
 function parseParts(text) {
   const bs = topBullets(text), parts = [];
-  for (const b of bs) if (!/^(?:\*\*)?(?:Evidence read|Existing-Surface Check):/i.test(b)) for (const m of b.matchAll(/`([^`]+)`/g)) {
+  for (const b of bs) if (!/^(?:\*\*)?(?:Evidence read|Existing-Surface Check|Saved result):/i.test(b)) for (const m of b.matchAll(/`([^`]+)`/g)) {
     const fresh = /^\s*new:/i.test(m[1]) || /\bnew:\s*$/i.test(b.slice(0, m.index));
     const words = m[1].replace(/^\s*new:/i, '').trim().split(/\s+/).filter(Boolean);
     if (words.length > 1 && !words.every(partWord)) continue;

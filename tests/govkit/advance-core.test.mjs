@@ -1,8 +1,8 @@
 // What `govkit advance` decides at each milestone, from plain facts and with no repository; and that a check never carries an effect.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen} from '../../govkit/bin/lib/advance-core.mjs';
-import {roundsSince} from '../../govkit/bin/lib/finding-core.mjs';
+import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, planStopOf, deliveryStopOf} from '../../govkit/bin/lib/advance-core.mjs';
+import {roundsSince, isAgain} from '../../govkit/bin/lib/finding-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
@@ -402,4 +402,28 @@ test('V2: a revised Intent beside a written plan is refused with its own problem
   const f = facts({intentChanged: true, intentBad: ['uncited', 'shared', block], bad: ['shared', 'Tests: missing']});
   for (const step of ['plan', 'plan-review']) assert.throws(() => decideOpen(t, step, f, {check: true}), e => e.message.includes(`uncited; shared; Tests: missing.\n${block}`), step);
   assert.doesNotThrow(() => decideOpen(t, 'plan', {...f, intentChanged: false, bad: []}, {check: true}));
+});
+
+test('V3: repeated fault marked with again: triggers redesign offer at plan and delivery stop, also when corrected; none/absent says none', () => {
+  assert.equal(isAgain({text: 'design: x · again: 1.1 · touches: tasks · why: fixed'}), true);
+  assert.equal(isAgain({text: 'design: x · again: none'}), false);
+  assert.equal(isAgain({text: 'design: x · again: no'}), false);
+  for (const no of ['nothing', 'n/a', 'None.']) assert.equal(isAgain({text: `design: x · again: ${no}`}), false, no);
+  assert.equal(isAgain({text: 'design: x · again: '}), false);
+  assert.equal(isAgain({text: 'design: x'}), false);
+
+  const led = (...parts) => `# Plan ledger: p1\n\n---\n\n${parts.join('\n\n---\n\n')}`;
+  const pr = (n, body) => `entry: ${n}\nkind: plan-review\nroute: findings\nreviewer: independent · m\n\n## Findings\n${body}`;
+  const dr = (n, body) => `entry: ${n}\nkind: delivery-review\nroute: findings\nbase: abc\nreviewer: independent · m\n\n## Findings\n${body}`;
+
+  const offer = 'The same kind of fault as before: 2.1. Tell the owner whether the design is at fault or a place was missed. Offer to change the design or to take the part out. Recommend keeping it only if one fix removes the cause everywhere, and say what shows that.';
+  const noneMsg = 'The reviewer marked none of these as the same kind of fault as before.';
+
+  assert.ok(planStopOf(led(pr(1, '- [open] first\n'), pr(2, '- [corrected] second · again: 1.1 · touches: tasks · why: fixed\n')), '').msg.includes(offer));
+  assert.ok(planStopOf(led(pr(1, '- [open] first\n'), pr(2, '- [open] second · again: none\n')), '').msg.includes(noneMsg));
+  assert.ok(planStopOf(led(pr(1, '- [open] first\n'), pr(2, '- [open] second\n')), '').msg.includes(noneMsg));
+
+  assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [corrected] second · again: 1.1 · touches: delivery · why: fixed · elsewhere: all\n'))).msg.includes(offer));
+  assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [open] second · again: none\n'))).msg.includes(noneMsg));
+  assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [open] second\n'))).msg.includes(noneMsg));
 });

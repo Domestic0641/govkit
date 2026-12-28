@@ -86,14 +86,15 @@ export function sincePlanReview({ledger = [], reviewedText = null, text = ''} = 
   const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
   const prs = es.slice(es.findLastIndex(e => hv(e, 'kind') === 'approval' && !isIntentYes(e)) + 1).filter(e => hv(e, 'kind') === 'plan-review');
   const found = prs.length ? findingsOf(parseLedger, serializeLedger({title: '', entries: prs})) : [];
-  const settled = found.filter(f => f.status === 'accepted' || f.status === 'dropped'), tests = found.filter(f => f.status === 'note' && /^test:\s*/i.test(f.text));
+  const settled = found.filter(f => f.status === 'accepted' || f.status === 'dropped'), tests = found.filter(f => f.status === 'note' && /^test:\s*/i.test(f.text)), notes = found.filter(f => f.status === 'note' && !/^test:\s*/i.test(f.text));
   const a = reviewedText && text ? sectionMap(reviewedText) : null, b = a ? sectionMap(text) : null;
   const keys = a ? [...new Set([...a.keys(), ...b.keys()])] : [], nameOf = k => k.split('\n')[1];
   const changed = keys.filter(k => (a.get(k) ?? '') !== (b.get(k) ?? '')).map(k => keys.some(o => o !== k && nameOf(o) === nameOf(k)) ? `${nameOf(k)} (${k.split('\n')[0]})` : nameOf(k));
-  if (!settled.length && !tests.length && !changed.length) return [];
+  if (!settled.length && !tests.length && !notes.length && !changed.length) return [];
   return ['### Since the plan review',
     ...(settled.length ? ['Blocking findings made smaller or turned down:', ...settled.map(f => `- ${f.entry}.${f.n} [${f.status}] ${f.text}`)] : []),
     ...(tests.length ? ['Cases the reviewer asked to test:', ...tests.map(f => `- ${f.entry}.${f.n} ${f.text}`), 'Tell the owner which planned test covers it, or why none does.'] : []),
+    ...(notes.length ? ['Remarks of the plan review, which stop nothing:', ...notes.map(f => `- ${f.entry}.${f.n} ${f.text}`)] : []),
     ...(changed.length ? [`Changed since the last full review: ${changed.join(', ')}`] : [])];
 }
 

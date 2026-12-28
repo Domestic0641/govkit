@@ -158,6 +158,7 @@ Because <the reason>.
 > Existing-Surface Check: for any new module, command, setting or dependency, give the outcome that needs it, the `rg` terms searched, the closest existing owner, and why it cannot be extended, simplified or removed instead.
 - `<path>`: <what changes> · used by: <what uses it>
 - Existing-Surface Check: <`rg` terms searched, closest existing owner, reuse-or-replace verdict, or "no new surface">
+- Saved result: <only when one step saves a result that another step uses: why the work cannot run once instead, and what makes the saved result safe to use>
 - Evidence read: <evidence read, or "none bears on this work", with reason>
 
 ## What changes where

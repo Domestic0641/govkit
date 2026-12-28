@@ -2,7 +2,7 @@
 // the shell in milestones.mjs applies in order. A check returns no effects, so `advance --check` cannot write.
 import {planWarnings, planShown, completionShown, FACTORS, RATINGS} from './plan.mjs';
 import {milestoneLine} from './gates-core.mjs';
-import {findingsOf, roundsSince} from './finding-core.mjs';
+import {findingsOf, roundsSince, isAgain} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, isIntentYes, setHeader} from './target-core.mjs';
 import {approvalStands, planReviewDue} from './plan-state-core.mjs';
@@ -61,17 +61,21 @@ function dispositionsOf(t, given, {ledger, plan}, openF) {
 }
 
 const stoppingLines = (ledgerText, entry, id = () => '') => findingsOf(parseLedger, ledgerText).filter(x => x.entry === entry && x.status !== 'note').map(x => `- ${id(x)}[${x.status}] ${x.text}`).join('\n') || '- (no finding lines)';
-function planStopOf(ledgerText, text) {
+const againLine = (ledgerText, entry) => {
+  const ids = findingsOf(parseLedger, ledgerText).filter(x => x.entry === entry && x.status !== 'note' && isAgain(x)).map(idOf);
+  return ids.length ? `The same kind of fault as before: ${ids.join(', ')}. Tell the owner whether the design is at fault or a place was missed. Offer to change the design or to take the part out. Recommend keeping it only if one fix removes the cause everywhere, and say what shows that.` : 'The reviewer marked none of these as the same kind of fault as before.';
+};
+export function planStopOf(ledgerText, text) {
   if (planReviewDue({ledger: ledgerText, text}) !== 'owner') return null;
-  const r = roundsSince(parseLedger, ledgerText, 'plan-review');
-  return {r, msg: `This review still has blocking findings:\n${stoppingLines(ledgerText, r.entries.at(-1))}\nShow the owner what keeps failing and the options, then record their answer.`};
+  const r = roundsSince(parseLedger, ledgerText, 'plan-review'), last = r.entries.at(-1);
+  return {r, msg: `This review still has blocking findings:\n${stoppingLines(ledgerText, last)}\n${againLine(ledgerText, last)}\nShow the owner what keeps failing and the options, then record their answer.`};
 }
 // The stop after a check of a delivery whose findings are not all accepted, for `advance` and for a review handed directly; else null.
 export function deliveryStopOf(t, ledgerText) {
   const r = roundsSince(parseLedger, ledgerText, 'delivery-review');
   if (r.count < 2) return null;
-  const shown = stoppingLines(ledgerText, r.entries.at(-1), x => `${idOf(x)} `);
-  return {r, msg: `The check of the fixes still has findings that stop delivery:\n${shown}\nShow the owner what is left and the options. To fix it once more: govkit advance ${t.name} --owner "<their words>". To leave one as a known limit: govkit finding settle ${t.name} <finding id> accepted --touches delivery --why "<why it can stay>" --owner "<their words>".`};
+  const last = r.entries.at(-1), shown = stoppingLines(ledgerText, last, x => `${idOf(x)} `);
+  return {r, msg: `The check of the fixes still has findings that stop delivery:\n${shown}\n${againLine(ledgerText, last)}\nShow the owner what is left and the options. To fix it once more: govkit advance ${t.name} --owner "<their words>". To leave one as a known limit: govkit finding settle ${t.name} <finding id> accepted --touches delivery --why "<why it can stay>" --owner "<their words>".`};
 }
 // Shared acceptance-step prerequisite: latest route must match a current passed or owner-accepted review.
 export const canAcceptAt = (last, {reviewCurrent, deliveryDue}) => Boolean(reviewCurrent && (

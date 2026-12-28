@@ -86,12 +86,23 @@ test('V1: when a plan review is due, for each ledger', () => {
 
 test('V1 & V2: delivery blocking reasons and deliveryReviewDue', () => {
   for (const r of ['agreed', 'requirement', 'result', 'proof', 'design'])
-    assert.equal(blockingProblem(`${r}: a.mjs:1 breaks · instead: fix it`, 'delivery-review'), null, r);
-  assert.match(blockingProblem('harm: a.mjs:1 breaks · instead: fix it', 'delivery-review'), /agreed \| requirement \| result \| proof \| design/);
-  assert.ok(blockingProblem('result: a.mjs:1 breaks', 'delivery-review'), 'no instead:');
-  assert.equal(blockingProblem('harm: a.mjs:1 breaks · instead: fix it'), null, 'plan keeps harm');
-  assert.match(blockingProblem('result: a.mjs:1 breaks · instead: fix it'), /agreed \| requirement \| harm \| design/);
-  assert.match(blockingProblem('proof: a.mjs:1 breaks · instead: fix it'), /agreed \| requirement \| harm \| design/);
+    assert.equal(blockingProblem(`${r}: a.mjs:1 breaks · in use: wrong output · instead: fix it`, 'delivery-review'), null, r);
+  assert.match(blockingProblem('harm: a.mjs:1 breaks · in use: wrong output · instead: fix it', 'delivery-review'), /its reason\.[\s\S]*agreed \| requirement \| result \| proof \| design/);
+  assert.match(blockingProblem('result: a.mjs:1 breaks · in use: wrong output', 'delivery-review'), /what to do instead \(`instead:`\)/);
+  assert.match(blockingProblem('result: a.mjs:1 breaks · instead: fix it', 'delivery-review'), /what goes wrong in ordinary use \(`in use:`\)/);
+  assert.equal(blockingProblem('harm: a.mjs:1 breaks · in use: wrong output · instead: fix it'), null, 'plan keeps harm');
+  assert.match(blockingProblem('result: a.mjs:1 breaks · in use: wrong output · instead: fix it'), /agreed \| requirement \| harm \| design/);
+  assert.match(blockingProblem('proof: a.mjs:1 breaks · in use: wrong output · instead: fix it'), /agreed \| requirement \| harm \| design/);
+  for (const unit of ['plan-review', 'delivery-review']) {
+    for (const bad of ['none', 'none.', 'no', 'no.', 'NO.', 'nothing', 'nothing.', 'Nothing', 'n/a', 'n/a.', ''])
+      assert.match(blockingProblem(`design: a.mjs:1 breaks · in use: ${bad} · instead: fix it`, unit), /in use:/, `${unit} bad in use: "${bad}"`);
+    assert.equal(blockingProblem('design: a.mjs:1 breaks · in use: no error is shown when the file is missing · instead: fix it', unit), null, `${unit} harm starting with no`);
+  }
+  assert.match(blockingProblem('design: a.mjs:1 breaks · in use: · instead: fix it'), /in use:/, 'empty before · separator');
+  assert.match(blockingProblem('x.mjs:1 breaks'), /its reason, what goes wrong in ordinary use \(`in use:`\), what to do instead \(`instead:`\)/, 'all three missing');
+  assert.equal(blockingProblem('design: a.mjs:1 breaks · instead: fix it · in use: wrong output'), null, 'instead before in use');
+  assert.equal(blockingProblem('result: a.mjs:1 breaks · instead: fix it · in use: wrong output', 'delivery-review'), null, 'delivery instead before in use');
+  assert.match(blockingProblem('design: a.mjs:1 breaks · instead: fix it'), /A finding with no such harm is a `\[note\]`\./);
 
   const base = planWith(), revIntent = planWith({intent: 'Revised intent.'});
   const dr = (n, route, body = '## Findings\nnone\n', baseRef = 'abc') => ent(n, 'delivery-review', `reviewer: independent · m\nroute: ${route}\nbase: ${baseRef}`, body);
@@ -133,23 +144,27 @@ test('V3: an approval stands after recorded changes of reach alone, and after no
 });
 
 test('V2: blocking form, wrapped finding joining, packet guidance, tamper refusal and old ledgers', () => {
-  assert.equal(blockingProblem('design: x.mjs:1 breaks · instead: fix it'), null);
-  assert.ok(blockingProblem('x.mjs:1 breaks · instead: fix it'), 'no reason');
-  assert.ok(blockingProblem('style: x.mjs:1 looks bad · instead: rename it'), 'unknown reason');
-  assert.ok(blockingProblem('design: x.mjs:1 breaks'), 'no instead:');
+  assert.equal(blockingProblem('design: x.mjs:1 breaks · in use: crashes · instead: fix it'), null);
+  assert.ok(blockingProblem('x.mjs:1 breaks · in use: crashes · instead: fix it'), 'no reason');
+  assert.ok(blockingProblem('style: x.mjs:1 looks bad · in use: ugly · instead: rename it'), 'unknown reason');
+  assert.ok(blockingProblem('design: x.mjs:1 breaks · in use: crashes'), 'no instead:');
+  assert.ok(blockingProblem('design: x.mjs:1 breaks · instead: fix it'), 'no in use:');
 
-  const wrapped = 'entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: pending\nsummary: ok\n\n## Findings\n- [open] design: a.mjs:10 misses guard\n  · instead: add guard\n';
+  const wrapped = 'entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: pending\nsummary: ok\n\n## Findings\n- [open] design: a.mjs:10 misses guard\n  · in use: crashes on null · instead: add guard\n';
   const joined = joinFindings(wrapped);
   assert.equal(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, joined), null);
   assert.equal(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, wrapped), null);
-  assert.match(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, wrapped.replace('  · instead: add guard\n', '')), /a blocking finding names its reason and what to do instead/);
-  assert.equal(findingLinesOf(parseLedger(wrapped).entries[0])[0], '- [open] design: a.mjs:10 misses guard · instead: add guard');
+  assert.match(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, wrapped.replace('  · in use: crashes on null · instead: add guard\n', '')), /this blocking finding does not say/);
+  assert.equal(findingLinesOf(parseLedger(wrapped).entries[0])[0], '- [open] design: a.mjs:10 misses guard · in use: crashes on null · instead: add guard');
 
   const draft = newEntry(kit, 'plan-ledger', 'plan-review', {plan: 'p1', action: 'plan-review', route: 'pending', date: '2026-12-24', session: 's1', base: 'abc', summary: 's'});
   assert.doesNotMatch(draft, /evidence: <what> · touches:/, 'no general finding hint in plan-review entry');
 
-  const old = parseLedger('# L\n\n---\n\nentry: 1\nkind: plan-review\n\n## Findings\n- [open] plain old finding\n');
-  assert.equal(findingsOf(parseLedger, '# L\n\n---\n\nentry: 1\nkind: plan-review\n\n## Findings\n- [open] plain old finding\n')[0].text, 'plain old finding');
+  const oldText = '# L\n\n---\n\nentry: 1\nkind: plan-review\nroute: findings\n\n## Findings\n- [open] plain old finding\n- [corrected] old settled · why: fixed\n';
+  const old = parseLedger(oldText);
+  assert.deepEqual(findingsOf(parseLedger, oldText).map(f => [f.status, f.text]), [['open', 'plain old finding'], ['corrected', 'old settled · why: fixed']]);
+  assert.deepEqual(blockersOf(parseLedger, oldText).map(b => [b.id, b.reason]), [['1.1', 'no reason'], ['1.2', 'no reason']]);
+  assert.deepEqual(roundsSince(parseLedger, oldText, 'plan-review'), {count: 1, entries: [1]});
   assert.equal(old.entries.length, 1);
 
   const facts = {verdict: {allLowUnprotected: false, milestones: {intent_agreed: {name: 'intent agreed', status: 'pass'}, plan_approved: {name: 'plan approved', status: 'fail', review: 'required'}, delivered: {name: 'delivered', status: 'fail'}, accepted: {name: 'accepted', status: 'fail'}}}, digest: 'sha256:x', plan: parsePlan(PLAN()), bad: [], def: 'main', branch: 'change/p1'};
@@ -172,8 +187,11 @@ test('V3: "Since the plan review" lists settled accepted/dropped, [note] test:, 
   assert.doesNotMatch(lines, /corrected/);
   assert.match(lines, /Cases the reviewer asked to test/);
   assert.match(lines, /test: empty input at a\.mjs:9/);
-  assert.doesNotMatch(lines, /minor remark/);
+  assert.match(lines, /Remarks of the plan review, which stop nothing:\n- 1\.5 minor remark/);
   assert.match(lines, /Changed since the last full review: Tasks/);
+
+  const remarkOnly = ledger(pr(1, 'passed', {body: '## Findings\n- [note] small note\n'}));
+  assert.match(sincePlanReview({ledger: remarkOnly, reviewedText: before, text: before}).join('\n'), /Remarks of the plan review, which stop nothing:\n- 1\.1 small note/);
 
   const two = (x, y) => `# Intent\n\n## Not included\n${x}\n\n# Plan\n\n## Not included\n${y}\n\n## Tasks\nt\n`;
   assert.match(sincePlanReview({reviewedText: two('a', 'b'), text: two('CHANGED', 'b')}).join('\n'), /Changed since the last full review: Not included \(Intent\)$/);
@@ -202,7 +220,7 @@ test('delivery review entry 10: returned statuses, indented bullets, quoted owne
   assert.equal(withLine(indFindings, 1, '- [corrected] fixed'), '## Findings\n- [note] first remark\n- [corrected] fixed\n');
   const indShape = '## Shape\n  - [open] `a.mjs` · one owner: not met · `a.mjs:1` · split\n## Findings\nnone\n';
   assert.equal(findingsOf(parseLedger, `entry: 1\nkind: delivery-review\n\n${indShape}`)[0].status, 'open');
-  const wrapped = '## Findings\n- [open] result: a.mjs:10 wrapped across\n  two lines · instead: keep it together\n';
+  const wrapped = '## Findings\n- [open] result: a.mjs:10 wrapped across\n  two lines · in use: wrong output · instead: keep it together\n';
   assert.deepEqual(reviewFindingProblems(wrapped, 'delivery-review'), []);
 
   // Finding 8: final owner field preserves internal quotes, requires nonblank, rejects unanchored example
@@ -210,6 +228,8 @@ test('delivery review entry 10: returned statuses, indented bullets, quoted owne
   assert.equal(ownerAccepted({status: 'accepted', text: 'result: x · why: ok · owner: ""Keep it" for now"'}), true);
   assert.equal(ownerAccepted({status: 'accepted', text: 'result: x · why: ok · owner: "   "'}), false);
   assert.equal(ownerAccepted({status: 'accepted', text: 'result: example · owner: "fake" · touches: delivery · why: no owner'}), false);
+  assert.equal(ownerWordsOf('result: example · owner: "fake" · in use: bad'), '');
+  assert.equal(ownerWordsOf('result: example · owner: "fake" · again: 1.1'), '');
 
   assert.equal(ownerWordsOf('result: writes · owner: "fake" · touches: delivery · why: ok · owner: "real"'), 'real', 'the last field, not an example before it');
   assert.equal(ownerWordsOf('result: writes · owner: "fake" · touches: delivery · why: they said "no"'), '', 'an example is no yes, even when the line ends in a quote');
@@ -293,4 +313,10 @@ test('V4: blockersOf lists plan and delivery review blockers with reason, keeps 
     {id: '3.5', kind: 'delivery-review', reason: 'no reason', text: 'src/a.mjs:42 missing null check'},
   ]);
   assert.deepEqual(blockersOf(parseLedger, '---\n\nnot a ledger'), []);
+});
+
+test('V9: govkit/rules/findings.md holds a filled ## What blocks section', () => {
+  const rules = readFileSync(join(kit, 'rules', 'findings.md'), 'utf8');
+  const section = rules.split(/^## What blocks\s*$/m)[1]?.split(/^## /m)[0]?.trim() ?? '';
+  assert.ok(section.length > 0, '## What blocks section is present and filled');
 });

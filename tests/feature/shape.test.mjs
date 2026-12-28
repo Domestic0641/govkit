@@ -245,14 +245,14 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   // 5) Uncovered member in the same check file pre-fills [open] finding and routes cleanly as findings
   setCheckScript(wt, ['review: pure modules (tools/purity.mjs): other.mod']);
   const uncovered = handPure(wt, {extraLines: ['- Extra pure: `other.mod` · helper']});
-  assert.match(uncovered.form, /^- \[open\] agreed: pure module uncovered by check report \(search\.txt\)/m);
+  assert.match(uncovered.form, /^- \[open\] agreed: pure module uncovered by check report \(search\.txt\) · in use: a pure module could read files or the network and the check would not see it · instead:/m);
   assert.equal(uncovered.out.state, 'returned', uncovered.out.output);
   assert.match(advance(uncovered.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 
   // 6) Source mismatch pre-fills [open] finding and routes cleanly as findings
   setCheckScript(wt, ['review: pure modules (other.mjs): search']);
   const mis = handPure(wt);
-  assert.match(mis.form, /^- \[open\] agreed: reported pure-list source mismatches/m);
+  assert.match(mis.form, /^- \[open\] agreed: reported pure-list source mismatches .* · in use: a pure module could read files or the network and the check would not see it · instead:/m);
   assert.equal(mis.out.state, 'returned', mis.out.output);
   assert.match(advance(mis.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 
@@ -260,7 +260,7 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   rmSync(join(wt, 'tools', 'purity.mjs'));
   setCheckScript(wt, ['ok'], null);
   const gone = handPure(wt);
-  assert.match(gone.form, /^- \[open\] agreed: purity check file missing \(tools\/purity\.mjs\)/m);
+  assert.match(gone.form, /^- \[open\] agreed: purity check file missing \(tools\/purity\.mjs\) · in use: a pure module could read files or the network and the check would not see it · instead:/m);
   assert.equal(gone.out.state, 'returned', gone.out.output);
   assert.match(advance(gone.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 }));

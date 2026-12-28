@@ -38,32 +38,28 @@ Every plan gets a separate plan review unless risk, openness and reach are all l
 - WHEN a plan review runs
 - THEN it checks alignment with Intent, architectural soundness, and key risks without demanding exact line numbers or exhaustive file allowlists, and says for each requirement the plan touches whether it stays true
 
-#### Scenario: A finding blocks only for a named reason
-- WHEN a plan reviewer returns a blocking finding
-- THEN it names one of four reasons (not what the owner agreed to, breaks a requirement, harm that is hard to undo, a seriously flawed design) and what to do instead, or the record is refused; any other finding is a case to test or a remark
-
-(plan `restore-plan-review-for-middle-work`)
+(plan `findings-that-matter`)
 
 ### Requirement: Findings settle locally without cascading re-reviews (R3)
-Delivery findings are fixed where raised and checked once by the reviewer who raised them, before the owner decides; small corrections do not start full plan or delivery reviews again.
+Findings of a plan review or a delivery review that matter in use are fixed where raised and checked once by the reviewer who raised them, before the owner decides; small corrections do not start full plan or delivery reviews again.
 
 #### Scenario: Local fix after delivery finding
 - WHEN delivery review raises a localized finding assigned to a task
 - THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault, and before the review the delivery check shows that the test named for it passes with the correction and fails with only the correction taken out, or shows the reviewer why it needs no test
 
-#### Scenario: A problem written as prose cannot pass
-- WHEN a returned review's findings are neither "none" nor finding lines, or a blocking delivery finding names no reason (not what was agreed, breaks a requirement, a wrong result in a case that can happen in use, a proof that does not show its claim, a design rule not met)
-- THEN the review is not recorded as passed; any other remark is a note and stops nothing
-
-#### Scenario: A blocking finding is left after the check
-- WHEN the check of the fixes has a blocking finding
-- THEN the planner stops and asks the owner how to proceed, and a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
+#### Scenario: A finding blocks only when it names its harm
+- WHEN a plan review or a delivery review is returned
+- THEN its findings are "none" or finding lines, and each blocking one names its reason, what to do instead, and what goes wrong because of it in ordinary use for the product, its data or a protection, or the record is refused; the reasons of a plan review are: not what the owner agreed to, breaks a requirement, harm that is hard to undo, a seriously flawed design; those of a delivery review are: not what was agreed, breaks a requirement, a wrong result, a proof that does not show its claim, a design rule not met; a fault in test code blocks only when a real fault could pass the normal check or that check fails for no reason; a check whose job is to stop something is a protection, and letting that thing through always blocks; a loss that cannot be undone blocks even when it is rare; any other finding is a case to test or a note, stops nothing and is shown to the owner
 
 #### Scenario: Corrections are checked by the reviewer who raised them
-- WHEN the blocking findings of a delivery review are corrected, in code or in records
-- THEN the reviewer who raised them is reopened to check the fixes and the other places named; a fresh reviewer does so if that session cannot be reopened, and does a full review if the Intent or the agreed design changed
+- WHEN the blocking findings of a plan review or a delivery review are settled, in the plan, in code or in records
+- THEN the reviewer who raised them is reopened to check the fixes and the other places named; a fresh reviewer, given only the fixes, does so if that session cannot be reopened; a full review follows only if the Intent or the agreed design changed; and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
 
-(plan `fixes-prove-themselves`)
+#### Scenario: A blocking finding is left after the check
+- WHEN that check has a blocking finding, whether or not it was corrected before filing
+- THEN the work stops and no other review starts until the owner has said how to go on; when it is the same kind of fault as before, the planner first offers to change the design or take the part out; a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
+
+(plan `findings-that-matter`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
@@ -78,14 +74,14 @@ Before every minor release, the maintainer reviews the largest modules and most-
 Every addition is shown to be needed, not duplicative, and in proportion to the function it adds.
 
 #### Scenario: New surface is justified before it is built
-- WHEN a plan adds a module, command, setting or dependency
-- THEN it names the outcome that needs it, the existing code searched, and why extending or simplifying that code would not do; the plan check refuses a new code file without this, delivery stops on a new dependency the plan does not name, and review checks the claim against the code
+- WHEN a plan adds a module, command, setting or dependency, or saves a result in one step for use in another
+- THEN it names the outcome that needs it, the existing code searched, and why extending or simplifying that code would not do, and for a saved result why the work cannot run once instead; the plan check refuses a new code file without this, delivery stops on a new dependency the plan does not name, and review checks the claim against the code
 
 #### Scenario: Growth is shown beside what it buys
 - WHEN the owner is asked to approve a plan or accept a delivery
 - THEN the ask shows expected or actual growth of code and tests and what was removed, with no fixed quota and without blocking on the total; where the Intent agreed a target shape, the plan gives each of its modules an expected length, and a module that ends more than 10% and more than 50 lines over it stops acceptance until the owner accepts that length in their own words
 
-(plan `a-missed-prediction-stops`)
+(plan `findings-that-matter`)
 
 ### Requirement: Exact structure rules stop, judgements are shown (R6)
 Each project's exact structure rules run in its own delivery check, in any language, over every file the project ships, using one list of pure modules shared with the delivery review, and matters of judgement go to the reviewer, so that structure does not rely on agents remembering prose.
@@ -162,14 +158,6 @@ After one full review of the agreed design, only blocking findings lead to anoth
 - WHEN a plan review has no blocking finding
 - THEN the review is finished, later edits outside the Intent start no new one, and the owner's stop lists the cases the reviewer asked to test and the parts changed since the last full review
 
-#### Scenario: A blocking finding is fixed
-- WHEN the planner has settled the blocking findings of a full review
-- THEN the reviewer who raised them checks the fixes (a fresh reviewer does, given only the fixes, if that session cannot be reopened), and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
-
-#### Scenario: A blocking finding is left after the check
-- WHEN that check has a blocking finding, whether or not it was corrected before filing
-- THEN the work stops, and no other review starts, until the owner has said how to go on
-
 #### Scenario: The agreed design changes
 - WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent, or the reviewed base commit is unreadable
 - THEN the plan gets one full review again; an edit of the Intent that only fixes a blocking finding gets the check instead (when the reviewed base commit is readable)
@@ -178,4 +166,4 @@ After one full review of the agreed design, only blocking findings lead to anoth
 - WHEN a plan review is filed that the planner did itself, or whose finding lines were changed other than by settling them
 - THEN it is refused
 
-(plan `the-cheap-recheck-is-reachable`)
+(plan `findings-that-matter`)

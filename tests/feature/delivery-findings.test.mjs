@@ -57,7 +57,7 @@ test('V4: corrected needs elsewhere, accepted needs owner and commits, accepted-
   passPlanReview(wt);
   execute(wt);
   assert.match(runDeliveryReview(wt, [
-    '- [open] result: search.txt:1 wrong edge case · instead: guard it',
+    '- [open] result: search.txt:1 wrong edge case · in use: wrong output · instead: guard it',
     '- [note] minor remark',
   ]).output, /Recorded delivery-review \(findings\)/);
   const ref = `${lastEntry(wt)}.1`;
@@ -80,7 +80,7 @@ test('V4: corrected needs elsewhere, accepted needs owner and commits, accepted-
   const ask = advance(ctx(wt), 'p1', {check: true});
   assert.equal(ask.transition, 'accepted');
   assert.match(ask.output, /Known limits the owner accepted:\n\d+\.1: .*owner: "leave it as a limit"/);
-  assert.match(ask.output, /Notes from the delivery reviews, which stop nothing: 1 \(govkit finding list p1\)/);
+  assert.match(ask.output, /Notes from the delivery reviews, which stop nothing:\n\d+\.2: minor remark/);
 
   // code change after accepting makes a review due again
   writeFileSync(join(wt, 'search.txt'), 'CHANGED-AFTER-ACCEPT\n');
@@ -96,8 +96,8 @@ test('V4: corrected accepts meaningful elsewhere containing none; mixed settleme
   passPlanReview(wt);
   execute(wt);
   assert.match(runDeliveryReview(wt, [
-    '- [open] result: search.txt:1 limit one · instead: guard it',
-    '- [open] proof: search.txt:1 weak test · instead: tighten it',
+    '- [open] result: search.txt:1 limit one · in use: wrong output · instead: guard it',
+    '- [open] proof: search.txt:1 weak test · in use: fault passes · instead: tighten it',
     '- [note] first note',
   ]).output, /Recorded delivery-review \(findings\)/);
   const entry = lastEntry(wt);
@@ -112,7 +112,7 @@ test('V4: corrected accepts meaningful elsewhere containing none; mixed settleme
   const ask = advance(ctx(wt), 'p1', {check: true});
   assert.equal(ask.transition, 'accepted');
   assert.match(ask.output, /Known limits the owner accepted:\n\d+\.1: .*limit one.*owner: "keep limit one"/);
-  assert.match(ask.output, /Notes from the delivery reviews, which stop nothing: 1 \(govkit finding list p1\)/);
+  assert.match(ask.output, /Notes from the delivery reviews, which stop nothing:\n\d+\.3: first note/);
 }));
 
 test('V4: all-low unprotected no-delta worker change can auto-merge when passing, but waits for owner with quoted accepted known limit', () => inRepo(repo => {
@@ -139,7 +139,7 @@ test('V4: all-low unprotected no-delta worker change can auto-merge when passing
   passPlanReview(wt);
   execute(wt);
   assert.match(runDeliveryReview(wt, [
-    '- [open] design: search.txt:1 small quirk · instead: clean up',
+    '- [open] design: search.txt:1 small quirk · in use: wrong output · instead: clean up',
   ]).output, /Recorded delivery-review \(findings\)/);
   const ref = `${lastEntry(wt)}.1`;
   settle(ctx(wt), {name: 'p1', refs: [ref], status: 'accepted', touches: 'delivery', why: 'tiny', owner: '"Keep it" for now'});
@@ -164,7 +164,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
   const {l} = fake(), c = handCtx(wt, {launcher: l});
 
   // Finding 10: confirm is true only when settled code is unchanged
-  assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 glitch · instead: fix it']).output, /Recorded delivery-review \(findings\)/);
+  assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 glitch · in use: wrong output · instead: fix it']).output, /Recorded delivery-review \(findings\)/);
   const e1 = lastEntry(wt);
   settle(ctx(wt), {name: 'p1', refs: [`${e1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
   setFixProofs(wt, `- ${e1}.1: no test: wording fixture`);
@@ -185,7 +185,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
 
   // Finding 4: failed second check stops public hand --unit delivery-review until owner answers
   git(wt, 'commit', '-q', '--allow-empty', '-m', 'execute: delivered (plan p1)\n\nGovkit-Action: execute\nGovkit-Route: delivered\nGovkit-Target: plan p1\nGovkit-To: delivery-review');
-  assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 still bad · instead: fix again']).output, /Recorded delivery-review \(findings\)/);
+  assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 still bad · in use: wrong output · instead: fix again']).output, /Recorded delivery-review \(findings\)/);
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
   refused('two-rounds', () => hand(c, {name: 'p1', unit: 'delivery-review'}), 'owner-action');
@@ -199,7 +199,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
   const okHand = hand(c, {name: 'p1', unit: 'delivery-review'});
-  writeFileSync(join(wt, '.govkit', 'hand', okHand.id, 'result.md'), fillDeliveryResult(packetOf(wt, okHand.id), ['- [open] design: search.txt:1 limit · instead: clean']));
+  writeFileSync(join(wt, '.govkit', 'hand', okHand.id, 'result.md'), fillDeliveryResult(packetOf(wt, okHand.id), ['- [open] design: search.txt:1 limit · in use: wrong output · instead: clean']));
   assert.equal(handWait(c, {id: okHand.id, timeout: 1}).state, 'returned');
   assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
 
@@ -228,7 +228,7 @@ test('V5: delivery check reopens prior reviewer by commit despite another model,
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
   const h1 = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
-  writeFileSync(join(wt, '.govkit', 'hand', h1, 'result.md'), fillDeliveryResult(packetOf(wt, h1), ['- [open] result: search.txt:1 wrong · instead: fix it']));
+  writeFileSync(join(wt, '.govkit', 'hand', h1, 'result.md'), fillDeliveryResult(packetOf(wt, h1), ['- [open] result: search.txt:1 wrong · in use: wrong output · instead: fix it']));
   assert.equal(handWait(c, {id: h1, timeout: 1}).state, 'returned');
   assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
 
@@ -299,14 +299,19 @@ test('V6: card in full packet only, bad reason refused at take-in and unfiled ad
   const h1 = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
   const pkt1 = packetOf(wt, h1);
   const card = readFileSync(join(kitRoot, 'cards', 'delivery-review.md'), 'utf8');
+  const whatBlocks = readFileSync(join(kitRoot, 'rules', 'findings.md'), 'utf8').split(/^## What blocks\s*$/m)[1].split(/^## /m)[0].trim();
   const checks = card.split('\n').filter(line => line.startsWith('- '));
   assert.ok(checks.length >= 5);
+  assert.ok(pkt1.includes('### What blocks') && pkt1.includes(whatBlocks), 'full delivery review packet includes What blocks');
   for (const line of checks) assert.ok(pkt1.includes(line), `full packet includes card line: ${line}`);
   assert.doesNotMatch(pkt1, /· evidence: <what> · touches: <meaning\|tasks\|delivery>/, 'form leaves out generic finding format');
 
-  // Bad reason and settlement status refused at take-in
+  // Bad reason, missing in use:, and settlement status refused at take-in
   writeFileSync(join(wt, '.govkit', 'hand', h1, 'result.md'), fillDeliveryResult(pkt1, ['- [open] no reason here']));
   assert.equal(handWait(c, {id: h1, timeout: 1}).state, 'failed');
+  const h1a = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
+  writeFileSync(join(wt, '.govkit', 'hand', h1a, 'result.md'), fillDeliveryResult(packetOf(wt, h1a), ['- [open] result: search.txt:1 missing harm · instead: fix it']));
+  assert.equal(handWait(c, {id: h1a, timeout: 1}).state, 'failed');
   const h1b = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
   writeFileSync(join(wt, '.govkit', 'hand', h1b, 'result.md'), fillDeliveryResult(packetOf(wt, h1b), ['- [accepted] result: bad total']));
   assert.equal(handWait(c, {id: h1b, timeout: 1}).state, 'failed');
@@ -322,7 +327,7 @@ test('V6: card in full packet only, bad reason refused at take-in and unfiled ad
   // Wrapped finding over two lines is read whole
   writeFileSync(join(wt, '.govkit', 'hand', h3, 'result.md'), fillDeliveryResult(packetOf(wt, h3), [
     '- [open] result: search.txt:1 wrapped across',
-    '  two lines · instead: keep it together',
+    '  two lines · in use: wrong output · instead: keep it together',
   ]));
   assert.equal(handWait(c, {id: h3, timeout: 1}).state, 'returned');
   assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
@@ -338,6 +343,7 @@ test('V6: card in full packet only, bad reason refused at take-in and unfiled ad
   const h4 = hand(handCtx(wt, {launcher: l, reopen: {clock: () => 0, pause: () => set({...ended, inspect: {out: {Status: 'running'}}})}}), {name: 'p1', unit: 'delivery-review'}).id;
   set(ended);
   const pkt4 = packetOf(wt, h4);
+  assert.ok(pkt4.includes('### What blocks') && pkt4.includes(whatBlocks), 'delivery check packet includes What blocks');
   for (const line of checks) assert.ok(!pkt4.includes(line), `check packet omits card line: ${line}`);
   writeFileSync(join(wt, '.govkit', 'hand', h4, 'result.md'), fillDeliveryResult(pkt4, ['- [note] minor observation']));
   assert.equal(handWait(c, {id: h4, timeout: 1}).state, 'returned');
@@ -363,9 +369,9 @@ function setupFixRepo(repo, {projectCmd = null, extraFiles = {}, findings, settl
 }
 const worktreesOf = repo => git(repo, 'worktree', 'list', '--porcelain').match(/^worktree .*$/gm);
 const TWO_LINE_FINDINGS = [
-  '- [open] result: search.txt:1 first fault · instead: fix alpha',
-  '- [open] result: search.txt:2 second fault · instead: fix beta',
-  '- [open] design: search.txt:2 comment only · instead: reword',
+  '- [open] result: search.txt:1 first fault · in use: wrong output · instead: fix alpha',
+  '- [open] result: search.txt:2 second fault · in use: wrong output · instead: fix beta',
+  '- [open] design: search.txt:2 comment only · in use: wrong output · instead: reword',
 ];
 const patchAlpha = (e, cmd = "grep -q '^alpha$' search.txt") => `- ${e}.1: \`${cmd}\`\n${['  ```diff', '  --- a/search.txt', '  +++ b/search.txt', '  @@ -1,2 +1,2 @@', '  -alpha', '  +ALPHA', '   beta', '  ```'].join('\n')}`;
 const patchBeta = (e, cmd = "grep -q '^beta$' search.txt") => `- ${e}.2: \`${cmd}\`\n${['  ```diff', '  --- a/search.txt', '  +++ b/search.txt', '  @@ -1,2 +1,2 @@', '   alpha', '  -beta', '  +BETA', '  ```'].join('\n')}`;
@@ -520,7 +526,7 @@ test('V3: a quoted plans/ patch that gets past the header check is still refused
 test('V4: after rework evidence is committed, initiateCheck runs fixes twice on first call, still twice on second, and four times after a changed patch', () => inRepo(repo => {
   const {wt, e} = setupFixRepo(repo, {
     extraFiles: {'search.txt': 'FIXED\n'},
-    findings: ['- [open] result: search.txt:1 wrong · instead: fix'],
+    findings: ['- [open] result: search.txt:1 wrong · in use: wrong output · instead: fix'],
   });
   const countFile = join(wt, '..', '..', 'fix-count.log');
   const lpath = join(wt, 'plans', 'p1', 'ledger.md');

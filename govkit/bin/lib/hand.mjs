@@ -16,7 +16,7 @@ import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, ownSes
 import {accessLine, REVIEW_ACCESS_RULE} from './launch-core.mjs';
 import {reopenSession} from './turns.mjs';
 import {fillDelivery, snapshotOf, reviewReadiness, checkCurrent, reviewCovers, reviewBase, pendingTaskList, draftEvidence} from './deliver.mjs';
-import {deliveryStopOf} from './advance-core.mjs';
+import {deliveryStopOf, planStopOf} from './advance-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
@@ -91,7 +91,9 @@ function reviewInputs(repo, t, unit, started, forcedFresh = false, due = null, k
   const fresh = REVIEWS.includes(unit) && (forcedFresh || ['first', 'intent'].includes(due)), again = known && !fresh;
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present ? `\n\nThe plan's ratings, each with its reason:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}` : '';
-  const told = isCheck ? '' : unit === 'delivery-review' ? readFileSync(join(kitRoot, 'cards', 'delivery-review.md'), 'utf8').replace(/^[\s\S]*?(?=\*\*Goal:\*\*)/, '').trimEnd() : levelText(plan, unit);
+  const card = name => readFileSync(join(kitRoot, 'cards', `${name}.md`), 'utf8').replace(/^[\s\S]*?(?=\*\*Goal:\*\*)/, '').trimEnd();
+  inputs.push({heading: 'What blocks', body: readFileSync(join(kitRoot, 'rules', 'findings.md'), 'utf8').split(/^## What blocks\s*$/m)[1]?.split(/^## /m)[0]?.trim() ?? ''});
+  const told = isCheck ? '' : unit === 'delivery-review' ? card('delivery-review') : `${card('plan-review')}\n\n${levelText(plan, unit)}`;
   if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told + ratingsTold});
   if (unit === 'plan-review' && !again) {
     const cited = [...new Set(plan.research.cited)], found = new Map(readResearch(repo, cited).map(x => [x.n, x.text]));
@@ -256,11 +258,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
   const due = unit === 'plan-review' ? planReviewDue(repo, t) : unit === 'delivery-review' ? deliveryReviewDue(repo, t) : null;
   if (unit === 'plan-review') {
     const ledger = ledgerAt(repo, t.name);
-    if (due === 'owner') {
-      const last = ledger.findLast(e => hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')));
-      const lines = last ? findingLinesOf(last).filter(x => !x.startsWith('- [note]')) : [];
-      throw no('two-rounds', `This review still has blocking findings:\n${lines.join('\n') || '- (no finding lines)'}\nShow the owner what keeps failing and the options, then record their answer.\n\ngovkit advance ${t.name} --owner "<their words>"`, 'owner-action');
-    }
+    if (due === 'owner') throw no('two-rounds', `${planStopOf(readAt(repo, 'HEAD', planLedger(t.name)) ?? '', planText(repo, t.name) ?? '')?.msg ?? 'This review still has blocking findings.'}\n\ngovkit advance ${t.name} --owner "<their words>"`, 'owner-action');
     const waiting = latestHandResult(repo, 'plan-review-', ledger) ?? unfiledPlanReview(repo, t.name, ledger);
     if (waiting) throw no('review-unfiled', `the plan review ${waiting.id} is back and not filed; run govkit advance ${t.name}`, 'stop');
     if (freshReview === undefined) {

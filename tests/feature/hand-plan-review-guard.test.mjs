@@ -76,8 +76,14 @@ test('V4: blocked review -> check (reopen & fresh fallback) -> edit task -> Plan
   const {l, set, calls} = fake();
   // First review handed and returned blocked.
   const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  const pkt1 = packetOf(wt, h1.id);
+  const whatBlocks = readFileSync(join(process.cwd(), 'govkit', 'rules', 'findings.md'), 'utf8').split(/^## What blocks\s*$/m)[1].split(/^## /m)[0].trim();
+  const planCardQs = readFileSync(join(process.cwd(), 'govkit', 'cards', 'plan-review.md'), 'utf8').split('\n').filter(l => l.startsWith('- '));
+  assert.ok(planCardQs.length >= 4);
+  assert.ok(pkt1.includes('### What blocks') && pkt1.includes(whatBlocks), 'full plan review holds What blocks');
+  for (const q of planCardQs) assert.ok(pkt1.includes(q), `full plan review holds card question: ${q}`);
   const b1 = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(b1, {summary: 'blocked 1', findings: '- [open] design: gap one · instead: fix one'}));
+  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(b1, {summary: 'blocked 1', findings: '- [open] design: gap one · in use: breaks in ordinary use · instead: fix one'}));
   // Direct hand-over with unfiled review is refused, also with --fresh-review.
   assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), new RegExp(`the plan review ${h1.id} is back and not filed; run govkit advance p1`));
   assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review', freshReview: 'override'}), /is back and not filed/);
@@ -98,6 +104,8 @@ test('V4: blocked review -> check (reopen & fresh fallback) -> edit task -> Plan
   const pkt2 = packetOf(wt, h2.id);
   assert.match(pkt2, /Check whether these fixes hold and whether one causes a new blocking problem/);
   assert.doesNotMatch(pkt2, /### Review level/);
+  assert.ok(pkt2.includes('### What blocks') && pkt2.includes(whatBlocks), 'plan review check holds What blocks');
+  for (const q of planCardQs) assert.ok(!pkt2.includes(q), `plan review check omits card question: ${q}`);
   assert.match(pkt2, /^level: check$/m);
   // Check passes, edit a task -> next stop is owner's with "Tasks" as changed.
   const b2 = git(wt, 'rev-parse', '--short', 'HEAD').trim();
@@ -118,7 +126,7 @@ test('V4: second blocked check stops advance and hand (--fresh-review included) 
   const {l, set, calls} = fake();
   const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
   const b1 = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(b1, {findings: '- [open] design: FIRST-ONLY · instead: fix first'}));
+  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(b1, {findings: '- [open] design: FIRST-ONLY · in use: breaks in ordinary use · instead: fix first'}));
   advance(ctx(wt, {launcher: l}), 'p1');
   settle(ctx(wt), {name: 'p1', ref: '1.1', status: 'corrected', touches: 'tasks', why: 'fixed'});
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'fix 1');
@@ -135,7 +143,7 @@ test('V4: second blocked check stops advance and hand (--fresh-review included) 
   assert.equal(handJson(wt, h2.id).level, 'check');
   assert.match(packetOf(wt, h2.id), /Check whether these fixes hold/);
   const b2 = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-  writeFileSync(join(wt, '.govkit/hand', h2.id, 'result.md'), resultEntry(b2, {level: 'check', findings: '- [open] harm: SECOND-ONLY · instead: fix second'}));
+  writeFileSync(join(wt, '.govkit/hand', h2.id, 'result.md'), resultEntry(b2, {level: 'check', findings: '- [open] harm: SECOND-ONLY · in use: breaks in ordinary use · instead: fix second'}));
   advance(ctx(wt, {launcher: l}), 'p1');
   // Stopped: advance, hand, hand --fresh-review all refuse naming ONLY SECOND-ONLY.
   for (const fn of [
@@ -190,7 +198,7 @@ test('V5: a blocked review counts although the Intent was edited before it was f
   withdrawPlanYes(wt);
   const round = (n, words) => {
     const h = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), base = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-    writeFileSync(join(wt, '.govkit/hand', h.id, 'result.md'), resultEntry(base, {level: n === 1 ? 'review' : 'check', findings: `- [open] design: gap ${n} · instead: fix ${n}`}));
+    writeFileSync(join(wt, '.govkit/hand', h.id, 'result.md'), resultEntry(base, {level: n === 1 ? 'review' : 'check', findings: `- [open] design: gap ${n} · in use: breaks in ordinary use · instead: fix ${n}`}));
     writeFileSync(cpath, readFileSync(cpath, 'utf8').replace(...words)); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', `intent edit ${n}`);
     assert.equal(advance(ctx(wt, {launcher: l}), 'p1').transition, 'plan-review: findings');
     return h;
@@ -220,7 +228,7 @@ test('V2: a drafted review is filed only as the reviewer wrote it; base, level a
   const wt = setup(repo, false);
   withdrawPlanYes(wt);
   const head = git(wt, 'rev-parse', 'HEAD').trim(), short = git(wt, 'rev-parse', '--short', 'HEAD').trim(), draft = join(drafts(wt), 'plan-ledger.plan-review.md');
-  const A = '- [open] design: gap A · instead: fix A', B = '- [note] remark B', result = resultEntry(short, {findings: `${A}\n${B}`});
+  const A = '- [open] design: gap A · in use: breaks in ordinary use · instead: fix A', B = '- [note] remark B', result = resultEntry(short, {findings: `${A}\n${B}`});
   const put = text => writeFileSync(draft, text), ledger = () => parseLedger(readFileSync(join(wt, 'plans/p1/ledger.md'), 'utf8')).entries;
   const count = ledger().length;
   put(result);
@@ -247,8 +255,8 @@ test('V5: a review refused for its form holds up no retry, by hand or by advance
   withdrawPlanYes(wt);
   const give = (id, findings) => writeFileSync(join(wt, '.govkit/hand', id, 'result.md'), resultEntry(git(wt, 'rev-parse', '--short', 'HEAD').trim(), {findings}));
   const first = again({}).id;
-  give(first, '- [open] design: no remedy');
-  assert.equal(handWait(c, {id: first}).state, 'failed');
+  give(first, '- [open] design: no harm · instead: fix it');
+  assert.equal(handWait(c, {id: first}).state, 'failed', 'plan review without in use: is refused');
   const second = again({}).id;
   assert.notEqual(second, first, 'the command the refusal prints works');
   give(second, 'none');
@@ -270,7 +278,7 @@ test('a plan check with another model set still goes to a new reviewer', () => i
   setHighRiskReach(wt);
   const {l, set, calls} = fake();
   const h1 = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
-  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(git(wt, 'rev-parse', '--short', 'HEAD').trim(), {findings: '- [open] design: gap · instead: fix'}));
+  writeFileSync(join(wt, '.govkit/hand', h1.id, 'result.md'), resultEntry(git(wt, 'rev-parse', '--short', 'HEAD').trim(), {findings: '- [open] design: gap · in use: breaks in ordinary use · instead: fix'}));
   assert.equal(advance(ctx(wt, {launcher: l}), 'p1').transition, 'plan-review: findings');
   settle(ctx(wt), {name: 'p1', ref: '1.1', status: 'corrected', touches: 'tasks', why: 'fixed'});
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'settle 1.1');

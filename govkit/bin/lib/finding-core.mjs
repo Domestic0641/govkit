@@ -5,16 +5,20 @@ import {isPlansPath} from './paths.mjs';
 export const SETTLES = ['corrected', 'accepted', 'dropped'], TOUCHES = ['meaning', 'tasks', 'delivery'];
 export const LINE = /^- \[(open|note|corrected|accepted|narrowed|rejected|dropped)\] ?(.*)$/;
 const INDENTED_LINE = /^[ \t]+(- \[(?:open|note|corrected|accepted|narrowed|rejected|dropped)\] ?.*)$/;
-const blockForm = reasons => `a blocking finding names its reason and what to do instead: \`- [open] <${reasons.join(' | ')}>: <problem, with file and line> · instead: <what to do>\``;
+const fieldOf = (s, name) => new RegExp(`·\\s*${name}:\\s*([^·]*)`).exec(s)?.[1]?.trim() ?? '';
+const SAYS_NO = /^(?:none|no|nothing|n\/a)\.?$/i;
 const PLAN_REASONS = ['agreed', 'requirement', 'harm', 'design'], DELIVERY_REASONS = ['agreed', 'requirement', 'result', 'proof', 'design'];
 export const blockingProblem = (t, unit = 'plan-review') => {
-  const reasons = unit === 'delivery-review' ? DELIVERY_REASONS : PLAN_REASONS;
-  return new RegExp(`^(${reasons.join('|')}):\\s*\\S.*·\\s*instead:\\s*\\S`).test(String(t ?? '').trim()) ? null : blockForm(reasons);
+  const reasons = unit === 'delivery-review' ? DELIVERY_REASONS : PLAN_REASONS, s = String(t ?? '').trim(), inUse = fieldOf(s, 'in use');
+  const miss = [!new RegExp(`^(${reasons.join('|')}):\\s*[^\\s·]`).test(s) && 'its reason', (!inUse || SAYS_NO.test(inUse)) && 'what goes wrong in ordinary use (`in use:`)', !fieldOf(s, 'instead') && 'what to do instead (`instead:`)'].filter(Boolean);
+  return miss.length ? `this blocking finding does not say ${miss.join(', ')}. The form: \`- [open] <${reasons.join(' | ')}>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>\`. A finding with no such harm is a \`[note]\`.` : null;
 };
+// Whether a finding is marked as the same kind of fault as before (`· again: <earlier finding>`), ignoring an answer that says no.
+export const isAgain = f => { const v = fieldOf(String(f?.text ?? ''), 'again'); return Boolean(v) && !SAYS_NO.test(v); };
 // The words of the last field of a finding line, `· owner: "…"`, with any quotes inside them; '' when it is blank or another field follows it.
 export const ownerWordsOf = text => {
   const words = /^.*·\s*owner:\s*"(.*)"\s*$/.exec(String(text ?? ''))?.[1] ?? '';
-  return words.trim() && !/"\s*·\s*(?:why|touches|evidence|instead):/.test(words) ? words : '';
+  return words.trim() && !/"\s*·\s*(?:why|touches|evidence|instead|in use|again):/.test(words) ? words : '';
 };
 // Whether the owner accepted a finding as a known limit: their words stand on its line.
 export const ownerAccepted = f => f.status === 'accepted' && Boolean(ownerWordsOf(f.text));

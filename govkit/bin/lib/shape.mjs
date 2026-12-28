@@ -42,9 +42,9 @@ export function reviewForm(repo, name, entry) {
   const rec = pure ? reconcilePure({shape, ...pure}) : null;
   if (rec?.needsFinding) {
     const pre = [
-      rec.missing.length && `- [open] agreed: purity check file missing (${rec.missing.join(', ')}) · instead: restore the check file and re-run \`govkit deliver-check ${name}\``,
-      rec.sourceMismatch.length && `- [open] agreed: reported pure-list source mismatches ## Purity rules (${rec.sourceMismatch.join(', ')}) · instead: align the check report source with ## Purity rules`,
-      rec.uncovered.length && `- [open] agreed: pure module uncovered by check report (${rec.uncovered.join(', ')}) · instead: add the module to the purity check and re-run`,
+      rec.missing.length && `- [open] agreed: purity check file missing (${rec.missing.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: restore the check file and re-run \`govkit deliver-check ${name}\``,
+      rec.sourceMismatch.length && `- [open] agreed: reported pure-list source mismatches ## Purity rules (${rec.sourceMismatch.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: align the check report source with ## Purity rules`,
+      rec.uncovered.length && `- [open] agreed: pure module uncovered by check report (${rec.uncovered.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: add the module to the purity check and re-run`,
     ].filter(Boolean);
     out = out.replace(/^## Findings\n(?:>.*\n)*/m, head => `${head}${pre.join('\n')}\n`);
   }

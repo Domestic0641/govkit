@@ -36,12 +36,10 @@ meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
 > `- <what> · why: <why> · seen: <where> · for: <capability>`.
 
 ## Findings
-> One line for each, or "none". Other text is refused.
-> `- [open] <agreed | requirement | harm | design>: <problem, with file and line> · instead: <what to do>` blocks the plan:
-> agreed, it does something the owner did not agree to; requirement, it breaks one; harm, it does harm that is hard to undo;
-> design, it would miss the goal, or fixing it after the build means redoing much of the work.
-> `- [note] test: <case, with file and line>`: the plan should test it.
-> `- [note] <remark>`: holds nothing up; a preference with no consequence is a note.
+> One line for each, or "none". Other text is refused. `govkit rule findings` says what blocks.
+> `- [open] <agreed | requirement | harm | design>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>` blocks the plan:
+> agreed, the owner did not agree to it; requirement, it breaks one; harm, it is hard to undo; design, it misses the goal or means redoing much of the work.
+> `- [note] test: <case, with file and line>`: the plan should test it. `- [note] <remark>`: anything else.
 ```
 
 ## Entry kind: evidence
@@ -105,12 +103,10 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Keep instructions for what the owner must observe.
 
 ## Findings
-> One line for each, or "none". Other text is refused.
-> `- [open] <agreed | requirement | result | proof | design>: <problem, with file and line> · instead: <what to do>` stops delivery:
-> agreed, it is not what the owner agreed to; requirement, it breaks one; result, it gives a wrong result in a case that can happen in use;
-> proof, a proof does not show what it claims; design, a design rule is not met.
-> In a check whose job is to stop something, letting that thing through always stops delivery.
-> `- [note] <remark>`: stops nothing; the owner is told how many there are.
+> One line for each, or "none". Other text is refused. `govkit rule findings` says what blocks.
+> `- [open] <agreed | requirement | result | proof | design>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>` stops delivery:
+> agreed, it is not what the owner agreed to; requirement, it breaks one; result, it gives a wrong result; proof, a proof does not show its claim; design, a design rule is not met.
+> `- [note] <remark>`: anything else.
 ```
 
 ## Entry kind: owner-answer

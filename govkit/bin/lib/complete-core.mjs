@@ -108,11 +108,12 @@ export function simpleReport(ledger, {ratings, check, offered, yes, where}) {
     const m = /^## Actions that needed a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? e.raw ?? '');
     return (m ? m[1].split('\n') : []).map(l => l.trim()).filter(l => /^- /.test(l) && !/^- (none|not applicable)\b/i.test(l)).map(l => `- task ${hv(e, 'task') || '?'}: ${l.slice(2)}`);
   });
-  const rev = standingReviews(ledger).at(-1), notes = standingReviews(ledger).flatMap(outsideShape).filter(f => f.status === 'note').map(f => f.line);
+  const rev = standingReviews(ledger).at(-1), found = standingReviews(ledger).flatMap(outsideShape);
+  const dropped = found.filter(f => f.status === 'dropped').map(f => f.line), notes = found.filter(f => f.status === 'note').map(f => f.line);
   return {
     done: done.length ? done : ['- no evidence entry'],
     actions: actions.length ? actions : ['- none was taken'],
-    found: [`- delivery review: ${rev ? `${hv(rev, 'route')}${hv(rev, 'summary') ? ` · ${hv(rev, 'summary')}` : ''}` : 'none'}`, ...notes.map(n => `  ${n.replace(/^- /, '')}`), `- project check: ${check}`],
+    found: [`- delivery review: ${rev ? `${hv(rev, 'route')}${hv(rev, 'summary') ? ` · ${hv(rev, 'summary')}` : ''}` : 'none'}`, ...dropped.map(d => `  ${d.replace(/^- /, '')}`), ...notes.map(n => `  ${n.replace(/^- /, '')}`), `- project check: ${check}`],
     ratings: ratings.length ? ratings.map(l => `- ${l}`) : ['- none'],
     offered: offered.length ? offered.map(f => `- ${f.id} · for ${f.for} · ${f.summary} (offered; keep: govkit follow-up set ${f.id} open --owner "<words>"; drop: govkit follow-up set ${f.id} dropped --owner "<words>")`) : ['- none'],
     yes, where,
@@ -170,15 +171,16 @@ export function pushLines(pub, {def, change, hasRemote = false, recordsRemote = 
   return out;
 }
 
-// Known limits accepted with the owner's words, and the count of [note] lines under ## Findings, across all standing delivery reviews.
+// Owner-accepted known limits, dropped findings, and [note] lines under ## Findings, across all standing delivery reviews.
 const outsideShape = e => {
   const lines = joinFindings(/^## Findings\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body)?.[1]).split('\n').map(l => l.trim());
   return findingsOf(parseLedger, serializeLedger({title: '', entries: [e]})).filter(f => lines.includes(f.line.trim()));
 };
-export function deliveryReviewNotes(ledger, name) {
-  const found = standingReviews(ledger).flatMap(outsideShape), notes = found.filter(f => f.status === 'note').length;
+export function deliveryReviewNotes(ledger) {
+  const found = standingReviews(ledger).flatMap(outsideShape), notes = found.filter(f => f.status === 'note').map(f => `${f.entry}.${f.n}: ${f.text}`);
+  const dropped = found.filter(f => f.status === 'dropped').map(f => `${f.entry}.${f.n}: ${f.text}`);
   const accepted = found.filter(ownerAccepted).map(f => `${f.entry}.${f.n}: ${f.text}`);
-  return [...(accepted.length ? [['Known limits the owner accepted:', ...accepted].join('\n')] : []), ...(notes ? [`Notes from the delivery reviews, which stop nothing: ${notes} (govkit finding list ${name})`] : [])];
+  return [...(accepted.length ? [['Known limits the owner accepted:', ...accepted].join('\n')] : []), ...(dropped.length ? [['Blocking findings turned down:', ...dropped].join('\n')] : []), ...(notes.length ? [['Notes from the delivery reviews, which stop nothing:', ...notes].join('\n')] : [])];
 }
 export function simpleReportLines(s, delivered, costed) {
   return ['', '## Report', '', 'Show the owner this report.', '', `Merged ${s.where} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',

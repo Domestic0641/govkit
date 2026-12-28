@@ -115,8 +115,8 @@ test('V7: the report of an automatic merge ends with what is said of the shape, 
   assert.match(lines(''), /- none$/);
 });
 
-test('deliveryReviewNotes lists owner-accepted known limits across standing reviews and counts only ## Findings notes', () => {
-  assert.deepEqual(deliveryReviewNotes([], 'p1'), []);
+test('deliveryReviewNotes lists owner-accepted known limits across standing reviews and lists each ## Findings note in full', () => {
+  assert.deepEqual(deliveryReviewNotes([]), []);
   const ledger = parseLedger(`# L
 
 ---
@@ -127,6 +127,7 @@ reviewer: independent · m
 route: findings
 
 ## Findings
+- [dropped] result: a.mjs:0 stale dropped · in use: wrong output · instead: fix · why: stale
 - [note] stale remark before plan review
 
 ---
@@ -147,11 +148,13 @@ reviewer: independent · m
 route: findings
 
 ## Shape
+- [dropped] \`a.mjs\` · pure decisions, thin I/O: not met · \`a.mjs:1\` · shape drop · why: agreed both
 - [note] \`a.mjs\` · pure decisions, thin I/O: not met · \`a.mjs:1\` · agreed both
 
 ## Findings
 - [accepted] result: a.mjs:1 edge case · instead: guard · touches: delivery · why: rare · owner: "leave as limit"
 - [accepted] design: a.mjs:2 no owner · instead: split · touches: delivery · why: ignored
+- [dropped] design: a.mjs:3 needless wrapper · in use: wrong output · instead: inline · why: required by caller
 - [note] round 1 note
 
 ---
@@ -164,14 +167,15 @@ route: passed
 ## Findings
 - [note] round 2 note
 `).entries;
-  const out = deliveryReviewNotes(ledger, 'p1');
-  assert.equal(out.length, 2);
-  assert.equal(out[0], 'Known limits the owner accepted:\n3.2: result: a.mjs:1 edge case · instead: guard · touches: delivery · why: rare · owner: "leave as limit"');
-  assert.equal(out[1], 'Notes from the delivery reviews, which stop nothing: 2 (govkit finding list p1)');
+  const out = deliveryReviewNotes(ledger);
+  assert.equal(out.length, 3);
+  assert.equal(out[0], 'Known limits the owner accepted:\n3.3: result: a.mjs:1 edge case · instead: guard · touches: delivery · why: rare · owner: "leave as limit"');
+  assert.equal(out[1], 'Blocking findings turned down:\n3.5: design: a.mjs:3 needless wrapper · in use: wrong output · instead: inline · why: required by caller');
+  assert.equal(out[2], 'Notes from the delivery reviews, which stop nothing:\n3.6: round 1 note\n4.1: round 2 note');
   for (const line of out.join('\n').split('\n')) assert.doesNotMatch(line, /^- \[/);
 });
 
-test('Note 1 & Finding 7: simpleReport keeps standing-review notes, and joined Shape note retains distinct owner agreements', () => {
+test('Note 1 & Finding 7: simpleReport keeps standing-review dropped findings and notes, and joined Shape note retains distinct owner agreements', () => {
   const ledger = parseLedger(`# L
 
 ---
@@ -182,11 +186,35 @@ reviewer: independent · m
 route: findings
 
 ## Findings
-- [note] round 1 note
+- [dropped] design: a.mjs:1 stale drop · in use: wrong output · instead: inline · why: stale
 
 ---
 
 entry: 2
+kind: plan-review
+reviewer: independent · m
+route: passed
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: delivery-review
+reviewer: independent · m
+route: findings
+
+## Shape
+- [dropped] \`a.mjs\` · one owner: not met · \`a.mjs:1\` · shape drop · why: agreed
+
+## Findings
+- [dropped] design: a.mjs:2 turned down · in use: wrong output · instead: inline · why: caller needs it
+- [note] round 1 note
+
+---
+
+entry: 4
 kind: delivery-review
 reviewer: independent · m
 route: passed
@@ -196,6 +224,9 @@ none
 `).entries;
   const rep = simpleReport(ledger, {ratings: [], check: 'passed', offered: [], yes: 'auto', where: 'auto'});
   assert.ok(rep.found.some(l => l.includes('round 1 note')), 'round 1 note kept after clean round 2 check');
+  assert.ok(rep.found.some(l => l.includes('turned down') && l.includes('why: caller needs it')), 'dropped finding and why kept after clean round 2 check');
+  assert.ok(!rep.found.some(l => l.includes('stale drop')), 'stale review dropped finding excluded');
+  assert.ok(!rep.found.some(l => l.includes('shape drop')), 'shape dropped finding excluded');
 
   const shape = parseShape('- `a.mjs` · pure · decides a\n- `b.mjs` · pure · decides b');
   const shapeLedger = parseLedger(`# L

@@ -112,12 +112,16 @@ Every governed change progresses through four milestones via `govkit advance <na
    standards (`govkit standard code-design`, `testing`). An unfinished
    task goes back to the same worker when its approach was sound, and the
    reviewer who raised findings checks the fixes once, in code or
-   records; the owner decides on what still stops delivery. After fixes,
-   the delivery check first shows that the test named for each one passes
-   with the correction and fails with only that correction taken out; the
-   reviewer reads the patch and any reason given for having no test. A
-   finding the owner accepts as a known limit stops nothing and is shown
-   at acceptance. A changed Intent gets a full review by a fresh reviewer.
+   records; the owner decides on what still stops delivery. A finding of
+   either review stops work only when it says what goes wrong in ordinary
+   use (`govkit rule findings`). When the check of the fixes finds the
+   same kind of fault again, the owner is first offered another design or
+   the part taken out. After fixes, the delivery check first shows that
+   the test named for each one passes with the correction and fails with
+   only that correction taken out; the reviewer reads the patch and any
+   reason given for having no test. A finding the owner accepts as a
+   known limit stops nothing and is shown at acceptance. A changed Intent
+   gets a full review by a fresh reviewer.
 4. **Accepted (`completion.md`):** Present a plain summary; on the owner's
    one-word yes (or narrow all-low unprotected auto-merge exception),
    apply requirement deltas, squash-merge cleanly onto the default branch,

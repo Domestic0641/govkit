@@ -121,7 +121,7 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
-  const ask = [shown, recordedLines(simpleLedger, run?.output), ...deliveryReviewNotes(simpleLedger, t.name), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
+  const ask = [shown, recordedLines(simpleLedger, run?.output), ...deliveryReviewNotes(simpleLedger), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
   return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
 }
 

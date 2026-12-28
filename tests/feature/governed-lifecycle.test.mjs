@@ -286,7 +286,7 @@ test('a review result is found until taken, and filing it closes the reviewer se
   try {
     const base = git(wt, 'rev-parse', '--short', 'HEAD').trim();
     mkdirSync(hdir, {recursive: true});
-    writeFileSync(join(hdir, 'result.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${base}\nsummary: found issue\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nFindings.\n\n## Findings\n- [open] design: plan skips guard · instead: add guard\n`);
+    writeFileSync(join(hdir, 'result.md'), `entry: ?\nkind: plan-review\nrecord: plan-ledger\nplan: p3\naction: plan-review\nroute: pending\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${base}\nsummary: found issue\nlevel: review\nreviewer: independent · gemini\nmeaning-unchanged: yes\n\n## Checked\n- plan\n\n## Judgment\nFindings.\n\n## Findings\n- [open] design: plan skips guard · in use: protection can be bypassed · instead: add guard\n`);
     writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170000', unit: 'plan-review', taken: true}));
     assert.match(advance(ctx(wt), 'p3', {check: true}).output, /will be handed to a fresh reviewer/);
     writeFileSync(join(hdir, 'hand.json'), JSON.stringify({id: 'plan-review-20261220170000', unit: 'plan-review', taken: false, ref: 'a1', model: 'host/handed-model', wakeups: {ids: ['w1']}}));

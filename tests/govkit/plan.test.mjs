@@ -1058,3 +1058,12 @@ test('planWarnings: an rg or grep Proof that expects no match warns unless it st
   assert.deepEqual(planWarnings(withProof('`rg -n TODO a/x.mjs` finds nothing, exits 1')), []);
   assert.deepEqual(planWarnings(withProof('`grep -c TODO a/x.mjs` prints `3`')), []);
 });
+
+test('V9: a path in a Saved result line of Parts affected is not parsed as an affected part', () => {
+  const withSaved = PLAN.replace(
+    '- Evidence read: none bears on this work',
+    '- Evidence read: none bears on this work\n- Saved result: `new: cache/result.json`',
+  );
+  const paths = parsePlan(withSaved).affected.parts.map(p => p.path);
+  assert.ok(!paths.includes('cache/result.json'), `unexpectedly included: ${paths.join(', ')}`);
+});
