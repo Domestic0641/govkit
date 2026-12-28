@@ -3,9 +3,8 @@ import {existsSync, readFileSync, readdirSync, writeFileSync, lstatSync} from 'n
 import {join} from 'node:path';
 import {parseLedger, serializeLedger, newEntry, validateEntry, validateDraft, SEP} from './records.mjs';
 import {commitRecords, researchIndex} from './store.mjs';
-import {git, asCommand, readsChanged, ConflictError, planAt} from './git-store.mjs';
+import {git, asCommand, readsChanged, ConflictError} from './git-store.mjs';
 import {HAND, CHANGE_PREFIX, researchFile, draftsDir} from './paths.mjs';
-import {parsePlan} from './plan.mjs';
 import {checkedReview} from './shape.mjs';
 import {today, sessionOf, primaryTop, worktreeOf, shortRef} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
@@ -19,7 +18,7 @@ import {loadGatesConfig} from './gates-config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, readStart, updateStart, stageOf, shownPath} from './target.mjs';
 import {setHeader, hv, firstLine} from './target-core.mjs';
-import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, resultSummary, costLine, planCapabilityDeltas, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries, findingLinesOf} from './hand-core.mjs';
+import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, resultSummary, costLine, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries, findingLinesOf} from './hand-core.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {readJson, writeJson, readText, sleep, hands, checkouts, isOut, noLauncher, takeLock, withHandLock, locateHand} from './hand-store.mjs';
 export const stopWatcherOf = h => {
@@ -126,7 +125,7 @@ function readReturn(ctx, {repo, h, times}) {
   if (h.unit !== 'tasks' || !h.assignment?.snapshot) return {};
   try {
     const now = snapshotOf(repo), changed = changedSince(h.assignment.snapshot, now);
-    const r = outsideWrite({changed, write: h.assignment.write, gatesConfig: loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config, capabilityDeltas: planCapabilityDeltas(parsePlan(planAt(repo, 'HEAD', h.plan) ?? ''))});
+    const r = outsideWrite({changed, write: h.assignment.write, gatesConfig: loadGatesConfig(repo, {kitRoot: ctx.kitRoot}).config});
     const later = p => { try { return !!times && lstatSync(join(repo, p)).mtimeMs > times.updated.getTime() + 5000; } catch { return false; } };
     return r.stop ? {r} : {r, left: Object.fromEntries(changed.filter(p => !later(p)).map(p => [p, now.worktree[p] ?? null]))};
   } catch (e) { return {why: `the worktree cannot be read: ${firstLine(e)}`}; }

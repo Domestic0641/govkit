@@ -119,7 +119,11 @@ A passing check means the behaviour is right, not that the test was changed to a
 - WHEN a change adds a skipped test
 - THEN delivery stops unless the skip is marked with the change or date that ends it, or as permanent with its reason, and stops when a skip is past its end; the reviewer is shown every added permanent skip with its reason
 
-(plan `proof-carries-across-slices`)
+#### Scenario: A new test is shown to notice its fault
+- WHEN a plan adds a test that guards against a fault
+- THEN the plan names the smallest form of that fault the test must notice, and the task that builds it shows the test failing on that form before it is done
+
+(plan `caught-in-planning`)
 
 ### Requirement: The everyday test run stays fast (R8)
 The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release.
@@ -156,7 +160,7 @@ After one full review of the agreed design, only blocking findings lead to anoth
 
 #### Scenario: Nothing blocks
 - WHEN a plan review has no blocking finding
-- THEN the review is finished, later edits outside the Intent start no new one, and the owner's stop lists the cases the reviewer asked to test and the parts changed since the last full review
+- THEN the review is finished, later edits outside the Intent start no new one, the plan is refused until it names, for each case the reviewer asked to test, the planned test that covers it or why none does, and the owner's stop lists those answers and the parts changed since the last full review
 
 #### Scenario: The agreed design changes
 - WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent, or the reviewed base commit is unreadable
@@ -166,4 +170,4 @@ After one full review of the agreed design, only blocking findings lead to anoth
 - WHEN a plan review is filed that the planner did itself, or whose finding lines were changed other than by settling them
 - THEN it is refused
 
-(plan `findings-that-matter`)
+(plan `caught-in-planning`)

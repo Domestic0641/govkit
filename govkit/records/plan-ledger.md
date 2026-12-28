@@ -39,7 +39,7 @@ meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
 > One line for each, or "none". Other text is refused. `govkit rule findings` says what blocks.
 > `- [open] <agreed | requirement | harm | design>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>` blocks the plan:
 > agreed, the owner did not agree to it; requirement, it breaks one; harm, it is hard to undo; design, it misses the goal or means redoing much of the work.
-> `- [note] test: <case, with file and line>`: the plan should test it. `- [note] <remark>`: anything else.
+> `- [note] test: <case, with file and line>`: one case to a line; the plan has to name the test that covers it, or say why none does. `- [note] <remark>`: anything else.
 ```
 
 ## Entry kind: evidence

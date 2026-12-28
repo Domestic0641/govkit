@@ -30,6 +30,23 @@ import {isKitSource} from './install.mjs';
 import {ARTIFACT_MAX, run, snapshotAt, dropSnapshot, proveFixes} from './proof-run.mjs';
 export {recordedCheck, passOfEntries, usableSnapshot, changedPaths, fillDelivery, projectCoverage, rewordedRefusal} from './deliver-core.mjs';
 const WORKTREE_PROOF_MAX = 4000;
+export const QUICK_CHECK_LIMIT = 10;
+const QUICK_CHECK_STOPPED = 'quick check stopped at 10 s; the full check runs at delivery';
+const quickFailure = (cmd, r, repo) => {
+  const status = r.code !== null ? `exit ${r.code}` : r.signal ? `killed by ${r.signal}` : 'could not start';
+  const text = [`\`${cmd}\` ${status}`, formatFailureInventory(r.text, {exit: r.code, root: repo, truncated: r.truncated})].filter(Boolean).join('\n');
+  return text.length > WORKTREE_PROOF_MAX ? `${text.slice(0, WORKTREE_PROOF_MAX)}\n… (cut after ${WORKTREE_PROOF_MAX} characters)` : text;
+};
+const quickResult = (command, r, repo) => r.timedOut ? {verdict: 'stopped', command, output: '', note: QUICK_CHECK_STOPPED}
+  : r.code === 0 && !r.signal ? {verdict: 'passed', command, output: ''}
+  : {verdict: 'failed', command, output: quickFailure(command, r, repo)};
+// Runs check.quick from the default branch in the change's worktree without a check lock: passed, stopped or failed, or null when unset.
+export function quickCheck(repo, opts = {}) {
+  const cmd = readCheckConfig(repo, true).c?.quick;
+  if (!cmd?.length) return null;
+  const limit = opts.limit ?? QUICK_CHECK_LIMIT, command = cmd.join(' ');
+  return quickResult(command, run(cmd[0], cmd.slice(1), opts.cwd ?? repo, limit, limit, null, opts.clock ?? Date.now, opts.spawn ?? spawnSync), repo);
+}
 const gatesPolicy = (repo, kitRoot = DEFAULT_KIT_ROOT) => loadGatesConfig(repo, {kitRoot});
 const proofKey = proof => createHash('sha256').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';

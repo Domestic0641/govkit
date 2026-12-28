@@ -214,3 +214,48 @@ test('a finished task whose proof uses Git passes its re-check', () => {
     assert.equal(git(repo, 'worktree', 'list').split('\n').length, before.split('\n').length);
   });
 });
+
+test('V2: unanswered plan-review test case refuses advance --check and --owner; answered shows beside case with no new review; review due is not refused', () => {
+  inRepo(repo => {
+    seed(repo); approveIntent(repo);
+    const planWithTest = PLAN()
+      .replace('Where: here', 'Where: a worker')
+      .replace(/### Tests\n[\s\S]*?(?=\n### 1\.)/, '### Tests\n- V1 [suite everyday] file exists · harm · `test -f search.txt` passes · cheaper: pure check · task 1\n');
+    const wt = openAndPlan(repo, {plan: planWithTest});
+    const planPath = join(wt, 'plans/p1/change.md'), ledgerPath = join(wt, 'plans/p1/ledger.md');
+    writeFileSync(ledgerPath, '# Plan ledger: p1\n');
+    git(wt, 'commit', '-qam', 'unapproved plan');
+    const x = ctx(wt);
+
+    // While a plan review is still due, advance --check is not refused for unanswered cases.
+    assert.match(advance(x, 'p1', {check: true}).output, /plan-review will be handed/);
+
+    // Pass plan review with one [note] test: case.
+    passPlanReview(wt);
+    const prRaw = readFileSync(ledgerPath, 'utf8');
+    const updatedLedger = prRaw.replace(/## Findings\nnone\s*$/, '## Findings\n- [note] test: missing file case at a.mjs:7\n');
+    assert.notEqual(updatedLedger, prRaw, 'plan review findings updated');
+    writeFileSync(ledgerPath, updatedLedger);
+    const prNum = parseLedger(updatedLedger).entries.findLast(e => e.header.find(h => h.key === 'kind')?.value === 'plan-review').number;
+    const caseId = `${prNum}.1`;
+    git(wt, 'commit', '-qam', 'review with test note');
+
+    // Both --check and --owner are refused and write nothing.
+    const headBefore = git(wt, 'rev-parse', 'HEAD'), ledgerBefore = readFileSync(ledgerPath, 'utf8');
+    const re = new RegExp(`${caseId.replace('.', '\\.')}.*missing file case at a\\.mjs:7.*- ${caseId.replace('.', '\\.')}: V<n>.*- ${caseId.replace('.', '\\.')}: none: <why>`);
+    assert.throws(() => advance(x, 'p1', {check: true}), re);
+    assert.throws(() => advance(x, 'p1', {owner: 'yes'}), re);
+    assert.equal(git(wt, 'rev-parse', 'HEAD'), headBefore, 'nothing committed');
+    assert.equal(readFileSync(ledgerPath, 'utf8'), ledgerBefore, 'ledger unchanged');
+
+    // With the answer added, no new review starts and the stop shows the answer beside its case.
+    writeFileSync(planPath, readFileSync(planPath, 'utf8').replace(
+      '- V1 [suite everyday] file exists · harm · `test -f search.txt` passes · cheaper: pure check · task 1',
+      `- V1 [suite everyday] file exists · harm · \`test -f search.txt\` passes · cheaper: pure check · task 1\n- ${caseId}: V1`,
+    ));
+    const check = advance(x, 'p1', {check: true});
+    assert.equal(check.transition, 'plan approved');
+    assert.match(check.output, new RegExp(`- ${caseId.replace('.', '\\.')} test: missing file case at a\\.mjs:7 — V1`));
+    assert.doesNotMatch(check.output, /plan-review will be handed/);
+  });
+});

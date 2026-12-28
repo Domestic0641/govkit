@@ -205,6 +205,17 @@ merges as before.
 shown with the slowest tests and does not fail on time alone; only a hang,
 past `check.ceiling`, stops it.
 
+`check.quick` is optional and names a command that passes in under 10 seconds:
+the linter and structure rules, and the fast tests when they fit. The kit adds
+it to the proof of each task that changes more than Markdown files: the worker
+runs it before it returns, and a loop runs it again. It is stopped at 10
+seconds and then holds nothing up. The full check still runs at delivery.
+Without it nothing extra runs after a task.
+
+    check:
+      command: ["node", "tools/check.mjs"]
+      quick: ["node", "tools/check.mjs", "--quick"]
+
 ## The project's plan check
 
 A project can check a plan in its own way before it is reviewed, for a fault

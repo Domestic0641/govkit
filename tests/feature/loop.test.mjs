@@ -536,3 +536,84 @@ test('a loop running outside the planner session wakes the planner session saved
   assert.deepEqual(sent[0].slice(0, 5), ['send', 'planner-1', '--behavior', 'queue', '--no-wait'], 'the session woken is the one that started the loop');
   assert.match(sent[0].at(-1), /stopped/);
 });
+
+test('V5: executionPolicy runs check.quick from the default branch after passed proofs on non-Markdown tasks', () => {
+  const setup = (repo, quick, tasks) => {
+    writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command:\n    - node\n    - -e\n    - process.exit(0)\n  quick:\n${quick.map(x => `    - ${x}`).join('\n')}\n`);
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'config');
+    git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+    git(repo, 'checkout', '-q', '-b', 'change/demo');
+    mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+    writeFileSync(join(repo, 'plans', 'demo', 'change.md'), UNIFIED_PLAN(tasks));
+    // A changed setting on the branch must never be used.
+    writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command:\n    - node\n  quick:\n    - node\n    - -e\n    - process.exit(99)\n');
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'branch');
+  };
+  const runOne = (repo, {proofFn, quickSpawn, quickLimit} = {}) => {
+    const host = hostOf({result: (loop, req) => {
+      if (proofFn) proofFn(req);
+      return {...returned(req.task), hand: `hand-${req.task}-${req.attempt}`};
+    }});
+    const loop = make({policy: executionPolicy({repo, name: 'demo', quickSpawn, quickLimit}), host: host.host});
+    return {loop, out: runLoop(loop)};
+  };
+
+  // Passing quick check -> accepted; branch setting (exit 99) is ignored.
+  inRepo(repo => {
+    setup(repo, ['node', '-e', 'process.exit(0)'], [{write: ['src/a.mjs'], proof: '`node -e ""` passes'}]);
+    const {loop, out} = runOne(repo);
+    assert.equal(out.state, 'finished', JSON.stringify(loop.state.blocker));
+  });
+
+  // Failing quick check with empty output (exit 1) -> failed proof holding check output.
+  inRepo(repo => {
+    setup(repo, ['node', '-e', 'process.exit(1)'], [{write: ['src/a.mjs'], proof: '`node -e ""` passes'}]);
+    const {loop, out} = runOne(repo);
+    assert.equal(out.state, 'blocked');
+    assert.equal(loop.state.tasks[0].attempts[0].proof.ok, false);
+    assert.match(loop.state.tasks[0].attempts[0].proof.output, /exit 1/);
+  });
+
+  // Failing quick check with message -> planner sees the output.
+  inRepo(repo => {
+    setup(repo, ['node', '-e', 'console.error("quick-boom");process.exit(1)'], [{write: ['src/a.mjs'], proof: '`node -e ""` passes'}]);
+    const {loop, out} = runOne(repo);
+    assert.equal(out.state, 'blocked');
+    assert.match(loop.state.tasks[0].attempts[0].proof.output, /quick-boom/);
+  });
+
+  // Stopped at limit -> accepted and runLoop prints the line saying so (no 10s real wait).
+  inRepo(repo => {
+    setup(repo, ['node', 'slow.mjs'], [{write: ['src/a.mjs'], proof: '`node -e ""` passes'}]);
+    const {out} = runOne(repo, {quickLimit: 0.1, quickSpawn: () => ({status: null, signal: 'SIGKILL', error: Object.assign(new Error('ETIMEDOUT'), {code: 'ETIMEDOUT'})})});
+    assert.equal(out.state, 'finished');
+    assert.ok(out.lines.some(l => l.includes('quick check stopped at 10 s; the full check runs at delivery')), out.lines.join('\n'));
+  });
+
+  // Command that cannot start -> fails proof.
+  inRepo(repo => {
+    setup(repo, ['no-such-quick-check-bin-xyz'], [{write: ['src/a.mjs'], proof: '`node -e ""` passes'}]);
+    const {loop, out} = runOne(repo);
+    assert.equal(out.state, 'blocked');
+    assert.equal(loop.state.tasks[0].attempts[0].proof.ok, false);
+    assert.match(loop.state.tasks[0].attempts[0].proof.output, /could not start|ENOENT/);
+  });
+
+  // Does not run after a failed proof or for Markdown-only; DOES run for structural tasks touching code.
+  inRepo(repo => {
+    let calls = 0;
+    const quickSpawn = () => { calls += 1; return {status: 0, signal: null}; };
+    setup(repo, ['node', 'ok.mjs'], [{write: ['src/a.mjs'], proof: '`node -e "process.exit(1)"` fails'}]);
+    assert.equal(runOne(repo, {quickSpawn}).out.state, 'blocked');
+    assert.equal(calls, 0, 'quick check must not run after a failed proof');
+  });
+  inRepo(repo => {
+    let calls = 0;
+    const quickSpawn = () => { calls += 1; return {status: 0, signal: null}; };
+    setup(repo, ['node', 'ok.mjs'], [{write: ['docs/note.md'], proof: '`node -e ""` passes'}, {write: ['src/a.mjs'], verify: 'structural', proof: 'none'}]);
+    const {out} = runOne(repo, {quickSpawn});
+    assert.equal(out.state, 'finished');
+    assert.equal(calls, 1, 'quick check skips Markdown-only task and runs for structural code task');
+  });
+});

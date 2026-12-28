@@ -226,3 +226,56 @@ print("OK")
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.stdout.trim(), 'OK');
 });
+
+test('python check.py --quick runs Ruff and structure rules without everyday tests or jscpd; without it both run', () => {
+  const script = `
+import importlib.util, os, sys, tempfile
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("pycheck", sys.argv[1])
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
+
+assert check.parse_args([]) == (None, False)
+assert check.parse_args(["--quick"]) == (None, True)
+assert check.parse_args(["--base", "main", "--quick"]) == ("main", True)
+assert check.parse_args(["--quick", "--base=dev"]) == ("dev", True)
+
+def run_with(argv):
+    calls = []
+    check.resolve_base = lambda ref=None: (calls.append(("base", ref)) or (ref or "main", "deadbeef"))
+    check.extract_archive = lambda commit, dest: None
+    check.ruff_breaks = lambda root, cfg=None: (calls.append(("ruff", Path(root).name)) or ({}, {}))
+    check.build_edges = lambda root, src_dirs: (calls.append(("edges", Path(root).name)) or set())
+    check.captured = lambda *cmd, cwd=None: (calls.append(("pytest", cmd)) or (True, ""))
+    check.changed_py_files = lambda mb: set()
+    check.duplicates = lambda folders, changed: calls.append(("jscpd", folders))
+    check.long_files = lambda changed: None
+    check.main(argv)
+    return [c[0] for c in calls], calls
+
+with tempfile.TemporaryDirectory() as tmp:
+    t = Path(tmp)
+    (t / "tests" / "everyday").mkdir(parents=True)
+    old_cwd = Path.cwd()
+    os.chdir(t)
+    try:
+        names_q, calls_q = run_with(["--base", "main", "--quick"])
+        assert ("base", "main") in calls_q, calls_q
+        assert names_q.count("ruff") == 2 and names_q.count("edges") == 2, names_q
+        assert "pytest" not in names_q, names_q
+        assert "jscpd" not in names_q, names_q
+
+        names_f, calls_f = run_with(["--base", "main"])
+        assert names_f.count("ruff") == 2 and names_f.count("edges") == 2, names_f
+        assert "pytest" in names_f, names_f
+        assert "jscpd" in names_f, names_f
+    finally:
+        os.chdir(old_cwd)
+
+print("OK")
+`;
+  const r = spawnSync('python3', ['-B', '-c', script, join(examples, 'python', 'check.py')], {encoding: 'utf8'});
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(r.stdout.trim(), 'OK');
+});

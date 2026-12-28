@@ -91,7 +91,11 @@ A change builds either in-context inside its worktree (checkpointing green after
 - WHEN the planner continues an unfinished task on the same model and its approach was sound
 - THEN the planner's direction is saved in the repository and sent to the same worker session, whose result passes the same checks as a new worker's; a wrong approach, a changed model or a session that cannot be reopened gets a fresh worker with the earlier result in its packet
 
-(plan `trustworthy-gates-and-placed-prose`)
+#### Scenario: The quick check runs with each task that touches code
+- WHEN a task changes more than documents and the project names a quick check
+- THEN that check has to pass with the task's own proof before the task is done, without the plan naming it, a loop runs it again, and a run that takes more than 10 seconds is stopped and holds nothing up
+
+(plan `caught-in-planning`)
 
 ### Requirement: Acceptance squash-merges cleanly on the owner's yes (R4)
 A change reaches the default branch only on the owner's acceptance, landing as one clean squash commit by default.

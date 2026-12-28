@@ -53,6 +53,7 @@ Effort: <low, middle or high> (optional)
 
 ## Definition of Done
 > Observable outcomes the owner can look at or run.
+> A figure anywhere in the Intent says how it was measured, `(measured: <how>)`, or is marked `(estimate)`.
 - <observable outcome>
 
 ## Not included
@@ -138,6 +139,7 @@ Because <the reason>.
 ## Risks and assumptions
 > When: beyond
 > One bullet per assumption and risk, or "none" with reason.
+> Each `(estimate)` of the Intent gets an `Assumes:` bullet with the measured figure, or why it cannot be measured before the work is built.
 - Assumes: <taken as true> (checked: <how> | not checked)
 - Risk: <what could go wrong> → <what limits damage>
 
@@ -188,7 +190,9 @@ Because <the reason>.
 ### Tests
 > When: beyond
 > "none" with reason, or one bullet per planned behaviour (`govkit standard testing`): an id, a proof kind (`suite` and its set only when the three conditions hold; `one-off`, `inspect` or `owner` otherwise) and the task that proves it.
-- V<n> [<suite everyday | suite feature | suite live | one-off | inspect | owner>] <behaviour> · <risk> · <proof and expected result> · cheaper: <why nothing cheaper catches it> · task <n>
+> A test that guards against a fault names its `smallest fault`; leave that part out for any other test.
+> After a plan review, one line for each case it asked to test: `- <entry>.<n>: V<n>`, or `- <entry>.<n>: none: <why>`.
+- V<n> [<suite everyday | suite feature | suite live | one-off | inspect | owner>] <behaviour> · <risk> · <proof and expected result> · smallest fault: <the smallest form of the fault the test must notice> · cheaper: <why nothing cheaper catches it> · task <n>
 
 ### Documentation
 > When: beyond

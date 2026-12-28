@@ -12,6 +12,8 @@ Anything that depends on how an external tool behaves is proven by a `one-off` l
 
 A bug fix is always shown failing before and passing after. It keeps a test only if the bug could believably return.
 
+**A new test is shown to notice its fault.** When it guards against a fault, the plan names the smallest form of that fault: one file left behind, not two hundred; one lost case, not all of them. Before the task is done, put in exactly that fault, see the test fail, take it out again and record both results.
+
 **A good test** names what it protects, proves one behaviour through the public interface, and fails if that behaviour breaks. Its expected values come from the requirement, never from running the code. It is given its time and data, and cleans up even when it fails. It imports no other test file; shared helpers live in test support. Fake only an outside boundary the project owns (clock, files, network, another service), never the project's own internals. Assert exact text only where a machine reads it.
 
 **Tests are not bent to pass.** Never delete, skip, loosen or special-case a test to get a pass. If a test and the requirement disagree, stop and report both. A test changes only when the approved change calls for it.

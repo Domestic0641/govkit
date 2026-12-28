@@ -1,6 +1,6 @@
 """The project's check (copy to tools/check.py): Ruff, grimp, the everyday tests and jscpd. Standard library only.
 
-Run `uv run --locked python tools/check.py --base main`. Compares the working tree against the merge-base
+Run `uv run --locked python tools/check.py --base main` (or add `--quick` to leave out the everyday tests and the duplicate report). Compares the working tree against the merge-base
 with `--base` (or origin/HEAD, falling back to `main`) and reads `[tool.structure]` from `pyproject.toml`.
 Exact structure rules stop the run; judgements (pure modules, moved breaks, long files, duplicates) print `review:`.
 """
@@ -396,6 +396,7 @@ def long_files(changed):
 
 def parse_args(argv):
     cli_base = None
+    quick = False
     i = 0
     while i < len(argv):
         arg = argv[i]
@@ -405,13 +406,16 @@ def parse_args(argv):
         elif arg.startswith("--base="):
             cli_base = arg.split("=", 1)[1]
             i += 1
+        elif arg == "--quick":
+            quick = True
+            i += 1
         else:
-            sys.exit("usage: check.py [--base <ref>]")
-    return cli_base
+            sys.exit("usage: check.py [--base <ref>] [--quick]")
+    return cli_base, quick
 
 
 def main(argv=None):
-    cli_base = parse_args(sys.argv[1:] if argv is None else argv)
+    cli_base, quick = parse_args(sys.argv[1:] if argv is None else argv)
     _, merge_base = resolve_base(cli_base)
     cwd = Path.cwd()
     pyproject = cwd / "pyproject.toml"
@@ -451,14 +455,15 @@ def main(argv=None):
         imp_msg = "\n".join([*imp_violations, IMPORT_FIX]) if imp_violations else ""
 
     results = [("Ruff", ruff_ok, ruff_msg), ("structure", imp_ok, imp_msg)]
-    if Path(EVERYDAY).is_dir():
+    if not quick and Path(EVERYDAY).is_dir():
         results.append(("everyday tests", *captured(sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", EVERYDAY)))
 
     changed = changed_py_files(merge_base)
-    dup_folders = [d for d in dict.fromkeys([*now_cfg["src_dirs"], "tests"]) if Path(d).is_dir()]
-    if "." in dup_folders:
-        dup_folders = ["."]
-    duplicates(dup_folders, changed)
+    if not quick:
+        dup_folders = [d for d in dict.fromkeys([*now_cfg["src_dirs"], "tests"]) if Path(d).is_dir()]
+        if "." in dup_folders:
+            dup_folders = ["."]
+        duplicates(dup_folders, changed)
     long_files(changed)
 
     for _, _, text in sorted(results, key=lambda r: not r[1]):  # failures last: a delivery report keeps the end

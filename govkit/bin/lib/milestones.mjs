@@ -39,6 +39,7 @@ import {readRun} from './verification-run.mjs';
 import {renameSession, sameFolder} from './launch.mjs';
 import {branchRatchetFloor} from './level.mjs';
 import {trailersOf, verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, deliveryReviewDue, sinceReviewLines, reviewedPlan} from './plan-state.mjs';
+import {testAnswerProblems} from './plan-state-core.mjs';
 import {SLOT, makePlace, checkPlace, checkIntakeCaller} from './place-state.mjs';
 import {resolveProfiles} from './models.mjs';
 import {exceptionContextOf, findingLinesOf, resultProblem} from './hand-core.mjs';
@@ -432,7 +433,7 @@ function advanceRun(ctx, name, opts = {}) {
     f.missingProof = plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [];
   }
   if (step === 'delivery-review') f.ratingProblems = tooLow();
-  if (step === 'plan') { f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); f.newAllowance = isKitSource(repo) && allowanceToApprove(plan.meaning?.['Executive summary'], ledger); }
+  if (step === 'plan') { if (f.bad) f.bad.push(...testAnswerProblems({ledger, testsText: plan.tests?.text})); f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); f.newAllowance = isKitSource(repo) && allowanceToApprove(plan.meaning?.['Executive summary'], ledger); }
   if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
   if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, step === 'plan-review' ? due : ev.deliveryDue, ev.readiness?.dc ?? null);
   if (step === 'execute') {

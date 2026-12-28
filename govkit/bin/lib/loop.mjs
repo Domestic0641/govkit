@@ -9,11 +9,11 @@ import {parsePlan, assignmentOf} from './plan.mjs';
 import {DEFAULT_TASK_WORKER} from './profiles.mjs';
 import {today, sessionOf, shortRef} from './inputs.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
-import {admitTaskExecution} from './hand-core.mjs';
+import {admitTaskExecution, needsQuickCheck} from './hand-core.mjs';
 import {hand, isLoopHand} from './hand.mjs';
 import {handWait, fileLoopEvidence, closeLoopTerminal} from './hand-takein.mjs';
 import {loopLines, loopActive, fileStore, stopLoopHost, loopLogPath, leftOf} from './hand-store.mjs';
-import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, refreshStaleProofs, proveStaleTasks, rewordedTasks, rewordedRefusal} from './deliver.mjs';
+import {worktreeProof, quickCheck, QUICK_CHECK_LIMIT, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, refreshStaleProofs, proveStaleTasks, rewordedTasks, rewordedRefusal} from './deliver.mjs';
 import {workerState, operationsOf, ownSession} from './launch.mjs';
 import {waitWorker, notifySession} from './turns.mjs';
 import {targetOf, stageOf, checkout, autoStart} from './target.mjs';
@@ -79,13 +79,25 @@ function acceptedPaths(repo, name, dirty) {
   return authorizedPaths({dirty, entries: draftEvidence(repo, name), tasks, left, current});
 }
 
-export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, wait = DEFAULT_LIMITS.wait, clock = () => Date.now()} = {}) {
+export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, wait = DEFAULT_LIMITS.wait, clock = () => Date.now(), quickLimit = QUICK_CHECK_LIMIT, quickSpawn = undefined} = {}) {
   const planAtHead = () => resolveArtifactAt((r, p) => readAt(repo, r, p), 'HEAD', name)?.text ?? '';
   const planNow = () => { try { return parsePlan(planAtHead()); } catch { return null; } };
   const kitRoot = ctx?.kitRoot ?? DEFAULT_KIT_ROOT;
   let gatesConfig = null; try { gatesConfig = loadGatesConfig(repo, {kitRoot}).config; } catch { /* non-git */ }
   const taskOf = n => planNow()?.tasks.find(t => t.n === Number(n)) ?? null;
   const l = ctx?.launcher ?? null, me = l ? ownSession(l, ctx?.env ?? process.env)?.id ?? null : null;
+  const ownProof = (task, a, verify) => {
+    const command = String(a.proof.command ?? '').trim();
+    if (verify === 'observation') return {ok: true, verdict: 'observation', boundedOutput: '', command: null};
+    if (verify === 'structural' && (!command || /^none\b/i.test(command))) return {ok: true, verdict: 'structural', boundedOutput: '', command: null};
+    return worktreeProof(repo, {name, proof: task.proof, assignment: a, verify, limit, clock});
+  };
+  const withQuick = (own, write) => {
+    if (!own.ok || !needsQuickCheck(write)) return own;
+    const q = quickCheck(repo, {cwd: repo, limit: quickLimit, clock, ...(quickSpawn ? {spawn: quickSpawn} : {})});
+    if (q?.verdict === 'failed') return {...own, ok: false, verdict: 'failed', boundedOutput: q.output};
+    return q?.verdict === 'stopped' ? {...own, note: q.note} : own;
+  };
   return {
     mode: 'execution', gatesConfig, plannerSession: me, launcher: l,
     closeTerminal: (loop, handId) => closeLoopTerminal(ctx, {id: handId}),
@@ -94,10 +106,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     proof: (loop, rec) => {
       const task = taskOf(rec.n);
       if (!task) return {ok: false, verdict: 'failed', boundedOutput: `the plan no longer holds task ${rec.n}`, command: null};
-      const a = assignmentOf(task, {actions: task.actions}), verify = rec.verify ?? a.verify ?? 'command', command = String(a.proof.command ?? '').trim();
-      if (verify === 'observation') return {ok: true, verdict: 'observation', boundedOutput: '', command: null};
-      if (verify === 'structural' && (!command || /^none\b/i.test(command))) return {ok: true, verdict: 'structural', boundedOutput: '', command: null};
-      return worktreeProof(repo, {name, proof: task.proof, assignment: a, verify, limit, clock});
+      const a = assignmentOf(task, {actions: task.actions}), verify = rec.verify ?? a.verify ?? 'command';
+      return withQuick(ownProof(task, a, verify), a.write);
     },
     refreshCompletedProofs: () => refreshStaleProofs(repo, name, {extra: draftEvidence(repo, name), limit, clock}),
     yield: () => {

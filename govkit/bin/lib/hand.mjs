@@ -67,7 +67,8 @@ const researchInputs = (dir, questions) => researchPacket({dir, text: readText(j
 function taskInputs(repo, t, tasks, kitRoot, directed = null) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   const drafted = [...draftEvidence(repo, t.name), ...(directed ? parseLedger(directed.entry).entries : [])], pending = pendingTaskList(repo, t.name, ledgerText, {extra: drafted, plan: text});
-  return tasksPacket({text, plan, tasks, drafted, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: pending.length, reopenedTasks: (tasks ?? []).filter(n => !pending.some(x => x.n === n)), freshWarmTasks: []});
+  let quickCheck = null; try { quickCheck = readConfig(repo, defaultOrHead(repo)).check?.quick ?? null; } catch { /* none */ }
+  return tasksPacket({text, plan, tasks, drafted, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: pending.length, reopenedTasks: (tasks ?? []).filter(n => !pending.some(x => x.n === n)), freshWarmTasks: [], quickCheck});
 }
 function entryCommit(repo, name, number) {
   const path = planLedger(name);

@@ -2,7 +2,7 @@
 # check.py -> tools/check.py; conftest.py -> tests/everyday/conftest.py; dagster/src and dagster/tests -> src and tests.
 # Dagster example only: `uv add dagster==1.12.15`. A new project's layout is src/app/{core,io,defs} and tests/everyday.
 # Duplicate report: npm install --save-dev --save-exact jscpd@5.4.4, then commit package.json and package-lock.json.
-# govkit.yaml: check.command ["uv", "run", "--locked", "python", "tools/check.py", "--base", "main"], check.timeout 60 (the everyday budget, seconds).
+# govkit.yaml: check.command ["uv", "run", "--locked", "python", "tools/check.py", "--base", "main"], check.quick ["uv", "run", "--locked", "python", "tools/check.py", "--base", "main", "--quick"], check.timeout 60 (the everyday budget, seconds).
 
 [dependency-groups]
 dev = ["ruff==0.17.8", "grimp==3.21", "pytest==9.2.0"]

@@ -123,8 +123,10 @@ const planApproval = entries => entries.findLast(e => hv(e, 'kind') === 'approva
 function proofTerms(plan, task, ledgerText) {
   let entries = []; try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* none */ }
   const ap = (task.actions ?? []).length ? planApproval(entries) : null;
-  const items = plannedProofs(plan.tests?.text).items.filter(x => x.task === task.n && x.kind !== 'owner');
-  return [...(ap ? [`- The owner's yes (ledger entry ${ap.number}): "${hv(ap, 'authority').trim()}"`] : []), ...(items.length ? ['- Planned items to prove, each recorded under ## Proof observed as `- V<n>: <what was run, read or shown> → <observed result>`:', ...items.map(x => `  ${x.text}`)] : [])];
+  const {items: all, answers} = plannedProofs(plan.tests?.text);
+  const items = all.filter(x => x.task === task.n && x.kind !== 'owner'), ids = new Set(items.map(x => x.id));
+  const mine = answers.filter(a => !/^none:/i.test(a.text) && [...a.text.matchAll(/\bV(\d+)\b/g)].some(m => ids.has(Number(m[1])))).map(a => a.line);
+  return [...(ap ? [`- The owner's yes (ledger entry ${ap.number}): "${hv(ap, 'authority').trim()}"`] : []), ...(items.length ? ['- Planned items to prove, each recorded under ## Proof observed as `- V<n>: <what was run, read or shown> → <observed result>`:', ...items.map(x => `  ${x.text}`), ...mine.map(l => `  ${l}`)] : [])];
 }
 
 const TASK_INTRO = 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding. A safe file you must edit outside Write is kept and listed for delivery review (under `## Extra files` as `- <path>: <reason>`); never touch a protected file, `.git` or anything outside the repository.';
@@ -158,7 +160,8 @@ export function directedEntry(raw, direction) {
   const quoted = String(direction).trim().split(/\r?\n/).map(l => (l ? `> ${l}` : '>'));
   return `${raw.replace(/\n## Direction[ \t]*\n[\s\S]*?(?=\n## |$)/g, '').trimEnd()}\n\n## Direction\n${quoted.join('\n')}\n`;
 }
-export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+export const needsQuickCheck = write => Array.isArray(write) && write.some(p => !/\.md$/i.test(String(p).trim()));
+export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks, quickCheck = null}) {
   assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
   const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
   if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
@@ -169,8 +172,9 @@ export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted
   const one = plan.tasks.find(x => x.n === tasks[0]), block = taskBlockOf(text, one.n);
   if (admitTaskExecution(one, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${one.n} names its Where line as here: the planner does it, and a hand cannot take that over; hand only the tasks a worker owns, and do this one yourself.`, NOTHING_WRITTEN);
   if (!block) throw no(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
-  const assignment = {...assignmentOf(one, {actions: one.actions}), commit};
-  const inputs = [{heading: `Task ${one.n}`, body: fence(block.text).join('\n')}, {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...proofTerms(plan, one, ledgerText)].join('\n')}];
+  const assignment = {...assignmentOf(one, {actions: one.actions}), commit}, quickCmd = Array.isArray(quickCheck) ? quickCheck.join(' ') : String(quickCheck ?? '').trim();
+  const quickLine = quickCmd && needsQuickCheck(assignment.write) ? [`- Quick check: \`${quickCmd}\` has to pass as well, after your last edit. Correct what your work caused. If it takes more than 10 seconds, stop it and go on.`] : [];
+  const inputs = [{heading: `Task ${one.n}`, body: fence(block.text).join('\n')}, {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...quickLine, ...proofTerms(plan, one, ledgerText)].join('\n')}];
   const taskLower = `${one.realizes.toLowerCase()}\n${block.text.toLowerCase()}`;
   for (const label of ['What changes where', 'Decisions', 'Documentation']) {
     if ((label === 'Decisions' ? /\bdecisions?\b/ : new RegExp(`\\b${label.toLowerCase().replace(/ /g, '\\s+')}\\b`)).test(taskLower) && plan.meaning[label]) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
@@ -205,12 +209,12 @@ export function loopIdentity(loop) {
 // a protected surface, anything under .git or .govkit, plans/ or items/, or a path outside the repository stops the work.
 const listed = paths => `${paths.slice(0, 6).join(', ')}${paths.length > 6 ? ', …' : ''}`;
 export const changedSince = (was, now) => [...new Set([...changedPaths(was, now, 'index'), ...changedPaths(was, now, 'worktree')])];
-export function outsideWrite({changed = [], write = [], gatesConfig = null, capabilityDeltas = []} = {}) {
+export function outsideWrite({changed = [], write = [], gatesConfig = null} = {}) {
   const outside = [...new Set(changed)].filter(p => !pathIn(p, write));
   if (!outside.length) return {stop: false, extra: []};
   const unsafe = outside.filter(p => !pathIn(p, [p]));
   if (unsafe.length) return {stop: true, kind: 'unsafe-target', paths: unsafe, why: `the return touched protected or unsafe paths outside its Write list: ${listed(unsafe)}`};
-  const prot = gatesConfig ? protectedSurfaceTouched(outside, capabilityDeltas, gatesConfig) : null;
+  const prot = gatesConfig ? protectedSurfaceTouched(outside, [], gatesConfig) : null;
   if (prot?.protected) return {stop: true, kind: 'protected-surface', paths: prot.matchedPaths.length ? prot.matchedPaths : outside, why: `protected surface touched: ${prot.reasons.join('; ')}`};
   return {stop: false, extra: outside};
 }

@@ -1,5 +1,5 @@
 // This repository's check, named in govkit.yaml: ESLint on the touched files compared with main, the everyday tests, and
-// `review: ` lines from Knip, jscpd and the long-test scan. Takes no arguments, installs nothing and writes nothing in the project.
+// `review: ` lines from Knip, jscpd and the long-test scan. With `--quick`, runs ESLint and the everyday tests only. Installs nothing and writes nothing in the project.
 import {spawnSync} from 'node:child_process';
 import {existsSync, mkdtempSync, readdirSync, readFileSync, rmSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -142,15 +142,21 @@ function touchedTests(touched) {
   return touched.filter(file => isModuleIn(file, ['tests'])).map(file => ({file, text: textNow(file)})).filter(({text}) => text !== null);
 }
 
+function parseArgs(argv) {
+  if (!argv.length) return {quick: false};
+  if (argv.length === 1 && argv[0] === '--quick') return {quick: true};
+  throw new Error('usage: node tools/check.mjs [--quick]');
+}
+
 async function main() {
-  if (process.argv.length > 2) throw new Error('usage: node tools/check.mjs (it takes no arguments)');
+  const {quick} = parseArgs(process.argv.slice(2));
   const base = comparisonPoint(), touched = touchedFiles(base), nodeModules = findNodeModules();
   // eslint.config.mjs reads this to find its own packages, in this process and in the ones started here.
   if (nodeModules) process.env.GOVKIT_NODE_MODULES = nodeModules;
 
   const eslint = await checkEslint(base, touched, nodeModules);
   const results = [eslint, runEverydayTests()];
-  const review = reviewLines([
+  const review = quick ? [] : reviewLines([
     movedFindings(eslint.moved),
     unusedFindings(runKnip(nodeModules)),
     duplicateFindings(runJscpd(nodeModules)),
@@ -158,7 +164,7 @@ async function main() {
   ], touched);
 
   console.log(`Compared with main at ${base.slice(0, 9)}: ${touched.length} touched files.`);
-  console.log(`review: pure modules (tools/pure-modules.mjs): ${pureModulePaths(CWD).join(', ')}`);
+  if (!quick) console.log(`review: pure modules (tools/pure-modules.mjs): ${pureModulePaths(CWD).join(', ')}`);
   for (const line of review) console.log(line);
   // Failures last: a delivery report keeps the end.
   for (const {text} of results.toSorted((a, b) => Number(b.ok) - Number(a.ok))) if (text) console.log(text);

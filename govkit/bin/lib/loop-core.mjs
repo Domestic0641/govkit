@@ -291,7 +291,7 @@ export function runLoop(loop, {log = null, maxSteps = 10000} = {}) {
     const r = progress(loop);
     if (r.action === 'waiting') { if (r.pauseChanged) say(r.pause ? `task ${r.task}: paused: ${r.pause.why}` : `task ${r.task}: resumed waiting`); loop.host?.sleep?.(1000); continue; }
     if (r.action === 'dispatched') say(`task ${r.task}: attempt ${r.attempt} started on the ${r.profile} profile`);
-    else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed`);
+    else if (r.action === 'accepted') say(`task ${r.task}: passed on attempt ${r.attempt}, evidence filed${r.proof?.note ? ` (${r.proof.note})` : ''}`);
     else if (r.action === 'launch-failed') say(`task ${r.task}: attempt ${r.attempt} did not start on ${r.profile}`);
     else if (r.action === 'finished') { say(`finished: ${loop.state.tasks.length} of ${loop.state.tasks.length} tasks passed`); return {state: 'finished', lines}; }
     else if (r.action === 'blocked' || r.action === 'unknown') { say(`${r.action}: ${r.blocker?.why ?? 'stopped'}`); return {state: r.action, blocker: r.blocker, lines}; }

@@ -3,6 +3,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {standardsFor} from '../../govkit/bin/lib/inputs.mjs';
+import {parseConfig} from '../../govkit/bin/lib/config.mjs';
+import {tasksPacket} from '../../govkit/bin/lib/hand-core.mjs';
+import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 
 const doc = '- none: no documentation changes';
 const noTests = '- none: no tests';
@@ -136,5 +140,37 @@ test('V11: refactoring is named for a cleanup or an agreed shape, for the whole 
   for (const sections of ['## Strategy check\nKind: fix', '## Target shape\n- none: nothing moves']) {
     for (const opts of [undefined, {tasks: [1]}]) assert.ok(!standardsFor(withIntent(sections), opts).includes('refactoring'), sections);
   }
+});
+
+test('V4: check.quick is validated and packets attach the quick check only when a task writes beyond Markdown', () => {
+  const ok = parseConfig('check:\n  command:\n    - node\n    - full.mjs\n  quick:\n    - node\n    - quick.mjs\n');
+  assert.deepEqual(ok.check.quick, ['node', 'quick.mjs']);
+  assert.throws(() => parseConfig('check:\n  command:\n    - node\n  quick: []\n'), /check\.quick/);
+  assert.throws(() => parseConfig('check:\n  command:\n    - node\n  quick: node quick.mjs\n'), /check\.quick/);
+  assert.throws(() => parseConfig('check:\n  none: no check\n  quick:\n    - node\n'), /check\.quick.*check\.command|check\.none/);
+
+  const gatesConfig = parseGatesConfig({
+    version: 2,
+    protected_surfaces: {prefixes: ['AGENTS.md', 'capabilities/'], capability_deltas_always_protected: true},
+    thresholds: {
+      research: {inline_read_budget: {max_lines: 100, tools: ['read']}, inline_max_min_risk_openness: 'low'},
+      execution: {worker_max_tasks: 1, loop_min_tasks: 4, in_context_verify: 'command', in_context_require_unprotected: true},
+      diff_isolation: {in_context_max_lines: 50, in_context_max_files: 3, in_context_max_hunks: 3, worker_max_lines: 200, worker_max_files: 10, worker_max_hunks: 10},
+      auto_merge: {max_risk: 'low', max_reach: 'low'},
+    },
+    ratchet: {monotonic: true, tier_order: ['low', 'middle', 'high'], escalation_order: ['low', 'middle', 'high']},
+  });
+  const quickLine = '- Quick check: `node quick.mjs` has to pass as well, after your last edit. Correct what your work caused. If it takes more than 10 seconds, stop it and go on.';
+  const packetFor = (write, quickCheck = ['node', 'quick.mjs']) => {
+    const text = plan({tasks: `### 1. Work\nWrite: ${write}\nRead: none\nVerify: command\nActions: none\n- 1.1 step\nProof: \`true\` passes\nWhere: a worker\n`});
+    return tasksPacket({text, plan: parsePlan(text), tasks: [1], commit: 'c1', gatesConfig, pendingCount: 1, reopenedTasks: [], freshWarmTasks: [], quickCheck}).inputs[1].body;
+  };
+  for (const w of ['`src/a.mjs`', '`docs/a.md`, `src/a.mjs`', '`docs/`', '`govkit.yaml`']) {
+    assert.ok(packetFor(w).includes(quickLine), `expected quick check for ${w}`);
+  }
+  for (const w of ['`docs/a.md`', '`docs/a.md`, `README.MD`', 'none']) {
+    assert.ok(!packetFor(w).includes('Quick check:'), `unexpected quick check for ${w}`);
+  }
+  assert.ok(!packetFor('`src/a.mjs`', null).includes('Quick check:'), 'no quick check when project names none');
 });
 

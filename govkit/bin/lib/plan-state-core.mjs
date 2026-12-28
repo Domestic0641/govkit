@@ -4,7 +4,7 @@ import {parsePlan, follows} from './plan.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
 import {refuse} from './refusal.mjs';
 import {hashSections} from './section-hash.mjs';
-import {isChangeFormat} from './change-artifact.mjs';
+import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {parseLedger, serializeLedger} from './records-core.mjs';
 import {findingsOf, roundsSince, allAcceptedInBody} from './finding-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
@@ -81,19 +81,43 @@ function sectionMap(text) {
   }
   flush(); return out;
 }
-// The "Since the plan review" lines for the Plan ask, from the ledger, the plan at the last full review, and the plan now.
-export function sincePlanReview({ledger = [], reviewedText = null, text = ''} = {}) {
+const findingsAfterPlanApproval = ledger => {
   const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
   const prs = es.slice(es.findLastIndex(e => hv(e, 'kind') === 'approval' && !isIntentYes(e)) + 1).filter(e => hv(e, 'kind') === 'plan-review');
-  const found = prs.length ? findingsOf(parseLedger, serializeLedger({title: '', entries: prs})) : [];
-  const settled = found.filter(f => f.status === 'accepted' || f.status === 'dropped'), tests = found.filter(f => f.status === 'note' && /^test:\s*/i.test(f.text)), notes = found.filter(f => f.status === 'note' && !/^test:\s*/i.test(f.text));
+  return prs.length ? findingsOf(parseLedger, serializeLedger({title: '', entries: prs})) : [];
+};
+const testCasesAsked = ledger => findingsAfterPlanApproval(ledger).filter(f => f.status === 'note' && /^test:\s*/i.test(f.text));
+function oneAnswerProblem(f, answers, have) {
+  const id = `${f.entry}.${f.n}`, forms = `answer in ### Tests with \`- ${id}: V<n>\` or \`- ${id}: none: <why>\``;
+  const hit = answers.filter(a => a.id === id);
+  if (!hit.length) return `Tests: case ${id} (${f.text}) has no answer; ${forms}`;
+  if (hit.length > 1) return `Tests: case ${id} (${f.text}) has ${hit.length} answers; keep one, ${forms}`;
+  const a = hit[0].text, none = /^none:(.*)$/i.exec(a);
+  if (none) return none[1].trim() ? null : `Tests: case ${id} (${f.text}) says \`none:\` with no reason; ${forms}`;
+  const ids = [...new Set([...a.matchAll(/\bV(\d+)\b/g)].map(m => Number(m[1])))], miss = ids.filter(n => !have.has(n));
+  if (!ids.length) return `Tests: case ${id} (${f.text}) names no planned test ("${a}"); ${forms}`;
+  return miss.length ? `Tests: case ${id} (${f.text}) names ${miss.map(n => `V${n}`).join(', ')}, which the plan does not have; ${forms}` : null;
+}
+// What is wrong with the answers in ### Tests for the cases plan reviews asked after the last Plan approval.
+export function testAnswerProblems({ledger = [], testsText = ''} = {}) {
+  const cases = testCasesAsked(ledger);
+  if (!cases.length) return [];
+  const {items, answers} = plannedProofs(testsText), have = new Set(items.map(x => x.id));
+  return cases.map(f => oneAnswerProblem(f, answers, have)).filter(Boolean);
+}
+// The "Since the plan review" lines for the Plan ask, from the ledger, the plan at the last full review, and the plan now.
+export function sincePlanReview({ledger = [], reviewedText = null, text = ''} = {}) {
+  const found = findingsAfterPlanApproval(ledger);
+  const settled = found.filter(f => f.status === 'accepted' || f.status === 'dropped'), tests = testCasesAsked(ledger), notes = found.filter(f => f.status === 'note' && !/^test:\s*/i.test(f.text));
+  const {answers} = plannedProofs(parsePlan(text).tests?.text);
+  const answerFor = f => { const hit = answers.filter(a => a.id === `${f.entry}.${f.n}`); return hit.length === 1 ? ` — ${hit[0].text}` : ''; };
   const a = reviewedText && text ? sectionMap(reviewedText) : null, b = a ? sectionMap(text) : null;
   const keys = a ? [...new Set([...a.keys(), ...b.keys()])] : [], nameOf = k => k.split('\n')[1];
   const changed = keys.filter(k => (a.get(k) ?? '') !== (b.get(k) ?? '')).map(k => keys.some(o => o !== k && nameOf(o) === nameOf(k)) ? `${nameOf(k)} (${k.split('\n')[0]})` : nameOf(k));
   if (!settled.length && !tests.length && !notes.length && !changed.length) return [];
   return ['### Since the plan review',
     ...(settled.length ? ['Blocking findings made smaller or turned down:', ...settled.map(f => `- ${f.entry}.${f.n} [${f.status}] ${f.text}`)] : []),
-    ...(tests.length ? ['Cases the reviewer asked to test:', ...tests.map(f => `- ${f.entry}.${f.n} ${f.text}`), 'Tell the owner which planned test covers it, or why none does.'] : []),
+    ...(tests.length ? ['Cases the reviewer asked to test:', ...tests.map(f => `- ${f.entry}.${f.n} ${f.text}${answerFor(f)}`)] : []),
     ...(notes.length ? ['Remarks of the plan review, which stop nothing:', ...notes.map(f => `- ${f.entry}.${f.n} ${f.text}`)] : []),
     ...(changed.length ? [`Changed since the last full review: ${changed.join(', ')}`] : [])];
 }

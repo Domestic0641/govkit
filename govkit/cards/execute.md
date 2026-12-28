@@ -3,7 +3,7 @@
 **Goal:** Deliver the plan's slices, pass fast tests and structural checks after each slice, and hand off a clean diff to delivery review.
 
 **Which path to use:**
-- **In-context (work directly here):** 1–3 cohesive slices or `complex` work where warm context avoids hand-off loss. Verify fast tests and structural checks and commit a green checkpoint after each slice.
+- **In-context (work directly here):** 1–3 cohesive slices or `complex` work where warm context avoids hand-off loss. After each slice run its fast tests and, where the project names one, its quick check (`check.quick`), and commit a green checkpoint.
 - **Delegated:** `govkit advance <name>` hands over the one worker task left, or starts the loop by itself when two or more are left.
 - You may switch remaining slices from in-context to delegation at or below `strong-executor` without asking, as long as approved meaning is unchanged.
 

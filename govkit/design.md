@@ -106,7 +106,9 @@ Every governed change progresses through four milestones via `govkit advance <na
 3. **Delivered (`execute.md`, `worker.md`, `delivery-review.md`):** Build
    cohesive slices in-context in the change worktree (green checkpoint
    per slice) or delegate `standard`/`mechanical` slices via `govkit` /
-   Paseo. Safe adjacent edits auto-continue and every change is verified
+   Paseo. Safe adjacent edits auto-continue. A task that changes more
+   than Markdown files also has to pass the project's quick check
+   (`check.quick`), which is stopped at 10 seconds. Every change is verified
    by a fresh independent (ideally cross-provider) delivery reviewer
    inspecting the real `git diff`, test output, and engineering
    standards (`govkit standard code-design`, `testing`). An unfinished

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {planReviewDue, deliveryReviewDue, sincePlanReview, approvalStands} from '../../govkit/bin/lib/plan-state-core.mjs';
+import {planReviewDue, deliveryReviewDue, sincePlanReview, approvalStands, testAnswerProblems} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {findingsOf, blockersOf, joinFindings, blockingProblem, reviewFindingProblems, ownerWordsOf, ownerAccepted, withLine, roundsSince, fixesToProve, parseFixProofs} from '../../govkit/bin/lib/finding-core.mjs';
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
@@ -13,6 +13,7 @@ import {readFileSync} from 'node:fs';
 import {decideOpen} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
+import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {PLAN} from './fixtures.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -319,4 +320,92 @@ test('V9: govkit/rules/findings.md holds a filled ## What blocks section', () =>
   const rules = readFileSync(join(kit, 'rules', 'findings.md'), 'utf8');
   const section = rules.split(/^## What blocks\s*$/m)[1]?.split(/^## /m)[0]?.trim() ?? '';
   assert.ok(section.length > 0, '## What blocks section is present and filled');
+});
+
+test('V1: plan-review test cases require one valid answer in ### Tests, and tasksPacket attaches matching answers', () => {
+  const twoTaskPlan = testsBody => PLAN()
+    .replace('Where: here', 'Where: a worker')
+    .replace(/### Tests\n[\s\S]*?(?=\n### 1\.)/, `### Tests\n${testsBody}\n`)
+    .replace(/\n+$/, '') + '\n\n### 2. Second task\n\nRealizes: Notes can be searched\nWrite: `new: second.txt`\nRead: `capabilities/notes.md`\nVerify: command\n- 2.1 new: `second.txt`: made\nProof: `test -f second.txt` exists\nWhere: a worker\n';
+  const v1 = '- V1 [suite everyday] first case · harm · `test -f search.txt` passes · task 1';
+  const v2 = '- V2 [suite everyday] second case · harm · `test -f second.txt` passes · task 2';
+  const vOwner = '- V3 [owner] owner check · harm · look · task 1';
+  const fiveCases = ledger(pr(2, 'passed', {body: [
+    '## Findings',
+    '- [note] test: case one at a.mjs:1',
+    '- [note] test: case two at a.mjs:2',
+    '- [note] test: case three at a.mjs:3',
+    '- [note] test: case four at a.mjs:4',
+    '- [note] test: case five at a.mjs:5',
+  ].join('\n')}));
+
+  // No cases asked -> passes even with no answers.
+  assert.deepEqual(testAnswerProblems({ledger: ledger(pr(1, 'passed')), testsText: v1}), []);
+  // Case asked before the last Plan approval -> passes.
+  const basePlan = twoTaskPlan(v1);
+  assert.deepEqual(testAnswerProblems({ledger: [...fiveCases, ...ledger(ap(3, basePlan))], testsText: v1}), []);
+
+  // Of five cases, one has no answer -> refused, naming that case and both forms.
+  const fourAnswered = [v1, v2, '- 2.1: V1', '- 2.2: V2', '- 2.3: V1, V2', '- 2.4: none: unreachable here'].join('\n');
+  const oneMissing = testAnswerProblems({ledger: fiveCases, testsText: fourAnswered});
+  assert.equal(oneMissing.length, 1);
+  assert.match(oneMissing[0], /2\.5.*case five at a\.mjs:5.*- 2\.5: V<n>.*- 2\.5: none: <why>/);
+
+  // Two answers -> refused.
+  const dup = testAnswerProblems({ledger: fiveCases, testsText: [fourAnswered, '- 2.5: V1', '- 2.5: V2'].join('\n')});
+  assert.equal(dup.length, 1);
+  assert.match(dup[0], /2\.5.*2 answers.*- 2\.5: V<n>.*- 2\.5: none: <why>/);
+
+  // Missing test -> refused.
+  const missingTest = testAnswerProblems({ledger: fiveCases, testsText: [fourAnswered, '- 2.5: V99'].join('\n')});
+  assert.equal(missingTest.length, 1);
+  assert.match(missingTest[0], /2\.5.*V99.*- 2\.5: V<n>.*- 2\.5: none: <why>/);
+
+  // Good and missing test -> refused.
+  const mixed = testAnswerProblems({ledger: fiveCases, testsText: [fourAnswered, '- 2.5: V1, V99'].join('\n')});
+  assert.equal(mixed.length, 1);
+  assert.match(mixed[0], /2\.5.*V99/);
+
+  // Only words -> refused.
+  const words = testAnswerProblems({ledger: fiveCases, testsText: [fourAnswered, '- 2.5: covered by task 1'].join('\n')});
+  assert.equal(words.length, 1);
+  assert.match(words[0], /2\.5.*no planned test/);
+
+  // none: with no reason -> refused.
+  const emptyNone = testAnswerProblems({ledger: fiveCases, testsText: [fourAnswered, '- 2.5: none:   '].join('\n')});
+  assert.equal(emptyNone.length, 1);
+  assert.match(emptyNone[0], /2\.5.*no reason/);
+
+  // All five answered well -> passes, and plannedProofs treats answers as well-formed (not bad).
+  const allGood = [fourAnswered, '- 2.5: V1'].join('\n');
+  assert.deepEqual(testAnswerProblems({ledger: fiveCases, testsText: allGood}), []);
+  assert.deepEqual(plannedProofs(allGood).bad, []);
+  assert.equal(plannedProofs(allGood).answers.length, 5);
+
+  // `- none: <why>` for Tests itself stands beside `- <entry>.<n>: none: <why>` without harm.
+  const noneTests = '- none: pure wording change\n- 2.1: none: no tests in plan';
+  const oneCase = ledger(pr(2, 'passed', {body: '## Findings\n- [note] test: single case\n'}));
+  assert.deepEqual(testAnswerProblems({ledger: oneCase, testsText: noneTests}), []);
+
+  // sincePlanReview shows the answer beside its case.
+  const sr = sincePlanReview({ledger: oneCase, reviewedText: twoTaskPlan(v1), text: twoTaskPlan(`${v1}\n- 2.1: V1`)}).join('\n');
+  assert.match(sr, /- 2\.1 test: single case — V1/);
+  assert.doesNotMatch(sr, /Tell the owner which planned test covers it/);
+
+  // tasksPacket attaches only answers matching that task's non-owner planned tests; multi-test answer reaches both tasks; none: omitted.
+  const gatesConfig = readGatesConfigFromText(readFileSync(join(kit, 'config', 'gates.yaml'), 'utf8'), 'gates.yaml').config;
+  const pktText = twoTaskPlan([v1, v2, vOwner, '- 2.1: V1', '- 2.2: V2', '- 2.3: V1, V2', '- 2.4: none: unreachable', '- 2.5: V3'].join('\n'));
+  const pktPlan = parsePlan(pktText);
+  const terms = n => tasksPacket({text: pktText, plan: pktPlan, tasks: [n], commit: 'abc', gatesConfig, pendingCount: 2, reopenedTasks: [], freshWarmTasks: []}).inputs.find(i => i.heading === `The terms of task ${n}`).body;
+  const t1 = terms(1), t2 = terms(2);
+  assert.match(t1, /- 2\.1: V1/);
+  assert.doesNotMatch(t1, /- 2\.2: V2/);
+  assert.match(t1, /- 2\.3: V1, V2/);
+  assert.doesNotMatch(t1, /- 2\.4: none:/);
+  assert.doesNotMatch(t1, /- 2\.5: V3/);
+  assert.doesNotMatch(t2, /- 2\.1: V1/);
+  assert.match(t2, /- 2\.2: V2/);
+  assert.match(t2, /- 2\.3: V1, V2/);
+  assert.doesNotMatch(t2, /- 2\.4: none:/);
+  assert.doesNotMatch(t2, /- 2\.5: V3/);
 });
