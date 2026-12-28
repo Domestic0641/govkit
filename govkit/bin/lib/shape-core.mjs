@@ -296,7 +296,8 @@ function stateOf(a, shape, left) {
 }
 // How the pairs of one answer stand: said once when it is the same for all, else each state with the pairs it covers.
 function statesText(pairs, shape, left) {
-  const by = Map.groupBy(pairs, a => stateOf(a, shape, left));
+  const by = new Map();   // Map.groupBy needs Node 21
+  for (const a of pairs) { const state = stateOf(a, shape, left); by.set(state, [...(by.get(state) ?? []), a]); }
   return by.size === 1 ? [...by.keys()][0] : [...by].map(([state, as]) => `${state} (${as.map(a => `\`${a.path}\` ${a.rule}`).join(', ')})`).join('; ');
 }
 // What the owner is shown of the last delivery review's answers, or '' when no shape was agreed. No line starts as a finding does.
