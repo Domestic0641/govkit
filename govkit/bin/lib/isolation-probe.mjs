@@ -21,9 +21,8 @@ import {
   unreadablePaseo,
 } from './isolation-targets-core.mjs';
 import {verdictsOf} from './isolation-core.mjs';
-import {probeRemote, readRemoteNames, runCommand} from './isolation-remotes.mjs';
+import {DEFAULT_TIMEOUT_MS, probeRemote, readRemoteNames, runCommand} from './isolation-remotes.mjs';
 
-const DEFAULT_TIMEOUT_MS = 8000;
 const OUTSIDE_TIMEOUT_MS = 2000;
 const NS_NAMES = ['mnt', 'pid', 'net'];
 

@@ -239,11 +239,6 @@ function problemRoutes(verdicts) {
     });
 }
 
-// Single-line warning printed at hand-over when contained_place is warn (or absent).
-export function placeWarningLine(verdicts) {
-  return `isolation warning: ${problemRoutes(verdicts).join('; ')}. Run govkit isolation for details.`;
-}
-
 // Refusal reason when contained_place is required and at least one route is not closed.
 export function placeRefusalText(verdicts, file) {
   return `this host requires a contained place (contained_place: required in ${file || 'the host file'}): ${problemRoutes(verdicts).join('; ')}. Run govkit isolation for details.`;

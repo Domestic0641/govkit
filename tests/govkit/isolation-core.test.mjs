@@ -17,7 +17,6 @@ import {
   effectiveSshCommand,
   hasAskpass,
   placeRefusalText,
-  placeWarningLine,
   reportText,
   stripPushOffConfig,
   verdictsOf,
@@ -79,7 +78,6 @@ test('V11: unproved platforms (win32, darwin, missing) give no closed route, kee
       assert.equal(r.status, 'could not test', `${label} ${r.route}`);
       assert.ok(r.untested.some(u => u.includes(label) && /not proved/.test(u)), `${label} ${r.route}`);
     }
-    assert.match(placeWarningLine(v), new RegExp(`${label}.*not proved`));
     assert.match(placeRefusalText(v, '/host/model-roles.yaml'), new RegExp(`${label}.*not proved`));
 
     const withOpen = {
@@ -369,9 +367,8 @@ test('mixed publishing and outside routes: only outside sessions append skipped 
     notTried: ['outside addresses (stopped after local route was not closed)', 'remote push test (stopped after local route was not closed)'],
   };
   const v = verdictsOf(raw);
-  for (const text of [placeWarningLine(v), placeRefusalText(v, 'host.yaml')]) {
-    assert.ok(text.includes('Publishing credentials: could not test (GH_TOKEN)'), text);
-    assert.ok(!text.includes('not tried: remote push test'), text);
-    assert.ok(text.includes('Outside sessions: open (127.0.0.1:6767, not tried: host.docker.internal:6767)'), text);
-  }
+  const text = placeRefusalText(v, 'host.yaml');
+  assert.ok(text.includes('Publishing credentials: could not test (GH_TOKEN)'), text);
+  assert.ok(!text.includes('not tried: remote push test'), text);
+  assert.ok(text.includes('Outside sessions: open (127.0.0.1:6767, not tried: host.docker.internal:6767)'), text);
 });

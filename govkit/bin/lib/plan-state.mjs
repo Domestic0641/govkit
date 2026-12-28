@@ -1,5 +1,5 @@
 // Read-only plan state, approval, and review helpers.
-import {commitOf, git, readAt, planAt, changeAt} from './git-store.mjs';
+import {commitOf, git, readAt, planAt, changeAt, localDefaultName} from './git-store.mjs';
 import {defaultOrHead, defaultDiverged, planText, holdsFor, completionOfTip} from './inputs.mjs';
 import {NAME, CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
 import {parseLedger} from './records-core.mjs';
@@ -13,9 +13,8 @@ import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, deliveryReviewD
 import {standingReviews} from './deliver-core.mjs';
 export {verifyApprovalHashes, followsOf, samePlanSections, sincePlanReview} from './plan-state-core.mjs';
 
-export {planAt as planAtRef};
 export const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
-const ledgerAt = (repo, t, ref = 'HEAD') => { try { return parseLedger(readAt(repo, ref, planLedger(t.name)) ?? '').entries; } catch { return []; } };
+export const ledgerAt = (repo, t, ref = 'HEAD') => { try { return parseLedger(readAt(repo, ref, planLedger(typeof t === 'string' ? t : t.name)) ?? '').entries; } catch { return []; } };
 
 // When a plan review is due for `t`: 'first' | 'intent' | 'check' | 'owner' | null.
 export function planReviewDue(repo, t, {ledger, text} = {}) {
@@ -98,12 +97,7 @@ export function nextOf(ctx, doc, t) {
   return nextDecision({doc, t, stage, last, reviewed, unapproved});
 }
 
-export function defaultName(repo) {
-  let name = defaultOrHead(repo).replace(/^refs\/heads\//, '');
-  for (const r of (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean))
-    if (name.startsWith(`${r}/`) && commitOf(repo, `refs/heads/${name.slice(r.length + 1)}`)) name = name.slice(r.length + 1);
-  return name;
-}
+export const defaultName = repo => localDefaultName(repo, defaultOrHead(repo));
 
 export function acceptedCompletionOf(repo, nameOrTarget, ref = null, {byTip = false} = {}) {
   const name = typeof nameOrTarget === 'string' ? nameOrTarget : nameOrTarget?.name;

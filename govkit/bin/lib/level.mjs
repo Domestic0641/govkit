@@ -7,7 +7,7 @@ import {parseLedger, newEntry, appendEntry, validateEntry, withoutInstructions} 
 import {planLedger} from './paths.mjs';
 import {resolveArtifactAt} from './change-artifact.mjs';
 import {hashSections} from './section-hash.mjs';
-import {git, readAt} from './git-store.mjs';
+import {git, asCommand, readAt} from './git-store.mjs';
 import {standingText, standing} from './models.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
@@ -138,7 +138,8 @@ function setPhaseOneRatings(ctx, t, stage, {words, owner, why}) {
   return {output: [phaseOneRatingsLine(look), ...(complete ? [researchLine(look), stage === 'intent' ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)] : [])].join('\n') + '\n'};
 }
 
-export function level(ctx, {name, level: want, words, owner, why}) {
+const levelInCommand = asCommand(level); export {levelInCommand as level};
+function level(ctx, {name, level: want, words, owner, why}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   if (stage !== 'open') {

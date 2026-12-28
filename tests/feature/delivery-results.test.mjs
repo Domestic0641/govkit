@@ -7,7 +7,8 @@ import {writeFileSync, mkdirSync, statSync, readFileSync, rmSync, existsSync, mk
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent} from '../../govkit/bin/lib/deliver.mjs';
-import {recordedLines, recordedCheck} from '../../govkit/bin/lib/deliver-core.mjs';
+import {recordedLines, recordedCheck, fillDeliveryDraft} from '../../govkit/bin/lib/deliver-core.mjs';
+import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -365,9 +366,10 @@ test('the check reports the change from its own diff and its size over budget, a
   }
   {
     mkdirSync(join(wt, 'govkit/bin'), {recursive: true});
+    writeFileSync(join(wt, 'govkit/install-manifest.txt'), 'govkit/bin/big.mjs\n');
     writeFileSync(join(wt, 'govkit/bin/big.mjs'), '//\n'.repeat(10000));
     commit(wt, 'kit code over its budget');
-    assert.match(check(wt, {tasks: []}).mech, /^- Code size: govkit\/bin\/ has \d+ lines, \d+ over its budget of \d+; this change's own growth \+\d+ /m);
+    assert.match(check(wt, {tasks: []}).mech, /^- Code size: govkit\/bin\/ has \d+ lines; growth \+\d+, allowance /m);
   }
 }));
 
@@ -482,4 +484,33 @@ test('acceptance after a correction: a task the last review did not re-check cou
   assert.notEqual(proofs()[1], 'passed', 'a full check of older code does not count');
   initiateCheck(wt, T);
   assert.equal(proofs()[1], 'failed');
+}));
+
+test('V11: a session delivery-review draft gets the ready check; one that holds a check or is a taken-in reviewer draft stays as written', () => inRepo(repo => {
+  const wt = delivered(repo), ledgerPath = join(wt, 'plans/p1/ledger.md');
+  declareOutput(wt, '', {exit: 0});
+  const checked = initiateCheck(wt, T, {stored: true});
+  assert.equal(checked.state, 'passed');
+  const draftDirPath = join(wt, '.govkit', 'drafts', 'plan-p1'), draftPath = join(draftDirPath, 'plan-ledger.delivery-review.md');
+  const c = {repo: wt, cwd: wt, env: {...process.env, GOVKIT_SESSION: 's1'}, kitRoot: join(import.meta.dirname, '..', '..', 'govkit')};
+
+  // 1) Taken-in independent reviewer draft lacking check sections is never filled or changed.
+  const revDraft = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: passed\ndate: 2026-12-28\nsession: s1\nreviewer: independent · test-model\nbase: ${checked.dc.head}\nsummary: reviewed independently\n\n## Proofs run\nreviewer kept this\n\n## Mechanical check\nreviewer kept this too\n\n## Findings\nnone\n`;
+  assert.equal(fillDeliveryDraft(revDraft, checked.dc, {inDrafts: true}), revDraft);
+  assert.equal(fillDeliveryDraft(revDraft, checked.dc, {inDrafts: false}), revDraft);
+
+  // 2) Session-written draft that already holds a recorded check is left as written.
+  const already = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: passed\ndate: 2026-12-28\nsession: s1\nbase: ${checked.dc.head}\nsummary: already filled\n\n## Proofs run\ncustom proofs\n\n## Mechanical check\n- Checked on: code ${checked.dc.code} · default branch ${checked.dc.onto} · project check passed\n\n## Findings\nnone\n`;
+  assert.equal(fillDeliveryDraft(already, checked.dc, {inDrafts: true}), already);
+
+  // 3) Session-written draft lacking a recorded check is filled with the ready check when filed by advance.
+  start(c, {action: 'delivery-review', name: 'p1'});
+  const sessionDraft = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: passed\ndate: 2026-12-28\nsession: s1\nauthority: test\nreviewer: planner · test\nbase: ${checked.dc.head}\nsummary: session review\n\n## Proofs run\nnot yet filled\n\n## Mechanical check\nnot yet filled\n\n## Checked\nchecked\n\n## Judgment\npassed\n\n## Findings\nnone\n`;
+  writeFileSync(draftPath, sessionDraft);
+  assert.match(advance(c, 'p1').output, /Recorded delivery-review \(passed\)/);
+  const filed = parseLedger(readFileSync(ledgerPath, 'utf8')).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'delivery-review'));
+  const rec = recordedCheck(filed);
+  assert.ok(rec, 'filed session delivery review should hold the recorded check');
+  assert.equal(rec.code, checked.dc.code);
+  assert.match(rec.proofs, /task 1/);
 }));

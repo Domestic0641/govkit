@@ -1,6 +1,6 @@
 // Shared by the feature tests of the action commands: scratch repositories, refusals, and drafts filled as an agent would fill them.
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync, lstatSync, cpSync} from 'node:fs';
+import {appendFileSync, mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync, lstatSync, cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -9,7 +9,7 @@ import {targetOf, stageOf, draftDir, readStart, hasBranch, changeFolder} from '.
 import {makePlace} from '../../govkit/bin/lib/place-state.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {planAtRef} from '../../govkit/bin/lib/plan-state.mjs';
+import {planAt} from '../../govkit/bin/lib/git-store.mjs';
 import {confirmRows} from '../../govkit/bin/lib/complete-core.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {newEntry, validateDraft, appendEntry, withoutInstructions} from '../../govkit/bin/lib/records.mjs';
@@ -33,10 +33,14 @@ export * from '../govkit/fixtures.mjs';
 export const KIT = join(kitRoot, 'bin', 'govkit.mjs');
 export const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 
+// An empty repository on branch main with a test identity and no background upkeep, written to its config without a `git config` for each.
+export const newRepo = repo => {
+  git(repo, 'init', '-q', '-b', 'main');
+  appendFileSync(join(repo, '.git', 'config'), '[user]\n\tname = Test\n\temail = test@example.com\n[maintenance]\n\tauto = false\n[gc]\n\tauto = 0\n');
+};
 // A scratch repository on branch main with one commit.
 const initRepo = repo => {
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
+  newRepo(repo);
   writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
 };
 // One pristine one-commit main repository per test process, built lazily and removed when the process ends.
@@ -154,7 +158,6 @@ export function submitDraft(file) {
   return r;
 }
 export const route = (c, o) => advance(c, o.name, {check: o.check, owner: o.owner, stop: o.stop, disposition: o.disposition, unchanged: o.unchanged});
-export const edit = (file, from, to) => { writeFileSync(file, read(file).replace(from, to)); submitDraft(file); };
 
 
 // Fills a ledger draft so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
@@ -172,7 +175,7 @@ export function fill(file, {extra = {}, open = false} = {}) {
   let text = out.join('\n').replace(/\n*$/, '\n');
   const m = /^(.*)\/\.govkit\/drafts\/plan-([^/]+)\/plan-ledger\.completion\.md$/.exec(file);
   if (m) {   // a completion entry holds a line for each scenario of the plan, as the owner's rows read
-    const plan = parsePlan(planAtRef(m[1], 'HEAD', m[2]) ?? '');
+    const plan = parsePlan(planAt(m[1], 'HEAD', m[2]) ?? '');
     const rows = confirmRows(plan, m[2]).map(r => `- ${r.key}: ${r.by === 'owner' ? 'observed: the owner looked at it and it works' : 'accepted on the proof: the test'}`);
     text = text.replace('## Scenarios\nFilled in.', `## Scenarios\n${rows.join('\n') || 'none'}`);
   }

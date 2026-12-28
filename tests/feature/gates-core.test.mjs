@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const VALID_YAML = readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8');
 
@@ -15,9 +16,7 @@ function git(repo, args) {
 test('loadGatesConfig reads trusted default revision with SHA-256 digest and ignores weaker branch edits', () => {
   const repo = mkdtempSync(join(tmpdir(), 'gates-cfg-'));
   try {
-    git(repo, ['init', '-b', 'main']);
-    git(repo, ['config', 'user.email', 'test@example.com']);
-    git(repo, ['config', 'user.name', 'Test']);
+    newRepo(repo);
     mkdirSync(join(repo, 'govkit', 'config'), {recursive: true});
     writeFileSync(join(repo, 'govkit', 'config', 'gates.yaml'), VALID_YAML);
     git(repo, ['add', '.']);

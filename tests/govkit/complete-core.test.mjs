@@ -106,6 +106,20 @@ test('V2: pushLines never tells the owner to push records to origin when records
   assert.doesNotMatch(privMain, /records/);
   assert.doesNotMatch(lines(manual, {recordsOnly: true, hasRemote: true, recordsRemote: 'origin', recordsPrivate: true}), /git push/);
   assert.doesNotMatch(lines(failedPriv, {recordsOnly: true, recordsRemote: 'origin', recordsPrivate: true}), /git push/);
+
+  // non-manual pub.skipped reasons: print the reason and never suggest git push
+  for (const [skipped, opts] of [
+    ['records stay on this machine (records.remote is none)', {recordsOnly: true, hasRemote: true, recordsRemote: null, recordsPrivate: true}],
+    ['records stay on this machine (private.md is on the branch; never pushed to origin)', {recordsOnly: true, hasRemote: true, recordsRemote: 'origin', recordsPrivate: true}],
+    ['remote private has the same address as origin; records were not pushed', {recordsOnly: true, hasRemote: true, recordsRemote: 'private', recordsPrivate: true}],
+    ['remote private has 2 push addresses; records were not pushed', {recordsOnly: true, hasRemote: true, recordsRemote: 'private', recordsPrivate: true}],
+    ['remote manual-backup has the same address as origin; records were not pushed', {recordsOnly: true, hasRemote: true, recordsRemote: 'manual-backup', recordsPrivate: true}],
+    ['there is no remote private', {recordsOnly: true, hasRemote: true, recordsRemote: 'private', recordsPrivate: true}],
+  ]) {
+    const out = lines({pushed: [], failed: [], deleted: [], skipped}, opts);
+    assert.match(out, new RegExp(`not pushed: ${skipped.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), skipped);
+    assert.doesNotMatch(out, /git push/, skipped);
+  }
 });
 
 test('V7: the report of an automatic merge ends with what is said of the shape, when something is', () => {

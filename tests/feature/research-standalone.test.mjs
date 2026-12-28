@@ -16,6 +16,7 @@ import {next} from '../../govkit/bin/lib/milestones.mjs';
 import {dispatchResearch, listResearch, showResearch} from '../../govkit/bin/lib/research.mjs';
 import {handCheck, status} from '../../govkit/bin/lib/hand-workers.mjs';
 import {inRepo, ctx as handCtx, fakeResearch, cleanup as handCleanup, handJson as readHand} from './hand-shared.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const KIT = fileURLToPath(new URL('../../govkit/bin/govkit.mjs', import.meta.url));
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']});
@@ -68,7 +69,7 @@ const runCli = (repo, args, env) => spawnSync(process.execPath, [KIT, ...args], 
 function cliRepo(t) {
   const repo = tmp('kit-research-standalone-');
   t.after(() => stopWatchers(repo));
-  git(repo, 'init', '-q', '-b', 'main'); git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
+  newRepo(repo);
   writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
   return repo;
 }

@@ -9,6 +9,7 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {stopWatcherOf} from '../../govkit/bin/lib/hand-takein.mjs';
 import {refOwner, startWorker, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const KIT = fileURLToPath(new URL('../../govkit/bin/govkit.mjs', import.meta.url));
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']});
@@ -26,9 +27,7 @@ function stopWatchers(repo) {
 function makeRepo(t) {
   const repo = tmp('kit-research-standalone-');
   t.after(() => stopWatchers(repo));
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test');
-  git(repo, 'config', 'user.email', 'test@example.com');
+  newRepo(repo);
   writeFileSync(join(repo, 'README.md'), 'hello\n');
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'first');

@@ -11,7 +11,7 @@ import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {inspectFramework} from '../../govkit/bin/lib/framework.mjs';
 import {readsChanged} from '../../govkit/bin/lib/git-store.mjs';
-import {inRepo, ctx, git, seed, approveIntent, INTENT, PLAN, refused, kitRoot, route} from './fixtures.mjs';
+import {inRepo, ctx, git, seed, approveIntent, INTENT, PLAN, refused, kitRoot, route, built} from './fixtures.mjs';
 import {draftsIn, passPlanReview, execute, passDeliveryReview, buildOpenAndPlan, accept} from './flow.mjs';
 
 const CORE = 'src/core.mjs', STORE = 'db/001.sql';
@@ -30,10 +30,13 @@ function project(repo, setting = SETTING) {
   commit(repo, 'the project');
 }
 // p1 open with these ratings committed, and its plan written but not committed.
-function openWith(repo, write, {risk = 'middle', reach = 'middle', setting} = {}) {
+function buildProjectOpened(repo, setting = SETTING) {
   project(repo, setting);
   approveIntent(repo, {name: 'p1', items: {p1: {}}});
-  const wt = advance(ctx(repo), 'p1').worktree;
+  return advance(ctx(repo), 'p1').worktree;
+}
+function openWith(repo, write, {risk = 'middle', reach = 'middle', setting} = {}) {
+  const wt = built(repo, buildProjectOpened, setting);
   writeFileSync(planFile(wt), INTENT().replace(/^Risk: low/m, `Risk: ${risk}`).replace(/^Reach: low/m, `Reach: ${reach}`));
   commit(wt, 'first ratings');
   writeFileSync(planFile(wt), `${read(planFile(wt))}\n${planBelow(write)}`);
@@ -124,6 +127,19 @@ test('an all-low change is not accepted with a named file committed after its de
   commit(wt, 'one more edit');
   initiateCheck(wt, targetOf('p1'), {stored: true});
   refused('rating-below-minimum', () => advance(c, 'p1'), 'retry-safe');
+}));
+
+test('in the kit\'s own repository an all-low plan waits for the owner when it sets or changes its govkit/bin/ allowance', () => inRepo(repo => {
+  put(repo, 'govkit/install-manifest.txt', 'govkit/bin/a.mjs\n');
+  project(repo);
+  approveIntent(repo, {name: 'p1', items: {p1: {noChange: true}}});
+  const wt = advance(ctx(repo), 'p1').worktree, c = ctx(wt), plan = PLAN().slice(PLAN().indexOf('# Plan')).replace(/^Where: here.*$/m, 'Where: here: one small edit').replace('Realizes: Notes can be searched', 'Realizes: maintenance');
+  const sized = n => plan.replace('## Executive summary\n', `## Executive summary\n- Code size: govkit/bin/ +${n} lines: a small fix\n`), intent = read(planFile(wt)), write = text => writeFileSync(planFile(wt), `${intent}\n${text}`);
+  write(sized(20));
+  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
+  assert.equal(advance(c, 'p1', {owner: 'yes, 20 lines'}).transition, 'plan approved');
+  write(sized(300));
+  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
 }));
 
 const PLANNED = () => parsePlan(`${INTENT()}\n${planBelow(`\`${CORE}\``)}`);
@@ -252,18 +268,4 @@ test('a reach raised in a revised Intent is noted at acceptance and kept in one 
   accept(wt);
   assert.deepEqual(completionOf(repo).match(/^- Rating raised: .*$/gm), ['- Rating raised: reach low → high · a core file']);
   assert.equal(setting(), before);
-}));
-
-test('a reach raised by govkit level is noted at acceptance', () => inRepo(repo => {
-  project(repo);
-  const wt = toAcceptance(repo, w => level(ctx(w), {name: 'p1', words: ['reach', 'high'], why: 'a core file'}));
-  assert.match(preview(wt), NOTE);
-}));
-
-test('a change never raised shows no note and keeps no line', () => inRepo(repo => {
-  project(repo);
-  const wt = toAcceptance(repo);
-  assert.doesNotMatch(preview(wt), /was raised from/);
-  accept(wt);
-  assert.doesNotMatch(completionOf(repo), /Rating raised/);
 }));

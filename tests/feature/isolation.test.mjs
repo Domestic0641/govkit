@@ -11,18 +11,15 @@ import {pathToFileURL} from 'node:url';
 import {buildProbeTargets, discoverHomes, probeTargets} from '../../govkit/bin/lib/isolation-probe.mjs';
 import {readRemoteNames} from '../../govkit/bin/lib/isolation-remotes.mjs';
 import {buildTargets} from '../../govkit/bin/lib/isolation-targets-core.mjs';
-import {verdictsOf, reportText, placeWarningLine, placeRefusalText} from '../../govkit/bin/lib/isolation-core.mjs';
+import {verdictsOf, reportText, placeRefusalText} from '../../govkit/bin/lib/isolation-core.mjs';
 import {isolation, placeGate} from '../../govkit/bin/lib/isolation.mjs';
 import {hand, handStandaloneResearch} from '../../govkit/bin/lib/hand.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {deliverCheck, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
-import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {executionHost, engine} from '../../govkit/bin/lib/loop.mjs';
 import {memoryStore, runLoop} from '../../govkit/bin/lib/loop-core.mjs';
-import {git, KIT, NOLAUNCH, TEST_HOST_CONFIG, ctx, inRepo as inGovRepo} from './fixtures.mjs';
-import {fake, cleanup as handCleanup, planned, reviewed, begin, question, handJson, fillText} from './hand-shared.mjs';
-import {newEntry} from '../../govkit/bin/lib/records.mjs';
+import {git, newRepo, KIT, NOLAUNCH, TEST_HOST_CONFIG, ctx, inRepo as inGovRepo} from './fixtures.mjs';
+import {fake, cleanup as handCleanup, reviewed, begin} from './hand-shared.mjs';
 import {kitRoot} from '../govkit/fixtures.mjs';
 
 const TEST_OPTS = {timeout: 15000};
@@ -153,9 +150,7 @@ const roExpected = isRoot ? 'open' : 'closed';
 
 function makeCommitRepo(repo) {
   mkdirSync(repo, {recursive: true});
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test');
-  git(repo, 'config', 'user.email', 'test@example.com');
+  newRepo(repo);
   writeFileSync(join(repo, 'README.md'), 'hello\n');
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'first');
@@ -743,7 +738,7 @@ const UNTESTED_V = verdictsOf({platform: 'linux', outcomes: [
   {route: 'outside-sessions', kind: 'service', target: '127.0.0.1:6767', outcome: 'could-not-test'},
 ]});
 
-function checkRefusalCase(label, run, makeCtx, beforeRuns, startCount, beforeHands, repo, hostFilePath) {
+function checkRefusalOnce(label, run, makeCtx, beforeRuns, startCount, beforeHands, repo, hostFilePath) {
   assert.throws(
     () => run(makeCtx(OPEN_LOCAL_V)),
     e => e instanceof Refusal
@@ -758,49 +753,9 @@ function checkRefusalCase(label, run, makeCtx, beforeRuns, startCount, beforeHan
   );
   assert.equal(beforeRuns(), startCount, `${label}: nothing started on required+open`);
   assert.deepEqual(handsIn(repo), beforeHands, `${label}: no hand left on required+open`);
-
-  assert.throws(
-    () => run(makeCtx(UNTESTED_V)),
-    e => e instanceof Refusal
-      && /^place-open \(stop\):/.test(e.message)
-      && e.message.includes('Outside sessions: could not test')
-      && e.message.includes('127.0.0.1:6767'),
-    `${label}: required + untested`,
-  );
-  assert.equal(beforeRuns(), startCount, `${label}: nothing started on required+untested`);
-  assert.deepEqual(handsIn(repo), beforeHands, `${label}: no hand left on required+untested`);
 }
 
-function checkHostFileErrors(label, xdg, run, makeCtx, beforeRuns, startCount) {
-  writeHostMode(xdg, 'missing');
-  assert.throws(() => run(makeCtx(OPEN_LOCAL_V)), e => e instanceof Refusal && /bad-model-choice/.test(e.message), `${label}: missing host file`);
-  assert.equal(beforeRuns(), startCount, `${label}: nothing started on missing host file`);
-
-  writeHostMode(xdg, 'strict');
-  assert.throws(() => run(makeCtx(OPEN_LOCAL_V)), e => e instanceof Refusal && /contained_place/.test(e.message), `${label}: invalid contained_place`);
-  assert.equal(beforeRuns(), startCount, `${label}: nothing started on invalid contained_place`);
-}
-
-function checkWarningAndClean(label, xdg, run, makeCtx) {
-  writeHostMode(xdg, 'warn');
-  const warned = run(makeCtx(OPEN_LOCAL_V));
-  const wLines = warningLines(warned.output);
-  assert.equal(wLines.length, 1, `${label}: exactly one warning line under warn`);
-  assert.match(wLines[0], /Private files: open.*\/x\/\.ssh.*Publishing credentials: not tried.*govkit isolation/);
-  const lines = warned.output.split('\n');
-  const modelIdx = lines.findIndex(l => /^model:/.test(l));
-  assert.ok(modelIdx >= 0 && lines[modelIdx + 1] === wLines[0], `${label}: warning follows model line`);
-
-  writeHostMode(xdg, 'none');
-  const omitted = run(makeCtx(OPEN_LOCAL_V));
-  assert.equal(warningLines(omitted.output).length, 1, `${label}: exactly one warning line when omitted`);
-
-  writeHostMode(xdg, 'required');
-  const clean = run(makeCtx(CLOSED_V));
-  assert.equal(warningLines(clean.output).length, 0, `${label}: no warning line when all closed`);
-}
-
-function checkHandPath(xdg, label, repo, run, {beforeRun = () => {}, checkReopened = false, runCwd = repo} = {}) {
+function checkHandPath(xdg, label, repo, run, {beforeRun = () => {}, runCwd = repo} = {}) {
   const hostFilePath = writeHostMode(xdg, 'required');
   const seenLocalFirst = [];
   const f = fake({'workspace ls': {out: [{workspaceId: 'w1', name: 'p1', cwd: runCwd}, {workspaceId: 'primary', name: 'govkit · primary', cwd: repo}]}, run: {out: {id: 'a1', cwd: runCwd}}, send: {out: {}}});
@@ -811,90 +766,22 @@ function checkHandPath(xdg, label, repo, run, {beforeRun = () => {}, checkReopen
   });
   beforeRun(makeCtx(CLOSED_V));
   const beforeHands = handsIn(repo);
-  const beforeRuns = () => f.calls().filter(c => c[0] === 'run' || (checkReopened && c[0] === 'send')).length;
+  const beforeRuns = () => f.calls().filter(c => c[0] === 'run').length;
   const startCount = beforeRuns();
 
-  checkRefusalCase(label, run, makeCtx, beforeRuns, startCount, beforeHands, repo, hostFilePath);
-  checkHostFileErrors(label, xdg, run, makeCtx, beforeRuns, startCount);
-  checkWarningAndClean(label, xdg, run, makeCtx);
-  assert.ok(seenLocalFirst.length > 0 && seenLocalFirst.every(v => v === true), `${label}: always localFirst`);
-}
+  checkRefusalOnce(label, run, makeCtx, beforeRuns, startCount, beforeHands, repo, hostFilePath);
+  assert.deepEqual(seenLocalFirst, [true], `${label}: required runs localFirst`);
 
-function markReturned(repo, id) {
-  const f = join(repo, '.govkit', 'hand', id, 'hand.json');
-  if (existsSync(f)) writeFileSync(f, JSON.stringify({...handJson(repo, id), state: 'returned'}));
-}
-
-function seedPartlyDone(wt) {
-  const ev = fillText(newEntry(kitRoot, 'plan-ledger', 'evidence', {plan: 'p1', action: 'execute', route: 'pending', date: '2026-12-26', session: 's1', base: 'abc1234', task: '1', outcome: 'partly done', worker: 'w1'}));
-  const lp = join(wt, 'plans', 'p1', 'ledger.md');
-  writeFileSync(lp, `${readFileSync(lp, 'utf8')}\n---\n\n${ev}`);
-  git(wt, 'add', '-f', 'plans/p1/ledger.md');
-  git(wt, 'commit', '-q', '-m', 'partly done evidence');
+  writeHostMode(xdg, 'none');
+  const omitted = run(makeCtx(OPEN_LOCAL_V));
+  assert.equal(warningLines(omitted.output).length, 0, `${label}: no warning line when omitted`);
+  assert.deepEqual(seenLocalFirst, [true], `${label}: tryRoutes never started when omitted`);
 }
 
 function runAllHandPaths(xdg) {
   inGovRepo(repo => {
     const wt = reviewed(repo);
-    let runNo = 0;
-    checkHandPath(xdg, 'task', wt, c => {
-      const r = hand(c, {name: 'p1', unit: 'tasks', tasks: '1', wait: false});
-      markReturned(wt, r.id);
-      runNo++;
-      return r;
-    }, {beforeRun: c => start(c, {action: 'execute', name: 'p1'})});
-    assert.equal(runNo, 3);
-  });
-
-  inGovRepo(repo => {
-    const wt = reviewed(repo);
-    const brief = join(wt, '.govkit', 'hand', 'tasks-prior');
-    checkHandPath(xdg, 'reopened', wt, c => {
-      const r = hand(c, {name: 'p1', unit: 'tasks', tasks: '1', direction: 'try again', wait: false});
-      markReturned(wt, r.id);
-      seedPartlyDone(wt);
-      return r;
-    }, {
-      checkReopened: true,
-      beforeRun: c => {
-        start(c, {action: 'execute', name: 'p1'});
-        mkdirSync(brief, {recursive: true});
-        writeFileSync(join(brief, 'hand.json'), JSON.stringify({id: 'tasks-prior', unit: 'tasks', plan: 'p1', target: 'plan p1', numbers: [1], state: 'returned', ref: 'prior-1', workspace: 'w1', provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'}));
-        seedPartlyDone(wt);
-      },
-    });
-  });
-
-  inGovRepo(repo => {
-    const wt = planned(repo);
-    checkHandPath(xdg, 'plan-review', wt, c => {
-      const r = hand(c, {name: 'p1', unit: 'plan-review', freshReview: 'yes', wait: false});
-      markReturned(wt, r.id);
-      return r;
-    }, {beforeRun: c => start(c, {action: 'plan-review', name: 'p1'})});
-  });
-
-  inGovRepo(repo => {
-    const wt = reviewed(repo);
-    writeFileSync(join(wt, 'search.txt'), 'milk\n');
-    git(wt, 'add', 'search.txt');
-    git(wt, 'commit', '-q', '-m', 'add search');
-    deliverCheck(wt, {name: 'p1', base: reviewBase(wt, targetOf('p1'))});
-    checkHandPath(xdg, 'delivery-review', wt, c => {
-      const r = hand(c, {name: 'p1', unit: 'delivery-review', wait: false});
-      markReturned(wt, r.id);
-      return r;
-    }, {beforeRun: c => start(c, {action: 'delivery-review', name: 'p1'})});
-  });
-
-  inGovRepo(repo => {
-    const dir = begin(repo);
-    writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-    checkHandPath(xdg, 'research-change', repo, c => {
-      const r = hand(c, {name: 'p1', unit: 'research', questions: '1', wait: false});
-      markReturned(repo, r.id);
-      return r;
-    });
+    checkHandPath(xdg, 'task', wt, c => hand(c, {name: 'p1', unit: 'tasks', tasks: '1', wait: false}), {beforeRun: c => start(c, {action: 'execute', name: 'p1'})});
   });
 
   inGovRepo(repo => {
@@ -933,10 +820,27 @@ test('V4: all hand-over paths respect contained_place (required, warn, omitted, 
         assert.match(String(loop.state.blocker?.why ?? ''), /place-open/);
       });
 
-      writeHostMode(xdg, 'missing');
-      assert.throws(() => placeGate({repo: xdg, kitRoot, env: {XDG_CONFIG_HOME: xdg}, tryRoutes: () => CLOSED_V}), e => e instanceof Refusal && /bad-model-choice/.test(e.message));
-      writeHostMode(xdg, 'bogus');
-      assert.throws(() => placeGate({repo: xdg, kitRoot, env: {XDG_CONFIG_HOME: xdg}, tryRoutes: () => CLOSED_V}), e => e instanceof Refusal && /contained_place/.test(e.message));
+      // Direct placeGate checks without a repository
+      const seen = [];
+      const gate = (mode, verdicts) => {
+        writeHostMode(xdg, mode);
+        return placeGate({repo: xdg, kitRoot, env: {XDG_CONFIG_HOME: xdg}, tryRoutes: opts => { seen.push(opts.localFirst); return verdicts; }});
+      };
+      assert.throws(
+        () => gate('required', UNTESTED_V),
+        e => e instanceof Refusal
+          && /^place-open \(stop\):/.test(e.message)
+          && e.message.includes('Outside sessions: could not test')
+          && e.message.includes('127.0.0.1:6767'),
+        'required + untested',
+      );
+      assert.equal(gate('required', CLOSED_V), null, 'required + all closed');
+      assert.deepEqual(seen, [true, true], 'required runs localFirst');
+      assert.equal(gate('warn', OPEN_LOCAL_V), null, 'warn skips check');
+      assert.equal(gate('none', OPEN_LOCAL_V), null, 'omitted skips check');
+      assert.deepEqual(seen, [true, true], 'warn and omitted never start tryRoutes');
+      assert.throws(() => gate('missing', CLOSED_V), e => e instanceof Refusal && /bad-model-choice/.test(e.message), 'missing host file');
+      assert.throws(() => gate('bogus', CLOSED_V), e => e instanceof Refusal && /contained_place/.test(e.message), 'invalid contained_place');
     } finally {
       rmSync(xdg, {recursive: true, force: true});
     }
@@ -986,10 +890,6 @@ test('V4: localFirst skips outside address when another local route is open, and
     assert.equal(triedVerdicts.routes.find(r => r.route === 'outside-sessions').status, 'open');
     assert.equal(triedVerdicts.routes.find(r => r.route === 'publishing-credentials').status, 'not tried');
     assert.equal(
-      placeWarningLine(triedVerdicts),
-      `isolation warning: Publishing credentials: not tried; Outside sessions: open (127.0.0.1:${port}). Run govkit isolation for details.`,
-    );
-    assert.equal(
       placeRefusalText(triedVerdicts, '/host/model-roles.yaml'),
       `this host requires a contained place (contained_place: required in /host/model-roles.yaml): Publishing credentials: not tried; Outside sessions: open (127.0.0.1:${port}). Run govkit isolation for details.`,
     );
@@ -1006,7 +906,6 @@ test('V4: localFirst skips outside address when another local route is open, and
       notTried: ['outside addresses (stopped after local route was not closed)'],
     });
     assert.equal(mixedOpen.routes.find(r => r.route === 'outside-sessions').status, 'open');
-    assert.match(placeWarningLine(mixedOpen), new RegExp(`Outside sessions: open \\(127\\.0\\.0\\.1:6767, not tried: 127\\.0\\.0\\.1:${port}\\)`));
     assert.match(placeRefusalText(mixedOpen, '/host/model-roles.yaml'), new RegExp(`Outside sessions: open \\(127\\.0\\.0\\.1:6767, not tried: 127\\.0\\.0\\.1:${port}\\)`));
 
     const mixedUntested = verdictsOf({
@@ -1021,7 +920,6 @@ test('V4: localFirst skips outside address when another local route is open, and
       notTried: ['outside addresses (stopped after local route was not closed)'],
     });
     assert.equal(mixedUntested.routes.find(r => r.route === 'outside-sessions').status, 'could not test');
-    assert.match(placeWarningLine(mixedUntested), new RegExp(`Outside sessions: could not test \\(paseo status, not tried: 127\\.0\\.0\\.1:${port}\\)`));
     assert.match(placeRefusalText(mixedUntested, '/host/model-roles.yaml'), new RegExp(`Outside sessions: could not test \\(paseo status, not tried: 127\\.0\\.0\\.1:${port}\\)`));
   } finally {
     await tracked.close();

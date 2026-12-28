@@ -7,7 +7,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolveModels, resolveProfiles, modelsList, ratingsOf} from '../../govkit/bin/lib/models.mjs';
-import {parseConfig, readConfig, readDefaultConfig} from '../../govkit/bin/lib/config.mjs';
+import {parseConfig, readConfig} from '../../govkit/bin/lib/config.mjs';
+import {defaultResolution} from '../../govkit/bin/lib/git-store.mjs';
 import {effectiveReadBudget, parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
 import {git, inRepo, ctx, kitRoot, toMeaning, TEST_HOST_CONFIG} from './fixtures.mjs';
 
@@ -126,6 +127,6 @@ test('settings are read from the default branch, not from a change\'s own branch
   const wt = join(repo, '.wide'); git(repo, 'worktree', 'add', '-q', '-b', 'change/wide', wt);   // the change's own worktree; the primary checkout stays on the default branch
   writeFileSync(join(wt, 'govkit.yaml'), 'publication: always\n'); git(wt, 'commit', '-q', '-am', 'widen');
   assert.equal(readConfig(wt, 'HEAD').publication, 'always', 'the branch says more');
-  assert.equal(readDefaultConfig(wt).publication, 'manual', 'read from the change\'s worktree too');
-  assert.equal(readDefaultConfig(repo).publication, 'manual', 'the default branch stands');
+  assert.equal(readConfig(wt, defaultResolution(wt).ref).publication, 'manual', 'read from the change\'s worktree too');
+  assert.equal(readConfig(repo, defaultResolution(repo).ref).publication, 'manual', 'the default branch stands');
 }));

@@ -12,9 +12,9 @@ import {join, dirname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {git, isAncestor} from './git-store.mjs';
+import {git, isAncestor, commitOf} from './git-store.mjs';
 import {splitResearch} from './store.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {Refusal, NOTHING_WRITTEN} from './refusal.mjs';
 import {defaultBranch, publish, firstLine} from './integrate.mjs';
 import {readConfig, parseConfig} from './config.mjs';
 import {BLOCK_NOTICE} from './render.mjs';
@@ -24,10 +24,9 @@ import {resolveArtifactAt} from './change-artifact.mjs';
 import {runningFolders} from './launch.mjs';
 import {hostFile} from './models-core.mjs';
 
-import {MANIFEST, RECORD, LAUNCHER, SETTINGS, IGNORE, TAG_RE, BEGIN, END, HEAD, DEFAULT_SETTINGS, LAUNCHER_TEXT, compareTags, sortTags, parseManifest, locateBlock, withBlock, blockOf} from './install-core.mjs';
+import {MANIFEST, RECORD, LAUNCHER, SETTINGS, IGNORE, TAG_RE, BEGIN, END, HEAD, DEFAULT_SETTINGS, LAUNCHER_TEXT, compareTags, sortTags, parseManifest, locateBlock, withBlock, blockOf, stop} from './install-core.mjs';
 export {MANIFEST, RECORD, LAUNCHER, TAG_RE, sortTags, parseManifest} from './install-core.mjs';
 const sha256 = data => createHash('sha256').update(data).digest('hex');
-const stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, tail);
 
 // The block's text for the given rendered static rules: the visible notice first (once, whether or not the release's rules carry it), then the head.
 const blockText = rules => {
@@ -166,15 +165,14 @@ export function releaseBranch(repo) {
   for (const n of ['main', 'master']) if (git(repo, ['show-ref', '--verify', '--quiet', `refs/heads/${n}`], {soft: true}) !== null) return {name: n};
   return defaultBranch(repo);
 }
-const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
 const outside = (lines) => lines.filter(l => l && !/^\?\? "?\.govkit\//.test(l));
 const dirtyOf = folder => outside((git(folder, ['status', '--porcelain'], {soft: true}) ?? '').split('\n'));
 // The open changes: a change branch with commits not on the default branch that holds a govkit plan (committed, or in its worktree) whose plan has not
 // ended. Every other change branch (merged, with no plan, ended) is left alone. [{plan, branch, tip, worktree}]
 function openChanges(top, def) {
-  const out = [], base = sha(top, `refs/heads/${def}`);
+  const out = [], base = commitOf(top, `refs/heads/${def}`);
   for (const ref of (git(top, ['for-each-ref', '--format=%(refname)', `refs/heads/${CHANGE_PREFIX}`], {soft: true}) ?? '').split('\n').filter(Boolean)) {
-    const branch = ref.slice('refs/heads/'.length), plan = branch.slice(CHANGE_PREFIX.length), tip = sha(top, ref);
+    const branch = ref.slice('refs/heads/'.length), plan = branch.slice(CHANGE_PREFIX.length), tip = commitOf(top, ref);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(plan) || !tip || (base && isAncestor(top, tip, base))) continue;
     const wt = worktreeOf(top, branch);
     const hasArtifactAt = (readFn, ref) => { try { return resolveArtifactAt(readFn, ref, plan) !== null; } catch { return true; } };
@@ -188,7 +186,7 @@ function openChanges(top, def) {
 // Merges the default branch into one open change: {merged: true} / {already: true} / {skip: <reason>}. A conflict, uncommitted changes and a running
 // agent leave the branch and worktree as they were.
 function bringAlong(top, def, c, running, message) {
-  const ref = `refs/heads/${c.branch}`, tip = sha(top, ref), defTip = sha(top, `refs/heads/${def}`);
+  const ref = `refs/heads/${c.branch}`, tip = commitOf(top, ref), defTip = commitOf(top, `refs/heads/${def}`);
   if (isAncestor(top, defTip, tip)) return {already: true};
   if (c.worktree) {
     const dirty = dirtyOf(c.worktree);

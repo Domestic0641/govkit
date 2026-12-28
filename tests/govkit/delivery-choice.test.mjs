@@ -367,3 +367,14 @@ test('V9: a proof of several commands is not covered by a set', () => {
   assert.deepEqual(runDecide({...base, prior: []}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
   assert.deepEqual(runDecide({...base, prior: [makePrior({inputs: makeInputs({proofs: {1: 'old'}})})]}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
 });
+
+test('V10: the everyday check covers a proof only when the proof is that one command', () => {
+  const check = {command: ['everyday', '--all'], timeout: 60, ceiling: 120};
+  const single = {n: 1, verify: 'command', proof: '`everyday --all` exits 0'};
+  const multi = {n: 1, verify: 'command', proof: '`everyday --all` exits 0; `touch ready` exits 0'};
+  const prior = [makePrior({inputs: makeInputs({proofs: {1: 'old'}})})];
+  assert.deepEqual(runDecide({chosen: [single], check, prior: []}).choices.get(1).commands.map(c => c.action), ['defer']);
+  assert.deepEqual(runDecide({chosen: [single], check, prior}).choices.get(1).commands.map(c => c.action), ['covered']);
+  assert.deepEqual(runDecide({chosen: [multi], check, prior: []}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
+  assert.deepEqual(runDecide({chosen: [multi], check, prior}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
+});

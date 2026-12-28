@@ -637,3 +637,43 @@ test('a task the loop hands gets the decisions it cites, and an unfinished one a
   assert.match(inputs[at('The earlier result of task 1')].body, /This task was started before[\s\S]*LEDGER-RESULT/);
   assert.ok(at("The planner's direction") < at('The earlier result of task 1'));
 });
+
+test('V5: a stop recorded between steps, while a worker is out (even partly done), or during a proof stops without asking, filing, or proving', () => {
+  const stopIn = store => {
+    const s = store.load();
+    store.save({...s, state: 'blocked', notified: true, blocker: {kind: 'stopped', why: 'stopped by a govkit command', at: '2026-12-28T00:00:00.000Z'}});
+  };
+  const make = ({outcome = 'done', onResult = () => {}, onProof = () => {}} = {}) => {
+    const store = memoryStore(), calls = {result: 0, file: 0, proof: 0, refresh: 0, launch: 0, notify: 0};
+    const host = {
+      dirty: () => [], snapshot: () => ({index: {}, worktree: {}}), changed: () => [], usable: () => true,
+      launch: () => { calls.launch++; return {ok: true, hand: 'h-1', ref: 'r-1'}; },
+      result: () => { calls.result++; onResult(store); return {state: 'returned', hand: 'h-1', text: result(1, {outcome})}; },
+      notify: () => { calls.notify++; return {ok: true}; },
+    };
+    const policy = {
+      mode: 'execution',
+      tasks: () => [{n: 1, write: ['f1.txt'], read: [], profile: 'executor'}],
+      proof: () => { calls.proof++; onProof(store); return {ok: true, verdict: 'passed', boundedOutput: 'ok', command: 'true'}; },
+      file: () => { calls.file++; return {ok: true}; },
+      refreshCompletedProofs: () => { calls.refresh++; return {ok: true}; },
+    };
+    const loop = engine({plan: 'demo', policy, host, store, clock: () => Date.parse('2026-12-28T00:00:00.000Z')});
+    return {loop, store, calls};
+  };
+
+  // When the stop is recorded, and how often each of these may still have run by then.
+  for (const [label, seams, early, ran] of [
+    ['between two steps', {}, true, {result: 0, proof: 0, refresh: 0, file: 0}],
+    ['while a worker is out', {onResult: stopIn}, false, {proof: 0, file: 0}],
+    ['while a worker is out, partly done', {outcome: 'partly done', onResult: stopIn}, false, {proof: 0, file: 0}],
+    ['during a proof', {onProof: stopIn}, false, {proof: 1, file: 0}],
+  ]) {
+    const {loop, store, calls} = make(seams);
+    assert.equal(progress(loop).action, 'dispatched', label);
+    if (early) stopIn(store);
+    const r = progress(loop);
+    assert.deepEqual([r.action, r.blocker.kind], ['blocked', 'stopped'], label);
+    for (const [what, times] of Object.entries(ran)) assert.equal(calls[what], times, `${label}: ${what}`);
+  }
+});

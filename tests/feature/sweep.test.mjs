@@ -10,13 +10,14 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {install, update, STARTER_NOTICE} from '../../govkit/bin/lib/install.mjs';
 import {sweep as runSweep} from '../../govkit/bin/lib/sweep.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const here = join(import.meta.dirname, '..', '..');
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});
 const ENV = {...process.env, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.com'};
 const scratch = [];
 const mk = prefix => { const d = realpathSync(mkdtempSync(join(tmpdir(), prefix))); scratch.push(d); return d; };
-const repo = prefix => { const d = mk(prefix); git(d, 'init', '-q', '-b', 'main'); git(d, 'config', 'user.name', 'T'); git(d, 'config', 'user.email', 't@example.com'); return d; };
+const repo = prefix => { const d = mk(prefix); newRepo(d); return d; };
 const commitAll = (p, m = 'x') => { git(p, 'add', '-A'); git(p, 'commit', '-q', '-m', m); };
 
 let kit, kitCli, origin, stub, onlyV1;
@@ -41,7 +42,7 @@ before(() => {
 after(() => { for (const d of scratch) rmSync(d, {recursive: true, force: true}); });
 
 const project = (parent, name, version = 'govkit-v0.1.0') => {
-  const p = join(parent, name); mkdirSync(p, {recursive: true}); git(p, 'init', '-q', '-b', 'main'); git(p, 'config', 'user.name', 'T'); git(p, 'config', 'user.email', 't@example.com');
+  const p = join(parent, name); mkdirSync(p, {recursive: true}); newRepo(p);
   writeFileSync(join(p, 'README.md'), 'x\n'); commitAll(p, 'first');
   install({project: p, version, cwd: kit, env: {...ENV, HOME: hostHome, XDG_CONFIG_HOME: join(hostHome, '.config')}});
   commitAll(p, 'install'); return p;

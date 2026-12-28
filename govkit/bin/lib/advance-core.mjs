@@ -132,7 +132,7 @@ export function onlyAtExecute(unchanged) {
   if (unchanged !== undefined) throw refuse('bad-unchanged', 'retry-safe', '--unchanged answers only for reworded delivered tasks at the execute step; leave it out here.', NOTHING_WRITTEN);
 }
 
-// Milestones 2 to 4 for the step `stepOf` gave. f holds the step's facts: bad and slots (plan), review (reviews), loop, out, pending,
+// Milestones 2 to 4 for the step `stepOf` gave. f holds the step's facts: bad, slots and newAllowance (plan), review (reviews), loop, out, pending,
 // loopTaskCount, evidence, planned, entries, disposed and gatesConfig (execute), readiness (deliver-check), def, branch and recorded (accept).
 export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   const {verdict, digest} = f, trace = milestoneLine(verdict, digest), base = {verdict, digest};
@@ -159,7 +159,7 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   if (step === 'plan') {
     const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? removalsShown(f.plan.intent) : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
     if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
-    if ((intentChanged || !verdict.allLowUnprotected) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+    if ((intentChanged || f.newAllowance || !verdict.allLowUnprotected) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
     return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
       effects: [{kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
   }

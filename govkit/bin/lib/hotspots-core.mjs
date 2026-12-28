@@ -1,9 +1,7 @@
 // Pure hotspot ranking: parse git numstat and JUnit XML, rank code and test hotspots, and format the table.
 // No file, git, network, subprocess or clock access; callers read inputs and print the result.
-import {readTimes, relativeTo} from './test-times.mjs';
+import {readTimes, relativeTo, round} from './test-times.mjs';
 export {readTimes};
-
-const round = n => Math.round(n * 10) / 10;
 
 const LOCK_FILE = /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|Cargo\.lock|Gemfile\.lock|poetry\.lock|composer\.lock|go\.sum)$/;
 // Code and tests are ranked; plan records under `plans/`, Markdown documents and lock files are not.

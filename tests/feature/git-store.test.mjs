@@ -8,20 +8,21 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, commitFiles, readAt, readMany, listAt, branchTip, ConflictError, GitError, inspectCallerOrigin} from '../../govkit/bin/lib/git-store.mjs';
 import {hasAcceptedCompletion} from '../../govkit/bin/lib/plan-state.mjs';
-import {commitRecords, readRecord, readRecords, listRecords} from '../../govkit/bin/lib/store.mjs';
+import {commitRecords, readRecord, listRecords} from '../../govkit/bin/lib/store.mjs';
 import {RECORDS_BRANCH} from '../../govkit/bin/lib/paths.mjs';
-import {NOLAUNCH} from './fixtures.mjs';
+import {NOLAUNCH, newRepo} from './fixtures.mjs';
 import {deliveredIds, openPlans, queuedItems} from '../../govkit/bin/lib/inputs.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readTestFiles} from '../../govkit/bin/lib/change-report.mjs';
+import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
+import {HAND} from '../../govkit/bin/lib/paths.mjs';
 
 const sh = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], {encoding: 'utf8'}).trim();
 // A scratch repository with one commit on main, removed even when the body fails.
 async function scratch(body) {
   const repo = mkdtempSync(join(tmpdir(), 'kit-git-'));
   try {
-    sh(repo, 'init', '-q', '-b', 'main');
-    sh(repo, 'config', 'user.name', 'T'); sh(repo, 'config', 'user.email', 't@example.invalid');
+    newRepo(repo);
     writeFileSync(join(repo, 'a.txt'), 'a\n'); sh(repo, 'add', '.'); sh(repo, 'commit', '-q', '-m', 'first');
     await body(repo);
   } finally { rmSync(repo, {recursive: true, force: true}); }
@@ -80,7 +81,6 @@ const E = n => `entry: ${n}\nkind: report\nrecord: research\ndate: 2026-12-01\ns
 test('with no records branch yet: reads find nothing, and neither a delete nor an unparsable ledger creates one', () => scratch(repo => {
   assert.equal(readRecord(repo, 'x'), null);
   assert.deepEqual(listRecords(repo, 'x'), []);
-  assert.equal(readRecords(repo, ['x']).size, 0);
   assert.throws(() => commitFiles({repo, branch: B, files: [{path: 'p', content: null}], message: 'd'}), e => e instanceof GitError && /nothing to delete/.test(e.message));
   assert.equal(branchTip(repo, B).tip, null);
   assert.equal(sh(repo, 'branch', '--list', B), '');
@@ -88,16 +88,16 @@ test('with no records branch yet: reads find nothing, and neither a delete nor a
   assert.equal(branchTip(repo, RECORDS_BRANCH).tip, null);
 }));
 
-test('readRecords reads multiple records in one batch including multi-byte UTF-8 and omits missing paths', () => scratch(repo => {
+test('readMany reads multiple records in one batch including multi-byte UTF-8 and omits missing paths', () => scratch(repo => {
   const a = '# A · multi-byte — text\n';
   const b = '# B · café résumé\n';
-  commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'follow-ups/a.md', content: a}, {path: 'follow-ups/b.md', content: b}], message: 'seed'});
-  const got = readRecords(repo, ['follow-ups/a.md', 'follow-ups/missing.md', 'follow-ups/b.md']);
+  const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'follow-ups/a.md', content: a}, {path: 'follow-ups/b.md', content: b}], message: 'seed'}).commit;
+  const got = readMany(repo, tip, ['follow-ups/a.md', 'follow-ups/missing.md', 'follow-ups/b.md']);
   assert.equal(got.size, 2);
   assert.equal(got.get('follow-ups/a.md'), a);
   assert.equal(got.get('follow-ups/b.md'), b);
   assert.equal(got.has('follow-ups/missing.md'), false);
-  assert.equal(readRecords(repo, []).size, 0);
+  assert.equal(readMany(repo, tip, []).size, 0);
   // a newer published records branch is read; records that moved apart are reported
   const localTip = branchTip(repo, RECORDS_BRANCH).tip;
   const published = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'follow-ups/c.md', content: '# C\n'}], message: 'remote'}).commit;
@@ -347,18 +347,17 @@ test('V1: missing blob object throws and names the file; missing paths are left 
 
   removeObject(repo, sh(repo, 'rev-parse', `${tip}:follow-ups/a.md`));
   assert.throws(() => readMany(repo, tip, ['follow-ups/a.md', 'follow-ups/b.md', 'follow-ups/missing.md']), e => e instanceof GitError && /follow-ups\/a\.md/.test(e.message));
-  assert.throws(() => readRecords(repo, ['follow-ups/a.md', 'follow-ups/b.md']), e => e instanceof GitError && /follow-ups\/a\.md/.test(e.message));
 }));
 
-test('V1: missing folder tree object makes listAt and readRecords throw', () => scratch(repo => {
+test('V1: missing folder tree object makes listAt and readMany throw', () => scratch(repo => {
   const tip = commitFiles({repo, branch: RECORDS_BRANCH, files: [{path: 'dir/x.md', content: 'X\n'}], message: 'seed'}).commit;
   removeObject(repo, sh(repo, 'rev-parse', `${tip}:dir`));
   assert.throws(() => listAt(repo, tip, 'dir'), e => e instanceof GitError);
-  assert.throws(() => readRecords(repo, ['dir/x.md']), e => e instanceof GitError);
+  assert.throws(() => readMany(repo, tip, ['dir/x.md']), e => e instanceof GitError);
   assert.throws(() => readTestFiles(repo, tip), e => e instanceof GitError);
 }));
 
-test('V1: missing root tree or commit object makes listAt, readMany, readRecords, and readTestFiles throw while unborn ref stays empty', () => {
+test('V1: missing root tree or commit object makes listAt, readMany, and readTestFiles throw while unborn ref stays empty', () => {
   const unborn = mkdtempSync(join(tmpdir(), 'kit-git-unborn-'));
   try {
     sh(unborn, 'init', '-q', '-b', 'main');
@@ -372,7 +371,6 @@ test('V1: missing root tree or commit object makes listAt, readMany, readRecords
     removeObject(repo, sh(repo, 'rev-parse', `${tip}^{tree}`));
     assert.throws(() => listAt(repo, tip, 'dir'), e => e instanceof GitError);
     assert.throws(() => readMany(repo, tip, ['dir/x.md']), e => e instanceof GitError);
-    assert.throws(() => readRecords(repo, ['dir/x.md']), e => e instanceof GitError);
     assert.throws(() => readTestFiles(repo, tip), e => e instanceof GitError);
     removeObject(repo, tip);
     assert.throws(() => listAt(repo, `refs/heads/${RECORDS_BRANCH}`, 'dir'), e => e instanceof GitError, 'a branch whose commit is missing is not an absent branch');
@@ -479,4 +477,89 @@ test('a reader lists the records once and reads by the ids of that listing, also
   const calls = readFileSync(trace, 'utf8').split('\n');
   assert.equal(calls.filter(l => /built-in: git ls-tree/.test(l)).length, 1);
   assert.equal(calls.filter(l => /built-in: git cat-file --batch/.test(l)).length, 1);
+}));
+
+test('V1: full-id answers are kept over a write, branch tips are re-read, missing commits and cross-repo not-found are not cached', () => scratch(repoA => scratch(repoB => {
+  const tip = sh(repoA, 'rev-parse', 'HEAD');
+  const tree = sh(repoA, 'rev-parse', `${tip}^{tree}`);
+  const row = sh(repoA, 'ls-tree', '-z', tip);
+  const trace = join(repoA, '.git', 'imm.log'), before = process.env.GIT_TRACE;
+  const traced = () => existsSync(trace) ? readFileSync(trace, 'utf8').split('\n').filter(l => /built-in: git (rev-parse|cat-file|ls-tree|mktree)/.test(l)).length : 0;
+  process.env.GIT_TRACE = trace;
+  try {
+    // Populate immutable cache for rev-parse, cat-file (non-batch), ls-tree, mktree
+    assert.equal(git(repoA, ['rev-parse', `${tip}^{tree}`]).trim(), tree);
+    assert.equal(git(repoA, ['cat-file', 'blob', `${tip}:a.txt`]), 'a\n');
+    assert.equal(git(repoA, ['ls-tree', '-z', tip]), row);
+    assert.equal(git(repoA, ['mktree', '-z'], {input: row}).trim(), tree);
+    // Raw Buffer is returned as a copy
+    for (let i = 0; i < 2; i++) { const buf = git(repoA, ['cat-file', 'blob', `${tip}:a.txt`], {raw: true}); buf[0] ^= 0xff; }   // the first from Git, the second from the kept answer
+    assert.equal(git(repoA, ['cat-file', 'blob', `${tip}:a.txt`], {raw: true}).toString('utf8'), 'a\n');
+    const afterFirst = traced();
+    // Write through git() and clear per-command memo
+    inCommand(() => {
+      assert.equal(git(repoA, ['rev-parse', 'main']).trim(), tip);
+      writeFileSync(join(repoA, 'b.txt'), 'b\n');
+      git(repoA, ['add', 'b.txt']);
+      git(repoA, ['commit', '-q', '-m', 'second']);
+      readsChanged();
+      const newTip = sh(repoA, 'rev-parse', 'main');
+      assert.notEqual(newTip, tip);
+      assert.equal(git(repoA, ['rev-parse', 'main']).trim(), newTip, 'branch tip is read again after a write');
+    });
+    const beforeRepeat = traced();
+    assert.equal(git(repoA, ['rev-parse', `${tip}^{tree}`]).trim(), tree);
+    assert.equal(git(repoA, ['cat-file', 'blob', `${tip}:a.txt`]), 'a\n');
+    assert.equal(git(repoA, ['ls-tree', '-z', tip]), row);
+    assert.equal(git(repoA, ['mktree', '-z'], {input: row}).trim(), tree);
+    assert.equal(traced(), beforeRepeat, 'full-id answers and mktree reused without spawning git');
+    assert.ok(afterFirst >= 4);
+  } finally { if (before === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = before; }
+
+  // A missing commit in repoA is found once it arrives by fetch
+  writeFileSync(join(repoB, 'only-b.txt'), 'from B\n');
+  sh(repoB, 'add', 'only-b.txt'); sh(repoB, 'commit', '-q', '-m', 'b-only');
+  const bCommit = sh(repoB, 'rev-parse', 'HEAD');
+  assert.equal(git(repoA, ['rev-parse', '--verify', '--quiet', `${bCommit}^{commit}`], {soft: true}), null);
+  assert.equal(git(repoA, ['rev-parse', '--verify', '--quiet', bCommit], {soft: true})?.trim(), bCommit, 'a bare full id is echoed without its object');
+  assert.equal(git(repoA, ['cat-file', 'blob', `${bCommit}:only-b.txt`], {soft: true}), null);
+  sh(repoA, 'fetch', '-q', repoB, bCommit);
+  assert.equal(git(repoA, ['rev-parse', '--verify', '--quiet', `${bCommit}^{commit}`], {soft: true})?.trim(), bCommit);
+  assert.equal(git(repoA, ['cat-file', 'blob', `${bCommit}:only-b.txt`], {soft: true}), 'from B\n');
+
+  // A commit seen in repoA keeps no "not found" for repoB before repoB fetches it
+  writeFileSync(join(repoA, 'only-a.txt'), 'from A\n');
+  sh(repoA, 'add', 'only-a.txt'); sh(repoA, 'commit', '-q', '-m', 'a-only');
+  const aCommit = sh(repoA, 'rev-parse', 'HEAD');
+  assert.equal(git(repoA, ['rev-parse', '--verify', '--quiet', `${aCommit}^{commit}`], {soft: true})?.trim(), aCommit);
+  assert.equal(git(repoB, ['cat-file', 'blob', `${aCommit}:only-a.txt`], {soft: true}), null);
+  sh(repoB, 'fetch', '-q', repoA, aCommit);
+  assert.equal(git(repoB, ['cat-file', 'blob', `${aCommit}:only-a.txt`], {soft: true}), 'from A\n');
+})));
+
+test('V2: handWait sees a commit made by another process between two reads', () => scratch(repo => {
+  const head = sh(repo, 'rev-parse', 'HEAD');
+  const id = 'delivery-review-20261228100000';
+  const folder = join(repo, HAND, id);
+  mkdirSync(folder, {recursive: true});
+  const drafts = join(repo, '.govkit', 'drafts', 'plan-p1');
+  mkdirSync(drafts, {recursive: true});
+  writeFileSync(join(drafts, '.start.json'), JSON.stringify({action: 'delivery-review', target: 'plan p1', drafts: {}}));
+  writeFileSync(join(folder, 'hand.json'), JSON.stringify({
+    id, unit: 'delivery-review', plan: 'p1', target: 'plan p1', action: 'delivery-review',
+    state: 'running', ref: 'pid:999999', model: 'test', started: '2026-12-28T10:00:00Z', head,
+  }));
+  writeFileSync(join(folder, 'result.md'), `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: pending\ndate: 2026-12-28\nsession: s1\nbase: ${head.slice(0, 7)}\nsummary: ok\nreviewer: independent · test\n\n## Findings\nnone\n`);
+  const oldTree = sh(repo, 'rev-parse', 'HEAD^{tree}');
+  const fakeLauncher = {kind: 'cli', cli: 'true'};
+  const r = inCommand(() => {
+    // First read: HEAD^{tree} is primed in the shared inCommand memo as oldTree.
+    assert.equal(git(repo, ['rev-parse', 'HEAD^{tree}']).trim(), oldTree);
+    // Another process commits: `sh` goes past git-store.mjs and its kept answers.
+    writeFileSync(join(repo, 'moved.txt'), 'moved\n'); sh(repo, 'add', 'moved.txt'); sh(repo, 'commit', '-q', '-m', 'moved by another process');
+    // Wrapped entry point calls readsChanged() before takeIn reads HEAD^{tree} again.
+    return handWait({repo, kitRoot: join(import.meta.dirname, '../../govkit'), launcher: fakeLauncher, env: {}, pollMs: 1}, {id, timeout: 5});
+  });
+  assert.equal(r.state, 'failed');
+  assert.match(r.output, /branch moved since the review was handed/);
 }));

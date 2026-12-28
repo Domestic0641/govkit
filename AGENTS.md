@@ -103,8 +103,7 @@ At a finish notice or timed wake, run the command it names before anything else,
 - Read `govkit/rules/capabilities.md` before writing a requirement.
   Every card in `govkit/cards/` stays short (<= 25 lines);
   `tests/govkit/complexity-budget.test.mjs` enforces the caps on cards,
-  scenarios and policy. The `govkit/bin/` line budget only warns before
-  merge.
+  scenarios and policy.
 - Under `govkit/`, `cards/` holds actions and the worker, `rules/` shared
   judgments, `preamble/` default routes, `records/` templates, and
   `standards/` engineering standards (`code-design`, `testing`,

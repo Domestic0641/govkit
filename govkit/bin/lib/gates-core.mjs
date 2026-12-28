@@ -33,7 +33,7 @@ export function parseGatesConfig(doc) {
   const ms = isMap(raw.milestones) ? raw.milestones : {};
   const milestones = Object.fromEntries(MILESTONE_ORDER.map(id => { const m = isMap(ms[id]) ? ms[id] : {}; return [id, {id, name: isStr(m.name) ? m.name : id, summary: isStr(m.summary) ? m.summary : ''}]; }));
   return {
-    version: 2, milestoneOrder: [...MILESTONE_ORDER], milestones, max_bin_lines: raw.complexity_caps?.max_bin_lines ?? null,
+    version: 2, milestoneOrder: [...MILESTONE_ORDER], milestones,
     instructionSurfaces: [...instructions],
     protectedSurfaces: {prefixes: [...ps.prefixes], capabilityDeltasAlwaysProtected: ps.capability_deltas_always_protected},
     thresholds: {

@@ -1,7 +1,7 @@
 // Runs the isolation probe child with a 20 second limit, formats `govkit isolation`, and gates hand-overs.
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
-import {verdictsOf, reportText, placeWarningLine, placeRefusalText} from './isolation-core.mjs';
+import {verdictsOf, reportText, placeRefusalText} from './isolation-core.mjs';
 import {containedPlaceOf, hostFile} from './models.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
@@ -41,11 +41,9 @@ export function placeGate(ctx, repo = ctx.repo) {
   try { mode = containedPlaceOf(env, ctx.kitRoot); } catch (e) {
     throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${String(e.message).split('\n')[0]}.`, NOTHING_WRITTEN);
   }
+  if (mode !== 'required') return null;
   const runTry = ctx.tryRoutes ?? tryRoutes;
   const verdicts = runTry({repo, env, localFirst: true});
   if (verdicts?.ok) return null;
-  if (mode === 'required') {
-    throw refuse('place-open', 'stop', placeRefusalText(verdicts, hostFile(env)), NOTHING_WRITTEN);
-  }
-  return placeWarningLine(verdicts);
+  throw refuse('place-open', 'stop', placeRefusalText(verdicts, hostFile(env)), NOTHING_WRITTEN);
 }

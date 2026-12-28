@@ -9,7 +9,7 @@ import {targetOf, stageOf, checkout, draftDir, collapse} from './target.mjs';
 
 import {SETTLES, TOUCHES, findingsOf as coreFindingsOf, withLine, idOf} from './finding-core.mjs';
 import {readLedger} from './records.mjs';
-import {git, readsChanged} from './git-store.mjs';
+import {git, asCommand, readsChanged} from './git-store.mjs';
 import {hv} from './target-core.mjs';
 export {readLedger, idOf};
 export const findingsOf = (text, label = null) => coreFindingsOf(parseLedger, text, label);
@@ -42,7 +42,8 @@ const isDelivery = (text, f) => {
   const e = parseLedger(text).entries.find((x, k) => (x.number ?? k + 1) === f.entry);
   return !!e && hv(e, 'kind') === 'delivery-review';
 };
-export function settle(ctx, {name, refs, ref, status, touches, why, owner}) {
+const settleInCommand = asCommand(settle); export {settleInCommand as settle};
+function settle(ctx, {name, refs, ref, status, touches, why, owner}) {
   const {repo, t, dir} = context(ctx, name), ids = [].concat(refs ?? ref ?? []), whys = [].concat(why ?? []);
   if (!SETTLES.includes(status)) throw refuse('bad-status', 'retry-safe', `a finding is settled as ${SETTLES.join(', ')}, not "${status ?? ''}".`, NOTHING_WRITTEN);
   if (!TOUCHES.includes(touches)) throw refuse('bad-touches', 'retry-safe', `--touches is one of ${TOUCHES.join(', ')}${touches ? `, not "${touches}"` : ''}.`, NOTHING_WRITTEN);

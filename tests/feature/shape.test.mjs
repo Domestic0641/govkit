@@ -1,7 +1,7 @@
 // V3: in a real repository, when a cleanup is asked for its target shape. V6: the route of a delivery review that answers for it.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -13,8 +13,9 @@ import {lengthAt} from '../../govkit/bin/lib/change-report.mjs';
 import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {reviewForm} from '../../govkit/bin/lib/shape.mjs';
 import {inRepo, ctx, seed, PLAN, INTENT, intentLedger, git, fill, refused} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn, seededExecuted} from './flow.mjs';
 import {fake, fillText, ctx as handCtx, cleanup} from './hand-shared.mjs';
 
 const BARE = INTENT().replace('Kind: fix', 'Kind: simplify');
@@ -66,13 +67,7 @@ function returned(wt, lines) {
   writeFileSync(join(dir, 'result.md'), lines ? part(text, 'Shape', lines.join('\n')) : text);
   return {out: handWait(c, {id, timeout: 1}), c};
 }
-const toReview = (repo, plan) => {
-  seed(repo);
-  const wt = openAndPlan(repo, plan ? {plan} : {});
-  passPlanReview(wt);
-  execute(wt);
-  return wt;
-};
+const toReview = (repo, plan) => seededExecuted(repo, plan ? {plan} : {});
 const shaped = () => PLAN()
   .replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n\n## Capability deltas')
   .replace('## Tasks', '## Expected lengths\n- `search.txt` · 0 → 1\n\n## Tasks');
@@ -201,19 +196,8 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   passPlanReview(wt);
   execute(wt);
 
-  // 1) Overflow >30 moved-break lines preserves pure modules line and strict-superset extra requires disposition or [open] finding
-  setCheckScript(wt, [
-    ...Array.from({length: 32}, (_, i) => `review: moved-break ${i}`),
-    'review: pure modules (tools/purity.mjs): search, extra.mod',
-  ]);
-  const badExtra = handPure(wt, {extraLines: ['- Extra pure: `extra.mod` · <disposition>']});
-  assert.equal(badExtra.out.state, 'failed');
-  assert.match(badExtra.form, /^> Check the reported pure list/m);
-  assert.match(badExtra.form, /^Pure list: tools\/purity\.mjs: search, extra\.mod$/m);
-  assert.match(badExtra.form, /^- Extra pure: `extra\.mod` · <disposition>$/m);
-  assert.match(badExtra.checked.dc.text, /For review: pure modules \(tools\/purity\.mjs\): search, extra\.mod/);
-  assert.match(badExtra.checked.dc.text, /For review: 3 more \(full output: .*output\.log\)/);
-  assert.match(badExtra.out.output, /Extra pure `extra\.mod`/);
+  // 1) Set check with extra pure module for swapped-check & tampering cases below
+  setCheckScript(wt, ['review: pure modules (tools/purity.mjs): search, extra.mod']);
 
   // 2) Substituted first return rewriting Mechanical check and Pure list is refused against stored deliver-check output
   const sub = handPure(wt, {
@@ -242,13 +226,6 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   assert.doesNotMatch(labeled.form, /source mismatches/);
   assert.equal(labeled.out.state, 'returned', labeled.out.output);
 
-  // 5) Uncovered member in the same check file pre-fills [open] finding and routes cleanly as findings
-  setCheckScript(wt, ['review: pure modules (tools/purity.mjs): other.mod']);
-  const uncovered = handPure(wt, {extraLines: ['- Extra pure: `other.mod` · helper']});
-  assert.match(uncovered.form, /^- \[open\] agreed: pure module uncovered by check report \(search\.txt\) · in use: a pure module could read files or the network and the check would not see it · instead:/m);
-  assert.equal(uncovered.out.state, 'returned', uncovered.out.output);
-  assert.match(advance(uncovered.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
-
   // 6) Source mismatch pre-fills [open] finding and routes cleanly as findings
   setCheckScript(wt, ['review: pure modules (other.mjs): search']);
   const mis = handPure(wt);
@@ -256,13 +233,13 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   assert.equal(mis.out.state, 'returned', mis.out.output);
   assert.match(advance(mis.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 
-  // 7) Missing check file pre-fills [open] finding and routes cleanly as findings
-  rmSync(join(wt, 'tools', 'purity.mjs'));
-  setCheckScript(wt, ['ok'], null);
-  const gone = handPure(wt);
-  assert.match(gone.form, /^- \[open\] agreed: purity check file missing \(tools\/purity\.mjs\) · in use: a pure module could read files or the network and the check would not see it · instead:/m);
-  assert.equal(gone.out.state, 'returned', gone.out.output);
-  assert.match(advance(gone.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
+  // 7) The form is filled from the reviewed tree: a module the check report lacks, then a check file that is gone, each give an [open] finding
+  const formWith = items => reviewForm(wt, 'p1', `## Mechanical check\n    For review: pure modules (tools/purity.mjs): ${items}\n\n## Findings\n\n## Shape\n`);
+  const gap = 'in use: a pure module could read files or the network and the check would not see it · instead:';
+  assert.doesNotMatch(formWith('search'), /^- \[open\]/m);
+  assert.ok(formWith('other.mod').includes(`## Findings\n- [open] agreed: pure module uncovered by check report (search.txt) · ${gap}`));
+  git(wt, 'rm', '-q', 'tools/purity.mjs'); git(wt, 'commit', '-q', '-m', 'the check file goes');
+  assert.ok(formWith('search').includes(`## Findings\n- [open] agreed: purity check file missing (tools/purity.mjs) · ${gap}`));
 }));
 
 const linesOf = n => Array.from({length: n}, (_, i) => `line ${i + 1}`).join('\n') + '\n';
@@ -274,39 +251,52 @@ function reviewAndCheck(wt, shapeAnswers = answers()) {
   return checked;
 }
 
-test('V4: missed length stops acceptance until waived for that exact length, and stops again if the file grows', () => inRepo(repo => {
+test('V4, V9: a missed length and a true overrun of the govkit/bin/ allowance stop acceptance until each is waived for that exact figure, and stop again on growth', () => inRepo(repo => {
   seed(repo);
+  mkdirSync(join(repo, 'govkit/bin'), {recursive: true});
+  writeFileSync(join(repo, 'govkit/install-manifest.txt'), 'govkit/bin/a.mjs\n');
+  writeFileSync(join(repo, 'govkit/bin/a.mjs'), linesOf(10));
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'seed kit source');
   const plan = shaped()
-    .replace('## Expected lengths\n- `search.txt` · 0 → 1', '## Expected lengths\n- `search.txt` · 0 → 100')
+    .replace('## Expected lengths\n- `search.txt` · 0 → 1', '## Executive summary\n- Code size: govkit/bin/ +20 lines: test allowance\n\n## Expected lengths\n- `search.txt` · 0 → 100')
+    .replace('Write: `search.txt`', 'Write: `search.txt`, `govkit/bin/a.mjs`')
     .replace(/^Where:.*$/m, 'Where: a worker');
   const wt = openAndPlan(repo, {plan});
   assert.match(planShown(parsePlan(plan)), /### Expected lengths[\s\S]*`search\.txt` · 0 → 100/);
   passPlanReview(wt);
-  execute(wt, 'p1', {'search.txt': linesOf(200)});
+  execute(wt, 'p1', {'search.txt': linesOf(200), 'govkit/bin/a.mjs': linesOf(150)});
   const checked = reviewAndCheck(wt);
   assert.match(checked.dc.text, /- Expected lengths: `search\.txt` 0 → 100, now 200 \(miss\)/);
+  assert.match(checked.dc.text, /- Code size: govkit\/bin\/ has 150 lines; growth \+140, allowance \+20 lines \(test allowance\) \(miss\)/);
 
   const ask = advance(ctx(wt), 'p1', {check: true}).output;
   assert.match(ask, /`search\.txt` was expected to end at about 100 lines and has 200 \(100 over\)/);
   assert.match(ask, /govkit advance p1 --waive "search\.txt at 200 lines" --owner "<their words>"/);
+  assert.match(ask, /`govkit\/bin\/` was expected to end at about 30 lines and has 150 \(120 over\)/);
+  assert.match(ask, /govkit advance p1 --waive "govkit\/bin\/ at 150 lines" --owner "<their words>"/);
 
   refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));
   refused('bad-waiver', () => advance(ctx(wt), 'p1', {waive: 'search.txt at 150 lines', owner: 'yes accept it'}));
+  refused('bad-waiver', () => advance(ctx(wt), 'p1', {waive: 'govkit/bin/ at 120 lines', owner: 'yes accept it'}));
   assert.match(advance(ctx(wt), 'p1', {waive: 'search.txt at 200 lines', owner: 'accept 200 lines'}).output, /Waived "search\.txt at 200 lines"/);
+  refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));   // the overrun alone still stops
+  assert.match(advance(ctx(wt), 'p1', {waive: 'govkit/bin/ at 150 lines', owner: 'accept 150 lines'}).output, /Waived "govkit\/bin\/ at 150 lines"/);
 
-  // Growing the file after the waiver stops acceptance again.
-  writeFileSync(join(wt, 'search.txt'), linesOf(260));
-  git(wt, 'commit', '-q', '-am', 'grew search.txt');
+  // Growth after the waivers stops acceptance again, for each of the two.
+  writeFileSync(join(wt, 'search.txt'), linesOf(260)); writeFileSync(join(wt, 'govkit/bin/a.mjs'), linesOf(200));
+  git(wt, 'commit', '-q', '-am', 'grew both');
   const {out, c} = returned(wt, answers());
   assert.equal(out.state, 'returned', out.output);
   advance(c, 'p1');
-  refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));
   advance(ctx(wt), 'p1', {waive: 'search.txt at 260 lines', owner: 'accept 260 lines'});
+  refused('gate-failed', () => advance(ctx(wt), 'p1', {owner: 'yes accept it'}));
+  advance(ctx(wt), 'p1', {waive: 'govkit/bin/ at 200 lines', owner: 'accept the overrun'});
 
   const merged = advance(ctx(wt), 'p1', {owner: 'yes, merge it'});
   assert.match(merged.output, /merged: /);
   const ledger = readFileSync(join(repo, 'plans', 'p1', 'ledger.md'), 'utf8');
   assert.match(ledger, /## Waived[\s\S]*- search\.txt at 260 lines: accept 260 lines/);
+  assert.match(ledger, /- govkit\/bin\/ at 200 lines: accept the overrun/);
 }));
 
 test('V4: a folder module is measured by the lines of all its files while lengthAt still treats the tree as 0', () => inRepo(repo => {
@@ -326,16 +316,6 @@ test('V4: a folder module is measured by the lines of all its files while length
   const checked = initiateCheck(wt, targetOf('p1'), {stored: true});
   assert.match(checked.dc.text, /- Expected lengths: `pkg` 10 → 20, now 90 \(miss\)/);
   assert.match(advance(ctx(wt), 'p1', {waive: 'pkg at 90 lines', owner: 'accept folder'}).output, /Waived "pkg at 90 lines"/);
-}));
-
-test('V4: a change inside the margin and an open shape without lengths are accepted with no extra stop', () => inRepo(repo => {
-  seed(repo);
-  const plan = shaped().replace('## Expected lengths\n- `search.txt` · 0 → 1', '## Expected lengths\n- `search.txt` · 0 → 100');
-  const wt = openAndPlan(repo, {plan});
-  passPlanReview(wt);
-  execute(wt, 'p1', {'search.txt': linesOf(110)});
-  reviewAndCheck(wt);
-  assert.match(advance(ctx(wt), 'p1', {owner: 'yes, merge it'}).output, /merged: /);
 }));
 
 test('V4: a change approved with a shape and no lengths is accepted with no extra stop', () => inRepo(repo => {

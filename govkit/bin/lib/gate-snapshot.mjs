@@ -1,7 +1,7 @@
 // Shared change snapshot and four-milestone verdict for `govkit advance` and completion.
-import {git, codeId, commitOf, readAt, changeAt, planAt} from './git-store.mjs';
+import {git, asCommand, codeId, commitOf, readAt, changeAt, planAt} from './git-store.mjs';
 import {parseLedger} from './records-core.mjs';
-import {ratingProblems, raisedSince, uncoveredFiles, mostChanged, raiseNote, raiseLine} from './level-core.mjs';
+import {ratingProblems, raisedSince, uncoveredFiles, mostChanged} from './level-core.mjs';
 import {CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
 import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
@@ -78,7 +78,7 @@ export function minimumProblems(repo, {name, plan, asked}) {
 
 // What was raised on the change's branch since it left the default branch, each with the changed files no entry covers.
 // Nothing here is a gate, so any fault gives an empty list.
-function raisesOf(repo, {name, tip, kitRoot = DEFAULT_KIT_ROOT}) {
+export function raisesOf(repo, {name, tip, kitRoot = DEFAULT_KIT_ROOT}) {
   try {
     const {defRef, config} = settingsInForce(repo), base = git(repo, ['merge-base', defRef, tip]).trim();
     const shas = lines(git(repo, ['log', '--topo-order', '--reverse', '--format=%H', `${base}..${tip}`, '--', `plans/${name}`]));
@@ -89,8 +89,6 @@ function raisesOf(repo, {name, tip, kitRoot = DEFAULT_KIT_ROOT}) {
     return raises.map(raise => ({raise, files: uncoveredFiles(files, prefixes, config.ratingMinimums, raise)}));
   } catch { return []; }
 }
-export const raiseNotes = (repo, change) => raisesOf(repo, change).map(r => raiseNote(r.raise, r.files));
-export const raiseLines = (repo, change) => raisesOf(repo, change).map(r => raiseLine(r.raise));
 
 /** Collect git diff stats, hunks, changed/unplanned files, authorship, and warm-anchor usage. */
 function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirty, loopMinTasks = 3}) {
@@ -125,7 +123,8 @@ function collectGateSnapshot(repo, {name, plan, tip, defRef, ledger, includeDirt
 }
 
 /** The change's snapshot and its four-milestone verdict, from the branch tip, the ledger and the recorded delivery check. */
-export function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', includeDirty = false}) {
+const evaluateChangeInCommand = asCommand(evaluateChange); export {evaluateChangeInCommand as evaluateChange};
+function evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner = '', includeDirty = false}) {
   const {repo} = ctx, kitRoot = ctx.kitRoot ?? DEFAULT_KIT_ROOT, gatesLoaded = loadGatesConfig(repo, {kitRoot});
   const snap = collectGateSnapshot(repo, {name: t.name, plan, tip, defRef, ledger, includeDirty, loopMinTasks: gatesLoaded.config?.thresholds?.execution?.loopMinTasks ?? 4});
   const r = plan.ratings ?? {};

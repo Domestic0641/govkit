@@ -7,7 +7,7 @@ import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {setHeader, targetOf} from '../../govkit/bin/lib/target.mjs';
 import {readsChanged} from '../../govkit/bin/lib/git-store.mjs';
 import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
-import {rateStartingItems, git, ctx, fill, PLAN, openChange, route, built} from './fixtures.mjs';
+import {rateStartingItems, seed, git, ctx, fill, PLAN, openChange, route, built} from './fixtures.mjs';
 
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
 
@@ -24,6 +24,8 @@ export const planned = (repo, o = {}) => built(repo, buildOpenAndPlan, o);
 function buildReviewedStage(repo, o = {}) { const wt = buildOpenAndPlan(repo, o); passPlanReview(wt, o.name ?? 'p1'); return wt; }
 function buildExecutedStage(repo, o = {}) { const wt = buildReviewedStage(repo, o); execute(wt, o.name ?? 'p1', o.files); return wt; }
 export const executed = (repo, o = {}) => built(repo, buildExecutedStage, o);
+function buildSeededExecuted(repo, o) { seed(repo); return buildExecutedStage(repo, o); }
+export const seededExecuted = (repo, o = {}) => built(repo, buildSeededExecuted, o);
 function buildDeliveredStage(repo, o = {}) { const wt = buildExecutedStage(repo, o); passDeliveryReview(wt, o.name ?? 'p1'); return wt; }
 export const delivered = (repo, o = {}) => built(repo, buildDeliveredStage, o);
 export function commitDraft(wt, name, draftFile, action, routeName, to) {

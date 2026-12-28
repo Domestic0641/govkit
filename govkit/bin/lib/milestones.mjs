@@ -1,7 +1,6 @@
 // Four-milestone workflow engine: `next`, `start`, and `advance` directly over `change.md` + `ledger.md` + `gates.yaml`.
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {renderCard, templateOf} from './render.mjs';
 import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, readLedger} from './records.mjs';
@@ -16,10 +15,10 @@ import {NAME, CHANGE_PREFIX, changeFile, planLedger} from './paths.mjs';
 import {readRecord, commitRecords, readResearch, researchIndex} from './store.mjs';
 import {parsePlan, checkPlan, deltaProblems, planWarnings} from './plan.mjs';
 import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
-import {draftEvidenceEntries, standingReviews} from './deliver-core.mjs';
+import {draftEvidenceEntries, standingReviews, fillDeliveryDraft, allowanceToApprove} from './deliver-core.mjs';
 import {hashSections} from './section-hash.mjs';
 import {section} from './complete-core.mjs';
-import {loadGatesConfig} from './gates-config.mjs';
+import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {evaluateChange, minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
@@ -85,7 +84,6 @@ function directChangeWarnings(repo, kitRoot = DEFAULT_KIT_ROOT) {
   } catch { return []; }
 }
 
-const DEFAULT_KIT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const plannerTitle = (ctx, t) => (ctx?.repo && sameFolder(ctx.cwd ?? ctx.repo, changeFolder(ctx.repo, t.name)) ? `planning · ${t.name}` : `main · ${t.name}`);
 export const renameLine = (ctx, t, {phaseOne = false} = {}) => {
@@ -296,7 +294,7 @@ function planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks}) 
   return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`), ...ruleProblems(plan), ...lengthProblems(plan), ...removalTaskProblems(plan)];
 }
 
-function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null) {
+function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null, dc = null) {
   const {repo, kitRoot = DEFAULT_KIT_ROOT} = ctx, draft = join(draftDir(repo, t, 'open'), `plan-ledger.${unit}.md`), raw = existsSync(draft) ? readFileSync(draft, 'utf8') : null;
   const inDrafts = raw !== null && hv(parseLedger(raw).entries[0] ?? {header: []}, 'summary') !== '';
   const res = inDrafts ? {text: raw} : latestHandResult(repo, `${unit}-`, ledger), h = res && !inDrafts ? readJson(join(dirname(res.path), 'hand.json')) : null;
@@ -316,7 +314,8 @@ function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null) {
     }
     const headed = src ? setHeader(setHeader(joined, 'reviewer', src.reviewer), 'base', src.base && commitOf(repo, src.base) ? shortRef(repo, src.base) : (src.base || hv(parseLedger(joined).entries[0], 'base'))) : joined;
     const fixed = src && unit === 'plan-review' ? setHeader(headed, 'level', src.level || 'review') : headed;
-    return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, ...(unit === 'delivery-review' ? returnedReview(ctx, {repo, name: t.name, text: fixed, inDrafts}) : {checked: validateDraft(kitRoot, fixed)})};
+    const filled = unit === 'delivery-review' ? fillDeliveryDraft(fixed, dc, {inDrafts}) : fixed;
+    return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, ...(unit === 'delivery-review' ? returnedReview(ctx, {repo, name: t.name, text: filled, inDrafts}) : {checked: validateDraft(kitRoot, filled)})};
   }
   return {returned: false, none: unit === 'plan-review' && due === null, confirm: due === 'check', out: outFor(ctx, {target: t.label, action: unit}), ...stale};
 }
@@ -433,9 +432,9 @@ function advanceRun(ctx, name, opts = {}) {
     f.missingProof = plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [];
   }
   if (step === 'delivery-review') f.ratingProblems = tooLow();
-  if (step === 'plan') { f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); }
+  if (step === 'plan') { f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); f.newAllowance = isKitSource(repo) && allowanceToApprove(plan.meaning?.['Executive summary'], ledger); }
   if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
-  if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, step === 'plan-review' ? due : ev.deliveryDue);
+  if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, step === 'plan-review' ? due : ev.deliveryDue, ev.readiness?.dc ?? null);
   if (step === 'execute') {
     const stamp = {date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')}, recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
     const pending = pendingQueue(repo, t.name), many = ev.verdict.execution.mode === 'worker' && pending.length >= 2, evidence = join(draftDir(repo, t, 'open'), 'plan-ledger.evidence.md');

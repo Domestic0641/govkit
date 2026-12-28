@@ -1,17 +1,16 @@
 // The watcher of one hand-over: a detached process that waits for the worker's session to end, tells the handing session once, and leaves
 // `watch.json` beside the hand's own record. The notice is a courtesy; the hand's record and the timed check stay the result.
 import {spawn} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {HAND} from './paths.mjs';
 import {launcherFor, processRef, workerState} from './launch.mjs';
 import {waitWorker, notifySession} from './turns.mjs';
 import {firstLine} from './launch-core.mjs';
+import {readJson, sleep} from './hand-store.mjs';
 import {recordReturn} from './hand-takein.mjs';
 
 const HOUR = 3_600_000, SLICE_S = 540;
-const readJson = file => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
-const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
 
 // Starts the watcher of hand `id` as a detached child, the way a background check is started. Returns its process reference.
 export function startWatcher({repo, id, env = process.env}) {

@@ -14,12 +14,11 @@ import {heldBy, remember} from './session.mjs';
 import {LEDGER_DRAFT} from './plan-state-core.mjs';
 import {acceptedCompletionOf, hasAcceptedCompletion} from './plan-state.mjs';
 import {ID as HAND_ID} from './hand-core.mjs';
-import {handDirs} from './hand-store.mjs';
+import {handDirs, readJson} from './hand-store.mjs';
 
 export const SLOT = '<!-- slot: inputs -->';
 const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() && readdirSync(wt).length === 0);
 const continuationFile = wt => join(wt, '.govkit', 'continuation');
-const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 
 export function placeToken(wt) {
   if (!wt) return null;

@@ -1,7 +1,7 @@
 // Feature tests for the serial loop engine: cases that read a plan, record or proof input from git, lock a file store, or inspect a real process.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync} from 'node:fs';
+import {writeFileSync, writeSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -147,6 +147,32 @@ test('the worktree proof runs the task\'s approved command against uncommitted e
     const slow = worktreeProof(repo, {name: 'demo', proof: {command: 'run slow-proof', expected: 'nothing'}, limit: 0.1, spawn: () => ({status: null, signal: 'SIGKILL', error: Object.assign(new Error('spawnSync ETIMEDOUT'), {code: 'ETIMEDOUT'})})});
     assert.equal(slow.verdict, 'timed out');
     assert.equal(existsSync(join(repo, '.git', 'govkit')), false, 'no verification run is claimed');
+  });
+});
+
+test('V3: worktreeProof names the failing test in TAP and spec reports and asks for no times file', () => {
+  inRepo(repo => {
+    const seen = [];
+    const spawn = (cmd, args, opts) => {
+      seen.push({cmd, args, env: opts?.env ?? {}});
+      const text = args[1] === 'node --test tap.test.mjs'
+        ? 'TAP version 13\nnot ok 1 - tap failure name\n  ---\n  failureType: testCodeFailure\n  ---\n'
+        : '✖ spec failure name (1.2ms)\nℹ tests 1\nℹ fail 1\n';
+      writeSync(opts.stdio[1], text);
+      return {status: 1, signal: null};
+    };
+    const tap = worktreeProof(repo, {name: 'demo', proof: '`node --test tap.test.mjs` passes', spawn});
+    assert.equal(tap.ok, false);
+    assert.match(tap.boundedOutput, /tap failure name/);
+    assert.equal(tap.times, undefined);
+    const spec = worktreeProof(repo, {name: 'demo', proof: '`node --test spec.test.mjs` passes', spawn});
+    assert.equal(spec.ok, false);
+    assert.match(spec.boundedOutput, /spec failure name/);
+    assert.equal(spec.times, undefined);
+    for (const call of seen) {
+      assert.equal(call.env.GOVKIT_TEST_TIMES, undefined, 'no times file env var is passed');
+      assert.doesNotMatch(call.args[1], /--test-reporter|test-times\.mjs/, 'no times reporter is injected');
+    }
   });
 });
 

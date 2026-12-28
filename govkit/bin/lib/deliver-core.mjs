@@ -36,7 +36,7 @@ function proofCoveredByCheck(spec, command) {
 }
 const proofAction = {passed: 'covered', pending: 'defer'};
 const proofChoice = (spec, checkCommand, setCommands, act, single) => {
-  if (proofCoveredByCheck(spec, checkCommand)) return {spec, action: act};
+  if (single && proofCoveredByCheck(spec, checkCommand)) return {spec, action: act};
   const set = act === 'defer' && single ? setCommands.find(cmd => proofCoveredByCheck(spec, cmd)) : null;
   return set ? {spec, action: 'defer', set: set.join(' ')} : {spec, action: 'run'};
 };
@@ -170,9 +170,26 @@ export const usableSnapshot = s => !!s && typeof s === 'object' && !Array.isArra
 export const changedPaths = (was, now, side) => { const a = was?.[side] ?? {}, b = now?.[side] ?? {}; return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p]).sort(); };
 export const reuseSentence = ({since, notRun}) => `Reused: the code is unchanged since the check at ${String(since).slice(0, 9)}; not run again: ${notRun} (--fresh runs everything again).`;
 
-// The size budget warns and never blocks: a line only when govkit/bin/ is left over budget (head is null when it was not touched).
-export const sizeLine = ({base = 0, head = null, max = null, summary = ''} = {}) => head === null || max === null || head <= max ? ''
-  : `- Code size: govkit/bin/ has ${head} lines, ${head - max} over its budget of ${max}; this change's own growth ${head < base ? '' : '+'}${head - base} · ${codeSizeOf(summary) ?? 'the plan gives no reason'}`;
+// The allowance in the summary's "Code size" line: `govkit/bin/ +<n> lines` or `-<n> lines`, then its reason.
+export function binAllowance(summary) {
+  const m = /^govkit\/bin\/\s*([+-]\d+)\s+lines\b[\s:·—-]*(.*)$/.exec((codeSizeOf(summary) ?? '').trim());
+  return m && {figure: Number(m[1]), reason: m[2]};
+}
+// True while the owner has not agreed to this very figure and reason: the last plan they approved themselves showed no such line.
+export function allowanceToApprove(summary, entries) {
+  const own = entries.findLast(e => hv(e, 'kind') === 'approval' && hv(e, 'route') === 'plan approved' && !hv(e, 'authority').startsWith('auto-approved'));
+  return binAllowance(summary) !== null && !own?.body.includes(`Code size: ${codeSizeOf(summary).trim()}\n`);
+}
+// More than 100 lines and more than 25% over the allowance (+0 without a figure) is a miss, waived like a missed length.
+export function binMiss({base, head, summary = ''}) {
+  const figure = binAllowance(summary)?.figure ?? 0, over = head - base - figure;
+  return over > 100 && over * 4 > Math.abs(figure) ? {path: 'govkit/bin/', expected: base + figure, actual: head, waiver: `govkit/bin/ at ${head} lines`} : null;
+}
+const signed = n => `${n < 0 ? '' : '+'}${n}`;
+export function sizeLine({base, head, summary = ''}) {
+  const {figure, reason} = binAllowance(summary) ?? {figure: 0, reason: 'no figure in the plan'};
+  return `- Code size: govkit/bin/ has ${head} lines; growth ${signed(head - base)}, allowance ${signed(figure)} lines (${reason || 'no reason given'})${binMiss({base, head, summary}) ? ' (miss)' : ''}`;
+}
 // The lines acceptance repeats (the report, the size budget and the everyday overrun), as recorded by the last delivery review, else by the current check's text.
 export function recordedLines(entries, current = '') {
   const review = entries.findLast(e => hv(e, 'kind') === 'delivery-review'), text = (review ? recordedCheck(review)?.mech : current) ?? '';
@@ -197,6 +214,13 @@ const verdictFlag = (task, verdict) => verdict === 'timed out' ? (task === 'proj
   : verdict === 'observation' ? `proof is an observation only, task ${task}` : null;
 export const flagFor = (task, verdict, flags) => { const f = verdictFlag(task, verdict); if (f) flags.push(f); };
 export const fillDelivery = (raw, dc) => !dc ? raw : raw.replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.proofs}\n`).replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (a, h) => `${h}${dc.mech}\n`);
+// Fills a session-written delivery-review draft whose check sections hold no recorded check; a reviewer's returned entry is never changed.
+export function fillDeliveryDraft(text, dc, {inDrafts = false} = {}) {
+  if (!inDrafts || !dc) return text;
+  let e = null; try { e = parseLedger(text).entries[0] ?? null; } catch { return text; }
+  if (!e || /^independent\b/.test(hv(e, 'reviewer')) || recordedCheck(e)) return text;
+  return fillDelivery(text, dc);
+}
 const inputsKey = x => JSON.stringify([x.version, x.project, x.policyDigest ?? null, x.fixes ?? null, x.proofs ?? {}]);
 export const sameInputs = (was, now) => !!was && !!now && inputsKey(was) === inputsKey(now);
 

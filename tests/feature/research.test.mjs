@@ -11,7 +11,7 @@ import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {commitRecords, researchIndex, splitResearch, readRecord, readResearch} from '../../govkit/bin/lib/store.mjs';
 import {researchFile} from '../../govkit/bin/lib/paths.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
-import {researchDraft, submitDraft, NOLAUNCH} from './fixtures.mjs';
+import {researchDraft, submitDraft, NOLAUNCH, newRepo} from './fixtures.mjs';
 import {readStart, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
@@ -28,8 +28,7 @@ const refused = (fn, code = 'no-such-research') => assert.throws(fn, e => e inst
 
 function inRepo(fn) {
   const repo = tmp('kit-research-test-');
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
+  newRepo(repo);
   writeFileSync(join(repo, 'README.md'), 'hello\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
   return fn(repo);

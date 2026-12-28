@@ -7,7 +7,7 @@ import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {deliveredTasks, proveStaleTasks} from '../../govkit/bin/lib/deliver.mjs';
-import {git, seed, approveIntent, ctx, PLAN} from './fixtures.mjs';
+import {git, seed, approveIntent, ctx, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, commitDraft} from './flow.mjs';
 import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {loopCommand} from '../../govkit/bin/lib/loop.mjs';
@@ -15,6 +15,8 @@ import {inRepo, ctx as handCtx, begin, question, drafts, handJson, writeResult, 
 import {updateStart} from '../../govkit/bin/lib/target.mjs';
 
 after(cleanup);
+
+function buildDelivered(repo) { seed(repo); approveIntent(repo); const wt = openAndPlan(repo, {}); passPlanReview(wt); execute(wt, 'p1'); return wt; }
 
 test('a hand-over whose worker wrote no result fails, and waiting again leaves it exactly as it failed', () => {
   inRepo(repo => {
@@ -33,9 +35,7 @@ test('a hand-over whose worker wrote no result fails, and waiting again leaves i
 
 test('a later task committing its own files leaves an earlier task delivered; a change to the earlier task\'s file does not', () => {
   inRepo(repo => {
-    seed(repo); approveIntent(repo);
-    const wt = openAndPlan(repo, {}), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); }, planPath = join(wt, 'plans/p1/change.md');
-    passPlanReview(wt); execute(wt, 'p1');
+    const wt = built(repo, buildDelivered), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); }, planPath = join(wt, 'plans/p1/change.md');
     assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'the first task delivered');
     // A second task, with files of its own, written into the plan: the first task's own terms are untouched.
     writeFileSync(planPath, readFileSync(planPath, 'utf8').replace(/\n+$/, '') + `
@@ -176,9 +176,7 @@ test('a worker\'s cost, returned or failed, names the model in the agent record 
 
 test('a finished task whose code moved is proven again in a clean snapshot: pass files done evidence, fail files partly done once, dryRun writes nothing', () => {
   inRepo(repo => {
-    seed(repo); approveIntent(repo);
-    const wt = openAndPlan(repo, {}), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
-    passPlanReview(wt); execute(wt, 'p1');
+    const wt = built(repo, buildDelivered), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
     const ledgerPath = join(wt, 'plans/p1/ledger.md'), count = () => parseLedger(readFileSync(ledgerPath, 'utf8')).entries.length;
     const stamp = {date: '2026-12-22', session: 's1', base: 'abc1234'};
     writeFileSync(join(wt, 'search.txt'), 'MOVED\n'); commit('code moved');

@@ -16,12 +16,41 @@ export class GitError extends Error {
 // process. The memo belongs to that one call: it is made when the outermost command starts and dropped when it returns (a nested
 // command shares it). Any call through `git()` that is not on the read-only list below empties it, so a commit, a ref update, a
 // worktree, a merge, a checkout or a config write is seen by the next read. A place that changes the repository by another route
-// (a child process, a hook, a wait for another process) calls `readsChanged()`. Outside a command nothing is kept.
+// (a child process, a hook, a wait for another process) calls `readsChanged()`. Outside a command nothing is kept in the memo.
+// Answers that depend only on a full object id (40-64 hex chars) are kept for the process, by repository, in `immutable` (up to 5,000
+// entries, then dropped and started again): `rev-parse`, `cat-file` (not `--batch`) and `ls-tree` for a full id alone or with
+// `^{tree}`, `^{commit}` or `:<path>`, and `mktree` by its input. "Not found" (`null` with `{soft: true}`) is kept there only for a
+// path in a commit or tree that an earlier answer showed to exist in that same repository. A Buffer is always given out as a copy.
 // THE RULE: anything that changes the repository outside `git()` calls `readsChanged()` (the push, the fetch, the project check, the
 // launcher, a child kit, the lock wait). Code not yet wrapped in a command (install, sweep, release) must call it once it is wrapped.
-// Questions asked by a ref name (`log`, `rev-list`, `merge-base`, `rev-parse` of a name) are kept too, although the ref may move; a
-// caller that must see one commit throughout resolves the name to an id once and asks Git by that id (complete.mjs, acceptedRun).
+// Questions asked by a ref name (`log`, `rev-list`, `merge-base`, `rev-parse` of a name) are kept in the memo only, although the ref
+// may move; a caller that must see one commit throughout resolves the name to an id once and asks Git by that id (complete.mjs, acceptedRun).
+const FULL_ID = /^[0-9a-f]{40,64}$/;
+const OBJECT_SPEC = /^([0-9a-f]{40,64})(?:(\^{tree}|\^{commit})|:([\s\S]*))?$/;
+const IMMUTABLE_MAX = 5000;
+const immutable = new Map();
+const seenObjects = new Set(); // `<repo>\0<full id>`
+const markSeen = (repo, id) => { if (FULL_ID.test(id ?? '')) seenObjects.add(`${repo}\0${id}`); };
+const keepImmutable = (key, value) => {
+  if (immutable.size >= IMMUTABLE_MAX) { immutable.clear(); seenObjects.clear(); }
+  immutable.set(key, value);
+};
+const SPEC_OF = {
+  'rev-parse': ([, ...rest]) => {
+    const pos = rest.filter(x => !x.startsWith('-'));
+    return pos.length === 1 && rest.every(x => x === pos[0] || ['--verify', '--quiet', '-q'].includes(x)) ? pos[0] : null;
+  },
+  'cat-file': a => (a.length === 3 && !a[1].startsWith('--batch') ? a[2] : null),
+  'ls-tree': a => (a.includes('--') ? a.slice(1, a.indexOf('--')) : a.slice(1)).find(x => !x.startsWith('-')) ?? null,
+};
+function objectSpec(a) {
+  if (a[0] === 'mktree') return {id: null, hasPath: false};
+  const m = OBJECT_SPEC.exec(SPEC_OF[a[0]]?.(a) ?? '');
+  return m ? {id: m[1], hasPath: m[3] !== undefined} : null;
+}
 let memo = null;
+// `fn` as a command of its own. A module exports the result under the name of `fn`; its own calls of `fn` share the command they run in.
+export const asCommand = fn => (...a) => inCommand(() => fn(...a));
 export function inCommand(fn) {
   if (memo) return fn();
   memo = new Map();
@@ -49,15 +78,24 @@ const afterCall = (a, env) => {
 // Runs `git -C repo …args`. Returns stdout (a string, or a Buffer with {raw: true}). On failure: null with {soft: true}, else a GitError.
 export function git(repo, args, {input, env = {}, soft = false, raw = false} = {}) {
   const asks = askOnly(args), keep = memo && asks && input === undefined;
+  const spec = objectSpec(args), perm = spec !== null && (args[0] === 'mktree' ? input !== undefined : input === undefined);
+  const key = keep || perm ? `${repo}\0${raw}\0${soft}\0${JSON.stringify(env)}\0${args.join('\0')}` : null, permKey = perm ? `${key}\0${input ?? ''}` : null;
+  if (perm && immutable.has(permKey)) { const v = immutable.get(permKey); return raw && v !== null ? Buffer.from(v) : v; }
   if (!asks) afterCall(args, env);
-  const key = keep ? `${repo}\0${raw}\0${soft}\0${JSON.stringify(env)}\0${args.join('\0')}` : null;
   if (keep && memo.has(key)) { const v = memo.get(key); return raw && v !== null ? Buffer.from(v) : v; }
   try {
     const out = execFileSync('git', ['-C', repo, ...args], {input, env: {...process.env, GIT_TERMINAL_PROMPT: '0', ...env}, ...(raw ? {} : {encoding: 'utf8'}), stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 1 << 28});
+    const echoed = args[0] === 'rev-parse' && args.includes(String(out).trim());   // a bare full id comes back whether or not its object exists
+    if (!echoed) for (const id of [spec?.id, ['rev-parse', 'mktree'].includes(args[0]) ? String(out).trim() : null]) markSeen(repo, id);
+    if (perm) keepImmutable(permKey, out);
     if (keep) memo.set(key, out);
     return raw ? Buffer.from(out) : out;
   } catch (e) {
-    if (soft) { if (keep) memo.set(key, null); return null; }
+    if (soft) {
+      if (perm && spec.hasPath && seenObjects.has(`${repo}\0${spec.id}`)) keepImmutable(permKey, null);
+      if (keep) memo.set(key, null);
+      return null;
+    }
     const stderr = String(e.stderr ?? '').trim();
     throw new GitError(`git ${args.slice(0, 2).join(' ')} failed: ${stderr.split('\n')[0] || e.message}`, {args, status: e.status, stderr});
   }
@@ -239,6 +277,14 @@ export function defaultResolution(repo, {defaultRef: given, remote = 'origin'} =
   throw new GitError(`default branch unknown (pass --default <ref>; refs/remotes/${remote}/HEAD is not set, and ${why})`);
 }
 export const defaultRef = (repo, opts) => defaultResolution(repo, opts).ref;
+
+// The local default branch name for `ref`: strips refs/heads/ and any `<remote>/` prefix when that local branch exists.
+export function localDefaultName(repo, ref) {
+  let name = String(ref).replace(/^refs\/heads\//, '');
+  for (const r of (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean))
+    if (name.startsWith(`${r}/`) && commitOf(repo, `refs/heads/${name.slice(r.length + 1)}`)) name = name.slice(r.length + 1);
+  return name;
+}
 
 // The local and published tips of a branch, and which one a reader uses.
 // tip/ref/source: the local branch unless it is missing or a strict ancestor of the published one, then the published one.

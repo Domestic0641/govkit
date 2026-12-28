@@ -3,7 +3,7 @@ import {existsSync, readFileSync, readdirSync, writeFileSync, lstatSync} from 'n
 import {join} from 'node:path';
 import {parseLedger, serializeLedger, newEntry, validateEntry, validateDraft, SEP} from './records.mjs';
 import {commitRecords, researchIndex} from './store.mjs';
-import {git, ConflictError, planAt} from './git-store.mjs';
+import {git, asCommand, readsChanged, ConflictError, planAt} from './git-store.mjs';
 import {HAND, CHANGE_PREFIX, researchFile, draftsDir} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
 import {checkedReview} from './shape.mjs';
@@ -82,14 +82,16 @@ export function pollWorker(ctx, ref, timeout) {
     sleep(Math.min(pollMs, until - Date.now()));
   }
 }
-export function handWait(ctx, {id, timeout = 540}) {
+const handWaitInCommand = asCommand(handWait); export {handWaitInCommand as handWait};
+function handWait(ctx, {id, timeout = 540}) {
   const {repo, folder, file, h} = locateHand(ctx, id);
   if (!isOut(h)) return {output: stateLine(h), state: h.state};
   if (!ctx.launcher) throw noLauncher('the worker cannot be read');
   const {s, ended} = pollWorker(ctx, h.ref, timeout);
+  readsChanged();
   if (!ended) return s.state === 'unknown' ? {output: `${id}: unknown: ${s.detail}\nThen: govkit hand wait ${id}\n`, state: 'unknown'} : {output: `${id}: still running after ${timeout} s (session ${h.ref}); wait again: govkit hand wait ${id}\n`, state: 'running'};
   recordReturn(repo, folder);
-  const r = withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s}));
+  const r = withHandLock(folder, () => { readsChanged(); return takeIn(ctx, {repo, folder, file, id, s}); });
   r.output += afterTakeIn(ctx, {file, filed: r.filed});
   return r;
 }

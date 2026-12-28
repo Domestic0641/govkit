@@ -140,8 +140,9 @@ tool sees these, and nobody checks the reviewer.
 
 - **Owner-only caps** in protected `govkit/config/gates.yaml`: ≤ 120
   scenarios, ≤ 200 policy lines and ≤ 25 lines per card fail
-  `tests/govkit/complexity-budget.test.mjs`. The `govkit/bin/` line budget
-  only warns, in the delivery check and the acceptance ask.
+  `tests/govkit/complexity-budget.test.mjs`. `govkit/bin/` has no
+  cap: each change has an allowance the owner approves with its plan, and
+  only a true overrun of it stops, at acceptance.
 - **Two-incidents + surface-first rule:** never encode a one-off mistake as
   a permanent abort; surface facts to delivery review by default.
 - **Friction is weighed, not alarmed:** a strategic review compares the

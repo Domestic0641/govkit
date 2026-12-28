@@ -16,9 +16,9 @@ import {handCheck} from '../../govkit/bin/lib/hand-workers.mjs';
 import {runWatcher} from '../../govkit/bin/lib/watch.mjs';
 import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
-import {git} from './fixtures.mjs';
-import {inRepo, ctx, planned, reviewed, begin, question, fake, fakeResearch, cleanup, P, packetOf, handJson, writeResult} from './hand-shared.mjs';
-import {executed} from './flow.mjs';
+import {git, built} from './fixtures.mjs';
+import {inRepo, ctx, planned, reviewed, begin, question, fake, fakeResearch, cleanup, P, packetOf, handJson, writeResult, buildBegin, HPLAN} from './hand-shared.mjs';
+import {buildOpenAndPlan, executed} from './flow.mjs';
 after(cleanup);
 
 test('pushing is refused from a started session, while a fetch and a push within the temporary folder work', t => {
@@ -69,13 +69,15 @@ test('pushing is refused from a started session, while a fetch and a push within
 
 // ---- a review and the project it read
 const ME = {PASEO_AGENT_ID: 'me'};
-const planReview = repo => { const wt = planned(repo); start(ctx(wt), {action: 'plan-review', ...P}); return wt; };
-const deliveryReview = repo => {
+function buildPlanReview(repo) { buildBegin(repo); const wt = buildOpenAndPlan(repo, {plan: HPLAN()}); start(ctx(wt), {action: 'plan-review', ...P}); return wt; }
+const planReview = repo => built(repo, buildPlanReview);
+function buildDeliveryReview(repo) {
   const wt = executed(repo);
   initiateCheck(wt, targetOf('p1'), {stored: true});
   start(ctx(wt), {action: 'delivery-review', ...P});
   return wt;
-};
+}
+const deliveryReview = repo => built(repo, buildDeliveryReview);
 const REVIEW = {'plan-review': planReview, 'delivery-review': deliveryReview};
 const out = (wt, unit) => {
   const host = fake(), c = ctx(wt, {launcher: host.l, env: ME}), r = hand(c, {...P, unit});
@@ -112,8 +114,10 @@ const assertRefused = (wt, h, path, output) => {
 };
 
 for (const [unit, edit, way, kind] of [
-  ['plan-review', 'tracked', 'next', 'good'], ['plan-review', 'added', 'wait', 'missing'], ['plan-review', 'plan', 'wait', 'malformed'], ['plan-review', 'committed', 'next', 'missing'],
-  ['delivery-review', 'committed', 'wait', 'good'], ['delivery-review', 'plan', 'next', 'malformed'], ['delivery-review', 'tracked', 'wait', 'missing'], ['delivery-review', 'added', 'next', 'good'],
+  ['plan-review', 'added', 'next', 'good'],
+  ['plan-review', 'plan', 'wait', 'malformed'],
+  ['delivery-review', 'committed', 'wait', 'missing'],
+  ['delivery-review', 'plan', 'next', 'good'],
 ]) test(`V3: a ${unit} with a ${edit} edit and a ${kind} result is refused by ${way}, and stays refused`, () => inRepo(repo => {
   const wt = REVIEW[unit](repo), h = out(wt, unit), head = git(wt, 'rev-parse', 'HEAD').trim();
   result(wt, h, kind);

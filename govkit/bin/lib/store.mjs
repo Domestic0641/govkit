@@ -1,5 +1,5 @@
 // Reading and committing records on the records branch. Nothing here touches a working tree.
-import {readsChanged, branchTip, commitOf, defaultResolution, readAt, readMany, readListed, listAt, listEntriesAt, commitFiles, ConflictError} from './git-store.mjs';
+import {readsChanged, branchTip, commitOf, defaultResolution, readAt, readListed, listAt, listEntriesAt, commitFiles, ConflictError} from './git-store.mjs';
 import {readConfig} from './config.mjs';
 import {RECORDS_BRANCH, RESEARCH_DIR, recordOf, researchFile} from './paths.mjs';
 import {appendOnly, parseLedger, serializeLedger} from './records.mjs';
@@ -20,10 +20,6 @@ const changes = (path, old, now) => recordOf(path).record !== 'follow-ups' ? app
 export function readRecord(repo, path, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? readAt(repo, tip, path) : null; }
 export function listRecordEntries(repo, dir, {remote} = {}) { const tip = tipOf(repo, remote); return tip ? listEntriesAt(repo, tip, dir) : new Map(); }
 export function listRecords(repo, dir, opts) { return [...listRecordEntries(repo, dir, opts).keys()]; }
-export function readRecords(repo, paths, {remote} = {}) {
-  const tip = tipOf(repo, remote);
-  return tip ? readMany(repo, tip, paths) : new Map();
-}
 // The research entries as {n, path}, by number: a tree listing, no file is read.
 const researchNumber = path => Number(/^research\/(\d+)-/.exec(path)?.[1]);
 const researchItemsOf = entries => [...entries.keys()].filter(p => recordOf(p)).map(path => ({n: researchNumber(path), path})).sort((a, b) => a.n - b.n);
@@ -55,6 +51,12 @@ export function commitRecords({repo, files, message, afterCheck, expect = {}, re
   if (problems.length) throw new Error(`a ledger may only be appended to:\n${problems.join('\n')}`);
   const outFiles = addPrivate && !files.some(f => f.path === RECORDS_PRIVATE) && readRecord(repo, RECORDS_PRIVATE, {remote: useRemote}) === null ? [...files, {path: RECORDS_PRIVATE, content: PRIVATE_TEXT}] : files;
   afterCheck?.(); readsChanged();   // a seam for tests: another writer may commit here
+  const savingResearch = files.filter(f => f.content !== null && recordOf(f.path)?.record === 'research');
+  const researchTwins = old => {
+    if (!savingResearch.length || !old) return [];
+    const taken = listAt(repo, old, RESEARCH_DIR);
+    return savingResearch.flatMap(f => taken.filter(p => p !== f.path && researchNumber(p) === researchNumber(f.path)));
+  };
   // The tip may move between the check above and the commit: check again against the tip the commit is built on.
   return commitFiles({repo, branch: RECORDS_BRANCH, files: outFiles, message, remote: useRemote, beforeUpdate: ctx => {
     const late = [], latePaths = [];
@@ -67,8 +69,7 @@ export function commitRecords({repo, files, message, afterCheck, expect = {}, re
     }
     if (late.length) throw new ConflictError(`a ledger may only be appended to (the branch moved while committing):\n${late.join('\n')}`, latePaths);
     // Two sessions may take one research number under different slugs: the second finds the first's file at the tip.
-    const taken = ctx.old ? listAt(repo, ctx.old, RESEARCH_DIR) : [];
-    const twins = files.filter(f => f.content !== null && recordOf(f.path)?.record === 'research').flatMap(f => taken.filter(p => p !== f.path && researchNumber(p) === researchNumber(f.path)));
+    const twins = researchTwins(ctx.old);
     if (twins.length) throw new ConflictError(`another session already filed research entry ${researchNumber(twins[0])} (${twins.join(', ')}); nothing was committed`, twins);
     const moved = Object.entries(expect).filter(([path, text]) => (ctx.old ? readAt(repo, ctx.old, path) : null) !== (text ?? null)).map(([path]) => path);
     if (moved.length) throw new ConflictError(`another session changed ${moved.join(', ')} on the records branch since it was read; nothing was committed`, moved);

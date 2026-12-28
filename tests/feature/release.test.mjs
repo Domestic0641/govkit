@@ -9,6 +9,7 @@ import {join} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {release as cutRelease} from '../../govkit/bin/lib/release.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const here = join(import.meta.dirname, '..', '..');
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});
@@ -22,7 +23,7 @@ const yaml = exit => `publication: manual\ncheck:\n  command: ["node", "-e", "co
 let base;
 before(() => {
   base = mk('govkit-rel-base-');
-  git(base, 'init', '-q', '-b', 'main'); git(base, 'config', 'user.name', 'T'); git(base, 'config', 'user.email', 't@example.com');
+  newRepo(base);
   cpSync(join(here, 'govkit'), join(base, 'govkit'), {recursive: true});
   writeFileSync(join(base, 'govkit.yaml'), yaml(0));
   git(base, 'add', '-A'); git(base, 'commit', '-q', '-m', 'kit');

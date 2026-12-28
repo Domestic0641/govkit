@@ -8,17 +8,16 @@ import {templateOf} from './render.mjs';
 import {planLedger} from './paths.mjs';
 import {roundsSince as coreRoundsSince} from './finding-core.mjs';
 import {
-  withoutInstructions, parseLedger,
+  KEY, withoutInstructions, parseLedger,
   entryDef as coreEntryDef,
   seedDuePlanSections as coreSeedDuePlanSections,
   newEntry as coreNewEntry, validateEntry as coreValidateEntry,
 } from './records-core.mjs';
 export {
-  SEP, COMMAND_MARK, isInstruction, withoutInstructions, parseLedger, serializeLedger, REQUIRED, dueText,
-  sharedGuidance, appendEntry, appendOnly,
+  SEP, isInstruction, withoutInstructions, parseLedger, serializeLedger, REQUIRED,
+  appendEntry, appendOnly,
 } from './records-core.mjs';
 
-const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 
 // ---- the definition of one kind of entry, from its template

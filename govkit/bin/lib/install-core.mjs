@@ -26,7 +26,7 @@ const tagKey = t => { const m = TAG_RE.exec(t); return m ? [Number(m[1]), Number
 export const compareTags = (a, b) => { const x = tagKey(a), y = tagKey(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 export const sortTags = tags => tags.filter(t => TAG_RE.test(t)).sort(compareTags);
 export const parseManifest = text => String(text).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-const stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, tail);
+export const stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, tail);
 
 // ---- the rules block of AGENTS.md
 // Where the block is in a text: {none: true}, {problem}, or {start, end} (end is past the END line's newline). A marker counts only at the start of a line.

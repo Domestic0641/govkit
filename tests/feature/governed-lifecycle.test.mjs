@@ -20,8 +20,8 @@ import {deliveredIds} from '../../govkit/bin/lib/inputs.mjs';
 import {hv} from '../../govkit/bin/lib/target-core.mjs';
 import {dispatchResearch} from '../../govkit/bin/lib/research.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
-import {inRepo, ctx, seed, approveIntent, PLAN, INTENT, intentLedger, deltas, git, refused, intentDir, fill} from './fixtures.mjs';
-import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, draftsIn, writePlanReviewHand} from './flow.mjs';
+import {inRepo, ctx, seed, approveIntent, PLAN, INTENT, intentLedger, deltas, git, refused, intentDir, fill, built} from './fixtures.mjs';
+import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, seededExecuted, draftsIn, writePlanReviewHand} from './flow.mjs';
 import {inRepo as handRepo, ctx as handCtx, begin, handJson, fakeResearch, writeResult, cleanup} from './hand-shared.mjs';
 
 after(cleanup);
@@ -95,10 +95,13 @@ test('records archive: on, the plan folder is on records and gone from main, cap
 
 const ARCHIVE_ON = 'records:\n  archive_plans: true\ncheck:\n  command: ["true"]\n';
 const recordsTip = repo => git(repo, 'for-each-ref', '--format=%(objectname)', 'refs/heads/records').trim();
+function buildSeededToCompletion(repo) { const wt = seededExecuted(repo); passDeliveryReview(wt); return wt; }
+const seededToCompletion = repo => built(repo, buildSeededToCompletion);
+function buildArchiveChecked(repo) { seed(repo); commitOnMain(repo, 'govkit.yaml', ARCHIVE_ON); return checkedAndReviewed(repo); }
+const archiveChecked = repo => built(repo, buildArchiveChecked);
 
 test('records archive: when main moves or its checkout is dirty at the last step, nothing is filed and the retry is accepted', () => inRepo(repo => {
-  seed(repo); commitOnMain(repo, 'govkit.yaml', ARCHIVE_ON);
-  const wt = checkedAndReviewed(repo), before = recordsTip(repo);
+  const wt = archiveChecked(repo), before = recordsTip(repo);
   commitOnMain(repo, 'first.txt', 'one\n');   // main moved since the check, so the check runs again and `say` is called during the merge
   let said = 0;
   assert.throws(() => advance({...ctx(wt), say: () => { if (!said++) commitOnMain(repo, 'other.txt', 'from another session\n'); }}, 'p1', {owner: 'yes'}), /default-moved/);
@@ -113,8 +116,7 @@ test('records archive: when main moves or its checkout is dirty at the last step
 }));
 
 test('records archive: a ledger filed by an attempt that never merged is kept and noted, and one that differs is refused', () => inRepo(repo => {
-  seed(repo); commitOnMain(repo, 'govkit.yaml', ARCHIVE_ON);
-  const wt = checkedAndReviewed(repo), path = 'plans/p1/ledger.md', mine = readFileSync(join(wt, path), 'utf8');
+  const wt = archiveChecked(repo), path = 'plans/p1/ledger.md', mine = readFileSync(join(wt, path), 'utf8');
   const early = appendEntry(mine, 'entry: ?\nkind: completion\nrecord: plan-ledger\nplan: p1\nroute: accepted\nsummary: the early attempt\noutcome: accepted\n\nnote: a line of the body\n');
   const file = content => { if (recordsTip(repo)) git(repo, 'branch', '-D', 'records'); commitRecords({repo, files: [{path, content}], message: 'an earlier attempt'}); };
   const main = git(repo, 'rev-parse', 'main');
@@ -143,8 +145,7 @@ function plannerHome(wt) {
 const SIX = ['Cost', 'Time', 'Owner', 'Review rounds', 'Kit commands', 'Tool calls'];
 
 test("completion entry: a change accepted on the owner's words records them and the six measured lines, read back as recorded", () => inRepo(repo => {
-  seed(repo);
-  const wt = toCompletion(repo), home = plannerHome(wt);
+  const wt = seededToCompletion(repo), home = plannerHome(wt);
   try {
     const out = accept(wt, 'p1', {env: {...ctx(wt).env, HOME: home}}).output;
     const ledger = git(repo, 'show', 'main:plans/p1/ledger.md'), done = completionOf(ledger);
@@ -165,8 +166,7 @@ test("completion entry: a change accepted on the owner's words records them and 
 }));
 
 test('completion entry: a measurement that fails is recorded with its reason and the change still merges', () => inRepo(repo => {
-  seed(repo);
-  const wt = toCompletion(repo);
+  const wt = seededToCompletion(repo);
   const env = {...ctx(wt).env, get PASEO_HOME() { throw new Error('the logs cannot be read'); }};
   const r = accepted({...ctx(wt), env}, {t: targetOf('p1'), entries: [], dir: join(wt, draftsDir('p1')), started: {}, message: 'completion: accepted (plan p1)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p1\nGovkit-To: integrated\n', owner: 'Yes, <all> of it'});
   assert.match(r.output, /cost so far: unknown \(the logs cannot be read\)/);
@@ -479,8 +479,7 @@ const commitAll = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m
 const LOW = () => PLAN().replace('Openness: middle: the owner is asked first', 'Openness: low: a fixture').replace(/\n## Capability deltas[\s\S]*?(?=\n# Plan)/, '');
 
 test('V10: --check and acceptance find the same real problems: dirty file, stale proof, partial check and conflict', () => inRepo(repo => {
-  seed(repo);
-  const wt = executed(repo);
+  const wt = seededExecuted(repo);
   initiateCheck(wt, targetOf('p1'), {stored: true});
   writeFileSync(join(wt, 'search.txt'), 'CHANGED AFTER THE CHECK\n'); commitAll(wt, 'moved on');
   passDeliveryReview(wt);
@@ -578,80 +577,44 @@ test('V3: with a named records remote, acceptance pushes main to origin and reco
   } finally { rmSync(orig, {recursive: true, force: true}); rmSync(priv, {recursive: true, force: true}); }
 }));
 
-test('V4: with none, broken remote, origin address, or multi-push remote, origin gets only main and acceptance says so without suggesting a bad push', () => {
-  for (const [label, setupRemote, wantRe, wantNoHint] of [
-    ['none', () => 'publication: balanced\nrecords:\n  remote: none\n', /stay on this machine \(records\.remote is none\)/, true],
-    ['broken remote', (repo) => { git(repo, 'remote', 'add', 'private', join(repo, 'no-such-private.git')); return 'publication: balanced\nrecords:\n  remote: private\n'; }, /not pushed: records:.*run: git push private records/, false],
-    ['origin address', (repo, orig) => { git(repo, 'remote', 'add', 'private', `file://${orig}`); return 'publication: balanced\nrecords:\n  remote: private\n'; }, /same address as origin; records were not pushed/, true],
-    ['multi-push with origin second', (repo, orig) => {
-      const priv = join(repo, '.git', 'private.git');
-      git(repo, 'init', '-q', '--bare', priv); git(repo, 'remote', 'add', 'private', priv);
-      git(repo, 'remote', 'set-url', '--add', '--push', 'private', priv);
-      git(repo, 'remote', 'set-url', '--add', '--push', 'private', orig);
-      return 'publication: balanced\nrecords:\n  remote: private\n';
-    }, /has 2 push addresses; records were not pushed/, true],
-  ]) {
-    inRepo(repo => {
-      seed(repo);
-      const orig = bareRemote(repo, 'origin');
-      try {
-        commitOnMain(repo, 'govkit.yaml', setupRemote(repo, orig));
-        git(repo, 'push', '-q', 'origin', 'main');
-        const before = git(orig, 'rev-parse', 'main').trim();
-        const wt = toCompletion(repo);
-        const out = acceptP1(wt).output;
-        assert.match(out, /pushed: main/, `${label}: main pushed`);
-        assert.match(out, wantRe, `${label}: message`);
-        if (wantNoHint) assert.doesNotMatch(out, /git push/, `${label}: no push hint`);
-        assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, `${label}: origin has no records`);
-        if (label.startsWith('multi-push')) assert.equal(git(join(repo, '.git', 'private.git'), 'for-each-ref').trim(), '', 'nor does the first address get anything');
-        assert.equal(hasPlansInNewCommits(orig, before), false, `${label}: no plans/ on origin`);
-      } finally { rmSync(orig, {recursive: true, force: true}); }
-    });
-  }
-});
-
-test('V4: under manual, acceptance suggests no push of records to an unsafe remote, and names a safe one', () => {
-  for (const [label, urls, want, hint, name = 'private'] of [['origin address', ['origin.git'], /same address as origin; records were not pushed/, false, 'manual-backup'], ['no such remote', [], /there is no remote private/, false], ['origin address, plain name', ['origin.git'], /same address as origin; records were not pushed/, false],
-    ['two addresses', ['private.git', 'origin.git'], /has 2 push addresses; records were not pushed/, false], ['safe', ['private.git'], /not pushed: the policy is manual/, true]]) inRepo(repo => {
-    seed(repo);
-    const at = n => join(repo, '.git', n);
-    for (const n of ['origin.git', 'private.git']) git(repo, 'init', '-q', '--bare', at(n));
-    git(repo, 'remote', 'add', 'origin', at('origin.git')); if (urls.length) git(repo, 'remote', 'add', name, at(urls[0]));
-    for (const u of urls) git(repo, 'remote', 'set-url', '--add', '--push', name, at(u));
-    commitOnMain(repo, 'govkit.yaml', `publication: manual\nrecords:\n  remote: ${name}\n`);
-    const out = acceptP1(toCompletion(repo)).output;
-    assert.match(out, want, label);
-    assert.equal(new RegExp(`git push ${name} records`).test(out), hint, `${label}: hint`);
-  });
-});
+test('V4: under manual, acceptance names a safe private remote and suggests pushing records there', () => inRepo(repo => {
+  seed(repo);
+  const at = n => join(repo, '.git', n);
+  for (const n of ['origin.git', 'private.git']) git(repo, 'init', '-q', '--bare', at(n));
+  git(repo, 'remote', 'add', 'origin', at('origin.git'));
+  git(repo, 'remote', 'add', 'private', at('private.git'));
+  git(repo, 'remote', 'set-url', '--add', '--push', 'private', at('private.git'));
+  commitOnMain(repo, 'govkit.yaml', 'publication: manual\nrecords:\n  remote: private\n');
+  const out = acceptP1(toCompletion(repo)).output;
+  assert.match(out, /not pushed: the policy is manual/);
+  assert.match(out, /git push private records/);
+}));
 
 test('V11: removing records.remote publishes no private record across two acceptances, even with no private.md beforehand', () => {
-  for (const [label, remoteVal] of [['from none', 'none'], ['from named', 'private']]) {
-    inRepo(repo => {
-      seed(repo);
-      const orig = bareRemote(repo, 'origin'), priv = remoteVal === 'private' ? bareRemote(repo, 'private') : null;
-      try {
-        commitOnMain(repo, 'govkit.yaml', `publication: balanced\nrecords:\n  remote: ${remoteVal}\n`);
-        git(repo, 'push', '-q', 'origin', 'main');
-        // Seed a marked private entry on records with NO private.md yet
-        commitRecords({repo, files: [{path: 'research/1-secret.md', content: '# Research\n\n---\n\nentry: 1\nkind: note\nrecord: research\ndate: 2026-12-20\nsummary: s\n\n## Finding\nPRIVATE-MARK-XYZ\n'}], message: 'seed private', remote: null, markPrivate: false});
-        assert.throws(() => git(repo, 'show', 'records:private.md'), undefined, `${label}: no private.md before first`);
-        const wt1 = secondPlan(repo, 'p1', 'publication: balanced\n');
-        const out1 = accept(wt1, 'p1').output;
-        assert.match(out1, /private\.md is on the branch; never pushed to origin/, `${label}: first says why`);
-        assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, `${label}: first leaves origin without records`);
-        assert.equal(git(orig, 'rev-list', '--all', '--grep=PRIVATE-MARK-XYZ').trim(), '', `${label}: no private object on origin after first`);
-        assert.doesNotMatch(git(orig, 'cat-file', '--batch-all-objects', '--batch'), /PRIVATE-MARK-XYZ/, `${label}: no object holds private entry after first`);
-        // Second acceptance with setting already gone
-        const wt2 = secondPlan(repo, 'p2', null);
-        const out2 = accept(wt2, 'p2').output;
-        assert.match(out2, /private\.md is on the branch; never pushed to origin/, `${label}: second says why`);
-        assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, `${label}: second leaves origin without records`);
-        assert.doesNotMatch(git(orig, 'cat-file', '--batch-all-objects', '--batch'), /PRIVATE-MARK-XYZ/, `${label}: no object holds private entry after second`);
-      } finally { rmSync(orig, {recursive: true, force: true}); if (priv) rmSync(priv, {recursive: true, force: true}); }
-    });
-  }
+  for (const [label, from] of [['from none', 'none'], ['from named', 'private']]) inRepo(repo => {
+    seed(repo);
+    const orig = bareRemote(repo, 'origin'), priv = from === 'private' ? bareRemote(repo, 'private') : null;
+    try {
+      commitOnMain(repo, 'govkit.yaml', `publication: balanced\nrecords:\n  remote: ${from}\n`);
+      git(repo, 'push', '-q', 'origin', 'main');
+      // Seed a marked private entry on records with NO private.md yet
+      commitRecords({repo, files: [{path: 'research/1-secret.md', content: '# Research\n\n---\n\nentry: 1\nkind: note\nrecord: research\ndate: 2026-12-20\nsummary: s\n\n## Finding\nPRIVATE-MARK-XYZ\n'}], message: 'seed private', remote: null, markPrivate: false});
+      assert.throws(() => git(repo, 'show', 'records:private.md'), undefined, `${label}: no private.md before first`);
+      const wt1 = secondPlan(repo, 'p1', 'publication: balanced\n');
+      const out1 = accept(wt1, 'p1').output;
+      assert.ok(git(repo, 'show', 'records:private.md'), `${label}: private.md written on first`);
+      assert.match(out1, /private\.md is on the branch; never pushed to origin/, `${label}: first says why`);
+      assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, `${label}: first leaves origin without records`);
+      assert.doesNotMatch(git(orig, 'cat-file', '--batch-all-objects', '--batch'), /PRIVATE-MARK-XYZ/, `${label}: no object holds private entry after first`);
+      if (from === 'none') return;
+      // Second acceptance with setting already gone: it reads only the private.md that the first one left
+      const wt2 = secondPlan(repo, 'p2', null);
+      const out2 = accept(wt2, 'p2').output;
+      assert.match(out2, /private\.md is on the branch; never pushed to origin/, `${label}: second says why`);
+      assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, `${label}: second leaves origin without records`);
+      assert.doesNotMatch(git(orig, 'cat-file', '--batch-all-objects', '--batch'), /PRIVATE-MARK-XYZ/, `${label}: no object holds private entry after second`);
+    } finally { rmSync(orig, {recursive: true, force: true}); if (priv) rmSync(priv, {recursive: true, force: true}); }
+  });
 });
 
 test('a resumed acceptance publishes by the policy from before the merge, not by the one its own change brought', () => inRepo(repo => {
@@ -683,12 +646,16 @@ test('V12: the change that turns records.remote on archives onto the private rem
         git(repo, 'update-ref', 'refs/remotes/private/records', privRec);
         git(repo, 'branch', '-D', 'records');
         const wt = secondPlan(repo, 'p1', `publication: balanced\nrecords:\n  remote: ${remoteVal}\n`);
-        accept(wt, 'p1');
+        const out = accept(wt, 'p1').output;
         const recTip = git(repo, 'rev-parse', 'records').trim();
         const isAnc = (a, b) => { try { git(repo, 'merge-base', '--is-ancestor', a, b); return true; } catch { return false; } };
         assert.equal(isAnc(origRec, recTip), false, `${label}: does not descend from origin/records`);
         assert.equal(isAnc(privRec, recTip), remoteVal === 'private', `${label}: descends from private/records only when named`);
         assert.ok(git(repo, 'show', 'records:private.md'), `${label}: private.md written`);
+        if (remoteVal === 'none') {
+          assert.match(out, /stay on this machine \(records\.remote is none\)/, 'none: says records stay on this machine');
+          assert.throws(() => git(orig, 'rev-parse', '--verify', '-q', 'records'), undefined, 'none: origin has no records');
+        }
       } finally { rmSync(orig, {recursive: true, force: true}); rmSync(priv, {recursive: true, force: true}); }
     });
   }

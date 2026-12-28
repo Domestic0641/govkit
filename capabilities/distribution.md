@@ -12,17 +12,17 @@
 (plan `phase-b-reset`)
 
 ### Requirement: One command installs or updates projects (R2)
-`govkit install`, `govkit update`, and `govkit update-all` install and upgrade the kit in hosted projects cleanly.
+`govkit install`, `govkit update`, and `govkit update --all` install and upgrade the kit in hosted projects cleanly.
 
 #### Scenario: Installing or updating a hosted project
 - WHEN a project installs or updates to a release tag
 - THEN the kit's managed files and static rules block in `AGENTS.md` are updated without overwriting the project's own rules or files
 
 #### Scenario: Updating every project on the host
-- WHEN the owner runs `govkit update-all`
+- WHEN the owner runs `govkit update --all`
 - THEN every registered project on the host is updated to the target release
 
-(plan `phase-b-reset`)
+(plan `kit-cleanup`)
 
 ### Requirement: Kit files and project files stay apart (R3)
 Managed kit files live strictly under `govkit/` and the marked static block of `AGENTS.md`, never colliding with project source or rules.

@@ -9,7 +9,8 @@ import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} 
 import {CHANGE_PREFIX, RECORDS_BRANCH, planLedger, worktreeDir, requirementsFile, REQUIREMENTS_PATH, within} from './paths.mjs';
 import {hashSections} from './section-hash.mjs';
 import {completionShown, parsePlan, parseRequirements} from './plan.mjs';
-import {evaluateChange, raiseNotes, raiseLines} from './gate-snapshot.mjs';
+import {evaluateChange, raisesOf} from './gate-snapshot.mjs';
+import {raiseNote, raiseLine} from './level-core.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, queuedItems, itemLines, today, sessionOf, shortRef, driftOf, approvalBase} from './inputs.mjs';
 import {policyOf, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
@@ -22,11 +23,12 @@ import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedComplet
 import {checkIntakeCaller} from './place-state.mjs';
 import {followUpsOf, set as setFollowUp} from './follow-up.mjs';
 import {passOfEntries, projectCoverage, reviewBase} from './deliver.mjs';
-import {recordedLines} from './deliver-core.mjs';
+import {recordedLines, binMiss} from './deliver-core.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
 import {parseShape, shapeShown, missedLengths} from './shape-core.mjs';
-import {readExpectedLengths} from './change-report.mjs';
+import {readExpectedLengths, treeLengthAt} from './change-report.mjs';
+import {isKitSource} from './install.mjs';
 import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines, deliveryReviewNotes} from './complete-core.mjs';
 
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or stop and ask the owner.';
@@ -36,6 +38,13 @@ function filesUnder(root, dir) {
 }
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQUIREMENTS_PATH.test(p));
+// The missed lengths of the plan's files and, in the kit's own repository, of its allowance: for the ask and for its waiver.
+function allMissedLengths(repo, defRef, tip, plan) {
+  if (!tip) return [];
+  const linesAt = ref => treeLengthAt(repo, ref, 'govkit/bin') ?? 0, base = git(repo, ['merge-base', defRef, tip], {soft: true})?.trim() || defRef;
+  const own = isKitSource(repo) ? binMiss({base: linesAt(base), head: linesAt(tip), summary: plan.meaning?.['Executive summary']}) : null;
+  return [...missedLengths(plan, readExpectedLengths(repo, tip, plan)), ...(own ? [own] : [])];
+}
 
 function ratingLines(repo, t, ref) {
   const now = parsePlan(changeAt(repo, ref, t.name)?.text ?? '').ratings;
@@ -77,7 +86,7 @@ export function recordWaiver(ctx, {t, name, owner = '', check = false}) {
   const branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), plan = parsePlan(changeAt(repo, tip, t.name)?.text ?? '');
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
   const existing = listAt(repo, defRef, 'capabilities').filter(p => REQUIREMENTS_PATH.test(p)).flatMap(p => parseRequirements(readAt(repo, defRef, p) ?? '').requirements.filter(r => !r.removed).map(r => r.name));
-  const missed = tip ? missedLengths(plan, readExpectedLengths(repo, tip, plan)).map(m => m.waiver) : [];
+  const missed = allMissedLengths(repo, defRef, tip, plan).map(m => m.waiver);
   const valid = [...validWaiverNames(plan, t.name, existing), ...missed];
   if (!valid.includes(name)) throw refuse('bad-waiver', 'retry-safe', `"${name}" is not a requirement, scenario or missed length of ${t.name} or a requirement in capabilities/; valid names: ${valid.join(', ') || 'none'}.`, 'Nothing was changed.');
   if (check) return {output: `Would record the waiver of "${name}" for ${t.label}. Nothing was written.\n`, check: true, transition: 'waived'};
@@ -115,14 +124,16 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const run = readRun(repo, t.name), partialCheck = Boolean(run?.request?.tasks?.length);
   const askBase = reviewBase(repo, t);
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
-  const missed = tip && !merged ? missedLengths(plan, readExpectedLengths(repo, tip, plan)).filter(m => !waivers.some(w => w.name === m.waiver)) : [];
+  const missed = tip && !merged ? allMissedLengths(repo, defRef, tip, plan).filter(m => !waivers.some(w => w.name === m.waiver)) : [];
   const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview, missed});
-  if (!merged) notes.push(...raiseNotes(repo, {name: t.name, tip, kitRoot}));
+  const raises = !merged ? raisesOf(repo, {name: t.name, tip, kitRoot}) : [];
+  notes.push(...raises.map(r => raiseNote(r.raise, r.files)));
+  const raisedLines = raises.map(r => raiseLine(r.raise));
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
   const ask = [shown, recordedLines(simpleLedger, run?.output), ...deliveryReviewNotes(simpleLedger), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
-  return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run};
+  return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run, raisedLines};
 }
 
 // The ledger to file. An earlier attempt may have filed it before the default branch moved: when `filed` is this ledger with only
@@ -151,7 +162,7 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
       throw refuse('gate-failed', 'owner-action', `Accepted needs the owner's yes (mode: ${acceptance.mode}): ${reasons.join(', ') || 'owner acceptance required'}. Nothing was changed.`, 'Nothing was changed.');
     }
     completion = completionEntry(ctx, t, {rows: confirmRows(plan, t.name), raised: keptRaised, waivers, planText, checkedAt: started?.check?.at, owner});
-    raised = raiseLines(repo, {name: t.name, tip, kitRoot: ctx.kitRoot});
+    raised = ready.raisedLines;
     measured = acceptanceRecord(ctx, t, {text: readAt(repo, tip, planLedger(t.name)) ?? '', words: owner});
   }
   let archive = false, archived = [], archiveRemote = 'origin', archivePrivate = false;

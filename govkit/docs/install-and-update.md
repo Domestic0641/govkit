@@ -432,8 +432,9 @@ A hand-over checks local routes first and asks remotes only once those are
 closed. In the host file (`$XDG_CONFIG_HOME/govkit/model-roles.yaml`,
 `$HOME/.config/govkit/model-roles.yaml`, or
 `$USERPROFILE/.config/govkit/model-roles.yaml` on Windows), set
-`contained_place: required` or `warn` (default: prints one warning line and
-goes on). Update projects first: older releases refuse the whole host file
+`contained_place: required` or `warn` (default: not required; hand-overs do not
+run the isolation check, and `govkit isolation` shows the state when asked).
+Update projects first: older releases refuse the whole host file
 once an unknown key is present.
 
 A contained setup needs its own session service (same user and namespaces, no

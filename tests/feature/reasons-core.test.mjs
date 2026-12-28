@@ -9,16 +9,15 @@ import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {next, start, hand, advance} from '../../govkit/bin/lib/milestones.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
-import {git, inRepo, seed, approveIntent, fill, PLAN, NOLAUNCH, CLOSED_ROUTES} from './fixtures.mjs';
+import {git, inRepo, seed, approveIntent, fill, PLAN, NOLAUNCH, CLOSED_ROUTES, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 const KIT_ROOT = fileURLToPath(new URL('../../govkit', import.meta.url));
 
+function buildReviewed(repo) { seed(repo); approveIntent(repo); const wt = openAndPlan(repo, {plan: PLAN()}); passPlanReview(wt); return wt; }
+
 test('V17: deliverCheck refuses before recording a run when a reason is missing', () => inRepo(repo => {
-  seed(repo);
-  approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN()});
-  passPlanReview(wt);
+  const wt = built(repo, buildReviewed);
   execute(wt, 'p1');
   writeFileSync(join(wt, 'b.mjs'), '// eslint-disable\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'silenced');
@@ -27,10 +26,7 @@ test('V17: deliverCheck refuses before recording a run when a reason is missing'
 }));
 
 test('V17: advance --check at execute evaluates worktree edits and on-disk change.md', () => inRepo(repo => {
-  seed(repo);
-  approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN()});
-  passPlanReview(wt);
+  const wt = built(repo, buildReviewed);
   const ctx = {repo: wt, cwd: wt, kitRoot: KIT_ROOT, env: NOLAUNCH};
   start(ctx, {action: 'execute', name: 'p1'});
   const ev = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');

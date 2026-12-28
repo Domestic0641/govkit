@@ -8,6 +8,7 @@ import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from '../
 import {makePlace, removePlace, placeToken} from '../../govkit/bin/lib/place-state.mjs';
 import {readConfig} from '../../govkit/bin/lib/config.mjs';
 import {fakePaseo} from '../govkit/fake-paseo.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), 'kit-integrate-test-')));
 after(() => rmSync(ROOT, {recursive: true, force: true}));
@@ -24,8 +25,7 @@ function setup({kit, conflict = false, plan = 'p1', files = {}} = {}) {
   const top = join(ROOT, `r${++seq}`), repo = join(top, 'repo'), wt = join(top, 'wt');
   made.push(top);
   mkdirSync(repo, {recursive: true});
-  g(repo, 'init', '-q', '-b', 'main');
-  g(repo, 'config', 'user.name', 'T'); g(repo, 'config', 'user.email', 't@example.com');
+  newRepo(repo);
   commit(repo, {'a.txt': 'a\n', ...files, ...(kit ? {'govkit.yaml': kit} : {})}, 'init');
   g(repo, 'worktree', 'add', '-q', '-b', `change/${plan}`, wt);
   const tip = commit(wt, {'b.txt': 'b\n', ...(conflict ? {'a.txt': 'from change\n'} : {})}, 'change work');
@@ -386,5 +386,54 @@ test('publish: records go to no remote that is origin under another spelling of 
     assert.match(publish({repo: s.repo, policy: 'balanced', branches: ['records'], remote: 'other'}).skipped ?? 'tried to push', /same address as origin/, other);
     assert.match(publish({repo: s.repo, policy: 'manual', branches: ['records'], remote: 'other'}).skipped, /same address as origin/, 'under manual the address is the reason, so no push is suggested');
     g(s.repo, 'remote', 'remove', 'origin'); g(s.repo, 'remote', 'remove', 'other');
+  }
+});
+
+test('publish: records remote table checks skipped/failed messages and what origin holds afterwards', t => {
+  const counted = process.env.GIT_CONFIG_COUNT;
+  delete process.env.GIT_CONFIG_COUNT;
+  t.after(() => { if (counted !== undefined) process.env.GIT_CONFIG_COUNT = counted; });
+  const cases = [
+    ['broken remote', (s) => { g(s.repo, 'remote', 'add', 'private', join(s.top, 'no-such-private.git')); }, 'balanced', {skipped: null, failRe: /no-such-private|does not appear to be a git repository/i, privHas: false}],
+    ['missing remote', () => {}, 'balanced', {skipped: /there is no remote private/, privHas: false}],
+    ['missing remote', () => {}, 'manual', {skipped: /there is no remote private/, privHas: false}],
+    ['origin address', (s, orig) => { g(s.repo, 'remote', 'add', 'private', `file://${orig}`); }, 'balanced', {skipped: /same address as origin; records were not pushed/, privHas: false}],
+    ['origin address', (s, orig) => { g(s.repo, 'remote', 'add', 'private', `file://${orig}`); }, 'manual', {skipped: /same address as origin; records were not pushed/, privHas: false}],
+    ['two push addresses', (s, orig, priv) => {
+      g(s.repo, 'remote', 'add', 'private', priv);
+      g(s.repo, 'remote', 'set-url', '--add', '--push', 'private', priv);
+      g(s.repo, 'remote', 'set-url', '--add', '--push', 'private', orig);
+    }, 'balanced', {skipped: /has 2 push addresses; records were not pushed/, privHas: false}],
+    ['two push addresses', (s, orig, priv) => {
+      g(s.repo, 'remote', 'add', 'private', priv);
+      g(s.repo, 'remote', 'set-url', '--add', '--push', 'private', priv);
+      g(s.repo, 'remote', 'set-url', '--add', '--push', 'private', orig);
+    }, 'manual', {skipped: /has 2 push addresses; records were not pushed/, privHas: false}],
+    ['safe', (s, _orig, priv) => { g(s.repo, 'remote', 'add', 'private', priv); }, 'balanced', {skipped: null, pushed: ['records'], privHas: true}],
+    ['safe', (s, _orig, priv) => { g(s.repo, 'remote', 'add', 'private', priv); }, 'manual', {skipped: /the policy is manual/, privHas: false}],
+  ];
+  const s = setup();
+  g(s.repo, 'branch', 'records', 'main');
+  const orig = join(s.top, 'origin.git'), priv = join(s.top, 'private.git');
+  g(s.top, 'init', '-q', '--bare', orig);
+  g(s.top, 'init', '-q', '--bare', priv);
+  g(s.repo, 'remote', 'add', 'origin', orig);
+  g(s.repo, 'push', '-q', 'origin', 'main');
+  const mainBefore = g(orig, 'rev-parse', 'main');
+  for (const [label, wire, policy, want] of cases) {
+    try { g(s.repo, 'remote', 'remove', 'private'); } catch { /* not added yet */ }
+    g(priv, 'update-ref', '-d', 'refs/heads/records');
+    wire(s, orig, priv);
+    const r = publish({repo: s.repo, policy, branches: ['records'], remote: 'private'});
+    const tag = `${label} (${policy})`;
+    if (want.skipped === null) assert.equal(r.skipped, null, tag);
+    else assert.match(r.skipped ?? '', want.skipped, tag);
+    if (want.failRe) assert.match(r.failed.find(f => f.branch === 'records')?.why ?? '', want.failRe, tag);
+    else assert.deepEqual(r.failed, [], tag);
+    assert.deepEqual(r.pushed, want.pushed ?? [], tag);
+    // What the public remote holds afterwards: never records, main untouched.
+    assert.equal(g(orig, 'branch', '--list', 'records'), '', `${tag}: origin has no records`);
+    assert.equal(g(orig, 'rev-parse', 'main'), mainBefore, `${tag}: origin main unchanged`);
+    assert.equal(g(priv, 'branch', '--list', 'records') !== '', want.privHas, `${tag}: private records presence`);
   }
 });

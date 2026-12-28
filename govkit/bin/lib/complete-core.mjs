@@ -7,6 +7,8 @@ import {hv} from './target-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {findingsOf, joinFindings, ownerAccepted} from './finding-core.mjs';
 import {parseLedger, serializeLedger} from './records-core.mjs';
+import {LABEL} from './level-core.mjs';
+export {LABEL};
 
 export const stripOwnerAnnotation = w => String(w ?? '').replace(/\s+/g, ' ').trim().replace(/\s*\[to:[^\]]*\]/gi, '').trim();
 
@@ -62,7 +64,6 @@ export function acceptanceProblems(f = {}) {
 }
 
 // ---- the ratings and any raise since the approval (the plan's rating lines as they are at `ref`, against the plan as it was written)
-export const LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'};
 export function ratingLinesFrom(now, then) {
   if (!now?.present) return [];
   const out = FACTORS.filter(f => now[f].line).map(f => {

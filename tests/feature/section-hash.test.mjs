@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {newRepo} from './fixtures.mjs';
 
 const KIT_ROOT = fileURLToPath(new URL('../../govkit', import.meta.url));
 const ratedChange = ({risk = 'low', openness = 'low', reach = 'low', models = 'planner=low.planner', scope = 'Add feature A', pathLine = ''} = {}) => `# Intent
@@ -41,9 +42,7 @@ test('attributable level raises succeed without re-asking, record in ledger, and
   const tmp = mkdtempSync(join(tmpdir(), 'govkit-level-ratchet-'));
   try {
     const git = (...args) => execFileSync('git', args, {cwd: tmp, encoding: 'utf8'}).trim();
-    git('init', '-b', 'main');
-    git('config', 'user.email', 'test@example.com');
-    git('config', 'user.name', 'Test');
+    newRepo(tmp);
     writeFileSync(join(tmp, 'README.md'), 'init\n');
     git('add', 'README.md');
     git('commit', '-m', 'init');

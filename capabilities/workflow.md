@@ -123,7 +123,7 @@ A change reaches the default branch only on the owner's acceptance, landing as o
 (plan `trustworthy-gates-and-placed-prose`)
 
 ### Requirement: Whole-kit complexity stays within owner-only caps (R5)
-The kit keeps owner-only complexity budgets so governance machinery cannot regrow OSGK-level bloat, and shows any growth past the code budget before merge.
+The kit keeps owner-only complexity budgets so governance machinery cannot regrow OSGK-level bloat, and gives each change a code allowance that the owner approves with it.
 
 #### Scenario: Complexity caps enforced by check
 - WHEN the kit's check runs
@@ -133,11 +133,11 @@ The kit keeps owner-only complexity budgets so governance machinery cannot regro
 - WHEN a new governance model replaces an old one
 - THEN the old model, commands, and fixtures are deleted in the same change rather than kept alongside it
 
-#### Scenario: The code size budget warns before merge
-- WHEN a change leaves `govkit/bin/` over its line budget
-- THEN the check still passes, and the delivery check and the acceptance ask show the overage and its reason, so the owner decides with it in view
+#### Scenario: Each change has its own code allowance
+- WHEN a change to the kit is approved and later delivered
+- THEN the approval names the growth of `govkit/bin/` it expects, with the reason; delivery shows the actual growth and the size of the whole kit, and stops only when the growth is more than 25% and more than 100 lines over what was approved, until the owner accepts the new figure in their own words
 
-(plan `launch-fixes`)
+(plan `kit-cleanup`)
 
 ### Requirement: Friction triggers simplification before new features (R6)
 One-off agent mistakes do not become permanent code guards, and friction in recent changes is weighed against new features.

@@ -17,15 +17,21 @@ import {inRepo, seed, approveIntent, ctx, KIT, NOLAUNCH, kitRoot, git, PLAN as P
 import {openAndPlan, delivered, checkedAndReviewed} from './flow.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {next, start, advance} from '../../govkit/bin/lib/milestones.mjs';
+import {status} from '../../govkit/bin/lib/hand-workers.mjs';
 
 // A scratch home folder, removed when the file's tests end.
 const homes = [], scratchHome = () => { homes.push(mkdtempSync(join(tmpdir(), 'kit-measure-home-'))); return homes.at(-1); };
 after(() => homes.forEach(home => rmSync(home, {recursive: true, force: true})));
 const cli = (cwd, ...args) => spawnSync('node', [KIT, ...args], {cwd, env: {...NOLAUNCH, GOVKIT_SESSION: 's1'}, encoding: 'utf8'});
 
-test('a plan name works from the top folder and from the worktree', () => inRepo(repo => {
+test('a plan name works from the top folder and from the worktree; status lists an ended branch apart from the open plans', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  assert.doesNotMatch(status(ctx(repo)).output, /## Finished branches/);
+  git(repo, 'branch', 'change/done-one');
+  git(repo, 'commit', '-q', '--allow-empty', '-m', `completion: accepted (plan done-one)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan done-one\nGovkit-Tip: ${git(repo, 'rev-parse', 'change/done-one').trim()}`);
+  assert.match(status(ctx(repo)).output, /## Open plans\n\nnone\n\n## Finished branches\n\n- done-one: ended with accepted\.\n/);
   const wt = openAndPlan(repo);
+  assert.match(status(ctx(repo)).output, /## Open plans\n\n- p1: (?:(?!done-one)[\s\S])*\n## Finished branches\n\n- done-one: ended with accepted\.\n/);
   assert.equal(planCheckout(repo, 'p1'), wt);
   assert.equal(planCheckout(wt, 'p1'), wt);
   assert.equal(planCheckout(repo, 'nobody'), repo);

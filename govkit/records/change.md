@@ -108,7 +108,7 @@ Because <the reason>.
 ## Executive summary
 > When: beyond
 > Short plain-sentence bullets: what is built, what it does, what is left out.
-> One bullet `- Code size: <code and tests added and removed, and what for>`; the delivery check and the acceptance ask show it beside the actual figures.
+> One bullet `- Code size: <code and tests added and removed, and what for>`; the delivery check and the acceptance ask show it beside the actual figures. A change to the kit itself writes its allowance there first: `govkit/bin/ +<n> lines` or `govkit/bin/ -<n> lines`, then the reason.
 - <what the owner reviews and approves>
 
 ## Decisions
@@ -200,7 +200,6 @@ Because <the reason>.
 > Verify: `command`, `structural`, or `observation`.
 > Actions: approved actions or `none`.
 > Proof: one named fast test or short check (<2m, never a slow suite) and expected result.
-> Budget: when the project caps code size and under 100 lines are spare, a step of each task that adds code states its line budget.
 > Where: `here: <boundary>` (for `complex` or cohesive in-context slices) or `a worker` (Paseo-delegated `standard`/`mechanical` slices).
 > Profile: optional; without it a delegated task runs on `strong-executor`. Always a planner tier when the task writes only agent instructions.
 Realizes: <requirement names, separated by semicolons>

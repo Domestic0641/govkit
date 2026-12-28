@@ -1,5 +1,6 @@
 // The workers out: listing, ending, stopping, rescheduling and the check, and the status report.
 import {join} from 'node:path';
+import {asCommand, readsChanged} from './git-store.mjs';
 import {load} from './framework.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 import {openPlans, defaultOrHead, capabilityNames, requirementsAt, queuedItems, itemLines} from './inputs.mjs';
@@ -120,7 +121,8 @@ function rewake(ctx, {file, h, session, at}) {
 }
 // The check of the workers out (`govkit next`, status and the timed check): a worker that ended is taken in; one still running is described and,
 // at a timed check, its next check set. Only the session that handed it acts, or any session once that one is closed or gone (sessions R1).
-export function handCheck(ctx, {name, timed = false, standaloneOnly = false}) {
+const handCheckInCommand = asCommand(handCheck); export {handCheckInCommand as handCheck};
+function handCheck(ctx, {name, timed = false, standaloneOnly = false}) {
   const lines = [];
   try {
     for (const {top: repo, d, h} of hands(checkouts(ctx.repo))) {
@@ -153,7 +155,7 @@ function checkOne(ctx, {repo, folder, id, timed}) {
   if (s.state !== 'running') {
     if (!mayAct) return shown([`${id}: ${h.unit} ended (${s.state}); its result is not filed yet`]);
     const came = timed ? 'check' : readJson(join(folder, 'watch.json'))?.notified === true && !takeover ? 'notice' : 'later';
-    const r = withHandLock(folder, () => { takeOver(); return takeIn(ctx, {repo, folder, file, id, s, came}); });
+    const r = withHandLock(folder, () => { readsChanged(); takeOver(); return takeIn(ctx, {repo, folder, file, id, s, came}); });
     return [...tookOverLine, r.output.trimEnd(), ...afterTakeIn(ctx, {file, filed: r.filed}).split('\n').filter(Boolean)];
   }
   const ran = Math.round((now - Date.parse(h.started)) / 6000) / 10, expected = h.expected?.minutes ?? STARTING_MINUTES[h.unit] ?? 20;
@@ -171,22 +173,23 @@ function checkOne(ctx, {repo, folder, id, timed}) {
 const RECENT_DAYS = 7;
 // Filed or failed workers older than seven days are hidden from the report unless `all`; the one running always shows.
 const isRecent = h => h.state === 'running' || !(Date.parse(h.ended ?? h.started) < Date.now() - RECENT_DAYS * 86400000);
-export function status(ctx, {all = false} = {}) {
+const statusInCommand = asCommand(status); export {statusInCommand as status};
+function status(ctx, {all = false} = {}) {
   const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''], ref = defaultOrHead(repo), caps = capabilityNames(repo);
   for (const c of caps) { const n = requirementsAt(repo, ref, c).filter(r => !r.removed).length; L.push(`- ${c}: ${n} requirement${n === 1 ? '' : 's'}`); }
   if (!caps.length) L.push('none');
   L.push('', '## Wanted items', '');
   let wanted; try { wanted = itemLines(queuedItems(repo, ref)); } catch (e) { wanted = [`unknown (${firstLine(e)})`]; }
   L.push(...(wanted.length ? wanted : ['none']), '', '## Open plans', '');
-  const plans = openPlans(repo);
-  for (const p of plans) {
-    if (p.ended) { L.push(`- ${p.plan}: ended with ${p.ended}.`); continue; }
+  const plans = openPlans(repo), open = plans.filter(p => !p.ended), finished = plans.filter(p => p.ended);
+  for (const p of open) {
     const pt = {kind: 'plan', name: p.plan, label: `plan ${p.plan}`};
     let n; try { n = nextOf(ctx, doc, pt).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
     L.push(`- ${p.plan}${p.stage === 'meaning' ? ` (meaning, not approved, on ${CHANGE_PREFIX}${p.plan})` : ''}: next ${n ?? 'nothing'}`);
     try { L.push(`  - ${planCostLine(ctx, pt)}`); } catch { /* none */ }
   }
-  if (!plans.length) L.push('none');
+  if (!open.length) L.push('none');
+  if (finished.length) L.push('', '## Finished branches', '', ...finished.map(p => `- ${p.plan}: ended with ${p.ended}.`));
   L.push('', '## Workers', '');
   const seen = []; let hidden = 0;
   for (const {h} of hands(worktrees(repo).length ? worktrees(repo) : [repo])) {

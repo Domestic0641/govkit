@@ -7,7 +7,7 @@ import {isAbsolute} from 'node:path';
 import {READ_ONLY_CODES, redactAddress} from './isolation-targets-core.mjs';
 import {buildPushEnv, classifyPushResult, hasAskpass, isPlainDiskAddress, stripPushOffConfig} from './isolation-core.mjs';
 
-const DEFAULT_TIMEOUT_MS = 8000;
+export const DEFAULT_TIMEOUT_MS = 8000;
 
 export function runCommand(cmd, args, {cwd, env, timeoutMs = DEFAULT_TIMEOUT_MS} = {}) {
   return new Promise(resolvePromise => {

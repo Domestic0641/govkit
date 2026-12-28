@@ -48,7 +48,8 @@ export function lengthAt(repo, ref, path) {
   if (type !== 'blob') return undefined;
   return countLines(readAt(repo, ref, path));
 }
-function treeLengthAt(repo, ref, path) {
+// The same for a folder, by the lines of all its files.
+export function treeLengthAt(repo, ref, path) {
   const type = git(repo, ['cat-file', '-t', `${ref}:${path}`], {soft: true})?.trim();
   if (type === 'blob') return countLines(readAt(repo, ref, path));
   if (type !== 'tree') return undefined;

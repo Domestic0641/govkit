@@ -1,7 +1,7 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
-import {git, readAt, commitOf, worktreesOf, defaultResolution} from './git-store.mjs';
+import {git, readAt, commitOf, worktreesOf, defaultResolution, localDefaultName} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
-import {slotsOf, providersOf, activeProvidersOf, matrixSlotsOf, deliverySlotsOf} from './models-core.mjs';
+import {isMap, slotsOf, providersOf, activeProvidersOf, matrixSlotsOf, deliverySlotsOf} from './models-core.mjs';
 import {namedFilesIn} from './gates-core.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
@@ -11,7 +11,6 @@ const TOP = ['publication', 'check', 'actions', 'models', 'tiers', 'workers', 'p
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
-const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.trim() !== '' && !x.includes('\n'));
 
 // check.feature: the feature tests' command, each set's test path with the folders it covers (`none`: folders that need no set), and each set's time.
@@ -155,16 +154,12 @@ export function readConfig(repo, ref) {
   const text = readAt(repo, ref, CONFIG_FILE);
   return parseConfig(text, `${CONFIG_FILE} (at ${String(ref).replace(/^refs\/heads\//, '')})`);
 }
-// The settings as they stand on the default branch, whatever a change's own branch says (a change cannot widen what it is checked against).
-export const readDefaultConfig = repo => readConfig(repo, defaultResolution(repo).ref);
 // The settings in force, as minimum ratings are read: from the local default branch, else the one Git names, else the main
 // checkout's HEAD. A local default branch counts before it is pushed.
 export function settingsInForce(repo) {
   let ref;
   try { ref = defaultResolution(repo).ref; } catch { ref = commitOf(worktreesOf(repo)[0]?.path ?? repo, 'HEAD') ?? 'HEAD'; }
-  let name = ref.replace(/^refs\/heads\//, '');
-  for (const r of (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean))
-    if (name.startsWith(`${r}/`) && commitOf(repo, `refs/heads/${name.slice(r.length + 1)}`)) name = name.slice(r.length + 1);
+  const name = localDefaultName(repo, ref);
   const defRef = commitOf(repo, `refs/heads/${name}`) ? `refs/heads/${name}` : ref;
   return {defRef, config: readConfig(repo, defRef)};
 }
