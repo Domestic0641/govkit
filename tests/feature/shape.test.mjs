@@ -8,7 +8,9 @@ import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
-import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {initiateCheck, deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
+import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {lengthAt} from '../../govkit/bin/lib/change-report.mjs';
 import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
@@ -19,7 +21,8 @@ import {openAndPlan, passPlanReview, execute, draftsIn, seededExecuted} from './
 import {fake, fillText, ctx as handCtx, cleanup} from './hand-shared.mjs';
 
 const BARE = INTENT().replace('Kind: fix', 'Kind: simplify');
-const SHAPED = BARE.replace('## Capability deltas', '## Target shape\n- `search.mjs` · I/O · searches the notes\n\n## Capability deltas');
+const NO_TESTS = '## Tests\n- none: no tests cover this fixture';
+const SHAPED = BARE.replace('## Capability deltas', `${NO_TESTS}\n\n## Target shape\n- \`search.mjs\` · I/O · searches the notes\n\n## Capability deltas`);
 const queue = (repo, name, text) => commitRecords({repo, files: [{path: `plans/${name}/change.md`, content: text}, {path: `plans/${name}/ledger.md`, content: intentLedger(name, text, undefined, git(repo, 'rev-parse', '--short', 'HEAD').trim())}], message: `intent approved: ${name}`});
 const open = (repo, name, text) => {
   queue(repo, name, text);
@@ -348,7 +351,7 @@ test('V4: advance --check enforces removals order and shows them before shape; q
   assert.match(check(), /put `## Removals` before `## Target shape`/);
 
   // 3) Removals before target shape passes and ask shows removals before shape
-  const good = BARE.replace('## Capability deltas', `${REMOVALS}\n\n## Target shape\n- \`search.mjs\` · I/O · searches the notes\n\n## Capability deltas`);
+  const good = BARE.replace('## Capability deltas', `${NO_TESTS}\n\n${REMOVALS}\n\n## Target shape\n- \`search.mjs\` · I/O · searches the notes\n\n## Capability deltas`);
   writeFileSync(draft, good);
   const ask = advance(c, 'r1', {check: true}).output, at = heading => ask.indexOf(`\n${heading}\n`);
   assert.ok(at('## Removals') > 0 && at('## Removals') < at('## Target shape'), 'the ask shows the removals first');
@@ -381,4 +384,99 @@ test('V4: the saved approval of a revised Intent keeps what was shown, whatever 
   assert.ok(saved.includes(`- Searched: ${search} · `), 'the search is saved as it was written');
   assert.match(saved, /## Shown to the owner\n[\s\S]*### Removals to decide first\n[\s\S]*`dead\.mjs` · old helper[\s\S]*### Target shape\n[\s\S]*`search\.mjs`[\s\S]*\n## What changed\nintent\n/);
   assert.equal(saved.match(/^## What changed$/gm).length, 1);
+}));
+
+test('V5: a pre-rule cleanup opens, is refused until ## Tests is added, asks with ## Tests even at all-low, and skips asking once a plan review exists', () => inRepo(repo => {
+  seed(repo);
+  const unprotected = BARE.replace(/#### Added requirements[\s\S]*?(?=\n## Actions)/, 'No requirement changes: fixture\n');
+  const preRule = unprotected.replace('## Capability deltas', '## Target shape\n- none: only tests change\n\n## Capability deltas');
+  const withTests = preRule.replace('## Target shape', `${NO_TESTS}\n\n## Target shape`);
+  const wt = open(repo, 't1', preRule).worktree, file = join(wt, 'plans', 't1', 'change.md'), c = ctx(wt);
+  const body = PLAN().slice(PLAN().indexOf('# Plan')).replace(/^Where:.*$/m, 'Where: a worker');
+  // Plan check refuses until ## Tests is added.
+  writeFileSync(file, `${preRule.trimEnd()}\n\n${body}`);
+  const runCheck = () => { try { return advance(c, 't1', {check: true}).output; } catch (e) { return e.message; } };
+  assert.match(runCheck(), /needs `## Tests`/);
+
+  // Once ## Tests is added, even an all-low unprotected cleanup is not auto-approved; the ask prints ### Tests and one yes covers both.
+  writeFileSync(file, `${withTests.trimEnd()}\n\n${body}`);
+  const ask = advance(c, 't1', {check: true}).output;
+  assert.match(ask, /### Tests\n\n- none: no tests cover this fixture/);
+  assert.match(ask, /Your yes covers both the revised Intent and the Plan/);
+  refused('owner-action', () => advance(c, 't1'));
+  assert.equal(advance(c, 't1', {owner: 'yes, both'}).transition, 'plan approved');
+
+  // A pre-rule cleanup that already has a plan review is not asked for ## Tests.
+  const reviewed = BARE.replace('## Capability deltas', '## Target shape\n- none: only tests change\n\n## Capability deltas');
+  const wt2 = open(repo, 't2', reviewed).worktree, file2 = join(wt2, 'plans', 't2', 'change.md');
+  writeFileSync(file2, `${reviewed.trimEnd()}\n\n${body}`);
+  passPlanReview(wt2, 't2');
+  assert.doesNotMatch((() => { try { return advance(ctx(wt2), 't2', {check: true}).output; } catch (e) { return e.message; } })(), /needs `## Tests`/);
+}));
+
+test('V6: delivery refuses a kept listed test before recording a run, and passes with over-the-limit time once removed', () => inRepo(repo => {
+  seed(repo);
+  mkdirSync(join(repo, 'tests'), {recursive: true});
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["node", "-e", "process.exit(0)"]\n  timeout: 30\n');
+  writeFileSync(join(repo, 'tests/old.test.mjs'), "test('keep', () => { assert.ok(1); });\ntest('drop', () => { assert.ok(2); });\n");
+  git(repo, 'add', '-A');
+  git(repo, 'commit', '-q', '-m', 'seed tests and check');
+  const intent = INTENT()
+    .replace('Kind: fix', 'Kind: simplify')
+    .replace('## Capability deltas', '## Tests\n- `tests/old.test.mjs` · with the code · covers old\n- Time: `everyday` · 1 s → 0 s · fixture\n\n## Target shape\n- none: only tests change\n\n## Capability deltas');
+  const plan = `${intent.trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan'))}`
+    .replace('## Tasks', '## Tests that go\n- `tests/old.test.mjs` › drop · checks: old · gone: removed\n\n## Tasks')
+    .replace('Write: `search.txt`', 'Write: `search.txt`, `tests/old.test.mjs`');
+  queue(repo, 'p1', intent);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const wt = advance(ctx(repo), 'p1').worktree;
+  writeFileSync(join(wt, 'plans/p1/change.md'), plan);
+  passPlanReview(wt);
+  const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit;
+  execute(wt);
+  // Listed test still present in committed file: refused before recording a run.
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /Tests that go: `tests\/old\.test\.mjs` › drop is still in `tests\/old\.test\.mjs`/);
+  assert.equal(readRun(wt, 'p1'), null);
+  // Once removed (no Delivery answer needed), check passes and reports the overrun time line.
+  writeFileSync(join(wt, 'tests/old.test.mjs'), "test('keep', () => { assert.ok(1); });\n");
+  git(wt, 'add', 'tests/old.test.mjs');
+  git(wt, 'commit', '-q', '-m', 'remove listed test');
+  const dc = deliverCheck(wt, {name: 'p1', base});
+  assert.equal(dc.state, 'passed');
+  assert.match(dc.mech, /^- Test time: `everyday` 1 s → 0 s, now \d+(?:\.\d+)? s(?: \(over the limit\))?$/m);
+}));
+
+test('V6: cross-file replacement into a non-TEST path is read at delivery', () => inRepo(repo => {
+  seed(repo);
+  mkdirSync(join(repo, 'tests'), {recursive: true});
+  mkdirSync(join(repo, 'src'), {recursive: true});
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["node", "-e", "process.exit(0)"]\n  timeout: 30\n');
+  writeFileSync(join(repo, 'tests/old.test.mjs'), "test('drop', () => { assert.ok(1); });\n");
+  writeFileSync(join(repo, 'src/lib.rs'), '#[test]\nfn new_case() {}\n');
+  git(repo, 'add', '-A');
+  git(repo, 'commit', '-q', '-m', 'seed tests and non-TEST replacement');
+  const intent = INTENT()
+    .replace('Kind: fix', 'Kind: simplify')
+    .replace('## Capability deltas', '## Tests\n- `tests/old.test.mjs` · with the code · covers old\n- Time: `everyday` · 1 s → 2 s · fixture\n\n## Target shape\n- none: only tests change\n\n## Capability deltas');
+  const plan = `${intent.trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan'))}`
+    .replace('## Tasks', '## Tests that go\n- `tests/old.test.mjs` › drop · checks: old · replaced by `src/lib.rs` › new_case · broken once: dropped check\n\n## Tasks')
+    .replace('Write: `search.txt`', 'Write: `search.txt`, `tests/old.test.mjs`, `src/lib.rs`');
+  queue(repo, 'p1', intent);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const wt = advance(ctx(repo), 'p1').worktree;
+  writeFileSync(join(wt, 'plans/p1/change.md'), plan);
+  passPlanReview(wt);
+  const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit;
+  execute(wt);
+  writeFileSync(join(wt, 'tests/old.test.mjs'), '');
+  git(wt, 'add', 'tests/old.test.mjs');
+  git(wt, 'commit', '-q', '-m', 'remove old test');
+  const dc = deliverCheck(wt, {name: 'p1', base});
+  assert.equal(dc.state, 'passed');
+  assert.match(dc.mech, /^- Tests replaced or gone: `tests\/old\.test\.mjs` › drop: replaced by `src\/lib\.rs` › new_case$/m);
+  // Without the replacement in the non-TEST file, delivery refuses.
+  writeFileSync(join(wt, 'src/lib.rs'), '');
+  git(wt, 'add', 'src/lib.rs');
+  git(wt, 'commit', '-q', '-m', 'remove replacement');
+  assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /replacement `src\/lib\.rs` › new_case, which is not there/);
 }));

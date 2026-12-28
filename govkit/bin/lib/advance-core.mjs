@@ -13,6 +13,7 @@ import {isChangeFormat} from './change-artifact.mjs';
 import {unprovenProofs, unchangedEntries, rewordedRefusal, rewordedList} from './deliver-core.mjs';
 import {admitTaskExecution} from './hand-core.mjs';
 import {removalsShown} from './shape-core.mjs';
+import {refactorTestsShown} from './refactor-tests-core.mjs';
 
 const trailers = (label, action, route, to) => `${action}: ${route} (${label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${route}\nGovkit-Target: ${label}\nGovkit-To: ${to}\n`;
 const askLine = name => `Ask the owner, then: govkit advance ${name} --owner "<their words>"`;
@@ -141,7 +142,7 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   if (step !== 'execute') onlyAtExecute(unchanged);
   if (planning && (intentOnly || (intentChanged && !f.plan.barePlanHeading))) {
     if (f.intentBad?.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.intentBad)}`, NOTHING_WRITTEN);
-    const why = [f.plan.barePlanHeading ? 'Approve the revised # Intent only; the # Plan still waits.' : '# Intent changed since its approval and no # Plan is ready yet; a yes approves the revised Intent only.', ...removalsShown(f.plan.intent)].join('\n\n');
+    const why = [f.plan.barePlanHeading ? 'Approve the revised # Intent only; the # Plan still waits.' : '# Intent changed since its approval and no # Plan is ready yet; a yes approves the revised Intent only.', ...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)].join('\n\n');
     const shown = `Intent: ${changeFile(t.name)} (hash-bound in Approved)\n\n${why}`;
     if (check) return only(say(`\n${why}\n\n${askLine(t.name)}${f.plan.barePlanHeading ? ' --intent-only' : ''}\n`, {check: true, transition: 'intent approved'}));
     if (!owner) throw refuse('owner-action', 'owner-action', `${trace}\nIntent approved needs the owner's yes.\n\n${why}\n\n${askLine(t.name)}${f.plan.barePlanHeading ? ' --intent-only' : ''}.`, NOTHING_WRITTEN);
@@ -157,7 +158,7 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   if (step === 'delivery-review' && f.ratingProblems?.length && !f.review.returned) throw refuse('rating-below-minimum', 'retry-safe', `${trace}\n${f.ratingProblems.join(' ')}`, NOTHING_WRITTEN);
   if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});
   if (step === 'plan') {
-    const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? removalsShown(f.plan.intent) : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
+    const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
     if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
     if ((intentChanged || f.newAllowance || !verdict.allLowUnprotected) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
     return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),

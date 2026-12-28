@@ -443,3 +443,53 @@ test('V1: deliveryReasons checks fix proofs for missing, duplicate, missing patc
   const good = `- 10.9: \`node --test a.test.mjs\`\n  \`\`\`diff\n  --- a/src/a.mjs\n  +++ b/src/a.mjs\n  @@ -1 +1 @@\n  -a\n  +b\n  \`\`\`\n- 10.4: no test: comment only`;
   assert.deepEqual(deliveryReasons({fixIds: ['10.9', '10.4'], plan: withProofs(good)}), []);
 });
+
+test('V3: planned Tests that go refuses kept or skipped tests, answers dropped ones, prefers Delivery, ignores case:, and checks Go comments by line', () => {
+  const planOf = (toGo, delivery = '') => parsePlan(`# Intent\n## Strategy check\nKind: simplify\n\n## Tests\n- \`tests/a.test.mjs\` · with the code · covers a\n- Time: \`everyday\` · 1 s → 2 s · idle\n\n# Plan\n## Tests that go\n${toGo}\n${delivery ? `\n# Delivery\n## Loosened tests and rules\n${delivery}\n` : ''}`);
+  const goneFacts = (path, lost) => ({changed: [path], losses: [{path, lost, changed: [], checks: []}], loosened: [path], ruleFiles: [], skips: [], newDeps: []});
+
+  // One of two listed tests gone (needs no second answer), the other stays skipped (refused).
+  const two = '- `tests/a.test.mjs` › first · checks: a · gone: removed\n- `tests/a.test.mjs` › second · checks: b · gone: removed';
+  const staySkipped = "test.skip('second', () => {});\n";
+  const badKept = deliveryReasons({plan: planOf(two), facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': staySkipped}});
+  assert.equal(badKept.length, 1);
+  assert.match(badKept[0], /Tests that go: `tests\/a\.test\.mjs` › second is still in `tests\/a\.test\.mjs`/);
+
+  // Both gone with valid planned answers: passes with no Delivery answer and is listed in replacedOrGoneLine.
+  const bothPlan = planOf('- `tests/a.test.mjs` › first · checks: a · replaced by `tests/a.test.mjs` › rep · broken once: broke\n- `tests/a.test.mjs` › second · checks: b · gone: removed');
+  const repFiles = {'tests/a.test.mjs': "test('rep', () => { assert.ok(1); });\n"};
+  assert.deepEqual(deliveryReasons({plan: bothPlan, facts: goneFacts('tests/a.test.mjs', ['first', 'second']), testFiles: repFiles}), []);
+  assert.equal(replacedOrGoneLine({plan: bothPlan, facts: goneFacts('tests/a.test.mjs', ['first', 'second']), testFiles: repFiles}), '- Tests replaced or gone: `tests/a.test.mjs` › first: replaced by `tests/a.test.mjs` › rep; `tests/a.test.mjs` › second: gone: removed');
+
+  // Planned replacement that is missing or skipped is refused.
+  const missRep = deliveryReasons({plan: bothPlan, facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': ''}});
+  assert.match(missRep.join('\n'), /replacement `tests\/a\.test\.mjs` › rep, which is not there/);
+  const skipRep = deliveryReasons({plan: bothPlan, facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': "test.skip('rep', () => {});\n"}});
+  assert.match(skipRep.join('\n'), /replacement `tests\/a\.test\.mjs` › rep, which is skipped/);
+
+  // A line under # Delivery counts first over the planned line.
+  const override = planOf('- `tests/a.test.mjs` › first · checks: a · replaced by `tests/a.test.mjs` › missing · broken once: broke', '- `tests/a.test.mjs` › first: gone: dropped instead');
+  assert.deepEqual(deliveryReasons({plan: override, facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': ''}}), []);
+  assert.equal(replacedOrGoneLine({plan: override, facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': ''}}), '- Tests replaced or gone: `tests/a.test.mjs` › first: gone: dropped instead');
+
+  // A line with case: answers for no whole test.
+  const caseOnly = planOf('- `tests/a.test.mjs` › first · case: empty · checks: a · gone: dead branch');
+  assert.match(deliveryReasons({plan: caseOnly, facts: goneFacts('tests/a.test.mjs', ['first']), testFiles: {'tests/a.test.mjs': ''}}).join('\n'), /is gone with no answer/);
+
+  // In an unreadable Go file, a name only in a comment does not count as the test; a real test line is refused.
+  const goPlan = planOf('- `pkg/a_test.go` › TestOld · checks: a · gone: removed');
+  assert.deepEqual(deliveryReasons({plan: goPlan, facts: goneFacts('pkg/a_test.go', ['TestOld']), testFiles: {'pkg/a_test.go': '// func TestOld(t *testing.T) {}\n'}}), []);
+  const goReal = deliveryReasons({plan: goPlan, facts: goneFacts('pkg/a_test.go', ['TestOld']), testFiles: {'pkg/a_test.go': 'func TestOld(t *testing.T) {}\n'}});
+  assert.match(goReal.join('\n'), /Tests that go: `pkg\/a_test\.go` › TestOld is still in `pkg\/a_test\.go`/);
+
+  // In a Rust file (unreadable by testCases and lineCases), delivery refuses while kept, ignores comment-only, and accepts a Rust replacement.
+  const rsPlan = planOf('- `src/lib.rs` › old_case · checks: parse · replaced by `src/lib.rs` › new_case · broken once: dropped check');
+  assert.match(deliveryReasons({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {'src/lib.rs': '#[test]\nfn old_case() {}\n#[test]\nfn new_case() {}\n'}}).join('\n'), /Tests that go: `src\/lib\.rs` › old_case is still in `src\/lib\.rs`/);
+  assert.deepEqual(deliveryReasons({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {'src/lib.rs': '// fn old_case() {}\n#[test]\nfn new_case() {}\n'}}), []);
+  assert.equal(replacedOrGoneLine({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {'src/lib.rs': '// fn old_case() {}\n#[test]\nfn new_case() {}\n'}}), '- Tests replaced or gone: `src/lib.rs` › old_case: replaced by `src/lib.rs` › new_case');
+  // Even with empty losses (non-TEST file or staying Go/Rust file), a missing replacement is refused.
+  assert.match(deliveryReasons({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {'src/lib.rs': '// fn old_case() {}\n'}}).join('\n'), /replacement `src\/lib\.rs` › new_case, which is not there/);
+  assert.match(deliveryReasons({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {}}).join('\n'), /replacement `src\/lib\.rs` › new_case, which is not there/);
+  const goRepPlan = planOf('- `pkg/a_test.go` › TestOld · checks: a · replaced by `pkg/a_test.go` › TestNew · broken once: dropped check');
+  assert.match(deliveryReasons({plan: goRepPlan, facts: goneFacts('pkg/a_test.go', []), testFiles: {'pkg/a_test.go': '// func TestOld(t *testing.T) {}\n'}}).join('\n'), /replacement `pkg\/a_test\.go` › TestNew, which is not there/);
+});

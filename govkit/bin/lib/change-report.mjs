@@ -3,6 +3,8 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {git, readAt, readMany, readListed, listEntriesAt, codeTree, worktreeTree, defaultRef, planAt} from './git-store.mjs';
 import {changeFacts, manifestPaths, testPaths, CODE, TEST, hasTestsAdded, formatTestsAdded, addedTestNames} from './change-report-core.mjs';
 import {expectedLengths, lengthsLine} from './shape-core.mjs';
+import {parseTestsThatGo, testsThatGoProblems, hasListedTest, cleanPath} from './refactor-tests-core.mjs';
+import {testCases} from './test-moves-core.mjs';
 import {parsePlan, assignmentOf, pathIn} from './plan.mjs';
 import {parseExtraFiles} from './hand-core.mjs';
 import {parseLedger, serializeLedger} from './records-core.mjs';
@@ -34,11 +36,19 @@ export function codeGrowth(repo, {from, head}) {
   }
   return n;
 }
-export function readTestFiles(repo, ref = 'HEAD') {
-  const entries = listEntriesAt(repo, ref, '');
-  const files = [...entries.keys()].filter(f => CODE.test(f) && TEST.test(f));
+export function readTestFiles(repo, ref = 'HEAD', extra = []) {
+  const entries = listEntriesAt(repo, ref, ''), listed = new Set(extra.map(cleanPath).filter(Boolean));
+  const files = [...entries.keys()].filter(f => (CODE.test(f) && TEST.test(f)) || listed.has(f));
   const texts = readListed(repo, entries, files);
   return Object.fromEntries(files.map(f => [f, texts.get(f) ?? '']));
+}
+// Checks Plan `## Tests that go` against only the files it names at the merge base with `defRef`.
+export function testsThatGoAt(repo, plan, defRef = defaultRef(repo)) {
+  const files = [...new Set(parseTestsThatGo(plan).items.map(x => x.file))];
+  if (!files.length) return testsThatGoProblems(plan, {});
+  const base = git(repo, ['merge-base', defRef, 'HEAD'], {soft: true})?.trim() || defRef;
+  const has = Object.fromEntries([...readMany(repo, base, files)].map(([f, t]) => { const c = testCases(f, t); return [f, n => hasListedTest(t, n, c)]; }));
+  return testsThatGoProblems(plan, has);
 }
 const countLines = text => text ? text.replace(/\n$/, '').split('\n').length : 0;
 // The number of lines of the file at `ref` (0 for a folder), or nothing when it is not there.

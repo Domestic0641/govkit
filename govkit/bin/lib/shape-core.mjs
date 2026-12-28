@@ -2,6 +2,7 @@
 import {parsePlan, pathIn} from './plan.mjs';
 import {hv} from './target-core.mjs';
 import {ownerWordsOf} from './finding-core.mjs';
+import {bulletsOf, filled, cleanPath, lacks} from './refactor-tests-core.mjs';
 
 const SHAPE_LINE = '- `<path>` · <pure | I/O | both: why it stays so> · <what it decides or does>';
 const RULE_LINE = '- `<module>` · `<file of the check>` · <the rule that stops I/O imports>';
@@ -12,20 +13,7 @@ const REMOVAL_LINES = [
   '- Used: `<path>` · <feature, option or setting> · <who uses it, and why it may not be worth keeping> · <remove | keep: why>',
 ];
 const HELD = /^already holds:/i;
-const filled = s => Boolean(s) && !/^<[^<>]*>$/.test(s);
-const cleanPath = s => String(s ?? '').trim().replace(/^`|`$/g, '').replace(/^new:\s*/i, '').replace(/^\.\//, '');
 
-// The lines of a section, each indented continuation joined to the bullet before it.
-function bulletsOf(text) {
-  const out = [];
-  for (const raw of String(text ?? '').split('\n')) {
-    const line = raw.trim();
-    if (!line || line.startsWith('>')) continue;
-    if (/^\s/.test(raw) && out.length && !line.startsWith('- ')) out[out.length - 1] += ` ${line}`;
-    else out.push(line);
-  }
-  return out;
-}
 // {none, reason, modules: [{path, kind, why, does}], bad}. A line left as the template writes it is not filled.
 export function parseShape(text) {
   const shape = {none: false, reason: '', modules: [], bad: []};
@@ -58,7 +46,6 @@ export function shapeProblems(intent, {open = null} = {}) {
   return out.length ? [...out, `put this under "## Target shape" in # Intent:\n${SHAPE_LINE}\nor: - none: <why no code is restructured>`] : [];
 }
 const ticked = said => filled(/^`([^`]+)`$/.exec(said)?.[1].trim());
-const lacks = pairs => pairs.filter(([ok]) => !ok).map(([, name]) => name).join(', ');
 const fieldsOf = said => said.split('·').map(x => x.trim());
 const isDecision = said => said === 'remove' || (said.startsWith('keep:') && filled(said.slice(5).trim()));
 function readPiece(out, said, line) {

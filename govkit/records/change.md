@@ -47,6 +47,12 @@ Effort: <low, middle or high> (optional)
 > `pure` decides and never touches files, processes, the network or the clock. Or `- none: <why no code is restructured>`.
 - `<path>` · <pure | I/O | both: why it stays so> · <what it decides or does>
 
+## Tests
+> When Kind is `simplify`; otherwise leave it out. One line for each test set or file that covers the code, and one `Time` line for each set, named as in `govkit.yaml` or `everyday`. Or `- none: <why no test covers the code>`.
+> A set over its time budget is `first`, unless the owner agrees to leave it. A change that only reworks tests answers `with the code`.
+- `<test set or file>` · <first: the change that does it | with the code | leave: why> · <what it covers>
+- Time: `<test set>` · <seconds now> s → <seconds at most> s · <how it was measured, and how busy the computer was>
+
 ## What changes
 > Plain-word bullets of what becomes true in the owner's terms.
 - <what changes>
@@ -130,6 +136,13 @@ Because <the reason>.
 > When: shape
 > One line for each module of the Intent's `## Target shape`: its lines today (0 when new) and when the work is done, in whole numbers. Acceptance stops on a module that ends more than 10% and more than 50 lines over.
 - `<module>` · <lines today> → <lines expected>
+
+## Tests that go
+> When a set or file in the Intent's `## Tests` is `with the code`; otherwise leave it out. One line for each test that goes, and one for each case that goes from inside a test that stays. Or `- none: <why no test goes>`.
+> Delivery stops while a test named here is still there, and takes these lines as its answers on removed tests.
+- `<file>` › <test name> · checks: <everything it checks, and by which path> · replaced by `<file>` › <test name> · broken once: <what is broken to see that test fail>
+- `<file>` › <test name> · checks: <everything it checks, and by which path> · gone: <why nothing has to protect it>
+- `<file>` › <test name> · case: <which case inside it> · checks: <…> · <replaced by … · broken once: … | gone: …>
 
 ## Simpler alternatives considered
 > When: beyond

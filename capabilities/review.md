@@ -143,7 +143,7 @@ The everyday run holds only in-memory tests that each protect something named; s
 (plan `testing-and-structure-controls`)
 
 ### Requirement: Cleanup is offered before bloat builds up (R9)
-Removal is regular work with a trigger, not something the owner has to remember, and it comes before code is reshaped.
+Removal is regular work with a trigger, not something the owner has to remember; it comes before code is reshaped, and the tests of reshaped code are part of the work.
 
 #### Scenario: The cleanup trigger is reached
 - WHEN the project's set number of accepted changes or amount of growth has passed since the last cleanup
@@ -151,9 +151,9 @@ Removal is regular work with a trigger, not something the owner has to remember,
 
 #### Scenario: A requirement or feature is removed
 - WHEN a change removes a requirement or feature, or a refactor is about to agree which modules it ends with
-- THEN the plan of a removal names the code and tests that go with it, and they are removed in the same change; the Intent of a refactor is refused until it records what was searched for unused code, what was found with its evidence and what is proposed for removal, which the owner decides before the shape
+- THEN the plan of a removal names the code and tests that go with it, and they are removed in the same change; the Intent of a refactor is refused until it records what was searched for unused code, what was found with its evidence and what is proposed for removal, which the owner decides before the shape, and until it says for each test set or file that covers the code whether it is dealt with first, with the code or left with a reason, and the time limit of the whole set; its plan names each test that goes and what covers it afterwards; delivery stops while a test that was to go is still there, and shows the set's time beside its limit
 
-(plan `remove-before-reshape`)
+(plan `refactors-cover-tests`)
 
 ### Requirement: Plan review is in proportion to what is left to settle (R10)
 After one full review of the agreed design, only blocking findings lead to another check, and that check happens once before the owner decides.

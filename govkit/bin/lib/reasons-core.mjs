@@ -6,6 +6,7 @@ import {commandsFor} from './proof-results.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
 import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
+import {parseTestsThatGo, hasListedTest} from './refactor-tests-core.mjs';
 
 export const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
 const PLACE_FMT = '- `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>';
@@ -89,13 +90,15 @@ export function missingProofFiles(plan, isThere) {
 }
 
 const isUntilSkip = (s, testFiles) => { const ls = String(testFiles?.[s.path] ?? '').split('\n'); return UNTIL_RE.test(ls[s.line - 1] ?? s.text ?? '') || (s.line >= 2 && UNTIL_RE.test(ls[s.line - 2] ?? '')); };
-function loosenedReasons(plan) {
+const wholeToGo = plan => parseTestsThatGo(plan).items.filter(x => !x.caseName);
+function loosenedReasons(plan, toGo = []) {
   const text = String(plan?.delivery?.loosened ?? ''), map = new Map(), fileGone = new Map();
   for (const line of text.split('\n').filter(l => /^- /.test(l))) {
     const m = /^- `([^`]+)`:\s*(\S.*?)\s*$/.exec(line);
     if (m) { const k = norm(m[1].trim()), v = m[2].trim(); map.set(k, v); const g = /^gone:\s*(\S[\s\S]*)$/i.exec(v); if (g) fileGone.set(k, g[1].trim()); }
   }
-  return {map, fileGone, text: `\n${text}`};
+  const planned = toGo.map(x => `- \`${norm(x.file)}\` › ${x.name}: ${x.replacedBy ? `replaced by \`${norm(x.replacedBy.file)}\` › ${x.replacedBy.name}` : `gone: ${x.gone}`}`).join('\n');
+  return {map, fileGone, text: `\n${text}${planned ? `\n${planned}` : ''}`};
 }
 function testAnswer(raw, file, name) {
   const needle = `\n- \`${file}\` › ${name}: `;
@@ -132,12 +135,14 @@ function recordedTests(e) {
   return parseTestsAdded(body).flatMap(rec => rec.names.map(name => ({file: norm(rec.file), name, task})));
 }
 const lostOnBranch = facts => (facts?.losses ?? []).flatMap(l => (l.lost ?? []).map(name => ({file: norm(l.path), name, task: null})));
-// The tests of the default branch that are lost, then the recorded ones that are in no place; each once, under the first task that recorded it.
-function droppedTests({facts, testFiles, evidence}) {
+const listedIn = (testFiles, x) => { const nf = norm(x.file); return Object.hasOwn(testFiles ?? {}, nf) && hasListedTest(testFiles[nf], x.name, testCases(nf, testFiles[nf])); };
+// The tests of the default branch that are lost, gone planned ones, then the recorded ones that are in no place; each once.
+function droppedTests({facts, testFiles, evidence, toGo = []}) {
   const changed = [...new Set((facts?.changed ?? []).map(norm))], lookup = testLookup(testFiles), byKey = new Map();
   const add = d => { const key = `${d.file}\0${d.name}`; if (!byKey.has(key)) byKey.set(key, d); };
   const isThere = d => [d.file, ...changed].some(p => lookup.hasTest(p, d.name));
   lostOnBranch(facts).forEach(add);
+  for (const x of toGo) if (!listedIn(testFiles, x)) add({file: norm(x.file), name: x.name, task: null});
   for (const d of (evidence ?? []).filter(isDone).flatMap(recordedTests)) if (!isThere(d)) add(d);
   return {dropped: [...byKey.values()], lookup};
 }
@@ -158,7 +163,8 @@ function judgeAnswer(d, {fileGone, text}, {lookup}) {
   return own(gone ? {ok: true, shown: `gone: ${gone[1].trim()}`} : judgeReplacement(ans, lookup));
 }
 export function replacedOrGoneLine({plan = null, facts = null, testFiles = {}, evidence = []} = {}) {
-  const found = droppedTests({facts, testFiles, evidence}), items = found.dropped.map(d => judgeAnswer(d, loosenedReasons(plan), found)).filter(r => r.ok).map(r => r.shown);
+  const toGo = wholeToGo(plan), found = droppedTests({facts, testFiles, evidence, toGo}), answers = loosenedReasons(plan, toGo);
+  const items = found.dropped.map(d => judgeAnswer(d, answers, found)).filter(r => r.ok).map(r => r.shown);
   return items.length ? `- Tests replaced or gone: ${items.join('; ')}` : '';
 }
 
@@ -178,14 +184,15 @@ export function deliveryReasons({plan = null, planText = '', facts = null, testF
   const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
   if (fixIds.length) out.push(...fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? '')));
   // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
-  const answers = loosenedReasons(plan), lossBy = new Map((f.losses ?? []).map(l => [norm(l.path), l])), rules = new Set((f.ruleFiles ?? []).map(norm));
+  const toGo = wholeToGo(plan), answers = loosenedReasons(plan, toGo), lossBy = new Map((f.losses ?? []).map(l => [norm(l.path), l])), rules = new Set((f.ruleFiles ?? []).map(norm));
   for (const file of new Set([...(f.loosened ?? []), ...(f.ruleFiles ?? [])])) {
     const nf = norm(file), l = lossBy.get(nf);
     if (l && !l.changed?.length && !l.checks?.length && !rules.has(nf) && !(f.skips ?? []).some(s => norm(s.path) === nf && !s.permanent && !isUntilSkip(s, testFiles))) continue;
     if (!answers.map.has(nf)) out.push(`Loosened tests and rules: \`${file}\` needs a reason under # Delivery, in ## Loosened tests and rules: - \`${file}\`: <what makes it right>`);
   }
   // 1b. Every lost or dropped recorded test needs a valid replacement or gone: reason.
-  const found = droppedTests({facts: f, testFiles, evidence});
+  const found = droppedTests({facts: f, testFiles, evidence, toGo});
+  for (const x of toGo) if (listedIn(testFiles, x)) out.push(`Tests that go: \`${norm(x.file)}\` › ${x.name} is still in \`${norm(x.file)}\`; remove it, or change the plan with the owner's yes`);
   for (const d of found.dropped) {
     const r = judgeAnswer(d, answers, found);
     if (!r.ok) out.push(`\`${d.file}\` › ${d.name}${d.task ? ` (recorded by task ${d.task})` : ''} ${r.why}; fill in ## Loosened tests and rules: - \`${d.file}\` › ${d.name}: replaced by \`<file>\` › <test> (or, after the name, gone: <why what it protected is gone>)`);

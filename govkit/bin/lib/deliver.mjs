@@ -26,6 +26,7 @@ import {verdictOf, passesRun, selectedProjectRun, fixOutcome, reuseAttribution, 
 import {codeSizeOf} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine, treeLengthAt} from './change-report.mjs';
 import {deliveryReasons, replacedOrGoneLine} from './reasons-core.mjs';
+import {parseTestsThatGo, testTimeLine} from './refactor-tests-core.mjs';
 import {isKitSource} from './install.mjs';
 import {ARTIFACT_MAX, run, snapshotAt, dropSnapshot, proveFixes} from './proof-run.mjs';
 export {recordedCheck, passOfEntries, usableSnapshot, changedPaths, fillDelivery, projectCoverage, rewordedRefusal} from './deliver-core.mjs';
@@ -239,7 +240,7 @@ function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KI
   const commit = headOf(repo), head = worktree ? worktreeTree(repo) : commit, text = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
   if (!text) return {reasons: [], facts: null, reviewLine: '', fixIds: []};
   const plan = parsePlan(text), facts = readChangeFacts(repo, {from: startOf(repo, commit, base), head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
-  const testFiles = readTestFiles(repo, head), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
+  const testFiles = readTestFiles(repo, head, parseTestsThatGo(plan).items.flatMap(x => [x.file, x.replacedBy?.file])), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
   const fixIds = fixesToProve(standingReviews(ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false)).at(-1));
   const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence, fixIds});
   return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence}), fixIds};
@@ -288,10 +289,11 @@ function executeProjectCheck(repo, snap, c, picked, runId, opts) {
   } finally { rmSync(tdir, {recursive: true, force: true}); }
   return {r, got, sets, picked, diagnostics: saveDiagnostics(selectedProjectRun(r, sets), repo, runId), root: snap};
 }
-function reportHeader(repo, {name, base, head, changed, command, checked0}) {
+function reportHeader(repo, {name, base, head, changed, command, checked0, proj = ''}) {
   const start = startOf(repo, head, base), plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
   const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command, plan: codeSizeOf(summary)});
-  return {report: [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan)], codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary})};
+  const timeLine = testTimeLine(plan.intent?.tests, proj);
+  return {report: [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan), ...(timeLine ? [timeLine] : [])], codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary})};
 }
 const deliverCheckInCommand = asCommand(deliverCheck); export {deliverCheckInCommand as deliverCheck};
 function deliverCheck(repo, rawOpts) {
@@ -315,7 +317,7 @@ function deliverCheck(repo, rawOpts) {
     const runData = plan.runCheck ? executeProjectCheck(repo, snap, c, plan.picked, runRec.id, opts) : null;
     const projRes = projectResult({project: opts.project, check: c, bad, projectPrior: plan.projectPrior, runData});
     runDeferredProofs(proofNodes, projRes.state, runData?.sets ?? [], snap, opts);
-    const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, base, head, changed, command: c?.command, checked0}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
+    const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, base, head, changed, command: c?.command, checked0, proj: projRes.proj}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
     fullText = built.text; runState = built.state;
     return {head, base, tasks: opts.tasks, code, onto, state: projRes.state, ran: built.ran, times: projRes.times, reused: reuse.reused, ranAt: reuse.ranAt, runId: reuse.runId, flags: built.flags, proofs: built.proofs, proofResults: built.proofResults, fixLines: fixOut.fixLines, inputs, verdicts: built.verdicts, diagnostics: projRes.diagnostics, project: `- Project check: ${projRes.proj}`, mech: built.mech, text: built.text};
   } finally { closeRun(repo, {name, id: runRec.id, state: runState, output: fullText, inputs, snap}); }
