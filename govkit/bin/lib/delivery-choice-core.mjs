@@ -4,7 +4,7 @@ import {featureSets} from './test-times.mjs';
 import {KNOWN_VERDICTS, VERSION, chooseProof, projectCoverage} from './deliver-core.mjs';
 
 export const ceilingOf = expected => expected * 4;
-export const deferredAction = projectState => projectState === 'passed' ? 'covered' : 'run';
+export const deferredAction = (projectState, set = null, sets = []) => (set ? sets.some(x => x.command === set && x.r?.ok) : projectState === 'passed') ? 'covered' : 'run';
 
 const samePolicy = (was, now) => (was.inputs.policyDigest ?? null) === (now.policyDigest ?? null);
 const projectMatch = (prior, inputs) => prior.find(p => p.inputs.project === inputs.project && samePolicy(p, inputs) && ['passed', 'failed'].includes(p.verdicts.project)) ?? null;
@@ -22,11 +22,11 @@ function stateOfProject({project, bad, check, projectPrior, inputs, code, onto})
   return projectCoverage(projectPrior, {version: VERSION, id: inputs.project, code, onto, policyDigest: inputs.policyDigest}) ? 'passed' : 'failed';
 }
 
-function chooseTasks(chosen, structured, inputs, check, projectState) {
+function chooseTasks(chosen, structured, inputs, check, projectState, setCommands = []) {
   const checkCommand = check?.command ?? null;
   const choices = new Map(chosen.map(t => {
     const commands = t.verify === 'observation' ? [] : commandsFor(t.proof);
-    return [t.n, chooseProof({commands, prior: proofMatch(structured, inputs, t, commands.length > 0), checkCommand, projectState})];
+    return [t.n, chooseProof({commands, prior: proofMatch(structured, inputs, t, commands.length > 0), checkCommand, setCommands, projectState})];
   }));
   let toRun = 0;
   for (const t of chosen) {
@@ -47,6 +47,7 @@ function budgetFor({toRun, testedFixes, runCheck, check, nSets, limit}) {
   };
 }
 
+const setCommandsFor = (picked, check) => picked && Array.isArray(check.feature?.command) ? picked.run.map(set => [...check.feature.command, set]) : [];
 function pickFeatures(runCheck, check, ownFiles, changed) {
   return runCheck && check.feature ? featureSets(ownFiles ?? changed, check.feature.sets) : null;
 }
@@ -68,9 +69,9 @@ export function decideRuns({chosen, inputs, prior, fixSpec, project, check, bad,
   const testedFixes = fixPrior ? [] : fixSpec.proofs.filter(p => 'test' in p);
   const projectPrior = project && !bad ? projectMatch(structured, inputs) : null;
   const projectState = stateOfProject({project, bad, check, projectPrior, inputs, code, onto});
-  const {choices, toRun} = chooseTasks(chosen, structured, inputs, check, projectState);
   const runCheck = Boolean(!projectPrior && project && check);
   const picked = pickFeatures(runCheck, check, ownFiles, changed);
+  const {choices, toRun} = chooseTasks(chosen, structured, inputs, check, projectState, setCommandsFor(picked, check));
   const nSets = picked ? picked.run.length : 0;
   const {expected, ceiling} = budgetFor({toRun, testedFixes: testedFixes.length, runCheck, check, nSets, limit});
   const message = announcement({testedFixes: testedFixes.length, toRun, runCheck, nSets, expected, ceiling});

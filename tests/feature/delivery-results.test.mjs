@@ -404,6 +404,60 @@ test('feature sets run after a passing check, add their stop time to the run, an
   assert.match(dc.project, /\n    Feature set `feature tests\/feature\/a` failed \(exit 1\)/);
 }));
 
+test('V4: feature set runs once when a task proof equals it, and the report names the set', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`feature tests/feature/a` exits 0'});
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["everyday"]\n  timeout: 10\n  feature:\n    command: ["feature"]\n    timeout: 100\n    sets:\n      tests/feature/a:\n        - search.txt\n      none:\n        - other.txt\n');
+  commit(repo, 'a feature set matching the proof');
+  const ran = [], record = (cmd, args) => { const s = cmd === 'sh' && args[0] === '-c' ? args[1] : [cmd, ...args].join(' '); ran.push(s); return s; };
+  const pass = check(wt, {spawn: (cmd, args) => { record(cmd, args); return {status: 0}; }});
+  assert.deepEqual(ran, ['everyday', 'feature tests/feature/a']);
+  assert.equal(pass.state, 'passed');
+  assert.equal(pass.reused, false);
+  assert.match(pass.proofs, /^- task 1 · `feature tests\/feature\/a` · passed · covered by `feature tests\/feature\/a`$/m);
+
+  ran.length = 0;
+  const fail = check(wt, {spawn: (cmd, args) => { const s = record(cmd, args); return {status: s === 'feature tests/feature/a' ? 1 : 0}; }});
+  assert.deepEqual(ran, ['everyday', 'feature tests/feature/a', 'feature tests/feature/a']);
+  assert.equal(fail.state, 'failed');
+  assert.equal(fail.verdicts.tasks[1], 'failed');
+
+  // Finding 31.1: reused passing check that ran no set, then main merged retaining the tree so the set is now due.
+  inRepo(repo2 => {
+    const wt2 = delivered(repo2, {proof: '`feature tests/feature/a` exits 0'});
+    const yaml = 'check:\n  command: ["everyday"]\n  timeout: 10\n  feature:\n    command: ["feature"]\n    timeout: 100\n    sets:\n      tests/feature/a:\n        - trigger.txt\n      none:\n        - search.txt\n        - govkit.yaml\n';
+    writeFileSync(join(repo2, 'govkit.yaml'), yaml);
+    writeFileSync(join(repo2, 'trigger.txt'), 'from-main\n');
+    commit(repo2, 'feature set triggered after merge');
+    writeFileSync(join(wt2, 'govkit.yaml'), yaml);
+    const ch = join(wt2, 'plans/p1/change.md');
+    writeFileSync(ch, readFileSync(ch, 'utf8') + '- `govkit.yaml`: test fixture\n');
+    commit(wt2, 'match main govkit.yaml');
+    ran.length = 0;
+    const priorPass = check(wt2, {tasks: [], spawn: (cmd, args) => { record(cmd, args); return {status: 0}; }});
+    assert.deepEqual(ran, ['everyday']);
+    assert.equal(priorPass.state, 'passed');
+    git(wt2, 'merge', '-s', 'ours', '--no-edit', 'main');
+    ran.length = 0;
+    const reused = check(wt2, {prior: [priorPass], spawn: (cmd, args) => { const s = record(cmd, args); return {status: s === 'feature tests/feature/a' ? 1 : 0}; }});
+    assert.deepEqual(ran, ['feature tests/feature/a']);
+    assert.equal(reused.state, 'passed');
+    assert.equal(reused.verdicts.tasks[1], 'failed');
+  });
+}));
+
+test('multi-command proof keeps order when its first command equals a due feature set', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`sh verify.sh` exits 0; `touch ready` exits 0'});
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "true"]\n  timeout: 10\n  feature:\n    command: ["sh"]\n    timeout: 100\n    sets:\n      verify.sh:\n        - search.txt\n');
+  commit(repo, 'trusted verify set');
+  writeFileSync(join(wt, 'verify.sh'), 'test ! -e ready\n');
+  commit(wt, 'ordered proof fixture');
+  const ran = [];
+  const dc = check(wt, {spawn: (cmd, args) => { ran.push(cmd === 'sh' && args[0] === '-c' ? args[1] : [cmd, ...args].join(' ')); return {status: 0}; }});
+  assert.deepEqual(ran, ['sh verify.sh', 'touch ready', 'true', 'sh verify.sh']);
+  assert.equal(dc.verdicts.tasks[1], 'passed');
+  assert.equal(dc.state, 'passed');
+}));
+
 test('acceptance after a correction: a task the last review did not re-check counts only by a full check of this code', () => inRepo(repo => {
   const wt = delivered(repo, {second: '`test ! -f broken.txt` stays whole'}), ledger = join(wt, 'plans/p1/ledger.md');
   declareOutput(wt, '', {exit: 0});

@@ -228,6 +228,10 @@ only beside `command`, not beside `none`.
 Slower tests run only when a folder they cover changes, and all of them at a
 release. Each key of `sets` is a test path added to the command; `none` lists
 folders that need no set. A change to a file that is not listed runs every set.
+A task proof that equals a due set command (with exit 0 and no stated output)
+is covered when that set runs and passes in the same check, instead of running
+twice. A set with a pattern such as `*` does not qualify, and the proof must be
+that one command only.
 
     check:
       command: ["npm", "test"]

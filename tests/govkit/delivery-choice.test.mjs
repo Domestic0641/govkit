@@ -2,8 +2,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {decideRuns, deferredAction, ceilingOf} from '../../govkit/bin/lib/delivery-choice-core.mjs';
-import {passesRun, selectedProjectRun, fixOutcome, reuseAttribution, reusedProofNode, projectResult, diffFromPlan, assembleReport} from '../../govkit/bin/lib/delivery-report-core.mjs';
-import {VERSION} from '../../govkit/bin/lib/deliver-core.mjs';
+import {passesRun, selectedProjectRun, fixOutcome, reuseAttribution, reusedProofNode, coveredProofNode, projectResult, diffFromPlan, assembleReport} from '../../govkit/bin/lib/delivery-report-core.mjs';
+import {VERSION, chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
 
 const CODE = 'a'.repeat(40);
 const OTHER_CODE = 'b'.repeat(40);
@@ -282,4 +282,88 @@ test('assembleReport orders flags: proofs, unplanned, differs, project, waiting 
   ]);
   assert.deepEqual(built.ran.map(x => x.what), ['proof `b` of task 3', 'proof `a` of task 1']);
   assert.equal(built.state, 'failed');
+});
+
+test('V1: proof equal to a due set waits for it, is covered only when that set passed, and follows reuse guards', () => {
+  const setA = 'tests/feature/a.test.mjs';
+  const setB = 'tests/feature/b.test.mjs';
+  const cmdA = `feature ${setA}`;
+  const check = {
+    command: ['everyday'],
+    timeout: 60,
+    ceiling: 120,
+    feature: {command: ['feature'], timeout: 30, ceiling: 60, sets: {[setA]: ['a.js'], [setB]: ['b.js']}},
+  };
+  const task = {n: 1, verify: 'command', proof: `\`${cmdA}\` exits 0`};
+  const opts = {chosen: [task], check, changed: ['a.js'], ownFiles: ['a.js']};
+
+  const pending = runDecide({...opts, prior: []});
+  assert.equal(pending.runCheck, true);
+  assert.equal(pending.choices.get(1).commands[0].action, 'defer');
+  assert.equal(pending.choices.get(1).commands[0].set, cmdA);
+  assert.match(pending.message, /1 feature set/);
+
+  // Everyday check is compared first when both match.
+  const everydayAlso = runDecide({...opts, prior: [], check: {...check, command: ['feature', setA]}});
+  assert.equal(everydayAlso.choices.get(1).commands[0].action, 'defer');
+  assert.equal(everydayAlso.choices.get(1).commands[0].set, undefined);
+
+  // deferredAction checks the very set that was waited for; projectState does not count.
+  assert.equal(deferredAction('passed', cmdA, [{command: cmdA, r: {ok: true}}]), 'covered');
+  assert.equal(deferredAction('failed', cmdA, [{command: cmdA, r: {ok: true}}, {command: `feature ${setB}`, r: {ok: false}}]), 'covered');
+  assert.equal(deferredAction('failed', cmdA, [{command: cmdA, r: {ok: false}}]), 'run');
+  assert.equal(deferredAction('timed out', cmdA, [{command: cmdA, r: {ok: false, timedOut: true}}]), 'run');
+  assert.equal(deferredAction('failed', cmdA, [{command: cmdA, r: {ok: false, signal: 'SIGTERM', code: null}}]), 'run');
+  assert.equal(deferredAction('failed', cmdA, [{command: `feature ${setB}`, r: {ok: true}}]), 'run');
+  assert.equal(deferredAction('failed', cmdA, []), 'run');
+  assert.equal(deferredAction('passed', cmdA, []), 'run');
+  assert.equal(deferredAction('passed', cmdA, [{command: `feature ${setB}`, r: {ok: true}}]), 'run');
+
+  // chooseProof called directly with projectState 'passed' never covers via setCommands.
+  const direct = chooseProof({commands: [{command: cmdA, expected: null, exit: 0}], setCommands: [['feature', setA]], projectState: 'passed'});
+  assert.equal(direct.commands[0].action, 'run');
+  assert.equal(direct.commands[0].set, undefined);
+
+  // Reused passing project check runs the proof; an earlier result of the proof itself is still reused.
+  const reusedPass = runDecide({...opts, prior: [makePrior({inputs: makeInputs({proofs: {1: 'old'}})})]});
+  assert.equal(reusedPass.runCheck, false);
+  assert.equal(reusedPass.choices.get(1).commands[0].action, 'run');
+  assert.equal(reusedPass.toRun, 1);
+
+  const reusedProof = runDecide({...opts, prior: [makePrior({inputs: makeInputs({proofs: {1: makeInputs().proofs[1]}}), verdicts: {project: 'passed', tasks: {1: 'passed'}}})]});
+  assert.equal(reusedProof.choices.get(1).kind, 'reuse');
+
+  // Report names the set and does not attribute a waiting choice to reuse.
+  assert.match(coveredProofNode(task, {command: cmdA, expected: null, exit: 0}, cmdA).text, /covered by `feature tests\/feature\/a\.test\.mjs`$/);
+  assert.match(coveredProofNode(task, {command: cmdA, expected: null, exit: 0}).text, /covered by the project's check$/);
+  const waitingReuse = reuseAttribution({chosen: [task], choices: pending.choices, projectPrior: null, head: CODE});
+  assert.deepEqual(waitingReuse.reusedTasks, []);
+  assert.equal(waitingReuse.reused, false);
+});
+
+test('V2: one changed word, a stated output, or a non-zero expected exit runs the proof', () => {
+  const check = {
+    command: ['everyday'],
+    timeout: 60,
+    ceiling: 120,
+    feature: {command: ['feature'], timeout: 30, ceiling: 60, sets: {'tests/feature/a.test.mjs': ['a.js'], 'tests/feature/*.test.mjs': ['g.js']}},
+  };
+  const base = {prior: [], check, changed: ['a.js'], ownFiles: ['a.js']};
+  const changedWord = runDecide({...base, chosen: [{n: 1, verify: 'command', proof: '`feature tests/feature/b.test.mjs` exits 0'}]});
+  assert.equal(changedWord.choices.get(1).commands[0].action, 'run');
+  const statedOut = runDecide({...base, chosen: [{n: 1, verify: 'command', proof: '`feature tests/feature/a.test.mjs` prints `ok`'}]});
+  assert.equal(statedOut.choices.get(1).commands[0].action, 'run');
+  const nonzeroExit = runDecide({...base, chosen: [{n: 1, verify: 'command', proof: '`feature tests/feature/a.test.mjs` exits 2'}]});
+  assert.equal(nonzeroExit.choices.get(1).commands[0].action, 'run');
+  const globSet = runDecide({prior: [], check, changed: ['g.js'], ownFiles: ['g.js'], chosen: [{n: 1, verify: 'command', proof: '`feature tests/feature/*.test.mjs` exits 0'}]});
+  assert.equal(globSet.choices.get(1).commands[0].action, 'run');
+});
+
+test('V9: a proof of several commands is not covered by a set', () => {
+  const setA = 'tests/feature/a.test.mjs', cmdA = `feature ${setA}`;
+  const check = {command: ['everyday'], timeout: 60, ceiling: 120, feature: {command: ['feature'], timeout: 30, ceiling: 60, sets: {[setA]: ['a.js']}}};
+  const multiProof = {n: 1, verify: 'command', proof: `\`${cmdA}\` exits 0; \`touch ready\` exits 0`};
+  const base = {chosen: [multiProof], check, changed: ['a.js'], ownFiles: ['a.js']};
+  assert.deepEqual(runDecide({...base, prior: []}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
+  assert.deepEqual(runDecide({...base, prior: [makePrior({inputs: makeInputs({proofs: {1: 'old'}})})]}).choices.get(1).commands.map(c => c.action), ['run', 'run']);
 });

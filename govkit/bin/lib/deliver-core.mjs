@@ -34,10 +34,17 @@ function proofCoveredByCheck(spec, command) {
   if (command.length === 3 && (command[0] === 'sh' || command[0] === '/bin/sh') && command[1] === '-c') return String(command[2]).trim() === text;
   return command.join(' ') === text && command.every(a => typeof a === 'string' && a !== '' && !/[\s'"\\$`;&|<>()*?[\]{}~#!]/.test(a));
 }
-export function chooseProof({commands = [], prior = null, checkCommand = null, projectState = 'none'} = {}) {
+const proofAction = {passed: 'covered', pending: 'defer'};
+const proofChoice = (spec, checkCommand, setCommands, act, single) => {
+  if (proofCoveredByCheck(spec, checkCommand)) return {spec, action: act};
+  const set = act === 'defer' && single ? setCommands.find(cmd => proofCoveredByCheck(spec, cmd)) : null;
+  return set ? {spec, action: 'defer', set: set.join(' ')} : {spec, action: 'run'};
+};
+export function chooseProof({commands, prior = null, checkCommand = null, setCommands = [], projectState = 'none'} = {}) {
   if (prior) return {kind: 'reuse', prior};
   if (!(commands ?? []).length) return {kind: 'observation'};
-  return {kind: 'commands', commands: commands.map(spec => ({spec, action: !proofCoveredByCheck(spec, checkCommand) ? 'run' : projectState === 'passed' ? 'covered' : projectState === 'pending' ? 'defer' : 'run'}))};
+  const act = proofAction[projectState] ?? 'run';
+  return {kind: 'commands', commands: commands.map(spec => proofChoice(spec, checkCommand, setCommands, act, commands.length === 1))};
 }
 
 export const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;

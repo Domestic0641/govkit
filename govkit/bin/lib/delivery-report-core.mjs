@@ -25,8 +25,8 @@ export function runProofNode(task, spec, r, limit, root) {
     flag: flagText(task.n, verdict), ran: long ? {what: `proof \`${spec.command}\` of task ${task.n}`, seconds: r.seconds, expected: limit} : null,
   };
 }
-export const coveredProofNode = (task, spec) => ({
-  text: `- task ${task.n} · \`${spec.command}\` · passed · covered by the project's check`,
+export const coveredProofNode = (task, spec, set = null) => ({
+  text: `- task ${task.n} · \`${spec.command}\` · passed · covered by ${set ? `\`${set}\`` : "the project's check"}`,
   results: [{task: task.n, kind: 'command', command: spec.command, exit: 0, expected: spec.expected, expectedExit: spec.exit ?? null, verdict: 'passed'}], flag: null, ran: null,
 });
 export function reusedProofNode(task, prior) {

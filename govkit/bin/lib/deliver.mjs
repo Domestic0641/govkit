@@ -260,18 +260,18 @@ function collectProofs(chosen, choices, snap, opts) {
     const choice = choices.get(t.n); keys.push(`task ${t.n} ${proofKey(t.proof)}`);
     if (choice.kind === 'reuse') { proofNodes.push(reusedProofNode(t, choice.prior)); continue; }
     if (choice.kind === 'observation') { proofNodes.push(observationProofNode(t)); continue; }
-    for (const {spec, action} of choice.commands) {
+    for (const {spec, action, set} of choice.commands) {
       if (action === 'run') proofNodes.push(runProofCmd(snap, t, spec, opts));
       else if (action === 'covered') proofNodes.push(coveredProofNode(t, spec));
-      else proofNodes.push({task: t, spec, deferred: true});
+      else proofNodes.push({task: t, spec, set: set ?? null, deferred: true});
     }
   }
   return {keys, proofNodes};
 }
-function runDeferredProofs(proofNodes, state, snap, opts) {
+function runDeferredProofs(proofNodes, state, sets, snap, opts) {
   for (const node of proofNodes) if (node.deferred) {
-    Object.assign(node, deferredAction(state) === 'covered' ? coveredProofNode(node.task, node.spec) : runProofCmd(snap, node.task, node.spec, opts), {afterProject: true});
-    delete node.deferred;
+    Object.assign(node, deferredAction(state, node.set, sets) === 'covered' ? coveredProofNode(node.task, node.spec, node.set) : runProofCmd(snap, node.task, node.spec, opts), {afterProject: true});
+    delete node.deferred; delete node.set;
   }
 }
 function executeProjectCheck(repo, snap, c, picked, runId, opts) {
@@ -310,8 +310,9 @@ export function deliverCheck(repo, rawOpts) {
     snap = makeSnap(repo, head, plan);
     const {keys, proofNodes} = collectProofs(chosen, plan.choices, snap, opts), reuse = reuseAttribution({chosen, choices: plan.choices, projectPrior: plan.projectPrior, head});
     const diff = diffFromPlan({all, chosen, changed, entries: ledgerEntries(readAt(repo, 'HEAD', planLedger(name)))});
-    const projRes = projectResult({project: opts.project, check: c, bad, projectPrior: plan.projectPrior, runData: plan.runCheck ? executeProjectCheck(repo, snap, c, plan.picked, runRec.id, opts) : null});
-    runDeferredProofs(proofNodes, projRes.state, snap, opts);
+    const runData = plan.runCheck ? executeProjectCheck(repo, snap, c, plan.picked, runRec.id, opts) : null;
+    const projRes = projectResult({project: opts.project, check: c, bad, projectPrior: plan.projectPrior, runData});
+    runDeferredProofs(proofNodes, projRes.state, runData?.sets ?? [], snap, opts);
     const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, base, head, changed, command: c?.command, checked0}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
     fullText = built.text; runState = built.state;
     return {head, base, tasks: opts.tasks, code, onto, state: projRes.state, ran: built.ran, times: projRes.times, reused: reuse.reused, ranAt: reuse.ranAt, runId: reuse.runId, flags: built.flags, proofs: built.proofs, proofResults: built.proofResults, fixLines: fixOut.fixLines, inputs, verdicts: built.verdicts, diagnostics: projRes.diagnostics, project: `- Project check: ${projRes.proj}`, mech: built.mech, text: built.text};
