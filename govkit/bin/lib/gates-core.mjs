@@ -84,13 +84,9 @@ export const instructionTask = (files = [], config) => files.length > 0 && files
 export const mixedTask = (files = [], config) => !instructionTask(files, config) && files.some(f => instructionTask([f], config));
 export const isPlannerSlot = name => /^(?:low|medium|high)\.planner$/.test(name ?? '');
 
-export function effectiveReadBudget(config, projectConfig = {}) {
+export function effectiveReadBudget(config) {
   const base = config.thresholds.research.inlineReadBudget;
-  let maxLines = base.maxLines, from = 'gates';
-  const tools = [...base.tools];
-  const planLines = projectConfig?.planning?.readBudgetLines;
-  if (isInt(planLines, 0) && planLines < maxLines) { maxLines = planLines; from = 'project'; }
-  return {maxLines, tools, from};
+  return {maxLines: base.maxLines, tools: [...base.tools], from: 'gates'};
 }
 
 export const countDiffHunks = diffText => (isStr(diffText) ? (diffText.match(/^@@ /gm) ?? []).length : 0);
@@ -179,7 +175,7 @@ export function evaluateMilestones(snapshot, config) {
 /** One line naming each milestone's state, shown at the top of `govkit advance` output. */
 export const milestoneLine = (verdict, digest) => `Milestones${digest ? ` [${String(digest).slice(0, 19)}]` : ''}: ${Object.values(verdict?.milestones ?? {}).map(m => `${m.name.toLowerCase()} ${m.status}${m.mode ? ` (${m.mode})` : ''}`).join(' · ')}`;
 
-export function describeGates(config, projectConfig = {}) {
-  const readBudget = effectiveReadBudget(config, projectConfig);
+export function describeGates(config) {
+  const readBudget = effectiveReadBudget(config);
   return {version: config.version, milestones: config.milestones, protectedSurfaces: config.protectedSurfaces, thresholds: config.thresholds, readBudget, researchReadBudget: readBudget, ratchet: config.ratchet};
 }

@@ -5,7 +5,6 @@ check:
   command: ["node", "tools/check.mjs"]
   quick: ["node", "tools/check.mjs", "--quick"]
   timeout: 15
-  exclusive: project
   plan: ["node", "tools/plan-check.mjs"]
   feature:
     command: ["node", "--test", "--test-reporter=spec"]

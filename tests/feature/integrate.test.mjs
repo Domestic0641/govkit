@@ -48,7 +48,8 @@ test('policy and check settings are read from govkit.yaml at the ref, not from A
   commit(s.repo, {'govkit.yaml': 'publication: balanced\ncheck:\n  none: a documentation project\n'}, 'kit');
   write(s.repo, 'govkit.yaml', 'publication: always\n');
   assert.equal(policyOf(s.repo, 'main'), 'balanced');
-  assert.equal(readConfig(s.repo, 'main').noCheck, 'a documentation project');
+  assert.equal(readConfig(s.repo, 'main').check, null);
+  assert.deepEqual(readConfig(s.repo, 'main').dropped, ['check.none']);
   commit(s.repo, {'govkit.yaml': 'check: [\n'}, 'bad');
   assert.throws(() => projectCheck(s.repo, 'main'), /kit\.yaml/);
 });
@@ -121,7 +122,7 @@ test('buildMerge: the project check fails, passes, or is skipped', () => {
   assert.match(said.join('\n'), /up to 1 s expected, stopped at 4 s[\s\S]*passed · 1\.5 s \(expected 1 s\)/);
   const timedOut = () => ({status: null, signal: 'SIGKILL', error: Object.assign(new Error('spawnSync node ETIMEDOUT'), {code: 'ETIMEDOUT'}), stdout: '', stderr: ''});
   const hang = build(setup({kit: 'check:\n  command: ["node", "-e", "1"]\n  timeout: 1\n  ceiling: 2\n'}), {spawn: timedOut});
-  assert.equal(hang.code, 'check-failed'); assert.match(hang.detail, /hang: stopped at 2 s/);
+  assert.equal(hang.code, 'check-failed'); assert.match(hang.detail, /hang: stopped at 4 s/);
   // every failing test line is reported
   {
   const tap = `TAP version 13

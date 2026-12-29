@@ -1,9 +1,8 @@
-// Pure zero-I/O framework assembly and parsing for minimal Phase B cards, rules, records, profiles, and gates.
+// Pure zero-I/O framework assembly and parsing for minimal Phase B cards, rules, records, and gates.
 
 const CATALOGUES = [
   {heading: 'Rules', key: 'rules'},
   {heading: 'Information', key: 'information'},
-  {heading: 'Profiles', key: 'profiles'},
 ];
 
 const unesc = l => l.replace(/^\\(#|\*\*)/, '$1');
@@ -11,7 +10,7 @@ const escBody = t => t.split('\n').map(l => l.replace(/^(#)/, '\\$1')).join('\n'
 
 export function parse(text) {
   const lines = String(text ?? '').replace(/\r\n/g, '\n').split('\n');
-  const doc = {topics: [], actions: [], rules: [], information: [], profiles: []};
+  const doc = {topics: [], actions: [], rules: [], information: []};
   let section = null, item = null, field = null, entries = false;
 
   for (const line of lines) {
@@ -88,29 +87,7 @@ export function recordSections(readmeText) {
   ].join('\n'));
 }
 
-export function profileSections(yamlText) {
-  const names = new Set(); let inRoles = false, inFlows = false;
-  for (const l of yamlText.split('\n')) {
-    if (/^roles:/.test(l)) { inRoles = true; continue; }
-    if (!inRoles || /^\s*#/.test(l)) continue;
-    const r = l.match(/^ {2}([a-z][a-z0-9-]*):\s*$/);
-    if (r) { names.add(r[1]); inFlows = false; continue; }
-    if (/^ {4}workflows:/.test(l)) { inFlows = true; continue; }
-    const w = l.match(/^ {6}- ([a-z0-9-]+)/);
-    if (inFlows && w) names.add(w[1]); else if (/^ {4}\S/.test(l)) inFlows = false;
-  }
-  return [...names].map(n => `## ${n} · ${n}\n\n**Status:**\ndraft\n\n**Model:**\nFrom host (~/.config/govkit/model-roles.yaml) and project (govkit.yaml) model settings.\n\n**Definition:**\nThe ${n} profile.\n`);
-}
-
-// The two history cells of a project's entry; `use` is what config.mjs `entryUse` found, null when it cannot tell.
-function useCells(use) {
-  if (!use) return ['cannot tell', 'cannot tell'];
-  const count = use.changes ? `${use.changes}, last ${use.last}` : '0';
-  return [use.since, use.exists ? count : `${count}; no such file`];
-}
-const USE_LIMITS = 'These figures say what happened, not that the list is right. Changes to a file do not show that its entry is still needed, and no changes do not show that it can go. A file that should be listed and is not cannot be seen here.';
-
-export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descriptor, minimums) {
+export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descriptor) {
   if (!gatesConfig?.milestones) return [];
   const d = descriptor ?? gatesConfig;
   const ms = Object.values(d.milestones ?? {});
@@ -118,11 +95,8 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descr
   const th = d.thresholds ?? gatesConfig.thresholds ?? {};
   const rb = d.readBudget ?? th.research?.inlineReadBudget ?? {};
   const ex = th.execution ?? {}, di = th.diffIsolation ?? {}, am = th.autoMerge ?? {};
-  // `minimums`: the project's setting; null when it has set none; left out when no project is read.
-  const own = ['reach', 'risk'].flatMap(factor => (minimums?.[factor] ?? []).map(m => [m.path, `${factor} at least ${m.minimum}`, 'the project', ...useCells(m.use)]));
-  const rows = [...(ps.prefixes ?? []).map(path => [path, 'protected', 'the kit', '-', '-']), ...own];
-  const table = [...(own.length ? [USE_LIMITS, ''] : []), '| Path | Asks for | Set by | Listed since | Accepted changes since |', '|---|---|---|---|---|', ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
-  const none = minimums === null ? 'The project has set no minimum ratings in `govkit.yaml`.\n' : '';
+  const rows = (ps.prefixes ?? []).map(path => [path, 'protected', 'the kit']);
+  const table = ['| Path | Asks for | Set by |', '|---|---|---|', ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
   return [
     `## Gates · Four-milestone policy (${revisionLabel})\n`,
     `### Milestones\n${ms.map(m => `- **${m.name}**: ${m.summary}`).join('\n')}\n`,
@@ -132,6 +106,6 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descr
       `- **Execution mode:** in-context (all-low unprotected, command proof, warm anchor); worker (<= ${ex.workerMaxTasks ?? 2} tasks); serial loop (>= ${ex.loopMinTasks ?? 3} tasks).\n` +
       `- **Isolation bounds:** in-context <= ${di.inContextMaxLines ?? 50} lines / ${di.inContextMaxFiles ?? 2} files / ${di.inContextMaxHunks ?? 3} hunks; worker <= ${di.workerMaxLines ?? 150} lines / ${di.workerMaxFiles ?? 5} files / ${di.workerMaxHunks ?? 12} hunks.\n` +
       `- **Auto-merge exception:** risk <= ${am.maxRisk ?? 'low'}, reach <= ${am.maxReach ?? 'low'}, unprotected, passing check, no manual scenarios or open findings.\n`,
-    `### Files that matter\n${table}\n\n${none}- Capability deltas protected: ${ps.capabilityDeltasAlwaysProtected ? 'yes' : 'no'}\n`,
+    `### Files that matter\n${table}\n\n- Capability deltas protected: ${ps.capabilityDeltasAlwaysProtected ? 'yes' : 'no'}\n`,
   ];
 }

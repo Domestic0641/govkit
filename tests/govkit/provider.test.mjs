@@ -5,7 +5,6 @@ import {join} from 'node:path';
 import {mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {sessionOf} from '../../govkit/bin/lib/inputs.mjs';
-import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {resolveProfiles, resolveModels, modelsList, modelsProvider} from '../../govkit/bin/lib/models.mjs';
 import {kitRoot as kitDir, TEST_HOST_CONFIG} from './fixtures.mjs';
 import {kitRoles} from '../../govkit/bin/lib/models.mjs';
@@ -31,21 +30,6 @@ test('sessionOf recognizes Antigravity and Paseo session IDs while keeping GOVKI
   assert.equal(sessionOf({ANTIGRAVITY_CONVERSATION_ID: 'a1', PASEO_AGENT_ID: 'pa1'}), 'a1');
   assert.equal(sessionOf({PASEO_AGENT_ID: 'pa1'}), 'pa1');
   assert.equal(sessionOf({}), 'unknown');
-});
-
-test('config.mjs accepts provider in models, tiers, and workers, and rejects an empty provider or an unknown model key', () => {
-  const c = parseConfig('workers:\n  executor:\n    provider: antigravity\n    model: gemini-4-neon\nmodels:\n  worker:\n    provider: antigravity\n');
-  assert.deepEqual(c.slots.executor, {provider: 'antigravity', model: 'gemini-4-neon'});
-  assert.deepEqual(c.models.worker, {provider: 'antigravity'});
-  assert.throws(() => parseConfig('workers:\n  executor:\n    provider: ""\n'), /workers\.executor\.provider is not a non-empty string/);
-  assert.throws(() => parseConfig('models:\n  worker:\n    provider: "   "\n'), /models\.worker\.provider is not a non-empty string/);
-  assert.throws(() => parseConfig('models:\n  worker:\n    colour: blue\n'), /a role has provider, model, thinking/);
-});
-
-test('a project\'s provider matrix yields its active selections and slots', () => {
-  const c = parseConfig(matrix);
-  assert.equal(c.activeProviders.workers, 'alpha');
-  assert.equal(c.matrixSlots.executor.provider, 'bridge');
 });
 
 test('provider switch round trips and preserves the host file on invalid candidates', () => {
@@ -119,8 +103,8 @@ test('models prints a refusal line, not undefined, for a slot nothing resolves',
   assert.ok(out.includes(`- executor: ${host.path} names no model for executor: add providers.<provider>.workers.executor.model and .thinking, one key to a line, or select a provider for executor under active_providers`), out);
 });
 
-test('a delivery-reviewers selection lacking a tier reviewer is refused', () => {
+test('a delivery-reviewers selection lacking a tier reviewer is refused', t => {
   const tier = name => `      ${name}:\n        reviewer:\n          model: m\n          thinking: low\n`;
-  const yaml = `providers:\n  partial:\n    provider: p\n    tiers:\n${tier('low')}${tier('medium')}active_providers:\n  delivery-reviewers: partial\n`;
-  assert.throws(() => parseConfig(yaml), /active_providers\.delivery-reviewers selects partial, missing slot high\.reviewer/);
+  const host = hostFolder(t, `providers:\n  partial:\n    provider: p\n    tiers:\n${tier('low')}${tier('medium')}active_providers:\n  delivery-reviewers: partial\n`);
+  assert.throws(() => resolveModels({kitRoot: kitDir, repo: null, env: host.env}), /active_providers\.delivery-reviewers selects partial, missing slot high\.reviewer/);
 });

@@ -1,7 +1,6 @@
-// One project check at a time: a lock file taken before the project's check runs (check.exclusive: `project`, the default, in the repository's git common
-// dir; `host`, in ~/.cache/govkit). A holder whose process is gone loses it. The wait is not part of the run's time. Node built-ins only.
+// One project check at a time: a lock file taken in the repository's git common dir before the project's check runs.
+// A holder whose process is gone loses it. The wait is not part of the run's time. Node built-ins only.
 import {openSync, writeSync, closeSync, readFileSync, rmSync, mkdirSync, statSync} from 'node:fs';
-import {homedir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {git, readsChanged, commonDir} from './git-store.mjs';
@@ -30,8 +29,8 @@ export function takeLockFile(file, {pollMs = 50, waiting = () => {}} = {}) {
 }
 
 // Runs `fn` holding the project's check lock; waits (and says so once) while another live process holds it.
-export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
-  const dir = scope === 'host' ? join(homedir(), '.cache', 'govkit') : (commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim());
+export function withCheckLock(repo, _scope, say, fn, pollMs = 2000) {
+  const dir = commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
   let told = false;
   const release = takeLockFile(join(dir, 'govkit-check.lock'), {pollMs, waiting: (pid, since) => { if (!told) say?.(`waiting for another check to finish (pid ${pid ?? '?'}, since ${since ?? '?'})`); told = true; }});
   try { return fn(); } finally { release(); }
@@ -48,7 +47,7 @@ export function runSets(feature, keys, run) {
   return done;
 }
 
-// The project's check `c` (command, timeout = expected seconds, ceiling, exclusive, feature) run in `cwd` for the merge check and the release: waits its turn, then
+// The project's check `c` (command, timeout = expected seconds, ceiling, feature) run in `cwd` for the merge check and the release: waits its turn, then
 // runs the check and, when it passes, the feature sets `sets`, each stopped at its ceiling. Returns the check's result, or a failed set's:
 // {ok, why, out, seconds, exit, truncated, command}; a pass past the expected time is said, and is a pass.
 export function runProjectCheck(repo, c, cwd, say, {sets = [], clock = Date.now, spawn = spawnSync} = {}) {
@@ -61,7 +60,7 @@ export function runProjectCheck(repo, c, cwd, say, {sets = [], clock = Date.now,
     const exit = typeof r.status === 'number' ? r.status : null;
     return {ok, why, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, seconds: Math.round((clock() - t0) / 100) / 10, exit, truncated: r.error?.code === 'ENOBUFS', command: command.join(' ')};
   };
-  const {main, failed} = withCheckLock(repo, c.exclusive, say, () => {
+  const {main, failed} = withCheckLock(repo, 'project', say, () => {
     const main = one(c.command, c.ceiling);
     const failed = main.ok ? runSets(c.feature, sets, command => one(command, c.feature.ceiling)).find(x => !x.r.ok)?.r : null;
     return {main, failed};

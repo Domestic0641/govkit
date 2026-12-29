@@ -20,8 +20,8 @@ const sha = commitOf;
 // malformed.
 export const policyOf = (repo, ref) => readConfig(repo, ref).publication;
 export const projectCheck = (repo, ref) => readConfig(repo, ref).check;
-// What is said when the settings name no check command: the reason when check.none gives one, else that none is named.
-export const noCheckLine = cfg => cfg.noCheck ? `no check: ${cfg.noCheck}` : 'no check named';
+// What is said when the settings name no check command.
+export const noCheckLine = () => 'no check named';
 
 // ---- the default branch's local name
 export function defaultBranch(repo) {
@@ -84,7 +84,7 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
       let c, cfg;
       try { cfg = parseConfig(trusted.text, `${CONFIG_FILE} (at ${trusted.ref})`); c = cfg.check; } catch (e) { return fail('check-failed', e.message); }
       inputs = projectInputs(repo, {name: plan, base: reviewBase, snapshot: code, settings: trusted.text});
-      if (!c) check = noCheckLine(cfg);
+      if (!c) check = noCheckLine();
       else {
         const pass = covered?.(inputs, {code, base, settings: trusted.text});
         if (pass) check = 'covered';

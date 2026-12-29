@@ -147,7 +147,6 @@ test('V4: check.quick is validated and packets attach the quick check only when 
   assert.deepEqual(ok.check.quick, ['node', 'quick.mjs']);
   assert.throws(() => parseConfig('check:\n  command:\n    - node\n  quick: []\n'), /check\.quick/);
   assert.throws(() => parseConfig('check:\n  command:\n    - node\n  quick: node quick.mjs\n'), /check\.quick/);
-  assert.throws(() => parseConfig('check:\n  none: no check\n  quick:\n    - node\n'), /check\.quick.*check\.command|check\.none/);
 
   const gatesConfig = parseGatesConfig({
     version: 2,

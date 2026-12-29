@@ -1,8 +1,7 @@
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {renderReadableYaml} from './yaml.mjs';
-import {readConfig} from './config.mjs';
-import {defaultOrHead, resolveDraftIn} from './inputs.mjs';
+import {resolveDraftIn} from './inputs.mjs';
 import {stageOf, draftDir, readStart} from './target.mjs';
 const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meaning' ? 'meaning' : 'intent');
 import {readAt} from './git-store.mjs';
@@ -67,21 +66,12 @@ function hostSettings(env, roles) {
   }
   return out;
 }
-function projectSettings(repo, roles) {
-  if (!repo) return {file: null, models: {}, profiles: {}, providers: {}, activeProviders: {}, matrixSlots: {}, deliverySlots: {}};
-  const ref = defaultOrHead(repo), where = `govkit.yaml (at ${String(ref).replace(/^refs\/heads\//, '')})`;
-  const c = readConfig(repo, ref);   // a ConfigError already names the file and the fault
-  for (const role of Object.keys(c.models)) lacks(roles, role, `${where}: models`);
-  return {file: where, models: c.models, profiles: mergeSlots(c.matrixSlots, c.slots), providers: c.providers, activeProviders: c.activeProviders, matrixSlots: c.matrixSlots, deliverySlots: c.deliverySlots};
-}
-function resolveHostProjectSlots(host, project) {
+function resolveHostSlots(host) {
   const out = {};
   for (const name of SLOTS) {
     const r = {name, provider: undefined, model: undefined, thinking: undefined, providerLevel: null, modelLevel: null, thinkingLevel: null, providerSource: null, modelSource: null, thinkingSource: null};
-    for (const [level, source, layer] of [['host', host.file, host.profiles], ['project', project.file, project.profiles]]) {
-      for (const k of FIELDS) if (layer[name]?.[k] !== undefined) {
-        r[k] = layer[name][k]; r[`${k}Level`] = level; r[`${k}Source`] = source;
-      }
+    for (const k of FIELDS) if (host.profiles[name]?.[k] !== undefined) {
+      r[k] = host.profiles[name][k]; r[`${k}Level`] = 'host'; r[`${k}Source`] = host.file;
     }
     out[name] = r;
   }
@@ -91,20 +81,18 @@ export function containedPlaceOf(env, kitRoot) {
   return hostSettings(env, kitRoles(kitRoot)).containedPlace;
 }
 
-export function resolveProfiles({kitRoot, repo = null, env = {}, roles = kitRoles(kitRoot)}) {
-  const host = hostSettings(env, roles), project = projectSettings(repo, roles);
-  return resolveHostProjectSlots(host, project);
+export function resolveProfiles({kitRoot, env = {}, roles = kitRoles(kitRoot)}) {
+  return resolveHostSlots(hostSettings(env, roles));
 }
 
-export function resolveModels({kitRoot, repo = null, env = {}, ratings = null, taskProfile = null, unit = null}) {
-  const roles = kitRoles(kitRoot), host = hostSettings(env, roles), project = projectSettings(repo, roles);
-  const profiles = resolveHostProjectSlots(host, project), layers = [['host', host.file, host.roles], ['project', project.file, project.models]];
+export function resolveModels({kitRoot, env = {}, ratings = null, taskProfile = null, unit = null}) {
+  const roles = kitRoles(kitRoot), host = hostSettings(env, roles);
+  const profiles = resolveHostSlots(host), layers = [['host', host.file, host.roles]];
   const out = {};
   for (const [role, kit] of Object.entries(roles)) {
     const pick = kit.defaultProfile === null ? null : pickSlot(role, {ratings, taskProfile: role === 'worker' ? taskProfile : null, unit});
-    const delivery = role === 'delivery-reviewer' && pick
-      ? (project.deliverySlots[pick.slot] ? {level: 'project', source: project.file, ...project.deliverySlots[pick.slot]}
-        : host.deliverySlots[pick.slot] ? {level: 'host', source: host.file, ...host.deliverySlots[pick.slot]} : null)
+    const delivery = role === 'delivery-reviewer' && pick && host.deliverySlots[pick.slot]
+      ? {level: 'host', source: host.file, ...host.deliverySlots[pick.slot]}
       : null;
     const base = delivery
       ? {...delivery, providerLevel: delivery.level, modelLevel: delivery.level, thinkingLevel: delivery.level, providerSource: delivery.source, modelSource: delivery.source, thinkingSource: delivery.source}
@@ -149,13 +137,13 @@ export const standingText = (ctx, plan, ratings) => standingAdvice(standing(ctx,
 export function modelsList(ctx, {plan} = {}) {
   try {
     const kit = kitRoles(ctx.kitRoot);
-    const host = hostSettings(ctx.env, kit), project = projectSettings(ctx.repo, kit);
+    const host = hostSettings(ctx.env, kit);
     const ratings = plan ? ratingsOf(ctx.repo, plan) : null;
-    const roles = resolveModels({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, ratings});
-    const slots = resolveProfiles({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, roles: kit});
+    const roles = resolveModels({kitRoot: ctx.kitRoot, env: ctx.env, ratings});
+    const slots = resolveProfiles({kitRoot: ctx.kitRoot, env: ctx.env, roles: kit});
     const lines = [plan ? `Models for each role, for the change ${plan}${ratings ? ` with its ratings (openness ${ratings.openness}, reach ${ratings.reach})` : ' (it has no ratings yet)'}:` : 'Models for each role:'];
     lines.push(`Host file: ${host.file}`);
-    for (const [level, active] of [['project', project.activeProviders], ['host', host.activeProviders]]) if (Object.keys(active).length) lines.push(`Active providers (${level}): ${formatActiveProviders(active)}.`);
+    if (Object.keys(host.activeProviders).length) lines.push(`Active providers (host): ${formatActiveProviders(host.activeProviders)}.`);
     for (const r of Object.values(roles)) {
       const covers = coverOf(roles, r.role), by = r.named.length ? r.named.map(n => `your ${n.field} at the ${n.level} level`).join(' and ') : null;
       const why = r.profile === null ? (by ? `decided by ${by}` : 'the role has no slot') : by ? `decided by ${by}${r.named.length < FIELDS.length ? `; the rest by ${r.profileWhy}` : `; the slot it would pick is ${r.profile}`}` : r.profileWhy;
@@ -172,7 +160,7 @@ export function modelsList(ctx, {plan} = {}) {
       const sources = [...new Set([s.providerSource, s.modelSource, s.thinkingSource].filter(Boolean))].join(', ');
       lines.push(`- ${s.name}: ${s.provider} (${s.providerLevel}) · ${s.model} (${s.modelLevel}) · ${s.thinking} (${s.thinkingLevel})${sources ? ` [from ${sources}]` : ''}`);
     }
-    lines.push('Levels, narrowest first: project, host.');
+    lines.push('Level: host.');
     if (plan) lines.push(standingLine(standing(ctx, ratings)));
     return {output: lines.join('\n') + '\n', roles};
   } catch (e) {

@@ -185,13 +185,11 @@ test('Accepted enforces independent vetoes: owner-shown scenarios, waivers, open
 
 test('describeGates names the four milestones and milestoneLine shows each state', () => {
   const cfg = parseGatesConfig(VALID_YAML);
-  const desc = describeGates(cfg, {planning: {readBudgetLines: 300}});
+  const desc = describeGates(cfg);
   assert.equal(desc.milestones.intent_agreed.name, 'Intent agreed');
   assert.equal('gates' in desc, false);
-  assert.equal(desc.researchReadBudget.maxLines, 300);
-  const raised = describeGates(cfg, {planning: {readBudgetLines: cfg.thresholds.research.inlineReadBudget.maxLines + 100}});
-  assert.equal(raised.researchReadBudget.maxLines, cfg.thresholds.research.inlineReadBudget.maxLines, 'a project cannot raise the read budget above the kit\'s');
-  assert.equal(raised.researchReadBudget.from, 'gates');
+  assert.equal(desc.researchReadBudget.maxLines, cfg.thresholds.research.inlineReadBudget.maxLines);
+  assert.equal(desc.researchReadBudget.from, 'gates');
   const line = milestoneLine(evaluateMilestones(baseSnapshot(), cfg), 'sha256:abc123');
   assert.equal(line, 'Milestones [sha256:abc123]: intent agreed pass · plan approved pass · delivered pass · accepted pass (auto-merge)');
 });

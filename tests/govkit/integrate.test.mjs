@@ -26,29 +26,90 @@ test('cleanup is read with either figure or both, and refused otherwise', () => 
 });
 
 test('check: its command and times, with defaults; a malformed one refused', () => {
-  assert.deepEqual(parseConfig('check:\n  command: ["node", "-e", "1"]\n').check, {command: ['node', '-e', '1'], timeout: 600, ceiling: 2400, exclusive: 'project'});
-  assert.deepEqual(parseConfig('check:\n  command:\n    - npm\n    - test\n  timeout: 30\n').check, {command: ['npm', 'test'], timeout: 30, ceiling: 120, exclusive: 'project'});
-  assert.deepEqual(parseConfig('check:\n  command: ["a"]\n  timeout: 30\n  ceiling: 50\n  exclusive: host\n').check, {command: ['a'], timeout: 30, ceiling: 50, exclusive: 'host'});
-  for (const [yaml, why] of [['check:\n  command: ["a"]\n  timeout: 30\n  ceiling: 30\n', /check\.ceiling is not a whole number of seconds over check\.timeout/],
-    ['check:\n  command: ["a"]\n  exclusive: all\n', /check\.exclusive is "all"; it is project or host/], ['check:\n  command: npm test\n', /kit\.yaml/], ['check: [\n', /kit\.yaml/]])
+  assert.deepEqual(parseConfig('check:\n  command: ["node", "-e", "1"]\n').check, {command: ['node', '-e', '1'], timeout: 600, ceiling: 2400});
+  assert.deepEqual(parseConfig('check:\n  command:\n    - npm\n    - test\n  timeout: 30\n').check, {command: ['npm', 'test'], timeout: 30, ceiling: 120});
+  const withDropped = parseConfig('check:\n  command: ["a"]\n  timeout: 30\n  ceiling: 50\n  exclusive: host\n');
+  assert.deepEqual(withDropped.check, {command: ['a'], timeout: 30, ceiling: 120});
+  assert.deepEqual(withDropped.dropped, ['check.ceiling', 'check.exclusive']);
+  for (const [yaml, why] of [['check:\n  command: npm test\n', /kit\.yaml/], ['check: [\n', /kit\.yaml/]])
     assert.throws(() => parseConfig(yaml), why, yaml);
 });
 
-test('check.none: accepted with a reason, refused without one or together with a command', () => {
+test('V2: all dropped settings are ignored and recorded in dropped; check.none parses to null; unknown keys are refused', () => {
   const none = parseConfig('check:\n  none: a documentation project\n');
   assert.equal(none.check, null);
-  assert.equal(noCheckLine(none), 'no check: a documentation project');
+  assert.deepEqual(none.dropped, ['check.none']);
+  assert.equal(noCheckLine(), 'no check named');
   assert.equal(noCheckLine(parseConfig('publication: manual\n')), 'no check named');
-  for (const [yaml, why] of [['check:\n  none: ""\n', /check\.none is not a reason/], ['check:\n  none:\n', /check\.none is not a reason/], ['check:\n  none: x\n  command: ["a"]\n', /both none and command/], ['check:\n  none: x\n  timeout: 5\n', /check\.timeout goes with check\.command/]])
-    assert.throws(() => parseConfig(yaml), why, yaml);
+
+  const allDropped = `publication: balanced
+in_place: true
+rating_minimums:
+  reach:
+    high:
+      - src/core.js
+models:
+  worker:
+    model: m
+tiers:
+  low:
+    planner:
+      model: p
+workers:
+  executor:
+    model: e
+providers:
+  alpha:
+    provider: p
+active_providers:
+  workers: alpha
+planning:
+  read_budget_lines: 100
+check:
+  command: ["a"]
+  timeout: 10
+  ceiling: 50
+  exclusive: host
+  none: ignored
+`;
+  const expectedDropped = [
+    'active_providers',
+    'check.ceiling',
+    'check.exclusive',
+    'check.none',
+    'in_place',
+    'models',
+    'planning.read_budget_lines',
+    'providers',
+    'rating_minimums',
+    'tiers',
+    'workers',
+  ];
+  const parsed = parseConfig(allDropped);
+  assert.equal(parsed.publication, 'balanced');
+  assert.deepEqual(parsed.check, {command: ['a'], timeout: 10, ceiling: 40});
+  assert.deepEqual([...parsed.dropped].sort(), expectedDropped);
+
+  const clean = parseConfig('publication: manual\ncheck:\n  command: ["a"]\n');
+  assert.deepEqual(clean.dropped, []);
+
+  assert.throws(() => parseConfig('typo: 1\n'), /"typo" is not a setting/);
+  assert.throws(() => parseConfig('planning:\n  typo: 1\n'), /planning\.typo is not a setting/);
+  assert.throws(() => parseConfig('check:\n  timeout: 10\n'), /check\.command is not a list of strings/);
+  assert.throws(() => parseConfig('check:\n  none: docs\n  commmand: ["a"]\n'), /check\.commmand is not a setting/);
+  assert.throws(() => parseConfig('check:\n  command: ["a"]\n  fature:\n    command: ["b"]\n'), /check\.fature is not a setting/);
+  assert.throws(() => parseConfig('check:\n  none: docs\n  quick: ["node"]\n'), /check\.command is not a list of strings/);
+  // Extra project-defined keys under check: (such as check.covers in installed projects) stay accepted as on main.
+  const withCovers = parseConfig('check:\n  command: ["a"]\n  covers:\n    long_files: "note"\n');
+  assert.deepEqual(withCovers.check, {command: ['a'], timeout: 600, ceiling: 2400});
+  assert.deepEqual(withCovers.dropped, []);
 });
 
-test('V2: check.plan is read as a list of strings, absent when not set, and refused if malformed or beside check.none', () => {
+test('V2: check.plan is read as a list of strings, absent when not set, and refused if malformed', () => {
   const withPlan = parseConfig('check:\n  command: ["a"]\n  plan: ["node", "tools/plan-check.mjs"]\n');
   assert.deepEqual(withPlan.check.plan, ['node', 'tools/plan-check.mjs']);
   const withoutPlan = parseConfig('check:\n  command: ["a"]\n');
   assert.equal('plan' in withoutPlan.check, false);
   for (const bad of ['check:\n  command: ["a"]\n  plan: []\n', 'check:\n  command: ["a"]\n  plan: "node a"\n', 'check:\n  command: ["a"]\n  plan: [" "]\n', 'check:\n  command: ["a"]\n  plan:\n    - "a\\nb"\n'])
     assert.throws(() => parseConfig(bad), /check\.plan is not a list of strings/, bad);
-  assert.throws(() => parseConfig('check:\n  none: docs only\n  plan: ["node", "a.mjs"]\n'), /check\.plan goes with check\.command, not with check\.none/);
 });

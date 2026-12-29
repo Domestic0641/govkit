@@ -19,7 +19,7 @@ import {draftEvidenceEntries, standingReviews, fillDeliveryDraft, allowanceToApp
 import {hashSections} from './section-hash.mjs';
 import {section} from './complete-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
-import {evaluateChange, minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
+import {evaluateChange, planCheckProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
@@ -425,15 +425,13 @@ function advanceRun(ctx, name, opts = {}) {
   const prOut = outFor(ctx, {target: t.label, action: 'plan-review'}).length > 0 || Boolean(latestHandResult(repo, 'plan-review-', ledger)) || (existsSync(draftPath) && hv(parseLedger(readFileSync(draftPath, 'utf8')).entries[0] ?? {header: []}, 'summary') !== '');
   const due = text ? planReviewDue(repo, t, {ledger, text}) : null;
   const step = stepOf({text, ledger, last, disposed, ...ev, drafted: draftEvidence(repo, t.name).length > 0, reviewPending: prOut}), f = {verdict: ev.verdict, digest: gatesLoaded.digest, gatesConfig: gatesLoaded.config, plan, def, branch, readiness: ev.readiness, confirm: ev.confirm && !disposed, intentChanged};
-  const tooLow = () => minimumProblems(repo, {name: t.name, plan});
   if (step === 'plan' || step === 'plan-review') {
     const open = {intentChanged, openedAt: parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(t.name)], {soft: true}) ?? '').split('\n')[0], changeFile(t.name)) ?? '').ratings?.openness?.rating};
     if (intentChanged || opts.intentOnly) f.intentBad = intentProblems(repo, text, defRef, '', false, open);
-    if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open}), ...tooLow()];
+    if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open})];
     if (plan.barePlanHeading && !f.bad?.length && !f.intentBad?.length) f.bad = planCheckProblems(repo, t.name);
     f.missingProof = plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [];
   }
-  if (step === 'delivery-review') f.ratingProblems = tooLow();
   if (step === 'plan') { if (f.bad) f.bad.push(...testAnswerProblems({ledger, testsText: plan.tests?.text})); f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); f.newAllowance = isKitSource(repo) && allowanceToApprove(plan.meaning?.['Executive summary'], ledger); }
   if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
   if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, step === 'plan-review' ? due : ev.deliveryDue, ev.readiness?.dc ?? null);
@@ -444,7 +442,7 @@ function advanceRun(ctx, name, opts = {}) {
     if (!opts.check && !loop && !out.length) { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } }
     let cmd = []; try { cmd = readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { /* none */ }
     const ddata = !pending.length ? deliveryCheckData(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}) : {reasons: [], missingLoosened: []}, missingLoosened = ddata.missingLoosened ?? [];
-    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, ...(disposed ? {slots: resolveProfiles({kitRoot, repo, env})} : {}), planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems: !pending.length ? [...ddata.reasons, ...tooLow()] : [], missingLoosened, scaffoldAdded: missingLoosened.length ? scaffoldDeliveryReasons(text, missingLoosened).added : []});
+    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, ...(disposed ? {slots: resolveProfiles({kitRoot, repo, env})} : {}), planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems: !pending.length ? ddata.reasons : [], missingLoosened, scaffoldAdded: missingLoosened.length ? scaffoldDeliveryReasons(text, missingLoosened).added : []});
   }
   return said(filed, applied(ctx, t, decideOpen(t, step, f, opts), opts, {text, prior}));
 }

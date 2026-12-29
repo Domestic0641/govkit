@@ -19,7 +19,7 @@ import {fillDelivery, snapshotOf, reviewReadiness, checkCurrent, reviewCovers, r
 import {deliveryStopOf, planStopOf} from './advance-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
-import {minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
+import {planCheckProblems} from './gate-snapshot.mjs';
 import {isPlannerSlot} from './gates-core.mjs';
 import {readConfig} from './config.mjs';
 import {projectRulesLines} from './reasons-core.mjs';
@@ -46,6 +46,7 @@ const noSuchModelWhy = role => {
   const mf = role.modelSource ?? role.modelLevel ?? 'unknown source', pf = role.providerSource ?? role.providerLevel ?? null;
   return `the host does not offer the model ${role.model} on provider ${role.provider} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), from ${mf}${pf && pf !== mf ? ` (provider from ${pf})` : ''}`;
 };
+const trustedProjectConfig = repo => { try { return readConfig(repo, defaultOrHead(repo)); } catch (e) { throw refuse('bad-project-config', 'stop', `${firstLine(e)}.`, NOTHING_WRITTEN); } };
 // The role a hand picked, refused when the model choice cannot be used or the host does not offer the model.
 function roleOf(ctx, workflow, opts) {
   let role; try { role = resolveRole(ctx.kitRoot, workflow, {env: ctx.env, ...opts}); } catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
@@ -64,10 +65,10 @@ function makeHandDir(repo, prefix) {
 }
 export {researchPacket, tasksPacket};
 const researchInputs = (dir, questions) => researchPacket({dir, text: readText(join(dir, 'research.question.md')), questions, file: 'research.question.md'});
-function taskInputs(repo, t, tasks, kitRoot, directed = null, findingIds = null) {
+function taskInputs(repo, t, tasks, kitRoot, directed = null, findingIds = null, projectConfig = {}) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   const drafted = [...draftEvidence(repo, t.name), ...(directed ? parseLedger(directed.entry).entries : [])], pending = pendingTaskList(repo, t.name, ledgerText, {extra: drafted, plan: text});
-  let quickCheck = null; try { quickCheck = readConfig(repo, defaultOrHead(repo)).check?.quick ?? null; } catch { /* none */ }
+  const quickCheck = projectConfig.check?.quick ?? null;
   return tasksPacket({text, plan, tasks, drafted, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: pending.length, reopenedTasks: (tasks ?? []).filter(n => !pending.some(x => x.n === n)), freshWarmTasks: [], quickCheck, findingIds});
 }
 function entryCommit(repo, name, number) {
@@ -273,11 +274,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const revBase = due === 'accepted' ? hv(standingReviews(ledgerAt(repo, t.name)).at(-1) ?? {header: []}, 'base') : '';
     if (revBase && commitOf(repo, revBase) && reviewCovers(repo, t.name, revBase)) throw no('review-current', 'all stopping delivery findings were accepted with the owner\'s words on this code; no delivery review is due.', 'stop');
   }
-  if (unit === 'plan-review' || unit === 'delivery-review') {
-    const low = minimumProblems(repo, {name: t.name, plan: parsePlan(planText(repo, t.name) ?? '')});
-    if (low.length) throw no('rating-below-minimum', low.join(' '));
-    if (unit === 'plan-review') { const p = planCheckProblems(repo, t.name); if (p.length) throw no('plan-invalid', p.join('\n')); }
-  }
+  if (unit === 'plan-review') { const p = planCheckProblems(repo, t.name); if (p.length) throw no('plan-invalid', p.join('\n')); }
   if (!l) throw noLauncher('no worker can be started');
   if (minutes !== undefined && !(Number(minutes) > 0)) throw no('bad-minutes', `--minutes takes a number of minutes above zero, not "${minutes}".`);
   if (brief !== undefined) throw no('no-brief-here', '--brief goes with --unit planning: it is the first message of the session the planning is handed on to.');
@@ -310,8 +307,9 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const directed = direction === undefined ? null : directionOf(repo, t, asked, direction);
     const savedMap = unit === 'tasks' ? (findingTasks ?? savedFindingIds([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, tasks: asked, reviewEntry: standingReviews(ledgerAt(repo, t.name)).at(-1)?.number ?? null})) : null;
     const savedIds = findingIds?.length ? findingIds : (savedMap ? Object.keys(savedMap) : null);
+    const projectConfig = trustedProjectConfig(repo);
     const got = unit === 'research' ? researchInputs(dir, picked)
-      : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed, savedIds)
+      : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed, savedIds, projectConfig)
       : reviewInputs(repo, t, unit, started, freshReview !== undefined, due, kitRoot);
     const review = REVIEWS.includes(unit), baseline = () => {
       ensureExcluded(repo);
@@ -349,7 +347,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const tpl = TEMPLATE[unit], holds = unit === 'delivery-review' ? {...holdsOfDraft(repo, t), shape: shapeAgreed(planAt(repo, 'HEAD', t.name))} : holdsOfDraft(repo, t, DRAFT[unit]);
     const skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
       .map(e => (got.dc ? fillDelivery(e, got.dc) : e)).map(e => (unit === 'delivery-review' ? reviewForm(repo, t.name, e, {bounded: Boolean(got.bounded)}) : e).replace(/\n+$/, '')).join(SEP) + '\n';
-    const ownRules = (() => { try { return projectRulesLines(readConfig(repo, defaultOrHead(repo)).actions?.[action]); } catch { return []; } })();
+    const ownRules = projectRulesLines(projectConfig.actions?.[action]);
     if (ownRules.length) got.inputs.push({heading: "This project's own rules", body: ownRules.map(l => `- ${l}`).join('\n')});
     const {packetPath, prompt} = writePacket(ctx, doc, folder, {target: t.label, unit: `${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, workIn: repo, inputs: got.inputs, skeleton, intro: got.intro,
       notes: [...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []), ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.${holds.shape ? ' Answer only the listed `## Shape` modules.' : ''}`, ''] : [])],
@@ -386,6 +384,7 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   const {repo, kitRoot, env} = ctx, l = ctx.launcher;
   if (!l) throw noLauncher('no worker can be started');
   const doc = load(kitRoot), top = primaryTop(repo);
+  trustedProjectConfig(top);
   let taskProfile; try { taskProfile = researchProfileOf(questionRaw); } catch (e) { throw refuse('bad-profile', 'retry-safe', firstLine(e), NOTHING_WRITTEN); }
   const role = roleOf(ctx, UNIT_WORKFLOW.research, {repo: top, unit: 'research', taskProfile});
   placeGate(ctx, top);
@@ -409,6 +408,7 @@ function handPlanningOn(ctx, {t, action, brief}) {
   if (brief === undefined) throw refuse('no-brief', 'retry-safe', 'planning is handed on with a brief: give --brief <file>.', NOTHING_WRITTEN);
   let text; try { text = readFileSync(brief, 'utf8'); } catch (e) { throw refuse('no-brief', 'retry-safe', `the brief ${brief} cannot be read: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   if (!text.trim()) throw refuse('no-brief', 'retry-safe', `the brief ${brief} is empty.`, NOTHING_WRITTEN);
+  trustedProjectConfig(repo);
   const role = roleOf(ctx, UNIT_WORKFLOW.planning, {repo, plan: t.name, ratings: ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name)});
   placeGate(ctx, repo);
   // Paseo can move neither a session nor its workspace, so before approval the planner starts in the folder the worktree will take.

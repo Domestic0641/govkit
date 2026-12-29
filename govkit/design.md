@@ -24,12 +24,11 @@ It explains and never binds.
 - **Follow-up:** an out-of-scope improvement noticed during work, recorded
   separately and reviewed in batches against the codebase to prefer
   simplifications over one-off additions.
-- **Profile:** a `(provider, model, effort)` resolved from two files only:
-  the host's `~/.config/govkit/model-roles.yaml` and the project's
-  `govkit.yaml`. Three difficulty tiers (`low`, `medium`, `high`) map
-  planners to `<tier>.planner` and both plan and delivery reviewers to
-  `<tier>.reviewer`; a delegated task runs on `strong-executor` unless it
-  names another slot.
+- **Profile:** a `(provider, model, effort)` resolved from the host's
+  `~/.config/govkit/model-roles.yaml`. Three difficulty tiers (`low`,
+  `medium`, `high`) map planners to `<tier>.planner` and both plan and
+  delivery reviewers to `<tier>.reviewer`; a delegated task runs on
+  `strong-executor` unless it names another slot.
 
 ## The seven capabilities
 
@@ -39,7 +38,7 @@ It explains and never binds.
 | `workflow` | Four milestones, risk/openness/reach ratings, narrow protected surfaces, safe adjacent edits, squash-merge, strategic review before additions, and anti-bloat caps. |
 | `review` | Fresh diff+test delivery review, plan review of all but all-low unprotected work, local finding settlement, and pre-release subtraction. |
 | `sessions` | Worktree ownership, single-mechanism unattended worker dispatch, watcher wakeups (the watcher tells the planner once; the timed check is the net), concise policy-driven cards, and proportional research. |
-| `models` | Two-file model resolution, tier-to-slot mapping, and worker ceiling with stable owner exceptions. |
+| `models` | Host-file model resolution, tier-to-slot mapping, and worker ceiling with stable owner exceptions. |
 | `records` | Single `change.md` + `ledger.md`, clean squash history, and optional private `records` remote. |
 | `distribution` | Single-command release, install, update, and `update --all` while keeping kit and project files apart. |
 
@@ -96,13 +95,10 @@ Every governed change progresses through four milestones via `govkit advance <na
    needed Intent revision, propose it inline so one owner yes covers
    both. Separate `plan-review.md` runs unless all three ratings are low
    and no protected surface is touched, also for a plan approved before it
-   was due. A project's `govkit.yaml` can set the lowest reach or
-   risk of a change that writes a file it names
-   (`rating_minimums`); only the owner's words go below it. It is the only
-   list of files a project keeps; the protected paths are the kit's fixed
-   boundary, and `govkit framework gates` shows both. A plan gets
-   one full review and one check of the fixes at most before the owner
-   decides; a changed Intent starts it again.
+   was due. The protected paths are the kit's fixed boundary, and
+   `govkit framework gates` shows them. A plan gets one full review and
+   one check of the fixes at most before the owner decides; a changed
+   Intent starts it again.
 3. **Delivered (`execute.md`, `worker.md`, `delivery-review.md`):** Build
    cohesive slices in-context in the change worktree (green checkpoint
    per slice) or delegate `standard`/`mechanical` slices via `govkit` /

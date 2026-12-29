@@ -101,7 +101,7 @@ export function recordWaiver(ctx, {t, name, owner = '', check = false}) {
 
 // One shared acceptance test for both `advance --check` and real acceptance: what is missing never depends on whether the owner has said yes.
 export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = false}) {
-  const {repo, kitRoot} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), last = tip ? trailersOf(repo, tip, t.label) : null;
+  const {repo} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`), last = tip ? trailersOf(repo, tip, t.label) : null;
   const found = changeAt(repo, tip, t.name), planText = found?.text ?? '', plan = parsePlan(planText);
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
   let simpleLedger = []; try { simpleLedger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
@@ -126,9 +126,9 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
   const missed = tip && !merged ? allMissedLengths(repo, defRef, tip, plan).filter(m => !waivers.some(w => w.name === m.waiver)) : [];
   const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview, missed});
-  const raises = !merged ? raisesOf(repo, {name: t.name, tip, kitRoot}) : [];
-  notes.push(...raises.map(r => raiseNote(r.raise, r.files)));
-  const raisedLines = raises.map(r => raiseLine(r.raise));
+  const raises = !merged ? raisesOf(repo, {name: t.name, tip}) : [];
+  notes.push(...raises.map(raiseNote));
+  const raisedLines = raises.map(raiseLine);
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);

@@ -10,7 +10,6 @@ import {SLOTS, pickTier, pickSlot} from '../../govkit/bin/lib/profiles.mjs';
 import {PROVIDER_GROUPS, providersOf, activeProvidersOf, matrixSlotsOf, applyActiveProvider, formatActiveProviders} from '../../govkit/bin/lib/models-core.mjs';
 import {parse, choice, slotsOf, placeSession, exceedsWorkerCeiling, exceptionCovers} from '../../govkit/bin/lib/models-core.mjs';
 import {phaseOneRatingWords, standing, modelsList, modelsProvider, containedPlaceOf, hostFile} from '../../govkit/bin/lib/models.mjs';
-import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {ctx, kitRoot, TEST_HOST_CONFIG} from './fixtures.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -87,13 +86,6 @@ test('placeSession performs direct single-slot comparison and handles unreadable
   assert.deepEqual(placeSession({provider: 'pi', model: 'claude-fable-5-2', thinking: 'max'}, target), {state: 'weaker'});
   assert.equal(placeSession(null, target).state, 'cannot-tell');
   assert.equal(placeSession({provider: 'pi', model: 'claude-opus-5-5', thinking: null}, target).state, 'cannot-tell');
-});
-
-// ---- the planning read-volume budget
-test('planning read budget accepts non-negative integers and rejects invalid values', () => {
-  assert.equal(parseConfig('planning:\n  read_budget_lines: 0\n').planning.readBudgetLines, 0);
-  for (const bad of ['-1', 'two', '1.5', '"3"'])
-    assert.throws(() => parseConfig(`planning:\n  read_budget_lines: ${bad}\n`), /planning\.read_budget_lines is not a whole number/);
 });
 
 test('model and standing use the finished Phase 1 ratings', () => {

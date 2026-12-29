@@ -22,7 +22,11 @@
 - WHEN the owner runs `govkit update --all`
 - THEN every registered project on the host is updated to the target release
 
-(plan `kit-cleanup`)
+#### Scenario: Dropped settings are warned on update
+- WHEN a project whose `govkit.yaml` contains a setting dropped by the kit runs `govkit update` or `govkit update --all`
+- THEN the update succeeds and prints one plain warning line naming the dropped settings
+
+(plan `kit-distil`)
 
 ### Requirement: Kit files and project files stay apart (R3)
 Managed kit files live strictly under `govkit/` and the marked static block of `AGENTS.md`, never colliding with project source or rules.

@@ -3,17 +3,17 @@
 ## Requirements
 
 ### Requirement: Two files choose every role's model (R1)
-Model resolution reads only the host's `~/.config/govkit/model-roles.yaml` and the project's `govkit.yaml`, with clear provider/model/effort matrices and no hidden defaults.
+Model resolution reads only the host's `~/.config/govkit/model-roles.yaml`, with clear provider/model/effort matrices and no hidden defaults or per-project `govkit.yaml` model overrides.
 
-#### Scenario: Host and project overrides
+#### Scenario: Host settings resolve every role
 - WHEN the kit resolves a role's model
-- THEN it reads the project's `govkit.yaml` over the host's `~/.config/govkit/model-roles.yaml`, and refuses clearly if a required role is unset
+- THEN it reads the host's `~/.config/govkit/model-roles.yaml`, and refuses clearly if a required role is unset
 
 #### Scenario: Inspecting active models
 - WHEN the owner runs `govkit models`
 - THEN it prints every role's provider, model, effort, and source file
 
-(plan `phase-b-reset`)
+(plan `kit-distil`)
 
 ### Requirement: Ratings pick tier slots, and slice kinds pick worker slots (R2)
 The higher of openness and reach picks the difficulty tier (`low`, `medium`, `high`), assigning planners to `<tier>.planner` and both plan and delivery reviewers to `<tier>.reviewer` (ideally cross-provider for independent review); risk drives the review steps, never the model; delegated slices map deterministically by slice kind rather than free-form model picking.

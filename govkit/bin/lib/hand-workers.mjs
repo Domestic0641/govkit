@@ -9,7 +9,6 @@ import {planCostLine} from './measure.mjs';
 import {checkState} from './verification-run.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {nextOf} from './plan-state.mjs';
-import {releaseContinuation} from './place-state.mjs';
 import {isLoopHand, STARTING_MINUTES} from './hand-core.mjs';
 import {firstLine} from './target-core.mjs';
 import {MINUTE, readJson, writeJson, hands, worktrees, checkouts, isOut, noLauncher, withHandLock, locateHand, fileStore, stopLoopHost, timerName, timerRecord, wakePrompt, wakeTimesOf, firstCheckOf, clockOf, loopActive, loopRecords, activeLoopFor, loopLines} from './hand-store.mjs';
@@ -88,20 +87,6 @@ export function handAgain(ctx, {id, minutes}) {
     const set = rewake(ctx, {file, h, session: h.session, at: new Date(Date.now() + Number(minutes) * MINUTE)});
     if (!set.ok) throw refuse('wakeup-failed', 'stop', `the timer could not be moved: ${set.why}. Run: govkit hand again ${id} --minutes ${minutes}.`, `The timer of ${id} was not moved.`);
     return {output: `${id}: next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone} (in ${minutes} minutes), then every 10 minutes; the one timer: ${timerName(h)} (${set.ids[0]})\n`, state: h.state};
-  });
-}
-// Settles a hand left in state unknown by an interrupted start: attached to the session found, or recorded as never started.
-export function handReconcile(ctx, {id, ref, notStarted = false, why}) {
-  const {folder, file, h: found} = locateHand(ctx, id);
-  const session = ref == null ? '' : String(ref).trim(), reason = String(why ?? '').trim();
-  if (!!session === notStarted) throw refuse('bad-reconcile', 'retry-safe', `hand reconcile settles ${id} one way: --ref <session> or --not-started --why "<reason>".`, NOTHING_WRITTEN);
-  if (!session && !reason) throw refuse('no-why', 'retry-safe', '--not-started needs --why "<reason>".', NOTHING_WRITTEN);
-  if (found.state !== 'unknown') throw refuse('not-uncertain', 'retry-safe', `the hand ${id} is ${found.state}${found.ref ? ` (session ${found.ref})` : ''}, not uncertain.`, NOTHING_WRITTEN);
-  return withHandLock(folder, () => {
-    const {why: uncertainWhy, ...rest} = readJson(file), settled = {uncertainWhy, reconciledAt: new Date().toISOString()};
-    if (session) { writeJson(file, {...rest, ref: session, state: rest.unit === 'planning' ? 'handed-on' : 'running', ...settled}); if (rest.unit === 'planning') releaseContinuation(ctx, rest.plan); return {output: `${id}: reconciled: session ${session} is its worker.\n`, state: 'handed-on', ref: session}; }
-    writeJson(file, {...rest, state: 'failed', why: `confirmed not started: ${reason}`, ...settled, ended: new Date().toISOString()});
-    return {output: `${id}: reconciled: no session started (${reason}), so the hand is failed.\n`, state: 'failed'};
   });
 }
 // Replaces a hand's one timer with one set for `at`: the old one is removed first, so there are never two.

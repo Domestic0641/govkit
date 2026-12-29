@@ -14,7 +14,6 @@ import {targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './t
 import {oneLine, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, ratchetFloorFromHistory, ownerSet} from './level-core.mjs';
 import {approvalStands, isRealOwner} from './plan-state-core.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
-import {minimumProblems} from './gate-snapshot.mjs';
 export {ratingReasons} from './level-core.mjs';
 
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The tier slot could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
@@ -98,11 +97,6 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   // On an open change the owner's words are recorded also for a rating that stays, unless they already hold it.
   const held = stage === 'open' && ownerWords !== undefined ? ledgerAtHead(repo, t.name) : null;
   const todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating || (held && !ownerSet(c.factor, c.rating, k[c.factor].reason, held)));
-  const asked = Object.fromEntries(form.changes.filter(c => c.factor !== 'openness').map(c => [c.factor, c.rating]));
-  if (stage === 'open' && ownerWords === undefined && Object.keys(asked).length) {
-    const low = minimumProblems(repo, {name: t.name, plan: parsePlan(text), asked});
-    if (low.length) throw refuse('rating-below-minimum', 'stop', low.join(' '), NOTHING_WRITTEN);
-  }
   if (ownerWords === undefined) {
     if (stage === 'open') {
       const floor = branchRatchetFloor(repo, t, rel);

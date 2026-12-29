@@ -1,8 +1,7 @@
 // Shared change snapshot and four-milestone verdict for `govkit advance` and completion.
-import {git, asCommand, codeId, commitOf, readAt, changeAt, planAt} from './git-store.mjs';
-import {parseLedger} from './records-core.mjs';
-import {ratingProblems, raisedSince, uncoveredFiles, mostChanged} from './level-core.mjs';
-import {CHANGE_PREFIX, planLedger, changeFile} from './paths.mjs';
+import {git, asCommand, codeId, commitOf, changeAt, planAt} from './git-store.mjs';
+import {raisedSince} from './level-core.mjs';
+import {changeFile} from './paths.mjs';
 import {countDiffHunks, evaluateMilestones} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {assignmentOf, pathIn, parsePlan} from './plan.mjs';
@@ -63,30 +62,13 @@ export function changeFiles(repo, {name, plan, tip, defRef, includeDirty}) {
   return {baseTip, taskList, taskWriteFiles, diff, dirtyFiles, changedFiles, files};
 }
 
-// Why the reach or risk of `plan` is too low for the files it writes, one text for each; none when the default branch names no minimums.
-// The ledger is read as committed at HEAD. `asked` holds the ratings an agent asks for, which no earlier yes of the owner lets through.
-export function minimumProblems(repo, {name, plan, asked}) {
-  const {defRef, config} = settingsInForce(repo), minimums = config.ratingMinimums;
-  if (!minimums) return [];
-  const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
-  let entries = [];
-  if (!asked) try { entries = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries; } catch { /* none */ }
-  const {files} = changeFiles(repo, {name, plan, tip, defRef, includeDirty: true});
-  const ratings = asked ? Object.fromEntries(Object.entries(asked).map(([factor, rating]) => [factor, {rating}])) : plan?.ratings;
-  return ratingProblems({name, ratings, files, entries, minimums});
-}
-
-// What was raised on the change's branch since it left the default branch, each with the changed files no entry covers.
+// What was raised on the change's branch since it left the default branch.
 // Nothing here is a gate, so any fault gives an empty list.
-export function raisesOf(repo, {name, tip, kitRoot = DEFAULT_KIT_ROOT}) {
+export function raisesOf(repo, {name, tip}) {
   try {
-    const {defRef, config} = settingsInForce(repo), base = git(repo, ['merge-base', defRef, tip]).trim();
+    const {defRef} = settingsInForce(repo), base = git(repo, ['merge-base', defRef, tip]).trim();
     const shas = lines(git(repo, ['log', '--topo-order', '--reverse', '--format=%H', `${base}..${tip}`, '--', `plans/${name}`]));
-    const raises = raisedSince([...shas, tip].map(c => parsePlan(changeAt(repo, c, name)?.text ?? '')));
-    if (!raises.length) return [];
-    const files = mostChanged(git(repo, ['diff', '--numstat', '-z', '--no-renames', base, tip, '--', '.', `:(exclude)plans/${name}`]));
-    const prefixes = loadGatesConfig(repo, {kitRoot}).config.protectedSurfaces.prefixes;
-    return raises.map(raise => ({raise, files: uncoveredFiles(files, prefixes, config.ratingMinimums, raise)}));
+    return raisedSince([...shas, tip].map(c => parsePlan(changeAt(repo, c, name)?.text ?? '')));
   } catch { return []; }
 }
 

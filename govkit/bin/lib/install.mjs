@@ -106,12 +106,14 @@ const writeAll = (project, files) => {
 };
 const hasLine = (text, line) => text.split('\n').some(l => l.trim() === line);
 const withIgnore = text => hasLine(text, IGNORE) ? null : `${text}${text && !text.endsWith('\n') ? '\n' : ''}${IGNORE}\n`;
-// Said at the end of an install or an update when the settings name neither a check command nor check.none. A notice, never a refusal.
-const NO_CHECK_NOTICE = 'This project names no check: nothing is run before a merge. In govkit.yaml, under "check:", name one (a "command:" list) or say why there is none (none: "<why>").';
+// Said at the end of an install or an update when the settings name no check command. A notice, never a refusal.
+const NO_CHECK_NOTICE = 'This project names no check: nothing is run before a merge. In govkit.yaml, under "check:", name one (a "command:" list).';
+export const DROPPED_SETTINGS_PREFIX = 'Warning: govkit.yaml uses dropped setting(s) (ignored): ';
+const droppedSettingsLine = dropped => dropped?.length ? `${DROPPED_SETTINGS_PREFIX}${dropped.join(', ')}. Remove them when convenient.` : null;
 export const STARTER_NOTICE = 'New in the kit, all optional: govkit.yaml takes check.feature (feature tests) and cleanup (a cleanup offer), and govkit/examples/python/ holds starter files.';
 const hasStarters = paths => paths.some(p => p.startsWith('govkit/examples/python/'));
 const HOOKS_NOTE = 'The project\'s commit hooks were not run for this commit, because it holds only the kit\'s files.';
-const namesNoCheck = cfg => !cfg.check && !cfg.noCheck;
+const namesNoCheck = cfg => !cfg.check;
 const COMMIT_NOTE = 'Nothing is committed. Commit it on the default branch before a change is opened: a change\'s worktree is made from that branch, so a change opened first would not have the kit.';
 
 // ---- install
@@ -301,6 +303,8 @@ export function applyUpdate({project, dir, tag, commit, source, env = process.en
   }
   if (merged.length) out.push(`Merged ${def.name} into: ${merged.join(', ')}.`);
   if (skipped.length) out.push(`Skipped (a later update catches them up): ${skipped.join('; ')}.`);
+  const droppedLine = droppedSettingsLine(config.dropped);
+  if (droppedLine) out.push(droppedLine);
   if (namesNoCheck(config)) out.push(NO_CHECK_NOTICE);   // before the Report line, which stays the last line (the sweep reads it)
   out.push(`Report: ${rec.version} -> ${tag} · merged: ${merged.join(', ') || 'none'} · skipped: ${skipped.join('; ') || 'none'} · pushed: ${pushed.join(', ') || 'none'}${failed.length ? ` · push failed: ${failed.join('; ')}` : ''}`);
   return {output: out.join('\n') + '\n'};

@@ -1,7 +1,5 @@
-// Pure hotspot ranking: parse git numstat and JUnit XML, rank code and test hotspots, and format the table.
+// Pure hotspot ranking: parse git numstat, rank code hotspots, and format the table.
 // No file, git, network, subprocess or clock access; callers read inputs and print the result.
-import {readTimes, relativeTo, round} from './test-times.mjs';
-export {readTimes};
 
 const LOCK_FILE = /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|uv\.lock|Cargo\.lock|Gemfile\.lock|poetry\.lock|composer\.lock|go\.sum)$/;
 // Code and tests are ranked; plan records under `plans/`, Markdown documents and lock files are not.
@@ -34,38 +32,10 @@ export function parseNumstat(text) {
   return out;
 }
 
-const attrsOf = tag => {
-  const attrs = {};
-  for (const m of tag.matchAll(/([A-Za-z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
-    attrs[m[1]] = m[2] ?? m[3] ?? '';
-  }
-  return attrs;
-};
-
-// JUnit XML testcases summed by test file (or classname when no file), rounded to 0.1 seconds; null when there are none.
-export function parseJunitXml(xml, top) {
-  const totals = new Map();
-  for (const m of String(xml ?? '').matchAll(/<testcase\b([^>]*?)\/?>/g)) {
-    const attrs = attrsOf(m[1]);
-    const rel = attrs.file ? relativeTo(attrs.file, top) : null;
-    const key = rel ?? attrs.classname ?? '';
-    if (!key) continue;
-    const time = Number(attrs.time);
-    const row = totals.get(key) ?? {seconds: 0, tests: 0};
-    row.seconds += Number.isFinite(time) && time >= 0 ? time : 0;
-    row.tests += 1;
-    totals.set(key, row);
-  }
-  if (!totals.size) return null;
-  const files = {};
-  for (const [key, row] of totals) files[key] = {seconds: round(row.seconds), tests: row.tests};
-  return {files};
-}
-
 const byPath = (a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
 
-// Rank code by loc * (commits + 1) + churn and tests by seconds; ties break by path. Default limit 15.
-export function rankHotspots({locByFile = {}, churnByFile = {}, testTimes = null, limit = 15} = {}) {
+// Rank code by loc * (commits + 1) + churn; ties break by path. Default limit 15.
+export function rankHotspots({locByFile = {}, churnByFile = {}, limit = 15} = {}) {
   const lim = Number.isInteger(limit) && limit > 0 ? limit : 15;
   const code = Object.entries(locByFile)
     .map(([path, loc]) => {
@@ -75,17 +45,13 @@ export function rankHotspots({locByFile = {}, churnByFile = {}, testTimes = null
     })
     .sort((a, b) => b.score - a.score || byPath(a, b))
     .slice(0, lim);
-  const tests = Object.entries(testTimes?.files ?? {})
-    .map(([path, v]) => ({path, seconds: v.seconds, tests: v.tests ?? 0}))
-    .sort((a, b) => b.seconds - a.seconds || byPath(a, b))
-    .slice(0, lim);
-  return {code, tests};
+  return {code};
 }
 
 const POINTER = 'Next: run `govkit standard refactoring` for triage and planning criteria.';
 
-// The printable report: code table, optional test table, and the standard pointer.
-export function formatHotspots({code = [], tests = [], commitsWindow = 50} = {}) {
+// The printable report: code table and the standard pointer.
+export function formatHotspots({code = [], commitsWindow = 50} = {}) {
   const lines = [
     `## Code hotspots (last ${commitsWindow} commits)`,
     '',
@@ -93,11 +59,7 @@ export function formatHotspots({code = [], tests = [], commitsWindow = 50} = {})
     '|---|---:|---:|---:|---:|',
     ...code.map(r => `| ${r.path} | ${r.loc} | ${r.commits} | ${r.churn} | ${r.score} |`),
     '',
+    POINTER,
   ];
-  if (tests.length) {
-    lines.push('## Test hotspots', '', '| File | Seconds | Tests |', '|---|---:|---:|',
-      ...tests.map(r => `| ${r.path} | ${r.seconds} | ${r.tests} |`), '');
-  }
-  lines.push(POINTER);
   return `${lines.join('\n')}\n`;
 }

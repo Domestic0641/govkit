@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {install, update, STARTER_NOTICE} from '../../govkit/bin/lib/install.mjs';
+import {install, update, STARTER_NOTICE, DROPPED_SETTINGS_PREFIX} from '../../govkit/bin/lib/install.mjs';
 import {sweep as runSweep} from '../../govkit/bin/lib/sweep.mjs';
 import {newRepo} from './fixtures.mjs';
 
@@ -129,4 +129,47 @@ test('V6: update under always leaves merged change branches unpushed when record
       assert.match(out, /Change branches were not pushed/);
     }
   }
+});
+
+test('V3: update and update --all warn on dropped govkit.yaml settings and stay silent for a clean project', () => {
+  const countLiteral = (text, needle) => text.split(needle).length - 1;
+
+  // Direct `update` on v0.1.0 -> v0.2.0
+  const directFolder = mk('govkit-dev-');
+  const dirty = project(directFolder, 'dropped-proj', 'govkit-v0.1.0');
+  const clean = project(directFolder, 'clean-proj', 'govkit-v0.1.0');
+  writeFileSync(join(dirty, 'govkit.yaml'), 'publication: manual\nplanning:\n  read_budget_lines: 100\ncheck:\n  none: docs only\n');
+  commitAll(dirty, 'dropped settings');
+  writeFileSync(join(clean, 'govkit.yaml'), 'publication: manual\ncheck:\n  command: ["node", "-e", "1"]\n');
+  commitAll(clean, 'clean settings');
+
+  const dirtyOut = update({project: dirty, version: 'govkit-v0.2.0', from: origin}).output;
+  assert.equal(countLiteral(dirtyOut, DROPPED_SETTINGS_PREFIX), 1, dirtyOut);
+  const dirtyLines = dirtyOut.trim().split('\n');
+  const dirtyWarnAt = dirtyLines.findIndex(l => l.startsWith(DROPPED_SETTINGS_PREFIX));
+  assert.ok(dirtyWarnAt >= 0 && dirtyWarnAt < dirtyLines.findIndex(l => l.startsWith('Report:')), dirtyOut);
+  assert.match(dirtyLines[dirtyWarnAt], /planning\.read_budget_lines/);
+  assert.match(dirtyLines[dirtyWarnAt], /check\.none/);
+
+  const cleanOut = update({project: clean, version: 'govkit-v0.2.0', from: origin}).output;
+  assert.equal(countLiteral(cleanOut, DROPPED_SETTINGS_PREFIX), 0, cleanOut);
+
+  // `update --all` on separate projects still at v0.1.0
+  const sweepFolder = mk('govkit-dev-');
+  const dirtySweep = project(sweepFolder, 'dropped-sweep', 'govkit-v0.1.0');
+  const cleanSweep = project(sweepFolder, 'clean-sweep', 'govkit-v0.1.0');
+  writeFileSync(join(dirtySweep, 'govkit.yaml'), 'publication: manual\nplanning:\n  read_budget_lines: 100\ncheck:\n  none: docs only\n');
+  commitAll(dirtySweep, 'dropped settings');
+  writeFileSync(join(cleanSweep, 'govkit.yaml'), 'publication: manual\ncheck:\n  command: ["node", "-e", "1"]\n');
+  commitAll(cleanSweep, 'clean settings');
+
+  const swept = sweepIn(sweepFolder);
+  assert.match(lineOf(swept, dirtySweep), /Report: govkit-v0\.1\.0 -> govkit-v0\.2\.0 ·/);
+  assert.match(lineOf(swept, cleanSweep), /Report: govkit-v0\.1\.0 -> govkit-v0\.2\.0 ·/);
+  const dirtySweepLines = swept.split('\n').filter(l => l.startsWith(`${dirtySweep}:`) && l.includes(DROPPED_SETTINGS_PREFIX));
+  assert.equal(dirtySweepLines.length, 1, swept);
+  assert.match(dirtySweepLines[0], /planning\.read_budget_lines/);
+  assert.match(dirtySweepLines[0], /check\.none/);
+  assert.equal(swept.split('\n').filter(l => l.startsWith(`${cleanSweep}:`) && l.includes(DROPPED_SETTINGS_PREFIX)).length, 0, swept);
+  assert.equal(countLiteral(swept, DROPPED_SETTINGS_PREFIX), 1, swept);
 });

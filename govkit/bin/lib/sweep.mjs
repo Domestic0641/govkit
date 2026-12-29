@@ -7,7 +7,7 @@ import {homedir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {git, worktreesOf, commonDir} from './git-store.mjs';
 import {refuse} from './refusal.mjs';
-import {RECORD, LAUNCHER, TAG_RE, sortTags, isKitSource, topOf, real, readRecord, STARTER_NOTICE} from './install.mjs';
+import {RECORD, LAUNCHER, TAG_RE, sortTags, isKitSource, topOf, real, readRecord, STARTER_NOTICE, DROPPED_SETTINGS_PREFIX} from './install.mjs';
 import {paseoProjectFolders} from './launch.mjs';
 import {firstLine} from './launch-core.mjs';
 
@@ -50,6 +50,8 @@ export function sweep({kitTop, folder, env = process.env}) {
     noticed ||= r.stdout.includes(STARTER_NOTICE);
     const lines = r.stdout.trim().split('\n'), report = lines.findLast(l => l.startsWith('Report: ')) ?? lines.at(-1), current = /already current at (\S+?);/.exec(r.stdout);
     out.push(`${p}: ${current ? `already current at ${current[1]} · ` : ''}${report}`);
+    const droppedLine = lines.find(l => l.startsWith(DROPPED_SETTINGS_PREFIX));
+    if (droppedLine) out.push(`${p}: ${droppedLine}`);
   }
   if (noticed) out.push(STARTER_NOTICE);
   // A release the kit here holds and the source the projects update from lacks.

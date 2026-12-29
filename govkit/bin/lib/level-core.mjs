@@ -1,7 +1,6 @@
 // Pure rating reason, validation, ratchet, and rewrite helpers. No I/O imports.
 import {FACTORS, RATINGS, parsePlan} from './plan.mjs';
 import {hv, collapse} from './target-core.mjs';
-import {namedFilesIn} from './gates-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
 export const LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'}, OWNER_MARK = ' · set by the owner: ';
@@ -48,22 +47,6 @@ export function ownerSet(factor, rating, reason, entries = []) {
   });
 }
 
-// What is wrong with a reach or a risk below the minimum of the files written, one text for each such rating. `minimums` is the
-// project's setting, or null. A missing or unknown rating is checkPlan's to report.
-export function ratingProblems({name, ratings = {}, files = [], entries = [], minimums}) {
-  return ['reach', 'risk'].flatMap(factor => {
-    const {rating, reason = ''} = ratings?.[factor] ?? {};
-    if (!RATINGS.includes(rating)) return [];
-    // The highest need first: a file named at two levels keeps the higher one.
-    const above = (minimums?.[factor] ?? []).filter(m => RATINGS.indexOf(m.minimum) > RATINGS.indexOf(rating)).sort((a, b) => RATINGS.indexOf(b.minimum) - RATINGS.indexOf(a.minimum));
-    const needs = above.flatMap(m => namedFilesIn(files, [m.path]).map(file => ({file, minimum: m.minimum})));
-    const hit = [...new Set(needs.map(n => n.file))];
-    if (!hit.length || ownerSet(factor, rating, reason, entries)) return [];
-    const min = needs[0].minimum, more = hit.length > 3 ? ` and ${hit.length - 3} more` : '', one = hit.length === 1;
-    return [`${LABEL[factor]} is ${rating}, but ${hit.slice(0, 3).join(', ')}${more} ${one ? 'needs' : 'need'} a higher one: govkit.yaml sets ${one ? 'its minimum' : 'their highest minimum'} at ${min}. Raise it: govkit level ${name} ${factor} ${min} --why "<reason>". Only the owner can keep it lower: govkit level ${name} ${factor} ${rating} --owner "<their words>".`];
-  });
-}
-
 export function ratchetFloorFromHistory(commits = [], ledgerEntries = [], seedFloor = null) {
   const floor = {};
   const applySeed = src => { if (!src) return; for (const f of FACTORS) { const raw = typeof src[f] === 'string' ? src[f] : src[f]?.rating; if (RATINGS.includes(raw) && (!floor[f] || RATINGS.indexOf(raw) > RATINGS.indexOf(floor[f]))) floor[f] = raw; } };
@@ -99,26 +82,9 @@ export function raisedSince(versions = []) {
   });
 }
 
-// The changed files that are neither protected nor named by a minimum of the raised factor at the new rating or higher.
-export function uncoveredFiles(files, prefixes, minimums, {factor, to}) {
-  const paths = (minimums?.[factor] ?? []).filter(m => RATINGS.indexOf(m.minimum) >= RATINGS.indexOf(to)).map(m => m.path);
-  const all = namedFilesIn(files, files), known = new Set(namedFilesIn(files, [...(prefixes ?? []), ...paths]));
-  return all.filter(f => !known.has(f));
-}
-
-// The files of `git diff --numstat -z --no-renames`, those with the most changed lines first.
-export const mostChanged = numstat => String(numstat ?? '').split('\0').filter(Boolean)
-  .map(row => { const [added, deleted, ...file] = row.split('\t'); return {file: file.join('\t'), lines: (Number(added) || 0) + (Number(deleted) || 0)}; })
-  .sort((a, b) => b.lines - a.lines).map(x => x.file);
-
 // "<…>" would read as an unfilled placeholder in a record.
 const reasonText = reason => collapse(reason).replace(/</g, '‹').replace(/>/g, '›') || 'no reason given';
 
-export function raiseNote({factor, from, to, reason}, files = []) {
-  const first = `${LABEL[factor]} was raised from ${from} to ${to} after the plan was first committed (${reasonText(reason)}), as read from the plan's commits.`;
-  if (!files.length) return first;
-  const more = files.length > 10 ? ` and ${files.length - 10} more` : '';
-  return `${first} Files this change wrote that no entry covers: ${files.slice(0, 10).join(', ')}${more}. If one of them was the reason, offer it for rating_minimums as a follow-up; nothing is added without the owner's yes (govkit rule ratings). A change that nobody re-rated is not seen here.`;
-}
+export const raiseNote = ({factor, from, to, reason}) => `${LABEL[factor]} was raised from ${from} to ${to} after the plan was first committed (${reasonText(reason)}), as read from the plan's commits.`;
 
 export const raiseLine = ({factor, from, to, reason}) => `- Rating raised: ${factor} ${from} → ${to} · ${reasonText(reason)}`;

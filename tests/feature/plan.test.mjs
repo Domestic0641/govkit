@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, start, next} from '../../govkit/bin/lib/milestones.mjs';
+import {level} from '../../govkit/bin/lib/level.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
@@ -10,8 +11,10 @@ import {SEP} from '../../govkit/bin/lib/records-core.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {planCheckProblem} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {newEntry} from '../../govkit/bin/lib/records.mjs';
-import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN, deltas, fill, read, kitRoot} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, commitDraft, draftsIn} from './flow.mjs';
+import {inspectFramework} from '../../govkit/bin/lib/framework.mjs';
+import {readsChanged} from '../../govkit/bin/lib/git-store.mjs';
+import {inRepo, ctx, seed, approveIntent, git, INTENT, intentDir, intentLedger, PLAN as FIXTURE_PLAN, deltas, fill, read, kitRoot, refused, route} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, commitDraft, draftsIn, buildOpenAndPlan, execute, passDeliveryReview, accept} from './flow.mjs';
 import {fake, standInWatcher, writeResult, packetOf, cleanup} from './hand-shared.mjs';
 
 test.after(cleanup);
@@ -272,4 +275,81 @@ test('V3: check.plan stops advance, advance --check, and direct plan-review hand
   // Passing check lets the plan proceed.
   setPlanCheck(repo, ['node', '-e', 'const fs=require("fs");if(!fs.existsSync(process.argv.at(-1)))process.exit(1)']);
   assert.match(advance(c, 'p1', {check: true}).output, /Ask the owner, then:/);
+}));
+
+test('in the kit\'s own repository an all-low plan waits for the owner when it sets or changes its govkit/bin/ allowance', () => inRepo(repo => {
+  mkdirSync(join(repo, 'govkit'), {recursive: true});
+  writeFileSync(join(repo, 'govkit/install-manifest.txt'), 'govkit/bin/a.mjs\n');
+  seed(repo);
+  approveIntent(repo, {name: 'p1', items: {p1: {noChange: true}}});
+  const wt = advance(ctx(repo), 'p1').worktree, c = ctx(wt), planFile = join(wt, 'plans', 'p1', 'change.md');
+  const plan = FIXTURE_PLAN().slice(FIXTURE_PLAN().indexOf('# Plan')).replace(/^Where: here.*$/m, 'Where: here: one small edit').replace('Realizes: Notes can be searched', 'Realizes: maintenance');
+  const sized = n => plan.replace('## Executive summary\n', `## Executive summary\n- Code size: govkit/bin/ +${n} lines: a small fix\n`), intent = read(planFile), write = text => writeFileSync(planFile, `${intent}\n${text}`);
+  write(sized(20));
+  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
+  assert.equal(advance(c, 'p1', {owner: 'yes, 20 lines'}).transition, 'plan approved');
+  write(sized(300));
+  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
+}));
+
+test('level refuses uncommitted edits to approved sections, lets reach approval stand, asks again on risk, and records owner words on the same rating with unfinished plan text', () => inRepo(repo => {
+  seed(repo);
+  approveIntent(repo, {name: 'p1', items: {p1: {}}});
+  const wt = advance(ctx(repo), 'p1').worktree, c = ctx(wt), planFile = join(wt, 'plans', 'p1', 'change.md');
+  writeFileSync(planFile, INTENT().replace(/^Risk: low/m, 'Risk: middle').replace(/^Reach: low/m, 'Reach: middle'));
+  commitAll(wt, 'first ratings');
+  writeFileSync(planFile, `${read(planFile)}\n${FIXTURE_PLAN().slice(FIXTURE_PLAN().indexOf('# Plan')).replace('Where: here', 'Where: a worker')}`);
+
+  const kept = level(c, {name: 'p1', words: ['reach', 'middle', 'risk', 'middle'], owner: 'keep both at middle'});
+  assert.match(kept.output, /reach middle → middle, risk middle → middle/);
+  assert.match(kept.output, /unfinished text/);
+  assert.doesNotMatch(kept.output, /approv/);
+  assert.match(level(c, {name: 'p1', words: ['reach', 'middle'], owner: 'keep both at middle'}).output, /already middle/);
+
+  passPlanReview(wt, 'p1');
+  advance(c, 'p1', {owner: 'yes, the plan'});
+
+  const approved = read(planFile);
+  writeFileSync(planFile, approved.replace('plain grep', 'plain awk'));
+  refused('plan-changed', () => level(c, {name: 'p1', words: ['reach', 'high'], why: 'core file'}), 'stop');
+  writeFileSync(planFile, approved);
+
+  assert.match(level(c, {name: 'p1', words: ['reach', 'high'], why: 'a core file changed'}).output, /The plan's approval stands\./);
+  assert.match(level(c, {name: 'p1', words: ['risk', 'high'], why: 'the store changed'}).output, /The owner is asked to approve the plan again\./);
+}));
+
+test('a reach raised in a revised Intent is noted at acceptance and kept in one line; a comparison that fails gives no note', () => inRepo(repo => {
+  seed(repo);
+  const wt = buildOpenAndPlan(repo, {plan: FIXTURE_PLAN().replace(/^Where: here.*$/m, 'Where: a worker')});
+  const planFile = join(wt, 'plans', 'p1', 'change.md');
+  writeFileSync(planFile, read(planFile).replace(/^Reach: low.*$/m, 'Reach: high: a core file'));
+  commitAll(wt, 'revised Intent');
+  readsChanged();
+  passPlanReview(wt, 'p1');
+  assert.equal(advance(ctx(wt), 'p1', {owner: 'yes, the plan'}).transition, 'plan approved');
+  execute(wt, 'p1');
+  passDeliveryReview(wt, 'p1');
+
+  const preview = () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+  assert.match(preview(), /Reach was raised from low to high after the plan was first committed \(.*a core file.*\), as read from the plan's commits\./);
+
+  // A real fault: the tree of the revising commit is gone, so Git cannot walk the plan's history.
+  const revised = git(wt, 'log', '--format=%H', '--grep=^revised Intent$').trim();
+  const tree = git(wt, 'rev-parse', `${revised}^{tree}`).trim(), object = join(repo, '.git', 'objects', tree.slice(0, 2), tree.slice(2)), kept = readFileSync(object);
+  rmSync(object);
+  readsChanged();
+  assert.doesNotMatch(preview(), /was raised from/);
+  writeFileSync(object, kept);
+  readsChanged();
+
+  accept(wt);
+  const completion = git(repo, 'show', 'main:plans/p1/ledger.md').split(/^entry: /m).at(-1);
+  assert.deepEqual(completion.match(/^- Rating raised: .*$/gm), ['- Rating raised: reach low → high · a core file']);
+}));
+
+test('framework gates refuses malformed default govkit.yaml', () => inRepo(repo => {
+  writeFileSync(join(repo, 'govkit.yaml'), 'nonsense: 1\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'malformed settings');
+  readsChanged();
+  assert.throws(() => inspectFramework(kitRoot, {repo, slice: 'gates'}), e => e.name === 'ConfigError');
 }));

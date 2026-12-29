@@ -171,7 +171,9 @@ for projects with the kit installed in the folders under `--in` (default
 --json`), counts each project once, in its main checkout, and runs that
 project's own `bin/govkit update`. It prints one line per project: its report,
 `already current`, or `refused:` with the reason; one refusal never stops the
-others. When Paseo cannot be read it says so and searches the folder alone.
+others. A project whose `govkit.yaml` uses dropped settings also gets a plain
+warning line naming them. When Paseo cannot be read it says so and searches the
+folder alone.
 When a project updates from a source that lacks a release the kit here holds
 (the tag was never pushed), it says so and gives the command to push it.
 
@@ -185,25 +187,19 @@ release without that line gets it.
 
 ## The project's check
 
-Every project names its check in `govkit.yaml`, or says why it has none:
+Every project names its check in `govkit.yaml`:
 
     check:
       command: ["npm", "test"]
 
-or
-
-    check:
-      none: "a documentation project; there is nothing to run"
-
-`none` needs a reason and cannot be given with `command`. When a project names
-neither, `install` and `update` end with a notice saying so (an update puts it
-just before the `Report:` line); it is a notice, never a refusal. A completion
-with no check command says `no check: <the reason>` or `no check named`, and
-merges as before.
+When a project names none, `install` and `update` end with a notice saying so
+(an update puts it just before the `Report:` line); it is a notice, never a
+refusal. A completion with no check command says `no check named`, and merges as
+before.
 
 `check.timeout` is the time budget of that run, in seconds. A run over it is
 shown with the slowest tests and does not fail on time alone; only a hang,
-past `check.ceiling`, stops it.
+past four times `check.timeout`, stops it.
 
 `check.quick` is optional and names a command that passes in under 10 seconds:
 the linter and structure rules, and the fast tests when they fit. The kit adds
@@ -231,8 +227,7 @@ checks pass, with `--check` as well, and again when a plan review is handed
 over. It runs in the change's folder and gets the path of the plan's `change.md`
 as its last argument. Exit 0 passes. Any other exit, or more than 60 seconds,
 stops the plan and shows the output, so let the command say what to change. It
-must be fast and write nothing. The setting is read from the default branch, and
-only beside `command`, not beside `none`.
+must be fast and write nothing. The setting is read from the default branch.
 
 ## Feature tests
 
@@ -281,54 +276,6 @@ with the check script copied to `tools/check.py`:
 
 For Node, `govkit/examples/everyday-guard.mjs` is loaded with `--import`.
 An install, and the first update that brings these files, say so once.
-
-## How much a planning session reads itself
-
-A session that takes in a request or plans a change hands fact-finding to a
-research worker when planned reading exceeds the inline read budget (default
-4,000 lines in `govkit/config/gates.yaml`). A project sets another line budget in
-its `govkit.yaml`:
-
-    planning:
-      read_budget_lines: 4000
-
-The number is a whole number, 0 or more; 0 means every fact goes to
-research. Anything else under `planning`, or a value that is not such a
-number, is refused when the file is read, naming the key, so a mistyped key
-is not passed over. The kit counts nothing: the number is a limit the session
-is told, not one a command enforces. An update leaves the setting alone.
-
-## Files that need a higher rating
-
-A project can name files that need at least a given reach or risk. A change
-that writes one cannot be rated lower without the owner's words. In
-`govkit.yaml`, with `middle` or `high` under `reach` and `risk`:
-
-    rating_minimums:
-      reach:
-        high:
-          - src/core/router.js
-      risk:
-        high:
-          - db/migrations/
-
-End a folder with a slash. A path covers that file, or everything under it
-when it is a folder. The setting is read from the default branch, so a
-change cannot loosen its own minimum, and an update leaves it alone. Another key or level, an empty or
-wrong value, and a path that is absolute, holds `..` or `*` or names the
-whole project are refused, naming the key. Nothing warns when a named file
-is renamed: its entry then does nothing. Use the setting only once the kit
-version that knows it is on the default branch; an earlier one refuses it.
-Choose few files: `govkit rule ratings` says how.
-
-`govkit framework gates` shows every entry beside the kit's own protected
-paths: what each asks for, who set it, since when an entry is listed, how many
-accepted changes wrote its file since then, and whether the file is gone. It
-cannot say that an entry is still needed or can go, or that a file is missing
-from the list. When reach or risk was raised after the plan was first
-committed, the acceptance ask says so and names the files the change wrote
-that no entry covers, so you can be offered the one that was the reason.
-Nothing is added without your yes.
 
 ## Archiving completed plans
 
@@ -384,10 +331,10 @@ strategy.
 ## Choosing models
 
 The kit names no model. Every hand-over takes its provider, model and effort
-(`thinking`) from two files: the host's
+(`thinking`) from the host's
 `$XDG_CONFIG_HOME/govkit/model-roles.yaml` (or
-`$HOME/.config/govkit/model-roles.yaml`) and the project's `govkit.yaml`; the
-project's wins. Copy `govkit/config/starter-model-roles.yaml` to the host path
+`$HOME/.config/govkit/model-roles.yaml`). Copy
+`govkit/config/starter-model-roles.yaml` to the host path
 to start: it names a model for each of the eight slots (`low.planner` through
 `high.reviewer`, `executor`, `strong-executor`) and for the live check.
 
@@ -400,13 +347,12 @@ is refused naming the key to add. Openness and reach pick the difficulty tier
 - `providers`, `active_providers`, `tiers` and `workers` change a slot's
   `provider`, `model` or `thinking`; `govkit models provider` switches the
   host's active providers.
-- `models` (in `govkit.yaml`) or `roles` (in the host file, under
-  `<role>.default`) names a `provider`, `model` or `thinking` directly for a
-  role, winning over the slot.
+- `roles` (in the host file, under `<role>.default`) names a `provider`,
+  `model` or `thinking` directly for a role, winning over the slot.
 
 Never edit the kit's `config/model-roles.yaml` for this: it holds no model,
-and an update refuses while it is edited. An update leaves `govkit.yaml` and
-the host file alone. Run `bin/govkit help models` for the commands.
+and an update refuses while it is edited. An update leaves the host file alone.
+Run `bin/govkit help models` for the commands.
 
 ## What a session may do
 

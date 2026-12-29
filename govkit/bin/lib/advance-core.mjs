@@ -190,8 +190,6 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   // A revised Intent beside a written plan is held to the Intent's own checks as well.
   const bad = planning ? [...new Set([...(intentChanged ? f.intentBad ?? [] : []), ...f.bad])] : [];
   if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(bad)}`, NOTHING_WRITTEN);
-  // A review that has come back is filed as it is; one not yet started waits for the ratings its files need.
-  if (step === 'delivery-review' && f.ratingProblems?.length && !f.review.returned) throw refuse('rating-below-minimum', 'retry-safe', `${trace}\n${f.ratingProblems.join(' ')}`, NOTHING_WRITTEN);
   if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});
   if (step === 'plan') {
     const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');

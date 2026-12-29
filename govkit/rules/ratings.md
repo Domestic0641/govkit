@@ -28,19 +28,6 @@ work touches that are in use and depend on each other: low for one part,
 middle for a few or for one part that others depend on, high for many or
 for a part that everything uses. Removing what nothing uses adds no reach.
 
-**Minimums.** A project can set the lowest reach or risk of a change that
-writes a named file: `rating_minimums` in `govkit.yaml`, then `reach` or
-`risk`, then `middle` or `high`, then the files or folders. Keep the list
-very short, and give each entry its reason. For reach, name a file only
-when nearly every change depends on what it decides. For risk, only when a
-mistake in it is hard to undo or would go unnoticed. Leave out a file whose
-usual edits are small and local. Propose an entry only when a real change
-was rated too low: when the acceptance ask shows a raised rating, offer the
-file that was the reason as a follow-up, or offer nothing when no file was.
-The owner approves each entry. `govkit framework gates` shows the list
-beside the kit's protected paths, which are fixed and not a project's to
-keep.
-
 Rate what starts at Intent as a first guess; make it firm in the plan. A worker or reviewer flags a rating that is too low. Only the owner lowers one; record a change with `govkit level`.
 
 ## Who runs on what
