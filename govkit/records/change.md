@@ -129,7 +129,8 @@ Because <the reason>.
 
 ## Purity rules
 > When: shape
-> One line for each module the Intent calls pure: the file of the project's own check that holds the rule, and the rule. It comes in task 1 without blocking on old breaks; write `already holds:` before a rule that is there.
+> One line for each module the Intent calls pure (or one shared line below when one check file covers them all): the file of the project's own check that holds the rule, and the rule. It comes in task 1 without blocking on old breaks; write `already holds:` before a rule that is there.
+> - all pure modules · `<file of the check>` · <rule>
 - `<module>` · `<file of the check>` · <the rule that stops I/O imports>
 
 ## Expected lengths
@@ -218,7 +219,7 @@ Because <the reason>.
 > Actions: approved actions or `none`.
 > Proof: one named fast test or short check (<2m, never a slow suite) and expected result.
 > Where: `here: <boundary>` (for `complex` or cohesive in-context slices) or `a worker` (Paseo-delegated `standard`/`mechanical` slices).
-> Profile: optional; without it a delegated task runs on `strong-executor`. Always a planner tier when the task writes only agent instructions.
+> Profile: optional; without it a delegated task runs on `strong-executor`, or on the change's planner tier when it writes only agent instructions.
 Realizes: <requirement names, separated by semicolons>
 Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
 Read: <read-only files in backticks, or none>
@@ -254,6 +255,7 @@ Profile: <optional: slot: reason>
 >   ```diff
 >   <patch that takes out only this correction, or switches off the safeguard the test should guard>
 >   ```
+> - 10.7: test-code: `<test command>` · <what the test fix checks>
 > - 10.4: no test: <why this fix needs none>
 
 ## Human acceptance

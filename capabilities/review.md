@@ -7,7 +7,7 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 
 #### Scenario: Fresh reviewer inspects diff and check output
 - WHEN a change reaches delivery review
-- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check; where the Intent agreed a target shape, the review says for each of its modules whether each code-design rule that only a person can judge is met, with the place in the code that comes closest to breaking it, a review that leaves one out is refused, and a rule not met is fixed or left only with the owner's yes, shown at acceptance
+- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check; where the Intent agreed a target shape, the review says for each of its modules whether each code-design rule that only a person can judge is met, with the place in the code that comes closest to breaking it, a review that leaves one out is refused, and a rule not met is fixed or left only with the owner's yes, shown at acceptance; on a check of fixes, modules untouched since the last standing review whose rules were met keep their earlier answers while every touched module and every module whose last answer was not met (and not left by the owner) is answered again
 
 #### Scenario: Extra files touched during execution are reviewed
 - WHEN execution touched safe adjacent files beyond the initial task list
@@ -25,7 +25,7 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 - WHEN a plan adds temporary tests to hold behaviour still while code moves
 - THEN each is marked with the change or date that ends it, and delivery stops when one is past that point
 
-(plan `standards-a-project-cannot-drop`)
+(plan `smoother-records`)
 
 ### Requirement: Plan review runs only when design risk warrants it (R2)
 Every plan gets a separate plan review unless risk, openness and reach are all low and no protected surface is touched, and the review reads design and risks rather than file-level guesses.
@@ -44,8 +44,8 @@ Every plan gets a separate plan review unless risk, openness and reach are all l
 Findings of a plan review or a delivery review that matter in use are fixed where raised and checked once by the reviewer who raised them, before the owner decides; small corrections do not start full plan or delivery reviews again.
 
 #### Scenario: Local fix after delivery finding
-- WHEN delivery review raises a localized finding assigned to a task
-- THEN `advance` routes to rework that task with the open delivery findings in its packet, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault, and before the review the delivery check shows that the test named for it passes with the correction and fails with only the correction taken out, or shows the reviewer why it needs no test
+- WHEN delivery review raises code findings across one or more tasks
+- THEN `advance` sends all of them in one round to one worker (reopening the worker of the most affected task when its session and model fit, or starting one fresh, and splitting only when tasks need a different kind of worker such as agent instructions vs code) with permission to write the files of every task involved, re-runs the proofs of every task touched, files the returned rework evidence on `advance`, and re-checks delivery without re-running plan review or re-validating unaffected tasks; each fix is recorded with the other places searched for the same fault, and before the review the delivery check shows that the test named for it passes with the correction and fails with only the correction taken out, or for a correction in test code runs its test to show it passes, or shows the reviewer why it needs no test
 
 #### Scenario: A finding blocks only when it names its harm
 - WHEN a plan review or a delivery review is returned
@@ -59,7 +59,7 @@ Findings of a plan review or a delivery review that matter in use are fixed wher
 - WHEN that check has a blocking finding, whether or not it was corrected before filing
 - THEN the work stops and no other review starts until the owner has said how to go on; when it is the same kind of fault as before, the planner first offers to change the design or take the part out; a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
 
-(plan `findings-that-matter`)
+(plan `smoother-records`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
@@ -88,7 +88,7 @@ Each project's exact structure rules run in its own delivery check, in any langu
 
 #### Scenario: A new break of an exact rule stops delivery
 - WHEN a change adds a forbidden dependency, import cycle (including across top-level roots, through a package's `__init__.py`, or through an existing cycle's import), banned pattern or over-complex function that the project's rules cover, or marks a module as newly pure while it still reaches forbidden I/O
-- THEN the delivery check fails and says how to fix it; and for restructured code with pure modules, the check enforces and reports that single list and the delivery review receives that reported list, answers for each module on it, and flags missing or mismatched coverage
+- THEN the delivery check fails and says how to fix it; and for restructured code with pure modules, the check enforces and reports that single list and the delivery review receives that reported list, answers for each module on it that the change touches, and flags missing or mismatched coverage
 
 #### Scenario: Judgements inform the review
 - WHEN a project's tools report duplicate code, unused code, an oversized file or a moved old break in files the change touches
@@ -98,7 +98,7 @@ Each project's exact structure rules run in its own delivery check, in any langu
 - WHEN a project switches on a rule its code already breaks
 - THEN existing breaks on the default branch do not block unrelated work, a break not on the default branch stops delivery even if another break of the same rule in the same file was fixed or candidate settings try to change the comparison ref, an unchanged old break in a named function with an identical body may move to another file and is shown to the reviewer, and any added exception, silenced warning or loosened rule stops delivery until its reason is recorded, and is shown at review and acceptance
 
-(plan `refactor-trust`)
+(plan `smoother-records`)
 
 ### Requirement: Tests are not bent to pass (R7)
 A passing check means the behaviour is right, not that the test was changed to agree with the code, and what an earlier task of a change proved is still proved when the change is delivered.

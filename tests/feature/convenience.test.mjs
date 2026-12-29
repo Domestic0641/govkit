@@ -2,7 +2,7 @@
 // and `measure` read from fake pi session logs in a scratch home folder.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync} from 'node:fs';
@@ -397,4 +397,49 @@ test('V5: the recent list shows blocker counts, descending reason order, cut lin
   assert.equal(out[delIdx + 3], '- newer 2.3 result: second bad output');
   assert.ok(out.includes('Not read, no ledger: no-ledger, corrupt'), out.join('\n'));
   assert.ok(out.indexOf('Not read, no ledger: no-ledger, corrupt') < out.indexOf('A direct override leaves no ledger, so it is not listed here.'), out.join('\n'));
+}));
+
+test('finding settle passes over notes without refusal and exits 0', () => inRepo(repo => {
+  const wt = openAndPlan(repo);
+  const lpath = join(wt, 'plans', 'p1', 'ledger.md');
+  const prev = readFileSync(lpath, 'utf8');
+  const entry = [
+    'entry: 99', 'kind: plan-review', 'record: plan-ledger', 'plan: p1', 'action: plan-review',
+    'route: passed', 'date: 2026-12-28', 'session: s1', 'base: abc1234', 'summary: review with note',
+    '', '## Findings', '- [note] minor wording note',
+  ].join('\n');
+  writeFileSync(lpath, `${prev.trimEnd()}\n\n---\n\n${entry}\n`);
+  const r = cli(wt, 'finding', 'settle', 'p1', '99.1', 'dropped', '--touches', 'meaning', '--why', 'already a note');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /skipped: 99\.1 is already note/);
+  assert.match(r.stdout, /Nothing was changed\./);
+}));
+
+test('next and advance deduplicate repeated non-ask output in the same session while always printing owner asks whole', () => inRepo(repo => {
+  seed(repo);
+  const c = {...ctx(repo), env: {...NOLAUNCH, GOVKIT_SESSION: 'dedup-sess'}};
+  const first = next(c).output;
+  const second = next(c).output;
+  assert.match(second, /^unchanged since last next in this session \(.*; full output: (.+)\)\n$/);
+  const saved = /full output: (.+)\)/.exec(second)[1];
+  assert.equal(readFileSync(join(repo, saved), 'utf8'), first);
+
+  const wt = delivered(repo);
+  const wc = {...ctx(wt), env: {...NOLAUNCH, GOVKIT_SESSION: 'dedup-sess'}};
+  const ask1 = advance(wc, 'p1', {check: true}).output;
+  const ask2 = advance(wc, 'p1', {check: true}).output;
+  assert.equal(ask2, ask1, 'owner ask is always printed whole');
+  assert.doesNotMatch(ask2, /^unchanged since last /);
+
+  // Non-ask advance --check repeat is deduplicated and saves the full output.
+  inRepo(repo2 => {
+    const wt2 = openAndPlan(repo2), pfile = join(wt2, 'plans', 'p1', 'change.md');
+    writeFileSync(pfile, readFileSync(pfile, 'utf8').replace('Where: here', 'Where: a worker'));
+    const wc2 = {...ctx(wt2), env: {...NOLAUNCH, GOVKIT_SESSION: 'dedup-sess'}};
+    const adv1 = advance(wc2, 'p1', {check: true}).output;
+    const adv2 = advance(wc2, 'p1', {check: true}).output;
+    assert.match(adv2, /^unchanged since last advance p1 --check in this session \(.*; full output: (.+)\)\n$/);
+    const savedAdv = /full output: (.+)\)/.exec(adv2)[1];
+    assert.equal(readFileSync(join(wt2, savedAdv), 'utf8'), adv1);
+  });
 }));

@@ -7,7 +7,7 @@ import {parseLedger, appendEntry, newEntry, validateDraft, withoutInstructions, 
 import {git, inCommand, commitOf, readsChanged, readAt, planAt} from './git-store.mjs';
 import {readConfig, CONFIG_FILE} from './config.mjs';
 import {codeGrowth, recordDraftTests, testsThatGoAt} from './change-report.mjs';
-import {projectRulesSection, missingProofFiles} from './reasons-core.mjs';
+import {projectRulesSection, missingProofFiles, scaffoldDeliveryReasons} from './reasons-core.mjs';
 import {isKitSource} from './install.mjs';
 import {RECORD, isKitBlockUpdate} from './install-core.mjs';
 import {hotspotRanking} from './hotspots.mjs';
@@ -22,7 +22,8 @@ import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {evaluateChange, minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
-import {today, sessionOf, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
+import {heldBy, remember} from './session.mjs';
 import {targetOf, stageOf, changeFolder, checkout, draftDir, readStart, updateStart, autoStart, sha256, collapse, hv, ensureExcluded, shownPath} from './target.mjs';
 import {isIntentYes, setHeader} from './target-core.mjs';
 import {orderOf} from './inputs-core.mjs';
@@ -31,10 +32,10 @@ import {hand as handRaw} from './hand.mjs';
 import {fileCorrectedResearch, stopWatcherOf, afterTakeIn, reviewerLine, unfiledPlanReview, latestHandResult, stopOnMovedReview} from './hand-takein.mjs';
 import {handCheck, outFor} from './hand-workers.mjs';
 import {activeLoopFor, loopLines, readJson, writeJson, takeLock, changeLockPath} from './hand-store.mjs';
-import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, onlyAtExecute, canAcceptAt} from './advance-core.mjs';
+import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, onlyAtExecute, canAcceptAt, hasPendingDirection} from './advance-core.mjs';
 import {pendingQueue, loopTasks, loopCommand} from './loop.mjs';
 import {accepted, acceptanceReady, recordWaiver} from './complete.mjs';
-import {initiateCheck, reviewCovers, rewordedTasks, proveStaleTasks, draftEvidence, deliveryProblemsFor, reviewBase} from './deliver.mjs';
+import {initiateCheck, reviewCovers, rewordedTasks, proveStaleTasks, draftEvidence, deliveryCheckData, reviewBase} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {renameSession, sameFolder} from './launch.mjs';
 import {branchRatchetFloor} from './level.mjs';
@@ -55,27 +56,19 @@ export {Refusal, checkIntakeCaller, handCheck, autoStart};
 // Counted on the default branch from the last `simplify` merge, else from the commit that added `cleanup`; growth leaves out plans and the kit's files.
 function cleanupOf(repo) {
   try {
-    const def = defaultOrHead(repo), set = readConfig(repo, def).cleanup;
-    if (!set) return '';
-    const log = (...a) => git(repo, ['log', '--first-parent', '--format=%H', ...a]).split('\n').filter(Boolean);
-    const has = c => { try { return Boolean(readConfig(repo, c).cleanup); } catch { return false; } };
-    let since = log('-1', '--grep=^Govkit-Kind: simplify$', def)[0];
-    if (!since) for (const c of log(def, '--', CONFIG_FILE)) { if (!has(c)) break; since = c; }
-    const changes = log('--grep=^Govkit-Route: accepted$', `${since}..${def}`).length;
-    const growth = set.growth && !(changes >= set.changes) ? codeGrowth(repo, {from: since, head: def}) : 0;
-    const skip = Object.keys(JSON.parse(readAt(repo, def, 'govkit/install.json') ?? '{}').files ?? {});
-    return cleanupReminder(set, {changes, growth}, () => hotspotRanking({repo, skip}).code.slice(0, 3).map(x => x.path));
+    const def = defaultOrHead(repo), set = readConfig(repo, def).cleanup; if (!set) return '';
+    const log = (...a) => git(repo, ['log', '--first-parent', '--format=%H', ...a]).split('\n').filter(Boolean), has = c => { try { return Boolean(readConfig(repo, c).cleanup); } catch { return false; } };
+    let since = log('-1', '--grep=^Govkit-Kind: simplify$', def)[0]; if (!since) for (const c of log(def, '--', CONFIG_FILE)) { if (!has(c)) break; since = c; }
+    const changes = log('--grep=^Govkit-Route: accepted$', `${since}..${def}`).length, growth = set.growth && !(changes >= set.changes) ? codeGrowth(repo, {from: since, head: def}) : 0;
+    return cleanupReminder(set, {changes, growth}, () => hotspotRanking({repo, skip: Object.keys(JSON.parse(readAt(repo, def, 'govkit/install.json') ?? '{}').files ?? {})}).code.slice(0, 3).map(x => x.path));
   } catch { return ''; }   // a reminder never stops the command that carries it
 }
-const reminderOf = repo => [queueReminder(followUpsOf(repo), today()), cleanupOf(repo)].filter(Boolean);
-const actionRules = (repo, action) => { try { return projectRulesSection(readConfig(repo, defaultOrHead(repo)).actions?.[action]); } catch { return ''; } };
+const reminderOf = repo => [queueReminder(followUpsOf(repo), today()), cleanupOf(repo)].filter(Boolean), actionRules = (repo, action) => { try { return projectRulesSection(readConfig(repo, defaultOrHead(repo)).actions?.[action]); } catch { return ''; } };
 function directChangeWarnings(repo, kitRoot = DEFAULT_KIT_ROOT) {
   try {
-    const def = defaultOrHead(repo), cfg = loadGatesConfig(repo, {kitRoot}).config;
-    const prefixes = [...(cfg.protectedSurfaces?.prefixes ?? []), ...(isKitSource(repo) ? ['govkit/docs/placement.md'] : [])];
+    const def = defaultOrHead(repo), prefixes = [...(loadGatesConfig(repo, {kitRoot}).config.protectedSurfaces?.prefixes ?? []), ...(isKitSource(repo) ? ['govkit/docs/placement.md'] : [])];
     const last = git(repo, ['log', '--first-parent', '-1', '--format=%H', '--grep=^Govkit-Route: accepted$', def], {soft: true})?.trim();
-    const commits = (git(repo, ['log', '--first-parent', '--no-merges', '--format=%H', last ? `${last}..${def}` : def], {soft: true}) ?? '').split('\n').filter(Boolean);
-    return commits.flatMap(h => {
+    return (git(repo, ['log', '--first-parent', '--no-merges', '--format=%H', last ? `${last}..${def}` : def], {soft: true}) ?? '').split('\n').filter(Boolean).flatMap(h => {
       if (/^Govkit-/m.test(git(repo, ['log', '-1', '--format=%B', h], {soft: true}) ?? '')) return [];
       const removed = (git(repo, ['diff-tree', '--no-commit-id', '--numstat', '-r', h], {soft: true}) ?? '').split('\n').map(l => l.split('\t')).filter(([, d, f]) => f && Number(d) > 0 && prefixes.some(p => p.endsWith('/') ? f.startsWith(p) : f === p || f.startsWith(`${p}/`))).map(x => x[2]);
       const at = r => ({agents: readAt(repo, r, 'AGENTS.md'), record: readAt(repo, r, RECORD)});
@@ -84,15 +77,10 @@ function directChangeWarnings(repo, kitRoot = DEFAULT_KIT_ROOT) {
     });
   } catch { return []; }
 }
-
-export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
-export const plannerTitle = (ctx, t) => (ctx?.repo && sameFolder(ctx.cwd ?? ctx.repo, changeFolder(ctx.repo, t.name)) ? `planning · ${t.name}` : `main · ${t.name}`);
+export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts}), plannerTitle = (ctx, t) => (ctx?.repo && sameFolder(ctx.cwd ?? ctx.repo, changeFolder(ctx.repo, t.name)) ? `planning · ${t.name}` : `main · ${t.name}`);
 export const renameLine = (ctx, t, {phaseOne = false} = {}) => {
-  const title = phaseOne ? `main · ${t.name}` : plannerTitle(ctx, t);
-  const ref = ctx?.env?.PASEO_AGENT_ID;
-  if (!ctx?.launcher || !ref) return null;
-  const retired = phaseOne && ctx.intake?.mode === 'retired' ? ctx.intake.retiredChange : null;
-  if (retired && t.name === retired) return null;
+  const title = phaseOne ? `main · ${t.name}` : plannerTitle(ctx, t), ref = ctx?.env?.PASEO_AGENT_ID, retired = phaseOne && ctx.intake?.mode === 'retired' ? ctx.intake.retiredChange : null;
+  if (!ctx?.launcher || !ref || (retired && t.name === retired)) return null;
   try { const r = renameSession(ctx.launcher, ref, title, {retiredChange: retired}); return r?.ok && !r.same ? `session: renamed to ${title}` : null; } catch { return null; }
 };
 
@@ -117,14 +105,25 @@ function currentMilestone(repo, t, stage) {
   if (openF.length) return {stage, milestone: 'findings', openFindings: openF, next: `govkit finding list ${t.name}`};
   const planApproved = ledger.some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
   if (!planApproved || !reviewedPlan(repo, t)) return {stage, milestone: 'plan', next: `govkit advance ${t.name}`};
+  if (hasPendingDirection(ledger, parsePlan(planText(repo, t.name) ?? '').tasks.map(x => x.n))) return {stage, milestone: 'execute', next: `govkit advance ${t.name}`};
   const dDue = deliveryReviewDue(repo, t, {ledger}), dBase = ['again', 'accepted'].includes(dDue) ? hv(standingReviews(ledger).at(-1) ?? {header: []}, 'base') : '';
   if (canAcceptAt(last, {reviewCurrent: Boolean(dBase && reviewCovers(repo, t.name, dBase)), deliveryDue: dDue})) return {stage, milestone: 'accept', next: `govkit advance ${t.name} --owner "<their words>"`};
   if (['again', 'accepted'].includes(dDue) && last?.action === 'delivery-review' || last?.action === 'execute' && last?.route === 'delivered') return {stage, milestone: 'verify', next: `govkit advance ${t.name}`};
   return {stage, milestone: 'execute', next: `govkit advance ${t.name}`};
 }
-
-// ---- next
-export const next = (...a) => inCommand(() => nextRun(...a));
+// Avoid repeating identical non-ask `next`/`advance` output within a session; owner asks always print whole.
+const OWNER_ASK_RE = /\b(?:Ask the owner, then:|Say yes to\b|Show the owner\b)|^### (?:Your choice|Decisions for you|Actions that need your yes|If you say yes)\b/m;
+const isOwnerAsk = r => OWNER_ASK_RE.test(r?.output ?? '') || (Boolean(r?.check) && ['intent', 'plan approved', 'accepted', 'owner-answer'].includes(r?.transition));
+const skipDedup = (ctx, r) => !r?.output || !ctx?.repo || sessionOf(ctx.env ?? {}) === 'unknown' || isOwnerAsk(r);
+function dedupOutput(ctx, key, result) {
+  if (skipDedup(ctx, result) || (result?.transition && !result?.check)) return result;
+  const out = result.output, hash = sha256(out);
+  if (heldBy(ctx).outputs?.[key] !== hash) { remember(ctx, 'outputs', key, hash); return result; }
+  const dir = join(primaryTop(ctx.repo), '.govkit', 'sessions', 'outputs'), file = join(dir, `${hash.slice(0, 16)}.txt`), tail = out.trimEnd().split('\n').at(-1) ?? '';
+  mkdirSync(dir, {recursive: true}); writeFileSync(file, out);
+  return {...result, output: `unchanged since last ${key} in this session (${tail}; full output: ${shownPath(ctx, file)})\n`};
+}
+export const next = (ctx, opts = {}) => inCommand(() => dedupOutput(ctx, opts.name ? `next ${opts.name}` : 'next', nextRun(ctx, opts)));
 function nextRun(ctx, {name} = {}) {
   const {repo} = ctx;
   if (name === undefined || name === null) {
@@ -366,8 +365,9 @@ const EFFECT = {
   'approve-plan': (ctx, t, e, at) => appendLedger(ctx.repo, t, approvalEntry(ctx, t, {text: at.text, base: shortRef(ctx.repo, 'HEAD'), owner: e.owner, route: 'plan approved', approved: 'meaning', summary: `plan approved: ${t.name}`, sections: PLAN_SECTIONS, shown: e.shown, prior: at.prior})),
   'owner-answer': (ctx, t, e) => { const raw = newEntry(ctx.kitRoot ?? DEFAULT_KIT_ROOT, 'plan-ledger', 'owner-answer', {plan: t.name, action: 'planning', route: 'answered', date: today(), session: sessionOf(ctx.env ?? process.env), base: shortRef(ctx.repo, 'HEAD'), authority: collapse(e.owner), summary: `owner answered ${e.cycle} rounds: ${e.entries.join(', ')}`}); appendLedger(ctx.repo, t, withoutInstructions(raw).replace(/(## Rounds answered\n)[\s\S]*?(?=\n## |$)/, `$1${e.entries.map(n => `- entry ${n}`).join('\n')}\n`)); },
   'mark-stale': (_ctx, _t, e) => { const h = readJson(e.path); if (h) writeJson(e.path, {...h, state: 'stale', taken: true, why: e.why}); },
-  hand: (ctx, t, e) => { const h = hand(ctx, {name: t.name, unit: e.unit, ...(e.tasks ? {tasks: e.tasks} : {})}); return {output: h.output, handId: h.id}; },
+  hand: (ctx, t, e) => { const h = hand(ctx, {name: t.name, unit: e.unit, ...(e.tasks ? {tasks: e.tasks} : {}), ...(e.reopenTask ? {reopenTask: e.reopenTask} : {}), ...(e.findingIds ? {findingIds: e.findingIds} : {}), ...(e.findingTasks ? {findingTasks: e.findingTasks} : {})}); return {output: h.output, handId: h.id}; },
   loop: (ctx, t) => ({output: loopCommand(ctx, {sub: 'start', name: t.name}).output}),
+  'scaffold-delivery': (ctx, t, e) => { const file = join(ctx.repo, changeFile(t.name)), next = scaffoldDeliveryReasons(existsSync(file) ? readFileSync(file, 'utf8') : '', e.missing); if (next.added.length) writeFileSync(file, next.text); },
   'deliver-check': (ctx, t) => ({output: initiateCheck(ctx.repo, t, {ctx}).output}),
   accept: (ctx, t, e) => { const dir = draftDir(ctx.repo, t, 'open'), r = accepted(ctx, {t, entries: [], dir, started: readStart(dir) ?? {}, message: e.message, owner: e.owner}); return {output: r.output, merge: r.merge}; },
   // Everything that can refuse opening the place runs before the sequence is written, so a refusal writes nothing.
@@ -397,7 +397,7 @@ function intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) {
 }
 
 // Advance: read what the milestone needs, let advance-core.mjs decide, apply its effects unless checking.
-export const advance = (...a) => inCommand(() => advanceRun(...a));
+export const advance = (ctx, name, opts = {}) => inCommand(() => dedupOutput(ctx, `advance ${name}${opts.check ? ' --check' : ''}`, advanceRun(ctx, name, opts)));
 function advanceRun(ctx, name, opts = {}) {
   const {repo, kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx, t = targetOf(name, NOTHING_WRITTEN), stage = stageOf(repo, t);
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo), gatesLoaded = loadGatesConfig(repo, {kitRoot});
@@ -443,8 +443,8 @@ function advanceRun(ctx, name, opts = {}) {
     const loop = activeLoopFor(repo, {target: t.label, action: 'execute'}), out = outFor(ctx, {target: t.label, action: 'execute'});
     if (!opts.check && !loop && !out.length) { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } }
     let cmd = []; try { cmd = readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { /* none */ }
-    const deliveryProblems = !pending.length ? [...deliveryProblemsFor(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}), ...tooLow()] : [];
-    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems});
+    const ddata = !pending.length ? deliveryCheckData(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}) : {reasons: [], missingLoosened: []}, missingLoosened = ddata.missingLoosened ?? [];
+    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, ...(disposed ? {slots: resolveProfiles({kitRoot, repo, env})} : {}), planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems: !pending.length ? [...ddata.reasons, ...tooLow()] : [], missingLoosened, scaffoldAdded: missingLoosened.length ? scaffoldDeliveryReasons(text, missingLoosened).added : []});
   }
   return said(filed, applied(ctx, t, decideOpen(t, step, f, opts), opts, {text, prior}));
 }

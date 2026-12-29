@@ -2,25 +2,45 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseLedger, readLedger, validateDraft, withoutInstructions} from './records.mjs';
-import {commitOf, planAt} from './git-store.mjs';
+import {git, codeTree, commitOf, planAt} from './git-store.mjs';
 import {parsePlan} from './plan.mjs';
-import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, answerForm, answerProblems} from './shape-core.mjs';
+import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, latestShapeAnswers, answerForm, answerProblems} from './shape-core.mjs';
+import {standingReviews} from './deliver-core.mjs';
+import {deliveryReviewDue} from './plan-state.mjs';
 import {normalResult} from './hand-core.mjs';
 import {joinFindings, reviewFindingProblems} from './finding-core.mjs';
 import {hv} from './target-core.mjs';
 import {hands, checkouts} from './hand-store.mjs';
-import {reviewReadiness} from './deliver.mjs';
+import {reviewReadiness, reviewBase} from './deliver.mjs';
 import {lengthAt} from './change-report.mjs';
 import {targetOf, draftDir, readStart} from './target.mjs';
 
 const shapeAt = (repo, name, ref = 'HEAD') => parseShape(parsePlan(planAt(repo, ref, name) ?? '').intent?.targetShape);
+const touchedAt = (repo, name, ref) => {
+  const base = reviewBase(repo, targetOf(name));
+  if (!base || !commitOf(repo, base)) return null;
+  const files = (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, ref)], {soft: true}) ?? '').split('\0').filter(Boolean);
+  return files.filter(f => !f.startsWith(`plans/${name}/`));
+};
 // `checkText` gives the text of the delivery check, read only where the plan names pure modules.
 const pureAt = (repo, name, ref, checkText) => {
   const pureFiles = pureFilesOf(parsePlan(planAt(repo, ref, name) ?? ''));
   if (!pureFiles.length) return null;
   const missingFiles = pureFiles.filter(p => lengthAt(repo, ref, p) === undefined);
-  return {pureFiles, missingFiles, reported: reportedPureOf(checkText())};
+  return {pureFiles, missingFiles, reported: reportedPureOf(checkText()), touched: touchedAt(repo, name, ref)};
 };
+// On a delivery-fix check (bounded), scope `## Shape` to modules changed since the last standing review's base plus any module whose last answer was `not met` and not left by the owner.
+function scopedModules(repo, name, ref, shape, ledger, left) {
+  const last = standingReviews(ledger).filter(e => ['findings', 'passed'].includes(hv(e, 'route'))).at(-1);
+  const from = last ? hv(last, 'base') : '';
+  if (!last || !from || !commitOf(repo, from)) return null;
+  const due = deliveryReviewDue(repo, targetOf(name), {ledger});
+  if (due === 'first' || due === 'intent') return null;
+  const changed = (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, from), codeTree(repo, ref)], {soft: true}) ?? '').split('\0').filter(Boolean);
+  const changedMods = shape.modules.filter(m => changed.some(f => f === m.path || f.startsWith(`${m.path}/`))).map(m => m.path);
+  const notMetMods = latestShapeAnswers(ledger).filter(a => a.verdict === 'not met' && !left.some(x => x.path === a.path && x.rule === a.rule)).map(a => a.path);
+  return shape.modules.map(m => m.path).filter(p => changedMods.includes(p) || notMetMods.includes(p));
+}
 // The check the review was handed with, whatever its time limit; never the returned entry's own copy of it.
 function storedCheck(repo, name, kitRoot) {
   const t = targetOf(name), held = readStart(draftDir(repo, t, 'open'))?.deliverCheck ?? null;
@@ -31,33 +51,40 @@ const entryOf = text => { try { return parseLedger(withoutInstructions(joinFindi
 
 const lengthsAt = (repo, ref, paths) => Object.fromEntries(paths.map(p => [p, lengthAt(repo, ref, p)]));
 
+const pureGapFindings = (rec, name) => [
+  rec.missing.length && `- [open] agreed: purity check file missing (${rec.missing.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: restore the check file and re-run \`govkit deliver-check ${name}\``,
+  rec.sourceMismatch.length && `- [open] agreed: reported pure-list source mismatches ## Purity rules (${rec.sourceMismatch.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: align the check report source with ## Purity rules`,
+  rec.uncovered.length && `- [open] agreed: pure module uncovered by check report (${rec.uncovered.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: add the module to the purity check and re-run`,
+].filter(Boolean);
+
+const lastStandingRev = ledger => standingReviews(ledger).filter(e => ['findings', 'passed'].includes(hv(e, 'route'))).at(-1);
 // The reviewer's form with the lines of the answers in its `## Shape`; unchanged where no shape was agreed. The kit has filled `entry` with the check.
-export function reviewForm(repo, name, entry) {
+export function reviewForm(repo, name, entry, {bounded = false} = {}) {
   const shape = shapeAt(repo, name);
   if (!shape.modules.length) return entry;
+  const ledger = ledgerOf(repo, name), left = leftAnswers(ledger), lastRev = lastStandingRev(ledger);
+  const scoped = bounded ? scopedModules(repo, name, 'HEAD', shape, ledger, left) : null;
   const absent = shape.modules.map(m => m.path).filter(p => lengthAt(repo, 'HEAD', p) === undefined);
   const pure = pureAt(repo, name, 'HEAD', () => entry);
-  const lines = answerForm(shape, leftAnswers(ledgerOf(repo, name)), absent, pure).join('\n');
+  const lines = answerForm(shape, left, absent, pure, scoped, lastRev?.number ?? null).join('\n');
   let out = entry.replace(/^## Shape\n(?:>.*\n)*/m, head => `${head}${lines}\n`);
   const rec = pure ? reconcilePure({shape, ...pure}) : null;
-  if (rec?.needsFinding) {
-    const pre = [
-      rec.missing.length && `- [open] agreed: purity check file missing (${rec.missing.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: restore the check file and re-run \`govkit deliver-check ${name}\``,
-      rec.sourceMismatch.length && `- [open] agreed: reported pure-list source mismatches ## Purity rules (${rec.sourceMismatch.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: align the check report source with ## Purity rules`,
-      rec.uncovered.length && `- [open] agreed: pure module uncovered by check report (${rec.uncovered.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: add the module to the purity check and re-run`,
-    ].filter(Boolean);
-    out = out.replace(/^## Findings\n(?:>.*\n)*/m, head => `${head}${pre.join('\n')}\n`);
-  }
+  if (rec?.needsFinding) out = out.replace(/^## Findings\n(?:>.*\n)*/m, head => `${head}${pureGapFindings(rec, name).join('\n')}\n`);
   return out;
 }
 
+function shapeProblemsAt(ctx, {repo, name, shape, entry}) {
+  const base = hv(entry, 'base'), places = shapeLines(entry.body).flatMap(parseAnswer).map(a => a.place?.path).filter(p => p && !p.startsWith('/') && !p.split('/').includes('..'));
+  const ledger = ledgerOf(repo, name), left = leftAnswers(ledger), prevEntry = lastStandingRev(ledger)?.number ?? null;
+  const scoped = scopedModules(repo, name, base, shape, ledger, left);
+  return answerProblems({shape, body: entry.body, lines: lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]), left, name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot)), scoped, prevEntry});
+}
 // `validateDraft` for a delivery review, with the answers on shape judged at the entry's `base` where a shape was agreed.
 export function checkedReview(ctx, {repo, name, text}) {
   const shape = shapeAt(repo, name), agreed = shape.modules.length > 0;
   const checked = validateDraft(ctx.kitRoot, joinFindings(text), {shape: agreed}), entry = entryOf(checked.text);
   const bad = entry ? reviewFindingProblems(entry.body, 'delivery-review') : [];
-  const base = agreed && entry ? hv(entry, 'base') : '', places = agreed && entry ? shapeLines(entry.body).flatMap(parseAnswer).map(a => a.place?.path).filter(p => p && !p.startsWith('/') && !p.split('/').includes('..')) : [];
-  const found = [...bad, ...(agreed && entry ? answerProblems({shape, body: entry.body, lines: lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]), left: leftAnswers(ledgerOf(repo, name)), name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot))}) : [])];
+  const found = [...bad, ...(agreed && entry ? shapeProblemsAt(ctx, {repo, name, shape, entry}) : [])];
   const problems = [...checked.problems, ...found];
   return {...checked, agreed, complete: !problems.length, problems, rows: [...checked.rows, ...found.map(m => ({name: '(the draft)', status: `wrong: ${m}`, unnamed: true}))]};
 }

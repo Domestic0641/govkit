@@ -134,12 +134,19 @@ function fixProofOf(line) {
   const m = /^- (\d+\.\d+):[ \t]*(.*)$/.exec(line);
   if (!m) return null;
   const noTest = /^no test:[ \t]*(.*)$/i.exec(m[2]);
-  return noTest ? {id: m[1], reason: noTest[1].trim()} : {id: m[1], test: (/^`([^`]+)`/.exec(m[2])?.[1] ?? '').trim(), patch: ''};
+  if (noTest) return {id: m[1], reason: noTest[1].trim()};
+  const testCode = /^test-code:[ \t]*(.*)$/i.exec(m[2]);
+  if (testCode) {
+    const body = testCode[1].trim(), parts = /^`([^`]*)`[ \t]*·[ \t]*(.*)$/.exec(body);
+    return parts ? {id: m[1], testCode: true, test: parts[1].trim(), what: parts[2].trim()}
+      : {id: m[1], testCode: true, test: (/^`([^`]*)`/.exec(body)?.[1] ?? '').trim(), what: ''};
+  }
+  return {id: m[1], test: (/^`([^`]+)`/.exec(m[2])?.[1] ?? '').trim(), patch: ''};
 }
-// The entries of `## Proof of fixes`: {id, test, patch} or {id, reason}. A diff block belongs to the entry above it, less its fence's indent.
+// The entries of `## Proof of fixes`: {id, test, patch}, {id, testCode: true, test, what}, or {id, reason}. A diff block belongs to the entry above it, less its fence's indent.
 export function parseFixProofs(text) {
   const out = []; let fence = null, buf = [];
-  const keepPatch = () => { const cur = out.at(-1); if (cur && 'test' in cur && fence.lang === 'diff') cur.patch = buf.map(l => `${l}\n`).join(''); };
+  const keepPatch = () => { const cur = out.at(-1); if (cur && 'test' in cur && !cur.testCode && fence.lang === 'diff') cur.patch = buf.map(l => `${l}\n`).join(''); };
   for (const line of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
     if (!fence) {
       fence = fenceOpen(line); buf = [];
@@ -155,16 +162,24 @@ const patchPaths = patch => [...new Set(String(patch ?? '').split('\n').flatMap(
   return d ? [d[1], d[2]] : h ? [h[1]] : [];
 }).map(p => p.split('\t')[0].trim().replace(/^\.\//, '')).filter(p => p && p !== '/dev/null'))];
 export const isBadFixPath = p => TEST.test(p) || isPlansPath(p);
-export function fixProofProblems(ids, proofs) {
+const testCodeProblem = (id, p, hasChangedTest) => {
+  if (!p.test.trim()) return [`Proof of fixes: finding ${id} has no test command; write - ${id}: test-code: \`<command>\` · <what>`];
+  if (!p.what.trim()) return [`Proof of fixes: finding ${id} has no test-code description; write - ${id}: test-code: \`${p.test}\` · <what>`];
+  return hasChangedTest === false ? [`Proof of fixes: finding ${id} uses test-code: but no test file changed since the last standing delivery review; use a diff patch or no test:`] : [];
+};
+const patchProblemOf = (id, p) => {
+  if (!p.test.trim()) return [`Proof of fixes: finding ${id} has no test command; write - ${id}: \`<command>\` with a diff block below it`];
+  if (!p.patch.trim()) return [`Proof of fixes: finding ${id} has no diff patch; add a diff block below - ${id}: \`${p.test}\``];
+  const bad = patchPaths(p.patch).filter(isBadFixPath);
+  return bad.length ? [`Proof of fixes: finding ${id} patch touches ${bad.join(', ')} (a test file or under plans/); take out only the fix, not a test or plan record. For a test-only fix, write - ${id}: test-code: \`<command>\` · <what>`] : [];
+};
+export function fixProofProblems(ids, proofs, {hasChangedTest = null} = {}) {
   return (ids ?? []).flatMap(id => {
     const found = (proofs ?? []).filter(p => p.id === id);
     if (!found.length) return [`Proof of fixes: finding ${id} was corrected and has no proof; under # Delivery, in ## Proof of fixes, write - ${id}: \`<command that runs its test>\` with a diff block below it that takes out only this correction, or - ${id}: no test: <why this fix needs none>`];
     if (found.length > 1) return [`Proof of fixes: finding ${id} has two entries; keep one`];
     const p = found[0];
     if ('reason' in p) return p.reason.trim() ? [] : [`Proof of fixes: finding ${id} has an empty no test reason; say why this fix needs none`];
-    if (!p.test.trim()) return [`Proof of fixes: finding ${id} has no test command; write - ${id}: \`<command>\` with a diff block below it`];
-    if (!p.patch.trim()) return [`Proof of fixes: finding ${id} has no diff patch; add a diff block below - ${id}: \`${p.test}\``];
-    const bad = patchPaths(p.patch).filter(isBadFixPath);
-    return bad.length ? [`Proof of fixes: finding ${id} patch touches ${bad.join(', ')} (a test file or under plans/); take out only the fix, not a test or plan record`] : [];
+    return p.testCode ? testCodeProblem(id, p, hasChangedTest) : patchProblemOf(id, p);
   });
 }

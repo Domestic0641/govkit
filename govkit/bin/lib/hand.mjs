@@ -7,7 +7,7 @@ import {newEntry, parseLedger, serializeLedger, appendEntry, validateEntry, SEP}
 import {readResearch} from './store.mjs';
 import {git, inCommand, readAt, commitOf, changeAt, planAt} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, changeFile, planLedger, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, FACTORS} from './plan.mjs';
+import {parsePlan, planLevel, FACTORS, effectiveTaskProfile} from './plan.mjs';
 import {DEFAULT_TASK_WORKER} from './profiles.mjs';
 import {levelText, deliveryCriteriaBlock, today, sessionOf, primaryTop, planText, standardsFor, defaultOrHead, shortRef, worktreeOf, changedFilesLines} from './inputs.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords, resolveProfiles} from './models.mjs';
@@ -20,13 +20,13 @@ import {deliveryStopOf, planStopOf} from './advance-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {loadGatesConfig} from './gates-config.mjs';
 import {minimumProblems, planCheckProblems} from './gate-snapshot.mjs';
-import {instructionTask, isPlannerSlot} from './gates-core.mjs';
+import {isPlannerSlot} from './gates-core.mjs';
 import {readConfig} from './config.mjs';
 import {projectRulesLines} from './reasons-core.mjs';
 import {oneLine} from './level-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded, shownPath, autoStart as targetAutoStart} from './target.mjs';
-import {hv, isIntentYes, firstLine} from './target-core.mjs';
+import {hv, isIntentYes, firstLine, setHeader} from './target-core.mjs';
 import {nextOf, checkReviewedPlan, planUnapproved, planReviewDue, deliveryReviewDue, holdsOfDraft, ledgerAt} from './plan-state.mjs';
 import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
@@ -34,7 +34,7 @@ import {reviewForm} from './shape.mjs';
 import {ensureChangeFolder, ensurePlaceToken, releaseContinuation} from './place-state.mjs';
 import {placeGate} from './isolation.mjs';
 import {startWatcher} from './watch.mjs';
-import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, RESUMED, CHECK_INTRO, directedEntry, findingLinesOf} from './hand-core.mjs';
+import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, LOOP_OWNER, isLoopHand, loopIdentity, settledFindings, packetDiffSection, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, validateResearchProfile, writeResearchProfile, researchProfileOf, handToReopen, savedFindingIds, RESUMED, CHECK_INTRO, directedEntry, findingLinesOf} from './hand-core.mjs';
 import {MINUTE, writeJson, readText, stamp, hands, checkouts, isOut, noLauncher, takeLock, changeLockPath, timerName, timerRecord, wakePrompt, clockOf} from './hand-store.mjs';
 import {pollWorker, takeIn, closeWorker, stopWatcherOf, clearWakeups, unfiledPlanReview, latestHandResult} from './hand-takein.mjs';
 export {normalResult, isLoopHand};
@@ -64,11 +64,11 @@ function makeHandDir(repo, prefix) {
 }
 export {researchPacket, tasksPacket};
 const researchInputs = (dir, questions) => researchPacket({dir, text: readText(join(dir, 'research.question.md')), questions, file: 'research.question.md'});
-function taskInputs(repo, t, tasks, kitRoot, directed = null) {
+function taskInputs(repo, t, tasks, kitRoot, directed = null, findingIds = null) {
   const text = planAt(repo, 'HEAD', t.name) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
   const drafted = [...draftEvidence(repo, t.name), ...(directed ? parseLedger(directed.entry).entries : [])], pending = pendingTaskList(repo, t.name, ledgerText, {extra: drafted, plan: text});
   let quickCheck = null; try { quickCheck = readConfig(repo, defaultOrHead(repo)).check?.quick ?? null; } catch { /* none */ }
-  return tasksPacket({text, plan, tasks, drafted, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: pending.length, reopenedTasks: (tasks ?? []).filter(n => !pending.some(x => x.n === n)), freshWarmTasks: [], quickCheck});
+  return tasksPacket({text, plan, tasks, drafted, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, gatesConfig: loadGatesConfig(repo, {kitRoot}).config, pendingCount: pending.length, reopenedTasks: (tasks ?? []).filter(n => !pending.some(x => x.n === n)), freshWarmTasks: [], quickCheck, findingIds});
 }
 function entryCommit(repo, name, number) {
   const path = planLedger(name);
@@ -165,9 +165,10 @@ function directionOf(repo, t, tasks, direction) {
   if (!String(direction).trim()) throw no('--direction takes the text to send.');
   const [n] = tasks, mine = es => es.filter(e => hv(e, 'kind') === 'evidence' && Number(hv(e, 'task')) === n);
   const drafted = mine(draftEvidence(repo, t.name)), last = drafted.at(-1) ?? mine(ledgerAt(repo, t.name)).at(-1);
-  if (!last || /^done\b/i.test(hv(last, 'outcome'))) throw no(`task ${n} has no partly done or blocked result to direct.`);
+  if (!last) throw no(`task ${n} has no result to direct.`);
   if (findingLinesOf(last).some(x => x.startsWith('- [open]'))) throw no(`the latest result of task ${n} has an open finding; settle it first: govkit finding list ${t.name}.`);
-  return {n, earlier: drafted.slice(0, -1), entry: directedEntry(last.raw, direction)};
+  const raw = /^done\b/i.test(hv(last, 'outcome')) ? setHeader(setHeader(last.raw, 'outcome', 'partly done'), 'route', 'pending') : last.raw;
+  return {n, earlier: drafted.slice(0, -1), entry: directedEntry(raw, direction)};
 }
 // Commits the directed entry to the ledger, and only then takes that task's entries out of the evidence draft.
 function recordDirection(repo, t, {n, earlier, entry}, dir) {
@@ -232,7 +233,7 @@ function attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, loop
   return {timer, firstAt};
 }
 export const hand = (...a) => inCommand(() => handRun(...a));
-function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, profile, why: whyArg, wait = false, minutes, loop, direction, fresh = false, autoStart = null}) {
+function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, profile, why: whyArg, wait = false, minutes, loop, direction, fresh = false, reopenTask = null, findingIds = null, findingTasks = null, autoStart = null}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher, t = targetOf(name, NOTHING_WRITTEN);
   const no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
@@ -307,8 +308,10 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     }
     const asked = looped ? [looped.task] : tasks === undefined ? undefined : numbersOf(tasks);
     const directed = direction === undefined ? null : directionOf(repo, t, asked, direction);
+    const savedMap = unit === 'tasks' ? (findingTasks ?? savedFindingIds([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, tasks: asked, reviewEntry: standingReviews(ledgerAt(repo, t.name)).at(-1)?.number ?? null})) : null;
+    const savedIds = findingIds?.length ? findingIds : (savedMap ? Object.keys(savedMap) : null);
     const got = unit === 'research' ? researchInputs(dir, picked)
-      : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed)
+      : unit === 'tasks' ? taskInputs(repo, t, asked, kitRoot, directed, savedIds)
       : reviewInputs(repo, t, unit, started, freshReview !== undefined, due, kitRoot);
     const review = REVIEWS.includes(unit), baseline = () => {
       ensureExcluded(repo);
@@ -317,9 +320,8 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     if (got.assignment) got.assignment.snapshot = baseline();
     const snapshot = review ? baseline() : null;
     const ratings = ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name);
-    const taskProfile = unit === 'research' ? (requestedProfile ?? got.taskProfile ?? null) : looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null;
-    // Agent instructions run on a planner tier, never an executor, and that tier needs no ceiling exception.
-    const instructions = unit === 'tasks' && instructionTask(got.assignment.write, loadGatesConfig(repo, {kitRoot}).config);
+    const gatesConfig = unit === 'tasks' ? loadGatesConfig(repo, {kitRoot}).config : null, instructions = unit === 'tasks' && Boolean(got.instructions);
+    const taskProfile = unit === 'research' ? (requestedProfile ?? got.taskProfile ?? null) : looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? (instructions ? effectiveTaskProfile({profile: null, write: got.assignment.write, where: ''}, {ratings, gatesConfig}) : null);
     if (instructions && !isPlannerSlot(taskProfile?.name)) throw no('planner-tier-only', `task ${got.numbers.join(',')} writes only agent instructions: its Profile line must name a planner tier ("Profile: <low|medium|high>.planner: <reason>"), not ${taskProfile?.name ?? `the default ${DEFAULT_TASK_WORKER}`}.`, 'stop');
     const role = roleOf(ctx, UNIT_WORKFLOW[unit], {repo, plan: t.name, ratings, unit, taskProfile});
     let exception = null;
@@ -346,19 +348,20 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', '), ...(got.concerns ? {concerns: got.concerns} : {})} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base: shortRefOf(repo, 'HEAD')};
     const tpl = TEMPLATE[unit], holds = unit === 'delivery-review' ? {...holdsOfDraft(repo, t), shape: shapeAgreed(planAt(repo, 'HEAD', t.name))} : holdsOfDraft(repo, t, DRAFT[unit]);
     const skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
-      .map(e => (got.dc ? fillDelivery(e, got.dc) : e)).map(e => (unit === 'delivery-review' ? reviewForm(repo, t.name, e) : e).replace(/\n+$/, '')).join(SEP) + '\n';
+      .map(e => (got.dc ? fillDelivery(e, got.dc) : e)).map(e => (unit === 'delivery-review' ? reviewForm(repo, t.name, e, {bounded: Boolean(got.bounded)}) : e).replace(/\n+$/, '')).join(SEP) + '\n';
     const ownRules = (() => { try { return projectRulesLines(readConfig(repo, defaultOrHead(repo)).actions?.[action]); } catch { return []; } })();
     if (ownRules.length) got.inputs.push({heading: "This project's own rules", body: ownRules.map(l => `- ${l}`).join('\n')});
     const {packetPath, prompt} = writePacket(ctx, doc, folder, {target: t.label, unit: `${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, workIn: repo, inputs: got.inputs, skeleton, intro: got.intro,
-      notes: [...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []), ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.${holds.shape ? ' `## Shape` is always answered whole.' : ''}`, ''] : [])],
+      notes: [...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []), ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.${holds.shape ? ' Answer only the listed `## Shape` modules.' : ''}`, ''] : [])],
       tail: REVIEWS.includes(unit) ? ['Answer every section; each carries its instruction. Write the complete entry to the result file above and end your turn.', ''] : [],
       card: {standards: got.bounded ? [] : named, unit, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']}});
     const wsTitle = primaryResearch ? 'primary checkout' : t.name, logFile = join(folder, 'worker.log');
     const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
     const me = ownSession(l, env), expected = expectedFrom({unit, given: minutes === undefined ? undefined : Number(minutes)});
-    // A direction, or a confirmation, goes back to the session that knows the work when it can; only the start of the worker differs.
+    // A direction, delivery correction round, or confirmation goes back to the session that knows the work when it can; only the start of the worker differs.
     const base = unit === 'delivery-review' && isCheck ? hv(standingReviews(ledgerAt(repo, t.name)).at(-1) ?? {header: []}, 'base') : undefined;
-    const prior = (directed && !fresh) || isCheck ? handToReopen([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, unit, task: directed?.n, role, base}) : null;
+    const isFixRound = unit === 'tasks' && Boolean(got.isFixRound), reopenTarget = !fresh ? (directed?.n ?? (isFixRound ? reopenTask ?? got.numbers[0] : null)) : null;
+    const prior = reopenTarget != null || isCheck ? handToReopen([...hands(checkouts(repo))].map(x => x.h), {plan: t.name, unit, task: reopenTarget ?? undefined, role, base}) : null;
     const reopened = prior ? reopenSession(l, prior.ref, `${RESUMED[unit]} ${prompt}`, {env, ...ctx.reopen}) : null;
     // A resumed session stays in the workspace it was started in.
     let ws = {id: reopened?.ok ? prior.workspace ?? null : null};
@@ -368,7 +371,7 @@ function handRun(ctx, {name, unit, questions, tasks, owner, freshReview, brief, 
     });
     if (primaryResearch) ws.id = s0.workspace ?? null;
     const who = reopened?.ok ? prior : role;
-    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(review ? {snapshot} : {}), ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(who, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
+    const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, ...(level ? {level} : {}), assignment: got.assignment ?? null, ...(savedIds?.length ? {findingIds: savedIds, ...(savedMap ? {findingTasks: savedMap} : {}), reviewEntry: got.reviewEntry} : {}), ...(review ? {snapshot} : {}), ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}), ...roleFields(who, l), started: new Date().toISOString(), logFile, expected: {minutes: expected.minutes, source: expected.source}, ref: s0.ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null, ...(reopened?.ok ? {resumedFrom: prior.id} : {})};
     const {timer, firstAt} = attachWakeupAndWatcher(ctx, {repo, folder, record, expected, wait, looped, me, id, timerLabel: timerName(record)});
     const noticeSet = typeof record.watcher?.ref === 'string', timerSet = timer?.ok === true;
     const common = [...(auto?.[1] ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${s0.ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`, ...(s0.detachFailed ? [`not detached: the session is a subagent of this one (${s0.detachFailed})`] : []), modelLine(who), accessLine(who.provider, review ? 'review' : 'work'), ...(reopened ? [reopened.ok ? `resumed: the session of ${prior.id}` : `not reopened: ${prior.ref}: ${reopened.why}; a fresh ${unit === 'tasks' ? 'worker' : 'reviewer'} was started`] : []), `packet: ${shownPath(ctx, packetPath)}`, ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : [])];

@@ -158,6 +158,8 @@ test('stepOf: plan, plan review, execute, delivery check, delivery review and ac
   assert.equal(s({last: passed, checkCurrent: false}), 'accept', 'the review covers the code');
   assert.equal(s({last: passed, checkCurrent: false, reviewCurrent: false}), 'deliver-check', 'unreviewed code is checked again');
   assert.equal(s({last: passed, reviewCurrent: false}), 'delivery-review', 'and reviewed again');
+  const droppedDir = [...yes, {header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '99'}, {key: 'outcome', value: 'partly done'}, {key: 'route', value: 'pending'}], body: ''}];
+  assert.equal(s({text, ledger: droppedDir, last: {action: 'execute', route: 'delivered'}}), 'delivery-review', 'directed partly-done task dropped from revised plan does not trap stepOf in execute');
 });
 
 const facts = (o = {}) => ({verdict: verdict(), digest: 'sha256:abc', plan: parsePlan(PLAN()), def: 'main', branch: 'change/p1', bad: [], slots: null, loop: null, out: [], pending: [], loopTaskCount: 0, evidence: '/d/plan-ledger.evidence.md', readiness: {state: 'none'}, ...o});
@@ -221,13 +223,35 @@ test('Execute: a running loop or hand is reused; pending tasks go to the loop, a
   assert.deepEqual(done.effects, [{kind: 'file-evidence', path: '/d/plan-ledger.evidence.md'}, {kind: 'commit', message: 'execute: delivered (plan p1)\n\nGovkit-Action: execute\nGovkit-Route: delivered\nGovkit-Target: plan p1\nGovkit-To: delivery-review\n', paths: ['.']}]);
 });
 
-test('Execute: a disposed task is handed alone though done, never looped; review-only dispositions leave nothing pending', () => {
+test('Execute: disposed code tasks go to one worker round, never looped; instruction-only and above-ceiling tasks split; review-only leaves nothing pending', () => {
   const gatesConfig = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8'), 'gates.yaml').config;
-  const base = parsePlan(PLAN()), plan = {...base, tasks: [1, 2, 3, 4].map(n => ({...base.tasks[0], n}))};
+  const base = parsePlan(PLAN()), task = (n, extra = {}) => ({...base.tasks[0], n, write: [{path: `f${n}.mjs`, isNew: false}], profile: null, ...extra});
+  const plan = {...base, tasks: [task(1), task(2), task(3), task(4)]};
   const f = o => facts({plan, gatesConfig, verdict: verdict({mode: 'loop'}), ...o});
-  assert.deepEqual(decideOpen(t, 'execute', f({disposed: {'2.1': 2, '2.2': 3}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '2'}]);
+  assert.deepEqual(decideOpen(t, 'execute', f({disposed: {'2.1': 2, '2.2': 3}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '2,3', reopenTask: 2, findingIds: ['2.1', '2.2'], findingTasks: {'2.1': 2, '2.2': 3}}]);
+  assert.deepEqual(decideOpen(t, 'execute', f({disposed: {'2.1': 1, '2.2': 2, '2.3': 3, '2.4': 3}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '1,2,3', reopenTask: 3, findingIds: ['2.1', '2.2', '2.3', '2.4'], findingTasks: {'2.1': 1, '2.2': 2, '2.3': 3, '2.4': 3}}]);
   assert.match(decideOpen(t, 'execute', f({disposed: {'2.1': 2}}), {check: true}).result.output, /Execution \(worker\): 1 pending task\(s\): 2\./);
   assert.equal(decideOpen(t, 'execute', f({disposed: {'2.1': 'review'}}), {}).result.transition, 'delivered');
+
+  // Split instruction-only and above-ceiling exception tasks into their own round
+  const slots = {
+    executor: {provider: 'pi', model: 'm-exec', thinking: 'low'},
+    'strong-executor': {provider: 'pi', model: 'm-strong', thinking: 'high'},
+    'high.planner': {provider: 'pi', model: 'm-plan', thinking: 'high'},
+  };
+  const mixedPlan = {
+    ...base,
+    tasks: [
+      task(1, {write: [{path: 'AGENTS.md', isNew: false}]}),
+      task(2, {write: [{path: 'src/a.mjs', isNew: false}]}),
+      task(3, {write: [{path: 'src/b.mjs', isNew: false}], profile: {name: 'high.planner', reason: 'hard'}}),
+      task(4, {write: [{path: 'src/c.mjs', isNew: false}]}),
+    ],
+  };
+  const fm = o => facts({plan: mixedPlan, gatesConfig, slots, verdict: verdict({mode: 'loop'}), ...o});
+  assert.deepEqual(decideOpen(t, 'execute', fm({disposed: {'2.1': 1, '2.2': 2, '2.3': 3, '2.4': 4}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '2,4', reopenTask: 2, findingIds: ['2.2', '2.4'], findingTasks: {'2.2': 2, '2.4': 4}}]);
+  assert.deepEqual(decideOpen(t, 'execute', fm({disposed: {'2.1': 1, '2.2': 3}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '1', findingIds: ['2.1'], findingTasks: {'2.1': 1}}]);
+  assert.deepEqual(decideOpen(t, 'execute', fm({disposed: {'2.1': 3}}), {}).effects, [{kind: 'hand', unit: 'tasks', tasks: '3', findingIds: ['2.1'], findingTasks: {'2.1': 3}}]);
 });
 
 test('Verify and Accept: the delivery check is started, and acceptance needs the owner\'s yes unless it auto-merges', () => {

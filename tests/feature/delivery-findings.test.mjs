@@ -8,6 +8,8 @@ import {advance, next, start} from '../../govkit/bin/lib/milestones.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
+import {tasksPacket, CHECK_INTRO} from '../../govkit/bin/lib/hand-core.mjs';
+import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {deliverCheck, deliverCheckCommand, initiateCheck, reviewReadiness} from '../../govkit/bin/lib/deliver.mjs';
 import {proveFixes} from '../../govkit/bin/lib/proof-run.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -16,7 +18,7 @@ import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {stepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {inRepo, ctx, seed, PLAN, deltas, git, newRepo, refused, kitRoot, built} from './fixtures.mjs';
+import {inRepo, ctx, seed, approveIntent, PLAN, deltas, git, newRepo, refused, kitRoot, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, seededExecuted} from './flow.mjs';
 import {fake, fillText, ctx as handCtx, cleanup, packetOf, handJson} from './hand-shared.mjs';
 
@@ -532,3 +534,162 @@ test('V3 (direct): proveFixes reports failed-with-fix, patch-failed, first/secon
   assert.equal(badPath[0].why, 'bad-path');
   assert.match(badPath[0].text, /patch touches plans\/p1\/change\.md/);
 }, {'search.txt': 'alpha\nbeta\n', 'plans/p1/change.md': '# Change\nline2\n'}));
+
+test('V3: 3-task delivery correction round sends one worker with merged Write/Read/Actions, per-task proof commands and skeletons, highest slot, and reopens most-affected task', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const threeTaskPlan = PLAN()
+    .replace('Where: here', 'Where: a worker')
+    .replace(/^Write: .*$/m, 'Write: `a.txt`\nProfile: executor: simple file')
+    .replace(/\n+$/, '') + `
+
+### 2. Add b.txt
+
+Realizes: Notes can be searched
+Write: \`b.txt\`
+Read: \`capabilities/notes.md\`
+Verify: command
+Actions: none
+- 2.1 \`b.txt\`: b exists
+Proof: \`test -f b.txt\` shows b
+Where: a worker
+
+### 3. Add c.txt
+
+Realizes: Notes can be searched
+Write: \`c.txt\`
+Read: \`other.md\`
+Verify: command
+Actions: none
+- 3.1 \`c.txt\`: c exists
+Proof: \`test -f c.txt\` shows c
+Where: a worker
+Profile: executor: simple file
+`;
+  const wt = openAndPlan(repo, {plan: threeTaskPlan});
+  passPlanReview(wt);
+  writeFileSync(join(wt, 'a.txt'), 'a\n');
+  writeFileSync(join(wt, 'b.txt'), 'b\n');
+  writeFileSync(join(wt, 'c.txt'), 'c\n');
+  writeFileSync(join(wt, 'search.txt'), 'ok\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'seed three files');
+  const lpath = join(wt, 'plans', 'p1', 'ledger.md');
+  for (const n of [1, 2, 3]) {
+    writeFileSync(lpath, appendEntry(readFileSync(lpath, 'utf8'), `entry: ?\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: delivered\ndate: 2026-12-28\nsession: s\nauthority: none\nbase: abc\nsummary: task ${n}\ntask: ${n}\noutcome: done\n\n## Done\nok\n\n## Proof observed\n${n === 1 ? '- V1: ran test → ok\n' : 'passed\n'}`));
+  }
+  git(wt, 'commit', '-q', '-am', 'execute: delivered (plan p1)\n\nGovkit-Action: execute\nGovkit-Route: delivered\nGovkit-Target: plan p1\nGovkit-To: delivery-review');
+
+  assert.match(runDeliveryReview(wt, [
+    '- [open] result: a.txt:1 fault 1 · in use: wrong output · instead: fix a',
+    '- [open] result: b.txt:1 fault 2 · in use: wrong output · instead: fix b',
+    '- [open] result: b.txt:1 fault 3 · in use: wrong output · instead: fix b again',
+    '- [open] result: c.txt:1 fault 4 · in use: wrong output · instead: fix c',
+    '- [open] result: search.txt:1 review-only note · in use: wrong output · instead: review only',
+  ]).output, /Recorded delivery-review \(findings\)/);
+  const e = lastEntry(wt);
+
+  // Verify CHECK_INTRO mentions test code Fix proof
+  assert.match(CHECK_INTRO['delivery-review'], /test code.*only test code/i);
+
+  // Verify tasksPacket merges Write/Read, lists per-task proof commands, and picks strong-executor (task 2 default > executor)
+  const planText = readFileSync(join(wt, 'plans', 'p1', 'change.md'), 'utf8');
+  const ledgerText = readFileSync(lpath, 'utf8');
+  const pkt = tasksPacket({
+    text: planText,
+    plan: parsePlan(planText),
+    tasks: [1, 2, 3],
+    commit: git(wt, 'rev-parse', 'HEAD').trim(),
+    ledgerText,
+    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
+    pendingCount: 3,
+    reopenedTasks: [1, 2, 3],
+    freshWarmTasks: [],
+  });
+  assert.deepEqual(pkt.assignment.write, ['a.txt', 'b.txt', 'c.txt']);
+  assert.deepEqual(pkt.assignment.read, ['capabilities/notes.md', 'other.md']);
+  assert.equal(pkt.taskProfile.name, 'strong-executor');
+  const terms = pkt.inputs.find(x => x.heading === 'The terms of tasks 1,2,3')?.body ?? '';
+  assert.match(terms, /Task 1 command:/);
+  assert.match(terms, /Task 2 command:/);
+  assert.match(terms, /Task 3 command:/);
+
+  // Incompatible direct batch (code task + instruction-only task) is refused before merging.
+  const mixedPlan = parsePlan(planText.replace('Write: `c.txt`', 'Write: `AGENTS.md`').replace('Profile: executor: simple file\n', ''));
+  assert.throws(() => tasksPacket({
+    text: planText,
+    plan: mixedPlan,
+    tasks: [1, 3],
+    commit: git(wt, 'rev-parse', 'HEAD').trim(),
+    ledgerText,
+    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
+    pendingCount: 2,
+    reopenedTasks: [1, 3],
+    freshWarmTasks: [],
+  }), /mix agent-instruction tasks with code tasks/);
+
+  // Mixed disposition (1 -> task 1, 2 -> review) puts ONLY finding 1 in the packet.
+  const onlyOne = tasksPacket({
+    text: planText,
+    plan: parsePlan(planText),
+    tasks: [1],
+    commit: git(wt, 'rev-parse', 'HEAD').trim(),
+    ledgerText,
+    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
+    pendingCount: 1,
+    reopenedTasks: [1],
+    freshWarmTasks: [],
+    findingIds: [`${e}.1`],
+  });
+  const fixBody = onlyOne.inputs.find(x => /^Delivery review entry \d+: the lines to fix$/.test(x.heading))?.body ?? '';
+  assert.match(fixBody, /fault 1/);
+  assert.doesNotMatch(fixBody, /fault 2/);
+
+  // Seed a prior worker hand for task 2 (most affected: 2 findings) on matching strong-executor model so advance reopens it.
+  const priorDir = join(wt, '.govkit', 'hand', 'tasks-20261228000001');
+  mkdirSync(priorDir, {recursive: true});
+  writeFileSync(join(priorDir, 'hand.json'), JSON.stringify({
+    id: 'tasks-20261228000001', unit: 'tasks', plan: 'p1', numbers: [2], state: 'returned', taken: true,
+    ref: 'prior-worker-2', workspace: 'ws-p1', provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium',
+    started: '2026-12-28T00:00:01.000Z',
+  }));
+
+  // advance with --disposition across all 3 tasks + separate review-only finding dispatches ONE worker with all 3 tasks, reopens task 2's prior worker, and excludes the review-only finding
+  const ended = {send: {out: {}}, inspect: {out: {Status: 'idle'}}, archive: {out: {}}, stop: {out: {}}};
+  const {l, set} = fake(ended);
+  const reopen = {clock: () => 0, pause: () => set({...ended, inspect: {out: {Status: 'running'}}})};
+  const c = handCtx(wt, {launcher: l, reopen});
+  const adv = advance(c, 'p1', {disposition: [`${e}.1=1`, `${e}.2=2`, `${e}.3=2`, `${e}.4=3`, `${e}.5=review`]});
+  assert.equal(adv.transition, 'execute');
+  assert.ok(adv.handId);
+  const hj = handJson(wt, adv.handId);
+  assert.deepEqual(hj.numbers, [1, 2, 3]);
+  assert.deepEqual(hj.findingIds, [`${e}.1`, `${e}.2`, `${e}.3`, `${e}.4`]);
+  assert.equal(hj.resumedFrom, 'tasks-20261228000001', 'most-affected task 2 worker was actually reopened');
+  const rawPkt = packetOf(wt, adv.handId);
+  assert.match(rawPkt, /### Task 1/);
+  assert.match(rawPkt, /### Task 2/);
+  assert.match(rawPkt, /### Task 3/);
+  assert.match(rawPkt, /Write: a\.txt, b\.txt, c\.txt/);
+  assert.match(rawPkt, /fault 1/);
+  assert.match(rawPkt, /fault 4/);
+  assert.doesNotMatch(rawPkt, /review-only note/, 'finding disposed to review is excluded from worker packet');
+  assert.equal((rawPkt.match(/^task: [123]$/gm) ?? []).length, 3, 'one evidence skeleton per task');
+
+  // Partial return + directed continuation (including --fresh) retains ONLY task 1's finding, excluding tasks 2/3 and review-only findings.
+  assert.deepEqual(hj.findingTasks, {[`${e}.1`]: 1, [`${e}.2`]: 2, [`${e}.3`]: 2, [`${e}.4`]: 3});
+  writeFileSync(join(wt, '.govkit', 'hand', adv.handId, 'hand.json'), JSON.stringify({...hj, state: 'returned', taken: true}));
+  const dirHand = hand(c, {name: 'p1', unit: 'tasks', tasks: '1', direction: 'finish task 1', fresh: true});
+  const dirPkt = packetOf(wt, dirHand.id);
+  assert.match(dirPkt, /fault 1/);
+  assert.doesNotMatch(dirPkt, /fault 2|fault 3|fault 4/, 'directed retry for task 1 excludes findings of tasks 2 and 3');
+  assert.doesNotMatch(dirPkt, /review-only note/, 'directed retry excludes review-only finding');
+
+  // Plain retry of the same 3-task round reuses saved assignment AND honors status filter (accepted finding is excluded).
+  writeFileSync(join(wt, '.govkit', 'hand', dirHand.id, 'hand.json'), JSON.stringify({...handJson(wt, dirHand.id), state: 'failed'}));
+  settle(ctx(wt), {name: 'p1', refs: [`${e}.4`], status: 'accepted', touches: 'delivery', why: 'known limit', owner: 'leave it as it is'});
+  const retryHand = hand(c, {name: 'p1', unit: 'tasks', tasks: '1,2,3'});
+  const retryPkt = packetOf(wt, retryHand.id);
+  assert.match(retryPkt, /fault 1/);
+  assert.match(retryPkt, /fault 2/);
+  assert.doesNotMatch(retryPkt, /fault 4/, 'accepted finding is excluded on retry');
+  assert.doesNotMatch(retryPkt, /review-only note/, 'plain retry reuses saved assignment and excludes review-only finding');
+}));

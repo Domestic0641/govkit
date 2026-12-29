@@ -1,7 +1,8 @@
 // What `govkit advance` does, decided from facts the shell read: refusals thrown, or {result, effects} with each effect plain data that
 // the shell in milestones.mjs applies in order. A check returns no effects, so `advance --check` cannot write.
-import {planWarnings, planShown, completionShown, FACTORS, RATINGS} from './plan.mjs';
-import {milestoneLine} from './gates-core.mjs';
+import {planWarnings, planShown, completionShown, FACTORS, RATINGS, assignmentOf, effectiveTaskProfile, parsePlan} from './plan.mjs';
+import {milestoneLine, instructionTask} from './gates-core.mjs';
+import {exceedsWorkerCeiling} from './models-core.mjs';
 import {findingsOf, roundsSince, isAgain} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, isIntentYes, setHeader} from './target-core.mjs';
@@ -112,10 +113,22 @@ export function guardOpen(t, f, {owner, disposition}) {
 
 // Which milestone an open change is at: plan, plan-review, execute, deliver-check, delivery-review or accept. The plan stands approved
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
+export function hasPendingDirection(ledger, taskNums = null) {
+  const allowed = Array.isArray(taskNums) && taskNums.length ? new Set(taskNums) : null;
+  const latest = new Map();
+  for (const e of ledger ?? []) {
+    if (hv(e, 'kind') !== 'evidence') continue;
+    const n = Number(hv(e, 'task'));
+    if (Number.isInteger(n) && (!allowed || allowed.has(n))) latest.set(n, e);
+  }
+  return [...latest.values()].some(e => hv(e, 'route') === 'pending' && !/^done\b/i.test(hv(e, 'outcome')));
+}
 export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, deliveryDue, readiness, confirm, drafted, reviewPending}) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
   if (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) return 'plan-review';
   if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending ? 'plan-review' : 'plan';
+  const taskNums = text ? parsePlan(text).tasks.map(x => x.n) : null;
+  if (hasPendingDirection(ledger, taskNums)) return 'execute';
   const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
   // A confirmation has no code to rework: only drafted evidence still goes through execute.
   if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
@@ -133,8 +146,31 @@ export function onlyAtExecute(unchanged) {
   if (unchanged !== undefined) throw refuse('bad-unchanged', 'retry-safe', '--unchanged answers only for reworded delivered tasks at the execute step; leave it out here.', NOTHING_WRITTEN);
 }
 
+// Collect disposed tasks for one execute round: code tasks together, instruction-only and above-ceiling exception tasks each alone.
+function disposedRound(plan, disposed, {gatesConfig, slots}) {
+  const counts = new Map();
+  for (const v of Object.values(disposed ?? {})) if (v !== 'review') counts.set(v, (counts.get(v) ?? 0) + 1);
+  if (!counts.size) return null;
+  const all = [...counts.keys()].sort((a, b) => a - b).map(n => plan.tasks.find(x => x.n === n)).filter(Boolean);
+  if (!all.length) return null;
+  const isInstr = task => Boolean(gatesConfig && instructionTask(assignmentOf(task, {actions: task.actions}).write, gatesConfig));
+  const isAbove = task => {
+    if (!slots || isInstr(task)) return false;
+    const p = effectiveTaskProfile(task, {ratings: plan?.ratings, gatesConfig});
+    const slot = p ? slots[p.name] : null;
+    return Boolean(slot && exceedsWorkerCeiling(slot, slots));
+  };
+  const code = all.filter(task => !isInstr(task) && !isAbove(task));
+  const round = code.length ? code : [all[0]];
+  const nums = round.map(x => x.n);
+  const reopenTask = [...nums].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || a - b)[0];
+  const findingTasks = Object.fromEntries(Object.entries(disposed ?? {}).filter(([, v]) => nums.includes(v)));
+  const findingIds = Object.keys(findingTasks);
+  return {tasks: round, nums, reopenTask, findingIds, findingTasks};
+}
+
 // Milestones 2 to 4 for the step `stepOf` gave. f holds the step's facts: bad, slots and newAllowance (plan), review (reviews), loop, out, pending,
-// loopTaskCount, evidence, planned, entries, disposed and gatesConfig (execute), readiness (deliver-check), def, branch and recorded (accept).
+// loopTaskCount, evidence, planned, entries, disposed, slots and gatesConfig (execute), readiness (deliver-check), def, branch and recorded (accept).
 export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   const {verdict, digest} = f, trace = milestoneLine(verdict, digest), base = {verdict, digest};
   const say = (output, more = {}) => ({...base, output: `${trace}\n${output}`, ...more});
@@ -179,23 +215,32 @@ export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
       return {result: say(`${rcNote}Recorded the answer for reworded task(s) ${ids}.\nNext: govkit advance ${t.name}\n`, {transition: 'reworded'}),
         effects: [...entries.map(text => ({kind: 'append', text})), {kind: 'commit', message: `execute: reworded tasks answered (${t.label})\n`, paths: [`plans/${t.name}`]}]};
     }
-    // A rework is the first disposed task alone, reopened and never looped.
-    const again = Object.values(f.disposed ?? {}).find(v => v !== 'review'), pending = again === undefined ? f.pending : f.plan.tasks.filter(x => x.n === again);
+    // A rework sends all disposed code tasks in one worker round (instruction-only and above-ceiling exception tasks each alone), never looped.
+    const round = disposedRound(f.plan, f.disposed, {gatesConfig: f.gatesConfig, slots: f.slots});
+    const pending = round ? round.tasks : f.pending;
     if (pending.length) {
-      const mode = again === undefined ? verdict.execution.mode : admitTaskExecution(pending[0], {plan: f.plan, gatesConfig: f.gatesConfig, pendingCount: 1, reopenedTasks: [again], freshWarmTasks: []}).mode === 'in-context' ? 'in-context' : 'worker';
-      const useLoop = again === undefined && (mode === 'loop' || (mode === 'worker' && pending.length >= 2 && f.loopTaskCount >= 2));
+      const mode = !round ? verdict.execution.mode : round.nums.length > 1 || admitTaskExecution(pending[0], {plan: f.plan, gatesConfig: f.gatesConfig, pendingCount: 1, reopenedTasks: round.nums, freshWarmTasks: []}).mode !== 'in-context' ? 'worker' : 'in-context';
+      const useLoop = !round && (mode === 'loop' || (mode === 'worker' && pending.length >= 2 && f.loopTaskCount >= 2));
       if (check) return only(say(`${rcNote}Execution (${useLoop ? 'loop' : mode}): ${pending.length} pending task(s): ${pending.map(x => x.n).join(', ')}.\n`, {check: true}));
       if (useLoop) return {result: say(rcNote, {transition: 'loop'}), effects: [{kind: 'loop'}]};
-      if (mode === 'worker') return {result: say(rcNote, {transition: 'execute'}), effects: [{kind: 'hand', unit: 'tasks', tasks: String(pending[0].n)}]};
+      if (mode === 'worker') return {result: say(rcNote, {transition: 'execute'}), effects: [{kind: 'hand', unit: 'tasks', tasks: round ? round.nums.join(',') : String(pending[0].n), ...(round && round.nums.length > 1 ? {reopenTask: round.reopenTask} : {}), ...(round?.findingIds?.length ? {findingIds: round.findingIds, findingTasks: round.findingTasks} : {})}]};
       return only(say(`${rcNote}Execution (in-context): complete task ${pending[0].n} in this session, record its evidence in ${f.evidence} (and update # Delivery in ${changeFile(t.name)}), then run govkit advance ${t.name}\n`, {mode: 'in-context'}));
     }
     const missing = unprovenProofs(f.planned, f.entries);
     if (missing.length) throw refuse('proof-missing', 'retry-safe', `${trace}\nNo evidence yet shows these planned proofs (a "- V<n>: <what was run> → <result>" line under ## Proof observed of a done evidence entry): ${missing.map(x => `V${x.id} (task ${x.task})`).join(', ')}.`, NOTHING_WRITTEN);
-    if (f.deliveryProblems?.length) throw refuse('delivery-reasons', 'retry-safe', `${trace}\n${shownProblems(f.deliveryProblems)}`, NOTHING_WRITTEN);
+    if (f.deliveryProblems?.length) {
+      if (!check && f.scaffoldAdded?.length) {
+        return {
+          result: say(`${shownProblems(f.deliveryProblems)}\n\nWrote ${f.scaffoldAdded.length} line(s) to ## Loosened tests and rules in ${changeFile(t.name)}:\n${f.scaffoldAdded.join('\n')}\nFill in the placeholder(s), then run govkit advance ${t.name}\n`, {scaffolded: f.scaffoldAdded}),
+          effects: [{kind: 'scaffold-delivery', missing: f.missingLoosened}],
+        };
+      }
+      throw refuse('delivery-reasons', 'retry-safe', `${trace}\n${shownProblems(f.deliveryProblems)}`, NOTHING_WRITTEN);
+    }
     if (check) return only(say(`Ready to record delivery for ${t.label}.\n`, {check: true}));
     return {result: say(`Delivered ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'delivered'}), effects: [{kind: 'file-evidence', path: f.evidence}, {kind: 'commit', message: trailers(t.label, 'execute', 'delivered', 'delivery-review'), paths: ['.']}]};
   }
-  if (step === 'deliver-check') return check ? only(say(['passed', 'failed', 'timed out'].includes(f.readiness.state) ? `The last delivery check (${f.readiness.state}) was for older code or settings; run it again: govkit deliver-check ${t.name}.\n` : `Delivery check is ${f.readiness.state}; run govkit deliver-check ${t.name}.\n`, {check: true})) : {result: say('', {transition: 'deliver-check'}), effects: [{kind: 'commit', message: `deliver-check: records corrected (${t.label})\n`, paths: [`plans/${t.name}`], ifChanged: true}, {kind: 'deliver-check'}]};
+  if (step === 'deliver-check') return check ? only(say(f.readiness.uncommitted ? `change.md or ledger.md of ${t.name} has uncommitted edits; run: govkit advance ${t.name}.\n` : ['passed', 'failed', 'timed out'].includes(f.readiness.state) ? `The last delivery check (${f.readiness.state}) was for older code or settings; run it again: govkit deliver-check ${t.name}.\n` : `Delivery check is ${f.readiness.state}; run govkit deliver-check ${t.name}.\n`, {check: true})) : {result: say('', {transition: 'deliver-check'}), effects: [{kind: 'commit', message: `deliver-check: records corrected (${t.label})\n`, paths: [`plans/${t.name}`], ifChanged: true}, {kind: 'deliver-check'}]};
   const acc = f.acceptance, ask = acc?.ask || [completionShown({plan: f.plan, branch: f.branch, def: f.def}) || `Accept and squash-merge ${t.label} into ${f.def}.`, f.recorded].filter(Boolean).join('\n\n');
   if (acc?.problems?.length) {
     if (check) return only(say(`Not ready for acceptance:\n${acc.problems.map(p => `- ${p}`).join('\n')}${acc.notes?.length ? `\n${acc.notes.map(n => `note: ${n}`).join('\n')}` : ''}\n`, {check: true}));

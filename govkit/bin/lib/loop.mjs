@@ -5,7 +5,7 @@ import {join, dirname} from 'node:path';
 import {HAND, planLedger} from './paths.mjs';
 import {resolveArtifactAt} from './change-artifact.mjs';
 import {git, readAt, planAt} from './git-store.mjs';
-import {parsePlan, assignmentOf} from './plan.mjs';
+import {parsePlan, assignmentOf, effectiveTaskProfile} from './plan.mjs';
 import {DEFAULT_TASK_WORKER} from './profiles.mjs';
 import {today, sessionOf, shortRef} from './inputs.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
@@ -67,7 +67,7 @@ export function loopTasks(repo, name, opts = {}) {
     const t = q.pending[i];
     if (isInContextAt(t, i, q)) break;
     const a = assignmentOf(t, {actions: t.actions});
-    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? DEFAULT_TASK_WORKER, verify: a.verify});
+    out.push({n: t.n, write: a.write, read: a.read, profile: effectiveTaskProfile(t, {ratings: q.plan?.ratings, gatesConfig: q.gatesConfig})?.name ?? DEFAULT_TASK_WORKER, verify: a.verify});
   }
   return out;
 }

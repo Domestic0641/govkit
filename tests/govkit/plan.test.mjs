@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {loopIdentity} from '../../govkit/bin/lib/hand-core.mjs';
 import {ratingReasons} from '../../govkit/bin/lib/level.mjs';
 import {seedDuePlanSections} from '../../govkit/bin/lib/records.mjs';
-import {placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseCapabilities, deltaProblems, scenariosOf, parsePlan, checkPlan, planWarnings, planShown, decisionsShown, planLevel, follows, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, assignmentOf, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseCapabilities, deltaProblems, scenariosOf, parsePlan, checkPlan, planWarnings, planShown, decisionsShown, planLevel, follows, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, assignmentOf, effectiveTaskProfile, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
@@ -1066,4 +1066,28 @@ test('V9: a path in a Saved result line of Parts affected is not parsed as an af
   );
   const paths = parsePlan(withSaved).affected.parts.map(p => p.path);
   assert.ok(!paths.includes('cache/result.json'), `unexpectedly included: ${paths.join(', ')}`);
+});
+
+test('warm-anchor refusal names the execution floor reason and tells the planner to write "Where: a worker"', () => {
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  const base = `# Intent\n## Ratings & models\nRisk: low: bounded\nOpenness: low: known\nReach: low: local\n## Capability deltas\nnone\n# Plan\n## Executive summary\n- A small change.\n## How each scenario is shown\nNo changed scenarios.\n## Parts affected\n- \`src/a.mjs\`: code\n- Evidence: none\n## Tasks\n### 1. Change\nRealizes: Executive summary\nWrite: \`src/a.mjs\`\nRead: none\nVerify: command\n- 1.1 \`src/a.mjs\`: changed\nProof: \`node test.mjs\` passes\nWhere: here: parser boundary\n`;
+  const check = text => checkPlan(parsePlan(text), {gatesConfig: config}).filter(x => /execution floor/.test(x));
+  assert.match(check(base.replaceAll('src/a.mjs', 'capabilities/workflow.md'))[0], /touches a protected surface.*Where: a worker/);
+  assert.match(check(base.replace('Verify: command', 'Verify: observation'))[0], /verify mode is observation.*Where: a worker/);
+  assert.match(check(base.replace('Risk: low:', 'Risk: high:'))[0], /risk is high.*Where: a worker/);
+  const fourTasks = base + [2, 3, 4].map(n => `### ${n}. Extra\nRealizes: Executive summary\nWrite: \`src/f${n}.mjs\`\nRead: none\nVerify: command\n- ${n}.1 \`src/f${n}.mjs\`: changed\nProof: \`node test.mjs\` passes\nWhere: a worker\n`).join('');
+  assert.match(check(fourTasks)[0], /plan has 4 tasks.*Where: a worker/);
+});
+
+test('effectiveTaskProfile defaults omitted Profile on instruction-only tasks to planner tier, shows in planShown, and still refuses explicit executor', () => {
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  const slots = {'medium.planner': {provider: 'pi', model: 'm-plan', thinking: 'medium'}};
+  const text = `# Intent\n## Ratings & models\nRisk: low: bounded\nOpenness: middle: two options\nReach: low: local\n## Capability deltas\nnone\n# Plan\n## Executive summary\n- Update card.\n## Parts affected\n- \`govkit/cards/execute.md\`: card\n## Tasks\n### 1. Update card\nRealizes: Executive summary\nWrite: \`govkit/cards/execute.md\`\nRead: none\nVerify: command\n- 1.1 \`govkit/cards/execute.md\`: updated\nProof: \`node test.mjs\` passes\nWhere: a worker\n`;
+  const plan = parsePlan(text);
+  assert.deepEqual(effectiveTaskProfile(plan.tasks[0], {ratings: plan.ratings, gatesConfig: config}), {name: 'medium.planner', reason: 'default for instruction-only task', defaulted: true});
+  assert.deepEqual(checkPlan(plan, {gatesConfig: config}).filter(x => /agent instructions|Profile/.test(x)), []);
+  const shown = planShown(plan, {slots, gatesConfig: config});
+  assert.match(shown, /- Exception: task 1 on medium\.planner \(pi, m-plan, medium\) — default for instruction-only task/);
+  const explicit = parsePlan(text + 'Profile: executor: wrong slot\n');
+  assert.match(checkPlan(explicit, {gatesConfig: config}).join('\n'), /only agent instructions, so name a planner tier/);
 });

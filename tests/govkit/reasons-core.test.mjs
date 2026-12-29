@@ -6,7 +6,9 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parsePlan, checkPlan, planShown} from '../../govkit/bin/lib/plan.mjs';
-import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection, missingProofFiles} from '../../govkit/bin/lib/reasons-core.mjs';
+import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection, missingProofFiles, missingLoosenedLines, scaffoldDeliveryReasons} from '../../govkit/bin/lib/reasons-core.mjs';
+import {parseFixProofs, fixProofProblems, isBadFixPath} from '../../govkit/bin/lib/finding-core.mjs';
+import {fixLinesOf} from '../../govkit/bin/lib/deliver-core.mjs';
 import {changeFacts} from '../../govkit/bin/lib/change-report-core.mjs';
 import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
@@ -492,4 +494,91 @@ test('V3: planned Tests that go refuses kept or skipped tests, answers dropped o
   assert.match(deliveryReasons({plan: rsPlan, facts: goneFacts('src/lib.rs', []), testFiles: {}}).join('\n'), /replacement `src\/lib\.rs` › new_case, which is not there/);
   const goRepPlan = planOf('- `pkg/a_test.go` › TestOld · checks: a · replaced by `pkg/a_test.go` › TestNew · broken once: dropped check');
   assert.match(deliveryReasons({plan: goRepPlan, facts: goneFacts('pkg/a_test.go', []), testFiles: {'pkg/a_test.go': '// func TestOld(t *testing.T) {}\n'}}).join('\n'), /replacement `pkg\/a_test\.go` › TestNew, which is not there/);
+});
+
+test('V2: placeholders are rejected in loosenedReasons and judgeAnswer', () => {
+  const before = "test('old', () => { assert.ok(1); });\ntest('stay', () => { assert.ok(2); });\n";
+  const after = "test('stay', () => {});\n";
+  const diff = diffOf('tests/a.test.mjs', {del: before.trim().split('\n'), add: after.trim().split('\n')});
+  const facts = changeFacts({diff, tests: {staysBefore: {'tests/a.test.mjs': before}, stays: {'tests/a.test.mjs': after}}});
+  const placeholderPlan = parsePlan('# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- `tests/a.test.mjs`: <what makes it right>\n- `tests/a.test.mjs` › old: gone: <why what it protected is gone>\n');
+  const bad = deliveryReasons({plan: placeholderPlan, facts, testFiles: {'tests/a.test.mjs': after}});
+  assert.ok(bad.some(m => m.startsWith('Loosened tests and rules: `tests/a.test.mjs`')), 'file placeholder rejected');
+  assert.ok(bad.some(m => m.includes('`tests/a.test.mjs` › old') && m.includes('needs `replaced by')), 'gone placeholder rejected');
+
+  const fileGonePlaceholder = parsePlan('# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- `tests/a.test.mjs`: gone: <reason>\n');
+  const bad2 = deliveryReasons({plan: fileGonePlaceholder, facts, testFiles: {'tests/a.test.mjs': after}});
+  assert.ok(bad2.some(m => m.startsWith('Loosened tests and rules: `tests/a.test.mjs`')), 'file gone placeholder rejected');
+  assert.ok(bad2.some(m => m.includes('`tests/a.test.mjs` › old')), 'file gone placeholder does not satisfy dropped test');
+});
+
+test('V2: missingLoosenedLines and scaffoldDeliveryReasons insert missing lines once and are idempotent with placeholders', () => {
+  const before = "test('old', () => { assert.ok(1); });\ntest('stay', () => { assert.ok(2); });\n";
+  const after = "test('stay', () => {});\n";
+  const diff = diffOf('tests/a.test.mjs', {del: before.trim().split('\n'), add: after.trim().split('\n')});
+  const facts = changeFacts({diff, tests: {staysBefore: {'tests/a.test.mjs': before}, stays: {'tests/a.test.mjs': after}}});
+  const planText = '# Intent\nStatus: draft\n\n# Plan\n';
+  const missing = missingLoosenedLines({plan: parsePlan(planText), facts, testFiles: {'tests/a.test.mjs': after}});
+  assert.deepEqual(missing, [
+    '- `tests/a.test.mjs`: <what makes it right>',
+    '- `tests/a.test.mjs` › old: gone: <why what it protected is gone>',
+  ]);
+
+  const first = scaffoldDeliveryReasons(planText, missing);
+  assert.equal(first.added.length, 2);
+  assert.match(first.text, /# Delivery\n\n## Loosened tests and rules\n\n- `tests\/a\.test\.mjs`: <what makes it right>\n- `tests\/a\.test\.mjs` › old: gone: <why what it protected is gone>\n/);
+
+  // Second run while placeholders remain: still reported missing, but scaffolding adds nothing and does not duplicate.
+  const stillMissing = missingLoosenedLines({plan: parsePlan(first.text), facts, testFiles: {'tests/a.test.mjs': after}});
+  assert.equal(stillMissing.length, 2);
+  const second = scaffoldDeliveryReasons(first.text, stillMissing);
+  assert.deepEqual(second.added, []);
+  assert.equal(second.text, first.text);
+
+  // Handles test names containing colons inside an existing # Delivery section.
+  const withColon = '# Intent\n# Plan\n# Delivery\n## Loosened tests and rules\n- `tests/api.test.mjs` › api: empty: <placeholder>\n\n## Proof of fixes\n';
+  const colonRes = scaffoldDeliveryReasons(withColon, [
+    '- `tests/api.test.mjs` › api: empty: gone: <why what it protected is gone>',
+    '- `tests/api.test.mjs` › api: gone: <why what it protected is gone>',
+  ]);
+  assert.deepEqual(colonRes.added, ['- `tests/api.test.mjs` › api: gone: <why what it protected is gone>']);
+  assert.match(colonRes.text, /api: empty: <placeholder>\n- `tests\/api\.test\.mjs` › api: gone:/);
+});
+
+test('V2: test-code fix proofs parse, validate, require changed test file, survive fixLinesOf, and keep isBadFixPath blocking test patches', () => {
+  const parsed = parseFixProofs('- 10.7: test-code: `node --test tests/a.test.mjs` · asserted timeout branch\n  ```diff\n  --- a/tests/a.test.mjs\n  +++ b/tests/a.test.mjs\n  @@ -1 +1 @@\n  -a\n  +b\n  ```');
+  assert.deepEqual(parsed, [{id: '10.7', testCode: true, test: 'node --test tests/a.test.mjs', what: 'asserted timeout branch'}]);
+
+  // Missing command or description refused.
+  assert.match(fixProofProblems(['10.7'], parseFixProofs('- 10.7: test-code: `` · desc'))[0], /no test command/);
+  assert.match(fixProofProblems(['10.7'], parseFixProofs('- 10.7: test-code: `node --test`'))[0], /no test-code description/);
+
+  // Changed-test guard via deliveryReasons (excludes plans/ and non-code docs under tests/).
+  const plan = parsePlan('# Intent\n# Plan\n# Delivery\n## Proof of fixes\n- 10.7: test-code: `node --test tests/a.test.mjs` · asserted timeout branch\n');
+  assert.deepEqual(deliveryReasons({fixIds: ['10.7'], plan, changedSinceReview: ['tests/a.test.mjs']}), []);
+  assert.match(deliveryReasons({fixIds: ['10.7'], plan, changedSinceReview: ['src/a.mjs']})[0], /no test file changed/);
+  assert.match(deliveryReasons({fixIds: ['10.7'], plan, changedSinceReview: ['plans/tests/ledger.md', 'plans/tests/change.md', 'tests/README.md']})[0], /no test file changed/);
+
+  // Fence-aware scaffold never modifies a fenced # Delivery example inside # Plan, and handles CRLF records cleanly.
+  const fenced = '# Intent\nStatus: draft\n\n# Plan\n```markdown\n# Delivery\n## Loosened tests and rules\n```\n\n# Delivery\n\n## Diff summary\n- ok\n';
+  const scaf = scaffoldDeliveryReasons(fenced, ['- `tests/a.test.mjs`: <what makes it right>']);
+  assert.equal(scaf.added.length, 1);
+  assert.equal(scaf.text.slice(0, fenced.indexOf('\n\n# Delivery\n\n## Diff summary')), fenced.slice(0, fenced.indexOf('\n\n# Delivery\n\n## Diff summary')));
+  assert.match(scaf.text.slice(fenced.indexOf('\n\n# Delivery\n\n## Diff summary')), /## Loosened tests and rules\n\n- `tests\/a\.test\.mjs`: <what makes it right>/);
+
+  const crlf = '# Intent\r\nStatus: draft\r\n\r\n# Plan\r\n\r\n# Delivery\r\n\r\n## Diff summary\r\n- ok\r\n';
+  const crlf1 = scaffoldDeliveryReasons(crlf, ['- `tests/a.test.mjs`: <what makes it right>']);
+  assert.equal(crlf1.added.length, 1);
+  assert.equal((crlf1.text.match(/^# Delivery\r?$/gm) ?? []).length, 1, 'no duplicate # Delivery on CRLF');
+  assert.equal(scaffoldDeliveryReasons(crlf1.text, ['- `tests/a.test.mjs`: <what makes it right>']).added.length, 0, 'idempotent on CRLF');
+  assert.ok(parsePlan(crlf1.text).delivery.present, 'CRLF scaffolded record still parses cleanly');
+
+  // isBadFixPath still blocks test-file patches on code fixes and names the test-code: form.
+  assert.equal(isBadFixPath('tests/a.test.mjs'), true);
+  const badPatch = '- 10.9: `node --test`\n  ```diff\n  --- a/tests/a.test.mjs\n  +++ b/tests/a.test.mjs\n  @@ -1 +1 @@\n  -a\n  +b\n  ```';
+  assert.match(fixProofProblems(['10.9'], parseFixProofs(badPatch))[0], /test-code:/);
+
+  // fixLinesOf retains `- Fix proof: <id> · test code · ...`.
+  const line = '- Fix proof: 10.7 · test code · `node --test tests/a.test.mjs` · passed (0.2 s) · asserted timeout branch';
+  assert.deepEqual(fixLinesOf(`- Changed outside all task write scopes: none\n${line}\n- Project check: passed`), [line]);
 });

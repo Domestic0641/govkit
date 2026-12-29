@@ -1,7 +1,7 @@
 // V1, V2: what a target shape and its purity rules are refused for. V5, V7: what a review's answers are refused for, and what the owner is shown.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseShape, shapeProblems, parseRemovals, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseShape, shapeProblems, parseRemovals, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, latestShapeAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {shownProblems} from '../../govkit/bin/lib/follow-up-core.mjs';
 import {outsideWrite} from '../../govkit/bin/lib/hand-core.mjs';
@@ -420,4 +420,84 @@ ${tasks ? `\n### 1. First\nWrite: ${write}\n- 1.1 (no file): done\n` : ''}`);
   for (const bad of ['./.git/x', './../x']) assert.equal(outsideWrite({changed: [bad.slice(2)], write: granted(`\`${bad}\``)}).stop, true, bad);
   // ruleProblems also accepts ./ before a check file path
   assert.deepEqual(ruleProblems(plan({rules: rule('`lib/check.mjs`'), write: '`./lib/check.mjs`'})), []);
+});
+
+test('V4: reconcilePure omits untouched pre-existing pure modules from Extra pure when touched is given', () => {
+  const pyShape = parseShape('- `src/app/core/orders.py` · pure · computes');
+  const reported = [{source: 'pyproject.toml', items: ['app.core', 'app.old', 'app.new']}];
+  const rec = reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], reported, touched: ['src/app/new/helper.py']});
+  assert.deepEqual(rec.extra, ['app.new']);
+  assert.deepEqual(reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], reported, touched: []}).extra, []);
+  // Without touched, all extras remain reported.
+  assert.deepEqual(reconcilePure({shape: pyShape, pureFiles: ['pyproject.toml'], reported}).extra, ['app.old', 'app.new']);
+});
+
+test('V4: empty fix-check scope emits and accepts carry-forward line, and joined owner-left finding keeps explanation when first path passes', () => {
+  const two = parseShape('- `a.mjs` · I/O · reads\n- `b.mjs` · I/O · writes');
+  const lines = {'a.mjs': 10, 'b.mjs': 10};
+  const emptyForm = answerForm(two, [], [], null, [], 4).join('\n');
+  assert.equal(emptyForm, '- Shape unchanged since entry 4');
+  assert.deepEqual(answerProblems({shape: two, body: '## Shape\n- Shape unchanged since entry 4', lines, scoped: [], prevEntry: 4}), []);
+  assert.ok(answerProblems({shape: two, body: '## Shape\n- Shape unchanged since entry 99', lines, scoped: [], prevEntry: 4}).length > 0, 'rejects mistyped entry number');
+  assert.ok(answerProblems({shape: two, body: '## Shape\n- Shape unchanged since entry 4', lines, scoped: ['a.mjs'], prevEntry: 4}).length > 0);
+
+  const entry = (number, bodyLines) => ({number, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\n${bodyLines.join('\n')}`});
+  const first = entry(3, [
+    `- [accepted] \`a.mjs\`, \`b.mjs\` · ${RULES[0]}: not met · \`a.mjs:2\` · shared helper · owner: "leave for now"`,
+    ...RULES.slice(1).map(r => answer('a.mjs', r)),
+    ...RULES.slice(1).map(r => answer('b.mjs', r)),
+  ]);
+  const second = entry(5, RULES.map(r => answer('a.mjs', r)));
+  const shown = shapeShown(two, [first, second]);
+  assert.match(shown, /- `a\.mjs`: 4 of 4 rules met/);
+  assert.match(shown, /- `b\.mjs`: 3 of 4 rules met [^\n]+\n {2}- not met: one owner · `a\.mjs:2` · shared helper · left with the owner's yes: "leave for now"/);
+  assert.doesNotMatch(shown, /see `a\.mjs`/);
+});
+
+test('V4: all pure modules in ## Purity rules covers every pure module in ruleProblems and pureFilesOf', () => {
+  const twoPure = '- `lib/a.mjs` · pure · decides\n- `lib/b.mjs` · pure · formats';
+  const p = plan({shape: twoPure, rules: '- `all pure modules` · `tools/check.mjs` · already holds: no node:fs import'});
+  assert.deepEqual(ruleProblems(p), []);
+  assert.deepEqual(pureFilesOf(p), ['tools/check.mjs']);
+  // Per-module rule overrides all pure modules for that module.
+  const overridden = plan({shape: twoPure, rules: '- `lib/a.mjs` · `tools/a.mjs` · already holds: custom\n- all pure modules · `tools/check.mjs` · already holds: default'});
+  assert.deepEqual(ruleProblems(overridden), []);
+  assert.deepEqual(pureFilesOf(overridden), ['tools/a.mjs', 'tools/check.mjs']);
+});
+
+test('V4: scoped answerForm and answerProblems require only scoped modules; shapeShown merges newest answer per (module, rule)', () => {
+  const three = parseShape('- `a.mjs` · pure · decides\n- `b.mjs` · I/O · reads\n- `c.mjs` · I/O · writes');
+  const lines = {'a.mjs': 10, 'b.mjs': 5, 'c.mjs': 5};
+  // Scoped form lists only a.mjs and b.mjs (e.g. a.mjs had [corrected] not met, b.mjs was touched, c.mjs untouched & met).
+  const form = answerForm(three, [], [], null, ['a.mjs', 'b.mjs']).join('\n');
+  assert.match(form, /`a\.mjs` · one owner/);
+  assert.match(form, /`b\.mjs` · one owner/);
+  assert.doesNotMatch(form, /`c\.mjs`/);
+
+  const ansFor = p => RULES.map(r => answer(p, r)).join('\n');
+  assert.deepEqual(answerProblems({shape: three, body: `## Shape\n${ansFor('a.mjs')}\n${ansFor('b.mjs')}`, lines, scoped: ['a.mjs', 'b.mjs']}), []);
+  assert.match(answerProblems({shape: three, body: `## Shape\n${ansFor('b.mjs')}`, lines, scoped: ['a.mjs', 'b.mjs']}).join('\n'), /`a\.mjs` · one owner: no answer/);
+
+  const entry = (number, bodyLines) => ({number, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\n${bodyLines.join('\n')}`});
+  const first = entry(3, [
+    'Pure list: tools/purity.mjs: a',
+    answer('a.mjs', RULES[0], {verdict: 'not met', mark: '[corrected] ', why: 'was coupled'}),
+    ...RULES.slice(1).map(r => answer('a.mjs', r)),
+    ...RULES.map(r => answer('b.mjs', r)),
+    ...RULES.map(r => answer('c.mjs', r)),
+  ]);
+  const second = entry(5, [
+    ...RULES.map(r => answer('a.mjs', r, {why: 'now clean'})),
+    answer('b.mjs', RULES[0], {why: 'updated'}),
+    ...RULES.slice(1).map(r => answer('b.mjs', r)),
+  ]);
+  const merged = latestShapeAnswers([first, second]);
+  assert.equal(merged.find(x => x.path === 'a.mjs' && x.rule === RULES[0]).verdict, 'met');
+  assert.equal(merged.find(x => x.path === 'c.mjs' && x.rule === RULES[0]).verdict, 'met');
+  const shown = shapeShown(three, [first, second]);
+  assert.match(shown, /entry 5/);
+  assert.match(shown, /- `a\.mjs`: 4 of 4 rules met/);
+  assert.match(shown, /- `b\.mjs`: 4 of 4 rules met/);
+  assert.match(shown, /- `c\.mjs`: 4 of 4 rules met/);
+  assert.match(shown, /- Pure list: tools\/purity\.mjs: a/);
 });

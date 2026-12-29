@@ -246,7 +246,8 @@ test('a task writing only agent instructions takes a planner slot with no except
   const stops = (write, profile) => checkPlan(planOf(write, profile), {gatesConfig, ceiling: {slots, exceptions: {text: ''}}}).filter(x => /agent instructions|ceiling/.test(x));
   const instructions = '`govkit/cards/execute.md`, `docs/AGENTS.md`, `govkit/design.md`, `tests/TESTING.md`';
   assert.deepEqual(stops(instructions, 'medium.planner'), []);
-  for (const profile of ['executor', 'strong-executor', null]) assert.match(stops(instructions, profile).join('|'), /only agent instructions, so name a planner tier/, String(profile));
+  assert.deepEqual(stops(instructions, null), []);
+  for (const profile of ['executor', 'strong-executor']) assert.match(stops(instructions, profile).join('|'), /only agent instructions, so name a planner tier/, String(profile));
   assert.match(stops('`src/app.mjs`', 'medium.planner').join('|'), /above the worker ceiling/);
   const mixed = '`govkit/cards/execute.md`, `src/app.mjs`';
   assert.match(stops(mixed, 'medium.planner').join('|'), /above the worker ceiling/);

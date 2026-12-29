@@ -41,6 +41,6 @@ Delegated workers default to `strong-executor`, and a failed task returns to the
 
 #### Scenario: Agent instructions go to a planner-tier model
 - WHEN a delegated task writes only agent-facing instructions
-- THEN it may run on the planner tier with its reason in the plan and no separate exception, and it never runs on the executor slots
+- THEN it runs on the change's planner tier by default with no `Profile:` line or separate exception needed, the Plan ask shows that default to the owner, and it never runs on the executor slots
 
-(plan `trustworthy-gates-and-placed-prose`)
+(plan `smoother-records`)

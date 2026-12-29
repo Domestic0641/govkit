@@ -1,14 +1,14 @@
 // Pure hand-over decisions and packet composition. No I/O imports.
 import {parseLedger} from './records-core.mjs';
-import {TASK_SLOTS} from './profiles.mjs';
-import {assignmentOf, pathIn} from './plan.mjs';
+import {TASK_SLOTS, DEFAULT_TASK_WORKER, tierRank} from './profiles.mjs';
+import {assignmentOf, pathIn, effectiveTaskProfile} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, setHeader, isIntentYes, INTENT_ONLY} from './target-core.mjs';
-import {findingsOf as coreFindingsOf, joinFindings, reviewFindingProblems} from './finding-core.mjs';
+import {findingsOf as coreFindingsOf, joinFindings, reviewFindingProblems, idOf} from './finding-core.mjs';
 import {parseChangeSections, hashExecutionExceptions} from './section-hash.mjs';
 import {changedPaths, draftOutcomes} from './deliver-core.mjs';
 import {plannedProofs} from './change-artifact.mjs';
-import {evaluateTaskExecution, protectedSurfaceTouched, planScope} from './gates-core.mjs';
+import {evaluateTaskExecution, protectedSurfaceTouched, planScope, instructionTask} from './gates-core.mjs';
 import {parseExceptionTuples, exceptionCovers} from './models-core.mjs';
 
 const hasTask = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
@@ -141,6 +141,15 @@ function earlierInputs(n, drafted, ledger) {
 // The hand whose session takes a unit up again: the newest returned one of that unit (and task), when it ran on the provider, model and effort
 // chosen now; else null. A delivery check gives `base`, the commit its review read, and gets the newest one that read it, whatever it ran on.
 const sameCommit = (a, b) => !!a && !!b && (String(a).startsWith(b) || String(b).startsWith(a));
+export function savedFindingIds(hands, {plan, tasks, reviewEntry}) {
+  const want = Array.isArray(tasks) ? tasks : [];
+  if (!want.length || reviewEntry == null) return null;
+  const prev = (hands ?? []).filter(h => h?.plan === plan && h.unit === 'tasks' && h.reviewEntry === reviewEntry && h.findingTasks && want.every(n => h.numbers?.includes(n)))
+    .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
+  if (!prev) return null;
+  const entries = Object.entries(prev.findingTasks).filter(([, n]) => want.includes(n));
+  return entries.length ? Object.fromEntries(entries) : null;
+}
 export function handToReopen(hands, {plan, unit, task, role, base}) {
   const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)) && (base === undefined || sameCommit(x.head, base)))
     .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
@@ -150,7 +159,7 @@ export function handToReopen(hands, {plan, unit, task, role, base}) {
 }
 export const CHECK_INTRO = {
   'plan-review': 'Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks.',
-  'delivery-review': 'Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:` or in any other place, and whether a fix causes a new problem that blocks. Do not review the rest again, but report anything you notice that blocks. For each `Fix proof` in the mechanical check, read its patch under `## Proof of fixes` in the change\'s file: it takes out only that correction, and the test fails for that reason. For each `Fix with no test`, judge the reason.',
+  'delivery-review': 'Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:` or in any other place, and whether a fix causes a new problem that blocks. Do not review the rest again, but report anything you notice that blocks. For each `Fix proof` in the mechanical check, read its patch under `## Proof of fixes` in the change\'s file: it takes out only that correction, and the test fails for that reason. For each `test code` Fix proof, confirm that the correction changed only test code. For each `Fix with no test`, judge the reason.',
 };
 export const RESUMED = {tasks: 'You worked on this task earlier in this session, and the planner asks you to continue it. Files may have changed since: read them again before you edit.',
   'plan-review': `You raised findings on this plan earlier in this session. ${CHECK_INTRO['plan-review']}`,
@@ -161,36 +170,68 @@ export function directedEntry(raw, direction) {
   return `${raw.replace(/\n## Direction[ \t]*\n[\s\S]*?(?=\n## |$)/g, '').trimEnd()}\n\n## Direction\n${quoted.join('\n')}\n`;
 }
 export const needsQuickCheck = write => Array.isArray(write) && write.some(p => !/\.md$/i.test(String(p).trim()));
-export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks, quickCheck = null}) {
+const slotRank = name => {
+  if (!name) return -1;
+  if (name === 'executor') return 0;
+  if (name === 'strong-executor') return 1;
+  const t = tierRank(name);
+  return t >= 0 ? 10 + t : -1;
+};
+const highestTaskProfile = list => list.reduce((best, p) => (p?.name && slotRank(p.name) > slotRank(best?.name) ? p : best), null);
+const taskBatchProfile = (chosen, assignments, {plan, gatesConfig}) => {
+  const instrFlags = assignments.map(a => Boolean(gatesConfig && instructionTask(a.write, gatesConfig)));
+  const allInstr = instrFlags.every(Boolean), anyInstr = instrFlags.some(Boolean);
+  if (chosen.length > 1 && anyInstr && !allInstr) throw refuse('incompatible-batch', 'retry-safe', `tasks ${chosen.map(x => x.n).join(',')} mix agent-instruction tasks with code tasks; hand instruction-only tasks separately.`, NOTHING_WRITTEN);
+  if (chosen.length === 1) return {instructions: allInstr, taskProfile: chosen[0].profile};
+  const profiles = chosen.map(one => effectiveTaskProfile(one, {ratings: plan?.ratings, gatesConfig}) ?? {name: DEFAULT_TASK_WORKER, reason: `default for task ${one.n}`});
+  return {instructions: allInstr, taskProfile: highestTaskProfile(profiles)};
+};
+export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks, quickCheck = null, findingIds = null}) {
   assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
   const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
   if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
   for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
-  if (tasks.length > 1) throw no(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
-  const one = plan.tasks.find(x => x.n === tasks[0]), block = taskBlockOf(text, one.n);
-  if (admitTaskExecution(one, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${one.n} names its Where line as here: the planner does it, and a hand cannot take that over; hand only the tasks a worker owns, and do this one yourself.`, NOTHING_WRITTEN);
-  if (!block) throw no(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
-  const assignment = {...assignmentOf(one, {actions: one.actions}), commit}, quickCmd = Array.isArray(quickCheck) ? quickCheck.join(' ') : String(quickCheck ?? '').trim();
+  const found = findingsOf(ledgerText);
+  let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
+  const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
+  const drLines = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number) : [];
+  const wanted = Array.isArray(findingIds) && findingIds.length ? new Set(findingIds.map(String)) : null;
+  const active = f => f.status === 'open' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text));
+  const fix = drLines.filter(f => active(f) && (!wanted || wanted.has(idOf(f)))).map(f => f.line);
+  const drNotes = drLines.filter(f => f.status === 'note').map(f => f.line);
+  if (tasks.length > 1 && !fix.length) throw no(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
+  const chosen = tasks.map(n => plan.tasks.find(x => x.n === n));
+  const blocks = chosen.map(one => {
+    if (admitTaskExecution(one, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${one.n} names its Where line as here: the planner does it, and a hand cannot take that over; hand only the tasks a worker owns, and do this one yourself.`, NOTHING_WRITTEN);
+    const block = taskBlockOf(text, one.n);
+    if (!block) throw no(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
+    return block;
+  });
+  const assignments = chosen.map(one => assignmentOf(one, {actions: one.actions}));
+  const {instructions, taskProfile} = taskBatchProfile(chosen, assignments, {plan, gatesConfig});
+  const uniq = xs => [...new Set(xs)];
+  const mergedWrite = uniq(assignments.flatMap(a => a.write)), mergedRead = uniq(assignments.flatMap(a => a.read)), mergedActions = uniq(assignments.flatMap(a => a.actions));
+  const assignment = tasks.length === 1
+    ? {...assignments[0], commit}
+    : {task: tasks[0], warmAnchor: null, title: chosen.map(x => x.title).join('; '), write: mergedWrite, read: mergedRead, verify: assignments.some(a => a.verify === 'command') ? 'command' : assignments[0].verify, proof: assignments[0].proof, actions: mergedActions, commit};
+  const quickCmd = Array.isArray(quickCheck) ? quickCheck.join(' ') : String(quickCheck ?? '').trim();
   const quickLine = quickCmd && needsQuickCheck(assignment.write) ? [`- Quick check: \`${quickCmd}\` has to pass as well, after your last edit. Correct what your work caused. If it takes more than 10 seconds, stop it and go on.`] : [];
-  const inputs = [{heading: `Task ${one.n}`, body: fence(block.text).join('\n')}, {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...quickLine, ...proofTerms(plan, one, ledgerText)].join('\n')}];
-  const taskLower = `${one.realizes.toLowerCase()}\n${block.text.toLowerCase()}`;
+  const terms = tasks.length === 1
+    ? {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...quickLine, ...proofTerms(plan, chosen[0], ledgerText)].join('\n')}
+    : {heading: `The terms of tasks ${tasks.join(',')}`, body: [...assignments.flatMap(a => a.proof.command == null ? [] : [`- Task ${a.task} command: \`${a.proof.command}\`${a.proof.expected ? ` (${a.proof.expected})` : ''}`]), `- Write: ${mergedWrite.join(', ') || 'none'}`, `- Read: ${mergedRead.join(', ') || 'none'}`, ...(mergedActions.length ? [`- Actions: ${mergedActions.join('; ')}`] : []), ...quickLine, ...chosen.flatMap(one => proofTerms(plan, one, ledgerText))].join('\n')};
+  const inputs = [...chosen.map((one, i) => ({heading: `Task ${one.n}`, body: fence(blocks[i].text).join('\n')})), terms];
+  const taskLower = chosen.map((one, i) => `${one.realizes.toLowerCase()}\n${blocks[i].text.toLowerCase()}`).join('\n');
   for (const label of ['What changes where', 'Decisions', 'Documentation']) {
     if ((label === 'Decisions' ? /\bdecisions?\b/ : new RegExp(`\\b${label.toLowerCase().replace(/ /g, '\\s+')}\\b`)).test(taskLower) && plan.meaning[label]) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
   }
-  const found = findingsOf(ledgerText);
-  let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
   const notes = found.filter(f => f.status === 'note' && hv(ledger.find(e => e.number === f.entry) ?? {header: []}, 'kind') === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
   if (notes.length) inputs.push({heading: 'Notes from the plan review', body: notes.join('\n')});
-  const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
-  const drLines = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number) : [];
-  const fix = drLines.filter(f => f.status === 'open' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text))).map(f => f.line);
-  const drNotes = drLines.filter(f => f.status === 'note').map(f => f.line);
   if (fix.length) inputs.push({heading: 'Before you fix', body: 'Look for the same fault in the other places of this change first. Fix every place inside your Write list together. Under `## Done`, say where you looked and what you found, and name any place outside your Write list.'}, {heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   if (drNotes.length) inputs.push({heading: `Delivery review entry ${dr.number}: notes (for context only, not to fix)`, body: drNotes.join('\n')});
-  inputs.push(...earlierInputs(one.n, drafted, ledger));
-  return {numbers: tasks, inputs, taskProfile: one.profile, assignment, intro: TASK_INTRO};
+  inputs.push(...chosen.flatMap(one => earlierInputs(one.n, drafted, ledger)));
+  return {numbers: tasks, inputs, taskProfile, instructions, isFixRound: fix.length > 0, reviewEntry: fix.length > 0 ? (dr?.number ?? null) : null, assignment, intro: TASK_INTRO};
 }
 
 export const LOOP_OWNER = 'loop';

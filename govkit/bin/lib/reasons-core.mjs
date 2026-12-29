@@ -1,12 +1,12 @@
 // Pure checks requiring reasons at plan and delivery: placement, new code, suite cheaper:, loosening, dependencies, and until: marks.
-import {CODE, parseTestsAdded} from './change-report-core.mjs';
+import {CODE, TEST, parseTestsAdded} from './change-report-core.mjs';
 import {UNTIL_RE, testCases, lineCases} from './test-moves-core.mjs';
-import {isUnwritable} from './paths.mjs';
+import {isUnwritable, isPlansPath} from './paths.mjs';
 import {commandsFor} from './proof-results.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
 import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
-import {parseTestsThatGo, hasListedTest} from './refactor-tests-core.mjs';
+import {parseTestsThatGo, hasListedTest, filled} from './refactor-tests-core.mjs';
 
 export const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
 const PLACE_FMT = '- `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>';
@@ -91,11 +91,18 @@ export function missingProofFiles(plan, isThere) {
 
 const isUntilSkip = (s, testFiles) => { const ls = String(testFiles?.[s.path] ?? '').split('\n'); return UNTIL_RE.test(ls[s.line - 1] ?? s.text ?? '') || (s.line >= 2 && UNTIL_RE.test(ls[s.line - 2] ?? '')); };
 const wholeToGo = plan => parseTestsThatGo(plan).items.filter(x => !x.caseName);
+function parseLoosenedEntry(line) {
+  const m = /^- `([^`]+)`:\s*(\S.*?)\s*$/.exec(line);
+  if (!m) return null;
+  const k = norm(m[1].trim()), v = m[2].trim(), g = /^gone:\s*(\S[\s\S]*)$/i.exec(v), gone = g ? g[1].trim() : null;
+  return (gone !== null ? filled(gone) : filled(v)) ? {k, v, gone} : null;
+}
 function loosenedReasons(plan, toGo = []) {
   const text = String(plan?.delivery?.loosened ?? ''), map = new Map(), fileGone = new Map();
-  for (const line of text.split('\n').filter(l => /^- /.test(l))) {
-    const m = /^- `([^`]+)`:\s*(\S.*?)\s*$/.exec(line);
-    if (m) { const k = norm(m[1].trim()), v = m[2].trim(); map.set(k, v); const g = /^gone:\s*(\S[\s\S]*)$/i.exec(v); if (g) fileGone.set(k, g[1].trim()); }
+  for (const line of text.split('\n')) {
+    if (!line.startsWith('- ')) continue;
+    const e = parseLoosenedEntry(line);
+    if (e) { map.set(e.k, e.v); if (e.gone !== null) fileGone.set(e.k, e.gone); }
   }
   const planned = toGo.map(x => `- \`${norm(x.file)}\` › ${x.name}: ${x.replacedBy ? `replaced by \`${norm(x.replacedBy.file)}\` › ${x.replacedBy.name}` : `gone: ${x.gone}`}`).join('\n');
   return {map, fileGone, text: `\n${text}${planned ? `\n${planned}` : ''}`};
@@ -108,7 +115,8 @@ function testAnswer(raw, file, name) {
     if (i < 0) return first;
     const start = i + needle.length, next = raw.indexOf('\n- ', start);
     const ans = (next < 0 ? raw.slice(start) : raw.slice(start, next)).trim();
-    if (/^(?:gone:\s*\S|replaced by `[^`]+` › \S)/i.test(ans)) return ans;
+    const g = /^gone:\s*(\S[\s\S]*)$/i.exec(ans);
+    if ((g && filled(g[1].trim())) || /^replaced by `[^`<>]+` › \S/i.test(ans)) return ans;
     if (first === null) first = ans;
     from = start;
   }
@@ -160,7 +168,7 @@ function judgeAnswer(d, {fileGone, text}, {lookup}) {
   const ans = testAnswer(text, d.file, d.name);
   if (ans === null) return {ok: false, why: 'is gone with no answer'};
   const gone = /^gone:\s*(\S[\s\S]*)$/i.exec(ans);
-  return own(gone ? {ok: true, shown: `gone: ${gone[1].trim()}`} : judgeReplacement(ans, lookup));
+  return own(gone ? (filled(gone[1].trim()) ? {ok: true, shown: `gone: ${gone[1].trim()}`} : {ok: false, why: 'needs `replaced by `<file>` › <test>` or `gone: <reason>`'}) : judgeReplacement(ans, lookup));
 }
 export function replacedOrGoneLine({plan = null, facts = null, testFiles = {}, evidence = []} = {}) {
   const toGo = wholeToGo(plan), found = droppedTests({facts, testFiles, evidence, toGo}), answers = loosenedReasons(plan, toGo);
@@ -180,22 +188,97 @@ function actionLines(e) {
   }
   return out.filter(l => !/^(?:none|not applicable)\b|^no\.?$/i.test(l));
 }
-export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = [], fixIds = []} = {}) {
-  const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
-  if (fixIds.length) out.push(...fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? '')));
-  // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
-  const toGo = wholeToGo(plan), answers = loosenedReasons(plan, toGo), lossBy = new Map((f.losses ?? []).map(l => [norm(l.path), l])), rules = new Set((f.ruleFiles ?? []).map(norm));
-  for (const file of new Set([...(f.loosened ?? []), ...(f.ruleFiles ?? [])])) {
-    const nf = norm(file), l = lossBy.get(nf);
-    if (l && !l.changed?.length && !l.checks?.length && !rules.has(nf) && !(f.skips ?? []).some(s => norm(s.path) === nf && !s.permanent && !isUntilSkip(s, testFiles))) continue;
-    if (!answers.map.has(nf)) out.push(`Loosened tests and rules: \`${file}\` needs a reason under # Delivery, in ## Loosened tests and rules: - \`${file}\`: <what makes it right>`);
-  }
-  // 1b. Every lost or dropped recorded test needs a valid replacement or gone: reason.
+const onlyLostTests = (nf, lossBy, rules, skips, testFiles) => {
+  const l = lossBy.get(nf);
+  return Boolean(l && !l.changed?.length && !l.checks?.length && !rules.has(nf) && !skips.some(s => norm(s.path) === nf && !s.permanent && !isUntilSkip(s, testFiles)));
+};
+const NO_FACTS = {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: [], losses: []};
+function loosenedGaps({plan = null, facts = null, testFiles = {}, evidence = []} = {}) {
+  const f = {...NO_FACTS, ...facts}, toGo = wholeToGo(plan), answers = loosenedReasons(plan, toGo);
+  const lossBy = new Map(f.losses.map(l => [norm(l.path), l])), rules = new Set(f.ruleFiles.map(norm));
+  const files = [...new Set([...f.loosened, ...f.ruleFiles])].filter(file => !onlyLostTests(norm(file), lossBy, rules, f.skips, testFiles) && !answers.map.has(norm(file)));
   const found = droppedTests({facts: f, testFiles, evidence, toGo});
-  for (const x of toGo) if (listedIn(testFiles, x)) out.push(`Tests that go: \`${norm(x.file)}\` › ${x.name} is still in \`${norm(x.file)}\`; remove it, or change the plan with the owner's yes`);
-  for (const d of found.dropped) {
-    const r = judgeAnswer(d, answers, found);
-    if (!r.ok) out.push(`\`${d.file}\` › ${d.name}${d.task ? ` (recorded by task ${d.task})` : ''} ${r.why}; fill in ## Loosened tests and rules: - \`${d.file}\` › ${d.name}: replaced by \`<file>\` › <test> (or, after the name, gone: <why what it protected is gone>)`);
+  const tests = found.dropped.flatMap(d => { const r = judgeAnswer(d, answers, found); return r.ok ? [] : [{d, why: r.why}]; });
+  return {toGo, files, tests};
+}
+export function missingLoosenedLines(opts = {}) {
+  const {files, tests} = loosenedGaps(opts);
+  return [
+    ...files.map(file => `- \`${file}\`: <what makes it right>`),
+    ...tests.map(({d}) => `- \`${d.file}\` › ${d.name}: gone: <why what it protected is gone>`),
+  ];
+}
+const loosenedKey = line => {
+  const m = /^(- `[^`]+`(?: › .*?)): (?:gone:|replaced by\b|<)/.exec(line) ?? /^(- `[^`]+`): /.exec(line);
+  return m ? `${m[1]}: ` : null;
+};
+// Fence-aware scan matching section-hash.mjs (including CRLF) so fenced `# Delivery` examples inside Intent/Plan are ignored.
+function nextFence(line, fence) {
+  const s = line.replace(/\r$/, '');
+  if (fence) {
+    const c = /^ {0,3}(`+|~+)[ \t]*$/.exec(s);
+    return c && c[1][0] === fence.char && c[1].length >= fence.length ? null : fence;
+  }
+  const o = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(s);
+  return o && (o[1][0] !== '`' || !o[2].includes('`')) ? {char: o[1][0], length: o[1].length} : null;
+}
+function headingOf(line) {
+  const h = /^ {0,3}(#{1,2})(?:[ \t]+(.*)|[ \t]*)$/.exec(line.replace(/\r$/, ''));
+  return h ? {level: h[1].length, title: (h[2] ?? '').replace(/[ \t]+#+[ \t]*$/, '').trim()} : null;
+}
+function unfencedHeadings(lines) {
+  const out = [];
+  let fence = null;
+  for (let i = 0; i < lines.length; i++) {
+    const was = fence; fence = nextFence(lines[i], fence);
+    const h = was || fence ? null : headingOf(lines[i]);
+    if (h) out.push({...h, i});
+  }
+  return out;
+}
+function deliveryBounds(text) {
+  const lines = text.split('\n'), hs = unfencedHeadings(lines);
+  const del = hs.find(h => h.level === 1 && h.title === 'Delivery');
+  if (!del) return {lines, delStart: -1, delEnd: lines.length, secStart: -1, secEnd: -1};
+  const delEnd = hs.find(h => h.level === 1 && h.i > del.i)?.i ?? lines.length;
+  const sub = hs.filter(h => h.level === 2 && h.i > del.i && h.i < delEnd);
+  const sec = sub.find(h => h.title === 'Loosened tests and rules');
+  const secEnd = sec ? (sub.find(h => h.i > sec.i)?.i ?? delEnd) : -1;
+  return {lines, delStart: del.i, delEnd, secStart: sec?.i ?? -1, secEnd};
+}
+function insertLoosenedLines(text, added) {
+  const eol = text.includes('\r\n') ? '\r\n' : '\n', block = added.replace(/\r?\n/g, eol);
+  const {lines, delStart, delEnd, secStart, secEnd} = deliveryBounds(text);
+  if (delStart < 0) return `${text.trimEnd()}${eol}${eol}# Delivery${eol}${eol}## Loosened tests and rules${eol}${eol}${block}${eol}`;
+  if (secStart < 0) {
+    const before = lines.slice(0, delEnd).join('\n').trimEnd(), after = lines.slice(delEnd).join('\n');
+    return `${before}${eol}${eol}## Loosened tests and rules${eol}${eol}${block}${eol}${after ? `${eol}${after}` : ''}`;
+  }
+  const before = lines.slice(0, secEnd).join('\n').trimEnd(), after = lines.slice(secEnd).join('\n');
+  return `${before}${eol}${block}${eol}${after ? `${eol}${after}` : ''}`;
+}
+export function scaffoldDeliveryReasons(planText, missing = []) {
+  const text = String(planText ?? ''), list = (missing ?? []).filter(Boolean);
+  if (!list.length) return {text, added: []};
+  const {lines, secStart, secEnd} = deliveryBounds(text);
+  const existing = new Set((secStart >= 0 ? lines.slice(secStart + 1, secEnd) : []).map(l => loosenedKey(l.trim())).filter(Boolean)), added = [];
+  for (const line of list) {
+    const key = loosenedKey(line);
+    if (key && !existing.has(key)) { existing.add(key); added.push(line); }
+  }
+  return added.length ? {text: insertLoosenedLines(text, added.join('\n')), added} : {text, added: []};
+}
+const isChangedTestFile = p => { const np = norm(p); return !isPlansPath(np) && CODE.test(np) && TEST.test(np); };
+export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = [], fixIds = [], changedSinceReview = null} = {}) {
+  const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
+  if (fixIds.length) out.push(...fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? ''), {hasChangedTest: changedSinceReview === null ? null : changedSinceReview.some(isChangedTestFile)}));
+  // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
+  const gaps = loosenedGaps({plan, facts: f, testFiles, evidence});
+  for (const file of gaps.files) out.push(`Loosened tests and rules: \`${file}\` needs a reason under # Delivery, in ## Loosened tests and rules: - \`${file}\`: <what makes it right>`);
+  // 1b. Every lost or dropped recorded test needs a valid replacement or gone: reason.
+  for (const x of gaps.toGo) if (listedIn(testFiles, x)) out.push(`Tests that go: \`${norm(x.file)}\` › ${x.name} is still in \`${norm(x.file)}\`; remove it, or change the plan with the owner's yes`);
+  for (const {d, why} of gaps.tests) {
+    out.push(`\`${d.file}\` › ${d.name}${d.task ? ` (recorded by task ${d.task})` : ''} ${why}; fill in ## Loosened tests and rules: - \`${d.file}\` › ${d.name}: replaced by \`<file>\` › <test> (or, after the name, gone: <why what it protected is gone>)`);
   }
   // 2. Added dependencies must be named in the plan.
   const lower = String(planText ?? '').toLowerCase();

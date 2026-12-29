@@ -9,8 +9,9 @@ import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {deliveredTasks, proveStaleTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {git, seed, approveIntent, ctx, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, commitDraft} from './flow.mjs';
-import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
-import {loopCommand} from '../../govkit/bin/lib/loop.mjs';
+import {advance, next, start} from '../../govkit/bin/lib/milestones.mjs';
+import {loopCommand, loopTasks} from '../../govkit/bin/lib/loop.mjs';
+import {stepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {inRepo, ctx as handCtx, begin, question, drafts, handJson, writeResult, fakeResearch, fake, reviewed, packetOf, cleanup} from './hand-shared.mjs';
 import {updateStart} from '../../govkit/bin/lib/target.mjs';
 
@@ -100,7 +101,7 @@ test('--direction commits the direction and resumes the worker; --fresh or a fai
     const draft = () => join(drafts(wt), 'plan-ledger.evidence.md');
     const runs = () => f.calls().filter(c => c[0] === 'run').length;
     const refused = (extra, why) => { const before = head(); assert.throws(() => give(extra), why); assert.equal(head(), before, 'nothing is written'); };
-    refused({direction: 'go'}, /no partly done or blocked result/);
+    refused({direction: 'go'}, /no result to direct/);
     const blank = readFileSync(draft(), 'utf8');
     writeFileSync(draft(), 'entry: ?\nkind: evidence\nrecord: plan-ledger\nsummary: s\ntask: 1\noutcome: blocked\n\n## Findings\n- [open] stuck\n');
     refused({direction: 'go'}, /open finding/);
@@ -136,10 +137,18 @@ test('--direction commits the direction and resumes the worker; --fresh or a fai
     assert.match(fifth.output, /not reopened: a1: the session did not reopen within 30 s; a fresh worker was started/);
     assert.equal(runs(), 4);
     settle(fifth.id, {outcome: 'done'});
-    refused({direction: 'more'}, /no partly done or blocked result/);
-    // With no draft left, the packet still carries what the ledger holds.
+    // Directing a done task files partly done + route: pending, keeps it in execute even after a real execute: delivered commit, and puts the direction in the packet.
+    git(wt, 'commit', '-q', '--allow-empty', '-m', 'execute: delivered (plan p1)\n\nGovkit-Action: execute\nGovkit-Route: delivered\nGovkit-Target: plan p1\nGovkit-To: delivery-review');
+    const sixth = give({direction: 'ONE MORE CHECK', fresh: true});
+    assert.match(packetOf(wt, sixth.id), /The planner's direction\n\n> ONE MORE CHECK/);
+    const lastEntry = parseLedger(ledger()).entries.at(-1);
+    assert.equal(lastEntry.header.find(h => h.key === 'outcome').value, 'partly done');
+    assert.equal(lastEntry.header.find(h => h.key === 'route').value, 'pending');
+    assert.equal(next(ctx(wt), {name: 'p1'}).milestone, 'execute', 'next stays on execute after real delivered commit');
+    assert.equal(stepOf({text: readFileSync(join(wt, 'plans/p1/change.md'), 'utf8'), ledger: parseLedger(ledger()).entries, last: {action: 'execute', route: 'delivered'}, verdict: {milestones: {plan_approved: {review: 'skipped'}, delivered: {reviewerMode: 'fresh'}}}, snapshot: {records: {planReview: true}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}}), 'execute');
+    settle(sixth.id, {outcome: 'done'});
     rmSync(draft());
-    assert.match(packetOf(wt, give({}).id), /The planner's direction\n\n> AGAIN/);
+    assert.match(packetOf(wt, give({}).id), /The planner's direction\n\n> ONE MORE CHECK/);
   });
 });
 
@@ -257,5 +266,57 @@ test('V2: unanswered plan-review test case refuses advance --check and --owner; 
     assert.equal(check.transition, 'plan approved');
     assert.match(check.output, new RegExp(`- ${caseId.replace('.', '\\.')} test: missing file case at a\\.mjs:7 — V1`));
     assert.doesNotMatch(check.output, /plan-review will be handed/);
+  });
+});
+
+test('V3: a 4-task loop with an instruction-only task omitting Profile assigns that task the planner tier', () => {
+  inRepo(repo => {
+    seed(repo); approveIntent(repo);
+    const fourTaskPlan = PLAN()
+      .replace(/Risk: \w+/, 'Risk: middle')
+      .replace(/Openness: \w+/, 'Openness: middle')
+      .replace(/Reach: \w+/, 'Reach: low')
+      .replace('Where: here', 'Where: a worker')
+      .replace(/\n+$/, '') + `
+
+### 2. Update agent instructions
+
+Realizes: Notes can be searched
+Write: \`AGENTS.md\`
+Read: \`capabilities/notes.md\`
+Verify: command
+- 2.1 \`AGENTS.md\`: add note
+Proof: \`test -f AGENTS.md\` shows the file
+Where: a worker
+
+### 3. Add third file
+
+Realizes: Notes can be searched
+Write: \`new: third.txt\`
+Read: \`capabilities/notes.md\`
+Verify: command
+- 3.1 new: \`third.txt\`: third file
+Proof: \`test -f third.txt\` shows the file
+Where: a worker
+
+### 4. Add fourth file
+
+Realizes: Notes can be searched
+Write: \`new: fourth.txt\`
+Read: \`capabilities/notes.md\`
+Verify: command
+- 4.1 new: \`fourth.txt\`: fourth file
+Proof: \`test -f fourth.txt\` shows the file
+Where: a worker
+`;
+    const wt = openAndPlan(repo, {plan: fourTaskPlan});
+    passPlanReview(wt);
+    const tasks = loopTasks(wt, 'p1');
+    assert.deepEqual(tasks.map(t => [t.n, t.profile]), [
+      [1, 'strong-executor'],
+      [2, 'medium.planner'],
+      [3, 'strong-executor'],
+      [4, 'strong-executor'],
+    ]);
   });
 });

@@ -77,7 +77,7 @@ function settle(ctx, {name, refs, ref, status, touches, why, owner}) {
     if (f.entry === EVIDENCE) drafted = withLine(drafted, k, now); else text = withLine(text, k, now);
     return `${ref}: ${now}`;
   });
-  if (!done.some(Boolean)) throw refuse('already-settled', 'retry-safe', `finding ${skipped[0]}.`, NOTHING_WRITTEN);
+  if (!done.some(Boolean)) return {output: `skipped: ${skipped.join('; ')}\nNothing was changed.\n`};
   const bad = appendOnly(first, text);
   if (bad.length) throw refuse('ledger-changed', 'stop', bad[0], NOTHING_WRITTEN);
   if (text !== first) writeFileSync(join(repo, planLedger(t.name)), text);

@@ -227,9 +227,18 @@ Where: here: refactor
     assert.equal(readFileSync(evPath, 'utf8'), beforeCheck, 'active worker writes nothing');
     writeJson(join(activeHdir, 'hand.json'), {...readJson(join(activeHdir, 'hand.json')), state: 'returned', taken: true});
 
-    // Real advance writes task 2's record and refuses delivery naming beta, file and task 1.
-    assert.throws(() => advance(ctx, 'p1'), /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
+    // First advance scaffolds the missing line into change.md and names what was written (no "Nothing was written.").
+    const firstAdv = advance(ctx, 'p1');
+    assert.match(firstAdv.output, /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
+    assert.match(firstAdv.output, /Wrote 1 line\(s\) to ## Loosened tests and rules/);
+    assert.doesNotMatch(firstAdv.output, /Nothing was written\./);
     assert.match(readFileSync(evPath, 'utf8'), /Tests added \(written by the command\): `tests\/one\.test\.mjs` \["alpha"\]/);
+    const scaffoldedPlan = readFileSync(join(wt, 'plans/p1/change.md'), 'utf8');
+    assert.equal((scaffoldedPlan.match(/- `tests\/one\.test\.mjs` › beta:/g) ?? []).length, 1);
+
+    // Second advance while placeholder remains refuses without duplicating the line.
+    assert.throws(() => advance(ctx, 'p1'), /`tests\/one\.test\.mjs` › beta/);
+    assert.equal((readFileSync(join(wt, 'plans/p1/change.md'), 'utf8').match(/- `tests\/one\.test\.mjs` › beta:/g) ?? []).length, 1);
 
     // Committed code: deliverCheck refuses too.
     const lp = join(wt, 'plans/p1/ledger.md');
@@ -238,12 +247,41 @@ Where: here: refactor
     const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit;
     assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /`tests\/one\.test\.mjs` › beta \(recorded by task 1\)/);
 
-    // With an answer, both go on and the check's text lists it for the review.
+    // With an answer replacing the scaffolded placeholder, both go on and the check's text lists it for the review.
     const cp = join(wt, 'plans/p1/change.md');
-    writeFileSync(cp, `${readFileSync(cp, 'utf8')}\n# Delivery\n\n## Loosened tests and rules\n- \`tests/one.test.mjs\` › beta: replaced by \`tests/one.test.mjs\` › alpha\n`);
+    writeFileSync(cp, readFileSync(cp, 'utf8').replace('- `tests/one.test.mjs` › beta: gone: <why what it protected is gone>', '- `tests/one.test.mjs` › beta: replaced by `tests/one.test.mjs` › alpha'));
     git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'answer beta');
     assert.match(advance(ctx, 'p1', {check: true}).output, /Ready to record delivery for plan p1\./);
     const dc = deliverCheck(wt, {name: 'p1', base, project: false});
     assert.match(dc.mech, /- Tests replaced or gone: `tests\/one\.test\.mjs` › beta: replaced by `tests\/one\.test\.mjs` › alpha/);
+  });
+});
+
+test('V2: proveFixes runs test-code proofs without a diff patch, and advance --check names govkit advance on uncommitted fix proofs', async () => {
+  const {proveFixes} = await import('../../govkit/bin/lib/proof-run.mjs');
+  const {fixLinesOf} = await import('../../govkit/bin/lib/deliver-core.mjs');
+  inRepo(repo => {
+    seed(repo);
+    approveIntent(repo);
+    const wt = openAndPlan(repo, {plan: PLAN()});
+    passPlanReview(wt);
+    execute(wt, 'p1');
+    const tried = proveFixes(wt, {ref: 'HEAD', proofs: [{id: '10.7', testCode: true, test: 'node -e "process.exit(0)"', what: 'checked branch'}]});
+    assert.equal(tried.length, 1);
+    assert.equal(tried[0].ok, true);
+    assert.match(tried[0].text, /^- Fix proof: 10\.7 · test code · `node -e "process\.exit\(0\)"` · passed \(\d+(?:\.\d+)? s\) · checked branch$/);
+    assert.deepEqual(fixLinesOf(tried[0].text), [tried[0].text]);
+
+    // Uncommitted change.md with a standing delivery-review finding that is corrected -> advance --check names govkit advance.
+    const lp = join(wt, 'plans/p1/ledger.md'), head = git(wt, 'rev-parse', '--short', 'HEAD').trim();
+    const review = `\n---\n\nentry: 10\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: findings\ndate: 2026-12-28\nsession: s\nauthority: none\nbase: ${head}\nsummary: review\nreviewer: independent\n\n## Findings\n- [corrected] agreed: fix test · in use: bad · instead: fix\n`;
+    writeFileSync(lp, `${readFileSync(lp, 'utf8')}${review}`);
+    git(wt, 'add', 'plans/p1/ledger.md'); git(wt, 'commit', '-q', '-m', 'review\n\nGovkit-Action: delivery-review\nGovkit-Route: findings\nGovkit-Target: plan p1\nGovkit-To: planning\n');
+    const cp = join(wt, 'plans/p1/change.md');
+    writeFileSync(cp, `${readFileSync(cp, 'utf8')}\n# Delivery\n\n## Proof of fixes\n- 10.1: no test: comment\n`);
+    const ctx = {repo: wt, cwd: wt, kitRoot: KIT_ROOT, env: NOLAUNCH};
+    const chk = advance(ctx, 'p1', {check: true});
+    assert.match(chk.output, /govkit advance p1/);
+    assert.doesNotMatch(chk.output, /govkit deliver-check p1/);
   });
 });

@@ -14,7 +14,8 @@ import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {lengthAt} from '../../govkit/bin/lib/change-report.mjs';
 import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
-import {RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {RULES, parseShape, shapeShown} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {reviewForm} from '../../govkit/bin/lib/shape.mjs';
 import {inRepo, ctx, seed, PLAN, INTENT, intentLedger, git, fill, refused} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, seededExecuted} from './flow.mjs';
@@ -479,4 +480,77 @@ test('V6: cross-file replacement into a non-TEST path is read at delivery', () =
   git(wt, 'add', 'src/lib.rs');
   git(wt, 'commit', '-q', '-m', 'remove replacement');
   assert.throws(() => deliverCheck(wt, {name: 'p1', base}), /replacement `src\/lib\.rs` › new_case, which is not there/);
+}));
+
+test('V4: delivery-fix check scopes ## Shape to touched modules and untouched not-met ([corrected]) modules while preserving earlier met answers in shapeShown', () => inRepo(repo => {
+  seed(repo);
+  writeFileSync(join(repo, 'other.txt'), 'other\n');
+  writeFileSync(join(repo, 'third.txt'), 'third\n');
+  git(repo, 'add', 'other.txt', 'third.txt');
+  git(repo, 'commit', '-q', '-m', 'seed other and third');
+  const three = PLAN()
+    .replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n- `other.txt` · I/O · holds other\n- `third.txt` · I/O · holds third\n\n## Capability deltas')
+    .replace('## Tasks', '## Expected lengths\n- `search.txt` · 0 → 1\n- `other.txt` · 1 → 2\n- `third.txt` · 1 → 1\n\n## Tasks')
+    .replace('Write: `search.txt`', 'Write: `search.txt`, `other.txt`');
+  const wt = openAndPlan(repo, {plan: three});
+  passPlanReview(wt);
+  execute(wt);
+
+  const firstLines = [
+    ...RULES.map((r, i) => `- ${i === 0 ? '[open] ' : ''}\`search.txt\` · ${r}: ${i === 0 ? 'not met' : 'met'} · \`search.txt:1\` · ${i === 0 ? 'needs split' : 'ok'}`),
+    ...['other.txt', 'third.txt'].flatMap(p => RULES.map(r => `- \`${p}\` · ${r}: met · \`${p}:1\` · ok`)),
+  ];
+  const r1 = returned(wt, firstLines);
+  assert.equal(r1.out.state, 'returned', r1.out.output);
+  assert.match(advance(r1.c, 'p1').output, /Recorded delivery-review \(findings\)/);
+
+  const ledger = () => readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
+  const entryNum = ledger().match(/^entry: \d+$/gm).length;
+  settle(ctx(wt), {name: 'p1', refs: [`${entryNum}.1`], status: 'corrected', touches: 'delivery', why: 'fixed in other.txt · elsewhere: checked third.txt, none found'});
+
+  // Fix touches only other.txt; search.txt (prior not met, now [corrected]) and third.txt (all met) are untouched.
+  const changeFile = join(wt, 'plans', 'p1', 'change.md');
+  writeFileSync(changeFile, `${readFileSync(changeFile, 'utf8').trimEnd()}\n\n# Delivery\n\n## Proof of fixes\n- ${entryNum}.1: no test: shape judgement only\n`);
+  git(wt, 'add', 'plans/p1/ledger.md', 'plans/p1/change.md');
+  git(wt, 'commit', '-q', '-m', 'settle 4.1 and record proof of fix');
+  execute(wt, 'p1', {'other.txt': 'other\nfixed\n'});
+
+  // Hand the delivery-fix check and inspect the form and bounded note.
+  const {l} = fake(), c = handCtx(wt, {launcher: l});
+  start(c, {action: 'delivery-review', name: 'p1'});
+  initiateCheck(wt, targetOf('p1'), {stored: true});
+  const checkHand = (linesToWrite) => {
+    const id = hand(c, {name: 'p1', unit: 'delivery-review'}).id, dir = join(wt, '.govkit', 'hand', id);
+    const packet = readFileSync(join(dir, 'packet.md'), 'utf8');
+    const form = /## Result to fill[\s\S]*?\n(`{3,})[a-z]*\n([\s\S]*?)\n\1/.exec(packet)[2];
+    assert.match(packet, /Answer only the listed `## Shape` modules\./);
+    assert.doesNotMatch(packet, /`## Shape` is always answered whole\./);
+    const shapeSec = /^## Shape\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(form)?.[1] ?? '';
+    assert.match(shapeSec, /`search\.txt` · one owner/);
+    assert.match(shapeSec, /`other\.txt` · one owner/);
+    assert.doesNotMatch(shapeSec, /`third\.txt`/);
+    const part = (text, head, body) => text.replace(new RegExp(`(^## ${head}\\n)[\\s\\S]*?(?=\\n## |(?![\\s\\S]))`, 'm'), (_, h) => `${h}${body}\n`);
+    const kept = head => (new RegExp(`^## ${head}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(form)?.[1] ?? '').split('\n').filter(x => !x.startsWith('>')).join('\n').trim();
+    let text = fillText(form, {summary: 're-checked'});
+    for (const head of ['Proofs run', 'Mechanical check']) text = part(text, head, kept(head) || 'passed');
+    text = text.replace(/## Findings\nFilled in\./, '## Findings\nnone');
+    writeFileSync(join(dir, 'result.md'), part(text, 'Shape', linesToWrite.join('\n')));
+    return handWait(c, {id, timeout: 1});
+  };
+
+  // Omitting untouched search.txt (whose prior answer was [corrected] not met) is refused.
+  const missingSearch = checkHand(RULES.map(r => `- \`other.txt\` · ${r}: met · \`other.txt:1\` · ok`));
+  assert.equal(missingSearch.state, 'failed');
+  assert.match(missingSearch.output, /`search\.txt` · one owner: no answer/);
+
+  // Answering search.txt and other.txt (without untouched met third.txt) passes and preserves third.txt in shapeShown.
+  const scopedLines = ['search.txt', 'other.txt'].flatMap(p => RULES.map(r => `- \`${p}\` · ${r}: met · \`${p}:1\` · ok`));
+  const ok = checkHand(scopedLines);
+  assert.equal(ok.state, 'returned', ok.output);
+  assert.match(advance(c, 'p1').output, /Recorded delivery-review \(passed\)/);
+
+  const shown = shapeShown(parseShape(parsePlan(readFileSync(changeFile, 'utf8')).intent.targetShape), parseLedger(ledger()).entries);
+  assert.match(shown, /- `search\.txt`: 4 of 4 rules met/);
+  assert.match(shown, /- `other\.txt`: 4 of 4 rules met/);
+  assert.match(shown, /- `third\.txt`: 4 of 4 rules met/);
 }));

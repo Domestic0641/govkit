@@ -63,6 +63,7 @@ function proveFix(snap, fix, {test, reset, ceiling}) {
   const held = test(command);
   if (held.timedOut) return stopped();
   if (held.code !== 0) return unproven(id, 'failed-with-fix', `\`${command}\` does not pass with the correction in place`, failureOf(held));
+  if (fix.testCode) return {id, ok: true, why: 'proven', text: `- Fix proof: ${id} · test code · \`${command}\` · passed (${held.seconds} s) · ${fix.what}`};
   reset();
   const bad = patchProblem(snap, fix);
   if (bad) return bad;

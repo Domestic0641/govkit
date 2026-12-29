@@ -1,7 +1,7 @@
 // Pure parsers and checks for requirements, a change's capability deltas, and plans. No I/O imports.
 import {NAME, isUnwritable} from './paths.mjs';
 import {collapse} from './target-core.mjs';
-import {TASK_SLOTS, RATINGS, tierRank} from './profiles.mjs';
+import {TASK_SLOTS, RATINGS, tierRank, pickTier} from './profiles.mjs';
 import {taskCeilingProblem} from './models-core.mjs';
 import {parseChangeSections, hashSections} from './section-hash.mjs';
 import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor, planScope, instructionTask, mixedTask, isPlannerSlot} from './gates-core.mjs';
@@ -9,21 +9,13 @@ import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {codeSizeOf} from './change-report-core.mjs';
 import {planReasons, placementHighlight} from './reasons-core.mjs';
 import {PATH, commandsFor} from './proof-results.mjs'; export {PATH};
-export const ACTIONS_LABEL = 'Actions that need a yes';
+export const ACTIONS_LABEL = 'Actions that need a yes', FACTORS = ['risk', 'openness', 'reach'], PLAN_FORMAT = 'unified-1', PLAN_FORMATS = [PLAN_FORMAT];
 export {RATINGS};
-export const FACTORS = ['risk', 'openness', 'reach'];
-export const PLAN_FORMAT = 'unified-1', PLAN_FORMATS = [PLAN_FORMAT];
 export const isPlanFormat = f => PLAN_FORMATS.includes(f);
-
 const MEANING_LABELS = ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'Not included', 'Research relied on'];
-const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
-const FACTOR_LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'};
-const VERIFY_MODES = ['command', 'structural', 'observation'];
-
-const startsNone = s => /^["“‘']?none\b/i.test(String(s ?? '').trim());
-const quote = s => (s.length > 50 ? `${s.slice(0, 47)}...` : s);
-const partOf = (meaning, label) => meaning?.[Object.keys(meaning ?? {}).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
-const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
+const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'], FACTOR_LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'}, VERIFY_MODES = ['command', 'structural', 'observation'];
+const startsNone = s => /^["“‘']?none\b/i.test(String(s ?? '').trim()), quote = s => (s.length > 50 ? `${s.slice(0, 47)}...` : s);
+const partOf = (meaning, label) => meaning?.[Object.keys(meaning ?? {}).find(k => k.toLowerCase() === label.toLowerCase())] ?? '', dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 
 export const planLevel = text => follows(parsePlan(text)).planReview.level ?? 'review';
 export const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
@@ -382,6 +374,19 @@ export function planWarnings(plan, gatesConfig = null) {
   return out;
 }
 
+const writePathsOf = task => (task?.write ?? []).map(x => typeof x === 'string' ? x : x.path);
+const isHereTask = task => /^here\b/i.test(String(task?.where ?? '').trim());
+export function effectiveTaskProfile(task, {ratings = null, gatesConfig = null} = {}) {
+  if (task?.profile) return task.profile;
+  return !isHereTask(task) && gatesConfig && instructionTask(writePathsOf(task), gatesConfig)
+    ? {name: `${pickTier(ratings).tier}.planner`, reason: 'default for instruction-only task', defaulted: true} : null;
+}
+function floorReasons({tasks, verify, ratings, execution, gatesConfig}) {
+  const risk = RATINGS.includes(ratings?.risk) ? ratings.risk : 'high', ex = gatesConfig.thresholds.execution;
+  return [risk === 'high' && 'risk is high', ex.inContextRequireUnprotected && execution.protected && 'touches a protected surface',
+    tasks.length >= ex.loopMinTasks && `plan has ${tasks.length} tasks (loop floor is ${ex.loopMinTasks})`,
+    verify !== ex.inContextVerify && `verify mode is ${verify} (requires ${ex.inContextVerify})`].filter(Boolean);
+}
 export function checkPlan(plan, {research = null, placeholders = [], forAsk = false, due = null, format = undefined, gatesConfig = null, ceiling = null, kitSource = false} = {}) {
   const out = [], p = plan ?? {}, rated = Boolean(p.ratings?.present);
   const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify || t.fresh) ? PLAN_FORMAT : null) : null;
@@ -439,8 +444,8 @@ export function checkPlan(plan, {research = null, placeholders = [], forAsk = fa
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const [k, v] of [['Realizes', t.realizes], ['Proof', t.proof], ['Where', t.where]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
-    const writes = (t.write ?? []).map(x => typeof x === 'string' ? x : x.path), here = /^here\b/i.test(String(t.where ?? '').trim()), instructions = !here && instructionTask(writes, gatesConfig);
-    if (instructions && !isPlannerSlot(t.profile?.name)) out.push(`${who}: it writes only agent instructions, so name a planner tier: "Profile: <low|medium|high>.planner: <reason>"`);
+    const writes = writePathsOf(t), here = isHereTask(t), instructions = !here && instructionTask(writes, gatesConfig), profile = effectiveTaskProfile(t, {ratings, gatesConfig});
+    if (instructions && !isPlannerSlot(profile?.name)) out.push(`${who}: it writes only agent instructions, so name a planner tier: "Profile: <low|medium|high>.planner: <reason>"`);
     if (t.profile) {
       if (!TASK_SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${TASK_SLOTS.join(', ')}`);
       else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
@@ -450,8 +455,8 @@ export function checkPlan(plan, {research = null, placeholders = [], forAsk = fa
     for (const s of t.steps ?? []) if (!s.text) out.push(`${who}: step ${s.n}.${s.m} does not say what becomes true`);
     const anchor = parseWarmAnchor(t.where);
     if (gatesConfig && here && !anchor) out.push(`${who}: Where: here needs a non-placeholder boundary`);
-    const execution = gatesConfig ? evaluateTaskExecution({files: writes, taskCount: tasks.length, pendingCount: tasks.length, where: t.where ?? '', ratings, capabilityDeltas, verify: t.verify || 'command'}, gatesConfig) : null;
-    if (execution && here && anchor && execution.mode !== 'in-context') out.push(`${who}: warm anchor cannot bypass the execution floor`);
+    const verify = t.verify || 'command', execution = gatesConfig ? evaluateTaskExecution({files: writes, taskCount: tasks.length, pendingCount: tasks.length, where: t.where ?? '', ratings, capabilityDeltas, verify}, gatesConfig) : null;
+    if (execution && here && anchor && execution.mode !== 'in-context') out.push(`${who}: Where: here with a warm anchor cannot bypass the execution floor (${floorReasons({tasks, verify, ratings, execution, gatesConfig}).join('; ')}); write "Where: a worker"`);
     if (fmt && (format !== undefined || t.fresh)) out.push(...taskProofGaps(t).stop.map(x => `${who}: ${x}`));
     hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
   }
@@ -460,7 +465,6 @@ export function checkPlan(plan, {research = null, placeholders = [], forAsk = fa
 }
 
 export const dueHeadings = (headings, whens, holds) => headings.filter(h => isDue(whens?.[h], holds));
-
 export function pathsIn(line, slash) {
   const out = [];
   for (const m of String(line).matchAll(/`([^`]+)`/g)) {
@@ -476,10 +480,7 @@ export function pathsIn(line, slash) {
 // ---- owner asks: the plan and the completion stop
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
 
-export const PLAN_YES = 'The plan is built and checked, and you are asked to accept it.';
-export const NO_ACTIONS = "None are needed beyond this change's own branch and the project's publishing setting.";
-export const ACTIONS_ONLY = 'Only the actions listed above are taken; any other stops the work and is asked about alone.';
-const DECISIONS_HEAD = '### Decisions for you';
+export const PLAN_YES = 'The plan is built and checked, and you are asked to accept it.', NO_ACTIONS = "None are needed beyond this change's own branch and the project's publishing setting.", ACTIONS_ONLY = 'Only the actions listed above are taken; any other stops the work and is asked about alone.', DECISIONS_HEAD = '### Decisions for you';
 
 // The path the ratings give (workflow R2): the fast path for all-low unprotected work; isolation and plan review otherwise.
 // `way` repeats `path` for callers that compare it before and after a rating change.
@@ -497,14 +498,13 @@ export function follows(input, gatesConfig) {
 const ratingLines = r => FACTORS.map(f => `- ${f[0].toUpperCase() + f.slice(1)}: ${r?.[f]?.rating || 'missing'}${r?.[f]?.reason ? `: ${r[f].reason}` : ''}`);
 const afterYes = (plan, gatesConfig) => { const f = follows(plan, gatesConfig); return `After your yes: the plan is built and checked${f.freshDelivery ? ' by a fresh reviewer' : ''}, and you are asked to accept it.`; };
 
-function workerMixLines(plan, slots = null) {
-  const tasks = plan?.tasks ?? [], execCount = tasks.filter(t => t.profile?.name === 'executor').length;
-  const strongTasks = tasks.filter(t => t.profile?.name === 'strong-executor'), exceptions = tasks.filter(t => t.profile?.name && tierRank(t.profile.name) >= 0);
+function workerMixLines(plan, slots = null, gatesConfig = null) {
+  const tasks = (plan?.tasks ?? []).map(t => ({t, p: effectiveTaskProfile(t, {ratings: plan?.ratings, gatesConfig})})), execCount = tasks.filter(({p}) => p?.name === 'executor').length;
+  const strongTasks = tasks.filter(({p}) => p?.name === 'strong-executor'), exceptions = tasks.filter(({p}) => p?.name && tierRank(p.name) >= 0);
   if (!execCount && !strongTasks.length && !exceptions.length) return [];
-  const out = execCount || strongTasks.length ? [`Workers: ${execCount} executor, ${strongTasks.length} strong-executor`] : [];
-  for (const t of strongTasks) out.push(`- task ${t.n}: strong-executor — ${t.profile.reason}`);
-  for (const t of exceptions) { const s = slots?.[t.profile.name]; out.push(`- Exception: task ${t.n} on ${t.profile.name}${s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : ''} — ${t.profile.reason}`); }
-  return out;
+  return [...(execCount || strongTasks.length ? [`Workers: ${execCount} executor, ${strongTasks.length} strong-executor`] : []),
+    ...strongTasks.map(({t, p}) => `- task ${t.n}: strong-executor — ${p.reason}`),
+    ...exceptions.map(({t, p}) => { const s = slots?.[p.name]; return `- Exception: task ${t.n} on ${p.name}${s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : ''} — ${p.reason}`; })];
 }
 
 export function decisionsShown(plan) {
@@ -516,7 +516,7 @@ export function decisionsShown(plan) {
 // The Plan ask (workflow R1): what will be built, the ratings, the actions that need a yes, and the owner's choice.
 export function planShown(plan, {slots = null, intentChanged = false, gatesConfig = null} = {}) {
   const part = label => { const t = partOf(plan?.meaning, label); return t ? ['', `### ${label}`, '', t] : []; }, rules = placementHighlight(plan);
-  const mix = workerMixLines(plan, slots), ex = plan?.executionExceptions;
+  const mix = workerMixLines(plan, slots, gatesConfig), ex = plan?.executionExceptions;
   const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'), ...part('Expected lengths'), ...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
     ...(!ex || ex.none || !ex.text?.trim() ? [] : ['', '### Execution exceptions', '', ex.text.trim()]), ...(mix.length ? ['', ...mix] : []), '',
     '### The ratings', '', ...ratingLines(plan.ratings), '', afterYes(plan, gatesConfig)].join('\n');

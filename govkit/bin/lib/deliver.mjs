@@ -25,7 +25,7 @@ import {decideRuns, deferredAction, ceilingOf} from './delivery-choice-core.mjs'
 import {verdictOf, passesRun, selectedProjectRun, fixOutcome, reuseAttribution, runProofNode, coveredProofNode, reusedProofNode, observationProofNode, projectResult, diffFromPlan, assembleReport} from './delivery-report-core.mjs';
 import {codeSizeOf} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine, treeLengthAt} from './change-report.mjs';
-import {deliveryReasons, replacedOrGoneLine} from './reasons-core.mjs';
+import {deliveryReasons, replacedOrGoneLine, missingLoosenedLines} from './reasons-core.mjs';
 import {parseTestsThatGo, testTimeLine} from './refactor-tests-core.mjs';
 import {isKitSource} from './install.mjs';
 import {ARTIFACT_MAX, run, snapshotAt, dropSnapshot, proveFixes} from './proof-run.mjs';
@@ -235,17 +235,24 @@ const fixSpecAt = (repo, name, ref, code) => {
   const proofs = ids.length ? parseFixProofs(parsePlan(readAt(repo, ref, changeFile(name)) ?? planAt(repo, ref, name) ?? '').delivery?.fixProofs ?? '').filter(p => ids.includes(p.id)) : [];
   return {ids, proofs, id: ids.length ? fingerprint({code, ids, proofs}) : null};
 };
+const changedSinceLastReview = (repo, name, lastReview, fixIds, head) => {
+  if (!fixIds.length) return null;
+  const revBase = lastReview ? hv(lastReview, 'base') : '';
+  if (!revBase || !commitOf(repo, revBase)) return [];
+  return (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, revBase), codeTree(repo, head)], {soft: true}) ?? '').split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && !f.startsWith('plans/'));
+};
 // What refuses delivery before a run begins (the commit) or at the end of execute (`worktree`: the files as they stand).
-function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
+export function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
   const commit = headOf(repo), head = worktree ? worktreeTree(repo) : commit, text = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
-  if (!text) return {reasons: [], facts: null, reviewLine: '', fixIds: []};
+  if (!text) return {reasons: [], facts: null, reviewLine: '', missingLoosened: []};
   const plan = parsePlan(text), facts = readChangeFacts(repo, {from: startOf(repo, commit, base), head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
   const testFiles = readTestFiles(repo, head, parseTestsThatGo(plan).items.flatMap(x => [x.file, x.replacedBy?.file])), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
-  const fixIds = fixesToProve(standingReviews(ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false)).at(-1));
-  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence, fixIds});
-  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence}), fixIds};
+  const lastReview = standingReviews(ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false)).at(-1), fixIds = fixesToProve(lastReview);
+  const changedSinceReview = changedSinceLastReview(repo, name, lastReview, fixIds, head);
+  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence, fixIds, changedSinceReview});
+  const missingLoosened = missingLoosenedLines({plan, facts, testFiles, evidence});
+  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence}), missingLoosened};
 }
-export const deliveryProblemsFor = (repo, opts) => deliveryCheckData(repo, opts).reasons;
 // ---- deliverCheck
 const checkOpts = raw => ({tasks: null, limit: 120, project: true, prior: [], say: null, clock: Date.now, spawn: spawnSync, ...Object.fromEntries(Object.entries(raw ?? {}).filter(([, v]) => v !== undefined))});
 const readCheckConfig = (repo, project) => { if (!project) return {c: null, bad: null}; try { return {c: readConfig(repo, trustRef(repo)).check, bad: null}; } catch (e) { return {c: null, bad: firstLine(e)}; } };
@@ -377,9 +384,12 @@ function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true, fresh
   return {dc, running: false, state: dc.state, output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n')};
 }
 
-function refuseUncommittedProofs(repo, name) {
+export function uncommittedFixProofs(repo, name) {
   const fixIds = fixesToProve(standingReviews(ledgerEntries(readAt(repo, worktreeTree(repo), planLedger(name)) ?? '', false)).at(-1));
-  if (fixIds.length && git(repo, ['status', '--porcelain', '--', changeFile(name), planLedger(name)], {soft: true})?.trim()) throw refuse('uncommitted-records', 'retry-safe', `change.md or ledger.md of ${name} has edits that are not committed, and the proofs of its fixes are read from the commit; run: govkit advance ${name}`, NOTHING_WRITTEN);
+  return Boolean(fixIds.length && git(repo, ['status', '--porcelain', '--', changeFile(name), planLedger(name)], {soft: true})?.trim());
+}
+function refuseUncommittedProofs(repo, name) {
+  if (uncommittedFixProofs(repo, name)) throw refuse('uncommitted-records', 'retry-safe', `change.md or ledger.md of ${name} has edits that are not committed, and the proofs of its fixes are read from the commit; run: govkit advance ${name}`, NOTHING_WRITTEN);
 }
 export const deliverCheckCommand = (...a) => inCommand(() => deliverCheckCommandRun(...a));
 function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh = false}) {

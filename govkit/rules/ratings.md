@@ -48,7 +48,7 @@ Rate what starts at Intent as a first guess; make it firm in the plan. A worker 
 Give each slice a kind, not a model:
 
 - **`mechanical` → `executor`:** uniform transforms, flag renames, boilerplate pure-core tests, repo inventories.
-- **`standard` → `strong-executor`:** the plan settled the contract. A delegated task that names no Profile runs here.
+- **`standard` → `strong-executor`:** the plan settled the contract. Any other delegated task that names no Profile runs here.
 - **`complex` → in-context with the planner,** or a planner tier with a one-line reason: architectural refactors, collapsing tangled seams, unknown root causes.
 - **Agent instructions → planner tier,** in a task of their own (`instruction_surfaces` in `govkit/config/gates.yaml`).
 
