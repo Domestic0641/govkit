@@ -13,7 +13,7 @@ import {parseExceptionTuples, exceptionCovers} from './models-core.mjs';
 
 const hasTask = (xs, n) => xs instanceof Set ? xs.has(n) : Array.isArray(xs) && xs.includes(n);
 export const planCapabilityDeltas = plan => planScope(plan).capabilityDeltas;
-export function planRatingsOf(plan) {
+function planRatingsOf(plan) {
   const r = plan?.ratings ?? {};
   return {risk: r.risk?.rating || 'high', openness: r.openness?.rating || 'high', reach: r.reach?.rating || 'high'};
 }
@@ -185,52 +185,70 @@ const taskBatchProfile = (chosen, assignments, {plan, gatesConfig}) => {
   const profiles = chosen.map(one => effectiveTaskProfile(one, {ratings: plan?.ratings, gatesConfig}) ?? {name: DEFAULT_TASK_WORKER, reason: `default for task ${one.n}`});
   return {instructions: allInstr, taskProfile: highestTaskProfile(profiles)};
 };
-export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks, quickCheck = null, findingIds = null}) {
-  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
-  const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
-  if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
-  if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
-  const have = plan.tasks.map(x => x.n);
-  for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
-  const found = findingsOf(ledgerText);
-  let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
+const noTask = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
+function deliveryReviewFixLines(ledger, found, findingIds) {
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
   const drLines = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number) : [];
   const wanted = Array.isArray(findingIds) && findingIds.length ? new Set(findingIds.map(String)) : null;
   const active = f => f.status === 'open' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text));
-  const fix = drLines.filter(f => active(f) && (!wanted || wanted.has(idOf(f)))).map(f => f.line);
-  const drNotes = drLines.filter(f => f.status === 'note').map(f => f.line);
-  if (tasks.length > 1 && !fix.length) throw no(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
-  const chosen = tasks.map(n => plan.tasks.find(x => x.n === n));
-  const blocks = chosen.map(one => {
+  return {dr, fix: drLines.filter(f => active(f) && (!wanted || wanted.has(idOf(f)))).map(f => f.line), drNotes: drLines.filter(f => f.status === 'note').map(f => f.line)};
+}
+function selectedTasks({plan, tasks, hasFix}) {
+  if (tasks === undefined) throw noTask('tasks are handed by number: give --tasks <n,…>.');
+  if (tasks === null) throw noTask('--tasks takes task numbers like 1,2.');
+  const have = plan.tasks.map(x => x.n), missing = tasks.find(n => !have.includes(n));
+  if (missing !== undefined) throw noTask(`the plan has no task ${missing}; its tasks are ${have.join(', ') || 'none'}.`);
+  if (tasks.length > 1 && !hasFix) throw noTask(`tasks ${tasks.join(',')} are a batch, and a task is handed on its own so that its return can be checked: hand one task per call, and the other tasks separately.`);
+  return tasks.map(n => plan.tasks.find(x => x.n === n));
+}
+function chosenTaskBlocks({text, plan, chosen, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}) {
+  return chosen.map(one => {
     if (admitTaskExecution(one, {plan, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks}).mode === 'in-context') throw refuse('planner-only', 'retry-safe', `task ${one.n} names its Where line as here: the planner does it, and a hand cannot take that over; hand only the tasks a worker owns, and do this one yourself.`, NOTHING_WRITTEN);
     const block = taskBlockOf(text, one.n);
-    if (!block) throw no(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
+    if (!block) throw noTask(`the plan's text has no block "### ${one.n}." for task ${one.n}; write its heading as "### ${one.n}. <title>".`);
     return block;
   });
-  const assignments = chosen.map(one => assignmentOf(one, {actions: one.actions}));
-  const {instructions, taskProfile} = taskBatchProfile(chosen, assignments, {plan, gatesConfig});
+}
+function mergeTaskAssignments(chosen, assignments, commit) {
   const uniq = xs => [...new Set(xs)];
   const mergedWrite = uniq(assignments.flatMap(a => a.write)), mergedRead = uniq(assignments.flatMap(a => a.read)), mergedActions = uniq(assignments.flatMap(a => a.actions));
-  const assignment = tasks.length === 1
-    ? {...assignments[0], commit}
-    : {task: tasks[0], warmAnchor: null, title: chosen.map(x => x.title).join('; '), write: mergedWrite, read: mergedRead, verify: assignments.some(a => a.verify === 'command') ? 'command' : assignments[0].verify, proof: assignments[0].proof, actions: mergedActions, commit};
-  const quickCmd = Array.isArray(quickCheck) ? quickCheck.join(' ') : String(quickCheck ?? '').trim();
-  const quickLine = quickCmd && needsQuickCheck(assignment.write) ? [`- Quick check: \`${quickCmd}\` has to pass as well, after your last edit. Correct what your work caused. If it takes more than 10 seconds, stop it and go on.`] : [];
-  const terms = tasks.length === 1
-    ? {heading: `The terms of task ${assignment.task}`, body: [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`]), `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`, ...quickLine, ...proofTerms(plan, chosen[0], ledgerText)].join('\n')}
-    : {heading: `The terms of tasks ${tasks.join(',')}`, body: [...assignments.flatMap(a => a.proof.command == null ? [] : [`- Task ${a.task} command: \`${a.proof.command}\`${a.proof.expected ? ` (${a.proof.expected})` : ''}`]), `- Write: ${mergedWrite.join(', ') || 'none'}`, `- Read: ${mergedRead.join(', ') || 'none'}`, ...(mergedActions.length ? [`- Actions: ${mergedActions.join('; ')}`] : []), ...quickLine, ...chosen.flatMap(one => proofTerms(plan, one, ledgerText))].join('\n')};
-  const inputs = [...chosen.map((one, i) => ({heading: `Task ${one.n}`, body: fence(blocks[i].text).join('\n')})), terms];
+  const assignment = chosen.length === 1 ? {...assignments[0], commit}
+    : {task: chosen[0].n, warmAnchor: null, title: chosen.map(x => x.title).join('; '), write: mergedWrite, read: mergedRead, verify: assignments.some(a => a.verify === 'command') ? 'command' : assignments[0].verify, proof: assignments[0].proof, actions: mergedActions, commit};
+  return {assignment, mergedWrite, mergedRead, mergedActions};
+}
+const taskProofLines = (single, assignment, assignments) => single
+  ? [...(assignment.proof.command == null ? [] : [`- Command: \`${assignment.proof.command}\``]), ...(assignment.proof.expected == null ? [] : [`- Expected: ${assignment.proof.expected}`])]
+  : assignments.flatMap(a => a.proof.command == null ? [] : [`- Task ${a.task} command: \`${a.proof.command}\`${a.proof.expected ? ` (${a.proof.expected})` : ''}`]);
+const quickCheckLine = (quickCheck, write) => { const cmd = Array.isArray(quickCheck) ? quickCheck.join(' ') : String(quickCheck ?? '').trim(); return cmd && needsQuickCheck(write) ? [`- Quick check: \`${cmd}\` has to pass as well, after your last edit. Correct what your work caused. If it takes more than 10 seconds, stop it and go on.`] : []; };
+function taskTermsInput({tasks, chosen, assignments, assignment, mergedWrite, mergedRead, mergedActions, plan, ledgerText, quickCheck}) {
+  const single = tasks.length === 1;
+  const actions = !single && mergedActions.length ? [`- Actions: ${mergedActions.join('; ')}`] : [];
+  const body = [...taskProofLines(single, assignment, assignments), `- Write: ${(single ? assignment.write : mergedWrite).join(', ') || 'none'}`, `- Read: ${(single ? assignment.read : mergedRead).join(', ') || 'none'}`, ...actions, ...quickCheckLine(quickCheck, assignment.write), ...chosen.flatMap(one => proofTerms(plan, one, ledgerText))];
+  return {heading: single ? `The terms of task ${assignment.task}` : `The terms of tasks ${tasks.join(',')}`, body: body.join('\n')};
+}
+function taskContextInputs({chosen, blocks, terms, plan, found, ledger, dr, fix, drNotes, drafted}) {
   const taskLower = chosen.map((one, i) => `${one.realizes.toLowerCase()}\n${blocks[i].text.toLowerCase()}`).join('\n');
-  for (const label of ['What changes where', 'Decisions', 'Documentation']) {
-    if ((label === 'Decisions' ? /\bdecisions?\b/ : new RegExp(`\\b${label.toLowerCase().replace(/ /g, '\\s+')}\\b`)).test(taskLower) && plan.meaning[label]) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
-  }
+  const meanings = ['What changes where', 'Decisions', 'Documentation'].filter(l => plan.meaning[l] && (l === 'Decisions' ? /\bdecisions?\b/ : new RegExp(`\\b${l.toLowerCase().replace(/ /g, '\\s+')}\\b`)).test(taskLower)).map(l => ({heading: `Meaning: ${l}`, body: plan.meaning[l]}));
+  const inputs = [...chosen.map((one, i) => ({heading: `Task ${one.n}`, body: fence(blocks[i].text).join('\n')})), terms, ...meanings];
   const notes = found.filter(f => f.status === 'note' && hv(ledger.find(e => e.number === f.entry) ?? {header: []}, 'kind') === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
   if (notes.length) inputs.push({heading: 'Notes from the plan review', body: notes.join('\n')});
   if (fix.length) inputs.push({heading: 'Before you fix', body: 'Look for the same fault in the other places of this change first. Fix every place inside your Write list together. Under `## Done`, say where you looked and what you found, and name any place outside your Write list.'}, {heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   if (drNotes.length) inputs.push({heading: `Delivery review entry ${dr.number}: notes (for context only, not to fix)`, body: drNotes.join('\n')});
-  inputs.push(...chosen.flatMap(one => earlierInputs(one.n, drafted, ledger)));
-  return {numbers: tasks, inputs, taskProfile, instructions, isFixRound: fix.length > 0, reviewEntry: fix.length > 0 ? (dr?.number ?? null) : null, assignment, intro: TASK_INTRO};
+  return [...inputs, ...chosen.flatMap(one => earlierInputs(one.n, drafted, ledger))];
+}
+export function tasksPacket({text, plan, tasks, commit, ledgerText = '', drafted = [], gatesConfig, pendingCount, reopenedTasks, freshWarmTasks, quickCheck = null, findingIds = null}) {
+  assertAdmissionInputs({gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
+  const found = findingsOf(ledgerText);
+  let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
+  const {dr, fix, drNotes} = deliveryReviewFixLines(ledger, found, findingIds);
+  const chosen = selectedTasks({plan, tasks, hasFix: fix.length > 0});
+  const blocks = chosenTaskBlocks({text, plan, chosen, gatesConfig, pendingCount, reopenedTasks, freshWarmTasks});
+  const assignments = chosen.map(one => assignmentOf(one, {actions: one.actions}));
+  const {instructions, taskProfile} = taskBatchProfile(chosen, assignments, {plan, gatesConfig});
+  const merged = mergeTaskAssignments(chosen, assignments, commit);
+  const terms = taskTermsInput({tasks, chosen, assignments, ...merged, plan, ledgerText, quickCheck});
+  const inputs = taskContextInputs({chosen, blocks, terms, plan, found, ledger, dr, fix, drNotes, drafted});
+  return {numbers: tasks, inputs, taskProfile, instructions, isFixRound: fix.length > 0, reviewEntry: fix.length > 0 ? dr.number : null, assignment: merged.assignment, intro: TASK_INTRO};
 }
 
 export const LOOP_OWNER = 'loop';
@@ -329,32 +347,49 @@ export function exceptionContextOf({ledgerText, planText, slots}) {
   return {slots, exceptions: {text, phase: 'approved', approvedHash: approvedHashOf(part(ap.body ?? '', /^## Approved\s*$/, /^## /) ?? ''), currentHash}};
 }
 
-export function validateExceptionLaunch({launch, entry, approvalCommit, apTaskHash, headPlanText} = {}) {
-  const no = why => ({ok: false, why});
-  if (!launch || (launch.unit && launch.unit !== 'tasks')) return no('only task launches can be covered by a plan execution exception');
-  if (!Number.isInteger(launch.task) || launch.task <= 0) return no('launch has no valid task number');
-  if (!launch.taskHash || typeof launch.taskHash !== 'string') return no('launch has no taskHash');
-  const provider = String(launch.provider ?? '').trim(), model = String(launch.model ?? '').trim(), effort = String(launch.effort ?? '').trim().toLowerCase();
-  if (!provider || !model || !effort) return no('launch has no resolved provider, model and effort');
-  if (!entry || typeof entry !== 'object') return no('no approval entry');
+const firstFail = checks => checks.find(([bad]) => bad)?.[1] ?? null;
+const nonEmpty = v => typeof v === 'string' && v.trim() !== '';
+const isSingleHand = (kind, route, body) => kind === 'owner-answer' || route === 'single-hand exception' || /^- hand:[ \t]*/m.test(body ?? '');
+const cleanStr = v => String(v ?? '').trim();
+function validateExceptionTarget(launch) {
+  if (!launch || (launch.unit && launch.unit !== 'tasks')) return {ok: false, why: 'only task launches can be covered by a plan execution exception'};
+  const provider = cleanStr(launch.provider), model = cleanStr(launch.model), effort = cleanStr(launch.effort).toLowerCase();
+  const why = firstFail([[!Number.isInteger(launch.task) || launch.task <= 0, 'launch has no valid task number'], [!nonEmpty(launch.taskHash), 'launch has no taskHash'], [!provider || !model || !effort, 'launch has no resolved provider, model and effort']]);
+  return why ? {ok: false, why} : {ok: true, task: launch.task, provider, model, effort};
+}
+function validateExceptionApproval(entry, approvalCommit, apTaskHash) {
+  if (!entry || typeof entry !== 'object') return {ok: false, why: 'no approval entry'};
   const kind = hv(entry, 'kind'), route = hv(entry, 'route'), approved = hv(entry, 'approved'), ownerWords = hv(entry, 'authority').trim();
-  if (kind === 'owner-answer' || route === 'single-hand exception' || /^- hand:[ \t]*/m.test(entry.body ?? '')) return no('single-hand exception entries cannot be replayed without fresh --owner words');
-  if (kind !== 'approval') return no(`entry kind "${kind || 'unknown'}" does not authorize execution exceptions`);
-  if (['findings', 'blocked', 'withdrawn'].includes(route)) return no(`route "${route}" does not authorize execution exceptions`);
-  if (!approved || INTENT_ONLY.includes(approved)) return no('planning-only approval does not authorize execution exceptions');
-  if (!ownerWords) return no('approval entry has no owner authority words');
-  if (!approvalCommit || typeof approvalCommit !== 'string' || !approvalCommit.trim()) return no('approval entry has no committed approvalCommit');
-  if (!apTaskHash) return no('task is absent at approval commit');
+  const why = firstFail([
+    [isSingleHand(kind, route, entry.body), 'single-hand exception entries cannot be replayed without fresh --owner words'],
+    [kind !== 'approval', `entry kind "${kind || 'unknown'}" does not authorize execution exceptions`],
+    [['findings', 'blocked', 'withdrawn'].includes(route), `route "${route}" does not authorize execution exceptions`],
+    [!approved || INTENT_ONLY.includes(approved), 'planning-only approval does not authorize execution exceptions'],
+    [!ownerWords, 'approval entry has no owner authority words'],
+    [!nonEmpty(approvalCommit), 'approval entry has no committed approvalCommit'],
+    [!apTaskHash, 'task is absent at approval commit'],
+  ]);
+  return why ? {ok: false, why} : {ok: true, ownerWords, approvalCommit: approvalCommit.trim()};
+}
+function validateExceptionMatch(entry, headPlanText, target) {
   const approvedBody = part(entry.body ?? '', /^## Approved\s*$/, /^## /) ?? '';
   const approvedExceptionsHash = approvedHashOf(approvedBody);
-  let headSections; try { headSections = parseChangeSections(headPlanText); } catch (e) { return no(`plan at HEAD cannot be parsed: ${firstLine(e)}`); }
-  if (!approvedExceptionsHash) return no('approval entry has no plan.exceptions hash');
-  if (approvedExceptionsHash !== hashExecutionExceptions(headSections.plan.exceptions)) return no('Execution exceptions changed since approval');
-  const headExceptionsText = headSections.plan.exceptions;
+  let headSections; try { headSections = parseChangeSections(headPlanText); } catch (e) { return {ok: false, why: `plan at HEAD cannot be parsed: ${firstLine(e)}`}; }
+  if (!approvedExceptionsHash) return {ok: false, why: 'approval entry has no plan.exceptions hash'};
+  if (approvedExceptionsHash !== hashExecutionExceptions(headSections.plan.exceptions)) return {ok: false, why: 'Execution exceptions changed since approval'};
   const shownBody = part(entry.body ?? '', /^## Shown to the owner\s*$/, /^## /) ?? '';
-  const candidates = [...parseExceptionTuples(headExceptionsText), ...parseExceptionTuples(shownBody), ...parseExceptionTuples(approvedBody)];
-  if (!exceptionCovers(candidates, {task: launch.task, provider, model, effort})) return no(`no structured execution exception covers task ${launch.task} on ${provider} ${model} (${effort})`);
-  return {ok: true, ownerWords, approvalCommit: approvalCommit.trim(), exceptionsHash: approvedExceptionsHash};
+  const candidates = [...parseExceptionTuples(headSections.plan.exceptions), ...parseExceptionTuples(shownBody), ...parseExceptionTuples(approvedBody)];
+  if (!exceptionCovers(candidates, target)) return {ok: false, why: `no structured execution exception covers task ${target.task} on ${target.provider} ${target.model} (${target.effort})`};
+  return {ok: true, exceptionsHash: approvedExceptionsHash};
+}
+export function validateExceptionLaunch({launch, entry, approvalCommit, apTaskHash, headPlanText} = {}) {
+  const target = validateExceptionTarget(launch);
+  if (!target.ok) return target;
+  const approval = validateExceptionApproval(entry, approvalCommit, apTaskHash);
+  if (!approval.ok) return approval;
+  const match = validateExceptionMatch(entry, headPlanText, target);
+  if (!match.ok) return match;
+  return {ok: true, ownerWords: approval.ownerWords, approvalCommit: approval.approvalCommit, exceptionsHash: match.exceptionsHash};
 }
 
 // Questions ({pos, raw}: their position in the draft) and the reports answering them, numbered from `first` (the first free research number);

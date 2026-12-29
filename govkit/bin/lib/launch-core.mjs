@@ -68,7 +68,7 @@ export function sessionOpenOf(o) {
 
 // ---- The timed wake-up of a session: cron and wake-time math
 // {minute, hour, day, month} of a moment in a time zone.
-export function clockIn(date, timeZone) {
+function clockIn(date, timeZone) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'}).formatToParts(date).map(x => [x.type, Number(x.value)]));
   return {minute: p.minute, hour: p.hour, day: p.day, month: p.month};
 }
@@ -84,7 +84,7 @@ export function wakeTimes({first, every = 10, within = 60, now}) {
 }
 // The cron line of moments that fall in one hour of one day: their minutes as a list, then that hour, day and month.
 export function cronOfHour(times, timeZone) { const c = clockIn(times[0], timeZone); return `${times.map(t => clockIn(t, timeZone).minute).join(',')} ${c.hour} ${c.day} ${c.month} *`; }
-export const hourOf = (d, timeZone) => { const c = clockIn(d, timeZone); return `${c.month}-${c.day}-${c.hour}`; };
+const hourOf = (d, timeZone) => { const c = clockIn(d, timeZone); return `${c.month}-${c.day}-${c.hour}`; };
 // The moments of one timer: `first`, then every `every` minutes while within `within` minutes of it, kept to the hour of the first. `until` (a Date) drops later ones.
 export function timerTimes({first, every, within, now, timeZone, until = null}) {
   const all = wakeTimes({first, every, within, now}), h = hourOf(all[0], timeZone);

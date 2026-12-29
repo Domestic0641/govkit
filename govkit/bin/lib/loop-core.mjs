@@ -7,11 +7,12 @@ import {assignmentOf, pathIn} from './plan.mjs';
 import {usableSnapshot, draftOutcomes} from './deliver-core.mjs';
 import {parseExtraFiles, outsideWrite} from './hand-core.mjs';
 
-export const LOOP_VERSION = 1, LOOP_MARKER = 'govkit loop started';
-export const loopFile = plan => `loop-${plan}.json`;
+const LOOP_VERSION = 1;
+export const LOOP_MARKER = 'govkit loop started';
+const loopFile = plan => `loop-${plan}.json`;
 export const loopPath = (repo, plan) => join(repo, HAND, loopFile(plan));
 export const DEFAULT_LIMITS = {wait: 3600, proof: 300};
-export const LOOP_TEXT_MAX = 4000;
+const LOOP_TEXT_MAX = 4000;
 const iso = ms => new Date(ms).toISOString();
 const boundedText = (v, max) => { const s = String(v ?? '').replace(/\s+$/, ''); return s.length > max ? `${s.slice(0, max)}\n… (cut after ${max} characters)` : s; };
 const newRun = ms => `loop-${iso(ms).replace(/\D/g, '').slice(0, 14)}`;
@@ -86,34 +87,43 @@ export function authorizedPaths({dirty = [], entries = [], tasks = [], left = {}
   const asLeft = p => Object.hasOwn(left, p) && left[p] === (current[p] ?? null);
   return [...new Set((dirty ?? []).filter(p => pathIn(p, allowed) || asLeft(p)))];
 }
-export function validate(state, rec, got = {}) {
-  const hand = got.hand ?? null;
-  if (hand && ((state.seen ?? []).includes(hand) || rec.attempts.slice(0, -1).some(a => a.hand === hand && a.settled))) return {verdict: 'duplicate', why: `the result of hand ${hand} was already read`};
+const isDuplicateHand = (state, rec, hand) => Boolean(hand) && ((state.seen ?? []).includes(hand) || rec.attempts.slice(0, -1).some(a => a.hand === hand && a.settled));
+function validateEnvelope(state, rec, got) {
+  if (isDuplicateHand(state, rec, got.hand)) return {verdict: 'duplicate', why: `the result of hand ${got.hand} was already read`};
   if (!got || got.state !== 'returned') return {verdict: 'malformed', why: `the worker came back ${got?.state ?? 'with nothing'}, not with a result`};
   if (got.run != null && got.run !== state.run) return {verdict: 'mismatch', why: `the result belongs to run ${got.run}, and this run is ${state.run}`};
   if (got.task != null && Number(got.task) !== rec.n) return {verdict: 'mismatch', why: `the result is for task ${got.task}, not task ${rec.n}`};
+  return null;
+}
+function validateEntryIdentity(state, rec, e) {
+  if (hv(e, 'kind') !== 'evidence') return {verdict: 'mismatch', why: `the entry is a ${hv(e, 'kind') || 'entry with no kind'}, and the task asks for evidence`};
+  if (hv(e, 'plan') && hv(e, 'plan') !== state.plan) return {verdict: 'mismatch', why: `the entry is for plan ${hv(e, 'plan')}, not ${state.plan}`};
+  if (Number(hv(e, 'task')) !== rec.n) return {verdict: 'mismatch', why: `the entry is for task ${hv(e, 'task') || 'none'}, not task ${rec.n}`};
+  return null;
+}
+function validateEntryOutcome(text, e) {
+  const outcome = String(hv(e, 'outcome') ?? '').trim().toLowerCase();
+  if (outcome === 'blocked') return {verdict: 'blocked', why: 'the worker reports a blocker', text, entry: e};
+  const authority = (String(e.body ?? '').split('\n').find(l => /^-\s*\[open\]/.test(l) && /touches:\s*(purpose|items?|meaning|spec|authority)\b/i.test(l)) ?? '').trim();
+  if (authority) return {verdict: 'blocked', why: `an open finding touches what only the owner decides: ${authority}`, text, entry: e};
+  return outcome !== 'done' ? {verdict: 'failed', why: `the result says "${hv(e, 'outcome') || 'no outcome'}"`, text, entry: e} : {verdict: 'returned', text, entry: e};
+}
+export function validate(state, rec, got = {}) {
+  const envError = validateEnvelope(state, rec, got);
+  if (envError) return envError;
   const text = got.text;
   if (!text || !String(text).trim()) return {verdict: 'malformed', why: 'the result is empty'};
   let ledger; try { ledger = parseLedger(text); } catch (e) { return {verdict: 'malformed', why: `the result does not parse as ledger entries: ${firstLine(e)}`}; }
   if (ledger.title !== '') return {verdict: 'malformed', why: 'the result holds text before its first entry'};
   if (ledger.entries.length !== 1) return {verdict: 'malformed', why: `the result holds ${ledger.entries.length} entries; one was asked for`};
-  const e = ledger.entries[0];
-  if (hv(e, 'kind') !== 'evidence') return {verdict: 'mismatch', why: `the entry is a ${hv(e, 'kind') || 'entry with no kind'}, and the task asks for evidence`};
-  if (hv(e, 'plan') && hv(e, 'plan') !== state.plan) return {verdict: 'mismatch', why: `the entry is for plan ${hv(e, 'plan')}, not ${state.plan}`};
-  if (Number(hv(e, 'task')) !== rec.n) return {verdict: 'mismatch', why: `the entry is for task ${hv(e, 'task') || 'none'}, not task ${rec.n}`};
-  const outcome = String(hv(e, 'outcome') ?? '').trim().toLowerCase();
-  if (outcome === 'blocked') return {verdict: 'blocked', why: 'the worker reports a blocker', text, entry: e};
-  const authority = (String(e.body ?? '').split('\n').find(l => /^-\s*\[open\]/.test(l) && /touches:\s*(purpose|items?|meaning|spec|authority)\b/i.test(l)) ?? '').trim();
-  if (authority) return {verdict: 'blocked', why: `an open finding touches what only the owner decides: ${authority}`, text, entry: e};
-  if (outcome !== 'done') return {verdict: 'failed', why: `the result says "${hv(e, 'outcome') || 'no outcome'}"`, text, entry: e};
-  return {verdict: 'returned', text, entry: e};
+  return validateEntryIdentity(state, rec, ledger.entries[0]) ?? validateEntryOutcome(text, ledger.entries[0]);
 }
 
-export const notifyText = state => state.state === 'finished'
+const notifyText = state => state.state === 'finished'
   ? `The loop of ${state.plan} finished: ${state.tasks.filter(t => t.state === 'passed').length} of ${state.tasks.length} tasks passed. Run govkit next ${state.plan} to go on.`
   : `The loop of ${state.plan} stopped: ${state.blocker?.why ?? 'a blocker stands'}. Run govkit next ${state.plan} to settle it.`;
 
-export function blockLoop(loop, blocker) {
+function blockLoop(loop, blocker) {
   const st = loop.state, rec = blocker?.task === undefined ? null : taskRec(st, blocker.task);
   st.state = 'blocked'; st.pause = null; st.blocker = {...blocker, at: iso(loop.clock())};
   if (rec) rec.state = 'blocked';
@@ -176,7 +186,7 @@ function startTask(loop, rec) {
   return dispatch(loop, rec.n, {profile: rec.profile ?? null, baseline: snap});
 }
 
-export const dispatch = (loop, n, opts = {}) => locked(loop.store, () => dispatchUnderLock(loop, n, opts));
+const dispatch = (loop, n, opts = {}) => locked(loop.store, () => dispatchUnderLock(loop, n, opts));
 function dispatchUnderLock(loop, n, {profile = null, baseline = null} = {}) {
   const st = loop.state, rec = taskRec(st, n);
   if (!rec) return {ok: false, action: 'skipped', why: `task ${n} is not in this run`};
@@ -200,52 +210,75 @@ function dispatchUnderLock(loop, n, {profile = null, baseline = null} = {}) {
   return {ok: true, action: 'dispatched', task: rec.n, attempt: a, profile};
 }
 
-function collect(loop, rec) {
-  const st = loop.state, at = rec.attempts.at(-1);
-  let got = at.result;
-  if (!got) {
-    if (at.state === 'failed') got = {state: 'failed', why: at.why ?? 'the worker failed', hand: at.hand};
-    else { try { got = loop.host?.result?.(loop, {task: rec.n, attempt: at.attempt, hand: at.hand, ref: at.ref, profile: at.profile}) ?? {state: 'waiting'}; } catch (e) { got = {state: 'failed', why: firstLine(e), hand: at.hand}; } }
-    if (!got || got.state === 'waiting') {
-      const prior = st.pause;
-      st.pause = got?.paused === true ? {why: boundedText(got.why || 'the worker is waiting for a permission answer', LOOP_TEXT_MAX), task: rec.n, attempt: at.attempt} : null;
-      st.state = 'waiting';
-      if (loop.save().adopted) return stoppedStep(loop);
-      return {action: 'waiting', task: rec.n, attempt: at.attempt, pause: st.pause, pauseChanged: JSON.stringify(prior ?? null) !== JSON.stringify(st.pause)};
-    }
-  }
-  st.pause = null; at.result = null;
-  if (got.hand && !at.hand) at.hand = got.hand;
-  if (adoptPersistedEnd(loop)) return stoppedStep(loop);
-  if (got.state === 'failed' && !(at.hand ?? got.hand)) { at.settled = true; return blockLoop(loop, {kind: 'launch-failed', task: rec.n, attempt: at.attempt, why: `the worker was not started: ${firstLine(got.why ?? 'no reason was given')}`}); }
-  if (got.state === 'timeout') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'timeout', task: rec.n, attempt: at.attempt, why: `the worker of task ${rec.n} did not come back in the time allowed`}); }
-  if (got.state === 'unknown') { at.state = 'unknown'; at.settled = true; return blockLoop(loop, {kind: 'launch-unknown', task: rec.n, attempt: at.attempt, why: got.why ?? 'the worker cannot be read'}); }
-  const close = () => { if (got.state === 'returned' || got.state === 'failed') closeTerminal(loop, at.hand); };
-  const stop = blocker => (close(), blockLoop(loop, blocker));
-  let extra = [];
-  if (got.state === 'returned') {
-    const changed = at.baseline && canCompare(loop, at.baseline) ? changedSince(loop, at.baseline) : null;
-    if (changed === null) return stop({kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
-    const r = outsideWrite({changed, write: rec.write, gatesConfig: loop.policy?.gatesConfig ?? null});
-    if (r.stop) { at.state = 'failed'; at.settled = true; return stop({kind: r.kind, task: rec.n, attempt: at.attempt, why: r.why, paths: r.paths}); }
-    extra = r.extra;
-  }
-  const v = got.state === 'failed' ? {verdict: 'no-return', why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
-  // An unfinished result is filed (as pending) before the stop, so its findings are seen: judged by its outcome, not by the verdict.
-  if (v.entry && /^(partly done|blocked)$/i.test(hv(v.entry, 'outcome'))) {
-    const {filed} = fileResult(loop, rec, got, extra);
-    if (filed.ok !== true) { at.state = 'failed'; at.settled = true; return stop({kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: `${v.why}; the result could not be filed: ${filed.why ?? 'no reason was given'}`}); }
-  }
+function readAttemptOutcome(loop, rec, at) {
+  if (at.result) return at.result;
+  if (at.state === 'failed') return {state: 'failed', why: at.why ?? 'the worker failed', hand: at.hand};
+  try { return loop.host?.result?.(loop, {task: rec.n, attempt: at.attempt, hand: at.hand, ref: at.ref, profile: at.profile}) ?? {state: 'waiting'}; } catch (e) { return {state: 'failed', why: firstLine(e), hand: at.hand}; }
+}
+function waitForAttempt(loop, rec, at, got) {
+  const st = loop.state, prior = st.pause;
+  st.pause = got?.paused === true ? {why: boundedText(got.why || 'the worker is waiting for a permission answer', LOOP_TEXT_MAX), task: rec.n, attempt: at.attempt} : null;
+  st.state = 'waiting';
+  if (loop.save().adopted) return stoppedStep(loop);
+  return {action: 'waiting', task: rec.n, attempt: at.attempt, pause: st.pause, pauseChanged: JSON.stringify(prior ?? null) !== JSON.stringify(st.pause)};
+}
+function earlyOutcomeBlocker(rec, at, got) {
+  if (got.state === 'failed' && !(at.hand ?? got.hand)) { at.settled = true; return {kind: 'launch-failed', task: rec.n, attempt: at.attempt, why: `the worker was not started: ${firstLine(got.why ?? 'no reason was given')}`}; }
+  if (got.state === 'timeout') { at.state = 'failed'; at.settled = true; return {kind: 'timeout', task: rec.n, attempt: at.attempt, why: `the worker of task ${rec.n} did not come back in the time allowed`}; }
+  if (got.state === 'unknown') { at.state = 'unknown'; at.settled = true; return {kind: 'launch-unknown', task: rec.n, attempt: at.attempt, why: got.why ?? 'the worker cannot be read'}; }
+  return null;
+}
+function checkAttemptWrites(loop, rec, at) {
+  const changed = at.baseline && canCompare(loop, at.baseline) ? changedSince(loop, at.baseline) : null;
+  if (changed === null) return {blocker: {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'}};
+  const r = outsideWrite({changed, write: rec.write, gatesConfig: loop.policy?.gatesConfig ?? null});
+  if (r.stop) { at.state = 'failed'; at.settled = true; return {blocker: {kind: r.kind, task: rec.n, attempt: at.attempt, why: r.why, paths: r.paths}}; }
+  return {extra: r.extra};
+}
+// An unfinished result is filed (as pending) before the stop, so its findings are seen: judged by its outcome, not by the verdict.
+function fileUnfinished(loop, rec, at, got, extra, v, stop) {
+  if (!v.entry || !/^(partly done|blocked)$/i.test(hv(v.entry, 'outcome'))) return null;
+  const {filed} = fileResult(loop, rec, got, extra);
+  if (filed.ok === true) return null;
+  at.state = 'failed'; at.settled = true;
+  return stop({kind: 'filing-failed', task: rec.n, attempt: at.attempt, why: `${v.why}; the result could not be filed: ${filed.why ?? 'no reason was given'}`});
+}
+function settleValidated(loop, rec, at, got, v, {close, stop}) {
   if (v.verdict === 'duplicate') { close(); at.state = 'duplicate'; at.settled = true; if (rec.state === 'passed') { loop.save(); return {action: 'duplicate', task: rec.n, attempt: at.attempt}; } return stop({kind: 'duplicate-result', task: rec.n, attempt: at.attempt, why: v.why}); }
-  if (v.verdict === 'malformed' || v.verdict === 'mismatch') { at.state = 'failed'; at.settled = true; return stop({kind: 'bad-result', task: rec.n, attempt: at.attempt, why: v.why}); }
+  if (['malformed', 'mismatch'].includes(v.verdict)) { at.state = 'failed'; at.settled = true; return stop({kind: 'bad-result', task: rec.n, attempt: at.attempt, why: v.why}); }
   if (v.verdict === 'blocked') { at.state = 'failed'; at.settled = true; return stop({kind: 'worker-blocked', task: rec.n, attempt: at.attempt, why: v.why, findings: v.text ?? null}); }
-  if (v.verdict === 'failed' || v.verdict === 'no-return') { close(); return failAttempt(loop, rec, at, {verdict: v.verdict, output: v.why ?? null, hand: got.hand ?? at.hand}); }
-  let proof; try { proof = loop.policy?.proof?.(loop, rec, got) ?? {ok: false, verdict: 'failed', boundedOutput: 'this policy runs no proof'}; } catch (e) { proof = {ok: false, verdict: 'failed', boundedOutput: `the proof could not run: ${firstLine(e)}`}; }
+  if (['failed', 'no-return'].includes(v.verdict)) { close(); return failAttempt(loop, rec, at, {verdict: v.verdict, output: v.why ?? null, hand: got.hand ?? at.hand}); }
+  return null;
+}
+function invokeProof(loop, rec, got) {
+  try { return loop.policy?.proof?.(loop, rec, got) ?? {ok: false, verdict: 'failed', boundedOutput: 'this policy runs no proof'}; } catch (e) { return {ok: false, verdict: 'failed', boundedOutput: `the proof could not run: ${firstLine(e)}`}; }
+}
+function runAttemptProof(loop, rec, at, got, close) {
+  const proof = invokeProof(loop, rec, got);
   at.proof = {ok: proof.ok === true, verdict: proof.verdict ?? (proof.ok ? 'passed' : 'failed'), command: proof.command ?? null, output: boundedText(proof.boundedOutput, LOOP_TEXT_MAX)};
   if (adoptPersistedEnd(loop)) return stoppedStep(loop);
   if (proof.ok === true) return accept(loop, rec, {got, proof});
   close();
   return failAttempt(loop, rec, at, {verdict: proof.verdict === 'timed out' ? 'timed out' : 'failed', output: proof.boundedOutput ?? null, hand: got.hand ?? at.hand});
+}
+function collect(loop, rec) {
+  const st = loop.state, at = rec.attempts.at(-1), got = readAttemptOutcome(loop, rec, at);
+  if (!got || got.state === 'waiting') return waitForAttempt(loop, rec, at, got);
+  st.pause = null; at.result = null;
+  if (got.hand && !at.hand) at.hand = got.hand;
+  if (adoptPersistedEnd(loop)) return stoppedStep(loop);
+  const early = earlyOutcomeBlocker(rec, at, got);
+  if (early) return blockLoop(loop, early);
+  const close = () => { if (got.state === 'returned' || got.state === 'failed') closeTerminal(loop, at.hand); };
+  const stop = blocker => (close(), blockLoop(loop, blocker));
+  let extra = [];
+  if (got.state === 'returned') {
+    const checked = checkAttemptWrites(loop, rec, at);
+    if (checked.blocker) return stop(checked.blocker);
+    extra = checked.extra;
+  }
+  const v = got.state === 'failed' ? {verdict: 'no-return', why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
+  return fileUnfinished(loop, rec, at, got, extra, v, stop) ?? settleValidated(loop, rec, at, got, v, {close, stop}) ?? runAttemptProof(loop, rec, at, got, close);
 }
 
 function fileResult(loop, rec, got, extra) {

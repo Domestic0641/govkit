@@ -1,7 +1,8 @@
 // Structural-contract checks: zero-I/O pure cores (direct and transitive), no cross-test imports, library acyclicity, test isolation, and module size.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {join, basename, dirname, resolve, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {specifiersOf, cyclePath, patternViolations, sizeViolations} from '../../govkit/examples/code-boundaries.mjs';
@@ -120,5 +121,64 @@ test('govkit/bin modules stay within 450 lines, oversized ones pinned', () => {
     pins: BIN_SIZE_PINS,
     hint: 'split the module per code-design rule 4',
   });
+  assert.deepEqual(violations, []);
+});
+
+const HAND_AREA_MODULES = [
+  'govkit/bin/lib/hand-core.mjs',
+  'govkit/bin/lib/hand-lifecycle-core.mjs',
+  'govkit/bin/lib/hand.mjs',
+  'govkit/bin/lib/hand-takein.mjs',
+  'govkit/bin/lib/hand-workers.mjs',
+  'govkit/bin/lib/hand-store.mjs',
+  'govkit/bin/lib/loop-core.mjs',
+  'govkit/bin/lib/loop.mjs',
+  'govkit/bin/lib/launch-core.mjs',
+  'govkit/bin/lib/launch.mjs',
+  'govkit/bin/lib/session.mjs',
+  'govkit/bin/lib/watch.mjs',
+  'govkit/bin/lib/turns.mjs',
+];
+
+function sharedNodeModules() {
+  const dotGit = join(ROOT, '.git');
+  if (!existsSync(dotGit) || !statSync(dotGit).isFile()) return null;
+  const m = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, 'utf8'));
+  const gitDir = m ? resolve(ROOT, m[1].trim()) : null;
+  const commonFile = gitDir && join(gitDir, 'commondir');
+  if (!commonFile || !existsSync(commonFile)) return null;
+  const commonDir = resolve(gitDir, readFileSync(commonFile, 'utf8').trim());
+  return resolve(commonDir, '..', 'node_modules');
+}
+
+function findEslintManifest() {
+  const candidates = [process.env.GOVKIT_NODE_MODULES, join(ROOT, 'node_modules'), sharedNodeModules()];
+  for (const dir of candidates) {
+    const manifest = dir && join(dir, 'eslint', 'package.json');
+    if (manifest && existsSync(manifest)) return manifest;
+  }
+  throw new Error('ESLint is not installed in node_modules');
+}
+
+test('hand-over, loop and launch modules stay at or below complexity 30', async () => {
+  const {ESLint} = createRequire(findEslintManifest())('eslint');
+  const eslint = new ESLint({
+    cwd: ROOT,
+    overrideConfigFile: true,
+    overrideConfig: [{
+      files: ['**/*.mjs'],
+      languageOptions: {ecmaVersion: 'latest', sourceType: 'module'},
+      rules: {complexity: ['error', 30]},
+    }],
+  });
+  const violations = [];
+  for (const rel of HAND_AREA_MODULES) {
+    const filePath = join(ROOT, rel);
+    const source = readFileSync(filePath, 'utf8');
+    const [result] = await eslint.lintText(source, {filePath, warnIgnored: false});
+    for (const msg of result.messages) {
+      if (msg.ruleId === 'complexity') violations.push(`${rel}:${msg.line} ${msg.message}`);
+    }
+  }
   assert.deepEqual(violations, []);
 });

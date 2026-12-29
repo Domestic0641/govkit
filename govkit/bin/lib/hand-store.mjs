@@ -8,6 +8,7 @@ import {stopSession, confirmWorkerStopped} from './launch.mjs';
 import {loopPath} from './loop-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {ID} from './hand-core.mjs';
+export {isOut} from './hand-lifecycle-core.mjs';
 import {pendingTaskList, draftEvidence} from './deliver.mjs';
 import {takeLockFile} from './check-lock.mjs';
 import {firstLine} from './target-core.mjs';
@@ -18,7 +19,6 @@ export const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4))
 export const handDirs = top => { const d = join(top, HAND); try { return readdirSync(d).map(x => join(d, x)).filter(x => existsSync(join(x, 'hand.json'))); } catch { return []; } };
 export function* hands(tops) { for (const top of tops) for (const d of handDirs(top)) yield {top, d, h: readJson(join(d, 'hand.json'))}; }
 export const worktrees = repo => worktreesOf(repo).map(w => w.path), checkouts = repo => [...new Set([repo, primaryTop(repo), ...worktrees(repo)])];
-export const isOut = h => !!h && h.unit !== 'planning' && h.state === 'running';
 export const noLauncher = what => refuse('no-launcher', 'stop', `this call has no launcher, so ${what}.`, NOTHING_WRITTEN);
 export function takeLock(lock, what) {
   const until = Date.now() + 30_000; return takeLockFile(lock, {waiting: pid => { if (Date.now() > until) throw refuse('hand-busy', 'retry-safe', `another command holds ${what} (pid ${pid}); try again in a moment.`, NOTHING_WRITTEN); }});

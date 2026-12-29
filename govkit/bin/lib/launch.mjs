@@ -6,10 +6,9 @@ import {spawn} from 'node:child_process';
 import {readFileSync, openSync, closeSync, existsSync, realpathSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {resolveModels} from './models.mjs';
-import {paseoFor, onPath, run, runJson, recordedModel, LIMIT_MS} from './session.mjs';
-export {paseoFor} from './session.mjs';
+import {paseoFor, onPath, run, runJson, recordedModel} from './session.mjs';
 import {git, readsChanged} from './git-store.mjs';
-import {sessionEnv as sessionEnvOf, roleFor, OPERATIONS, CANNOT, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, cronAt, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, paseoModeFor, pushOffText, pushOffEnv, pidOfRef, refParts, has, cannot, firstLine} from './launch-core.mjs';
+import {sessionEnv as sessionEnvOf, roleFor, CANNOT, ownSession as ownSessionOf, workerStateOf, sessionOpenOf, wakeTimes as wakeTimesOf, cronOfHour, timerTimes, lineZone, paseoModeFor, pushOffText, pushOffEnv, pidOfRef, refParts, has, cannot, firstLine} from './launch-core.mjs';
 export {OPERATIONS, operationsOf, cronAt, cronOfHour, pidOfRef} from './launch-core.mjs';
 
 // Host environment and clock defaults stay in this shell; the core helpers are plain functions of their inputs.
@@ -105,7 +104,7 @@ function primaryWorkspace(l, cwd) {
 }
 
 // Names a running session `name`, once: {ok, why}. Never throws. A session already so named is left alone.
-export const WORKER_ROLES = ['research', 'plan review', 'execution', 'delivery review'];
+const WORKER_ROLES = ['research', 'plan review', 'execution', 'delivery review'];
 export function renameSession(l, ref, name, {retiredChange = null} = {}) {
   if (!l || l.kind !== 'paseo' || !ref) return {ok: false, why: l ? 'only Paseo names sessions' : 'no launcher'};
   const now = inspect(l, ref).json ?? {};

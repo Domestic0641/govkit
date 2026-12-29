@@ -9,7 +9,8 @@ import {planCostLine} from './measure.mjs';
 import {checkState} from './verification-run.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {nextOf} from './plan-state.mjs';
-import {isLoopHand, STARTING_MINUTES} from './hand-core.mjs';
+import {isLoopHand} from './hand-core.mjs';
+import {workerOwnership, decideWorkerAction, RECENT_DAYS, isRecentWorker, formatWorkerLine} from './hand-lifecycle-core.mjs';
 import {firstLine} from './target-core.mjs';
 import {MINUTE, readJson, writeJson, hands, worktrees, checkouts, isOut, noLauncher, withHandLock, locateHand, fileStore, stopLoopHost, timerName, timerRecord, wakePrompt, wakeTimesOf, firstCheckOf, clockOf, loopActive, loopRecords, activeLoopFor, loopLines} from './hand-store.mjs';
 import {stopWatcherOf, failHand, clearWakeups, afterTakeIn, takeIn, closeWorker} from './hand-takein.mjs';
@@ -124,40 +125,35 @@ function checkOne(ctx, {repo, folder, id, timed}) {
   if (!isOut(h)) return [];
   if (!l) return [`${id}: out (${h.unit}); this call has no launcher, so the worker cannot be read`];
   const canName = operationsOf(l).ownSession === true, own = canName ? ownSession(l, ctx.env) : null;
-  let mayAct = !canName, takeover = false, why = null;
-  if (canName) {
-    if (!own) why = 'this command is not run inside a session';
-    else if (own.id === h.ref) why = 'this session is the worker of this hand-over';
-    else if (own.id === h.session) mayAct = true;
-    else if (!h.session || ['closed', 'gone'].includes(sessionOpen(l, h.session).state)) { mayAct = true; takeover = true; }
-    else why = `the session ${h.session} that made it is still open`;
-  }
-  const shown = lines => [...lines, ...(why ? [`(shown only: ${why}, so nothing is filed or set from here)`] : [])];
-  const takeOver = () => { if (takeover) { const c = readJson(file); writeJson(file, {...c, session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}}); } };
-  const tookOverLine = takeover ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : [];
-  const s = workerState(l, h.ref);
-  if (s.state === 'unknown') return [`${id}: ${h.unit} state unknown (${s.detail}); nothing was written`];
-  if (s.state !== 'running') {
-    if (!mayAct) return shown([`${id}: ${h.unit} ended (${s.state}); its result is not filed yet`]);
-    const came = timed ? 'check' : readJson(join(folder, 'watch.json'))?.notified === true && !takeover ? 'notice' : 'later';
-    const r = withHandLock(folder, () => { readsChanged(); takeOver(); return takeIn(ctx, {repo, folder, file, id, s, came}); });
+  const ownerSessionState = canName && own && own.id !== h.ref && own.id !== h.session && h.session ? sessionOpen(l, h.session).state : null;
+  const ownership = workerOwnership({h, canName, own, ownerSessionState});
+  const shown = lines => [...lines, ...(ownership.why ? [`(shown only: ${ownership.why}, so nothing is filed or set from here)`] : [])];
+  const takeOver = () => { if (ownership.takeover) writeJson(file, {...readJson(file), session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}}); };
+  const tookOverLine = ownership.takeover ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : [];
+  const s = workerState(l, h.ref), firstCheckAt = firstCheckOf(h);
+  const verdict = decideWorkerAction({h, s, ownership, now, firstCheckAt, timed, canWakeup: operationsOf(l).wakeup === true, nextWakeAt: wakeTimesOf(h).some(x => x > now), notified: readJson(join(folder, 'watch.json'))?.notified === true});
+  if (verdict.action === 'unknown') return [verdict.line];
+  if (verdict.action === 'ended-shown') return shown([verdict.line]);
+  if (verdict.action === 'take-in') {
+    const r = withHandLock(folder, () => { readsChanged(); takeOver(); return takeIn(ctx, {repo, folder, file, id, s, came: verdict.came}); });
     return [...tookOverLine, r.output.trimEnd(), ...afterTakeIn(ctx, {file, filed: r.filed}).split('\n').filter(Boolean)];
   }
-  const ran = Math.round((now - Date.parse(h.started)) / 6000) / 10, expected = h.expected?.minutes ?? STARTING_MINUTES[h.unit] ?? 20;
-  const pastFirst = (now - Date.parse(firstCheckOf(h))) / MINUTE;
-  if (pastFirst >= 60) return shown([`${id}: ${h.unit} still running after ${ran} minutes (${expected} expected), ${Math.round(pastFirst)} minutes past its first check. Two choices: stop it: govkit hand stop ${id} --why "<reason>"; or tell the owner that it is still running.`]);
+  if (verdict.action === 'overdue') return shown([verdict.line]);
   const tail = lastWords(l, h.ref, {logFile: h.logFile, lines: 3}).split('\n').map(x => x.trim()).filter(Boolean).join(' / ');
-  let next = '';
-  if (mayAct && operationsOf(l).wakeup === true && ((timed && pastFirst >= 0) || takeover || !wakeTimesOf(h).some(x => x > now))) {
-    const set = withHandLock(folder, () => { takeOver(); const cur = readJson(file); return isOut(cur) ? rewake(ctx, {file, h: cur, session: cur.session, at: new Date(now + 10 * MINUTE)}) : null; });
-    next = set?.ok ? `; next check at ${clockOf(set.times[0], 'UTC')} UTC` : set ? `; no wake-up could be set (${set.why})` : '';
-  }
-  const head = `${id}: ${h.unit} running ${ran} minutes of ${expected} expected${tail ? `; last lines: ${tail.length > 300 ? tail.slice(0, 299) + '…' : tail}` : ''}${next}`;
-  return shown([...(mayAct ? tookOverLine : []), head, ...(mayAct ? [`Reschedule: govkit hand again ${id} --minutes <n>; stop: govkit hand stop ${id} --why "<reason>" (see govkit rule workers).`] : [])]);
+  const set = verdict.shouldRewake ? withHandLock(folder, () => { takeOver(); const cur = readJson(file); return isOut(cur) ? rewake(ctx, {file, h: cur, session: cur.session, at: new Date(now + 10 * MINUTE)}) : null; }) : null;
+  const next = set?.ok ? `; next check at ${clockOf(set.times[0], 'UTC')} UTC` : set ? `; no wake-up could be set (${set.why})` : '';
+  const head = `${id}: ${h.unit} running ${verdict.ran} minutes of ${verdict.expected} expected${tail ? `; last lines: ${tail.length > 300 ? tail.slice(0, 299) + '…' : tail}` : ''}${next}`;
+  return shown([...(ownership.mayAct ? tookOverLine : []), head, ...(ownership.mayAct ? [`Reschedule: govkit hand again ${id} --minutes <n>; stop: govkit hand stop ${id} --why "<reason>" (see govkit rule workers).`] : [])]);
 }
-const RECENT_DAYS = 7;
-// Filed or failed workers older than seven days are hidden from the report unless `all`; the one running always shows.
-const isRecent = h => h.state === 'running' || !(Date.parse(h.ended ?? h.started) < Date.now() - RECENT_DAYS * 86400000);
+function statusWorkerLines(ctx, {repo, all, now = Date.now()}) {
+  const dirs = worktrees(repo), list = [...hands(dirs.length ? dirs : [repo])].filter(({h}) => h && !isLoopHand(h));
+  const recent = all ? list : list.filter(({h}) => isRecentWorker(h, now, RECENT_DAYS));
+  const hidden = list.length - recent.length;
+  const out = recent.map(({h}) => formatWorkerLine(h, {workerState: h.state === 'running' && ctx.launcher ? workerState(ctx.launcher, h.ref) : null, now}));
+  if (!out.length) out.push('none');
+  if (hidden) out.push(`(${hidden} older worker${hidden === 1 ? '' : 's'} hidden, filed more than ${RECENT_DAYS} days ago; show all: govkit status --all)`);
+  return out;
+}
 const statusInCommand = asCommand(status); export {statusInCommand as status};
 function status(ctx, {all = false} = {}) {
   const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''], ref = defaultOrHead(repo), caps = capabilityNames(repo);
@@ -175,22 +171,7 @@ function status(ctx, {all = false} = {}) {
   }
   if (!open.length) L.push('none');
   if (finished.length) L.push('', '## Finished branches', '', ...finished.map(p => `- ${p.plan}: ended with ${p.ended}.`));
-  L.push('', '## Workers', '');
-  const seen = []; let hidden = 0;
-  for (const {h} of hands(worktrees(repo).length ? worktrees(repo) : [repo])) {
-    if (!h || isLoopHand(h)) continue;
-    if (!all && !isRecent(h)) { hidden++; continue; }
-    let state = h.state;
-    const nextCmd = h.plan == null ? 'govkit next --timed' : `govkit next ${h.plan}`;
-    if (state === 'running') {
-      state = `out for ${Math.round((Date.now() - Date.parse(h.started)) / MINUTE)} minutes`;
-      if (ctx.launcher) { const s = workerState(ctx.launcher, h.ref); if (s.state === 'unknown') state = `unknown: ${s.detail}`; else if (s.state !== 'running') state = `ended (${s.state}), not filed; run: ${nextCmd}`; }
-    } else if (state === 'returned') state = 'filed';
-    else if (state === 'failed') state = `failed${h.why ? `: ${h.why}` : ''}${h.closed ? ' (session closed)' : ''}`;
-    seen.push(`- ${h.id}: ${h.unit} for ${h.plan == null ? 'standalone' : h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
-  }
-  L.push(...(seen.length ? seen : ['none']));
-  if (hidden) L.push(`(${hidden} older worker${hidden === 1 ? '' : 's'} hidden, filed more than ${RECENT_DAYS} days ago; show all: govkit status --all)`);
+  L.push('', '## Workers', '', ...statusWorkerLines(ctx, {repo, all}));
   const loops = loopLines(ctx); if (loops.length) L.push('', '## Loop', '', ...loops);
   const checks = [];
   for (const p of plans) { if (p.ended) continue; const c = checkState(repo, p.plan); if (c) checks.push(`- ${p.plan}: ${c.state} (run ${c.id}${c.state === 'running' ? `, ${c.seconds} s in` : ''})`); }

@@ -18,7 +18,8 @@ import {loadGatesConfig} from './gates-config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, readStart, updateStart, stageOf, shownPath} from './target.mjs';
 import {setHeader, hv, firstLine} from './target-core.mjs';
-import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, resultSummary, costLine, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries, findingLinesOf} from './hand-core.mjs';
+import {DRAFT, REVIEWS, normalResult, isLoopHand, resultProblem, costLine, changedSince, outsideWrite, withExtraFiles, prepareResearchCommitEntries, findingLinesOf} from './hand-core.mjs';
+import {takeInMeta, decideTakeIn, receiptLines, standaloneReturnOutput, loopReturnOutput, draftReturnOutput} from './hand-lifecycle-core.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {readJson, writeJson, readText, sleep, hands, checkouts, isOut, noLauncher, takeLock, withHandLock, locateHand} from './hand-store.mjs';
 export const stopWatcherOf = h => {
@@ -118,7 +119,6 @@ function appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries
     return receipt;
   } finally { unlock(); }
 }
-const receiptLines = (receipt, name) => receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${receipt.problems.join('; ')}`, `answer them in the draft, then run govkit advance ${name}`];
 // A task worker's worktree, read once at take-in for the check of files outside Write and for `left`: each path changed since the baseline as the
 // worker left it (null when deleted). A path modified after the worker's last turn (5 s grace) is someone else's and is left out.
 function readReturn(ctx, {repo, h, times}) {
@@ -133,7 +133,7 @@ function readReturn(ctx, {repo, h, times}) {
 // The reviewer line of a handed review, at take-in and at direct filing.
 export const reviewerLine = h => `independent${h.resumedFrom ? ', reopened' : ''} · ${h.model}`;
 // Whether an independent plan review of the commit `head` is filed in `ledger`: each filing makes a commit, so no two share one.
-export const reviewFiledAt = (ledger, head) => !!head && ledger.some(e => { const b = hv(e, 'base'); return hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')) && !!b && (head.startsWith(b) || b.startsWith(head)); });
+const reviewFiledAt = (ledger, head) => !!head && ledger.some(e => { const b = hv(e, 'base'); return hv(e, 'kind') === 'plan-review' && /^independent\b/.test(hv(e, 'reviewer')) && !!b && (head.startsWith(b) || b.startsWith(head)); });
 // The newest result not taken in; one for a plan review already filed (a second hand answered first) no longer counts.
 export function latestHandResult(repo, prefix, ledger = []) {
   const root = join(repo, HAND);
@@ -164,7 +164,7 @@ export function recordReturn(repo, folder) {
 }
 // Why a review is refused for a changed project, or null. Without a recorded end the state now is used, and a plan review's own plan folder,
 // which its planner may correct before filing, is then left out.
-export function reviewMoved(repo, folder, h) {
+function reviewMoved(repo, folder, h) {
   if (!REVIEWS.includes(h?.unit) || !h.snapshot) return null;
   try {
     const recorded = readJson(join(folder, 'returned.json')), ended = usableSnapshot(recorded), now = ended ? recorded : snapshotOf(repo);
@@ -184,6 +184,45 @@ export function stopOnMovedReview(repo, t, ctx) {
     if (why) stop(why);
   }
 }
+const standaloneError = (ctx, h, text, resultWhy) => {
+  if (resultWhy || !h.standalone) return null;
+  const p = validateEntry(ctx.kitRoot, parseLedger(text).entries[0]);
+  return p.length ? `the returned report is invalid: ${p.join('; ')}` : null;
+};
+const deliveryTreeMoved = (repo, h, drafts) => !!drafts?.live && h.unit === 'delivery-review' && git(repo, ['rev-parse', `${h.head}^{tree}`]).trim() !== git(repo, ['rev-parse', 'HEAD^{tree}']).trim();
+const readDraftReceipt = (ctx, {repo, h, entries, draftPath, top, dir, started, draftFile, id}) => {
+  if (!REVIEWS.includes(h.unit)) return appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries, id});
+  const own = setHeader(entries[0].raw, 'reviewer', reviewerLine(h)).replace(/\n*$/, '\n');
+  return h.unit === 'delivery-review' ? checkedReview(ctx, {repo, name: h.plan, text: setHeader(own, 'base', shortRef(repo, h.head))}) : validateDraft(ctx.kitRoot, own);
+};
+const draftReturnExtra = (h, committed, entries, extra) => ({state: 'returned', taken: true, ...(h.unit === 'research' ? {committed: committed ?? false} : {}), ...(h.unit === 'tasks' ? {passed: entries.every(saysDone)} : {}), ...(extra.length ? {acceptedExtraFiles: extra} : {})});
+const draftCostLine = (ctx, {s, id, repo}) => s.cost ? costLine(s.cost, null) : costLine(null, (() => { try { return workerFromLog(ctx, {id, dir: repo}); } catch { return null; } })());
+function readTakeInInputs(ctx, {repo, folder, h, s, came}) {
+  const l = ctx.launcher, raw = normalResult(readText(join(folder, 'result.md'))), text = REVIEWS.includes(h.unit) && raw ? joinFindings(raw) : raw;
+  const usage = h.ref ? usageOf(l, h.ref, {env: ctx.env}) : null, times = h.ref ? workerTimes(l, h.ref) : null;
+  const seen = readReturn(ctx, {repo, h, times}), left = seen.left ? {left: seen.left} : {};
+  return {raw, text, seen, left, ...takeInMeta({h, s, usage, times, left, came, ended: new Date().toISOString()})};
+}
+function readTakeInContext(ctx, {repo, folder, h, text}) {
+  const resultWhy = resultProblem(h, text), standaloneInvalid = standaloneError(ctx, h, text, resultWhy);
+  if (resultWhy || standaloneInvalid) return {resultWhy, standaloneInvalid, questionRaw: null, drafts: null, deliveryMoved: false};
+  if (h.standalone) return {resultWhy, standaloneInvalid, questionRaw: readText(join(folder, 'question.md')), drafts: null, deliveryMoved: false};
+  const drafts = draftsOf(repo, h);
+  return {resultWhy, standaloneInvalid, questionRaw: null, drafts, deliveryMoved: deliveryTreeMoved(repo, h, drafts)};
+}
+function fileDraftReturn(ctx, {repo, file, id, s, h, base, after, left, text, seen, drafts}) {
+  const {t, top, dir, started, noteHand} = drafts, extra = h.unit === 'tasks' ? seen.r.extra : [];
+  const entries = h.unit === 'tasks' ? parseLedger(text).entries.map(e => ({...e, raw: withExtraFiles(e.raw, extra)})) : parseLedger(text).entries;
+  const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), receipt = readDraftReceipt(ctx, {repo, h, entries, draftPath, top, dir, started, draftFile, id});
+  if (REVIEWS.includes(h.unit)) {
+    if (receipt.agreed && !receipt.complete) return failHand(ctx, {file, h, why: `the returned review is incomplete: ${receipt.problems.join('; ')}`, s, extra: {...left, taken: true}});
+    writeFileSync(draftPath, receipt.text);
+  }
+  const committed = h.unit === 'research' && receipt.complete ? commitChangeResearch(ctx, {repo, dir, h, entries}) : null;
+  noteHand(); writeJson(file, {...base, ...draftReturnExtra(h, committed, entries, extra), ...after});
+  const filed = fileImprovements(ctx, {entries, plan: h.plan}), cost = draftCostLine(ctx, {s, id, repo});
+  return {output: draftReturnOutput({id, h, shownDraftPath: shownPath(ctx, draftPath), extra, committed, text, filed, cost, receipt, planName: t.name}), state: 'returned', filed: true};
+}
 // Takes in a worker's result: validated, then filed into the change's drafts (a review replaces its draft, other units append), or for the loop
 // kept for the loop to prove and file; standalone research is committed on the records branch. A task's files outside Write follow workflow R3.
 export function takeIn(ctx, {repo, folder, file, id, s, came}) {
@@ -193,60 +232,22 @@ export function takeIn(ctx, {repo, folder, file, id, s, came}) {
   stopWatcherOf(h);
   const moved = reviewMoved(repo, folder, h);
   if (moved) { refusedNow.set(ctx, {plan: h.plan, why: moved}); return failHand(ctx, {file, h, why: moved, s, extra: {taken: true}}); }
-  const raw = normalResult(readText(join(folder, 'result.md'))), text = REVIEWS.includes(h.unit) && raw ? joinFindings(raw) : raw;
-  const usage = h.ref ? usageOf(l, h.ref, {env: ctx.env}) : null, times = h.ref ? workerTimes(l, h.ref) : null;
-  const seen = readReturn(ctx, {repo, h, times}), left = seen.left ? {left: seen.left} : {};
-  // A resumed hand's session is older than the hand: its minutes count from the hand's own start.
-  const began = times && (h.resumedFrom ? Date.parse(h.started) : times.created);
-  const {why: _w, ...base} = h, after = {...left, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ...(times ? {minutes: Math.max(0, Math.round((times.updated - began) / 6000) / 10)} : {}), came: came ?? 'later', ended: new Date().toISOString()};
-  let why = resultProblem(h, text);
-  if (!why && h.standalone) { const p = validateEntry(ctx.kitRoot, parseLedger(text).entries[0]); if (p.length) why = `the returned report is invalid: ${p.join('; ')}`; }
-  // A review that was read and refused is done with; one that never came may still arrive late.
-  if (why) return failHand(ctx, {file, h, why, s, extra: {...left, ...(raw && REVIEWS.includes(h.unit) ? {taken: true} : {})}});
-  if (h.standalone) {
-    const questionRaw = readText(join(folder, 'question.md'));
-    if (!questionRaw) return failHand(ctx, {file, h, why: 'question.md is missing from the hand folder', s});
-    const [questionNum, reportNum] = commitResearch(primaryTop(repo), {questions: [{pos: 1, raw: questionRaw}], reports: [text], what: 'standalone', date: hv(parseLedger(text).entries[0], 'date') || today(), session: h.session ?? sessionOf(ctx.env), concerns: h.concerns ?? 'research'});
+  const inp = readTakeInInputs(ctx, {repo, folder, h, s, came}), tc = readTakeInContext(ctx, {repo, folder, h, text: inp.text});
+  const verdict = decideTakeIn({h, raw: inp.raw, resultWhy: tc.resultWhy, standaloneInvalid: tc.standaloneInvalid, hasQuestion: !!tc.questionRaw, live: !!tc.drafts?.live, deliveryMoved: tc.deliveryMoved, seenWhy: inp.seen.why, stopWhy: inp.seen.r?.stop ? inp.seen.r.why : null});
+  if (verdict.route === 'fail') return failHand(ctx, {file, h, why: verdict.why, s, extra: {...(verdict.extra.includeLeft ? inp.left : {}), ...(verdict.extra.taken ? {taken: true} : {})}});
+  if (verdict.route === 'not-started') throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then ${l && operationsOf(l).wakeup === true ? `run govkit next ${h.plan}` : `run govkit hand wait ${id}`}.`, NOTHING_WRITTEN);
+  if (verdict.route === 'standalone') {
+    const [questionNum, reportNum] = commitResearch(primaryTop(repo), {questions: [{pos: 1, raw: tc.questionRaw}], reports: [inp.text], what: 'standalone', date: hv(parseLedger(inp.text).entries[0], 'date') || today(), session: h.session ?? sessionOf(ctx.env), concerns: h.concerns ?? 'research'});
     const committedEntries = {question: questionNum, report: reportNum};
-    writeJson(file, {...base, state: 'returned', taken: true, committedEntries, ...after});
-    return {output: [`${id}: returned`, `committed: #${questionNum}, #${reportNum}`, ...resultSummary(text)].join('\n') + '\n', state: 'returned', filed: true, committedEntries};
+    writeJson(file, {...inp.base, state: 'returned', taken: true, committedEntries, ...inp.after});
+    return {output: standaloneReturnOutput({id, questionNum, reportNum, text: inp.text}), state: 'returned', filed: true, committedEntries};
   }
-  const {t, top, dir, started, live, noteHand} = draftsOf(repo, h);
-  if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then ${l && operationsOf(l).wakeup === true ? `run govkit next ${h.plan}` : `run govkit hand wait ${id}`}.`, NOTHING_WRITTEN);
-  if (h.unit === 'delivery-review' && git(repo, ['rev-parse', `${h.head}^{tree}`]).trim() !== git(repo, ['rev-parse', 'HEAD^{tree}']).trim()) return failHand(ctx, {file, h, why: "the plan's branch moved since the review was handed; hand it again", s});
-  let entries = parseLedger(text).entries;
-  if (isLoopHand(h)) {
-    const passed = entries.every(saysDone);
-    writeJson(file, {...base, state: 'returned', taken: true, passed, awaitingFiling: true, ...after});
-    noteHand();
-    return {output: [`${id}: returned to the loop`, `task: ${h.assignment?.task ?? h.numbers?.[0]} · attempt ${h.loop?.attempt} · ${passed ? 'the result says done' : 'the result does not say done'}`, 'Not filed: the loop runs the proof and files the one settled entry.', ...resultSummary(text)].join('\n') + '\n', state: 'returned', filed: false, passed, text};
+  if (verdict.route === 'loop') {
+    const passed = parseLedger(inp.text).entries.every(saysDone);
+    writeJson(file, {...inp.base, state: 'returned', taken: true, passed, awaitingFiling: true, ...inp.after}); tc.drafts.noteHand();
+    return {output: loopReturnOutput({id, h, passed, text: inp.text}), state: 'returned', filed: false, passed, text: inp.text};
   }
-  let extra = [];
-  if (h.unit === 'tasks') {
-    if (!h.assignment?.snapshot) return failHand(ctx, {file, h, why: `the hand holds no baseline for task ${h.numbers?.[0] ?? '?'}, so its return cannot be checked`, s});
-    if (seen.why) return failHand(ctx, {file, h, why: seen.why, s});
-    const {r} = seen;
-    if (r.stop) return failHand(ctx, {file, h, why: `${r.why}; the edits are left as they are for the planner`, s});
-    extra = r.extra;
-    entries = entries.map(e => ({...e, raw: withExtraFiles(e.raw, extra)}));
-  }
-  const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile);
-  let receipt;
-  if (REVIEWS.includes(h.unit)) {
-    const own = setHeader(entries[0].raw, 'reviewer', reviewerLine(h)).replace(/\n*$/, '\n');
-    if (h.unit === 'delivery-review') receipt = checkedReview(ctx, {repo, name: h.plan, text: setHeader(own, 'base', shortRef(repo, h.head))});
-    else receipt = validateDraft(ctx.kitRoot, own);
-    // Where a shape was agreed, an incomplete review is not put in the drafts for someone else to complete.
-    if (receipt.agreed && !receipt.complete) return failHand(ctx, {file, h, why: `the returned review is incomplete: ${receipt.problems.join('; ')}`, s, extra: {...left, taken: true}});
-    writeFileSync(draftPath, receipt.text);
-  } else receipt = appendEntries(ctx, {h, top, dir, started, draftFile, draftPath, entries, id});
-  // A change's complete research is committed on the records branch too, so its plan can cite the numbers (Research relied on).
-  const committed = h.unit === 'research' && receipt.complete ? commitChangeResearch(ctx, {repo, dir, h, entries}) : null;
-  noteHand();
-  writeJson(file, {...base, state: 'returned', taken: true, ...(h.unit === 'research' ? {committed: committed ?? false} : {}), ...(h.unit === 'tasks' ? {passed: entries.every(saysDone)} : {}), ...(extra.length ? {acceptedExtraFiles: extra} : {}), ...after});
-  const filed = fileImprovements(ctx, {entries, plan: h.plan});
-  const cost = s.cost ? costLine(s.cost, null) : costLine(null, (() => { try { return workerFromLog(ctx, {id, dir: repo}); } catch { return null; } })());
-  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...(extra.length ? [`extra files (outside Write, kept for delivery review): ${extra.join(', ')}`] : []), ...(committed ? [`committed: ${committed.map(n => `#${n}`).join(', ')} (cite the report in Research relied on)`] : []), ...resultSummary(text), ...filed, h.resumedFrom ? `${cost} (covers the whole session, the hand ${h.resumedFrom} included)` : cost, ...receiptLines(receipt, t.name), `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned', filed: true};
+  return fileDraftReturn(ctx, {repo, file, id, s, h, ...inp, drafts: tc.drafts});
 }
 // The handed questions of the change's research draft and the returned reports, committed on the records branch: their numbers.
 function commitChangeResearch(ctx, {repo, dir, h, entries}) {
