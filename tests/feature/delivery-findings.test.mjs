@@ -216,7 +216,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
   assert.notEqual(advance(ctx(wt), 'p1', {check: true}).transition, 'accepted');
 }));
 
-test('V5: delivery check reopens prior reviewer by commit despite another model, falls back cleanly, fresh on changed Intent, refuses wrong commit', () => inRepo(repo => {
+test('V5: delivery check reopens prior reviewer on the same model by commit, starts fresh on another model, falls back cleanly, fresh on changed Intent, refuses wrong commit', () => inRepo(repo => {
   const wt = seededExecuted(repo, {plan: WORKER_PLAN()});
   const {l, set, calls} = fake(), c = handCtx(wt, {launcher: l});
   start(c, {action: 'delivery-review', name: 'p1'});
@@ -235,16 +235,22 @@ test('V5: delivery check reopens prior reviewer by commit despite another model,
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
 
-  // Pretend the earlier review ran on a different model, and confirm it is still reopened and recorded with that model
+  // A different model on the earlier review starts a fresh reviewer instead of reopening it
   const hf1 = join(wt, '.govkit', 'hand', h1, 'hand.json');
   const h1Rec = JSON.parse(readFileSync(hf1, 'utf8'));
   writeFileSync(hf1, JSON.stringify({...h1Rec, model: 'claude-bridge/claude-sonnet-5-5'}));
   const ended = {send: {out: {}}, inspect: {out: {Status: 'idle'}}, archive: {out: {}}, stop: {out: {}}}; set(ended);
   const reopen = {clock: () => 0, pause: () => set({...ended, inspect: {out: {Status: 'running'}}})};
+  const hDiff = hand(handCtx(wt, {launcher: l, reopen}), {name: 'p1', unit: 'delivery-review'});
+  assert.equal(handJson(wt, hDiff.id).resumedFrom, undefined);
+  writeFileSync(join(wt, '.govkit', 'hand', hDiff.id, 'hand.json'), JSON.stringify({...handJson(wt, hDiff.id), state: 'failed'}));
+
+  // On the same provider/model/thinking, the earlier review is reopened by commit
+  writeFileSync(hf1, JSON.stringify(h1Rec));
+  set(ended);
   const h2 = hand(handCtx(wt, {launcher: l, reopen}), {name: 'p1', unit: 'delivery-review'});
   assert.equal(handJson(wt, h2.id).resumedFrom, h1);
-  assert.equal(handJson(wt, h2.id).model, 'claude-bridge/claude-sonnet-5-5');
-  assert.match(h2.output, /model: claude-bridge\/claude-sonnet-5-5/);
+  assert.equal(handJson(wt, h2.id).model, h1Rec.model);
   assert.match(calls().find(x => x[0] === 'send' && x[1] === h1Rec.ref)?.[5] ?? '', /You raised findings on this change earlier in this session\. Files have changed since: read them again\./);
   set(ended);
   assert.match(packetOf(wt, h2.id), /Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:`/);
