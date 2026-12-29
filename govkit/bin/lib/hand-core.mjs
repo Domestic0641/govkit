@@ -154,7 +154,6 @@ export function handToReopen(hands, {plan, unit, task, role, base}) {
   const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)) && (base === undefined || sameCommit(x.head, base)))
     .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
   if (!h?.ref || String(h.ref).startsWith('pid:')) return null;
-  if (base !== undefined) return h;
   return h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
 }
 export const CHECK_INTRO = {

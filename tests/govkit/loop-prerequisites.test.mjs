@@ -28,7 +28,7 @@ test('a ledger reads with extra blank lines about its separators, and is written
   }
 });
 
-test('only a returned hand on the same model is reopened for tasks and plan reviews; delivery checks match by commit', () => {
+test('only a returned hand on the same provider, model and thinking is reopened, and delivery checks also match by commit', () => {
   const role = {provider: 'pi', model: 'm', thinking: 'low'}, h = {...role, plan: 'p', unit: 'tasks', numbers: [1], state: 'returned', ref: 'a1', started: '1'};
   const pick = (hands, r = role) => handToReopen(hands, {plan: 'p', unit: 'tasks', task: 1, role: r});
   assert.equal(pick([h]), h);
@@ -37,8 +37,10 @@ test('only a returned hand on the same model is reopened for tasks and plan revi
   assert.equal(pick([h, {...h, state: 'failed', started: '2'}]), h);
   const full = 'abcdef1234567890abcdef1234567890abcdef12', short = 'abcdef123';
   const dr = {...role, plan: 'p', unit: 'delivery-review', state: 'returned', ref: 'd1', started: '1', head: full};
-  const drPick = (hands, base) => handToReopen(hands, {plan: 'p', unit: 'delivery-review', role: {...role, model: 'other'}, base});
-  assert.equal(drPick([dr], short), dr, 'short base matches full head despite another model set');
+  const drPick = (hands, base, r = role) => handToReopen(hands, {plan: 'p', unit: 'delivery-review', role: r, base});
+  assert.equal(drPick([dr], short), dr, 'short base matches full head on the same model');
+  assert.equal(drPick([dr], short, {...role, provider: 'claude'}), null, 'switching provider starts a fresh reviewer');
+  assert.equal(drPick([dr], short, {...role, model: 'other'}), null, 'switching model starts a fresh reviewer');
   assert.equal(drPick([{...dr, head: short}], full)?.ref, 'd1', 'full base matches short head');
   assert.equal(drPick([dr], '9999999'), null, 'another commit is never opened');
   assert.equal(drPick([dr], ''), null, 'empty base is never opened');
