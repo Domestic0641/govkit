@@ -1,7 +1,7 @@
 // What a project's test times decide: plain functions on plain data, with no file, git or clock access (the callers read and write).
 // The reporter's file (govkit/examples/test-times.mjs, named by GOVKIT_TEST_TIMES):  {"files": {"<absolute path>": {"seconds": <n>, "tests": <n>}}}
 // A time is seconds in the run (under load, beside other files), not a time of the file alone.
-export const round = n => Math.round(n * 10) / 10;
+const round = n => Math.round(n * 10) / 10;
 const num = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
 

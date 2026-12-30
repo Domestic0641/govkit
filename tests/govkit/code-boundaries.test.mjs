@@ -173,6 +173,26 @@ const NEXT_STEP_AREA_MODULES = [
   'govkit/bin/lib/gates-config.mjs',
 ];
 
+const DELIVERY_AREA_MODULES = [
+  'govkit/bin/lib/deliver.mjs',
+  'govkit/bin/lib/deliver-core.mjs',
+  'govkit/bin/lib/delivery-choice-core.mjs',
+  'govkit/bin/lib/delivery-report-core.mjs',
+  'govkit/bin/lib/reasons-core.mjs',
+  'govkit/bin/lib/test-moves-core.mjs',
+  'govkit/bin/lib/refactor-tests-core.mjs',
+  'govkit/bin/lib/shape.mjs',
+  'govkit/bin/lib/shape-core.mjs',
+  'govkit/bin/lib/proof-results.mjs',
+  'govkit/bin/lib/proof-run.mjs',
+  'govkit/bin/lib/test-times.mjs',
+  'govkit/bin/lib/verification-inputs.mjs',
+  'govkit/bin/lib/verification-run.mjs',
+  'govkit/bin/lib/check-lock.mjs',
+  'govkit/bin/lib/change-report.mjs',
+  'govkit/bin/lib/change-report-core.mjs',
+];
+
 async function complexityViolations(modules, max) {
   const {ESLint} = createRequire(findEslintManifest())('eslint');
   const eslint = new ESLint({
@@ -202,4 +222,8 @@ test('hand-over, loop and launch modules stay at or below complexity 30', async 
 
 test('next-step area modules stay at or below complexity 30', async () => {
   assert.deepEqual(await complexityViolations(NEXT_STEP_AREA_MODULES, 30), []);
+});
+
+test('delivery-checks area modules stay at or below complexity 30', async () => {
+  assert.deepEqual(await complexityViolations(DELIVERY_AREA_MODULES, 30), []);
 });

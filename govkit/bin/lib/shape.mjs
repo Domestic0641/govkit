@@ -29,9 +29,10 @@ const pureAt = (repo, name, ref, checkText) => {
   const missingFiles = pureFiles.filter(p => lengthAt(repo, ref, p) === undefined);
   return {pureFiles, missingFiles, reported: reportedPureOf(checkText()), touched: touchedAt(repo, name, ref)};
 };
+const lastStandingRev = ledger => standingReviews(ledger).filter(e => ['findings', 'passed'].includes(hv(e, 'route'))).at(-1);
 // On a delivery-fix check (bounded), scope `## Shape` to modules changed since the last standing review's base plus any module whose last answer was `not met` and not left by the owner.
 function scopedModules(repo, name, ref, shape, ledger, left) {
-  const last = standingReviews(ledger).filter(e => ['findings', 'passed'].includes(hv(e, 'route'))).at(-1);
+  const last = lastStandingRev(ledger);
   const from = last ? hv(last, 'base') : '';
   if (!last || !from || !commitOf(repo, from)) return null;
   const due = deliveryReviewDue(repo, targetOf(name), {ledger});
@@ -57,7 +58,6 @@ const pureGapFindings = (rec, name) => [
   rec.uncovered.length && `- [open] agreed: pure module uncovered by check report (${rec.uncovered.join(', ')}) · in use: a pure module could read files or the network and the check would not see it · instead: add the module to the purity check and re-run`,
 ].filter(Boolean);
 
-const lastStandingRev = ledger => standingReviews(ledger).filter(e => ['findings', 'passed'].includes(hv(e, 'route'))).at(-1);
 // The reviewer's form with the lines of the answers in its `## Shape`; unchanged where no shape was agreed. The kit has filled `entry` with the check.
 export function reviewForm(repo, name, entry, {bounded = false} = {}) {
   const shape = shapeAt(repo, name);

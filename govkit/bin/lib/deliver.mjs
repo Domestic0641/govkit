@@ -20,12 +20,12 @@ import {hv, firstLine, targetOf, stageOf, checkout, draftDir, readStart, updateS
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
 import {readTimes} from './test-times.mjs';
-import {termsOf, draftEvidenceEntries, draftOutcomes, sizeLine, sameInputs, correctedTasks, standingReviews, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, sameReviewBaseArtifact, isManualTask, staleTaskChoice, recheckEntry, BLOCKING, CHECKED, PROJECT_LINE, recordedCheck} from './deliver-core.mjs';
+import {termsOf, draftEvidenceEntries, draftOutcomes, sizeLine, sameInputs, correctedTasks, standingReviews, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, sameReviewBaseArtifact, isManualTask, staleTaskChoice, staleRefreshTasks, recheckEntry, BLOCKING, CHECKED, PROJECT_LINE, recordedCheck} from './deliver-core.mjs';
 import {decideRuns, deferredAction, ceilingOf} from './delivery-choice-core.mjs';
 import {verdictOf, passesRun, selectedProjectRun, fixOutcome, reuseAttribution, runProofNode, coveredProofNode, reusedProofNode, observationProofNode, projectResult, diffFromPlan, assembleReport} from './delivery-report-core.mjs';
 import {codeSizeOf} from './change-report-core.mjs';
 import {readChangeFacts, readTestFiles, readLengthsLine, treeLengthAt} from './change-report.mjs';
-import {deliveryReasons, replacedOrGoneLine, missingLoosenedLines} from './reasons-core.mjs';
+import {evaluateDelivery} from './reasons-core.mjs';
 import {parseTestsThatGo, testTimeLine} from './refactor-tests-core.mjs';
 import {isKitSource} from './install.mjs';
 import {ARTIFACT_MAX, run, snapshotAt, dropSnapshot, proveFixes} from './proof-run.mjs';
@@ -53,7 +53,8 @@ const proofKey = proof => createHash('sha256').update(String(proof ?? '').trim()
 const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';
 const headOf = repo => commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
 // The plan's numbered tasks at HEAD (those in `tasks` when it is given); the ledger's entries (its evidence only, with `evidence`), [] when unreadable.
-const planTasks = (repo, name, tasks = null) => parsePlan(planAt(repo, 'HEAD', name) ?? '').tasks.filter(t => t.n !== null && (!tasks || tasks.includes(t.n)));
+const tasksFromPlan = (plan, tasks = null) => plan.tasks.filter(t => t.n !== null && (!tasks || tasks.includes(t.n)));
+const planTasks = (repo, name, tasks = null) => tasksFromPlan(parsePlan(planAt(repo, 'HEAD', name) ?? ''), tasks);
 const ledgerEntries = (text, evidence = true) => { try { return parseLedger(text ?? '').entries.filter(e => !evidence || hv(e, 'kind') === 'evidence'); } catch { return []; } };
 // The ledger's commits, oldest first, and the first of them that holds entry `number`.
 const ledgerCommits = (repo, name) => (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
@@ -108,7 +109,7 @@ function doneTasks(repo, name, now = {}) {
     const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n), was = codeId(repo, name, at);
     if (!then || !cur) continue;
     const stands = () => was === code || (now.tree === undefined && sameOwnCode(repo, name, at)) || laterTaskFiles(repo, was, code, then, cur0) || laterTaskFiles(repo, was, code, then, cur0, {own: true});
-    out.push({n, e, cur, same: termsOf(then) === termsOf(cur), stands});
+    out.push({n, e, cur, at, was, same: termsOf(then) === termsOf(cur), stands});
   }
   return out;
 }
@@ -190,24 +191,18 @@ function laterTaskFiles(repo, then, now, task, tasks, {own = false} = {}) {
 }
 // The proofs of the completed tasks whose code moved since their evidence was recorded, run again before the loop finishes.
 // {ok: true}, or {ok: false, failedTask, verdict, finding, output} at the first that fails.
-export function refreshStaleProofs(repo, name, {plan = null, tree = 'HEAD', extra = [], limit = 120, clock = Date.now, runProof = worktreeProof} = {}) {
-  let tasks = []; try { tasks = parsePlan(plan ?? planAt(repo, tree, name) ?? '').tasks.filter(t => t.n !== null); } catch { /* none */ }
-  const done = deliveredTasks(repo, name, {plan: plan ?? undefined, tree}), drafted = draftOutcomes(extra), code = codeId(repo, name, tree);
-  const commits = ledgerCommits(repo, name);
-  for (const task of tasks) {
-    const isCommitted = done.has(task.n);
-    if (!isCommitted && !drafted.done.has(task.n)) continue;
-    const a = assignmentOf(task, {actions: task.actions}), verify = a.verify ?? 'command';
-    if (verify === 'observation' || verify === 'structural') continue;
-    if (isCommitted) {
-      const at = commitOfEntry(repo, name, commits, done.get(task.n));
-      if (at && codeId(repo, name, at) === code) continue;
-    }
-    const proofLine = String(task.proof ?? '').trim() || (a.proof?.command ? `\`${String(a.proof.command).trim()}\`` : '');
-    const r = runProof(repo, {name, proof: proofLine, assignment: a, verify, limit, clock});
-    if (r?.ok === true) continue;
-    const verdict = r?.verdict ?? 'unknown';
-    return {ok: false, failedTask: task.n, verdict, finding: `stale proof refresh failed for task ${task.n}: ${verdict}`, output: r?.boundedOutput ?? ''};
+const refreshFailure = (n, r) => {
+  const verdict = r?.verdict ?? 'unknown';
+  return {ok: false, failedTask: n, verdict, finding: `stale proof refresh failed for task ${n}: ${verdict}`, output: r?.boundedOutput ?? ''};
+};
+const safePlanTasks = (repo, name, plan, tree) => { try { return tasksFromPlan(parsePlan(plan ?? planAt(repo, tree, name) ?? '')); } catch { return []; } };
+const REFRESH_DEFAULTS = {plan: null, tree: 'HEAD', extra: [], limit: 120, clock: Date.now, runProof: worktreeProof};
+export function refreshStaleProofs(repo, name, rawOpts) {
+  const o = {...REFRESH_DEFAULTS, ...Object.fromEntries(Object.entries(rawOpts ?? {}).filter(([, v]) => v !== undefined))};
+  const delivered = new Map(doneTasks(repo, name, {plan: o.plan ?? undefined, tree: o.tree}).filter(x => x.same && x.stands()).map(x => [x.n, {at: x.at, was: x.was}]));
+  for (const {task, assignment, verify, proof} of staleRefreshTasks({tasks: safePlanTasks(repo, name, o.plan, o.tree), delivered, draftedDone: draftOutcomes(o.extra).done, code: codeId(repo, name, o.tree)})) {
+    const r = o.runProof(repo, {name, proof, assignment, verify, limit: o.limit, clock: o.clock});
+    if (r?.ok !== true) return refreshFailure(task.n, r);
   }
   return {ok: true};
 }
@@ -228,12 +223,14 @@ function codeSizeLine(repo, name, {from, head, changed, summary}) {
   if (!isKitSource(repo) || !changed.some(f => f.startsWith('govkit/bin/'))) return '';
   return sizeLine({base: treeLengthAt(repo, from, 'govkit/bin') ?? 0, head: treeLengthAt(repo, head, 'govkit/bin') ?? 0, summary});
 }
-const evidenceAt = (repo, name, ref, worktree) => [...ledgerEntries(readAt(repo, ref, planLedger(name)) ?? ''), ...(worktree ? draftEvidence(repo, name) : [])];
 const startOf = (repo, commit, base) => git(repo, ['merge-base', defaultOrHead(repo), commit], {soft: true})?.trim() || base;
+const fixSpecOf = (plan, fixIds, code) => {
+  const proofs = fixIds.length ? parseFixProofs(plan.delivery?.fixProofs ?? '').filter(p => fixIds.includes(p.id)) : [];
+  return {ids: fixIds, proofs, id: fixIds.length ? fingerprint({code, ids: fixIds, proofs}) : null};
+};
 const fixSpecAt = (repo, name, ref, code) => {
   const ids = fixesToProve(standingReviews(ledgerEntries(readAt(repo, ref, planLedger(name)) ?? '', false)).at(-1));
-  const proofs = ids.length ? parseFixProofs(parsePlan(readAt(repo, ref, changeFile(name)) ?? planAt(repo, ref, name) ?? '').delivery?.fixProofs ?? '').filter(p => ids.includes(p.id)) : [];
-  return {ids, proofs, id: ids.length ? fingerprint({code, ids, proofs}) : null};
+  return fixSpecOf(parsePlan(readAt(repo, ref, changeFile(name)) ?? planAt(repo, ref, name) ?? ''), ids, code);
 };
 const changedSinceLastReview = (repo, name, lastReview, fixIds, head) => {
   if (!fixIds.length) return null;
@@ -241,17 +238,33 @@ const changedSinceLastReview = (repo, name, lastReview, fixIds, head) => {
   if (!revBase || !commitOf(repo, revBase)) return [];
   return (git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, revBase), codeTree(repo, head)], {soft: true}) ?? '').split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && !f.startsWith('plans/'));
 };
+function readDeliveryFacts(repo, {name, base, commit, head, worktree = false}) {
+  const planText = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
+  const plan = parsePlan(planText ?? ''), allEntries = ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false);
+  const evidence = [...allEntries.filter(e => hv(e, 'kind') === 'evidence'), ...(worktree ? draftEvidence(repo, name) : [])];
+  const lastReview = standingReviews(allEntries).at(-1), fixIds = fixesToProve(lastReview);
+  return {head, start: startOf(repo, commit, base), planText, plan, allEntries, evidence, fixIds, changedSinceReview: changedSinceLastReview(repo, name, lastReview, fixIds, head)};
+}
+function deliverySnapshot(repo, {name, base, tasks, kitRoot = DEFAULT_KIT_ROOT}) {
+  const head = headOf(repo), code = codeId(repo, name, head);
+  const facts = readDeliveryFacts(repo, {name, base, commit: head, head});
+  const effTasks = tasks === undefined ? correctedTasks(facts.allEntries) : tasks;
+  const snap = {...facts, code, fixSpec: fixSpecOf(facts.plan, facts.fixIds, code), tasks: effTasks, chosen: tasksFromPlan(facts.plan, effTasks)};
+  return {...snap, inputs: checkInputs(repo, {name, base, tasks: effTasks, kitRoot, snapshot: snap})};
+}
 // What refuses delivery before a run begins (the commit) or at the end of execute (`worktree`: the files as they stand).
-export function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false}) {
-  const commit = headOf(repo), head = worktree ? worktreeTree(repo) : commit, text = readAt(repo, head, changeFile(name)) ?? planAt(repo, commit, name);
-  if (!text) return {reasons: [], facts: null, reviewLine: '', missingLoosened: []};
-  const plan = parsePlan(text), facts = readChangeFacts(repo, {from: startOf(repo, commit, base), head, name, command, plan: codeSizeOf(plan.meaning['Executive summary'])});
-  const testFiles = readTestFiles(repo, head, parseTestsThatGo(plan).items.flatMap(x => [x.file, x.replacedBy?.file])), today = new Date(clock()).toISOString().slice(0, 10), evidence = evidenceAt(repo, name, head, worktree);
-  const lastReview = standingReviews(ledgerEntries(readAt(repo, head, planLedger(name)) ?? '', false)).at(-1), fixIds = fixesToProve(lastReview);
-  const changedSinceReview = changedSinceLastReview(repo, name, lastReview, fixIds, head);
-  const reasons = deliveryReasons({plan, planText: text, facts, testFiles, today, changeName: name, gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo), evidence, fixIds, changedSinceReview});
-  const missingLoosened = missingLoosenedLines({plan, facts, testFiles, evidence});
-  return {reasons, facts, reviewLine: replacedOrGoneLine({plan, facts, testFiles, evidence}), missingLoosened};
+export function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEFAULT_KIT_ROOT, clock = Date.now, worktree = false, snapshot = null}) {
+  const src = worktree ? readDeliveryFacts(repo, {name, base, commit: headOf(repo), head: worktreeTree(repo), worktree: true}) : (snapshot ?? deliverySnapshot(repo, {name, base, tasks: null, kitRoot}));
+  if (!src.planText) return {reasons: [], facts: null, reviewLine: '', missingLoosened: []};
+  const facts = readChangeFacts(repo, {from: src.start, head: src.head, name, command, plan: codeSizeOf(src.plan.meaning['Executive summary'])});
+  const testFiles = readTestFiles(repo, src.head, parseTestsThatGo(src.plan).items.flatMap(x => [x.file, x.replacedBy?.file]));
+  const today = new Date(clock()).toISOString().slice(0, 10);
+  const {reasons, reviewLine, missingLoosened} = evaluateDelivery({
+    plan: src.plan, planText: src.planText, facts, testFiles, today, changeName: name,
+    gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo),
+    evidence: src.evidence, fixIds: src.fixIds, changedSinceReview: src.changedSinceReview,
+  });
+  return {reasons, facts, reviewLine, missingLoosened};
 }
 // ---- deliverCheck
 const checkOpts = raw => ({tasks: null, limit: 120, project: true, prior: [], say: null, clock: Date.now, spawn: spawnSync, ...Object.fromEntries(Object.entries(raw ?? {}).filter(([, v]) => v !== undefined))});
@@ -296,19 +309,20 @@ function executeProjectCheck(repo, snap, c, picked, runId, opts) {
   } finally { rmSync(tdir, {recursive: true, force: true}); }
   return {r, got, sets, picked, diagnostics: saveDiagnostics(selectedProjectRun(r, sets), repo, runId), root: snap};
 }
-function reportHeader(repo, {name, base, head, changed, command, checked0, proj = ''}) {
-  const start = startOf(repo, head, base), plan = parsePlan(planAt(repo, head, name) ?? ''), summary = plan.meaning['Executive summary'];
+function reportHeader(repo, {name, changed, command, checked0, proj = '', snapshot}) {
+  const {start, head, plan} = snapshot, summary = plan.meaning['Executive summary'];
   const facts = checked0.facts ?? readChangeFacts(repo, {from: start, head, name, command, plan: codeSizeOf(summary)});
   const timeLine = testTimeLine(plan.intent?.tests, proj);
   return {report: [...facts.lines, ...(checked0.reviewLine ? [checked0.reviewLine] : []), ...readLengthsLine(repo, head, plan), ...(timeLine ? [timeLine] : [])], codeSize: codeSizeLine(repo, name, {from: start, head, changed, summary})};
 }
 const deliverCheckInCommand = asCommand(deliverCheck); export {deliverCheckInCommand as deliverCheck};
 function deliverCheck(repo, rawOpts) {
-  const opts = checkOpts(rawOpts), {name, base} = opts, all = planTasks(repo, name), chosen = planTasks(repo, name, opts.tasks);
-  const head = headOf(repo), code = codeId(repo, name, head), onto = defaultTip(repo), {c, bad} = readCheckConfig(repo, opts.project);
-  const checked0 = deliveryCheckData(repo, {name, base, command: c?.command});
+  const opts = checkOpts(rawOpts), {name, base} = opts;
+  const ds = opts.snapshot ?? deliverySnapshot(repo, {name, base, tasks: opts.tasks});
+  const all = tasksFromPlan(ds.plan), chosen = tasksFromPlan(ds.plan, opts.tasks);
+  const {head, code, fixSpec, inputs} = ds, onto = defaultTip(repo), {c, bad} = readCheckConfig(repo, opts.project);
+  const checked0 = deliveryCheckData(repo, {name, base, command: c?.command, snapshot: ds});
   if (checked0.reasons.length) throw refuse('delivery-reasons', 'retry-safe', checked0.reasons.join('\n'), NOTHING_WRITTEN);
-  const fixSpec = fixSpecAt(repo, name, head, code), inputs = checkInputs(repo, {name, base, tasks: opts.tasks, snapshot: code, fixId: fixSpec.id});
   const own = ownFiles(repo, head), changed = changedSinceBase(repo, name, base, head, own);
   const plan = decideRuns({chosen, inputs, prior: opts.prior, fixSpec, project: opts.project, check: c, bad, code, onto, limit: opts.limit, changed, ownFiles: filterOwn(own, name)});
   sayIf(opts.say, plan.message);
@@ -320,11 +334,11 @@ function deliverCheck(repo, rawOpts) {
     if (fixOut.error) { fullText = fixOut.fullText; throw fixOut.error; }
     snap = makeSnap(repo, head, plan);
     const {keys, proofNodes} = collectProofs(chosen, plan.choices, snap, opts), reuse = reuseAttribution({chosen, choices: plan.choices, projectPrior: plan.projectPrior, head});
-    const diff = diffFromPlan({all, chosen, changed, entries: ledgerEntries(readAt(repo, 'HEAD', planLedger(name)))});
+    const diff = diffFromPlan({all, chosen, changed, entries: ds.evidence});
     const runData = plan.runCheck ? executeProjectCheck(repo, snap, c, plan.picked, runRec.id, opts) : null;
     const projRes = projectResult({project: opts.project, check: c, bad, projectPrior: plan.projectPrior, runData});
     runDeferredProofs(proofNodes, projRes.state, runData?.sets ?? [], snap, opts);
-    const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, base, head, changed, command: c?.command, checked0, proj: projRes.proj}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
+    const built = assembleReport({name, tasks: opts.tasks, chosen, base, head, code, onto, project: opts.project, inputs, keys, fixLines: fixOut.fixLines, ...reportHeader(repo, {name, changed, command: c?.command, checked0, proj: projRes.proj, snapshot: ds}), proofNodes, diff, projRes, reuse, projectPrior: plan.projectPrior});
     fullText = built.text; runState = built.state;
     return {head, base, tasks: opts.tasks, code, onto, state: projRes.state, ran: built.ran, times: projRes.times, reused: reuse.reused, ranAt: reuse.ranAt, runId: reuse.runId, flags: built.flags, proofs: built.proofs, proofResults: built.proofResults, fixLines: fixOut.fixLines, inputs, verdicts: built.verdicts, diagnostics: projRes.diagnostics, project: `- Project check: ${projRes.proj}`, mech: built.mech, text: built.text};
   } finally { closeRun(repo, {name, id: runRec.id, state: runState, output: fullText, inputs, snap}); }
@@ -348,10 +362,15 @@ function reviewReadiness(repo, t, {base = null, held = null, limit = 120, projec
   if (!current) return {ready: false, state: rec.state, runId: rec.id, why: `the last delivery check of ${name} (run ${rec.id}) is not the completed result for this code (govkit deliver-check ${name})`};
   return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(rec, current, {head, inputs, tasks})};
 }
-function checkInputs(repo, {name, base, tasks = null, kitRoot = DEFAULT_KIT_ROOT, snapshot = null, fixId = undefined}) {
-  const chosen = planTasks(repo, name, tasks), code = snapshot ?? codeId(repo, name, 'HEAD');
-  const fixes = fixId === undefined ? fixSpecAt(repo, name, 'HEAD', code).id : fixId;
-  return {version: VERSION, project: projectInputs(repo, {name, base, snapshot: code}).id, policyDigest: gatesPolicy(repo, kitRoot).digest, ...(fixes ? {fixes} : {}), proofs: Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, snapshot: code}).id]))};
+const buildInputs = (repo, {name, base, chosen, code, fixes, kitRoot}) => ({
+  version: VERSION, project: projectInputs(repo, {name, base, snapshot: code}).id,
+  policyDigest: gatesPolicy(repo, kitRoot).digest, ...(fixes ? {fixes} : {}),
+  proofs: Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, snapshot: code}).id])),
+});
+function checkInputs(repo, {name, base, tasks = null, kitRoot = DEFAULT_KIT_ROOT, snapshot = null}) {
+  if (snapshot) return buildInputs(repo, {name, base, chosen: tasksFromPlan(snapshot.plan, tasks), code: snapshot.code, fixes: snapshot.fixSpec.id, kitRoot});
+  const code = codeId(repo, name, 'HEAD');
+  return buildInputs(repo, {name, base, chosen: planTasks(repo, name, tasks), code, fixes: fixSpecAt(repo, name, 'HEAD', code).id, kitRoot});
 }
 const currentResult = (rec, opts = {}) => currentResultCore(rec, opts, {keyOf: inputKey, digest: resultDigest});
 // A run's published result taken as the check: its timing lines stay in its project line.
@@ -370,16 +389,15 @@ function pendingCheck(repo, name, rec, state = rec?.state) {
 const initiateCheckInCommand = asCommand(initiateCheck); export {initiateCheckInCommand as initiateCheck};
 function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true, fresh = false, held = null, stored = false} = {}) {
   const name = t.name, dir = (() => { try { return draftDir(repo, t, 'open'); } catch { return null; } })();
-  const es = ledgerEntries(readAt(repo, 'HEAD', planLedger(name)), false), effTasks = tasks === undefined ? correctedTasks(es) : tasks;
-  const chosen = planTasks(repo, name, effTasks);
-  const base = reviewBase(repo, t), inputs = checkInputs(repo, {name, base, tasks: effTasks}), scope = scopeOf(project, effTasks, chosen, limit);
+  const base = reviewBase(repo, t), snap = deliverySnapshot(repo, {name, base, tasks});
+  const scope = scopeOf(project, snap.tasks, snap.chosen, limit);
   const cur = recoverRun(repo, {name}), rec = readRun(repo, name);
   if (BLOCKING.has(cur.state)) return {dc: pendingCheck(repo, name, rec ?? {id: cur.id, state: cur.state}, cur.state), running: true, state: cur.state, id: cur.id, output: `the delivery check of ${name} is ${cur.state} (run ${cur.id}); nothing was started or replaced. Run: govkit next ${name} --timed.\n`};
-  const current = fresh || !rec ? null : currentResult(rec, {inputs, request: scope}), head = headOf(repo);
-  const heldOk = !!(held?.text && current && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, inputs));
-  const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
-  const prior = [current && (heldOk ? held : adoptedCheck(rec, current, {head, inputs})), ledgered].filter(Boolean);
-  const dc = deliverCheck(repo, {name, base, tasks: effTasks, limit, project, say: ctx?.say ?? null, clock: ctx?.clock ?? Date.now, prior: fresh ? [] : prior});
+  const current = fresh || !rec ? null : currentResult(rec, {inputs: snap.inputs, request: scope});
+  const heldOk = !!(held?.text && current && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, snap.inputs));
+  const ledgered = [...snap.allEntries].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
+  const prior = [current && (heldOk ? held : adoptedCheck(rec, current, {head: snap.head, inputs: snap.inputs})), ledgered].filter(Boolean);
+  const dc = deliverCheck(repo, {name, base, tasks: snap.tasks, limit, project, say: ctx?.say ?? null, clock: ctx?.clock ?? Date.now, prior: fresh ? [] : prior, snapshot: snap});
   if (stored && dir) updateStart(dir, c => ({...c, deliverCheck: dc}));
   return {dc, running: false, state: dc.state, output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n')};
 }

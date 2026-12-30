@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {formatFailureInventory, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
-import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts, mechanicalCheck, recordedCheck, sameInputs} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts, mechanicalCheck, recordedCheck, sameInputs, staleRefreshTasks} from '../../govkit/bin/lib/deliver-core.mjs';
 import {deliveryReviewDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
@@ -144,4 +144,17 @@ test('V2: check inputs round-trip fixes, differ when fixes change, and omit fixe
   assert.equal(sameInputs(withFixes, recYes.inputs), true);
   assert.equal(sameInputs(withFixes, {...withFixes, fixes: f2}), false);
   assert.equal(sameInputs(withFixes, without), false);
+});
+
+test('staleRefreshTasks re-runs draft-finished and stale committed tasks while skipping fresh and manual tasks', () => {
+  const tasks = [
+    {n: 1, proof: '`node -e "ok"`', verify: 'command', actions: []},
+    {n: 2, proof: '`node -e "ok"`', verify: 'command', actions: []},
+    {n: 3, proof: '`node -e "ok"`', verify: 'command', actions: []},
+    {n: 4, proof: 'observe output', verify: 'observation', actions: []},
+    {n: 5, proof: 'check structure', verify: 'structural', actions: []},
+  ];
+  const delivered = new Map([[1, {at: 'c1', was: 'old'}], [2, {at: 'c2', was: 'now'}], [4, {at: 'c4', was: 'old'}]]);
+  const picked = staleRefreshTasks({tasks, delivered, draftedDone: new Set([3, 5]), code: 'now'});
+  assert.deepEqual(picked.map(x => x.task.n), [1, 3]);
 });

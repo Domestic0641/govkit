@@ -8,7 +8,7 @@ import {hv} from './target-core.mjs';
 import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
 import {parseTestsThatGo, hasListedTest, filled} from './refactor-tests-core.mjs';
 
-export const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
+const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
 const PLACE_FMT = '- `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>';
 const norm = p => String(p ?? '').replace(/\\/g, '/').replace(/^\.\//, '');
 
@@ -21,11 +21,11 @@ export function expectedPlace(file) {
   if (p.startsWith('govkit/records/')) return 'record';
   return 'guide';
 }
-export function isInstructionPath(file, list = []) {
+function isInstructionPath(file, list = []) {
   const p = norm(file), parts = p.split('/');
   return !parts.includes('..') && list.some(e => e.includes('/') ? (e.endsWith('/') ? p.startsWith(e) : p === e || p.startsWith(`${e}/`)) : parts.at(-1) === e);
 }
-export function parsePlacement(text) {
+function parsePlacement(text) {
   const rows = [], bad = [];
   for (const line of String(text ?? '').split('\n').filter(l => /^- /.test(l))) {
     const m = /^- `([^`]+)`:\s*(.+?)\s*·\s*([^·]*?)\s*·\s*(.*?)\s*$/.exec(line);
@@ -45,31 +45,36 @@ export function projectRulesSection(actionConfig) {
   return lines.length ? ["## This project's own rules", '', ...lines.map(l => `- ${l}`)].join('\n') : '';
 }
 
-export function planReasons(plan, {gatesConfig = null, kitSource = false} = {}) {
-  const out = [], p = plan ?? {};
-  // New code files in Parts affected need a filled Existing-Surface Check line.
+function newCodeReasons(p) {
   const newCode = (p.affected?.parts ?? []).filter(x => x.isNew && !x.folder && CODE.test(x.path)).map(x => x.path);
-  if (newCode.length && !/(?:^|-\s*)Existing-Surface Check:[ \t]*\S/mi.test(String(p.meaning?.['Parts affected'] ?? '')))
-    out.push(`Parts affected: new code file(s) (${newCode.join(', ')}) need a filled "Existing-Surface Check: <outcome, terms searched, closest owner, why not extended>" line`);
-  // Permanent suite tests need cheaper: before task <n>.
-  if (p.tests?.filled && !p.tests.none) for (const item of plannedProofs(p.tests.text).items) {
-    if (item.kind.startsWith('suite ') && !item.cheaper?.trim())
-      out.push(`Tests: V${item.id} (${item.kind}) needs "· cheaper: <why nothing cheaper catches it>" before "· task ${item.task}"`);
-  }
-  // Placement (kit source repository only).
-  if (kitSource && gatesConfig) {
-    const surfaces = gatesConfig.instructionSurfaces ?? [];
-    const written = [...new Set((p.tasks ?? []).flatMap(t => (t.write ?? []).map(x => norm(typeof x === 'string' ? x : x.path))).filter(f => isInstructionPath(f, surfaces)))];
-    const {rows, bad} = parsePlacement(p.meaning?.['Where each rule sits']);
-    for (const line of bad) out.push(`Where each rule sits: malformed bullet "${line}"; write: ${PLACE_FMT}`);
-    for (const r of rows) {
-      if (!PLACE_KINDS.includes(r.place)) out.push(`Where each rule sits: \`${r.file}\` has unknown place "${r.place}"; write one of ${PLACE_KINDS.join(' | ')}: ${PLACE_FMT}`);
-      else if (!r.reason) out.push(`Where each rule sits: \`${r.file}\` has no reason; write: ${PLACE_FMT}`);
-      else if (r.place !== 'command' && r.place !== 'cut' && r.place !== expectedPlace(r.file)) out.push(`Where each rule sits: \`${r.file}\` is placed as "${r.place}", expected "${expectedPlace(r.file)}" (or command / cut); write: ${PLACE_FMT}`);
-    }
-    const covered = new Set(rows.map(r => r.file));
-    for (const f of written) if (!covered.has(f)) out.push(`Where each rule sits: instruction file \`${f}\` has no bullet; write: ${PLACE_FMT}`);
-  }
+  if (!newCode.length || /(?:^|-\s*)Existing-Surface Check:[ \t]*\S/mi.test(String(p.meaning?.['Parts affected'] ?? ''))) return [];
+  return [`Parts affected: new code file(s) (${newCode.join(', ')}) need a filled "Existing-Surface Check: <outcome, terms searched, closest owner, why not extended>" line`];
+}
+function suiteCheaperReasons(p) {
+  if (!p.tests?.filled || p.tests.none) return [];
+  return plannedProofs(p.tests.text).items
+    .filter(item => item.kind.startsWith('suite ') && !item.cheaper?.trim())
+    .map(item => `Tests: V${item.id} (${item.kind}) needs "· cheaper: <why nothing cheaper catches it>" before "· task ${item.task}"`);
+}
+function placementRowReason(r) {
+  if (!PLACE_KINDS.includes(r.place)) return `Where each rule sits: \`${r.file}\` has unknown place "${r.place}"; write one of ${PLACE_KINDS.join(' | ')}: ${PLACE_FMT}`;
+  if (!r.reason) return `Where each rule sits: \`${r.file}\` has no reason; write: ${PLACE_FMT}`;
+  if (r.place !== 'command' && r.place !== 'cut' && r.place !== expectedPlace(r.file)) return `Where each rule sits: \`${r.file}\` is placed as "${r.place}", expected "${expectedPlace(r.file)}" (or command / cut); write: ${PLACE_FMT}`;
+  return null;
+}
+function planPlacementReasons(p, gatesConfig) {
+  const surfaces = gatesConfig.instructionSurfaces ?? [];
+  const written = [...new Set((p.tasks ?? []).flatMap(t => (t.write ?? []).map(x => norm(typeof x === 'string' ? x : x.path))).filter(f => isInstructionPath(f, surfaces)))];
+  const {rows, bad} = parsePlacement(p.meaning?.['Where each rule sits']);
+  const covered = new Set(rows.map(r => r.file));
+  return [
+    ...bad.map(line => `Where each rule sits: malformed bullet "${line}"; write: ${PLACE_FMT}`),
+    ...rows.map(placementRowReason).filter(Boolean),
+    ...written.filter(f => !covered.has(f)).map(f => `Where each rule sits: instruction file \`${f}\` has no bullet; write: ${PLACE_FMT}`),
+  ];
+}
+function unwritableWriteReasons(p) {
+  const out = [];
   for (const t of p.tasks ?? []) {
     if (/^\s*here\b/i.test(t.where ?? '')) continue;
     for (const w of t.write ?? []) {
@@ -78,6 +83,15 @@ export function planReasons(plan, {gatesConfig = null, kitSource = false} = {}) 
     }
   }
   return out;
+}
+export function planReasons(plan, {gatesConfig = null, kitSource = false} = {}) {
+  const p = plan ?? {};
+  return [
+    ...newCodeReasons(p),
+    ...suiteCheaperReasons(p),
+    ...(kitSource && gatesConfig ? planPlacementReasons(p, gatesConfig) : []),
+    ...unwritableWriteReasons(p),
+  ];
 }
 
 const PROOF_PATH = /^[\w.@-]+(?:\/[\w.@-]+)+\.[A-Za-z][A-Za-z0-9]*$/;
@@ -170,11 +184,11 @@ function judgeAnswer(d, {fileGone, text}, {lookup}) {
   const gone = /^gone:\s*(\S[\s\S]*)$/i.exec(ans);
   return own(gone ? (filled(gone[1].trim()) ? {ok: true, shown: `gone: ${gone[1].trim()}`} : {ok: false, why: 'needs `replaced by `<file>` › <test>` or `gone: <reason>`'}) : judgeReplacement(ans, lookup));
 }
-export function replacedOrGoneLine({plan = null, facts = null, testFiles = {}, evidence = []} = {}) {
-  const toGo = wholeToGo(plan), found = droppedTests({facts, testFiles, evidence, toGo}), answers = loosenedReasons(plan, toGo);
-  const items = found.dropped.map(d => judgeAnswer(d, answers, found)).filter(r => r.ok).map(r => r.shown);
-  return items.length ? `- Tests replaced or gone: ${items.join('; ')}` : '';
-}
+const reviewLineFromGaps = gaps => gaps.replaced.length ? `- Tests replaced or gone: ${gaps.replaced.join('; ')}` : '';
+const missingFromGaps = gaps => [
+  ...gaps.files.map(file => `- \`${file}\`: <what makes it right>`),
+  ...gaps.tests.map(({d}) => `- \`${d.file}\` › ${d.name}: gone: <why what it protected is gone>`),
+];
 
 const normAct = s => String(s ?? '').replace(/`/g, '').replace(/\s+/g, ' ').trim().replace(/\.$/, '').toLowerCase();
 // Each action written, bulleted, numbered or plain; an indented line with no marker goes on with the item above it.
@@ -198,15 +212,13 @@ function loosenedGaps({plan = null, facts = null, testFiles = {}, evidence = []}
   const lossBy = new Map(f.losses.map(l => [norm(l.path), l])), rules = new Set(f.ruleFiles.map(norm));
   const files = [...new Set([...f.loosened, ...f.ruleFiles])].filter(file => !onlyLostTests(norm(file), lossBy, rules, f.skips, testFiles) && !answers.map.has(norm(file)));
   const found = droppedTests({facts: f, testFiles, evidence, toGo});
-  const tests = found.dropped.flatMap(d => { const r = judgeAnswer(d, answers, found); return r.ok ? [] : [{d, why: r.why}]; });
-  return {toGo, files, tests};
-}
-export function missingLoosenedLines(opts = {}) {
-  const {files, tests} = loosenedGaps(opts);
-  return [
-    ...files.map(file => `- \`${file}\`: <what makes it right>`),
-    ...tests.map(({d}) => `- \`${d.file}\` › ${d.name}: gone: <why what it protected is gone>`),
-  ];
+  const tests = [], replaced = [];
+  for (const d of found.dropped) {
+    const r = judgeAnswer(d, answers, found);
+    if (r.ok) replaced.push(r.shown);
+    else tests.push({d, why: r.why});
+  }
+  return {toGo, files, tests, replaced};
 }
 const loosenedKey = line => {
   const m = /^(- `[^`]+`(?: › .*?)): (?:gone:|replaced by\b|<)/.exec(line) ?? /^(- `[^`]+`): /.exec(line);
@@ -269,55 +281,83 @@ export function scaffoldDeliveryReasons(planText, missing = []) {
   return added.length ? {text: insertLoosenedLines(text, added.join('\n')), added} : {text, added: []};
 }
 const isChangedTestFile = p => { const np = norm(p); return !isPlansPath(np) && CODE.test(np) && TEST.test(np); };
-export function deliveryReasons({plan = null, planText = '', facts = null, testFiles = {}, today = '', changeName = '', gatesConfig = null, kitSource = false, evidence = [], fixIds = [], changedSinceReview = null} = {}) {
-  const out = [], f = facts ?? {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: []};
-  if (fixIds.length) out.push(...fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? ''), {hasChangedTest: changedSinceReview === null ? null : changedSinceReview.some(isChangedTestFile)}));
-  // 1. Loosened tests and changed/silenced rule files need a reason under # Delivery / ## Loosened tests and rules.
-  const gaps = loosenedGaps({plan, facts: f, testFiles, evidence});
-  for (const file of gaps.files) out.push(`Loosened tests and rules: \`${file}\` needs a reason under # Delivery, in ## Loosened tests and rules: - \`${file}\`: <what makes it right>`);
-  // 1b. Every lost or dropped recorded test needs a valid replacement or gone: reason.
-  for (const x of gaps.toGo) if (listedIn(testFiles, x)) out.push(`Tests that go: \`${norm(x.file)}\` › ${x.name} is still in \`${norm(x.file)}\`; remove it, or change the plan with the owner's yes`);
-  for (const {d, why} of gaps.tests) {
-    out.push(`\`${d.file}\` › ${d.name}${d.task ? ` (recorded by task ${d.task})` : ''} ${why}; fill in ## Loosened tests and rules: - \`${d.file}\` › ${d.name}: replaced by \`<file>\` › <test> (or, after the name, gone: <why what it protected is gone>)`);
-  }
-  // 2. Added dependencies must be named in the plan.
-  const lower = String(planText ?? '').toLowerCase();
-  for (const d of f.newDeps ?? []) {
-    if (d.names?.length) for (const name of d.names) { if (!lower.includes(name.toLowerCase())) out.push(`New dependency "${name}" (${d.path}) is not named in the plan; name it in the plan with why it is needed`); }
-    else if (d.changed && !lower.includes(d.path.toLowerCase())) out.push(`New dependency manifest \`${d.path}\` changed and is not named in the plan; name it in the plan`);
-  }
-  // 3. End points: expired or due until: marks across all tracked test files.
-  for (const [path, text] of Object.entries(testFiles ?? {})) {
-    const lines = String(text ?? '').split('\n');
-    lines.forEach((line, i) => {
-      const m = UNTIL_RE.exec(line); if (!m) return;
-      const mark = m[2];
-      if (/^\d{4}-\d{2}-\d{2}$/.test(mark)) { if (today && mark < today) out.push(`Temporary mark expired: \`${path}:${i + 1}\` has \`until: ${mark}\` (today is ${today}); remove it or update its mark`); }
-      else if (changeName && mark === changeName) out.push(`Temporary mark due: \`${path}:${i + 1}\` has \`until: ${changeName}\` (this change); remove the temporary test or skip`);
-    });
-  }
-  // 4. Added skips must have until: on their line or the line above, or a permanent mark as change-report-core.mjs read it.
-  for (const s of f.skips ?? []) {
-    if (!s.permanent && !isUntilSkip(s, testFiles)) out.push(`Unmarked skip: \`${s.path}:${s.line}\` adds a skip with neither mark on its line or the line above: \`until: <change name or YYYY-MM-DD>\` for a skip to be removed then, or \`permanent: <reason>\` for one that is right for good, such as a platform it can never run on (in a comment on its line, or alone on the line above; never on an \`.only\`)`);
-  }
-  // 5. Placement at delivery (kit source repository only).
-  if (kitSource && gatesConfig) {
-    const surfaces = gatesConfig.instructionSurfaces ?? [];
-    const covered = new Set(parsePlacement(plan?.meaning?.['Where each rule sits']).rows.map(r => r.file));
-    for (const file of f.changed ?? []) {
-      const p = norm(file);
-      if (isInstructionPath(p, surfaces) && !covered.has(p)) out.push(`Where each rule sits: changed instruction file \`${p}\` has no bullet in ## Where each rule sits: ${PLACE_FMT}`);
-    }
-  }
-  // 6. Actions taken in evidence must be approved by the task or the plan.
-  const planActs = (plan?.actions ?? []).map(normAct).filter(Boolean);
-  for (const e of evidence ?? []) {
-    const tn = Number(hv(e, 'task')), task = (plan?.tasks ?? []).find(t => t.n === tn);
-    const allowed = new Set([...planActs, ...(task?.actions ?? []).map(normAct).filter(Boolean)]);
-    for (const raw of actionLines(e)) {
-      const act = normAct(raw.split(/\s+·\s+where:/i)[0]);
-      if (!allowed.has(act)) out.push(`Actions that needed a yes: task ${Number.isInteger(tn) ? tn : '?'} took unlisted action "${raw}"`);
+function fixProofDeliveryReasons(fixIds, plan, changedSinceReview) {
+  if (!fixIds.length) return [];
+  const hasChangedTest = changedSinceReview === null ? null : changedSinceReview.some(isChangedTestFile);
+  return fixProofProblems(fixIds, parseFixProofs(plan?.delivery?.fixProofs ?? ''), {hasChangedTest});
+}
+function loosenedDeliveryReasons(gaps, testFiles) {
+  return [
+    ...gaps.files.map(file => `Loosened tests and rules: \`${file}\` needs a reason under # Delivery, in ## Loosened tests and rules: - \`${file}\`: <what makes it right>`),
+    ...gaps.toGo.filter(x => listedIn(testFiles, x)).map(x => `Tests that go: \`${norm(x.file)}\` › ${x.name} is still in \`${norm(x.file)}\`; remove it, or change the plan with the owner's yes`),
+    ...gaps.tests.map(({d, why}) => `\`${d.file}\` › ${d.name}${d.task ? ` (recorded by task ${d.task})` : ''} ${why}; fill in ## Loosened tests and rules: - \`${d.file}\` › ${d.name}: replaced by \`<file>\` › <test> (or, after the name, gone: <why what it protected is gone>)`),
+  ];
+}
+function newDepReasons(newDeps, planText) {
+  const lower = String(planText ?? '').toLowerCase(), out = [];
+  for (const d of newDeps ?? []) {
+    if (d.names?.length) {
+      for (const name of d.names) if (!lower.includes(name.toLowerCase())) out.push(`New dependency "${name}" (${d.path}) is not named in the plan; name it in the plan with why it is needed`);
+    } else if (d.changed && !lower.includes(d.path.toLowerCase())) {
+      out.push(`New dependency manifest \`${d.path}\` changed and is not named in the plan; name it in the plan`);
     }
   }
   return out;
+}
+function untilMarkReasons(testFiles, today, changeName) {
+  const out = [];
+  for (const [path, text] of Object.entries(testFiles ?? {})) {
+    String(text ?? '').split('\n').forEach((line, i) => {
+      const m = UNTIL_RE.exec(line);
+      if (!m) return;
+      const mark = m[2];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(mark)) {
+        if (today && mark < today) out.push(`Temporary mark expired: \`${path}:${i + 1}\` has \`until: ${mark}\` (today is ${today}); remove it or update its mark`);
+      } else if (changeName && mark === changeName) {
+        out.push(`Temporary mark due: \`${path}:${i + 1}\` has \`until: ${changeName}\` (this change); remove the temporary test or skip`);
+      }
+    });
+  }
+  return out;
+}
+function unmarkedSkipReasons(skips, testFiles) {
+  return (skips ?? [])
+    .filter(s => !s.permanent && !isUntilSkip(s, testFiles))
+    .map(s => `Unmarked skip: \`${s.path}:${s.line}\` adds a skip with neither mark on its line or the line above: \`until: <change name or YYYY-MM-DD>\` for a skip to be removed then, or \`permanent: <reason>\` for one that is right for good, such as a platform it can never run on (in a comment on its line, or alone on the line above; never on an \`.only\`)`);
+}
+function deliveryPlacementReasons(changed, plan, gatesConfig, kitSource) {
+  if (!kitSource || !gatesConfig) return [];
+  const surfaces = gatesConfig.instructionSurfaces ?? [];
+  const covered = new Set(parsePlacement(plan?.meaning?.['Where each rule sits']).rows.map(r => r.file));
+  return (changed ?? []).map(norm)
+    .filter(p => isInstructionPath(p, surfaces) && !covered.has(p))
+    .map(p => `Where each rule sits: changed instruction file \`${p}\` has no bullet in ## Where each rule sits: ${PLACE_FMT}`);
+}
+function unlistedActionReasons(plan, evidence) {
+  const planActs = (plan?.actions ?? []).map(normAct).filter(Boolean);
+  const taskByN = new Map((plan?.tasks ?? []).map(t => [t.n, t]));
+  return (evidence ?? []).flatMap(e => {
+    const tn = Number(hv(e, 'task'));
+    const allowed = new Set([...planActs, ...(taskByN.get(tn)?.actions ?? []).map(normAct).filter(Boolean)]);
+    const label = Number.isInteger(tn) ? tn : '?';
+    return actionLines(e)
+      .filter(raw => !allowed.has(normAct(raw.split(/\s+·\s+where:/i)[0])))
+      .map(raw => `Actions that needed a yes: task ${label} took unlisted action "${raw}"`);
+  });
+}
+const EMPTY_DELIVERY_OPTS = {plan: null, planText: '', facts: null, testFiles: {}, today: '', changeName: '', gatesConfig: null, kitSource: false, evidence: [], fixIds: [], changedSinceReview: null};
+export function evaluateDelivery(opts = {}) {
+  const o = {...EMPTY_DELIVERY_OPTS, ...opts};
+  const f = o.facts ?? NO_FACTS;
+  const gaps = loosenedGaps({plan: o.plan, facts: f, testFiles: o.testFiles, evidence: o.evidence});
+  const reasons = [
+    ...fixProofDeliveryReasons(o.fixIds, o.plan, o.changedSinceReview),
+    ...loosenedDeliveryReasons(gaps, o.testFiles),
+    ...newDepReasons(f.newDeps, o.planText),
+    ...untilMarkReasons(o.testFiles, o.today, o.changeName),
+    ...unmarkedSkipReasons(f.skips, o.testFiles),
+    ...deliveryPlacementReasons(f.changed, o.plan, o.gatesConfig, o.kitSource),
+    ...unlistedActionReasons(o.plan, o.evidence),
+  ];
+  return {reasons, reviewLine: reviewLineFromGaps(gaps), missingLoosened: missingFromGaps(gaps)};
 }

@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {checkPlan} from '../../govkit/bin/lib/plan-check-core.mjs';
-import {planReasons, deliveryReasons, replacedOrGoneLine, expectedPlace, projectRulesSection, missingProofFiles, missingLoosenedLines, scaffoldDeliveryReasons} from '../../govkit/bin/lib/reasons-core.mjs';
+import {planReasons, evaluateDelivery, expectedPlace, projectRulesSection, missingProofFiles, scaffoldDeliveryReasons} from '../../govkit/bin/lib/reasons-core.mjs';
 import {parseFixProofs, fixProofProblems, isBadFixPath} from '../../govkit/bin/lib/finding-core.mjs';
 import {fixLinesOf} from '../../govkit/bin/lib/deliver-core.mjs';
 import {changeFacts} from '../../govkit/bin/lib/change-report-core.mjs';
@@ -15,6 +15,10 @@ import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {parseGatesConfig} from '../../govkit/bin/lib/gates-core.mjs';
 import {BEGIN, END, isKitBlockUpdate} from '../../govkit/bin/lib/install-core.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
+
+const deliveryReasons = opts => evaluateDelivery(opts).reasons;
+const replacedOrGoneLine = opts => evaluateDelivery(opts).reviewLine;
+const missingLoosenedLines = opts => evaluateDelivery(opts).missingLoosened;
 
 const KIT_ROOT = fileURLToPath(new URL('../../govkit', import.meta.url));
 
@@ -582,4 +586,81 @@ test('V2: test-code fix proofs parse, validate, require changed test file, survi
   // fixLinesOf retains `- Fix proof: <id> · test code · ...`.
   const line = '- Fix proof: 10.7 · test code · `node --test tests/a.test.mjs` · passed (0.2 s) · asserted timeout branch';
   assert.deepEqual(fixLinesOf(`- Changed outside all task write scopes: none\n${line}\n- Project check: passed`), [line]);
+});
+
+test('V1: evaluateDelivery returns expected reasons, reviewLine, and missingLoosened across all refusal categories in one pass', () => {
+  const plan = {
+    actions: [],
+    tasks: [{n: 1, actions: []}],
+    meaning: {'Where each rule sits': ''},
+    delivery: {
+      fixProofs: '',
+      loosened: '- `tests/t.test.mjs` › replaced-case: replaced by `tests/rep.test.mjs` › rep-case',
+    },
+  };
+  const facts = {
+    changed: ['govkit/cards/x.md', 'tests/t.test.mjs', 'tests/rep.test.mjs'],
+    newDeps: [
+      {path: 'package.json', names: ['left-pad']},
+      {path: 'go.mod', names: [], changed: true},
+    ],
+    loosened: ['tests/t.test.mjs'],
+    ruleFiles: ['eslint.config.mjs'],
+    skips: [{path: 'tests/t.test.mjs', line: 5, text: "test.skip('unmarked', () => {});", permanent: null}],
+    losses: [{path: 'tests/t.test.mjs', lost: ['replaced-case', 'lost-case'], changed: [], checks: []}],
+  };
+  const testFiles = {
+    'tests/t.test.mjs': [
+      '// until: 2020-01-01',
+      "test('a', () => {});",
+      '// until: reshape-delivery-checks',
+      "test('b', () => {});",
+      "test.skip('unmarked', () => {});",
+    ].join('\n'),
+    'tests/rep.test.mjs': "test('rep-case', () => { assert.ok(true); });\n",
+  };
+  const evidence = [{
+    header: [{key: 'kind', value: 'evidence'}, {key: 'outcome', value: 'done'}, {key: 'task', value: '1'}],
+    body: [
+      '## Proof observed',
+      'Tests added (written by the command): `tests/t.test.mjs` ["rec-gone"]',
+      '## Actions that needed a yes',
+      '- push to main · where: origin',
+    ].join('\n'),
+  }];
+  assert.deepEqual(evaluateDelivery({
+    plan,
+    planText: 'no deps named here',
+    facts,
+    testFiles,
+    today: '2026-12-30',
+    changeName: 'reshape-delivery-checks',
+    gatesConfig: {instructionSurfaces: ['govkit/cards/']},
+    kitSource: true,
+    evidence,
+    fixIds: [7],
+    changedSinceReview: ['src/only-code.mjs'],
+  }), {
+    reasons: [
+      'Proof of fixes: finding 7 was corrected and has no proof; under # Delivery, in ## Proof of fixes, write - 7: `<command that runs its test>` with a diff block below it that takes out only this correction, or - 7: no test: <why this fix needs none>',
+      'Loosened tests and rules: `tests/t.test.mjs` needs a reason under # Delivery, in ## Loosened tests and rules: - `tests/t.test.mjs`: <what makes it right>',
+      'Loosened tests and rules: `eslint.config.mjs` needs a reason under # Delivery, in ## Loosened tests and rules: - `eslint.config.mjs`: <what makes it right>',
+      '`tests/t.test.mjs` › lost-case is gone with no answer; fill in ## Loosened tests and rules: - `tests/t.test.mjs` › lost-case: replaced by `<file>` › <test> (or, after the name, gone: <why what it protected is gone>)',
+      '`tests/t.test.mjs` › rec-gone (recorded by task 1) is gone with no answer; fill in ## Loosened tests and rules: - `tests/t.test.mjs` › rec-gone: replaced by `<file>` › <test> (or, after the name, gone: <why what it protected is gone>)',
+      'New dependency "left-pad" (package.json) is not named in the plan; name it in the plan with why it is needed',
+      'New dependency manifest `go.mod` changed and is not named in the plan; name it in the plan',
+      'Temporary mark expired: `tests/t.test.mjs:1` has `until: 2020-01-01` (today is 2026-12-30); remove it or update its mark',
+      'Temporary mark due: `tests/t.test.mjs:3` has `until: reshape-delivery-checks` (this change); remove the temporary test or skip',
+      'Unmarked skip: `tests/t.test.mjs:5` adds a skip with neither mark on its line or the line above: `until: <change name or YYYY-MM-DD>` for a skip to be removed then, or `permanent: <reason>` for one that is right for good, such as a platform it can never run on (in a comment on its line, or alone on the line above; never on an `.only`)',
+      'Where each rule sits: changed instruction file `govkit/cards/x.md` has no bullet in ## Where each rule sits: - `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>',
+      'Actions that needed a yes: task 1 took unlisted action "push to main · where: origin"',
+    ],
+    reviewLine: '- Tests replaced or gone: `tests/t.test.mjs` › replaced-case: replaced by `tests/rep.test.mjs` › rep-case',
+    missingLoosened: [
+      '- `tests/t.test.mjs`: <what makes it right>',
+      '- `eslint.config.mjs`: <what makes it right>',
+      '- `tests/t.test.mjs` › lost-case: gone: <why what it protected is gone>',
+      '- `tests/t.test.mjs` › rec-gone: gone: <why what it protected is gone>',
+    ],
+  });
 });

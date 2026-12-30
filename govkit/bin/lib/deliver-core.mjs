@@ -49,7 +49,7 @@ export function chooseProof({commands, prior = null, checkCommand = null, setCom
 
 export const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
 export const PROJECT_LINE = /^- Project check: .*(?:\n {4}.*)*/m;
-export const TIME_LINE = /^ {4}(Over budget: |Slowest: )/;
+const TIME_LINE = /^ {4}(Over budget: |Slowest: )/;
 export const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
 export function proofsByTask(text, keys) {
   const by = new Map();
@@ -159,6 +159,17 @@ export function unchangedEntries(answer, last, stamp) {
 }
 export const isManualTask = t => ['observation', 'structural'].includes(assignmentOf(t, {actions: t.actions}).verify);
 export const staleTaskChoice = rows => ({prove: rows.filter(r => r.same && !r.stands && !isManualTask(r.cur)), ask: rows.filter(r => r.same && !r.stands && isManualTask(r.cur))});
+const isRefreshable = (task, delivered, draftedDone, code) => {
+  const rec = delivered.get(task.n);
+  return (Boolean(rec) || draftedDone.has(task.n)) && !isManualTask(task) && !(rec?.at && rec.was === code);
+};
+const refreshItem = task => {
+  const assignment = assignmentOf(task, {actions: task.actions});
+  const proof = String(task.proof ?? '').trim() || (assignment.proof?.command ? `\`${String(assignment.proof.command).trim()}\`` : '');
+  return {task, assignment, verify: assignment.verify ?? 'command', proof};
+};
+export const staleRefreshTasks = ({tasks, delivered, draftedDone, code}) =>
+  tasks.filter(t => isRefreshable(t, delivered, draftedDone, code)).map(refreshItem);
 export function recheckEntry({entry, task, result, stamp}) {
   const ok = result.ok === true, [raw] = unchangedEntries(`${ok ? task.n : 'none'}: proof ${ok ? 'still passes' : 'failed'} after code moved (entry ${entry.number})`, new Map([[task.n, {entry, keep: true}]]), stamp);
   const note = `Re-check (entry ${entry.number}): ${result.command ? `\`${result.command}\` → ` : ''}${result.verdict}${result.boundedOutput ? `\n${result.boundedOutput}` : ''}`;
@@ -224,13 +235,14 @@ export function fillDeliveryDraft(text, dc, {inDrafts = false} = {}) {
 const inputsKey = x => JSON.stringify([x.version, x.project, x.policyDigest ?? null, x.fixes ?? null, x.proofs ?? {}]);
 export const sameInputs = (was, now) => !!was && !!now && inputsKey(was) === inputsKey(now);
 
+const PASSING_PROJECT_STATES = ['passed', 'none declared'];
 export function projectCoverage(pass, expected, {allowNone = false} = {}) {
   const got = pass?.inputs, want = expected;
   if (!pass || typeof pass !== 'object' || !got || typeof got !== 'object' || !want || typeof want !== 'object') return null;
   if (got.version !== VERSION || want.version !== VERSION || typeof got.project !== 'string' || typeof want.id !== 'string' || got.project !== want.id) return null;
   if (want.policyDigest && (got.policyDigest ?? null) !== want.policyDigest) return null;
   const verdict = pass.verdicts?.project;
-  if (!(allowNone ? ['passed', 'none declared'] : ['passed']).includes(verdict) || pass.state !== verdict) return null;
+  if (!(allowNone ? PASSING_PROJECT_STATES : ['passed']).includes(verdict) || pass.state !== verdict) return null;
   if ((pass.code !== undefined && pass.code !== want.code) || (pass.onto !== undefined && pass.onto !== want.onto)) return null;
   return pass;
 }
@@ -253,7 +265,7 @@ function checkSections(text) {
   return at < 0 || pt < 0 ? {proofs: '', mech: ''} : {proofs: s.slice(pt + '\n## Proofs run\n'.length, at).replace(/^\n+|\n+$/g, ''), mech: s.slice(at + '\n## Mechanical check\n'.length).replace(/^\n+|\n+$/g, '')};
 }
 export function stateOfVerdicts(verdicts, project) {
-  const vs = Object.values(verdicts.tasks ?? {}), projectOk = ['passed', 'none declared'].includes(verdicts.project) || (verdicts.project === 'not run' && !project);
+  const vs = Object.values(verdicts.tasks ?? {}), projectOk = PASSING_PROJECT_STATES.includes(verdicts.project) || (verdicts.project === 'not run' && !project);
   if (projectOk && vs.every(v => v === 'passed' || v === 'observation')) return 'passed';
   return verdicts.project === 'timed out' || vs.includes('timed out') ? 'timed out' : 'failed';
 }

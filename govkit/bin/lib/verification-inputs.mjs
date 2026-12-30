@@ -11,7 +11,7 @@ import {defaultOrHead} from './inputs.mjs';
 import {CONFIG_FILE} from './config.mjs';
 import {VERSION} from './deliver-core.mjs';
 
-export const CHECKER = 'govkit/proof-results-v1';
+const CHECKER = 'govkit/proof-results-v1';
 
 // A stable serialization: object keys sorted, so that equal records always have one fingerprint.
 const stable = v => {

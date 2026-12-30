@@ -267,11 +267,15 @@ const isCarryLine = (line, prevEntry) => {
   const m = /^- Shape unchanged since entry (\d+)\.?$/.exec(line.trim());
   return Boolean(m && (prevEntry == null || Number(m[1]) === prevEntry));
 };
-export function answerProblems({shape, body, lines, left = [], name = '', pure = null, scoped = null, prevEntry = null}) {
-  const out = [], seen = new Set(), refused = (a, why) => out.push(`Shape: \`${a.path}\` · ${a.rule}: ${why}`);
-  const required = scoped ? shape.modules.filter(m => scoped.includes(m.path)) : shape.modules;
-  const rawLines = shapeLines(body), carryOnly = scoped && !required.length && rawLines.length === 1 && isCarryLine(rawLines[0], prevEntry);
-  for (const line of carryOnly ? [] : rawLines) {
+const pureGapText = rec => [
+  rec.missing.length && `missing check file (${rec.missing.join(', ')})`,
+  rec.sourceMismatch.length && `source mismatch (${rec.sourceMismatch.join(', ')})`,
+  rec.uncovered.length && `uncovered pure module (${rec.uncovered.join(', ')})`,
+].filter(Boolean).join('; ');
+function answerLineProblems(rawLines, shape, seen, ctx) {
+  const out = [];
+  const refused = (a, why) => out.push(`Shape: \`${a.path}\` · ${a.rule}: ${why}`);
+  for (const line of rawLines) {
     const pairs = parseAnswer(line);
     if (!pairs.length) { out.push(`Shape: "${line.slice(0, 80)}" is not an answer`); continue; }
     for (const a of pairs) {
@@ -279,24 +283,36 @@ export function answerProblems({shape, body, lines, left = [], name = '', pure =
       if (!module) refused(a, 'the target shape does not hold this module');
       else if (!RULES.includes(a.rule)) refused(a, `not one of the rules (${RULES.join('; ')})`);
       else {
-        const key = keyOf(a.path, a.rule), why = seen.has(key) ? 'answered twice' : oneProblem(a, module, {lines, left, name});
+        const key = keyOf(a.path, a.rule), why = seen.has(key) ? 'answered twice' : oneProblem(a, module, ctx);
         seen.add(key);
         if (why) refused(a, why);
       }
     }
   }
-  for (const {path} of required) for (const rule of RULES) if (!seen.has(keyOf(path, rule))) refused({path, rule}, 'no answer');
-  if (pure?.pureFiles?.length) {
-    const rec = reconcilePure({shape, ...pure}), opens = openFindingsOf(body);
-    if (pureListOf(body) !== rec.line) out.push(`Shape: Pure list: must match the stored delivery check ("${rec.line}")`);
-    const extras = new Map(extraPureOf(body).map(l => { const m = /^(?:- )?Extra pure:\s*`?([^`·]+?)`?\s*·\s*(.*)$/.exec(l); return m ? [m[1].trim(), m[2].trim()] : ['', '']; }));
-    for (const sel of rec.extra) if (!filled(extras.get(sel) ?? '') && !opens.some(f => f.includes(sel))) out.push(`Shape: Extra pure \`${sel}\`: fill its disposition or add an [open] finding`);
-    if (rec.needsFinding && !opens.length) {
-      const why = [rec.missing.length && `missing check file (${rec.missing.join(', ')})`, rec.sourceMismatch.length && `source mismatch (${rec.sourceMismatch.join(', ')})`, rec.uncovered.length && `uncovered pure module (${rec.uncovered.join(', ')})`].filter(Boolean).join('; ');
-      out.push(`Shape: ${why}: add an [open] finding under ## Findings`);
-    }
-  }
   return out;
+}
+const missingExtraPure = (extra, extras, opens) => extra
+  .filter(sel => !filled(extras.get(sel) ?? '') && !opens.some(f => f.includes(sel)))
+  .map(sel => `Shape: Extra pure \`${sel}\`: fill its disposition or add an [open] finding`);
+function pureAnswerProblems(shape, body, pure) {
+  if (!pure?.pureFiles?.length) return [];
+  const rec = reconcilePure({shape, ...pure}), opens = openFindingsOf(body);
+  const extras = new Map(extraPureOf(body).map(l => { const m = /^(?:- )?Extra pure:\s*`?([^`·]+?)`?\s*·\s*(.*)$/.exec(l); return m ? [m[1].trim(), m[2].trim()] : ['', '']; }));
+  return [
+    ...(pureListOf(body) !== rec.line ? [`Shape: Pure list: must match the stored delivery check ("${rec.line}")`] : []),
+    ...missingExtraPure(rec.extra, extras, opens),
+    ...(rec.needsFinding && !opens.length ? [`Shape: ${pureGapText(rec)}: add an [open] finding under ## Findings`] : []),
+  ];
+}
+const EMPTY_ANSWER_OPTS = {left: [], name: '', pure: null, scoped: null, prevEntry: null};
+export function answerProblems(opts) {
+  const {shape, body, lines, left, name, pure, scoped, prevEntry} = {...EMPTY_ANSWER_OPTS, ...opts};
+  const seen = new Set();
+  const required = scoped ? shape.modules.filter(m => scoped.includes(m.path)) : shape.modules;
+  const rawLines = shapeLines(body), carryOnly = scoped && !required.length && rawLines.length === 1 && isCarryLine(rawLines[0], prevEntry);
+  const out = answerLineProblems(carryOnly ? [] : rawLines, shape, seen, {lines, left, name});
+  for (const {path} of required) for (const rule of RULES) if (!seen.has(keyOf(path, rule))) out.push(`Shape: \`${path}\` · ${rule}: no answer`);
+  return [...out, ...pureAnswerProblems(shape, body, pure)];
 }
 const placeText = p => p === 'missing' || !p ? 'missing' : `\`${p.path}:${p.from}${p.to > p.from ? `-${p.to}` : ''}\``;
 function stateOf(a, shape, left) {

@@ -50,36 +50,55 @@ function scan(src, js) {
     if (((c === '+' || c === '-') && out[last - 1] === c) || (c === '!' && /[\w$)\]]/.test(out[last - 1] ?? ''))) stop();
     return '(,=:[!&|?{;+-*%~^<>'.includes(c) || stop();
   }
+  const isComment = (i, c) => js ? (c === '/' && (src[i + 1] === '/' || src[i + 1] === '*')) || (i === 0 && src.startsWith('#!')) : c === '#';
+  const skipComment = i => {
+    const block = src[i] === '/' && src[i + 1] === '*', e = src.indexOf(block ? '*/' : '\n', i + 2 * block);
+    if (block && e < 0) stop();
+    const end = hide(i, block ? e + 2 : e < 0 ? n : e, 2);
+    comments.push({at: i, text: src.slice(i, end).trim()});
+    return end;
+  };
+  const skipString = i => {
+    const c = src[i], quote = !js && src.startsWith(c.repeat(3), i) ? c.repeat(3) : c;
+    const holes = js ? (c === '`' ? '${' : '') : /(?<!\w)(?:[ft]r?|r[ft])$/i.test(src.slice(Math.max(0, i - 3), i)) ? '{' : '';
+    const end = literal(i + quote.length, quote, holes, quote.length > 1 || c === '`');
+    last = end - 1;
+    if (c === '`') close.set(i, last);
+    return end;
+  };
+  const skipPattern = i => {
+    const start = i;
+    let set = false;
+    for (i++; src[i] !== '/' || set; i++) {
+      if (i >= n || src[i] === '\n') stop();
+      if (src[i] === '\\') i++;
+      else if (src[i] === '[') set = true;
+      else if (src[i] === ']') set = false;
+    }
+    hide(start + 1, i, 1); out[start] = out[i] = '"'; last = i;
+    return i + 1;
+  };
+  const stepBracket = (i, c, stack, from, hole) => {
+    if ('([{'.includes(c)) { stack.push(i); return false; }
+    if (!')]}'.includes(c)) return false;
+    if (!stack.length && hole && c === '}') { close.set(from, i); return true; }
+    const o = stack.pop();
+    if (o === undefined || '([{'.indexOf(src[o]) !== ')]}'.indexOf(c)) stop();
+    close.set(o, i); open.set(i, o);
+    return false;
+  };
   function code(i, hole) {
     const from = i - 1, stack = [];
     while (i < n) {
-      const c = src[i], start = i;
+      const c = src[i];
       if (c === ' ' || (c >= 'a' && c <= 'z')) { if (c !== ' ') last = i; i++; continue; }   // most of a file, for speed
-      if (js ? c === '/' && (src[i + 1] === '/' || src[i + 1] === '*') || (i === 0 && src.startsWith('#!')) : c === '#') {
-        const block = c === '/' && src[i + 1] === '*', e = src.indexOf(block ? '*/' : '\n', i + 2 * block);
-        if (block && e < 0) stop();
-        i = hide(i, block ? e + 2 : e < 0 ? n : e, 2);
-        comments.push({at: start, text: src.slice(start, i).trim()});
-      } else if (c === '"' || c === "'" || (js && c === '`')) {
-        const quote = !js && src.startsWith(c.repeat(3), i) ? c.repeat(3) : c;
-        const holes = js ? (c === '`' ? '${' : '') : /(?<!\w)(?:[ft]r?|r[ft])$/i.test(src.slice(Math.max(0, i - 3), i)) ? '{' : '';
-        i = literal(i + quote.length, quote, holes, quote.length > 1 || c === '`');
-        last = i - 1;
-        if (c === '`') close.set(start, last);
-      } else if (js && c === '/' && startsPattern(i)) {
-        let set = false;
-        for (i++; src[i] !== '/' || set; i++) { if (i >= n || src[i] === '\n') stop(); if (src[i] === '\\') i++; else if (src[i] === '[') set = true; else if (src[i] === ']') set = false; }
-        hide(start + 1, i, 1); out[start] = out[i] = '"'; last = i++;
-      } else if (hole && !js && c === ':' && !stack.length) {   // the format of an f-string's hole is text again
+      if (isComment(i, c)) i = skipComment(i);
+      else if (c === '"' || c === "'" || (js && c === '`')) i = skipString(i);
+      else if (js && c === '/' && startsPattern(i)) i = skipPattern(i);
+      else if (hole && !js && c === ':' && !stack.length) {   // the format of an f-string's hole is text again
         i = literal(i + 1, '}', '{', true); close.set(from, i - 1); return i;
       } else {
-        if (c === '(' || c === '[' || c === '{') stack.push(i);
-        else if (c === ')' || c === ']' || c === '}') {
-          if (!stack.length && hole && c === '}') { close.set(from, i); return i + 1; }
-          const o = stack.pop();
-          if (o === undefined || '([{'.indexOf(src[o]) !== ')]}'.indexOf(c)) stop();
-          close.set(o, i); open.set(i, o);
-        }
+        if (stepBracket(i, c, stack, from, hole)) return i + 1;
         if (!blank(c)) last = i;
         i++;
       }
@@ -107,40 +126,51 @@ function scan(src, js) {
   return {src, mask: out.join(''), kind, close, open, comments, near, wordAt, text, args};
 }
 
+const pyScopeKind = m => !m ? 'block' : m[1] === 'class' ? 'group' : m[2].startsWith('test') ? 'test' : 'def';
+function pyChecksOf(s, parts, checks) {
+  for (let k = 0; k + 1 < parts.length; k++) {
+    const part = s.mask.slice(parts[k], parts[k + 1]).replace(/^\s*(?:async\s+)?def\s+\w+/, '');
+    if (PY_CHECK.test(part) || ASSERT.test(part)) checks.push({at: s.near(parts[k], 1), text: s.text(parts[k], parts[k + 1])});
+  }
+}
+function pyRecordAlias(head, start, i, marks, named) {
+  const alias = /^(\w+)\s*(?::[^=]*)?=(?!=)/.exec(head)?.[1];
+  if (alias === 'pytestmark') marks.push([start, i]);
+  else if (alias && SKIP.test(head)) named.set(alias, [start, i]);
+}
+function pyNamedUses(s, marks, named) {
+  if (!named.size) return [];
+  const re = new RegExp(`(?<![\\w.])(?:${[...named.keys()].join('|')})\\b`, 'g');
+  return marks.flatMap(([a, b]) => [...s.mask.slice(a, b).matchAll(re)].map(m => ({at: a + m.index, text: m[0], byName: true})));
+}
 // Scopes are {kind: 'test'|'group'|'def'|'block', name, start, end, home}. `home` is what surrounds a test and may keep it from running; '' when nothing does.
 function readPython(s) {
   const scopes = [], checks = [], stack = [], marks = [], named = new Map();   // named: skips kept under a name, `needs_x = pytest.mark.skipif(…)`
   let decorator = -1, indents = '';
   for (let i = 0, a = 0, cuts = []; i <= s.mask.length; i++) {
     const c = s.mask[i];
-    if ((c === '(' || c === '[' || c === '{') && s.close.has(i)) { i = s.close.get(i); continue; }
+    if ('([{'.includes(c) && s.close.has(i)) { i = s.close.get(i); continue; }
     if (c === ';') cuts.push(i);
     if (i < s.mask.length && (c !== '\n' || s.kind[i] || s.mask[i - 1] === '\\')) continue;
-    const raw = s.mask.slice(a, i), head = raw.trim(), indent = raw.search(/\S/), start = a + indent, parts = [start, ...cuts.map(c => c + 1), i];
+    const raw = s.mask.slice(a, i), head = raw.trim(), indent = raw.search(/\S/), start = a + indent, parts = [start, ...cuts.map(x => x + 1), i];
     a = i + 1; cuts = [];
     if (!head) continue;
     indents += /^[ \t]*/.exec(raw)[0].replace(/(.)\1+/g, '$1');
     while (stack.length && stack.at(-1).indent >= indent) stack.pop();
     if (head[0] === '@') { marks.push([start, i]); if (decorator < 0) decorator = start; continue; }
-    const m = /^(?:async\s+)?(def|class)\s+(\w+)/.exec(head), alias = /^(\w+)\s*(?::[^=]*)?=(?!=)/.exec(head)?.[1];
+    const m = /^(?:async\s+)?(def|class)\s+(\w+)/.exec(head);
     if (m || head.endsWith(':')) {
-      const kind = !m ? 'block' : m[1] === 'class' ? 'group' : m[2].startsWith('test') ? 'test' : 'def';
       const home = stack.filter(x => x.kind !== 'group' || !x.name.startsWith('Test')).map(x => x.head).join(' > ');
-      stack.push({kind, name: m?.[2] ?? '', start: decorator < 0 ? start : decorator, indent, head: s.text(start, i), home});
+      stack.push({kind: pyScopeKind(m), name: m?.[2] ?? '', start: decorator < 0 ? start : decorator, indent, head: s.text(start, i), home});
       scopes.push(stack.at(-1));
     }
     decorator = -1;
     for (const x of stack) x.end = i;
-    if (alias === 'pytestmark') marks.push([start, i]);
-    else if (alias && SKIP.test(head)) named.set(alias, [start, i]);
-    for (let k = 0; k + 1 < parts.length; k++) {
-      const part = s.mask.slice(parts[k], parts[k + 1]).replace(/^\s*(?:async\s+)?def\s+\w+/, '');
-      if (PY_CHECK.test(part) || ASSERT.test(part)) checks.push({at: s.near(parts[k], 1), text: s.text(parts[k], parts[k + 1])});
-    }
+    pyRecordAlias(head, start, i, marks, named);
+    pyChecksOf(s, parts, checks);
   }
   if (indents.includes(' ') && indents.includes('\t')) stop();
-  const uses = named.size ? marks.flatMap(([a, b]) => [...s.mask.slice(a, b).matchAll(new RegExp(`(?<![\\w.])(?:${[...named.keys()].join('|')})\\b`, 'g'))].map(m => ({at: a + m.index, text: m[0], byName: true}))) : [];
-  return {scopes, checks, uses, apart: [...named.values()]};
+  return {scopes, checks, uses: pyNamedUses(s, marks, named), apart: [...named.values()]};
 }
 function readScript(s) {
   const scopes = [], checks = [], bodies = new Set(), braces = [...s.close.keys()].filter(o => s.mask[o] === '{');
@@ -272,53 +302,74 @@ export function compareStays(path, beforeRaw, afterRaw, others = {}) {
   return {lost, changed, checks: lacking(b.outside.checks, a.outside.checks).slice(0, drop).map(c => c.text)};
 }
 
+const MOVED_ALIKE = [
+  (a, b) => !lacking(a.checks, b.checks).length && !lacking(b.checks, a.checks).length && !lacking(b.covers, a.covers).length && !lacking(b.quiet, a.quiet).length,
+  (a, b) => !lacking(a.checks, b.checks).length && !lacking(b.checks, a.checks).length,
+  (a, b) => !lacking(a.checks, b.checks).length,
+  () => true,
+];
+const sameMoveSide = texts => Object.entries(texts).map(([path, raw]) => {
+  const text = unixLines(raw), r = read(path, text);
+  if (r) markUntil(text, r.tests);
+  return {path, text, ...(r ?? {tests: [], unread: true})};
+});
+function matchOtherLang(olds, news, paired, moved) {
+  for (const first of [true, false]) for (const o of olds) {
+    if (!o.unread || o.same || /^(?:js|\.py)$/.test(familyOf(o.path))) continue;
+    const n = news.find(x => !x.same && x.text === o.text && mayRun(o, x) && (!first || paired(o, x)));
+    if (!n) continue;
+    o.same = n.same = true;
+    for (const {name} of lineCases(o.text)) moved.push({name, from: o.path, to: n.path});
+  }
+}
+const fitsMoved = (o, t, x, first, paired, like) => !x.from && (!first || paired(o, x.file)) && mayRun(o, x.file) && (!x.home || x.home === t.home) && like(t, x);
+function indexNewTests(news) {
+  const byName = new Map();
+  for (const n of news) for (const t of n.tests) { t.file = n; byName.set(t.name, [...byName.get(t.name) ?? [], t]); }
+  return byName;
+}
+function pairMovedTests(olds, news, paired) {
+  const byName = indexNewTests(news);
+  for (const first of [true, false]) for (const like of MOVED_ALIKE) for (const o of olds) for (const t of o.tests) {
+    if (t.to) continue;
+    const u = byName.get(t.name)?.find(x => fitsMoved(o, t, x, first, paired, like));
+    if (u) { t.to = u; u.from = t; u.source = o; }
+  }
+}
+function oldMoveReport(o, news, ends, paired) {
+  const lost = o.unread ? lineCases(o.text).filter(t => !t.until).map(t => t.name) : o.tests.filter(t => !t.to && !t.until).map(t => t.name);
+  const changed = o.tests.filter(t => t.to && lacking(t.checks, t.to.checks).length).map(t => t.name);
+  const reached = news.filter(n => paired(o, n) || o.tests.some(t => t.to?.file === n)).sort((a, b) => paired(o, b) - paired(o, a));
+  const checks = o.unread ? o.text.split('\n').filter(l => ASSERT.test(bare(l))).map(l => l.trim()) : beyond(o.outside.checks, reached.map(n => ends.get(n))).map(c => c.text);
+  const left = o.tests.filter(t => !t.to);   // a renamed test may still bring the skip of a lost one
+  o.spare = {covers: poolOf(left.flatMap(t => t.covers)), quiet: poolOf(left.flatMap(t => t.quiet))};
+  return lost.length || changed.length || checks.length ? {lost, changed, checks, unreadable: !!o.unread} : null;
+}
+function fresherLines(n, sources, own, over) {
+  const lines = n.text.split('\n');
+  const items = n.tests.flatMap(t => t.from ? lacking(t[over], t.from[over]) : beyond(t[own].filter(k => !k.byName), sources.map(o => o.spare[over])));
+  items.push(...lacking(n.outside[own].filter(k => !k.byName), sources.flatMap(o => o.outside[own])));
+  return [...new Set(items.map(k => n.text.slice(0, k.at).split('\n').length))].sort((a, b) => a - b).map(line => ({line, text: lines[line - 1]}));
+}
+function newMoveReport(n, olds, paired, moved) {
+  const lines = n.text.split('\n'), sources = olds.filter(o => !o.unread && (paired(o, n) || n.tests.some(t => t.source === o)));
+  const fromLines = re => lines.flatMap((l, i) => re.test(bare(l)) ? [{line: i + 1, text: l}] : []);
+  const skips = n.unread ? fromLines(SKIP) : fresherLines(n, sources, 'own', 'covers');
+  const silences = n.unread ? fromLines(SILENCE) : fresherLines(n, sources, 'quiet', 'quiet');
+  for (const t of n.tests) if (t.from && ![[t.from.checks, t.checks], [t.covers, t.from.covers], [t.quiet, t.from.quiet]].some(([a, b]) => lacking(a, b).length)) moved.push({name: t.name, from: t.source.path, to: n.path});
+  return skips.length || silences.length ? {skips, silences, unreadable: !!n.unread} : null;
+}
+
 // `gone` and `fresh`: {path: text} of the test files that are gone and new; `pairs`: Git's [old path, new path].
 // Returns `files`, by path, only where there is something to name: under an old path `lost` and `changed` (test names, repeats kept) and `checks` (assertions lost outside tests);
 // under a new path `skips` and `silences` ({line, text}); `unreadable` is true when the file was judged by its lines alone. `moved`: the tests that moved whole, {name, from, to}.
 export function compareMoves({gone = {}, fresh = {}, pairs = []} = {}) {
-  const side = texts => Object.entries(texts).map(([path, raw]) => { const text = String(raw ?? '').replace(/\r\n?/g, '\n'), r = read(path, text); if (r) markUntil(text, r.tests); return {path, text, ...(r ?? {tests: [], unread: true})}; });
-  const olds = side(gone), news = side(fresh), pairOf = new Map(pairs), files = {}, moved = [];
+  const olds = sameMoveSide(gone), news = sameMoveSide(fresh), pairOf = new Map(pairs), files = {}, moved = [];
   const paired = (o, n) => pairOf.get(o.path) === n.path;
-  // Another language: only an unchanged file counts as moved.
-  for (const first of [true, false]) for (const o of olds) if (o.unread && !o.same && !/^(?:js|\.py)$/.test(familyOf(o.path))) {
-    const n = news.find(x => !x.same && x.text === o.text && mayRun(o, x) && (!first || paired(o, x)));
-    if (n) { o.same = n.same = true; for (const {name} of lineCases(o.text)) moved.push({name, from: o.path, to: n.path}); }
-  }
-  // Each old test and its one counterpart: in the paired file before any other, and the most alike first.
-  const byName = new Map();
-  for (const n of news) for (const t of n.tests) { t.file = n; byName.set(t.name, [...byName.get(t.name) ?? [], t]); }
-  const alike = [
-    (a, b) => !lacking(a.checks, b.checks).length && !lacking(b.checks, a.checks).length && !lacking(b.covers, a.covers).length && !lacking(b.quiet, a.quiet).length,
-    (a, b) => !lacking(a.checks, b.checks).length && !lacking(b.checks, a.checks).length,
-    (a, b) => !lacking(a.checks, b.checks).length,
-    () => true,
-  ];
-  for (const first of [true, false]) for (const like of alike) for (const o of olds) for (const t of o.tests) {
-    if (t.to) continue;
-    const u = byName.get(t.name)?.find(x => !x.from && (!first || paired(o, x.file)) && mayRun(o, x.file) && (!x.home || x.home === t.home) && like(t, x));
-    if (u) { t.to = u; u.from = t; u.source = o; }
-  }
+  matchOtherLang(olds, news, paired, moved);
+  pairMovedTests(olds, news, paired);
   const ends = new Map(news.map(n => [n, poolOf(n.outside?.checks ?? [])]));
-  for (const o of olds) if (!o.same) {
-    const lines = o.unread ? o.text.split('\n') : [], lost = o.unread ? lineCases(o.text).filter(t => !t.until).map(t => t.name) : o.tests.filter(t => !t.to && !t.until).map(t => t.name);
-    const changed = o.tests.filter(t => t.to && lacking(t.checks, t.to.checks).length).map(t => t.name);
-    const reached = news.filter(n => paired(o, n) || o.tests.some(t => t.to?.file === n)).sort((a, b) => paired(o, b) - paired(o, a));
-    const checks = o.unread ? lines.filter(l => ASSERT.test(bare(l))).map(l => l.trim()) : beyond(o.outside.checks, reached.map(n => ends.get(n))).map(c => c.text);
-    if (lost.length || changed.length || checks.length) files[o.path] = {lost, changed, checks, unreadable: !!o.unread};
-    const left = o.tests.filter(t => !t.to);   // a renamed test may still bring the skip of a lost one
-    o.spare = {covers: poolOf(left.flatMap(t => t.covers)), quiet: poolOf(left.flatMap(t => t.quiet))};
-  }
-  for (const n of news) if (!n.same) {
-    const lines = n.text.split('\n'), sources = olds.filter(o => !o.unread && (paired(o, n) || n.tests.some(t => t.source === o)));
-    const fromLines = re => lines.flatMap((l, i) => re.test(bare(l)) ? [{line: i + 1, text: l}] : []);
-    const fresher = (own, over) => {
-      const items = n.tests.flatMap(t => t.from ? lacking(t[over], t.from[over]) : beyond(t[own].filter(k => !k.byName), sources.map(o => o.spare[over])));
-      items.push(...lacking(n.outside[own].filter(k => !k.byName), sources.flatMap(o => o.outside[own])));
-      return [...new Set(items.map(k => n.text.slice(0, k.at).split('\n').length))].sort((a, b) => a - b).map(line => ({line, text: lines[line - 1]}));
-    };
-    const skips = n.unread ? fromLines(SKIP) : fresher('own', 'covers'), silences = n.unread ? fromLines(SILENCE) : fresher('quiet', 'quiet');
-    if (skips.length || silences.length) files[n.path] = {skips, silences, unreadable: !!n.unread};
-    for (const t of n.tests) if (t.from && ![[t.from.checks, t.checks], [t.covers, t.from.covers], [t.quiet, t.from.quiet]].some(([a, b]) => lacking(a, b).length)) moved.push({name: t.name, from: t.source.path, to: n.path});
-  }
+  for (const o of olds) if (!o.same) { const r = oldMoveReport(o, news, ends, paired); if (r) files[o.path] = r; }
+  for (const n of news) if (!n.same) { const r = newMoveReport(n, olds, paired, moved); if (r) files[n.path] = r; }
   return {files, moved};
 }

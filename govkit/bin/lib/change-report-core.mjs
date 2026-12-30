@@ -1,7 +1,7 @@
 // What a change's own diff says, for the reviewer and the owner. Pure: diff, manifest and test texts in, lines out. The lines inform and fail nothing.
 import {compareMoves, compareStays, testCases, lineCases, CASE, ASSERT, SKIP, SILENCE, bare} from './test-moves-core.mjs';
 
-export const TESTS_ADDED = 'Tests added (written by the command):';
+const TESTS_ADDED = 'Tests added (written by the command):';
 const TESTS_ADDED_ESC = TESTS_ADDED.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const TESTS_ADDED_LINE = new RegExp(`^${TESTS_ADDED_ESC}[^\\n]*(?:\\n|$)`, 'gm');
 const TESTS_ADDED_HAS = new RegExp(`^${TESTS_ADDED_ESC}`, 'm');
@@ -62,7 +62,7 @@ const COMMENT_ONLY = /^\s*(?:(?:#|\/\/).*|(?:\/\*|\*(?!\/))(?:(?!\*\/).)*(?:\*\/
 const ONLY = /\.only\b|(?:^|[{,])\s*only\s*:/;
 const PLACEHOLDER = /^(?:<[^>]*>|(?:todo|tbd|fixme|xxx+|reason|why|none|n\/a|placeholder)(?!\p{L}))\W*$/iu;
 // The reason of the permanent mark of the skip on `line` of `text`, or null: a comment on that line, or a line above that holds only a comment.
-export function permanentMark(text, line) {
+function permanentMark(text, line) {
   const lines = String(text ?? '').split('\n').map(l => l.replace(/\r$/, '')), here = lines[line - 1] ?? '', above = lines[line - 2] ?? '';
   if (ONLY.test(bare(here))) return null;
   const m = PERMANENT.exec(here) ?? (COMMENT_ONLY.test(above) ? PERMANENT.exec(above) : null);
@@ -93,53 +93,88 @@ function movedLine(moved) {
   return `- Tests moved whole: ${many(moved.length, 'test')} in ${many(to.length, 'file')}, now in ${folders.join(', ')}`;
 }
 
+function depFactsOf(path, before, after) {
+  if (MANIFEST.test(path)) {
+    const was = namesIn(path, before[path]), now = namesIn(path, after[path]);
+    if (!was || !now) return {label: `${path} changed`, entry: {path, names: [], changed: true}};
+    const fresh = [...new Set(now.filter(n => !was.includes(n)))];
+    return fresh.length ? {label: `${fresh.join(', ')} (${path})`, entry: {path, names: fresh}} : null;
+  }
+  return OTHER_MANIFEST.test(path) ? {label: `${path} changed`, entry: {path, names: [], changed: true}} : null;
+}
+function markedSkips({path, state, addAt}, compared, found, texts) {
+  const added = compared ? (state === 'new' ? found?.skips ?? [] : []) : addAt.filter(([, t]) => SKIP.test(bare(t))).map(([line, t]) => ({line, text: t}));
+  const text = state === 'new' ? texts.fresh[path] : texts.stays[path];
+  const marked = added.map(k => ({path, line: k.line, text: k.text, permanent: permanentMark(text, k.line)}));
+  return {marked, unexplained: marked.some(k => k.permanent === null)};
+}
+function testFileLoss({path, state}, compared, found, {fresh, stays, staysBefore}) {
+  const stayed = !state && Object.hasOwn(stays, path) && Object.hasOwn(staysBefore, path)
+    ? compareStays(path, staysBefore[path], stays[path], {...fresh, ...Object.fromEntries(Object.entries(stays).filter(([p]) => p !== path))})
+    : null;
+  return {stayed, loss: stayed ?? (compared && state === 'removed' ? found : null)};
+}
+function recordLineFallback({path, state, add, del}, markedLen, unexplained, acc) {
+  const cases = [count(del, CASE), count(add, CASE)], asserts = [count(del, ASSERT), count(add, ASSERT)];
+  if (cases[0] <= cases[1] && asserts[0] <= asserts[1] && !unexplained) return;
+  const gonefile = state === 'removed' ? ' (file removed)' : '';
+  acc.tests.push(`${path}${gonefile}: tests -${cases[0]} +${cases[1]}, assertions -${asserts[0]} +${asserts[1]}, skips added ${markedLen}`);
+  acc.loosened.push(path);
+}
+function recordComparedLoss(path, state, loss, markedLen, unexplained, acc) {
+  if (loss && loss.lost.length + loss.changed.length + loss.checks.length > 0) {
+    const {lost, changed, checks} = loss;
+    acc.losses.push({path, lost, changed, checks});
+    acc.tests.push(`${path}${state === 'removed' ? ' (file removed)' : ''}: tests lost ${lost.length}, changed ${changed.length}, assertions lost outside tests ${checks.length}`);
+    acc.loosened.push(path);
+  } else if (unexplained) {
+    acc.tests.push(`${path}: skips added ${markedLen}`);
+    acc.loosened.push(path);
+  }
+}
+function recordTestFacts(file, moves, texts, acc) {
+  const {path, state} = file;
+  const compared = Boolean(state && Object.hasOwn(state === 'new' ? texts.fresh : texts.gone, path));
+  const found = compared ? moves.files[path] : undefined;
+  const {marked, unexplained} = markedSkips(file, compared, found, texts);
+  acc.skips.push(...marked);
+  const {stayed, loss} = testFileLoss(file, compared, found, texts);
+  if (!compared && !stayed) { recordLineFallback(file, marked.length, unexplained, acc); return null; }
+  recordComparedLoss(path, state, loss, marked.length, unexplained, acc);
+  return compared ? found?.silences?.length ?? 0 : null;
+}
+function formatChangeLines(files, size, acc, moves, plan) {
+  const part = k => `${k} +${size[k][0]} -${size[k][1]}`, of = state => files.filter(f => f.state === state).length;
+  const lines = [
+    `- Size: ${files.length} file${files.length === 1 ? '' : 's'} changed · ${Object.keys(size).map(part).join(' · ')} · ${of('new')} new, ${of('removed')} removed · plan: ${plan || 'the plan gives none'}`,
+    `- New dependencies: ${said(acc.deps)}`,
+    `- Tests removed or loosened: ${said(acc.tests)}`,
+    `- Rules loosened or changed: ${said(acc.rules)}`,
+  ];
+  const permanent = acc.skips.filter(k => k.permanent !== null);
+  if (moves.moved.length) lines.push(movedLine(moves.moved));
+  if (permanent.length) lines.push(`- Permanent skips added: ${said(permanent.map(k => `${k.path}:${k.line}: ${k.permanent}`))}`);
+  return lines;
+}
 // `before` and `after`: the texts of `manifestPaths(diff)`; `command`: the project's check; `plan`: its Code size bullet.
 // `tests`: the texts of `testPaths(diff)` as {gone, fresh, stays} by path, and Git's `pairs`. A gone or new file with no text here is judged by its lines, as one that stays.
 export function changeFacts({diff = '', before = {}, after = {}, tests: texts = {}, command = [], plan = ''} = {}) {
-  const {gone = {}, fresh = {}, stays = {}, staysBefore = {}, pairs = []} = texts, moves = compareMoves({gone, fresh, pairs});
+  const fullTexts = {gone: {}, fresh: {}, stays: {}, staysBefore: {}, pairs: [], ...texts};
+  const moves = compareMoves({gone: fullTexts.gone, fresh: fullTexts.fresh, pairs: fullTexts.pairs});
   const files = filesOf(diff), named = new Set((command ?? []).join(' ').split(/[\s'";&|=]+/).map(w => w.replace(/^\.\//, '')));
-  const size = {code: [0, 0], tests: [0, 0], other: [0, 0]}, deps = [], tests = [], rules = [];
-  const newDeps = [], loosened = [], ruleFiles = [], skips = [], losses = [];
-  for (const {path, state, add, del, addAt} of files) {
-    const code = CODE.test(path), test = code && TEST.test(path), group = size[test ? 'tests' : code ? 'code' : 'other'];
+  const size = {code: [0, 0], tests: [0, 0], other: [0, 0]};
+  const acc = {deps: [], tests: [], rules: [], newDeps: [], loosened: [], ruleFiles: [], skips: [], losses: []};
+  for (const file of files) {
+    const {path, add, del} = file, code = CODE.test(path), test = code && TEST.test(path);
+    const group = size[test ? 'tests' : code ? 'code' : 'other'];
     group[0] += add.length; group[1] += del.length;
-    if (MANIFEST.test(path)) {
-      const was = namesIn(path, before[path]), now = namesIn(path, after[path]);
-      if (!was || !now) { deps.push(`${path} changed`); newDeps.push({path, names: [], changed: true}); }
-      else { const fresh = [...new Set(now.filter(n => !was.includes(n)))]; if (fresh.length) { deps.push(`${fresh.join(', ')} (${path})`); newDeps.push({path, names: fresh}); } }
-    } else if (OTHER_MANIFEST.test(path)) { deps.push(`${path} changed`); newDeps.push({path, names: [], changed: true}); }
-    const compared = test && state && Object.hasOwn(state === 'new' ? fresh : gone, path), found = compared ? moves.files[path] : undefined;
-    let quiet = code ? count(add, SILENCE) : 0;
-    if (test) {
-      const added = compared ? (state === 'new' ? found?.skips ?? [] : []) : addAt.filter(([, t]) => SKIP.test(bare(t))).map(([line, t]) => ({line, text: t}));
-      const text = state === 'new' ? fresh[path] : stays[path];
-      const marked = added.map(k => ({path, line: k.line, text: k.text, permanent: permanentMark(text, k.line)}));
-      skips.push(...marked);
-      const unexplained = marked.some(k => k.permanent === null), gonefile = state === 'removed' ? ' (file removed)' : '';
-      const stayed = !state && Object.hasOwn(stays, path) && Object.hasOwn(staysBefore, path) ? compareStays(path, staysBefore[path], stays[path], {...fresh, ...Object.fromEntries(Object.entries(stays).filter(([p]) => p !== path))}) : null;
-      if (compared || stayed) {
-        if (compared) quiet = found?.silences?.length ?? 0;
-        const loss = stayed ?? (state === 'removed' ? found : null);
-        if (loss && (loss.lost.length || loss.changed.length || loss.checks.length)) {
-          const {lost, changed, checks} = loss;
-          losses.push({path, lost, changed, checks});
-          tests.push(`${path}${gonefile}: tests lost ${lost.length}, changed ${changed.length}, assertions lost outside tests ${checks.length}`); loosened.push(path);
-        } else if (unexplained) { tests.push(`${path}: skips added ${marked.length}`); loosened.push(path); }
-      } else {
-        const cases = [count(del, CASE), count(add, CASE)], asserts = [count(del, ASSERT), count(add, ASSERT)];
-        if (cases[0] > cases[1] || asserts[0] > asserts[1] || unexplained) { tests.push(`${path}${gonefile}: tests -${cases[0]} +${cases[1]}, assertions -${asserts[0]} +${asserts[1]}, skips added ${marked.length}`); loosened.push(path); }
-      }
-    }
-    if (quiet) { rules.push(`${path}: silencing comments added ${quiet}`); ruleFiles.push(path); }
-    if (RULES.test(path) || named.has(path)) { rules.push(`${path} +${add.length} -${del.length}`); ruleFiles.push(path); }
+    const dep = depFactsOf(path, before, after);
+    if (dep) { acc.deps.push(dep.label); acc.newDeps.push(dep.entry); }
+    const quiet = (test ? recordTestFacts(file, moves, fullTexts, acc) : null) ?? (code ? count(add, SILENCE) : 0);
+    if (quiet) { acc.rules.push(`${path}: silencing comments added ${quiet}`); acc.ruleFiles.push(path); }
+    if (RULES.test(path) || named.has(path)) { acc.rules.push(`${path} +${add.length} -${del.length}`); acc.ruleFiles.push(path); }
   }
-  const part = k => `${k} +${size[k][0]} -${size[k][1]}`, of = state => files.filter(f => f.state === state).length;
-  const lines = [`- Size: ${files.length} file${files.length === 1 ? '' : 's'} changed · ${Object.keys(size).map(part).join(' · ')} · ${of('new')} new, ${of('removed')} removed · plan: ${plan || 'the plan gives none'}`,
-    `- New dependencies: ${said(deps)}`, `- Tests removed or loosened: ${said(tests)}`, `- Rules loosened or changed: ${said(rules)}`];
-  const permanent = skips.filter(k => k.permanent !== null);
-  if (moves.moved.length) lines.push(movedLine(moves.moved));
-  if (permanent.length) lines.push(`- Permanent skips added: ${said(permanent.map(k => `${k.path}:${k.line}: ${k.permanent}`))}`);
-  return {lines, changed: files.map(f => f.path), newDeps, loosened: [...new Set(loosened)], ruleFiles: [...new Set(ruleFiles)], skips, losses, moved: moves.moved};
+  return {lines: formatChangeLines(files, size, acc, moves, plan), changed: files.map(f => f.path), newDeps: acc.newDeps, loosened: [...new Set(acc.loosened)], ruleFiles: [...new Set(acc.ruleFiles)], skips: acc.skips, losses: acc.losses, moved: moves.moved};
 }
 // The `review: ` lines the project's check printed: pure-module lines pinned first, then up to 30 total, then how many more.
 export function reviewLines(outputs, {logPath = null} = {}) {

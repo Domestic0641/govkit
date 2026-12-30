@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {writeFileSync, mkdirSync, statSync, readFileSync, rmSync, existsSync, mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
-import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent, refreshStaleProofs, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
 import {recordedLines, recordedCheck, fillDeliveryDraft} from '../../govkit/bin/lib/deliver-core.mjs';
 import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
@@ -513,4 +513,59 @@ test('V11: a session delivery-review draft gets the ready check; one that holds 
   assert.ok(rec, 'filed session delivery review should hold the recorded check');
   assert.equal(rec.code, checked.dc.code);
   assert.match(rec.proofs, /task 1/);
+}));
+
+test('V2: refreshStaleProofs stops on a stale finished task whose proof now fails while skipping a fresh finished task', () => inRepo(repo => {
+  const wt = delivered(repo, {
+    proof: '`grep -q KEEP README.md` checks shared fixture',
+    second: '`test -f README.md` checks README',
+  });
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  writeFileSync(join(wt, 'README.md'), 'KEEP\n');
+  commit(wt, 'task 2 keeps README valid');
+  writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), 'entry: ?\nkind: evidence\ntask: 2\noutcome: done\n'));
+  commit(wt, 'task 2 done');
+
+  const ran = [];
+  const spy = (r, o) => { ran.push(o.assignment.task); return worktreeProof(r, o); };
+  const ok = refreshStaleProofs(wt, 'p1', {runProof: spy});
+  assert.deepEqual(ok, {ok: true});
+  assert.deepEqual(ran, [1], 'only task 1 whose code moved in task 2 file is refreshed; task 2 at HEAD is skipped');
+
+  // Task 2 edits its own file in a way that breaks task 1's proof; task 2 is committed done at HEAD.
+  writeFileSync(join(wt, 'README.md'), 'BROKEN\n');
+  writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), 'entry: ?\nkind: evidence\ntask: 2\noutcome: done\n'));
+  commit(wt, 'task 2 breaks task 1 proof');
+
+  ran.length = 0;
+  const fail = refreshStaleProofs(wt, 'p1', {runProof: spy});
+  assert.equal(fail.ok, false);
+  assert.equal(fail.failedTask, 1);
+  assert.equal(fail.verdict, 'failed');
+  assert.match(fail.finding, /stale proof refresh failed for task 1: failed/);
+  assert.deepEqual(ran, [1]);
+}));
+
+test('V2: deliverCheck refuses a test-code fix proof when no test file changed since the last standing review', () => inRepo(repo => {
+  const wt = delivered(repo);
+  const ledger = join(wt, 'plans/p1/ledger.md'), head = git(wt, 'rev-parse', 'HEAD').trim();
+  const review = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: findings\ndate: 2026-12-28\nsession: s\nauthority: none\nbase: ${head}\nsummary: review\nreviewer: independent\n\n## Findings\n- [corrected] agreed: fix test · in use: bad · instead: fix\n`;
+  writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), review));
+  const revNum = parseLedger(readFileSync(ledger, 'utf8')).entries.at(-1).number;
+  const changePath = join(wt, 'plans/p1/change.md');
+  writeFileSync(changePath, `${readFileSync(changePath, 'utf8')}\n## Proof of fixes\n- ${revNum}.1: test-code: \`true\` · checked branch\n`);
+  commit(wt, 'add test-code fix proof without test file change');
+
+  assert.throws(
+    () => check(wt, {project: false}),
+    /uses test-code: but no test file changed since the last standing delivery review/,
+  );
+
+  // Changing a test file since the standing review satisfies changedSinceReview.
+  mkdirSync(join(wt, 'tests'), {recursive: true});
+  writeFileSync(join(wt, 'tests/added.test.mjs'), "import {test} from 'node:test';\ntest('ok', () => {});\n");
+  commit(wt, 'add test file for fix proof');
+  const dc = check(wt, {project: false});
+  assert.equal(dc.verdicts.tasks[1], 'passed');
+  assert.match(dc.mech, new RegExp(`- Fix proof: ${revNum}\\.1 · test code · \`true\` · passed`));
 }));
