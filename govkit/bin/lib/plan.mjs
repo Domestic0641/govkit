@@ -1,31 +1,28 @@
 // Pure parsers and checks for requirements, a change's capability deltas, and plans. No I/O imports.
 import {NAME, isUnwritable} from './paths.mjs';
 import {collapse} from './target-core.mjs';
-import {TASK_SLOTS, RATINGS, tierRank, pickTier} from './profiles.mjs';
-import {taskCeilingProblem} from './models-core.mjs';
+import {RATINGS, tierRank, pickTier} from './profiles.mjs';
 import {parseChangeSections, hashSections} from './section-hash.mjs';
-import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor, planScope, instructionTask, mixedTask, isPlannerSlot} from './gates-core.mjs';
-import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
-import {codeSizeOf} from './change-report-core.mjs';
-import {planReasons, placementHighlight} from './reasons-core.mjs';
-import {PATH, commandsFor} from './proof-results.mjs'; export {PATH};
-export const ACTIONS_LABEL = 'Actions that need a yes', FACTORS = ['risk', 'openness', 'reach'], PLAN_FORMAT = 'unified-1', PLAN_FORMATS = [PLAN_FORMAT];
+import {isAllLowUnprotected, parseWarmAnchor, instructionTask} from './gates-core.mjs';
+import {isChangeFormat} from './change-artifact.mjs';
+import {placementHighlight} from './reasons-core.mjs';
+import {PATH} from './proof-results.mjs'; export {PATH};
+export const ACTIONS_LABEL = 'Actions that need a yes', FACTORS = ['risk', 'openness', 'reach'], PLAN_FORMAT = 'unified-1'; const PLAN_FORMATS = [PLAN_FORMAT];
 export {RATINGS};
 export const isPlanFormat = f => PLAN_FORMATS.includes(f);
-const MEANING_LABELS = ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'Not included', 'Research relied on'];
-const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'], FACTOR_LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'}, VERIFY_MODES = ['command', 'structural', 'observation'];
-const startsNone = s => /^["“‘']?none\b/i.test(String(s ?? '').trim()), quote = s => (s.length > 50 ? `${s.slice(0, 47)}...` : s);
-const partOf = (meaning, label) => meaning?.[Object.keys(meaning ?? {}).find(k => k.toLowerCase() === label.toLowerCase())] ?? '', dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
+export const VERIFY_MODES = ['command', 'structural', 'observation'];
+export const startsNone = s => /^["“‘']?none\b/i.test(String(s ?? '').trim()), quote = s => (s.length > 50 ? `${s.slice(0, 47)}...` : s);
+export const partOf = (meaning, label) => meaning?.[Object.keys(meaning ?? {}).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
+const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 
 export const planLevel = text => follows(parsePlan(text)).planReview.level ?? 'review';
-export const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
+const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
 export const placeholdersOf = templateText => [...new Set(collapse(templateText).match(/<[^<>]+>/g) ?? [])];
 export function placeholderIn(text, list) {
   if (!list?.length) return null;
   const full = collapse(text), outside = full.replace(/`[^`]*`/g, ' ');
   return list.find(span => (span.length < 12 ? outside : full).includes(span)) ?? null;
 }
-const hasPlaceholder = (where, s, out, list) => { const p = placeholderIn(s, list); if (p) out.push(`${where} still holds the placeholder "${quote(p)}"`); };
 
 function bullets(lines) {
   const out = []; let cur = null;
@@ -55,7 +52,7 @@ const dependsLoose = value => subItems(value).items.map(t => /^`?([^\s:`]+)`?:?$
 // ---- requirements & scenarios
 const REQ_HEAD = /^### Requirement:[ \t]*(.*?)[ \t]+\(R(\d+)\)(?:[ \t]+\((removed)\))?[ \t]*$/;
 const SCEN_HEAD = /^#{4,6} Scenario:[ \t]*(.*?)\s*$/;
-export const scenarioText = s => [...s.when.map(w => `WHEN ${w}`), ...s.then.map(t => `THEN ${t}`)].join('; ');
+const scenarioText = s => [...s.when.map(w => `WHEN ${w}`), ...s.then.map(t => `THEN ${t}`)].join('; ');
 const normScenario = s => ({name: collapse(s.name), when: (s.when ?? []).map(collapse), then: (s.then ?? []).map(collapse)});
 
 function blockParts(lines) {
@@ -280,7 +277,7 @@ function parseRating(head, label) {
   return {line, rating: r[1].toLowerCase(), reason: r[3].trim(), guess: Boolean(r[2])};
 }
 // A Path line is only shown again with the ratings; the path itself follows from the ratings (workflow R2).
-function parseRatings(head) {
+export function parseRatings(head) {
   const path = {line: collapse(/^Path:[ \t]*([^\n]*(?:\n[ \t]+\S[^\n]*)*)/m.exec(head)?.[1] ?? '')};
   const out = {risk: parseRating(head, 'Risk'), openness: parseRating(head, 'Openness'), reach: parseRating(head, 'Reach'), path};
   return {...out, present: FACTORS.some(f => out[f].line !== '')};
@@ -317,151 +314,41 @@ function assemblePlan({sections, blocks, intent = null, intentActionsRaw = '', i
 
 const EMPTY_PLAN = () => ({barePlanHeading: false, intentHash: null, capabilities: [], intent: null, meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], affected: {parts: [], bullets: []}, actions: [], executionExceptions: parseExecutionExceptions(''), ratings: parseRatings(''), research: {none: false, cited: []}, tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: [], delivery: null});
 
+function parseIntentSection(intentRaw) {
+  const intentSecs = splitSections(intentRaw, '##'), fi = re => textOf(intentSecs.find(x => re.test(x.heading)));
+  const ratingsText = fi(/^Ratings & models$/i) || intentRaw, capabilities = parseCapabilities(fi(/^Capability deltas$/i));
+  const intentActionsRaw = fi(new RegExp(`^${ACTIONS_LABEL}$`, 'i'));
+  const removalsLate = ((r, t) => t >= 0 && r > t)(intentSecs.findLastIndex(x => /^Removals$/i.test(x.heading)), intentSecs.findIndex(x => /^Target shape$/i.test(x.heading)));
+  const intent = {status: /^Status:[ \t]*(\S+)/m.exec(intentRaw)?.[1] ?? '', purpose: fi(/^Purpose$/i), ratingsAndModels: fi(/^Ratings & models$/i), models: collapse(/^Models:[ \t]*(.*)$/m.exec(ratingsText)?.[1] ?? ''), whatChanges: fi(/^What changes$/i), definitionOfDone: fi(/^Definition of Done$/i), notIncluded: fi(/^Not included$/i), dependsOn: dependsTokens(fi(/^Depends on$/i)), dependsNone: startsNone(fi(/^Depends on$/i)), dependsLoose: dependsLoose(fi(/^Depends on$/i)), capabilityDeltas: fi(/^Capability deltas$/i), actions: actionsOfMeaning(intentActionsRaw), followUps: fi(/^Follow-ups taken up$/i), strategy: fi(/^Strategy check$/i), design: fi(/^Design$/i), removals: intentSecs.filter(x => /^Removals$/i.test(x.heading)).map(textOf).join('\n'), removalsLate, targetShape: fi(/^Target shape$/i), tests: fi(/^Tests$/i)};
+  return {intent, intentActionsRaw, ratings: parseRatings(ratingsText), capabilities};
+}
+function parsePlanUncached(text) {
+  const norm = dropInstructionLines(String(text ?? '').replace(/\r\n/g, '\n'));
+  if (!isChangeFormat(norm)) return EMPTY_PLAN();
+  const s = parseChangeSections(norm), parsed = parseIntentSection(s.intent);
+  return assemblePlan({sections: splitSections(s.plan.meaning, '##'), blocks: splitSections(s.plan.tasks, '###').map(x => ({title: x.heading.trim(), lines: x.lines})), ...parsed, intentHash: s.intent.trim() ? hashSections(norm).intent : null, barePlanHeading: /^# Plan[ \t]*$/m.test(s.plan.meaning), exceptionsText: s.plan.exceptions, delivery: parseDeliverySection(s.delivery)});
+}
 // A plan is the `# Plan` part of a change.md; any other text parses as an empty plan.
+// Small read-only memo cache for recent plan texts; callers must treat cached plan objects as read-only.
+const PLAN_CACHE = new Map();
 export function parsePlan(text) {
+  if (typeof text === 'string' && PLAN_CACHE.has(text)) return PLAN_CACHE.get(text);
   try {
-    text = dropInstructionLines(String(text ?? '').replace(/\r\n/g, '\n'));
-    if (!isChangeFormat(text)) return EMPTY_PLAN();
-    const s = parseChangeSections(text), intentSecs = splitSections(s.intent, '##'), fi = re => textOf(intentSecs.find(x => re.test(x.heading)));
-    const ratingsText = fi(/^Ratings & models$/i) || s.intent, capabilities = parseCapabilities(fi(/^Capability deltas$/i));
-    const intentActionsRaw = fi(new RegExp(`^${ACTIONS_LABEL}$`, 'i'));
-    const intent = {status: /^Status:[ \t]*(\S+)/m.exec(s.intent)?.[1] ?? '', purpose: fi(/^Purpose$/i), ratingsAndModels: fi(/^Ratings & models$/i), models: collapse(/^Models:[ \t]*(.*)$/m.exec(ratingsText)?.[1] ?? ''), whatChanges: fi(/^What changes$/i), definitionOfDone: fi(/^Definition of Done$/i), notIncluded: fi(/^Not included$/i), dependsOn: dependsTokens(fi(/^Depends on$/i)), dependsNone: startsNone(fi(/^Depends on$/i)), dependsLoose: dependsLoose(fi(/^Depends on$/i)), capabilityDeltas: fi(/^Capability deltas$/i), actions: actionsOfMeaning(intentActionsRaw), followUps: fi(/^Follow-ups taken up$/i), strategy: fi(/^Strategy check$/i), design: fi(/^Design$/i), removals: intentSecs.filter(x => /^Removals$/i.test(x.heading)).map(textOf).join('\n'), removalsLate: ((r, t) => t >= 0 && r > t)(intentSecs.findLastIndex(x => /^Removals$/i.test(x.heading)), intentSecs.findIndex(x => /^Target shape$/i.test(x.heading))), targetShape: fi(/^Target shape$/i), tests: fi(/^Tests$/i)};
-    return assemblePlan({sections: splitSections(s.plan.meaning, '##'), blocks: splitSections(s.plan.tasks, '###').map(x => ({title: x.heading.trim(), lines: x.lines})), intent, intentActionsRaw, intentHash: s.intent.trim() ? hashSections(text).intent : null, barePlanHeading: /^# Plan[ \t]*$/m.test(s.plan.meaning), exceptionsText: s.plan.exceptions, delivery: parseDeliverySection(s.delivery), ratings: parseRatings(ratingsText), capabilities});
-  } catch {
-    return EMPTY_PLAN();
-  }
+    const value = parsePlanUncached(text);
+    if (typeof text === 'string' && value.intent) { if (PLAN_CACHE.size >= 8) PLAN_CACHE.delete(PLAN_CACHE.keys().next().value); PLAN_CACHE.set(text, value); }
+    return value;
+  } catch { return EMPTY_PLAN(); }
 }
 
 const safePath = p => typeof p === 'string' && /^[\w.@-]+(?:\/[\w.@-]+)*\/?$/.test(p) && !/(?:^|\/)\.{1,2}(?:\/|$)/.test(p);
 export const pathIn = (path, grants) => safePath(path) && !isUnwritable(path) && (grants ?? []).some(g => safePath(g) && (path === g || (g.endsWith('/') && path.startsWith(g))));
 
-// Write and Read are advisory (workflow R3): a task stops only for a Proof with no command or review description; other format gaps are notes.
-function taskProofGaps(t) {
-  const stop = [], note = [], vt = String(t.verifyText ?? '').trim(), mode = t.verify || 'command', proof = String(t.proof ?? '').trim();
-  if (!t.verify) note.push(`${vt ? `Verify is "${quote(vt)}"; it is one of` : 'Verify is missing or empty; write one of'} ${VERIFY_MODES.join(', ')}; read as command`);
-  if (mode === 'observation') { if (!proof) stop.push('Proof of an observation task gives no review description; say what the reviewer checks'); }
-  else if (!(mode === 'structural' && startsNone(proof))) {
-    if (!commandsFor(proof).length) stop.push(`Proof of a ${mode} task gives no command the kit can run: start it with the command in backticks, with at least one argument (a single word such as \`make\`, or a file path alone, is read as text), then the expected result`);
-    else if ((t.proofSpans ?? 0) > 1) note.push(`Proof of a ${mode} task holds more than one command; write one command and its expected result`);
-    else if (!String(t.proofExpected ?? '').trim()) note.push(`Proof of a ${mode} task gives no expected result; say what the command should show`);
-  }
-  return {stop, note};
-}
-
-export function planWarnings(plan, gatesConfig = null) {
-  const out = [], p = plan ?? {}, known = [...requirementNames(p.capabilities), ...REALIZABLE], alternatives = (p.alternatives ?? []).length;  out.push(...(p.decisions ?? []).filter(d => !d.rejected.trim()).map(d => `Decisions: "${d.title}" has no Rejected`));
-  if (alternatives > 3) out.push(`Simpler alternatives considered: holds ${alternatives} bullets; one to three`); out.push(...(p.risks?.bad ?? []).map(b => `Risks and assumptions: ${b}`));
-  if (gatesConfig && p.ratings?.present && !isAllLowUnprotected(planScope(p), gatesConfig) && !codeSizeOf(p.meaning?.['Executive summary'])) out.push('Executive summary: no "- Code size:" bullet; give the expected growth of code and tests');
-  if (p.documentation && !p.documentation.filled && !(gatesConfig && isAllLowUnprotected(planScope(p), gatesConfig))) out.push('Documentation: not filled (the section holds no bullet)');
-  for (const t of p.tasks ?? []) {
-    const who = `task ${t.n ?? '?'}`, files = (t.write ?? []).map(x => typeof x === 'string' ? x : x.path), writes = files.length, steps = (t.steps ?? []).length;
-    if (writes > 4) out.push(`${who}: Write lists ${writes} files (more than 4); consider splitting into smaller tasks`);
-    if (steps > 5) out.push(`${who}: ${steps} steps (more than 5); consider splitting into smaller tasks`);
-    const dirs = new Set(files.map(x => String(x).split('/').slice(0, -1).join('/')));
-    if (t.profile?.name === 'executor' && writes >= 4 && dirs.size >= 2) out.push(`${who}: Write lists ${writes} files across ${dirs.size} directories on executor; consider strong-executor or splitting`);
-    // A search that finds nothing exits 1, so an empty result passes only when the Proof says so.
-    const cmd = String(t.proofCommand ?? '').trim(), proofText = String(t.proof ?? '');
-    if (/^(?:rg|grep)\b/.test(cmd) && /\b(?:finds?\s+nothing|no\s+match(?:es)?|matches?\s+nothing)\b/i.test(proofText) && !/\bexits?\s+1\b/i.test(proofText)) out.push(`${who}: Proof runs \`${cmd}\` and expects no match; add "exits 1" so an empty result is a stated pass`);
-    out.push(...taskProofGaps(t).note.map(x => `${who}: ${x}`));
-    const miss = realizesOf(t.realizes).filter(n => !known.includes(n));
-    if (miss.length) out.push(`${who}: Realizes names ${miss.map(n => `"${quote(n)}"`).join(', ')}, which ${miss.length === 1 ? 'is' : 'are'} not a requirement of the change; copy exactly, separated by semicolons: ${known.join('; ')}`);
-    (t.steps ?? []).forEach((s, i) => {
-      if (s.n !== t.n || s.m !== i + 1) out.push(`${who}: step ${s.n}.${s.m} should be numbered ${t.n ?? '?'}.${i + 1}`);
-      if (!s.file && !s.noFile) out.push(`${who}: step ${s.n}.${s.m} names no file; give the file's path, or write "(no file)" when the step has none`);
-    });
-    if (mixedTask(files, gatesConfig)) out.push(`${who}: Write mixes agent instructions and other files; consider a task of their own for the instructions, on a planner tier`);
-  }
-  return out;
-}
-
-const writePathsOf = task => (task?.write ?? []).map(x => typeof x === 'string' ? x : x.path);
-const isHereTask = task => /^here\b/i.test(String(task?.where ?? '').trim());
+export const writePathsOf = task => (task?.write ?? []).map(x => typeof x === 'string' ? x : x.path);
+export const isHereTask = task => /^here\b/i.test(String(task?.where ?? '').trim());
 export function effectiveTaskProfile(task, {ratings = null, gatesConfig = null} = {}) {
   if (task?.profile) return task.profile;
   return !isHereTask(task) && gatesConfig && instructionTask(writePathsOf(task), gatesConfig)
     ? {name: `${pickTier(ratings).tier}.planner`, reason: 'default for instruction-only task', defaulted: true} : null;
-}
-function floorReasons({tasks, verify, ratings, execution, gatesConfig}) {
-  const risk = RATINGS.includes(ratings?.risk) ? ratings.risk : 'high', ex = gatesConfig.thresholds.execution;
-  return [risk === 'high' && 'risk is high', ex.inContextRequireUnprotected && execution.protected && 'touches a protected surface',
-    tasks.length >= ex.loopMinTasks && `plan has ${tasks.length} tasks (loop floor is ${ex.loopMinTasks})`,
-    verify !== ex.inContextVerify && `verify mode is ${verify} (requires ${ex.inContextVerify})`].filter(Boolean);
-}
-export function checkPlan(plan, {research = null, placeholders = [], forAsk = false, due = null, format = undefined, gatesConfig = null, ceiling = null, kitSource = false} = {}) {
-  const out = [], p = plan ?? {}, rated = Boolean(p.ratings?.present);
-  const fmt = isPlanFormat(format) ? format : format === undefined ? ((p.tasks ?? []).some(t => t.hasVerify || t.fresh) ? PLAN_FORMAT : null) : null;
-  if (!p.barePlanHeading) out.push('the change has no # Plan section'); out.push(...deltaProblems(p.capabilities ?? []));
-  const meaning = p.meaning ?? {}, M = label => partOf(meaning, label);
-  const {files, ratings, capabilityDeltas} = planScope(p), ultraLight = gatesConfig && isAllLowUnprotected({files, ratings, capabilityDeltas}, gatesConfig);
-  if (ultraLight && !p.intentHash) out.push('Plan: # Intent hash is missing');
-  const present = new Set();
-  for (const label of (ultraLight ? ['Executive summary', 'Parts affected'] : due ?? [...MEANING_LABELS, 'Parts affected']).filter(l => l !== ACTIONS_LABEL).concat(forAsk ? [ACTIONS_LABEL] : [])) {
-    if (!M(label).trim()) out.push(`Meaning: "${label}" is missing or empty`); else present.add(label);
-  }
-  for (const [label, v] of Object.entries(meaning)) hasPlaceholder(`Meaning: "${label}"`, v, out, placeholders);
-  hasPlaceholder('Tests', p.tests?.text, out, placeholders);
-  hasPlaceholder('Documentation', p.documentation?.text, out, placeholders);
-  if (present.has('Decisions')) for (const d of p.decisions ?? []) {
-    for (const [k, v] of [['Choice', d.choice], ['Why', d.why]]) if (!v.trim()) out.push(`Decisions: "${d.title}" has no ${k}`);
-    if (d.hasAsk && !d.ask.trim()) out.push(`Decisions: "${d.title}" has an empty Ask; write the question in the owner's words, or leave the line out`);
-  }
-  {
-    const k = p.ratings ?? parseRatings('');
-    for (const f of FACTORS) {
-      const L = FACTOR_LABEL[f], r = k[f];
-      if (!r.line) { out.push(`${L}: the line is missing; write "${L}: <${RATINGS.join(' | ')}>: <the reason>"`); continue; }
-      if (!RATINGS.includes(r.rating)) out.push(`${L}: the rating is ${r.rating ? `"${quote(r.rating)}"` : 'missing'}; it is one of ${RATINGS.join(', ')}`);
-      if (!r.reason) out.push(`${L}: the reason is missing; say in one line why it is rated so`);
-      if (forAsk && r.guess) out.push(`${L}: still marked as a first guess; make it firm before the ask`);
-    }
-  }
-  if (present.has('Simpler alternatives considered')) {
-    if (!(p.alternatives ?? []).length) out.push('Simpler alternatives considered: holds no bullet; give one to three simpler options, or one bullet saying this is the simplest way, and why');
-  }
-  if (present.has('Risks and assumptions')) {
-    const k = p.risks ?? {none: false, assumptions: [], risks: [], bad: []};
-    if (k.none) { if (!k.reason) out.push('Risks and assumptions: "none" has no reason'); }
-    else if (!k.assumptions.length && !k.risks.length && !k.bad.length) out.push('Risks and assumptions: holds no bullet; write "Assumes:" and "Risk:" bullets, or "none" with the reason');
-  }
-  if (present.has('Research relied on')) {
-    const r = p.research ?? {none: false, cited: []};
-    if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
-    if (rated && !r.cited.length && follows(p).research !== 'repository') out.push('Research relied on: the ratings take research beyond the repository, so it must cite a research entry (#<n>); "none" is not enough');
-    for (const n of r.cited) { const e = (research ?? []).find(x => x.entry === n); if (!e) out.push(`Research relied on: #${n} is not an entry of the research folder`); else if (e.kind === 'question') out.push(`Research relied on: #${n} is a question; cite the report or note that holds the finding`); }
-  }
-  for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]].filter(() => !ultraLight)) {
-    if (!s || !s.filled) { if (label === 'Tests') out.push(`${label}: not filled (the section holds no bullet)`); }
-    else if (s.none && !s.reason) out.push(`${label}: "none" has no reason`);
-  }
-  const tasks = p.tasks ?? [], nums = tasks.map(t => t.n);
-  if (!tasks.length) out.push('the plan has no task');
-  for (const n of new Set(nums.filter((x, i) => x !== null && nums.indexOf(x) !== i))) out.push(`Tasks: number ${n} is used twice`);
-  if (tasks.length && nums.some((n, i) => n !== i + 1)) out.push(`Tasks: numbers must run 1, 2, 3… (found ${nums.map(n => n ?? '?').join(', ')})`);
-  if (p.tests?.filled && !p.tests.none && !ultraLight) {
-    const {items, bad} = plannedProofs(p.tests.text);
-    out.push(...bad.map(b => `Tests: ${quote(b)} — each bullet reads "- V<n> [suite everyday | suite feature | suite live | one-off | inspect | owner] <behaviour> · <risk> · <proof and expected result> · task <n>", each id once`), ...items.filter(y => !nums.includes(y.task)).map(x => `Tests: V${x.id} names task ${x.task}, which the plan does not have`));
-  }
-  for (const t of tasks) {
-    const who = `task ${t.n ?? '?'}`;
-    for (const [k, v] of [['Realizes', t.realizes], ['Proof', t.proof], ['Where', t.where]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
-    const writes = writePathsOf(t), here = isHereTask(t), instructions = !here && instructionTask(writes, gatesConfig), profile = effectiveTaskProfile(t, {ratings, gatesConfig});
-    if (instructions && !isPlannerSlot(profile?.name)) out.push(`${who}: it writes only agent instructions, so name a planner tier: "Profile: <low|medium|high>.planner: <reason>"`);
-    if (t.profile) {
-      if (!TASK_SLOTS.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a slot; write "Profile: <slot>: <reason>" with one of ${TASK_SLOTS.join(', ')}`);
-      else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
-      else if (ceiling && !here && !instructions) { const why = taskCeilingProblem({task: t.n, profile: t.profile.name, slots: ceiling.slots, exceptions: {...ceiling.exceptions, text: ceiling.exceptions?.text ?? p.executionExceptions?.text ?? ''}}); if (why) out.push(`${who}: ${why}`); }
-    }
-    if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
-    for (const s of t.steps ?? []) if (!s.text) out.push(`${who}: step ${s.n}.${s.m} does not say what becomes true`);
-    const anchor = parseWarmAnchor(t.where);
-    if (gatesConfig && here && !anchor) out.push(`${who}: Where: here needs a non-placeholder boundary`);
-    const verify = t.verify || 'command', execution = gatesConfig ? evaluateTaskExecution({files: writes, taskCount: tasks.length, pendingCount: tasks.length, where: t.where ?? '', ratings, capabilityDeltas, verify}, gatesConfig) : null;
-    if (execution && here && anchor && execution.mode !== 'in-context') out.push(`${who}: Where: here with a warm anchor cannot bypass the execution floor (${floorReasons({tasks, verify, ratings, execution, gatesConfig}).join('; ')}); write "Where: a worker"`);
-    if (fmt && (format !== undefined || t.fresh)) out.push(...taskProofGaps(t).stop.map(x => `${who}: ${x}`));
-    hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
-  }
-  out.push(...planReasons(p, {gatesConfig, kitSource}));
-  return out;
 }
 
 export const dueHeadings = (headings, whens, holds) => headings.filter(h => isDue(whens?.[h], holds));
@@ -480,7 +367,7 @@ export function pathsIn(line, slash) {
 // ---- owner asks: the plan and the completion stop
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
 
-export const PLAN_YES = 'The plan is built and checked, and you are asked to accept it.', NO_ACTIONS = "None are needed beyond this change's own branch and the project's publishing setting.", ACTIONS_ONLY = 'Only the actions listed above are taken; any other stops the work and is asked about alone.', DECISIONS_HEAD = '### Decisions for you';
+export const NO_ACTIONS = "None are needed beyond this change's own branch and the project's publishing setting.", ACTIONS_ONLY = 'Only the actions listed above are taken; any other stops the work and is asked about alone.'; const PLAN_YES = 'The plan is built and checked, and you are asked to accept it.', DECISIONS_HEAD = '### Decisions for you';
 
 // The path the ratings give (workflow R2): the fast path for all-low unprotected work; isolation and plan review otherwise.
 // `way` repeats `path` for callers that compare it before and after a rating change.

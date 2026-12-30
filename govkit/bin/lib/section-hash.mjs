@@ -79,7 +79,12 @@ export function protectedPlanMeaning(text) {
   return out.join('\n');
 }
 export const hashExecutionExceptions = text => digest('plan.exceptions', text);
+// Small read-only memo cache for recent texts; callers must treat cached hash objects as read-only.
+const HASH_CACHE = new Map();
 export function hashSections(text) {
+  if (typeof text === 'string' && HASH_CACHE.has(text)) return HASH_CACHE.get(text);
   const s = typeof text === 'string' ? parseChangeSections(text) : text;
-  return {intent: digest('intent', s.intentScope ?? s.intent), ratings: digest('ratings', s.ratings ?? ''), plan: {meaning: digest('plan.meaning', protectedPlanMeaning(s.plan.meaning)), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
+  const value = {intent: digest('intent', s.intentScope ?? s.intent), ratings: digest('ratings', s.ratings ?? ''), plan: {meaning: digest('plan.meaning', protectedPlanMeaning(s.plan.meaning)), exceptions: hashExecutionExceptions(s.plan.exceptions), tasks: digest('plan.tasks', s.plan.tasks)}, delivery: digest('delivery', s.delivery)};
+  if (typeof text === 'string') { if (HASH_CACHE.size >= 8) HASH_CACHE.delete(HASH_CACHE.keys().next().value); HASH_CACHE.set(text, value); }
+  return value;
 }

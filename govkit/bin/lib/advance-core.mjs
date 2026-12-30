@@ -1,6 +1,7 @@
 // What `govkit advance` does, decided from facts the shell read: refusals thrown, or {result, effects} with each effect plain data that
 // the shell in milestones.mjs applies in order. A check returns no effects, so `advance --check` cannot write.
-import {planWarnings, planShown, completionShown, FACTORS, RATINGS, assignmentOf, effectiveTaskProfile, parsePlan} from './plan.mjs';
+import {planShown, completionShown, FACTORS, RATINGS, assignmentOf, effectiveTaskProfile, parsePlan} from './plan.mjs';
+import {planWarnings} from './plan-check-core.mjs';
 import {milestoneLine, instructionTask} from './gates-core.mjs';
 import {exceedsWorkerCeiling} from './models-core.mjs';
 import {findingsOf, roundsSince, isAgain} from './finding-core.mjs';
@@ -12,7 +13,7 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {changeFile} from './paths.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {unprovenProofs, unchangedEntries, rewordedRefusal, rewordedList} from './deliver-core.mjs';
-import {admitTaskExecution} from './hand-core.mjs';
+import {admitTaskExecution, findingLinesOf} from './hand-core.mjs';
 import {removalsShown} from './shape-core.mjs';
 import {refactorTestsShown} from './refactor-tests-core.mjs';
 
@@ -79,11 +80,6 @@ export function deliveryStopOf(t, ledgerText) {
   const last = r.entries.at(-1), shown = stoppingLines(ledgerText, last, x => `${idOf(x)} `);
   return {r, msg: `The check of the fixes still has findings that stop delivery:\n${shown}\n${againLine(ledgerText, last)}\nShow the owner what is left and the options. To fix it once more: govkit advance ${t.name} --owner "<their words>". To leave one as a known limit: govkit finding settle ${t.name} <finding id> accepted --touches delivery --why "<why it can stay>" --owner "<their words>".`};
 }
-// Shared acceptance-step prerequisite: latest route must match a current passed or owner-accepted review.
-export const canAcceptAt = (last, {reviewCurrent, deliveryDue}) => Boolean(reviewCurrent && (
-  (deliveryDue === 'accepted' && ['delivery-review', 'execute'].includes(last?.action)) ||
-  (last?.action === 'delivery-review' && last?.route === 'passed')
-));
 // Two review rounds with findings stop `advance` before anything else; plan reviews stop on planReviewDue === 'owner'.
 export function decideRounds(t, ledgerText, {check, owner, text = ''} = {}) {
   if (!ledgerText) return null;
@@ -113,7 +109,7 @@ export function guardOpen(t, f, {owner, disposition}) {
 
 // Which milestone an open change is at: plan, plan-review, execute, deliver-check, delivery-review or accept. The plan stands approved
 // only while the latest plan yes binds it as it is; a plan changed since asks the owner again.
-export function hasPendingDirection(ledger, taskNums = null) {
+function hasPendingDirection(ledger, taskNums = null) {
   const allowed = Array.isArray(taskNums) && taskNums.length ? new Set(taskNums) : null;
   const latest = new Map();
   for (const e of ledger ?? []) {
@@ -123,22 +119,113 @@ export function hasPendingDirection(ledger, taskNums = null) {
   }
   return [...latest.values()].some(e => hv(e, 'route') === 'pending' && !/^done\b/i.test(hv(e, 'outcome')));
 }
-export function stepOf({text, ledger, last, disposed, verdict, snapshot, checkCurrent, reviewCurrent, deliveryDue, readiness, confirm, drafted, reviewPending}) {
+const STEP_META = {
+  intent: {milestone: 'intent', action: 'planning', next: n => `govkit advance ${n} --check`},
+  integrated: {milestone: 'integrated', action: null, next: () => null},
+  'owner-answer': {milestone: 'findings', action: 'planning', next: n => `govkit advance ${n} --owner "<their words>"`},
+  findings: {milestone: 'findings', action: 'planning', next: n => `govkit finding list ${n}`},
+  'plan-review': {milestone: 'plan', action: 'plan-review', next: n => `govkit advance ${n}`},
+  plan: {milestone: 'plan', action: 'planning', next: n => `govkit advance ${n}`},
+  execute: {milestone: 'execute', action: 'execute', next: n => `govkit advance ${n}`},
+  verify: {milestone: 'verify', action: 'delivery-review', next: n => `govkit advance ${n}`},
+  'deliver-check': {milestone: 'verify', action: 'delivery-review', next: n => `govkit advance ${n}`},
+  'delivery-review': {milestone: 'verify', action: 'delivery-review', next: n => `govkit advance ${n}`},
+};
+const stepResult = (step, name, acceptMode) => step === 'accept'
+  ? {step, milestone: 'accept', action: 'completion', next: acceptMode === 'auto-merge' ? `govkit advance ${name}` : `govkit advance ${name} --owner "<their words>"`}
+  : {step, milestone: STEP_META[step].milestone, action: STEP_META[step].action, next: STEP_META[step].next(name)};
+const need = key => ({need: key});
+function planApprovalValid(text, ledger) {
   const planYes = ledger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (verdict.milestones.plan_approved.review === 'required' && !snapshot.records.planReview) return 'plan-review';
-  if (!planYes || (isChangeFormat(text) && !approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text))) return reviewPending ? 'plan-review' : 'plan';
-  const taskNums = text ? parsePlan(text).tasks.map(x => x.n) : null;
-  if (hasPendingDirection(ledger, taskNums)) return 'execute';
-  const review = () => readiness.ready ? 'delivery-review' : 'deliver-check';
-  // A confirmation has no code to rework: only drafted evidence still goes through execute.
-  if (confirm && !disposed && ['delivery-review', 'execute'].includes(last?.action)) return drafted ? 'execute' : review();
-  // Delivery findings go back through execute, unless accepted or every one is sent to the reviewer again.
-  const accepted = deliveryDue === 'accepted';
-  if (canAcceptAt(last, {reviewCurrent, deliveryDue})) return 'accept';
-  const rework = last?.action === 'delivery-review' && last?.route === 'findings' && !accepted && !(disposed && Object.values(disposed).every(v => v === 'review'));
-  if (rework || !((last?.action === 'execute' && last?.route === 'delivered') || last?.action === 'delivery-review')) return 'execute';
-  if (!checkCurrent) return 'deliver-check';
-  return verdict.milestones.delivered.reviewerMode !== 'none' ? review() : 'accept';
+  return Boolean(planYes && (!isChangeFormat(text) || approvalStands(planYes, ledger.slice(ledger.indexOf(planYes) + 1), text)));
+}
+const allReviewDisposed = d => Boolean(d && Object.values(d).every(v => v === 'review'));
+const acceptStepOf = (f, name) => (!f.planReviewRequired && f.ev === undefined) ? need('ev') : stepResult('accept', name, f.ev?.verdict?.milestones?.accepted?.mode ?? f.acceptMode ?? 'owner-accept');
+const verifiedStepOf = (ev, name, checkCur) => stepResult((!checkCur || ev.checkCurrent) && ev.readiness?.ready ? 'delivery-review' : 'deliver-check', name);
+const evalVerifyStep = (f, name, checkAllLow) => (f.planReviewRequired && !f.ev) ? stepResult('verify', name) : f.ev === undefined ? need('ev')
+  : (checkAllLow && f.ev.checkCurrent && f.ev.verdict?.milestones?.delivered?.reviewerMode === 'none') ? acceptStepOf(f, name) : verifiedStepOf(f.ev, name, checkAllLow);
+const confirmStepOf = (f, name) => f.drafted === undefined ? need('drafted') : f.drafted ? stepResult('execute', name) : evalVerifyStep(f, name, false);
+const verifyStepOf = (f, name) => evalVerifyStep(f, name, true);
+const reviewCurrentStep = (f, name) => f.reviewCurrent === undefined ? need('reviewCurrent') : f.reviewCurrent ? acceptStepOf(f, name) : verifyStepOf(f, name);
+function afterDeliveryDueStep(f, name, isFindings) {
+  if (f.deliveryDue === undefined) return need('deliveryDue');
+  if (f.deliveryDue === 'accepted') return reviewCurrentStep(f, name);
+  if (f.deliveryDue === 'check') { if (f.confirm === undefined) return need('confirm'); if (f.confirm && !f.disposed) return confirmStepOf(f, name); }
+  return !isFindings || allReviewDisposed(f.disposed) ? verifyStepOf(f, name) : stepResult('execute', name);
+}
+function afterDeliveryReviewStep(f, route, name) {
+  if (route === 'findings') return afterDeliveryDueStep(f, name, true);
+  return route !== 'passed' ? stepResult('execute', name) : reviewCurrentStep(f, name);
+}
+function postPlanStep(f, name) {
+  if (hasPendingDirection(f.ledger, f.text ? parsePlan(f.text).tasks.map(x => x.n) : null)) return stepResult('execute', name);
+  if (f.last === undefined) return need('last');
+  if (f.last?.action === 'delivery-review') return afterDeliveryReviewStep(f, f.last.route, name);
+  return f.last?.action === 'execute' && f.last?.route === 'delivered' ? afterDeliveryDueStep(f, name, false) : stepResult('execute', name);
+}
+function planApprovalStep(f, name) {
+  if (f.text === undefined) return need('text');
+  if (f.ledger === undefined) return need('ledger');
+  return planApprovalValid(f.text, f.ledger) ? null : f.reviewPending === undefined ? need('reviewPending') : stepResult(f.reviewPending ? 'plan-review' : 'plan', name);
+}
+function planGateStep(f, name) {
+  if (f.hasPlan === undefined) return need('hasPlan');
+  if (!f.hasPlan) return stepResult('plan', name);
+  if (f.planReviewRequired === undefined) return need('planReviewRequired');
+  if (f.planReviewRequired) { if (f.planReviewCurrent === undefined) return need('planReviewCurrent'); if (!f.planReviewCurrent) return stepResult('plan-review', name); }
+  return planApprovalStep(f, name);
+}
+function earlyNextStep(f, name) {
+  if (f.stage === undefined) return need('stage');
+  if (f.stage !== 'open') return stepResult('intent', name);
+  if (f.accepted === undefined) return need('accepted');
+  if (f.accepted) return stepResult('integrated', name);
+  if (f.twoRoundsStop === undefined) return need('twoRoundsStop');
+  if (f.twoRoundsStop) return stepResult('owner-answer', name);
+  if (f.openFindings === undefined) return need('openFindings');
+  return f.openFindings.length && !f.disposed ? stepResult('findings', name) : planGateStep(f, name);
+}
+// Demand-driven pure next-step decision: returns either a step `{step, milestone, action, next}` or `{need: '<fact>'}`.
+export function nextStepOf(facts = {}) {
+  const name = facts.name ?? facts.t?.name ?? '';
+  return earlyNextStep(facts, name) ?? postPlanStep(facts, name);
+}
+// Pure review-tamper and header rewriting extracted from milestones.mjs reviewFacts.
+export function reviewTamperOf({unit, inDrafts, handRev, joined}) {
+  if (unit !== 'plan-review' || !inDrafts) return null;
+  if (!handRev) return 'a plan review is done by an independent reviewer: remove the draft and run `govkit advance` again';
+  const dL = findingLinesOf(parseLedger(joined).entries[0]), hL = handRev.findings;
+  const bad = dL.find((l, i) => l !== hL[i]) ?? hL[dL.length];
+  return dL.length !== hL.length || bad ? `this finding is not as the reviewer wrote it: ${bad}. Restore it and use \`govkit finding settle\`.` : null;
+}
+export function reviewDraftTextOf({unit, inDrafts, handRev, handMeta, joined, shortBase, reviewer}) {
+  const entry = parseLedger(joined).entries[0];
+  const src = inDrafts ? handRev : (handMeta ? {reviewer, base: handMeta.head || hv(entry, 'base'), level: handMeta.level || hv(entry, 'level')} : null);
+  if (!src) return joined;
+  const headed = setHeader(setHeader(joined, 'reviewer', src.reviewer), 'base', shortBase || src.base || hv(entry, 'base'));
+  return unit === 'plan-review' ? setHeader(headed, 'level', src.level || 'review') : headed;
+}
+export function reviewStaleReason({unit, base, resultProblemMsg, coversCode}) {
+  return resultProblemMsg || (unit === 'delivery-review' && !coversCode ? `code changed since ${base || 'unknown'}` : null);
+}
+// Pure sequence validation and ordering extracted from milestones.mjs sequenceOf.
+const sequenceDepProblems = (who, item, {firstName, seqKeys, knownDeps}) =>
+  (item.plan.intent?.dependsOn ?? []).filter(d => d !== firstName && !seqKeys.has(d) && !knownDeps.has(d)).map(d => `${who}it depends on ${d}, which is neither in the sequence, queued nor delivered`);
+function sequenceItemProblems(item, {firstName, seqKeys, knownDeps}) {
+  const who = `change.${item.id}.md: `, out = [];
+  if (!item.validName || item.id === firstName) return [`${who}not a name for another change`];
+  if (item.exists) out.push(`${who}the change ${item.id} already exists`);
+  if (!isChangeFormat(item.text) || item.plan.intent?.status !== 'wanted') out.push(`${who}a queued item is a change.md whose # Intent says "Status: wanted"`);
+  return [...out, ...item.intentProblems, ...sequenceDepProblems(who, item, {firstName, seqKeys, knownDeps})];
+}
+export function validateSequenceOrder({firstName, first, seq, items, order, knownDeps}) {
+  const seqKeys = new Set(Object.keys(seq)), bad = items.flatMap(item => sequenceItemProblems(item, {firstName, seqKeys, knownDeps}));
+  const all = {[firstName]: {id: firstName, plan: first}, ...seq};
+  order.forEach((id, i) => { const late = (all[id].plan.intent?.dependsOn ?? []).filter(d => d in all && order.indexOf(d) > i); if (late.length) bad.push(`${id === firstName ? firstName : `change.${id}.md`}: the sequence depends on itself in a cycle (${[id, ...late].join(', ')})`); });
+  const before = (first.intent?.dependsOn ?? []).filter(d => d in seq);
+  if (before.length && !bad.some(b => b.startsWith(`${firstName}:`))) bad.push(`${firstName}: it opens first, so it cannot depend on ${before.join(', ')}, queued after it`);
+  if (bad.length) throw refuse('intent-invalid', 'retry-safe', `${shownProblems(bad)}`, NOTHING_WRITTEN);
+  return order.filter(id => id !== firstName).map(id => seq[id]);
 }
 
 // `--unchanged` answers only the execute step's question about reworded tasks.
@@ -169,85 +256,102 @@ function disposedRound(plan, disposed, {gatesConfig, slots}) {
   return {tasks: round, nums, reopenTask, findingIds, findingTasks};
 }
 
-// Milestones 2 to 4 for the step `stepOf` gave. f holds the step's facts: bad, slots and newAllowance (plan), review (reviews), loop, out, pending,
-// loopTaskCount, evidence, planned, entries, disposed, slots and gatesConfig (execute), readiness (deliver-check), def, branch and recorded (accept).
+function decideIntentRevision(t, f, {trace, say, check, owner}) {
+  if (f.intentBad?.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.intentBad)}`, NOTHING_WRITTEN);
+  const bare = f.plan.barePlanHeading;
+  const why = [bare ? 'Approve the revised # Intent only; the # Plan still waits.' : '# Intent changed since its approval and no # Plan is ready yet; a yes approves the revised Intent only.', ...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)].join('\n\n');
+  const shown = `Intent: ${changeFile(t.name)} (hash-bound in Approved)\n\n${why}`;
+  const flag = bare ? ' --intent-only' : '';
+  if (check) return only(say(`\n${why}\n\n${askLine(t.name)}${flag}\n`, {check: true, transition: 'intent approved'}));
+  if (!owner) throw refuse('owner-action', 'owner-action', `${trace}\nIntent approved needs the owner's yes.\n\n${why}\n\n${askLine(t.name)}${flag}.`, NOTHING_WRITTEN);
+  return {result: say(`Intent approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'intent approved'}),
+    effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
+}
+const planAskText = (f, notes, intentChanged) => [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
+export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected}) => Boolean(intentChanged || newAllowance || !allLowUnprotected);
+function decidePlanStep(t, f, {trace, say, check, owner, notes, intentChanged}) {
+  const ask = planAskText(f, notes, intentChanged);
+  if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
+  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+  return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
+    effects: [{kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
+}
+const recheckNote = rc => rc?.wouldRun?.length ? `Would re-check finished task(s): ${rc.wouldRun.join(', ')}.\n` : rc?.ran?.length ? `Re-checked task(s): ${rc.ran.join(', ')}${rc.failed.length ? ` (failed: ${rc.failed.join(', ')})` : ''}.\n` : '';
+function decideReworded(t, f, {say, check, unchanged, rcNote, reworded}) {
+  const ids = [...reworded.keys()].join(', ') || 'none';
+  if (unchanged === undefined && !check) throw rewordedRefusal(t.name, reworded);
+  const entries = unchanged === undefined ? [] : unchangedEntries(unchanged, reworded, f.stamp);
+  if (!entries) throw refuse('bad-unchanged', 'retry-safe', `--unchanged takes "<n,…|none>: <why>", naming only delivered tasks since reworded that can be kept; ${rewordedList(reworded)}.`, NOTHING_WRITTEN);
+  if (check) return only(say(`${rcNote}Reworded delivered task(s) ${ids}; ${rewordedList(reworded)}. --unchanged "<n,…|none>: <why>" records the answer.\n`, {check: true}));
+  return {result: say(`${rcNote}Recorded the answer for reworded task(s) ${ids}.\nNext: govkit advance ${t.name}\n`, {transition: 'reworded'}),
+    effects: [...entries.map(text => ({kind: 'append', text})), {kind: 'commit', message: `execute: reworded tasks answered (${t.label})\n`, paths: [`plans/${t.name}`]}]};
+}
+const executeMode = (f, round, pending) => !round ? f.verdict.execution.mode : (round.nums.length > 1 || admitTaskExecution(pending[0], {plan: f.plan, gatesConfig: f.gatesConfig, pendingCount: 1, reopenedTasks: round.nums, freshWarmTasks: []}).mode !== 'in-context' ? 'worker' : 'in-context');
+const handEffect = (round, pending) => ({kind: 'hand', unit: 'tasks', tasks: round ? round.nums.join(',') : String(pending[0].n), ...(round && round.nums.length > 1 ? {reopenTask: round.reopenTask} : {}), ...(round?.findingIds?.length ? {findingIds: round.findingIds, findingTasks: round.findingTasks} : {})});
+function decidePendingTasks(t, f, {say, check, rcNote, round, pending}) {
+  const mode = executeMode(f, round, pending), useLoop = !round && (mode === 'loop' || (mode === 'worker' && pending.length >= 2 && f.loopTaskCount >= 2));
+  if (check) return only(say(`${rcNote}Execution (${useLoop ? 'loop' : mode}): ${pending.length} pending task(s): ${pending.map(x => x.n).join(', ')}.\n`, {check: true}));
+  if (useLoop) return {result: say(rcNote, {transition: 'loop'}), effects: [{kind: 'loop'}]};
+  if (mode === 'worker') return {result: say(rcNote, {transition: 'execute'}), effects: [handEffect(round, pending)]};
+  return only(say(`${rcNote}Execution (in-context): complete task ${pending[0].n} in this session, record its evidence in ${f.evidence} (and update # Delivery in ${changeFile(t.name)}), then run govkit advance ${t.name}\n`, {mode: 'in-context'}));
+}
+function decideDeliveryReady(t, f, {trace, say, check}) {
+  const missing = unprovenProofs(f.planned, f.entries);
+  if (missing.length) throw refuse('proof-missing', 'retry-safe', `${trace}\nNo evidence yet shows these planned proofs (a "- V<n>: <what was run> → <result>" line under ## Proof observed of a done evidence entry): ${missing.map(x => `V${x.id} (task ${x.task})`).join(', ')}.`, NOTHING_WRITTEN);
+  if (f.deliveryProblems?.length) {
+    if (!check && f.scaffoldAdded?.length) return {result: say(`${shownProblems(f.deliveryProblems)}\n\nWrote ${f.scaffoldAdded.length} line(s) to ## Loosened tests and rules in ${changeFile(t.name)}:\n${f.scaffoldAdded.join('\n')}\nFill in the placeholder(s), then run govkit advance ${t.name}\n`, {scaffolded: f.scaffoldAdded}), effects: [{kind: 'scaffold-delivery', missing: f.missingLoosened}]};
+    throw refuse('delivery-reasons', 'retry-safe', `${trace}\n${shownProblems(f.deliveryProblems)}`, NOTHING_WRITTEN);
+  }
+  if (check) return only(say(`Ready to record delivery for ${t.label}.\n`, {check: true}));
+  return {result: say(`Delivered ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'delivered'}), effects: [{kind: 'file-evidence', path: f.evidence}, {kind: 'commit', message: trailers(t.label, 'execute', 'delivered', 'delivery-review'), paths: ['.']}]};
+}
+const activeReuse = (f, say) => f.loop ? only(say(`reused active loop ${f.loop.state.run}\n`, {reused: true})) : f.out.length ? only(say(`reused active execute hand ${f.out[0].id}\n`, {handId: f.out[0].id, reused: true})) : null;
+function decideExecuteStep(t, f, ctx) {
+  if (ctx.unchanged !== undefined && (f.loop || f.out.length)) throw refuse('bad-unchanged', 'retry-safe', '--unchanged is not taken while a loop or worker is out; give it once that has ended.', NOTHING_WRITTEN);
+  const reused = activeReuse(f, ctx.say); if (reused) return reused;
+  const rcNote = recheckNote(f.recheck), reworded = f.reworded ?? new Map();
+  if (reworded.size || ctx.unchanged !== undefined) return decideReworded(t, f, {...ctx, rcNote, reworded});
+  const round = disposedRound(f.plan, f.disposed, {gatesConfig: f.gatesConfig, slots: f.slots}), pending = round ? round.tasks : f.pending;
+  return pending.length ? decidePendingTasks(t, f, {...ctx, rcNote, round, pending}) : decideDeliveryReady(t, f, ctx);
+}
+function decideDeliverCheckStep(t, f, {say, check}) {
+  if (!check) return {result: say('', {transition: 'deliver-check'}), effects: [{kind: 'commit', message: `deliver-check: records corrected (${t.label})\n`, paths: [`plans/${t.name}`], ifChanged: true}, {kind: 'deliver-check'}]};
+  const msg = f.readiness.uncommitted ? `change.md or ledger.md of ${t.name} has uncommitted edits; run: govkit advance ${t.name}.\n`
+    : ['passed', 'failed', 'timed out'].includes(f.readiness.state) ? `The last delivery check (${f.readiness.state}) was for older code or settings; run it again: govkit deliver-check ${t.name}.\n`
+    : `Delivery check is ${f.readiness.state}; run govkit deliver-check ${t.name}.\n`;
+  return only(say(msg, {check: true}));
+}
+const acceptAskOf = (t, f) => f.acceptance?.ask || [completionShown({plan: f.plan, branch: f.branch, def: f.def}) || `Accept and squash-merge ${t.label} into ${f.def}.`, f.recorded].filter(Boolean).join('\n\n');
+const acceptProblemsOutput = acc => `Not ready for acceptance:\n${acc.problems.map(p => `- ${p}`).join('\n')}${acc.notes?.length ? `\n${acc.notes.map(n => `note: ${n}`).join('\n')}` : ''}\n`;
+const acceptKindTrailer = plan => /^Kind:[ \t]*simplify\b/im.test(plan?.intent?.strategy ?? '') ? 'Govkit-Kind: simplify\n' : '';
+function decideAcceptStep(t, f, {trace, say, check, owner}) {
+  const acc = f.acceptance, ask = acceptAskOf(t, f);
+  if (acc?.problems?.length) { if (check) return only(say(acceptProblemsOutput(acc), {check: true})); throw refuse('gate-failed', 'stop', `${trace}\n${acc.problems.join('\n')}`, NOTHING_WRITTEN); }
+  if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'accepted'}));
+  if (f.verdict.milestones.accepted.mode !== 'auto-merge' && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nAccepted needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+  return {result: say('', {transition: 'accepted'}), effects: [{kind: 'accept', message: trailers(t.label, 'completion', 'accepted', 'integrated') + acceptKindTrailer(f.plan), owner: owner ?? ''}]};
+}
+const planningBad = (f, intentChanged) => [...new Set([...(intentChanged ? f.intentBad ?? [] : []), ...f.bad])];
+function decidePlanningStep(t, step, f, ctx) {
+  if (ctx.intentOnly || (ctx.intentChanged && !f.plan.barePlanHeading)) return decideIntentRevision(t, f, ctx);
+  if (!f.plan.barePlanHeading) return only(ctx.say(`The plan is not written yet.\nNext: write # Plan in ${changeFile(t.name)}, then run govkit advance ${t.name} --check\n`, ctx.check ? {check: true} : {}));
+  const notes = [...planWarnings(f.plan, f.gatesConfig), ...(f.missingProof ?? [])].map(w => `note: ${w}`);
+  const bad = planningBad(f, ctx.intentChanged);
+  if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${ctx.trace}\n${shownProblems(bad)}`, NOTHING_WRITTEN);
+  if (step === 'plan-review') return decideReview(t, step, f.review, {trace: [ctx.trace, ...notes].join('\n'), base: ctx.base, check: ctx.check, confirm: false, to: () => 'planning'});
+  return decidePlanStep(t, f, {...ctx, notes});
+}
+// Milestones 2 to 4 for the step `nextStepOf` gave. f holds the step's facts.
 export function decideOpen(t, step, f, {check, owner, unchanged, intentOnly}) {
   const {verdict, digest} = f, trace = milestoneLine(verdict, digest), base = {verdict, digest};
   const say = (output, more = {}) => ({...base, output: `${trace}\n${output}`, ...more});
-  const planning = step === 'plan' || step === 'plan-review', intentChanged = Boolean(f.intentChanged);
+  const ctx = {trace, base, say, check, owner, unchanged, intentOnly, intentChanged: Boolean(f.intentChanged)};
   if (step !== 'execute') onlyAtExecute(unchanged);
-  if (planning && (intentOnly || (intentChanged && !f.plan.barePlanHeading))) {
-    if (f.intentBad?.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(f.intentBad)}`, NOTHING_WRITTEN);
-    const why = [f.plan.barePlanHeading ? 'Approve the revised # Intent only; the # Plan still waits.' : '# Intent changed since its approval and no # Plan is ready yet; a yes approves the revised Intent only.', ...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)].join('\n\n');
-    const shown = `Intent: ${changeFile(t.name)} (hash-bound in Approved)\n\n${why}`;
-    if (check) return only(say(`\n${why}\n\n${askLine(t.name)}${f.plan.barePlanHeading ? ' --intent-only' : ''}\n`, {check: true, transition: 'intent approved'}));
-    if (!owner) throw refuse('owner-action', 'owner-action', `${trace}\nIntent approved needs the owner's yes.\n\n${why}\n\n${askLine(t.name)}${f.plan.barePlanHeading ? ' --intent-only' : ''}.`, NOTHING_WRITTEN);
-    return {result: say(`Intent approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'intent approved'}),
-      effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
-  }
-  if (planning && !f.plan.barePlanHeading) return only(say(`The plan is not written yet.\nNext: write # Plan in ${changeFile(t.name)}, then run govkit advance ${t.name} --check\n`, check ? {check: true} : {}));
-  const notes = planning ? [...planWarnings(f.plan, f.gatesConfig), ...(f.missingProof ?? [])].map(w => `note: ${w}`) : [];
-  // A revised Intent beside a written plan is held to the Intent's own checks as well.
-  const bad = planning ? [...new Set([...(intentChanged ? f.intentBad ?? [] : []), ...f.bad])] : [];
-  if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${trace}\n${shownProblems(bad)}`, NOTHING_WRITTEN);
-  if (step === 'plan-review' || step === 'delivery-review') return decideReview(t, step, f.review, {trace: [trace, ...notes].join('\n'), base, check, confirm: step === 'delivery-review' && f.confirm, to: hasF => step === 'plan-review' ? 'planning' : hasF ? 'planning' : 'completion'});
-  if (step === 'plan') {
-    const ask = [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
-    if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
-    if ((intentChanged || f.newAllowance || !verdict.allLowUnprotected) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
-    return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
-      effects: [{kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
-  }
-  if (step === 'execute') {
-    if (unchanged !== undefined && (f.loop || f.out.length)) throw refuse('bad-unchanged', 'retry-safe', '--unchanged is not taken while a loop or worker is out; give it once that has ended.', NOTHING_WRITTEN);
-    if (f.loop) return only(say(`reused active loop ${f.loop.state.run}\n`, {reused: true}));
-    if (f.out.length) return only(say(`reused active execute hand ${f.out[0].id}\n`, {handId: f.out[0].id, reused: true}));
-    const rc = f.recheck, rcNote = rc?.wouldRun?.length ? `Would re-check finished task(s): ${rc.wouldRun.join(', ')}.\n` : rc?.ran?.length ? `Re-checked task(s): ${rc.ran.join(', ')}${rc.failed.length ? ` (failed: ${rc.failed.join(', ')})` : ''}.\n` : '';
-    // Delivered tasks since reworded wait for the planner's answer, which is filed as new evidence.
-    const reworded = f.reworded ?? new Map(), ids = [...reworded.keys()].join(', ') || 'none';
-    if (reworded.size || unchanged !== undefined) {
-      if (unchanged === undefined && !check) throw rewordedRefusal(t.name, reworded);
-      const entries = unchanged === undefined ? [] : unchangedEntries(unchanged, reworded, f.stamp);
-      if (!entries) throw refuse('bad-unchanged', 'retry-safe', `--unchanged takes "<n,…|none>: <why>", naming only delivered tasks since reworded that can be kept; ${rewordedList(reworded)}.`, NOTHING_WRITTEN);
-      if (check) return only(say(`${rcNote}Reworded delivered task(s) ${ids}; ${rewordedList(reworded)}. --unchanged "<n,…|none>: <why>" records the answer.\n`, {check: true}));
-      return {result: say(`${rcNote}Recorded the answer for reworded task(s) ${ids}.\nNext: govkit advance ${t.name}\n`, {transition: 'reworded'}),
-        effects: [...entries.map(text => ({kind: 'append', text})), {kind: 'commit', message: `execute: reworded tasks answered (${t.label})\n`, paths: [`plans/${t.name}`]}]};
-    }
-    // A rework sends all disposed code tasks in one worker round (instruction-only and above-ceiling exception tasks each alone), never looped.
-    const round = disposedRound(f.plan, f.disposed, {gatesConfig: f.gatesConfig, slots: f.slots});
-    const pending = round ? round.tasks : f.pending;
-    if (pending.length) {
-      const mode = !round ? verdict.execution.mode : round.nums.length > 1 || admitTaskExecution(pending[0], {plan: f.plan, gatesConfig: f.gatesConfig, pendingCount: 1, reopenedTasks: round.nums, freshWarmTasks: []}).mode !== 'in-context' ? 'worker' : 'in-context';
-      const useLoop = !round && (mode === 'loop' || (mode === 'worker' && pending.length >= 2 && f.loopTaskCount >= 2));
-      if (check) return only(say(`${rcNote}Execution (${useLoop ? 'loop' : mode}): ${pending.length} pending task(s): ${pending.map(x => x.n).join(', ')}.\n`, {check: true}));
-      if (useLoop) return {result: say(rcNote, {transition: 'loop'}), effects: [{kind: 'loop'}]};
-      if (mode === 'worker') return {result: say(rcNote, {transition: 'execute'}), effects: [{kind: 'hand', unit: 'tasks', tasks: round ? round.nums.join(',') : String(pending[0].n), ...(round && round.nums.length > 1 ? {reopenTask: round.reopenTask} : {}), ...(round?.findingIds?.length ? {findingIds: round.findingIds, findingTasks: round.findingTasks} : {})}]};
-      return only(say(`${rcNote}Execution (in-context): complete task ${pending[0].n} in this session, record its evidence in ${f.evidence} (and update # Delivery in ${changeFile(t.name)}), then run govkit advance ${t.name}\n`, {mode: 'in-context'}));
-    }
-    const missing = unprovenProofs(f.planned, f.entries);
-    if (missing.length) throw refuse('proof-missing', 'retry-safe', `${trace}\nNo evidence yet shows these planned proofs (a "- V<n>: <what was run> → <result>" line under ## Proof observed of a done evidence entry): ${missing.map(x => `V${x.id} (task ${x.task})`).join(', ')}.`, NOTHING_WRITTEN);
-    if (f.deliveryProblems?.length) {
-      if (!check && f.scaffoldAdded?.length) {
-        return {
-          result: say(`${shownProblems(f.deliveryProblems)}\n\nWrote ${f.scaffoldAdded.length} line(s) to ## Loosened tests and rules in ${changeFile(t.name)}:\n${f.scaffoldAdded.join('\n')}\nFill in the placeholder(s), then run govkit advance ${t.name}\n`, {scaffolded: f.scaffoldAdded}),
-          effects: [{kind: 'scaffold-delivery', missing: f.missingLoosened}],
-        };
-      }
-      throw refuse('delivery-reasons', 'retry-safe', `${trace}\n${shownProblems(f.deliveryProblems)}`, NOTHING_WRITTEN);
-    }
-    if (check) return only(say(`Ready to record delivery for ${t.label}.\n`, {check: true}));
-    return {result: say(`Delivered ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'delivered'}), effects: [{kind: 'file-evidence', path: f.evidence}, {kind: 'commit', message: trailers(t.label, 'execute', 'delivered', 'delivery-review'), paths: ['.']}]};
-  }
-  if (step === 'deliver-check') return check ? only(say(f.readiness.uncommitted ? `change.md or ledger.md of ${t.name} has uncommitted edits; run: govkit advance ${t.name}.\n` : ['passed', 'failed', 'timed out'].includes(f.readiness.state) ? `The last delivery check (${f.readiness.state}) was for older code or settings; run it again: govkit deliver-check ${t.name}.\n` : `Delivery check is ${f.readiness.state}; run govkit deliver-check ${t.name}.\n`, {check: true})) : {result: say('', {transition: 'deliver-check'}), effects: [{kind: 'commit', message: `deliver-check: records corrected (${t.label})\n`, paths: [`plans/${t.name}`], ifChanged: true}, {kind: 'deliver-check'}]};
-  const acc = f.acceptance, ask = acc?.ask || [completionShown({plan: f.plan, branch: f.branch, def: f.def}) || `Accept and squash-merge ${t.label} into ${f.def}.`, f.recorded].filter(Boolean).join('\n\n');
-  if (acc?.problems?.length) {
-    if (check) return only(say(`Not ready for acceptance:\n${acc.problems.map(p => `- ${p}`).join('\n')}${acc.notes?.length ? `\n${acc.notes.map(n => `note: ${n}`).join('\n')}` : ''}\n`, {check: true}));
-    throw refuse('gate-failed', 'stop', `${trace}\n${acc.problems.join('\n')}`, NOTHING_WRITTEN);
-  }
-  if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'accepted'}));
-  if (verdict.milestones.accepted.mode !== 'auto-merge' && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nAccepted needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
-  const kind = /^Kind:[ \t]*simplify\b/im.test(f.plan?.intent?.strategy ?? '') ? 'Govkit-Kind: simplify\n' : '';
-  return {result: say('', {transition: 'accepted'}), effects: [{kind: 'accept', message: trailers(t.label, 'completion', 'accepted', 'integrated') + kind, owner: owner ?? ''}]};
+  if (step === 'plan' || step === 'plan-review') return decidePlanningStep(t, step, f, ctx);
+  if (step === 'delivery-review') return decideReview(t, step, f.review, {trace, base, check, confirm: f.confirm, to: hasF => hasF ? 'planning' : 'completion'});
+  if (step === 'execute') return decideExecuteStep(t, f, ctx);
+  if (step === 'deliver-check') return decideDeliverCheckStep(t, f, ctx);
+  return decideAcceptStep(t, f, ctx);
 }
 
 // A plan-review or delivery-review: record the returned draft, or hand the review to a fresh reviewer or, to `confirm`, the earlier one. r: {returned, draft, hand, checked, out}.

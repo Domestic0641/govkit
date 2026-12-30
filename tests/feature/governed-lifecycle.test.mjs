@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {acceptanceRecord, readRecorded} from '../../govkit/bin/lib/measure.mjs';
 import {fileCorrectedResearch} from '../../govkit/bin/lib/hand-takein.mjs';
 import {advance, start, items, next} from '../../govkit/bin/lib/milestones.mjs';
+import {status} from '../../govkit/bin/lib/hand-workers.mjs';
 import {accepted} from '../../govkit/bin/lib/complete.mjs';
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
@@ -21,7 +22,7 @@ import {hv} from '../../govkit/bin/lib/target-core.mjs';
 import {dispatchResearch} from '../../govkit/bin/lib/research.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
 import {inRepo, ctx, seed, approveIntent, PLAN, INTENT, intentLedger, deltas, git, refused, intentDir, fill, built} from './fixtures.mjs';
-import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, seededExecuted, draftsIn, writePlanReviewHand} from './flow.mjs';
+import {toCompletion, planned, accept, delivered, OWNER, openAndPlan, passPlanReview, passDeliveryReview, checkedAndReviewed, executed, execute, seededExecuted, draftsIn, writePlanReviewHand} from './flow.mjs';
 import {inRepo as handRepo, ctx as handCtx, begin, handJson, fakeResearch, writeResult, cleanup} from './hand-shared.mjs';
 
 after(cleanup);
@@ -697,3 +698,127 @@ test('V10: an approved all-low plan raised by an uncommitted edit goes to plan r
     assert.doesNotMatch(out, /Ask the owner/, what);
   }
 }));
+
+const statusActionOf = (repo, name = 'p1') => {
+  const out = status(ctx(repo)).output;
+  const m = new RegExp(`^- ${name}(?: \\([^)]*\\))?: next (\\S+)`, 'm').exec(out);
+  return m ? m[1] : null;
+};
+
+const assertStatusNextAdvanceAgree = (repo, wt, name, expectedAction, checkRe) => {
+  const stAction = statusActionOf(repo, name);
+  const nx = next(ctx(wt), {name});
+  const adv = advance(ctx(wt), name, {check: true});
+  assert.equal(stAction, expectedAction, `status from main for ${name}`);
+  assert.equal(nx.action, expectedAction, `next in worktree for ${name}`);
+  assert.match(adv.output, checkRe, `advance --check for ${name}`);
+};
+
+test('V5: status from main, next from worktree, and advance --check agree across unwritten plan, approval, execute, delivery review, confirm, and protected edits', () => {
+  // 1-2. Unwritten # Plan after approved Intent and after revised Intent
+  inRepo(repo => {
+    seed(repo);
+    const c = ctx(repo), dir = intentDir(repo, 'p1');
+    start(c, {action: 'planning', name: 'p1'});
+    writeFileSync(join(dir, 'change.md'), INTENT());
+    advance(c, 'p1', {owner: 'yes'});
+    const wt = join(repo, '.govkit', 'worktrees', 'p1'), chPath = join(wt, 'plans', 'p1', 'change.md');
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'planning', /not written yet/);
+    writeFileSync(chPath, readFileSync(chPath, 'utf8').replace('It works.', 'It works better.'));
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'planning', /# Intent changed since its approval/);
+  });
+
+  // 3-4. Reviewed plan waiting for approval, execute, edited approved plan with review out, and protected edits
+  inRepo(repo => {
+    seed(repo);
+    const c = ctx(repo), dir = intentDir(repo, 'p1');
+    start(c, {action: 'planning', name: 'p1'});
+    writeFileSync(join(dir, 'change.md'), INTENT());
+    advance(c, 'p1', {owner: 'yes'});
+    const wt = join(repo, '.govkit', 'worktrees', 'p1');
+    writeFileSync(join(wt, 'plans', 'p1', 'change.md'), PLAN().replace('Where: here', 'Where: a worker'));
+    git(wt, 'add', '-A');
+    git(wt, 'commit', '-q', '-m', 'write plan');
+    passPlanReview(wt);
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'planning', /Build this plan|Ask the owner/);
+  });
+
+  inRepo(repo => {
+    seed(repo);
+    const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: a worker')});
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'execute', /Execution \(/);
+    // Plan edited after approval with a fresh plan-review hand out
+    const chPath = join(wt, 'plans', 'p1', 'change.md'), prev = readFileSync(chPath, 'utf8');
+    writeFileSync(chPath, prev.replace('shows the file', 'shows the file exists'));
+    const hDir = join(wt, '.govkit', 'hand', 'plan-review-20261229000001');
+    mkdirSync(hDir, {recursive: true});
+    writeFileSync(join(hDir, 'hand.json'), JSON.stringify({id: 'plan-review-20261229000001', unit: 'plan-review', action: 'plan-review', target: 'plan p1', plan: 'p1', state: 'running', ref: 'pid:999999'}));
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /reused existing plan-review hand|will be handed to a fresh reviewer/);
+    rmSync(hDir, {recursive: true, force: true});
+    writeFileSync(chPath, prev);
+    // All-low change with uncommitted and then committed protected-file edit outside Write:
+    const cap = join(wt, 'capabilities', 'notes.md');
+    writeFileSync(cap, readFileSync(cap, 'utf8') + '\nEdited outside Write.\n');
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /will be handed to a fresh reviewer/);
+    git(wt, 'add', '-A');
+    git(wt, 'commit', '-q', '-m', 'edit protected file outside Write');
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /will be handed to a fresh reviewer/);
+  });
+
+  // 5-7. All-low in-session delivered with check passed and no reviewer due (auto-merge vs [owner] proof)
+  inRepo(repo => {
+    const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: here: search.txt')});
+    execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n'}, 'no', 'this session · test');
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner|Ready/);
+    assert.doesNotMatch(next(ctx(wt), {name: 'p1'}).next, /--owner/);
+  });
+
+  inRepo(repo => {
+    const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: here: search.txt').replace('- V1 [suite everyday]', '- V1 [owner]')});
+    execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n'}, 'no', 'this session · test');
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner/);
+    assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
+  });
+
+  // Low-risk / middle-openness / low-reach change at acceptance shows --owner
+  inRepo(repo => {
+    const wt = executed(repo, {plan: PLAN().replace('Where: here', 'Where: a worker')});
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    passDeliveryReview(wt);
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner/);
+    assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
+  });
+
+  // 5-7. Delivery review, record-only confirm (before/after check), and all-low acceptance needing --owner ([owner] proof)
+  inRepo(repo => {
+    const wt = executed(repo, {plan: LOW().replace('Where: here', 'Where: a worker').replace('- V1 [suite everyday]', '- V1 [owner]')});
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    passDeliveryReview(wt);
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner/);
+    assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
+  });
+
+  // 5-6. Delivery review and record-only delivery-finding confirmation (before and after delivery check)
+  inRepo(repo => {
+    const wt = executed(repo);
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'delivery-review', /delivery-review will be handed to a fresh reviewer/);
+    // Record a delivery-review entry with a corrected finding so `confirm` is active
+    const lPath = join(wt, 'plans', 'p1', 'ledger.md'), head = git(wt, 'rev-parse', '--short', 'HEAD').trim();
+    const revEntry = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: findings\ndate: 2026-12-20\nsession: s1\nauthority: none\nbase: ${head}\nsummary: corrected in records\nlevel: review\nreviewer: independent · test\n\n## Checked\n- diff\n\n## Judgment\nCorrected.\n\n## Findings\n- [corrected] result: typo · touches: delivery · why: fixed · elsewhere: none\n`;
+    writeFileSync(lPath, appendEntry(readFileSync(lPath, 'utf8'), revEntry));
+    git(wt, 'add', '-A');
+    git(wt, 'commit', '-q', '-m', 'delivery-review: findings (plan p1)\n\nGovkit-Action: delivery-review\nGovkit-Route: findings\nGovkit-Target: plan p1\nGovkit-To: planning\n');
+    // Before delivery check is current for the new commit
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'delivery-review', /Delivery check|older code|reopened to confirm/);
+    // Add the required Proof of fixes note for the record-only finding, then run delivery check
+    const chPath = join(wt, 'plans', 'p1', 'change.md');
+    writeFileSync(chPath, `${readFileSync(chPath, 'utf8').trimEnd()}\n\n# Delivery\n\n## Proof of fixes\n- 4.1: no test: record-only typo correction\n`);
+    git(wt, 'add', '-A');
+    git(wt, 'commit', '-q', '-m', 'add proof of fixes');
+    initiateCheck(wt, targetOf('p1'), {stored: true});
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'delivery-review', /reopened to confirm|delivery-review will be handed/);
+  });
+});

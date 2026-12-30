@@ -11,7 +11,7 @@ import {git, seed, approveIntent, ctx, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, commitDraft} from './flow.mjs';
 import {advance, next, start} from '../../govkit/bin/lib/milestones.mjs';
 import {loopCommand, loopTasks} from '../../govkit/bin/lib/loop.mjs';
-import {stepOf} from '../../govkit/bin/lib/advance-core.mjs';
+import {nextStepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {inRepo, ctx as handCtx, begin, question, drafts, handJson, writeResult, fakeResearch, fake, reviewed, packetOf, cleanup} from './hand-shared.mjs';
 import {updateStart} from '../../govkit/bin/lib/target.mjs';
 
@@ -145,7 +145,7 @@ test('--direction commits the direction and resumes the worker; --fresh or a fai
     assert.equal(lastEntry.header.find(h => h.key === 'outcome').value, 'partly done');
     assert.equal(lastEntry.header.find(h => h.key === 'route').value, 'pending');
     assert.equal(next(ctx(wt), {name: 'p1'}).milestone, 'execute', 'next stays on execute after real delivered commit');
-    assert.equal(stepOf({text: readFileSync(join(wt, 'plans/p1/change.md'), 'utf8'), ledger: parseLedger(ledger()).entries, last: {action: 'execute', route: 'delivered'}, verdict: {milestones: {plan_approved: {review: 'skipped'}, delivered: {reviewerMode: 'fresh'}}}, snapshot: {records: {planReview: true}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}}), 'execute');
+    assert.equal(nextStepOf({name: 'p1', stage: 'open', accepted: false, twoRoundsStop: false, openFindings: [], hasPlan: true, planReviewRequired: false, planReviewCurrent: true, reviewPending: false, disposed: null, text: readFileSync(join(wt, 'plans/p1/change.md'), 'utf8'), ledger: parseLedger(ledger()).entries, last: {action: 'execute', route: 'delivered'}, deliveryDue: 'first', reviewCurrent: true, confirm: false, drafted: false, ev: {checkCurrent: true, readiness: {ready: true}, verdict: {milestones: {delivered: {reviewerMode: 'fresh'}, accepted: {mode: 'owner-accept'}}}}}).step, 'execute');
     settle(sixth.id, {outcome: 'done'});
     rmSync(draft());
     assert.match(packetOf(wt, give({}).id), /The planner's direction\n\n> ONE MORE CHECK/);

@@ -15,9 +15,7 @@ const TESTS = join(ROOT, 'tests');
 const ALLOWED_NODE = new Set(['node:crypto', 'node:path']);
 
 
-const BIN_SIZE_PINS = {
-  'govkit/bin/lib/plan.mjs': 551,
-};
+const BIN_SIZE_PINS = {};
 
 test('pure cores and allowlisted pure modules have a zero-I/O import closure', () => {
   const cores = readdirSync(LIB).filter(isCoreName).sort();
@@ -160,7 +158,22 @@ function findEslintManifest() {
   throw new Error('ESLint is not installed in node_modules');
 }
 
-test('hand-over, loop and launch modules stay at or below complexity 30', async () => {
+const NEXT_STEP_AREA_MODULES = [
+  'govkit/bin/lib/plan.mjs',
+  'govkit/bin/lib/plan-check-core.mjs',
+  'govkit/bin/lib/advance-core.mjs',
+  'govkit/bin/lib/gates-core.mjs',
+  'govkit/bin/lib/plan-state-core.mjs',
+  'govkit/bin/lib/section-hash.mjs',
+  'govkit/bin/lib/change-artifact.mjs',
+  'govkit/bin/lib/plan-state.mjs',
+  'govkit/bin/lib/gate-snapshot.mjs',
+  'govkit/bin/lib/milestones.mjs',
+  'govkit/bin/lib/place-state.mjs',
+  'govkit/bin/lib/gates-config.mjs',
+];
+
+async function complexityViolations(modules, max) {
   const {ESLint} = createRequire(findEslintManifest())('eslint');
   const eslint = new ESLint({
     cwd: ROOT,
@@ -168,11 +181,11 @@ test('hand-over, loop and launch modules stay at or below complexity 30', async 
     overrideConfig: [{
       files: ['**/*.mjs'],
       languageOptions: {ecmaVersion: 'latest', sourceType: 'module'},
-      rules: {complexity: ['error', 30]},
+      rules: {complexity: ['error', max]},
     }],
   });
   const violations = [];
-  for (const rel of HAND_AREA_MODULES) {
+  for (const rel of modules) {
     const filePath = join(ROOT, rel);
     const source = readFileSync(filePath, 'utf8');
     const [result] = await eslint.lintText(source, {filePath, warnIgnored: false});
@@ -180,5 +193,13 @@ test('hand-over, loop and launch modules stay at or below complexity 30', async 
       if (msg.ruleId === 'complexity') violations.push(`${rel}:${msg.line} ${msg.message}`);
     }
   }
-  assert.deepEqual(violations, []);
+  return violations;
+}
+
+test('hand-over, loop and launch modules stay at or below complexity 30', async () => {
+  assert.deepEqual(await complexityViolations(HAND_AREA_MODULES, 30), []);
+});
+
+test('next-step area modules stay at or below complexity 30', async () => {
+  assert.deepEqual(await complexityViolations(NEXT_STEP_AREA_MODULES, 30), []);
 });

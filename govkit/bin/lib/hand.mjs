@@ -24,7 +24,8 @@ import {projectRulesLines} from './reasons-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {sha256, targetOf, checkout, draftDir, readStart, stageOf, ensureExcluded, shownPath, autoStart as targetAutoStart} from './target.mjs';
 import {hv, isIntentYes, firstLine, setHeader} from './target-core.mjs';
-import {nextOf, checkReviewedPlan, planUnapproved, planReviewDue, deliveryReviewDue, holdsOfDraft, ledgerAt} from './plan-state.mjs';
+import {checkReviewedPlan, planUnapproved, planReviewDue, deliveryReviewDue, holdsOfDraft, ledgerAt} from './plan-state.mjs';
+import {nextOf} from './gate-snapshot.mjs';
 import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
 import {reviewForm} from './shape.mjs';
@@ -211,7 +212,7 @@ function buildTaskSkeleton(ctx, t, unit, action, got, isCheck, holds) {
 const readBaseline = repo => { ensureExcluded(repo); try { return snapshotOf(repo); } catch (e) { throw refuse('no-baseline', 'stop', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, NOTHING_WRITTEN); } };
 const cleanupStale = (l, stale) => { for (const {d, h, s} of stale) { stopWatcherOf(h); writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, wakeups: clearWakeups(l, h).wakeups}); closeWorker({launcher: l, file: join(d, 'hand.json')}); } };
 function notStartedWhy(ctx, doc, t) {
-  let next = null; try { next = nextOf(ctx, doc, t).action; } catch { /* none */ }
+  let next = null; try { next = nextOf(ctx, t).action; } catch { /* none */ }
   return `no action was started for ${t.label}; a unit is handed from inside a started action${next ? `; the next action is ${next}: run govkit start ${next} ${t.name}` : ` (govkit start <action> ${t.name})`}.`;
 }
 // A stale start is replaced only once no refusal is left, so a refused hand writes nothing.

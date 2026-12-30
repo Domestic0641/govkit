@@ -1,5 +1,5 @@
 // Pure zero-I/O helpers for plan state, review freshness, and draft readiness.
-import {CHANGE_PREFIX, changeFile} from './paths.mjs';
+import {changeFile} from './paths.mjs';
 import {parsePlan, follows} from './plan.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
 import {refuse} from './refusal.mjs';
@@ -10,7 +10,7 @@ import {findingsOf, roundsSince, allAcceptedInBody} from './finding-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 
 export const LEDGER_DRAFT = /^(research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
-export const planYesLine = t => `put the reviewed plan to the owner (govkit advance ${t.name} --check prints the ask), then record their yes: govkit advance ${t.name} --owner "<their words>"`;
+const planYesLine = t => `put the reviewed plan to the owner (govkit advance ${t.name} --check prints the ask), then record their yes: govkit advance ${t.name} --owner "<their words>"`;
 
 export const isRealOwner = e => { const a = hv(e, 'authority'); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
 // Whether a plan approval still holds: it binds the text, or the owner gave it and only reach moved since, by recorded `level` steps that
@@ -55,7 +55,7 @@ export function planReviewDue({ledger = [], text = '', thenText = null} = {}) {
   }
   return intentMoved(thenText, text) ? 'intent' : null;
 }
-export const allAcceptedByOwner = e => allAcceptedInBody(e?.body);
+const allAcceptedByOwner = e => allAcceptedInBody(e?.body);
 // When a delivery review is due, from standing reviews and the Intent at the last one's base: 'first' | 'intent' | 'check' | 'accepted' | 'again'.
 export function deliveryReviewDue({ledger = [], text = '', thenText = null} = {}) {
   const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
@@ -65,6 +65,12 @@ export function deliveryReviewDue({ledger = [], text = '', thenText = null} = {}
   if (hv(last, 'route') === 'passed') return 'again';
   return allAcceptedByOwner(last) ? 'accepted' : 'check';
 }
+export const isReviewConfirmable = ({includeDirty, due, revCovered, hasDirty}) => Boolean(includeDirty && due === 'check' && revCovered && !hasDirty);
+export const isReviewCurrent = ({due, revCovered}) => Boolean(['again', 'accepted'].includes(due) && revCovered);
+export const testAnswersDue = ledger => {
+  const es = typeof ledger === 'string' ? (() => { try { return parseLedger(ledger).entries; } catch { return []; } })() : (ledger ?? []);
+  return es.length > 0 && !es.some(e => hv(e, 'kind') === 'plan-review' || (hv(e, 'kind') === 'approval' && !isIntentYes(e)));
+};
 // Each `##` section of a change by its part and name: Intent and Plan share some names.
 function sectionMap(text) {
   const out = new Map(); let part = '', name = null, buf = [], fence = null;
@@ -149,19 +155,14 @@ export function reviewedPlanRefusal({t, tail, reviewed = null, wasSimple = false
   if (planChanged) throw refuse('plan-moved', 'stop', `the plan changed after its review passed (${standsShort}). Put it back: git checkout ${standsShort} -- ${targetRel}.`, tail);
 }
 
-// What comes next for a target; callers read only the action, the why says how it was decided.
-export function nextDecision({doc, t, stage, last = null, reviewed = false, unapproved = false}) {
-  if (stage === 'meaning') return {action: 'planning', why: `${t.label} is at meaning, not approved (${CHANGE_PREFIX}${t.name}, nothing committed on it yet).`};
-  if (!last) return {action: 'planning', why: stage === 'open' ? 'no milestone transition committed yet.' : `no change is open for ${t.label}.`};
-  const via = `the last transition was ${last.action}: ${last.route}, which goes to ${last.to}.`;
-  if (last.route === 'findings' || last.route === 'blocked') return {action: 'planning', why: via};
-  if (stage === 'open' && ['execute', 'delivery-review', 'completion'].includes(last.to)) {
-    if (!reviewed) return {action: 'plan-review', why: `${via} Plan review is required.`};
-    if (unapproved) return {action: 'planning', why: `${via} ${planYesLine(t)}.`};
-  }
-  if (stage === 'open' && last.to === 'planning' && unapproved && reviewed) return {action: 'planning', why: `${via} ${planYesLine(t)}.`};
-  const ids = doc.actions.map(a => a.id).filter(i => i !== 'worker');
-  return {action: ids.includes(last.to) ? last.to : null, why: via};
+// Pure intake ownership decision extracted from place-state.mjs ownershipFor.
+export function decideOwnership({claims, origin, target, tail}) {
+  if (!claims.length) return {};
+  const [claim] = claims;
+  if (claims.length !== 1 || origin.kind === 'ambiguous' || (origin.kind === 'active' && origin.name !== claim.name))
+    throw refuse('ambiguous-origin', 'stop', 'the caller origin and its current ownership do not establish one change', tail);
+  if (target === claim.name && claim.matches) return {decision: {allowed: true, mode: 'own-change', change: claim.name, origin}};
+  throw refuse('active-change', 'stop', `this session owns active change ${claim.name} and cannot take unrelated intake`, tail);
 }
 
 // An approval binds the hashes of the sections it names: intent and ratings always, and plan.* when it names them. A missing or

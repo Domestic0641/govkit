@@ -8,12 +8,12 @@ import {isAllLowUnprotected} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
 import {refuse} from './refusal.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
-import {shortOf, stageOf} from './target.mjs';
-import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, deliveryReviewDue as deliveryReviewDueCore, sincePlanReview, nextDecision, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
+import {shortOf} from './target.mjs';
+import {reviewedPlanRefusal, planReviewDue as planReviewDueCore, deliveryReviewDue as deliveryReviewDueCore, sincePlanReview, followsOf, verifyApprovalHashes, samePlanSections} from './plan-state-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
-export {verifyApprovalHashes, followsOf, samePlanSections, sincePlanReview} from './plan-state-core.mjs';
+export {verifyApprovalHashes} from './plan-state-core.mjs';
 
-export const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
+const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
 export const ledgerAt = (repo, t, ref = 'HEAD') => { try { return parseLedger(readAt(repo, ref, planLedger(typeof t === 'string' ? t : t.name)) ?? '').entries; } catch { return []; } };
 
 // When a plan review is due for `t`: 'first' | 'intent' | 'check' | 'owner' | null.
@@ -65,9 +65,9 @@ export const reviewedPlan = (repo, t) => {
   if (last && planReviewCurrent(repo, t)) return last;
   return skipsReviewOnBranch(repo, t) ? (writtenPlan(repo, t) ?? trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan approved' && c.target === t.label)) : null;
 };
-export const approvalsAt = (repo, t, ref = 'HEAD') => ledgerAt(repo, t, ref).filter(e => hv(e, 'kind') === 'approval');
-export const onlyItemYes = (repo, t, ref = 'HEAD') => { const a = approvalsAt(repo, t, ref); return a.length > 0 && a.every(isIntentYes); };
-export const noPlanApproval = (repo, t, ref = 'HEAD') => readAt(repo, ref, planLedger(t.name)) != null && approvalsAt(repo, t, ref).every(isIntentYes);
+const approvalsAt = (repo, t, ref = 'HEAD') => ledgerAt(repo, t, ref).filter(e => hv(e, 'kind') === 'approval');
+const onlyItemYes = (repo, t, ref = 'HEAD') => { const a = approvalsAt(repo, t, ref); return a.length > 0 && a.every(isIntentYes); };
+const noPlanApproval = (repo, t, ref = 'HEAD') => readAt(repo, ref, planLedger(t.name)) != null && approvalsAt(repo, t, ref).every(isIntentYes);
 export const planUnapproved = (repo, t, ref = 'HEAD') => !isSimpleOnBranch(repo, t) && noPlanApproval(repo, t, ref);
 
 // Refuses a task or delivery-review hand unless the plan's review passed, the plan is approved, and the plan has not moved since.
@@ -83,18 +83,6 @@ export function checkReviewedPlan(repo, t, tail) {
   const thenText = planAt(repo, stands, t.name), headText = planAt(repo, 'HEAD', t.name), wtText = planText(repo, t.name);
   const planChanged = !samePlanSections(thenText, headText) || !samePlanSections(thenText, wtText), reviewedShort = shortOf(repo, reviewed.commit);
   reviewedPlanRefusal({t, tail, reviewed, wasSimple, unapproved, itemYes, written, writtenAfterReview, planChanged, writtenShort: written ? shortOf(repo, written.commit) : '', reviewedShort, standsShort: shortOf(repo, stands), rel: changeAt(repo, 'HEAD', t.name)?.path ?? changeFile(t.name)});
-}
-
-export function nextOf(ctx, doc, t) {
-  const {repo} = ctx, stage = stageOf(repo, t);
-  if (stage === 'meaning') return nextDecision({doc, t, stage});
-  if (stage !== 'open') return nextDecision({doc, t, stage, last: trailersOf(repo, defaultOrHead(repo), t.label)});
-  const last = trailersOf(repo, refOf(t), t.label);
-  if (!last) return nextDecision({doc, t, stage, last: null});
-  const rt = {name: t.name, label: t.label}, checked = ['execute', 'delivery-review', 'completion'].includes(last.to);
-  const reviewed = checked || last.to === 'planning' ? Boolean(reviewedPlan(repo, rt)) : false;
-  const unapproved = reviewed && (checked || last.to === 'planning') ? planUnapproved(repo, rt) : false;
-  return nextDecision({doc, t, stage, last, reviewed, unapproved});
 }
 
 export const defaultName = repo => localDefaultName(repo, defaultOrHead(repo));
@@ -113,7 +101,7 @@ export const hasAcceptedCompletion = (repo, nameOrTarget, ref = null) => !!accep
 // An entry draft's conditions: no ledger template has conditional sections, so the plan's own are enough.
 export const holdsOfDraft = (repo, t) => holdsFor(repo, t.name);
 
-export function approvalCommit(repo, t) {
+function approvalCommit(repo, t) {
   const rel = planLedger(t.name), count = ref => approvalsAt(repo, t, ref).length;
   return (git(repo, ['log', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean).find(x => count(x) > count(`${x}^`)) ?? null;
 }

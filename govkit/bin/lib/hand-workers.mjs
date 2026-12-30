@@ -1,14 +1,13 @@
 // The workers out: listing, ending, stopping, rescheduling and the check, and the status report.
 import {join} from 'node:path';
 import {asCommand, readsChanged} from './git-store.mjs';
-import {load} from './framework.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 import {openPlans, defaultOrHead, capabilityNames, requirementsAt, queuedItems, itemLines} from './inputs.mjs';
 import {workerState, lastWords, ownSession, operationsOf, setWakeup, removeWakeup, stopSession, sessionOpen} from './launch.mjs';
 import {planCostLine} from './measure.mjs';
 import {checkState} from './verification-run.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {nextOf} from './plan-state.mjs';
+import {nextOf} from './gate-snapshot.mjs';
 import {isLoopHand} from './hand-core.mjs';
 import {workerOwnership, decideWorkerAction, RECENT_DAYS, isRecentWorker, formatWorkerLine} from './hand-lifecycle-core.mjs';
 import {firstLine} from './target-core.mjs';
@@ -156,7 +155,7 @@ function statusWorkerLines(ctx, {repo, all, now = Date.now()}) {
 }
 const statusInCommand = asCommand(status); export {statusInCommand as status};
 function status(ctx, {all = false} = {}) {
-  const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''], ref = defaultOrHead(repo), caps = capabilityNames(repo);
+  const {repo} = ctx, L = ['## Capabilities', ''], ref = defaultOrHead(repo), caps = capabilityNames(repo);
   for (const c of caps) { const n = requirementsAt(repo, ref, c).filter(r => !r.removed).length; L.push(`- ${c}: ${n} requirement${n === 1 ? '' : 's'}`); }
   if (!caps.length) L.push('none');
   L.push('', '## Wanted items', '');
@@ -165,7 +164,7 @@ function status(ctx, {all = false} = {}) {
   const plans = openPlans(repo), open = plans.filter(p => !p.ended), finished = plans.filter(p => p.ended);
   for (const p of open) {
     const pt = {kind: 'plan', name: p.plan, label: `plan ${p.plan}`};
-    let n; try { n = nextOf(ctx, doc, pt).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
+    let n; try { n = nextOf(ctx, pt, {stage: p.stage, accepted: false}).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
     L.push(`- ${p.plan}${p.stage === 'meaning' ? ` (meaning, not approved, on ${CHANGE_PREFIX}${p.plan})` : ''}: next ${n ?? 'nothing'}`);
     try { L.push(`  - ${planCostLine(ctx, pt)}`); } catch { /* none */ }
   }

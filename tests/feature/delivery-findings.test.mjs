@@ -16,7 +16,7 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
-import {stepOf} from '../../govkit/bin/lib/advance-core.mjs';
+import {nextStepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {inRepo, ctx, seed, approveIntent, PLAN, deltas, git, newRepo, refused, kitRoot, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, seededExecuted} from './flow.mjs';
@@ -171,7 +171,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
     const planText = readFileSync(join(wt, 'plans', 'p1', 'change.md'), 'utf8');
     const led = parseLedger(readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8')).entries;
     const ev = evaluateChange(ctx(wt), {t: targetOf('p1'), plan: parsePlan(planText), tip, defRef: 'refs/heads/main', ledger: led, includeDirty: true});
-    return {confirm: ev.confirm, step: stepOf({text: planText, ledger: led, last: {action: 'delivery-review', route: 'findings'}, ...ev, drafted: false})};
+    return {confirm: ev.confirm, step: nextStepOf({name: 'p1', stage: 'open', accepted: false, twoRoundsStop: false, openFindings: [], hasPlan: true, planReviewRequired: false, planReviewCurrent: true, reviewPending: false, disposed: null, text: planText, ledger: led, last: {action: 'delivery-review', route: 'findings'}, deliveryDue: ev.deliveryDue, reviewCurrent: ev.reviewCurrent, confirm: ev.confirm, drafted: false, ev}).step};
   };
   initiateCheck(wt, targetOf('p1'), {stored: true});
   assert.deepEqual(checkConfirm(), {confirm: true, step: 'delivery-review'}, 'records-only correction bypasses execute');

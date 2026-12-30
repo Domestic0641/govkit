@@ -13,46 +13,47 @@ import {RECORD, isKitBlockUpdate} from './install-core.mjs';
 import {hotspotRanking} from './hotspots.mjs';
 import {NAME, CHANGE_PREFIX, changeFile, planLedger} from './paths.mjs';
 import {readRecord, commitRecords, readResearch, researchIndex} from './store.mjs';
-import {parsePlan, checkPlan, deltaProblems, planWarnings} from './plan.mjs';
+import {parsePlan, deltaProblems} from './plan.mjs';
+import {checkPlan, planWarnings} from './plan-check-core.mjs';
 import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
-import {draftEvidenceEntries, standingReviews, fillDeliveryDraft, allowanceToApprove} from './deliver-core.mjs';
+import {draftEvidenceEntries, fillDeliveryDraft, allowanceToApprove} from './deliver-core.mjs';
 import {hashSections} from './section-hash.mjs';
 import {section} from './complete-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
-import {evaluateChange, planCheckProblems} from './gate-snapshot.mjs';
+import {readChangeState, planCheckProblems} from './gate-snapshot.mjs';
 import {findingsOf, draftFindings, idOf} from './finding.mjs';
 import {joinFindings} from './finding-core.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, resolveDraftIn, queuedItems, itemLines, firstReady, staleOf, driftOf, approvalBase, deliveredIds, standardsFor, templatePlaceholders} from './inputs.mjs';
 import {heldBy, remember} from './session.mjs';
 import {targetOf, stageOf, changeFolder, checkout, draftDir, readStart, updateStart, autoStart, sha256, collapse, hv, ensureExcluded, shownPath} from './target.mjs';
-import {isIntentYes, setHeader} from './target-core.mjs';
+import {isIntentYes} from './target-core.mjs';
 import {orderOf} from './inputs-core.mjs';
 import {refuse, Refusal, NOTHING_WRITTEN} from './refusal.mjs';
 import {hand as handRaw} from './hand.mjs';
 import {fileCorrectedResearch, stopWatcherOf, afterTakeIn, reviewerLine, unfiledPlanReview, latestHandResult, stopOnMovedReview} from './hand-takein.mjs';
 import {handCheck, outFor} from './hand-workers.mjs';
 import {activeLoopFor, loopLines, readJson, writeJson, takeLock, changeLockPath} from './hand-store.mjs';
-import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, onlyAtExecute, canAcceptAt, hasPendingDirection} from './advance-core.mjs';
+import {decideIntent, decideRounds, guardOpen, decideOpen, onlyAtExecute, planNeedsOwner, reviewTamperOf, reviewDraftTextOf, reviewStaleReason, validateSequenceOrder} from './advance-core.mjs';
 import {pendingQueue, loopTasks, loopCommand} from './loop.mjs';
 import {accepted, acceptanceReady, recordWaiver} from './complete.mjs';
-import {initiateCheck, reviewCovers, rewordedTasks, proveStaleTasks, draftEvidence, deliveryCheckData, reviewBase} from './deliver.mjs';
+import {initiateCheck, reviewCovers, rewordedTasks, proveStaleTasks, deliveryCheckData, reviewBase} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {renameSession, sameFolder} from './launch.mjs';
 import {branchRatchetFloor} from './level.mjs';
-import {trailersOf, verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, deliveryReviewDue, sinceReviewLines, reviewedPlan} from './plan-state.mjs';
-import {testAnswerProblems} from './plan-state-core.mjs';
+import {verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, sinceReviewLines} from './plan-state.mjs';
+import {testAnswerProblems, testAnswersDue} from './plan-state-core.mjs';
 import {SLOT, makePlace, checkPlace, checkIntakeCaller} from './place-state.mjs';
 import {resolveProfiles} from './models.mjs';
-import {exceptionContextOf, findingLinesOf, resultProblem} from './hand-core.mjs';
+import {exceptionContextOf, resultProblem} from './hand-core.mjs';
 import {didYouMean} from './suggest.mjs';
 import {citedLines} from './research.mjs';
 import {followUpsOf} from './follow-up.mjs';
-import {citationProblem, evidenceCited, strategyProblems, designProblems,queueReminder, cleanupReminder, shownProblems} from './follow-up-core.mjs';
+import {citationProblem, evidenceCited, strategyProblems, designProblems, queueReminder, cleanupReminder} from './follow-up-core.mjs';
 import {shapeProblems, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, shapeAgreed} from './shape-core.mjs';
 import {refactorTestProblems} from './refactor-tests-core.mjs';
 import {returnedReview} from './shape.mjs';
 import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
-export {Refusal, checkIntakeCaller, handCheck, autoStart};
+export {Refusal, checkIntakeCaller, handCheck};
 // Counted on the default branch from the last `simplify` merge, else from the commit that added `cleanup`; growth leaves out plans and the kit's files.
 function cleanupOf(repo) {
   try {
@@ -95,22 +96,6 @@ export function nameCommand(ctx, {keyword}) {
   const r = renameSession(ctx.launcher, ref, title, {retiredChange});
   return {output: r?.ok ? `session: renamed to ${title}\n` : `could not name session (${r?.why ?? 'unknown'})\n`, title};
 }
-// ---- milestone detection
-function currentMilestone(repo, t, stage) {
-  if (stage !== 'open') return {stage, milestone: 'intent', next: `govkit advance ${t.name} --check`};
-  const last = trailersOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, t.label);
-  if (hasAcceptedCompletion(repo, t)) return {stage, milestone: 'integrated', next: null};
-  const ledger = (() => { try { return parseLedger(readLedger(repo, t.name)).entries; } catch { return []; } })();
-  const openF = findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'open');
-  if (openF.length) return {stage, milestone: 'findings', openFindings: openF, next: `govkit finding list ${t.name}`};
-  const planApproved = ledger.some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e));
-  if (!planApproved || !reviewedPlan(repo, t)) return {stage, milestone: 'plan', next: `govkit advance ${t.name}`};
-  if (hasPendingDirection(ledger, parsePlan(planText(repo, t.name) ?? '').tasks.map(x => x.n))) return {stage, milestone: 'execute', next: `govkit advance ${t.name}`};
-  const dDue = deliveryReviewDue(repo, t, {ledger}), dBase = ['again', 'accepted'].includes(dDue) ? hv(standingReviews(ledger).at(-1) ?? {header: []}, 'base') : '';
-  if (canAcceptAt(last, {reviewCurrent: Boolean(dBase && reviewCovers(repo, t.name, dBase)), deliveryDue: dDue})) return {stage, milestone: 'accept', next: `govkit advance ${t.name} --owner "<their words>"`};
-  if (['again', 'accepted'].includes(dDue) && last?.action === 'delivery-review' || last?.action === 'execute' && last?.route === 'delivered') return {stage, milestone: 'verify', next: `govkit advance ${t.name}`};
-  return {stage, milestone: 'execute', next: `govkit advance ${t.name}`};
-}
 // Avoid repeating identical non-ask `next`/`advance` output within a session; owner asks always print whole.
 const OWNER_ASK_RE = /\b(?:Ask the owner, then:|Say yes to\b|Show the owner\b)|^### (?:Your choice|Decisions for you|Actions that need your yes|If you say yes)\b/m;
 const isOwnerAsk = r => OWNER_ASK_RE.test(r?.output ?? '') || (Boolean(r?.check) && ['intent', 'plan approved', 'accepted', 'owner-answer'].includes(r?.transition));
@@ -131,17 +116,14 @@ function nextRun(ctx, {name} = {}) {
     const out = [...(lines.length ? lines : ['no items queued']), ...directChangeWarnings(repo, ctx.kitRoot), ...reminderOf(repo), ...(first ? [`first ready: ${first} (govkit advance ${first})`] : []), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'];
     return {output: out.join('\n') + '\n'};
   }
-  const t = targetOf(name), stage = stageOf(repo, t);
-  const state = currentMilestone(repo, t, stage);
-  const lines = [`target: ${t.label} (stage: ${stage}, milestone: ${state.milestone})`, ...directChangeWarnings(repo, ctx.kitRoot)];
-  const hands = outFor(ctx, {target: t.label});
-  if (hands.length) lines.push(...hands.map(h => `hand out: ${h.id} (${h.action}, ${h.state})`));
-  const lp = loopLines(ctx, {name: t.name});
-  if (lp.length) lines.push(...lp);
+  const t = targetOf(name), st = readChangeState(ctx, t), d = st.decision, openFindings = st.openFindings ?? [];
+  const state = {stage: st.stage, milestone: d.milestone, step: d.step, action: d.action, next: d.next, ...(openFindings.length ? {openFindings} : {})};
+  const lines = [`target: ${t.label} (stage: ${st.stage}, milestone: ${d.milestone})`, ...directChangeWarnings(repo, ctx.kitRoot)];
+  lines.push(...outFor(ctx, {target: t.label}).map(h => `hand out: ${h.id} (${h.action}, ${h.state})`), ...loopLines(ctx, {name: t.name}));
   const cs = readRun(repo, t.name);
   if (cs) lines.push(`check ${t.name}: ${cs.state} (run ${cs.id})`);
-  if (state.openFindings?.length) lines.push(`open findings: ${state.openFindings.length} (settle before advancing)`);
-  lines.push(state.next ? `next: ${state.next}` : `next: integrated for ${t.label}`);
+  if (openFindings.length) lines.push(`open findings: ${openFindings.length} (settle before advancing)`);
+  lines.push(d.next ? `next: ${d.next}` : `next: integrated for ${t.label}`);
   return {output: lines.join('\n') + '\n', ...state};
 }
 
@@ -161,6 +143,23 @@ function citedSection(repo, text) {
   const lines = [...citedLines(repo, [...evidenceCited(strategy), ...plan.research.cited]), ...gap ? [`note: ${gap}`] : []];
   return lines.length ? ['', '## Research this change cites', ...lines] : [];
 }
+const START_DRAFT_KIND = {'plan-review': 'plan-review', execute: 'evidence', 'delivery-review': 'delivery-review'};
+function seedStartDraft(ctx, t, {action, dir, head}) {
+  const draftKind = START_DRAFT_KIND[action], fname = draftKind ? `plan-ledger.${draftKind}.md` : '', fpath = draftKind ? join(dir, fname) : '';
+  if (!draftKind || existsSync(fpath)) return {};
+  const holds = draftKind === 'delivery-review' ? {holds: {shape: shapeAgreed(planAt(ctx.repo, 'HEAD', t.name))}} : {};
+  const content = newEntry(ctx.kitRoot, 'plan-ledger', draftKind, {plan: t.name, action, route: 'pending', date: today(), session: sessionOf(ctx.env ?? process.env), base: shortRef(ctx.repo, head)}, holds);
+  writeFileSync(fpath, content); return {[fname]: {path: fpath, sha256: sha256(content)}};
+}
+function ensureStartArtifact(repo, kitRoot, t, {action, stage, artifactPath, request}) {
+  if (action !== 'planning') return;
+  if (stage !== 'open') { const rel = takeLock(changeLockPath(repo, `${t.name}.open`), t.label); try { readsChanged(); const q = queuedChange(repo, t.name); if (q && !existsSync(artifactPath)) writeFileSync(artifactPath, q.text); } finally { rel(); } }
+  if (request && !existsSync(artifactPath)) { mkdirSync(join(artifactPath, '..'), {recursive: true}); writeFileSync(artifactPath, `${templateOf(kitRoot, 'change', 'intent').replace('- <capability and owner intent>', () => `- ${collapse(request)}`).trimEnd()}\n`); }
+}
+const renderStartInputs = (ctx, t, {action, stage, artifactPath, request, text}) => {
+  const openF = stage === 'open' ? findingsOf(readLedger(ctx.repo, t.name)).filter(f => f.status === 'open') : [];
+  return [`# Inputs for ${action}: ${t.label}`, `artifact: ${shownPath(ctx, artifactPath)}`, ...(request ? ['', '## Request', request] : []), ...(actionRules(ctx.repo, action) ? ['', actionRules(ctx.repo, action)] : []), ...(openF.length ? ['', '## Open findings', ...openF.map(f => `- ${idOf(f)}: ${f.text}`)] : []), ...(action === 'planning' && text ? citedSection(ctx.repo, text) : []), ...(text ? ['', '## Current change.md', text.trim()] : [])].join('\n') + '\n';
+};
 export const start = (...a) => inCommand(() => startRun(...a));
 function startRun(ctx, opts = {}) {
   const {repo, kitRoot} = ctx, action = opts.action, t = targetOf(opts.name, NOTHING_WRITTEN);
@@ -170,49 +169,18 @@ function startRun(ctx, opts = {}) {
   const stage = stageOf(repo, t);
   if (action !== 'planning' && stage !== 'open') throw refuse('not-open', 'stop', `${action} runs on an open change; start planning first: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   if (stage === 'open') checkout(repo, t, NOTHING_WRITTEN, stage);
-  const dir = draftDir(repo, t, stage);
-  mkdirSync(dir, {recursive: true});
-  ensureExcluded(repo);
-  const head = commitOf(repo, 'HEAD');
-  const seededDrafts = {};
-  const draftKind = action === 'plan-review' ? 'plan-review' : action === 'execute' ? 'evidence' : action === 'delivery-review' ? 'delivery-review' : null;
-  if (draftKind) {
-    const fname = `plan-ledger.${draftKind}.md`, fpath = join(dir, fname);
-    if (!existsSync(fpath)) {
-      const content = newEntry(kitRoot, 'plan-ledger', draftKind, {plan: t.name, action, route: 'pending', date: today(), session: sessionOf(ctx.env ?? process.env), base: shortRef(repo, head)}, draftKind === 'delivery-review' ? {holds: {shape: shapeAgreed(planAt(repo, 'HEAD', t.name))}} : {});
-      writeFileSync(fpath, content);
-      seededDrafts[fname] = {path: fpath, sha256: sha256(content)};
-    }
-  }
+  const dir = draftDir(repo, t, stage); mkdirSync(dir, {recursive: true}); ensureExcluded(repo);
+  const head = commitOf(repo, 'HEAD'), seededDrafts = seedStartDraft(ctx, t, {action, dir, head});
   updateStart(dir, prev => ({...(prev ?? {}), action, target: t.label, stage, head, at: new Date().toISOString(), drafts: {...(prev?.drafts ?? {}), ...seededDrafts}, ...(opts.request ? {request: opts.request} : {})}));
   const artifactPath = stage === 'open' ? join(repo, changeFile(t.name)) : join(dir, 'change.md');
-  if (action === 'planning' && stage !== 'open') {
-    const rel = takeLock(changeLockPath(repo, `${t.name}.open`), t.label);
-    try { readsChanged(); const q = queuedChange(repo, t.name); if (q && !existsSync(artifactPath)) writeFileSync(artifactPath, q.text); } finally { rel(); }
-  }
-  if (action === 'planning' && opts.request && !existsSync(artifactPath)) {
-    const seedIntent = templateOf(kitRoot, 'change', 'intent').replace('- <capability and owner intent>', () => `- ${collapse(opts.request)}`);
-    mkdirSync(join(artifactPath, '..'), {recursive: true});
-    writeFileSync(artifactPath, `${seedIntent.trimEnd()}\n`);
-  }
-  const planningView = action === 'planning' ? {view: stage === 'intent' ? 'intent' : 'expanded'} : undefined;
+  ensureStartArtifact(repo, kitRoot, t, {action, stage, artifactPath, request: opts.request});
   const text = existsSync(artifactPath) ? readFileSync(artifactPath, 'utf8') : (planText(repo, t.name) ?? '');
-  const standards = stage === 'open' && text ? standardsFor(text) : [];
-  const card = renderCard(doc, action, kitRoot, {planning: planningView, standards});
-  const openF = stage === 'open' ? findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'open') : [];
-  const inputs = [
-    `# Inputs for ${action}: ${t.label}`,
-    `artifact: ${shownPath(ctx, artifactPath)}`,
-    ...(opts.request ? ['', '## Request', opts.request] : []),
-    ...(actionRules(repo, action) ? ['', actionRules(repo, action)] : []),
-    ...(openF.length ? ['', '## Open findings', ...openF.map(f => `- ${idOf(f)}: ${f.text}`)] : []),
-    ...(action === 'planning' && text ? citedSection(repo, text) : []),
-    ...(text ? ['', '## Current change.md', text.trim()] : []),
-  ].join('\n') + '\n';
+  const card = renderCard(doc, action, kitRoot, {planning: action === 'planning' ? {view: stage === 'intent' ? 'intent' : 'expanded'} : undefined, standards: stage === 'open' && text ? standardsFor(text) : []});
+  const inputs = renderStartInputs(ctx, t, {action, stage, artifactPath, request: opts.request, text});
   const body = card.includes(SLOT) ? card.replace(SLOT, () => inputs) : `${card.trimEnd()}\n\n${inputs}`;
   const named = renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'});
-  const remind = action === 'planning' && stage === 'intent' ? reminderOf(repo).join('\n') : '', out = `${named ? `${named}\n\n` : ''}${body.trimEnd()}${remind ? `\n\n${remind}` : ''}\n\nNext: govkit advance ${t.name}${action === 'planning' ? ' --check' : ''}\n`;
-  return {output: out, dir, drafts: [artifactPath]};
+  const remind = action === 'planning' && stage === 'intent' ? reminderOf(repo).join('\n') : '';
+  return {output: `${named ? `${named}\n\n` : ''}${body.trimEnd()}${remind ? `\n\n${remind}` : ''}\n\nNext: govkit advance ${t.name}${action === 'planning' ? ' --check' : ''}\n`, dir, drafts: [artifactPath]};
 }
 
 // ---- advance (single four-milestone transition engine)
@@ -241,26 +209,22 @@ function intentProblems(repo, text, ref, who = '', skipStrategy = false, open = 
   const plan = parsePlan(text);
   return [...deltaProblems(plan.capabilities), ...staleOf(repo, plan, ref).map(x => `Capability deltas, ${x}`), ...(plan.intent?.dependsLoose ?? []).map(d => `Depends on ${d}: give a reason, \`- ${d}: <why it must come first>\`, or remove it`), ...skipStrategy ? [] : strategyProblems(plan.intent?.strategy, plan.ratings?.openness?.rating, researchIndex(repo).map(x => x.n)), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {bound: skipStrategy, open}), ...removalProblems(plan.intent, {bound: skipStrategy, open}), ...refactorTestProblems(plan.intent, {bound: skipStrategy, open}), ...shapeProblems(plan.intent, {open})].map(x => `${who}${x}`);
 }
+function collectQueuedDeps(repo, firstName, seq, knownDeps, deps) {
+  for (const d of deps ?? []) if (d !== firstName && !(d in seq) && !knownDeps.has(d) && queuedChange(repo, d)) knownDeps.add(d);
+}
+function sequenceItemFacts(repo, t, ref, seq, delivered, knownDeps, q) {
+  const was = readRecord(repo, changeFile(q.id)), exists = Boolean(commitOf(repo, `refs/heads/${CHANGE_PREFIX}${q.id}`) || delivered.includes(q.id) || (was !== null && was !== q.text));
+  collectQueuedDeps(repo, t.name, seq, knownDeps, q.plan.intent?.dependsOn);
+  const validName = NAME.test(q.id);
+  return {...q, validName, exists, intentProblems: validName && q.id !== t.name ? intentProblems(repo, q.text, ref, `change.${q.id}.md: `) : []};
+}
 // The rest of an ordered sequence, drafted beside the first as change.<id>.md: checked, then put in Depends on order.
 function sequenceOf(repo, t, dir, ref, first) {
   let files = []; try { files = readdirSync(dir).filter(f => /^change\.[^.]+\.md$/.test(f)); } catch { /* no drafts */ }
   const seq = Object.fromEntries(files.map(f => { const id = f.slice(7, -3), text = readFileSync(join(dir, f), 'utf8'); return [id, {id, file: join(dir, f), text, plan: parsePlan(text)}]; }));
-  const delivered = deliveredIds(repo, ref), bad = [];
-  for (const q of Object.values(seq)) {
-    const who = `change.${q.id}.md: `, was = readRecord(repo, changeFile(q.id));
-    if (!NAME.test(q.id) || q.id === t.name) { bad.push(`${who}not a name for another change`); continue; }
-    if (commitOf(repo, `refs/heads/${CHANGE_PREFIX}${q.id}`) || delivered.includes(q.id) || (was !== null && was !== q.text)) bad.push(`${who}the change ${q.id} already exists`);
-    if (!isChangeFormat(q.text) || q.plan.intent?.status !== 'wanted') bad.push(`${who}a queued item is a change.md whose # Intent says "Status: wanted"`);
-    bad.push(...intentProblems(repo, q.text, ref, who));
-    for (const d of q.plan.intent?.dependsOn ?? []) if (d !== t.name && !(d in seq) && !delivered.includes(d) && !queuedChange(repo, d)) bad.push(`${who}it depends on ${d}, which is neither in the sequence, queued nor delivered`);
-  }
-  // The first item opens now, so it is ordered with the rest: it cannot wait on an item queued after it.
-  const all = {[t.name]: {id: t.name, plan: first}, ...seq}, order = orderOf(all);
-  order.forEach((id, i) => { const late = (all[id].plan.intent?.dependsOn ?? []).filter(d => d in all && order.indexOf(d) > i); if (late.length) bad.push(`${id === t.name ? t.name : `change.${id}.md`}: the sequence depends on itself in a cycle (${[id, ...late].join(', ')})`); });
-  const before = (first.intent?.dependsOn ?? []).filter(d => d in seq);
-  if (before.length && !bad.some(b => b.startsWith(`${t.name}:`))) bad.push(`${t.name}: it opens first, so it cannot depend on ${before.join(', ')}, queued after it`);
-  if (bad.length) throw refuse('intent-invalid', 'retry-safe', `${shownProblems(bad)}`, NOTHING_WRITTEN);
-  return order.filter(id => id !== t.name).map(id => seq[id]);
+  const delivered = deliveredIds(repo, ref), knownDeps = new Set(delivered);
+  const items = Object.values(seq).map(q => sequenceItemFacts(repo, t, ref, seq, delivered, knownDeps, q));
+  return validateSequenceOrder({firstName: t.name, first, seq, items, order: orderOf({[t.name]: {id: t.name, plan: first}, ...seq}), knownDeps});
 }
 // One hash-bound approval entry, with the same owner words, in each queued item's ledger: one commit on the records branch.
 function recordSequence(ctx, seq, owner, base) {
@@ -291,34 +255,37 @@ function planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks}) 
   const {repo, kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx;
   const research = readResearch(repo, plan.research.cited).map(x => { let e; try { e = parseLedger(x.text).entries[0]; } catch { /* unreadable */ } return e ? {entry: x.n, kind: hv(e, 'kind')} : null; }).filter(Boolean);
   const bad = checkPlan(plan, {research, placeholders: templatePlaceholders(kitRoot), forAsk: Boolean(asks), format: 'unified-1', gatesConfig: gatesLoaded.config, kitSource: isKitSource(repo), ceiling: exceptionContextOf({ledgerText: asks ? '' : ledgerText, planText: text, slots: resolveProfiles({kitRoot, repo, env})})});
-  const ledger = ledgerText ? (() => { try { return parseLedger(ledgerText).entries; } catch { return []; } })() : [], testsDue = ledger.length && !ledger.some(e => hv(e, 'kind') === 'plan-review' || (hv(e, 'kind') === 'approval' && !isIntentYes(e)));
+  const testsDue = testAnswersDue(ledgerText);
   return [...bad, ...staleOf(repo, plan, defRef, ledgerText ? approvalBase(ledgerText) : null).map(x => `Capability deltas, ${x}`), ...ruleProblems(plan), ...lengthProblems(plan), ...removalTaskProblems(plan), ...(testsDue ? refactorTestProblems(plan.intent) : []), ...testsThatGoAt(repo, plan, defRef)];
 }
 
-function reviewFacts(ctx, t, unit, ledger = [], text = '', due = null, dc = null) {
-  const {repo, kitRoot = DEFAULT_KIT_ROOT} = ctx, draft = join(draftDir(repo, t, 'open'), `plan-ledger.${unit}.md`), raw = existsSync(draft) ? readFileSync(draft, 'utf8') : null;
+function readReviewCandidate(repo, t, unit, ledger) {
+  const draft = join(draftDir(repo, t, 'open'), `plan-ledger.${unit}.md`), raw = existsSync(draft) ? readFileSync(draft, 'utf8') : null;
   const inDrafts = raw !== null && hv(parseLedger(raw).entries[0] ?? {header: []}, 'summary') !== '';
-  const res = inDrafts ? {text: raw} : latestHandResult(repo, `${unit}-`, ledger), h = res && !inDrafts ? readJson(join(dirname(res.path), 'hand.json')) : null;
-  const handRev = unit === 'plan-review' ? unfiledPlanReview(repo, t.name, ledger) : null, joined = res ? joinFindings(res.text) : res?.text;
-  let stale = {};
-  if (res && !inDrafts) {
-    const base = h?.head || hv(parseLedger(joined).entries[0], 'base');
-    const bad = resultProblem({...h, unit, action: h?.action || unit, plan: h?.plan || t.name}, joined) || (unit === 'delivery-review' && !(base && commitOf(repo, base) && reviewCovers(repo, t.name, base)) ? `code changed since ${base || 'unknown'}` : null);
-    if (bad) stale = {stalePath: join(dirname(res.path), 'hand.json'), staleWhy: `unfiled ${unit} ${res.id} is stale (${bad})`};
-  }
-  if (res && !stale.stalePath) {
-    const src = inDrafts ? handRev : (h ? {reviewer: reviewerLine(h), base: h.head || hv(parseLedger(joined).entries[0], 'base'), level: h.level || hv(parseLedger(joined).entries[0], 'level')} : null);
-    let tamper = null;
-    if (unit === 'plan-review' && inDrafts) {
-      if (!handRev) tamper = 'a plan review is done by an independent reviewer: remove the draft and run `govkit advance` again';
-      else { const dL = findingLinesOf(parseLedger(joined).entries[0]), hL = handRev.findings, b = dL.find((l, i) => l !== hL[i]) ?? hL[dL.length]; if (dL.length !== hL.length || b) tamper = `this finding is not as the reviewer wrote it: ${b}. Restore it and use \`govkit finding settle\`.`; }
-    }
-    const headed = src ? setHeader(setHeader(joined, 'reviewer', src.reviewer), 'base', src.base && commitOf(repo, src.base) ? shortRef(repo, src.base) : (src.base || hv(parseLedger(joined).entries[0], 'base'))) : joined;
-    const fixed = src && unit === 'plan-review' ? setHeader(headed, 'level', src.level || 'review') : headed;
-    const filled = unit === 'delivery-review' ? fillDeliveryDraft(fixed, dc, {inDrafts}) : fixed;
-    return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, ...(unit === 'delivery-review' ? returnedReview(ctx, {repo, name: t.name, text: filled, inDrafts}) : {checked: validateDraft(kitRoot, filled)})};
-  }
-  return {returned: false, none: unit === 'plan-review' && due === null, confirm: due === 'check', out: outFor(ctx, {target: t.label, action: unit}), ...stale};
+  const res = inDrafts ? {text: raw} : latestHandResult(repo, `${unit}-`, ledger);
+  const handMeta = res && !inDrafts ? readJson(join(dirname(res.path), 'hand.json')) : null;
+  return {draft, inDrafts, res, handMeta, joined: res ? joinFindings(res.text) : null};
+}
+function checkStaleReview(repo, t, unit, {res, handMeta, joined}) {
+  const base = handMeta?.head || hv(parseLedger(joined).entries[0], 'base');
+  const resultProblemMsg = resultProblem({...handMeta, unit, action: handMeta?.action || unit, plan: handMeta?.plan || t.name}, joined);
+  const coversCode = Boolean(base && commitOf(repo, base) && reviewCovers(repo, t.name, base));
+  const reason = reviewStaleReason({unit, base, resultProblemMsg, coversCode});
+  return reason ? {stalePath: join(dirname(res.path), 'hand.json'), staleWhy: `unfiled ${unit} ${res.id} is stale (${reason})`} : {};
+}
+function reviewFacts(ctx, t, unit, ledger = [], due = null, dc = null) {
+  const {repo, kitRoot = DEFAULT_KIT_ROOT} = ctx;
+  const {draft, inDrafts, res, handMeta, joined} = readReviewCandidate(repo, t, unit, ledger);
+  const stale = res && !inDrafts ? checkStaleReview(repo, t, unit, {res, handMeta, joined}) : {};
+  if (!res || stale.stalePath) return {returned: false, none: unit === 'plan-review' && due === null, confirm: due === 'check', out: outFor(ctx, {target: t.label, action: unit}), ...stale};
+  const handRev = unit === 'plan-review' ? unfiledPlanReview(repo, t.name, ledger) : null;
+  const rawBase = inDrafts ? handRev?.base : (handMeta?.head || hv(parseLedger(joined).entries[0], 'base'));
+  const shortBase = rawBase && commitOf(repo, rawBase) ? shortRef(repo, rawBase) : '';
+  const fixed = reviewDraftTextOf({unit, inDrafts, handRev, handMeta, joined, shortBase, reviewer: handMeta ? reviewerLine(handMeta) : ''});
+  const filled = unit === 'delivery-review' ? fillDeliveryDraft(fixed, dc, {inDrafts}) : fixed;
+  const tamper = reviewTamperOf({unit, inDrafts, handRev, joined});
+  const checked = unit === 'delivery-review' ? returnedReview(ctx, {repo, name: t.name, text: filled, inDrafts}) : {checked: validateDraft(kitRoot, filled)};
+  return {returned: true, draft: inDrafts ? draft : null, hand: inDrafts ? null : dirname(res.path), tamper, ...checked};
 }
 
 const indentLines = s => String(s ?? '').trim().split('\n').map(l => l ? `  ${l}` : '').join('\n');
@@ -396,53 +363,70 @@ function intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) {
     drift: queued ? driftOf(repo, plan, approvalBase(queued.ledger), defRef) : [], seq};
 }
 
+const openedOpenness = (repo, tip, name) => parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(name)], {soft: true}) ?? '').split('\n')[0], changeFile(name)) ?? '').ratings?.openness?.rating;
+const planBadOf = (ctx, {st, opts, intentChanged, open, newAllowance}) => [...planProblems(ctx, {plan: st.plan, text: st.text, defRef: st.defRef, gatesLoaded: st.gatesLoaded, ledgerText: st.ledgerText, asks: Boolean(opts.owner) || planNeedsOwner({intentChanged, newAllowance, allLowUnprotected: st.ev.verdict.allLowUnprotected})}), ...designProblems(st.plan.intent?.design, st.plan.ratings?.openness?.rating, {open})];
+const wantsPlanCheck = (plan, out) => plan.barePlanHeading && !out.bad?.length && !out.intentBad?.length;
+const planExtraFacts = (ctx, t, st, bad, newAllowance) => {
+  if (st.decision.step !== 'plan') return {};
+  if (bad) bad.push(...testAnswerProblems({ledger: st.ledger, testsText: st.plan.tests?.text}));
+  return {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env}), sinceReview: sinceReviewLines(ctx.repo, t, {ledger: st.ledger, text: st.text}), newAllowance};
+};
+const newAllowanceOf = (repo, st) => st.decision.step === 'plan' && isKitSource(repo) && allowanceToApprove(st.plan.meaning?.['Executive summary'], st.ledger);
+function planStepFacts(ctx, t, {st, opts, intentChanged}) {
+  const {repo} = ctx, {plan, text, defRef, tip} = st, open = {intentChanged, openedAt: openedOpenness(repo, tip, t.name)}, out = {};
+  const newAllowance = newAllowanceOf(repo, st);
+  if (intentChanged || opts.intentOnly) out.intentBad = intentProblems(repo, text, defRef, '', false, open);
+  if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) out.bad = planBadOf(ctx, {st, opts, intentChanged, open, newAllowance});
+  if (wantsPlanCheck(plan, out)) out.bad = planCheckProblems(repo, t.name);
+  return {...out, missingProof: plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [], ...planExtraFacts(ctx, t, st, out.bad, newAllowance)};
+}
+const readCheckCmd = repo => { try { return readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { return []; } };
+const recordEvidenceDraft = (repo, t, evidence, text) => { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } };
+const draftTextOf = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
+const deliveryDataFor = (ctx, t, pending) => !pending.length ? deliveryCheckData(ctx.repo, {name: t.name, base: reviewBase(ctx.repo, t), command: readCheckCmd(ctx.repo), kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, clock: ctx.clock, worktree: true}) : {reasons: [], missingLoosened: []};
+const loopTaskCountOf = (ctx, t, mode, pending) => mode === 'worker' && pending.length >= 2 ? loopTasks(ctx.repo, t.name, {kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT}).length : 0;
+const scaffoldAddedOf = (text, missing) => missing.length ? scaffoldDeliveryReasons(text, missing).added : [];
+const disposedSlotsOf = (ctx, disposed) => disposed ? {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env})} : {};
+function executeStepFacts(ctx, t, {st, opts, disposed}) {
+  const {repo, env = process.env} = ctx, {plan, text, ledger, ev} = st;
+  const stamp = {date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')}, recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
+  const pending = pendingQueue(repo, t.name), evidence = join(draftDir(repo, t, 'open'), 'plan-ledger.evidence.md');
+  const loop = activeLoopFor(repo, {target: t.label, action: 'execute'}), out = outFor(ctx, {target: t.label, action: 'execute'});
+  if (!opts.check && !loop && !out.length) recordEvidenceDraft(repo, t, evidence, text);
+  const ddata = deliveryDataFor(ctx, t, pending), missingLoosened = ddata.missingLoosened ?? [];
+  return {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: loopTaskCountOf(ctx, t, ev.verdict.execution.mode, pending), evidence, disposed, ...disposedSlotsOf(ctx, disposed), planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(draftTextOf(evidence))], deliveryProblems: ddata.reasons, missingLoosened, scaffoldAdded: scaffoldAddedOf(text, missingLoosened)};
+}
+const reviewDueFor = (repo, t, st, step) => step === 'plan-review' ? (st.text ? planReviewDue(repo, t, {ledger: st.ledger, text: st.text}) : null) : st.ev.deliveryDue;
+const baseOpenFacts = (t, st, disposed, intentChanged) => ({verdict: st.ev.verdict, digest: st.gatesLoaded.digest, gatesConfig: st.gatesLoaded.config, plan: st.plan, def: st.def, branch: `${CHANGE_PREFIX}${t.name}`, readiness: st.ev.readiness, confirm: st.ev.confirm && !disposed, intentChanged});
+function openStepFacts(ctx, t, {st, opts, disposed, prior}) {
+  const step = st.decision.step, intentChanged = Boolean(prior && verifyApprovalHashes(prior, st.text).changed.includes('intent')), f = baseOpenFacts(t, st, disposed, intentChanged);
+  if (step === 'plan' || step === 'plan-review') Object.assign(f, planStepFacts(ctx, t, {st, opts, intentChanged}));
+  if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(ctx.repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
+  if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, st.ledger, reviewDueFor(ctx.repo, t, st, step), st.ev.readiness?.dc ?? null);
+  if (step === 'execute') Object.assign(f, executeStepFacts(ctx, t, {st, opts, disposed}));
+  return {step, f};
+}
 // Advance: read what the milestone needs, let advance-core.mjs decide, apply its effects unless checking.
 export const advance = (ctx, name, opts = {}) => inCommand(() => dedupOutput(ctx, `advance ${name}${opts.check ? ' --check' : ''}`, advanceRun(ctx, name, opts)));
 function advanceRun(ctx, name, opts = {}) {
-  const {repo, kitRoot = DEFAULT_KIT_ROOT, env = process.env} = ctx, t = targetOf(name, NOTHING_WRITTEN), stage = stageOf(repo, t);
+  const {repo, kitRoot = DEFAULT_KIT_ROOT} = ctx, t = targetOf(name, NOTHING_WRITTEN), stage = stageOf(repo, t);
   const def = defaultName(repo), defRef = commitOf(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo), gatesLoaded = loadGatesConfig(repo, {kitRoot});
-  // Hand-corrected change research is filed before any check reads the plan (Research relied on); the line goes first in the output.
   const fileNow = () => opts.check ? [] : fileCorrectedResearch(ctx, {repo, plan: t.name}), said = (filed, r) => filed.length ? {...r, output: `filed research: ${filed.map(n => `#${n}`).join(', ')}\n${r.output}`} : r;
   if (stage !== 'open') {
     const rel = opts.check ? null : takeLock(changeLockPath(repo, `${t.name}.open`), t.label);
     try { if (rel) readsChanged(); const filed = fileNow(), text = readChangeText(repo, t, stage), dir = draftDir(repo, t, stage); return said(filed, applied(ctx, t, decideIntent(t, text ? intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) : {text}, opts), opts, {text, dir})); }
     finally { rel?.(); }
   }
-  // A merged change's old branch often has no worktree; with --owner an interrupted clean-up is still completed.
   if (!opts.owner && hasAcceptedCompletion(repo, t)) { onlyAtExecute(opts.unchanged); return {output: `${t.label} is finished: its accepted work is in ${def}.\nnext: integrated for ${t.label}\n`, milestone: 'integrated'}; }
-  checkout(repo, t, NOTHING_WRITTEN, 'open');
-  stopOnMovedReview(repo, t, ctx);
+  checkout(repo, t, NOTHING_WRITTEN, 'open'); stopOnMovedReview(repo, t, ctx);
   if (opts.waive !== undefined) return recordWaiver(ctx, {t, name: opts.waive, owner: opts.owner, check: Boolean(opts.check)});
-  const filed = fileNow();
-  const branch = `${CHANGE_PREFIX}${t.name}`, tip = commitOf(repo, `refs/heads/${branch}`) ?? commitOf(repo, 'HEAD'), text = readChangeText(repo, t, 'open');
-  const plan = parsePlan(text), ledgerText = text ? readLedger(repo, t.name) : '', ledger = (() => { try { return parseLedger(ledgerText).entries; } catch { return []; } })();
+  const filed = fileNow(), text = readChangeText(repo, t, 'open'), plan = parsePlan(text), ledgerText = text ? readLedger(repo, t.name) : '';
+  const ledger = (() => { try { return parseLedger(ledgerText).entries; } catch { return []; } })();
   const rounds = text ? decideRounds(t, ledgerText, {...opts, text}) : null;
   if (rounds) return said(filed, applied(ctx, t, rounds, opts, {text}));
   const disposed = guardOpen(t, {text, plan, ledgerText, ledger, draftOpen: text ? draftFindings(draftDir(repo, t, 'open'), /^plan-ledger\.evidence\.md$/).filter(x => x.status === 'open') : [], floor: text && !opts.owner ? branchRatchetFloor(repo, t, changeFile(t.name)) : null}, opts);
-  const prior = isChangeFormat(text) ? ledger.findLast(e => hv(e, 'kind') === 'approval') : null, intentChanged = Boolean(prior && verifyApprovalHashes(prior, text).changed.includes('intent'));
-  const ev = evaluateChange(ctx, {t, plan, tip, defRef, ledger, owner: opts.owner, includeDirty: true}), last = trailersOf(repo, `refs/heads/${branch}`, t.label);
-  const draftPath = join(draftDir(repo, t, 'open'), 'plan-ledger.plan-review.md');
-  const prOut = outFor(ctx, {target: t.label, action: 'plan-review'}).length > 0 || Boolean(latestHandResult(repo, 'plan-review-', ledger)) || (existsSync(draftPath) && hv(parseLedger(readFileSync(draftPath, 'utf8')).entries[0] ?? {header: []}, 'summary') !== '');
-  const due = text ? planReviewDue(repo, t, {ledger, text}) : null;
-  const step = stepOf({text, ledger, last, disposed, ...ev, drafted: draftEvidence(repo, t.name).length > 0, reviewPending: prOut}), f = {verdict: ev.verdict, digest: gatesLoaded.digest, gatesConfig: gatesLoaded.config, plan, def, branch, readiness: ev.readiness, confirm: ev.confirm && !disposed, intentChanged};
-  if (step === 'plan' || step === 'plan-review') {
-    const open = {intentChanged, openedAt: parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(t.name)], {soft: true}) ?? '').split('\n')[0], changeFile(t.name)) ?? '').ratings?.openness?.rating};
-    if (intentChanged || opts.intentOnly) f.intentBad = intentProblems(repo, text, defRef, '', false, open);
-    if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) f.bad = [...planProblems(ctx, {plan, text, defRef, gatesLoaded, ledgerText, asks: Boolean(opts.owner) || !ev.verdict.allLowUnprotected || intentChanged}), ...designProblems(plan.intent?.design, plan.ratings?.openness?.rating, {open})];
-    if (plan.barePlanHeading && !f.bad?.length && !f.intentBad?.length) f.bad = planCheckProblems(repo, t.name);
-    f.missingProof = plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [];
-  }
-  if (step === 'plan') { if (f.bad) f.bad.push(...testAnswerProblems({ledger, testsText: plan.tests?.text})); f.slots = resolveProfiles({kitRoot, repo, env}); f.sinceReview = sinceReviewLines(repo, t, {ledger, text}); f.newAllowance = isKitSource(repo) && allowanceToApprove(plan.meaning?.['Executive summary'], ledger); }
-  if (step === 'accept') f.acceptance = acceptanceReady(ctx, {t, started: readStart(draftDir(repo, t, 'open')) ?? {}, owner: opts.owner, preview: Boolean(opts.check)});
-  if (step.endsWith('review')) f.review = reviewFacts(ctx, t, step, ledger, text, step === 'plan-review' ? due : ev.deliveryDue, ev.readiness?.dc ?? null);
-  if (step === 'execute') {
-    const stamp = {date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD')}, recheck = proveStaleTasks(repo, t.name, {dryRun: Boolean(opts.check), stamp, clock: ctx.clock});
-    const pending = pendingQueue(repo, t.name), many = ev.verdict.execution.mode === 'worker' && pending.length >= 2, evidence = join(draftDir(repo, t, 'open'), 'plan-ledger.evidence.md');
-    const loop = activeLoopFor(repo, {target: t.label, action: 'execute'}), out = outFor(ctx, {target: t.label, action: 'execute'});
-    if (!opts.check && !loop && !out.length) { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } }
-    let cmd = []; try { cmd = readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { /* none */ }
-    const ddata = !pending.length ? deliveryCheckData(repo, {name: t.name, base: reviewBase(repo, t), command: cmd, kitRoot, clock: ctx.clock, worktree: true}) : {reasons: [], missingLoosened: []}, missingLoosened = ddata.missingLoosened ?? [];
-    Object.assign(f, {reworded: rewordedTasks(repo, t.name), stamp, recheck, loop, out, pending, loopTaskCount: many ? loopTasks(repo, t.name, {kitRoot: ctx.kitRoot}).length : 0, evidence, disposed, ...(disposed ? {slots: resolveProfiles({kitRoot, repo, env})} : {}), planned: plannedProofs(plan.tests?.text).items, entries: [...ledger, ...draftEvidenceEntries(existsSync(evidence) ? readFileSync(evidence, 'utf8') : '')], deliveryProblems: !pending.length ? ddata.reasons : [], missingLoosened, scaffoldAdded: missingLoosened.length ? scaffoldDeliveryReasons(text, missingLoosened).added : []});
-  }
+  const prior = isChangeFormat(text) ? ledger.findLast(e => hv(e, 'kind') === 'approval') : null;
+  const st = readChangeState(ctx, t, {stage: 'open', full: true, disposed, owner: opts.owner ?? '', text, ledgerText, ledger, gatesLoaded, def, defRef, ...(opts.owner ? {} : {accepted: false})});
+  const {step, f} = openStepFacts(ctx, t, {st, opts, disposed, prior});
   return said(filed, applied(ctx, t, decideOpen(t, step, f, opts), opts, {text, prior}));
 }

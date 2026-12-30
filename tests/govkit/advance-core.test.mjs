@@ -1,7 +1,8 @@
 // What `govkit advance` decides at each milestone, from plain facts and with no repository; and that a check never carries an effect.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {decideIntent, decideRounds, guardOpen, stepOf, decideOpen, planStopOf, deliveryStopOf} from '../../govkit/bin/lib/advance-core.mjs';
+import {decideIntent, decideRounds, guardOpen, nextStepOf, decideOpen, planStopOf, deliveryStopOf, planNeedsOwner} from '../../govkit/bin/lib/advance-core.mjs';
+import {isReviewConfirmable, isReviewCurrent, testAnswersDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {roundsSince, isAgain} from '../../govkit/bin/lib/finding-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -126,11 +127,14 @@ const verdict = ({review = 'skipped', reviewerMode = 'fresh', accept = 'owner-ac
   milestones: {intent_agreed: {name: 'Intent agreed', status: 'pass'}, plan_approved: {name: 'Plan approved', status: 'fail', review}, delivered: {name: 'Delivered', status: 'fail', reviewerMode}, accepted: {name: 'Accepted', status: 'fail', mode: accept}}});
 const planYes = parseLedger('# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n').entries;
 
+const evOf = ({checkCurrent = true, readiness = {ready: true}, reviewerMode = 'fresh', accept = 'owner-accept'} = {}) => ({checkCurrent, readiness, verdict: {milestones: {delivered: {reviewerMode}, accepted: {mode: accept}}}});
+const ns = (o = {}) => nextStepOf({name: 'p1', stage: 'open', accepted: false, twoRoundsStop: false, openFindings: [], hasPlan: true, planReviewRequired: false, planReviewCurrent: true, reviewPending: false, disposed: null, deliveryDue: 'first', reviewCurrent: true, confirm: false, drafted: false, last: null, ...o});
+
 test('V2: an approved plan whose due review is missing goes to plan review from every later step', () => {
   const text = PLAN(), h = hashSections(text), ledger = parseLedger(`# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n\n## Approved\nintent: ${h.intent}\nratings: ${h.ratings}\nplan.meaning: ${h.plan.meaning}\nplan.tasks: ${h.plan.tasks}\n`).entries;
   const delivered = {action: 'execute', route: 'delivered'}, passed = {action: 'delivery-review', route: 'passed'};
-  const cases = {execute: {}, 'deliver-check': {last: delivered, checkCurrent: false}, 'delivery-review': {last: delivered}, accept: {last: passed}};
-  const step = (o, review, planReview) => stepOf({text, ledger, last: null, verdict: verdict({review}), snapshot: {records: {planReview}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}, ...o});
+  const cases = {execute: {}, 'deliver-check': {last: delivered, ev: evOf({checkCurrent: false})}, 'delivery-review': {last: delivered, ev: evOf()}, accept: {last: passed, ev: evOf()}};
+  const step = (o, review, planReview) => ns({text, ledger, last: null, planReviewRequired: review === 'required', planReviewCurrent: planReview, ev: evOf(), ...o}).step;
   for (const [expected, o] of Object.entries(cases)) {
     assert.equal(step(o, 'required', false), 'plan-review', expected);
     assert.equal(step(o, 'required', true), expected, 'the review made, it goes on');
@@ -138,28 +142,28 @@ test('V2: an approved plan whose due review is missing goes to plan review from 
   }
 });
 
-test('stepOf: plan, plan review, execute, delivery check, delivery review and accept', () => {
-  const s = (o = {}) => stepOf({ledger: planYes, last: null, verdict: verdict(), snapshot: {records: {planReview: false}}, checkCurrent: true, reviewCurrent: true, readiness: {ready: true}, ...o});
+test('nextStepOf: plan, plan review, execute, delivery check, delivery review and accept', () => {
+  const s = (o = {}) => ns({text: '', ledger: planYes, ev: evOf(), ...o}).step;
   assert.equal(s({ledger: []}), 'plan');
   const text = PLAN(), h = hashSections(text), yes = parseLedger(`# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n\n## Approved\nintent: ${h.intent}\nratings: ${h.ratings}\nplan.meaning: ${h.plan.meaning}\nplan.tasks: ${h.plan.tasks}\n`).entries;
   assert.equal(s({text, ledger: yes}), 'execute', 'the plan as approved stands');
   assert.equal(s({text: text.replace('Proof:', 'Proof: changed,'), ledger: yes}), 'plan', 'a plan changed after its yes asks the owner again');
-  assert.equal(s({ledger: [], verdict: verdict({review: 'required'})}), 'plan-review');
-  assert.equal(s({ledger: [], verdict: verdict({review: 'required'}), snapshot: {records: {planReview: true}}}), 'plan');
+  assert.equal(s({ledger: [], planReviewRequired: true, planReviewCurrent: false}), 'plan-review');
+  assert.equal(s({ledger: [], planReviewRequired: true, planReviewCurrent: true}), 'plan');
   assert.equal(s(), 'execute');
-  assert.equal(s({last: {action: 'execute', route: 'delivered'}, checkCurrent: false}), 'deliver-check');
+  assert.equal(s({last: {action: 'execute', route: 'delivered'}, ev: evOf({checkCurrent: false})}), 'deliver-check');
   assert.equal(s({last: {action: 'execute', route: 'delivered'}}), 'delivery-review');
   const review = {action: 'delivery-review', route: 'findings'};
   assert.equal(s({last: review}), 'execute', 'findings go back through execute');
   assert.equal(s({last: review, disposed: {'2.1': 'review', '2.2': 1}}), 'execute');
   assert.equal(s({last: review, disposed: {'2.1': 'review'}}), 'delivery-review');
-  assert.equal(s({last: {action: 'execute', route: 'delivered'}, verdict: verdict({reviewerMode: 'none'})}), 'accept');
+  assert.equal(s({last: {action: 'execute', route: 'delivered'}, ev: evOf({reviewerMode: 'none'})}), 'accept');
   const passed = {action: 'delivery-review', route: 'passed'};
-  assert.equal(s({last: passed, checkCurrent: false}), 'accept', 'the review covers the code');
-  assert.equal(s({last: passed, checkCurrent: false, reviewCurrent: false}), 'deliver-check', 'unreviewed code is checked again');
+  assert.equal(s({last: passed, ev: evOf({checkCurrent: false})}), 'accept', 'the review covers the code');
+  assert.equal(s({last: passed, reviewCurrent: false, ev: evOf({checkCurrent: false})}), 'deliver-check', 'unreviewed code is checked again');
   assert.equal(s({last: passed, reviewCurrent: false}), 'delivery-review', 'and reviewed again');
   const droppedDir = [...yes, {header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '99'}, {key: 'outcome', value: 'partly done'}, {key: 'route', value: 'pending'}], body: ''}];
-  assert.equal(s({text, ledger: droppedDir, last: {action: 'execute', route: 'delivered'}}), 'delivery-review', 'directed partly-done task dropped from revised plan does not trap stepOf in execute');
+  assert.equal(s({text, ledger: droppedDir, last: {action: 'execute', route: 'delivered'}}), 'delivery-review', 'directed partly-done task dropped from revised plan does not trap nextStepOf in execute');
 });
 
 const facts = (o = {}) => ({verdict: verdict(), digest: 'sha256:abc', plan: parsePlan(PLAN()), def: 'main', branch: 'change/p1', bad: [], slots: null, loop: null, out: [], pending: [], loopTaskCount: 0, evidence: '/d/plan-ledger.evidence.md', readiness: {state: 'none'}, ...o});
@@ -388,14 +392,14 @@ test('openRefusal names the elsewhere and owner requirements for delivery findin
 });
 
 test('accepted delivery findings go straight to acceptance while current, and back to check when stale', () => {
-  const s = (o = {}) => stepOf({ledger: planYes, last: {action: 'delivery-review', route: 'findings'}, verdict: verdict(), snapshot: {records: {}}, checkCurrent: true, reviewCurrent: true, deliveryDue: 'accepted', readiness: {ready: true}, confirm: false, drafted: false, ...o});
+  const s = (o = {}) => ns({text: '', ledger: planYes, last: {action: 'delivery-review', route: 'findings'}, deliveryDue: 'accepted', reviewCurrent: true, confirm: false, drafted: false, ev: evOf(), ...o}).step;
   assert.equal(s(), 'accept', 'accepted and current goes to acceptance');
   assert.equal(s({last: {action: 'planning', route: 'plan approved'}}), 'execute', 'a plan approved since goes to its tasks first');
-  assert.equal(s({reviewCurrent: false, checkCurrent: false}), 'deliver-check', 'accepted but code changed goes to deliver-check');
-  assert.equal(s({reviewCurrent: false, checkCurrent: true}), 'delivery-review', 'accepted but code changed goes to delivery-review, not execute');
-  assert.equal(s({deliveryDue: 'check', confirm: true, readiness: {ready: true}}), 'delivery-review');
-  assert.equal(s({deliveryDue: 'check', confirm: true, readiness: {ready: false}}), 'deliver-check', 'a recorded check with no ready run');
-  assert.equal(s({deliveryDue: 'check', confirm: false, last: {action: 'execute', route: 'delivered'}, readiness: {ready: false}}), 'deliver-check');
+  assert.equal(s({reviewCurrent: false, ev: evOf({checkCurrent: false})}), 'deliver-check', 'accepted but code changed goes to deliver-check');
+  assert.equal(s({reviewCurrent: false, ev: evOf({checkCurrent: true})}), 'delivery-review', 'accepted but code changed goes to delivery-review, not execute');
+  assert.equal(s({deliveryDue: 'check', confirm: true, ev: evOf({readiness: {ready: true}})}), 'delivery-review');
+  assert.equal(s({deliveryDue: 'check', confirm: true, ev: evOf({readiness: {ready: false}})}), 'deliver-check', 'a recorded check with no ready run');
+  assert.equal(s({deliveryDue: 'check', confirm: false, last: {action: 'execute', route: 'delivered'}, ev: evOf({readiness: {ready: false}})}), 'deliver-check');
   assert.equal(s({deliveryDue: 'check', confirm: true, drafted: true}), 'execute');
   assert.equal(s({deliveryDue: 'check', confirm: false}), 'execute');
   assert.equal(s({deliveryDue: 'check', confirm: true, disposed: {'2.1': 1}}), 'execute', 'a disposition keeps its route');
@@ -450,4 +454,119 @@ test('V3: repeated fault marked with again: triggers redesign offer at plan and 
   assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [corrected] second · again: 1.1 · touches: delivery · why: fixed · elsewhere: all\n'))).msg.includes(offer));
   assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [open] second · again: none\n'))).msg.includes(noneMsg));
   assert.ok(deliveryStopOf(t, led(dr(1, '- [corrected] first\n'), dr(2, '- [open] second\n'))).msg.includes(noneMsg));
+});
+
+test('V1: nextStepOf demand-driven loop covers every row of the step table, unified verify, all-low ev, confirm, and {need}', () => {
+  const text = PLAN(), h = hashSections(text);
+  const approved = parseLedger(`# L\n\n---\n\nentry: 1\nkind: approval\napproved: meaning\n\n## Approved\nintent: ${h.intent}\nratings: ${h.ratings}\nplan.meaning: ${h.plan.meaning}\nplan.tasks: ${h.plan.tasks}\n`).entries;
+  const delivered = {action: 'execute', route: 'delivered', to: 'delivery-review'};
+  const passed = {action: 'delivery-review', route: 'passed', to: 'completion'};
+  const base = (o = {}) => ({
+    name: 'p1', stage: 'open', accepted: false, openFindings: [], twoRoundsStop: false,
+    text, ledger: approved, last: {action: 'planning', route: 'plan approved', to: 'execute'},
+    disposed: null, hasPlan: true, planReviewRequired: false, planReviewCurrent: true,
+    deliveryDue: 'first', reviewCurrent: false, confirm: false, drafted: false,
+    reviewPending: false, acceptMode: 'owner-accept', ...o,
+  });
+
+  // Step table rows
+  assert.deepEqual(nextStepOf({name: 'p1'}), {need: 'stage'});
+  assert.deepEqual(nextStepOf(base({stage: 'meaning'})), {step: 'intent', milestone: 'intent', action: 'planning', next: 'govkit advance p1 --check'});
+  assert.deepEqual(nextStepOf(base({accepted: true})), {step: 'integrated', milestone: 'integrated', action: null, next: null});
+  assert.deepEqual(nextStepOf(base({twoRoundsStop: true})), {step: 'owner-answer', milestone: 'findings', action: 'planning', next: 'govkit advance p1 --owner "<their words>"'});
+  assert.deepEqual(nextStepOf(base({openFindings: [{id: 'evidence.1', status: 'open'}]})), {step: 'findings', milestone: 'findings', action: 'planning', next: 'govkit finding list p1'});
+  assert.deepEqual(nextStepOf(base({hasPlan: false, planReviewRequired: true, planReviewCurrent: false})), {step: 'plan', milestone: 'plan', action: 'planning', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({planReviewRequired: true, planReviewCurrent: false})), {step: 'plan-review', milestone: 'plan', action: 'plan-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({ledger: [], planReviewRequired: true, planReviewCurrent: true})), {step: 'plan', milestone: 'plan', action: 'planning', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({ledger: [], reviewPending: true})), {step: 'plan-review', milestone: 'plan', action: 'plan-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({text: text.replace('Proof:', 'Proof: changed,'), ledger: approved})), {step: 'plan', milestone: 'plan', action: 'planning', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base()), {step: 'execute', milestone: 'execute', action: 'execute', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}})), {step: 'execute', milestone: 'execute', action: 'execute', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'plan-review', route: 'findings', to: 'planning'}, ledger: [], planReviewRequired: true, planReviewCurrent: false})), {step: 'plan-review', milestone: 'plan', action: 'plan-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: delivered, planReviewRequired: true})), {step: 'verify', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: delivered, ev: evOf({checkCurrent: false, reviewerMode: 'isolated', readiness: {ready: false}})})), {step: 'deliver-check', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: delivered, ev: evOf({checkCurrent: true, reviewerMode: 'isolated', readiness: {ready: true}})})), {step: 'delivery-review', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true, ev: evOf({accept: 'auto-merge'})})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true, ev: evOf({accept: 'owner-accept'})})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1 --owner "<their words>"'});
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true, planReviewRequired: true})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1 --owner "<their words>"'});
+
+  // All-low !planReviewRequired at verify asks for ev, and returns accept when reviewerMode === 'none'
+  assert.deepEqual(nextStepOf(base({last: delivered})), {need: 'ev'});
+  assert.deepEqual(nextStepOf(base({last: delivered, ev: evOf({checkCurrent: true, reviewerMode: 'none', accept: 'auto-merge'})})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: delivered, ev: evOf({checkCurrent: true, reviewerMode: 'none', accept: 'owner-accept'})})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1 --owner "<their words>"'});
+  // Low-risk / middle-openness / low-reach keeps --owner at accept (workflow R4)
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true, planReviewRequired: true, acceptMode: 'owner-accept'})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1 --owner "<their words>"'});
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true, planReviewRequired: true, ev: evOf({accept: 'owner-accept'})})), {step: 'accept', milestone: 'accept', action: 'completion', next: 'govkit advance p1 --owner "<their words>"'});
+
+  // Demand-driven {need: 'ev'} for all-low accept and confirm
+  assert.deepEqual(nextStepOf(base({last: passed, reviewCurrent: true})), {need: 'ev'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}, deliveryDue: 'check', confirm: true, drafted: false})), {need: 'ev'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}, deliveryDue: 'check', confirm: true, drafted: false, planReviewRequired: true})), {step: 'verify', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}, deliveryDue: 'check', confirm: true, drafted: true})), {step: 'execute', milestone: 'execute', action: 'execute', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}, deliveryDue: 'check', confirm: true, drafted: false, ev: evOf({readiness: {ready: false}})})), {step: 'deliver-check', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf(base({last: {action: 'delivery-review', route: 'findings', to: 'planning'}, deliveryDue: 'check', confirm: true, drafted: false, ev: evOf({readiness: {ready: true}})})), {step: 'delivery-review', milestone: 'verify', action: 'delivery-review', next: 'govkit advance p1'});
+  assert.deepEqual(nextStepOf({stage: 'open'}), {need: 'accepted'});
+  assert.deepEqual(nextStepOf({stage: 'open', accepted: false}), {need: 'twoRoundsStop'});
+
+  // Pin exact ordered {need: '<fact>'} sequence requested for each answer so redundant reads cannot return
+  const traceNeeds = pool => {
+    const state = {name: 'p1'}, asked = [];
+    for (;;) {
+      const d = nextStepOf(state);
+      if (!d.need) return {decision: d, needs: asked};
+      assert.ok(!asked.includes(d.need), `duplicate need: ${d.need}`);
+      assert.ok(d.need in pool, `unexpected need: ${d.need}`);
+      asked.push(d.need);
+      state[d.need] = pool[d.need];
+    }
+  };
+  const common = {
+    stage: 'open', accepted: false, twoRoundsStop: false, openFindings: [],
+    hasPlan: true, planReviewRequired: false, planReviewCurrent: true,
+    text, ledger: approved, last: {action: 'planning', route: 'plan approved'},
+    deliveryDue: 'first', reviewCurrent: false, confirm: false, drafted: false,
+    reviewPending: false, acceptMode: 'owner-accept', ev: evOf(),
+  };
+  const needCases = [
+    ['intent', {...common, stage: 'meaning'}, 'intent', ['stage']],
+    ['integrated', {...common, accepted: true}, 'integrated', ['stage', 'accepted']],
+    ['owner-answer', {...common, twoRoundsStop: true}, 'owner-answer', ['stage', 'accepted', 'twoRoundsStop']],
+    ['findings', {...common, openFindings: [{id: 'e.1', status: 'open'}]}, 'findings', ['stage', 'accepted', 'twoRoundsStop', 'openFindings']],
+    ['no # Plan', {...common, hasPlan: false}, 'plan', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan']],
+    ['plan-review needed', {...common, planReviewRequired: true, planReviewCurrent: false}, 'plan-review', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'planReviewCurrent']],
+    ['plan unapproved (all-low)', {...common, ledger: [], reviewPending: false}, 'plan', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'reviewPending']],
+    ['execute (all-low)', common, 'execute', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'last']],
+    ['verify non-all-low (no ev)', {...common, planReviewRequired: true, last: delivered}, 'verify', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'planReviewCurrent', 'text', 'ledger', 'last', 'deliveryDue']],
+    ['verify all-low (loads ev)', {...common, last: delivered, ev: evOf({checkCurrent: true, reviewerMode: 'none', accept: 'auto-merge'})}, 'accept', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'last', 'deliveryDue', 'ev']],
+    ['accept all-low (loads ev)', {...common, last: passed, reviewCurrent: true, ev: evOf({accept: 'auto-merge'})}, 'accept', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'last', 'reviewCurrent', 'ev']],
+    ['accept non-all-low (no ev)', {...common, planReviewRequired: true, last: passed, reviewCurrent: true}, 'accept', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'planReviewCurrent', 'text', 'ledger', 'last', 'reviewCurrent']],
+    ['confirm non-all-low (no ev)', {...common, planReviewRequired: true, last: {action: 'delivery-review', route: 'findings'}, deliveryDue: 'check', confirm: true, drafted: false}, 'verify', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'planReviewCurrent', 'text', 'ledger', 'last', 'deliveryDue', 'confirm', 'drafted']],
+    ['confirm drafted (no ev)', {...common, last: {action: 'delivery-review', route: 'findings'}, deliveryDue: 'check', confirm: true, drafted: true}, 'execute', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'last', 'deliveryDue', 'confirm', 'drafted']],
+    ['confirm all-low (loads ev)', {...common, last: {action: 'delivery-review', route: 'findings'}, deliveryDue: 'check', confirm: true, drafted: false, ev: evOf({readiness: {ready: true}})}, 'delivery-review', ['stage', 'accepted', 'twoRoundsStop', 'openFindings', 'hasPlan', 'planReviewRequired', 'text', 'ledger', 'last', 'deliveryDue', 'confirm', 'drafted', 'ev']],
+  ];
+  for (const [label, pool, expectedStep, expectedNeeds] of needCases) {
+    const {decision, needs} = traceNeeds(pool);
+    assert.equal(decision.step, expectedStep, label);
+    assert.deepEqual(needs, expectedNeeds, `${label}: exact {need} keys`);
+  }
+});
+
+test('pure review/plan helpers: isReviewConfirmable, isReviewCurrent, testAnswersDue, and planNeedsOwner', () => {
+  assert.equal(isReviewConfirmable({includeDirty: true, due: 'check', revCovered: true, hasDirty: false}), true);
+  assert.equal(isReviewConfirmable({includeDirty: true, due: 'check', revCovered: true, hasDirty: true}), false);
+  assert.equal(isReviewConfirmable({includeDirty: false, due: 'check', revCovered: true, hasDirty: false}), false);
+  assert.equal(isReviewConfirmable({includeDirty: true, due: 'first', revCovered: true, hasDirty: false}), false);
+  assert.equal(isReviewCurrent({due: 'again', revCovered: true}), true);
+  assert.equal(isReviewCurrent({due: 'accepted', revCovered: true}), true);
+  assert.equal(isReviewCurrent({due: 'first', revCovered: true}), false);
+  assert.equal(isReviewCurrent({due: 'check', revCovered: true}), false);
+  assert.equal(isReviewCurrent({due: 'again', revCovered: false}), false);
+  assert.equal(testAnswersDue([]), false);
+  assert.equal(testAnswersDue([{header: [{key: 'kind', value: 'approval'}, {key: 'approved', value: 'intent'}]}]), true);
+  assert.equal(testAnswersDue([{header: [{key: 'kind', value: 'plan-review'}]}]), false);
+  assert.equal(testAnswersDue([{header: [{key: 'kind', value: 'approval'}, {key: 'approved', value: 'plan'}]}]), false);
+  assert.equal(planNeedsOwner({intentChanged: false, newAllowance: false, allLowUnprotected: true}), false);
+  assert.equal(planNeedsOwner({intentChanged: true, newAllowance: false, allLowUnprotected: true}), true);
+  assert.equal(planNeedsOwner({intentChanged: false, newAllowance: true, allLowUnprotected: true}), true);
+  assert.equal(planNeedsOwner({intentChanged: false, newAllowance: false, allLowUnprotected: false}), true);
 });

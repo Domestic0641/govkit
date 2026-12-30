@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs';
 import {loopIdentity} from '../../govkit/bin/lib/hand-core.mjs';
 import {ratingReasons} from '../../govkit/bin/lib/level.mjs';
 import {seedDuePlanSections} from '../../govkit/bin/lib/records.mjs';
-import {placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseCapabilities, deltaProblems, scenariosOf, parsePlan, checkPlan, planWarnings, planShown, decisionsShown, planLevel, follows, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, assignmentOf, effectiveTaskProfile, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseCapabilities, deltaProblems, scenariosOf, parsePlan, planShown, decisionsShown, planLevel, follows, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, assignmentOf, effectiveTaskProfile, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
+import {checkPlan, planWarnings} from '../../govkit/bin/lib/plan-check-core.mjs';
 import {start} from '../../govkit/bin/lib/milestones.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');

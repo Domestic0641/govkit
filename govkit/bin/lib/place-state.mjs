@@ -11,7 +11,7 @@ import {firstLine} from './target-core.mjs';
 import {updateStart, hasBranch, ensureExcluded} from './target.mjs';
 import {ownSession} from './launch.mjs';
 import {heldBy, remember} from './session.mjs';
-import {LEDGER_DRAFT} from './plan-state-core.mjs';
+import {LEDGER_DRAFT, decideOwnership} from './plan-state-core.mjs';
 import {acceptedCompletionOf, hasAcceptedCompletion} from './plan-state.mjs';
 import {ID as HAND_ID} from './hand-core.mjs';
 import {handDirs, readJson} from './hand-store.mjs';
@@ -32,7 +32,7 @@ export function ensurePlaceToken(wt) {
   try { writeFileSync(continuationFile(wt), `${token}\n`, {flag: 'wx'}); return token; }
   catch (e) { if (e.code === 'EEXIST') return placeToken(wt); throw e; }
 }
-export function bindContinuation(ctx, t, wt) {
+function bindContinuation(ctx, t, wt) {
   const id = sessionOf(ctx.env ?? {});
   if (id && id !== 'unknown') remember(ctx, 'continuations', t.name, {token: ensurePlaceToken(wt), base: commitOf(ctx.repo, defaultOrHead(ctx.repo))});
 }
@@ -52,12 +52,7 @@ function ownershipFor(ctx, repo, origin, target, tail) {
   if (host) for (const [name, hand] of currentPlannerHands(repo, placeToken)) {
     if (hand.launcher === ctx.launcher.kind && hand.ref === host.id) active.set(name, {name, matches: !!commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`)});
   }
-  if (!active.size) return {};
-  const [claim] = active.values();
-  if (active.size !== 1 || origin.kind === 'ambiguous' || (origin.kind === 'active' && origin.name !== claim.name))
-    throw refuse('ambiguous-origin', 'stop', 'the caller origin and its current ownership do not establish one change', tail);
-  if (target === claim.name && claim.matches) return {decision: {allowed: true, mode: 'own-change', change: claim.name, origin}};
-  throw refuse('active-change', 'stop', `this session owns active change ${claim.name} and cannot take unrelated intake`, tail);
+  return decideOwnership({claims: [...active.values()], origin, target, tail});
 }
 export function checkIntakeCaller(ctx, target = null, {top = null, tail = NOTHING_WRITTEN} = {}) {
   if (ctx?.intake) { if (!ctx.intake.allowed) throw refuse(ctx.intake.code ?? 'caller-refused', 'stop', `${ctx.intake.reason}.`, tail); return ctx.intake; }
