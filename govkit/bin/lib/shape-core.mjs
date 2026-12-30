@@ -258,7 +258,7 @@ function oneProblem(a, module, {lines, left, name}) {
   if (a.status && a.status !== 'open' && a.status !== 'note') return `a review writes "[open]" or "[note]", not "[${a.status}]"`;
   if (a.verdict === 'met') return a.joined ? 'a joined line is only for "not met"' : a.status ? `"[${a.status}]" never stands before "met"` : '';
   const agreed = left.some(x => x.path === module.path && x.rule === a.rule) || (!gone && module.kind === 'both' && a.rule === RULES[1]);
-  if (a.status === 'note') return agreed ? '' : '"[note]" stands only where the owner agreed to leave it: write "[open]"';
+  if (a.status === 'note') return agreed ? '' : '"[note]" stands only where the owner agreed to leave it in an earlier delivery-review entry (or a `both` module\'s `pure decisions, thin I/O`): write "[open]"';
   return a.status === 'open' ? '' : '"not met" needs "[open]" before it';
 }
 // The refusals of a review's `## Shape`. `lines`: the length of each named file at the reviewed commit, or nothing when it is not there.

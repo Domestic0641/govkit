@@ -94,7 +94,7 @@ reviewer: written by the command: "same context" or "independent", and the model
 ## Shape
 > When: shape
 > One line for each module of the Intent's target shape and each judged rule. Read the module whole, not only its diff. Name the place that comes closest to breaking the rule, also when it is met.
-> `[open]` stands before a "not met" and never before a "met". `[note]` stands there only where the owner already agreed to leave it.
+> `[open]` stands before every "not met" and never before a "met". Write `[note]` before a "not met" only where this form pre-marked `[note]` (accepted in an earlier delivery-review entry of this ledger) or where the target shape marks the module `both` for `pure decisions, thin I/O` — never because the plan, `# Delivery`, or a follow-up mentions it (write `[open]` so the planner settles it in the ledger).
 > One fault that breaks several rules or modules is one line in place of theirs: `` - [open] `<path>`, `<path>` · <rule>; <rule>: not met · `<path>:<line>` · <why this place comes closest> ``.
 
 ## Judgment
