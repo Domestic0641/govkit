@@ -101,7 +101,7 @@ Each project's exact structure rules run in its own delivery check, in any langu
 (plan `smoother-records`)
 
 ### Requirement: Tests are not bent to pass (R7)
-A passing check means the behaviour is right, not that the test was changed to agree with the code, and what an earlier task of a change proved is still proved when the change is delivered.
+A passing check means the behaviour is right, not that the test was changed to agree with the code, and what an earlier task of a change proved is still proved when the change is delivered, unless the owner agreed that it need not be.
 
 #### Scenario: A test and the requirement disagree
 - WHEN a worker finds that a test can pass only by being deleted, skipped, loosened or special-cased
@@ -109,7 +109,7 @@ A passing check means the behaviour is right, not that the test was changed to a
 
 #### Scenario: Loosened tests are reviewed
 - WHEN a change removes, skips or loosens a test, or drops one that an earlier task of the same change added
-- THEN delivery stops until each removed or dropped test names the test that replaced it, which must be there, or says why what it protected is gone, and until every other loosening has its reason; the reviewer is shown each answer and confirms that what was protected is gone or still protected
+- THEN delivery stops until each removed or dropped test names the test that replaced it, which must be there, or says why what it protected is gone, or belongs to a group that the owner approved as not worth keeping, having seen what it checks, which condition for a permanent test it fails and what would go unnoticed; a test that guards publishing, loss of data or access never goes on that last ground; every other loosening has its reason; and the reviewer is shown each answer and confirms it
 
 #### Scenario: A moved test is compared, not taken on trust
 - WHEN a change moves tests from a file that is then gone to new files
@@ -123,24 +123,24 @@ A passing check means the behaviour is right, not that the test was changed to a
 - WHEN a plan adds a test that guards against a fault
 - THEN the plan names the smallest form of that fault the test must notice, and the task that builds it shows the test failing on that form before it is done
 
-(plan `caught-in-planning`)
+(plan `suites-stay-fast`)
 
 ### Requirement: The everyday test run stays fast (R8)
-The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release.
+The everyday run holds only in-memory tests that each protect something named; slower proofs run when their feature changes or before a release; and no set stays over its time budget without the owner's yes.
 
 #### Scenario: A slow kind of test is kept out
 - WHEN an everyday test starts a process, uses the network or sleeps
 - THEN the check fails until it is rewritten, moved to the feature set or removed
 
 #### Scenario: The run goes over its budget
-- WHEN the everyday run takes longer than the project's time budget
-- THEN the owner is shown the overrun and the slowest tests with an offer to trim them, and the run does not fail on time alone unless it hangs
+- WHEN the everyday run or a feature set takes longer than the project's time budget for it, and does so again when it is run once more by itself
+- THEN the owner is shown the overrun and the slowest tests, and acceptance waits until the set is trimmed or the owner accepts that time in their own words; the run itself does not fail on time alone unless it hangs; and when a cleanup leaves a set under half of its budget, the owner is offered a lower one
 
 #### Scenario: Slower tests run where they matter
 - WHEN a change touches a folder the project has matched to a feature set
 - THEN that set runs and changes elsewhere do not wait for it, while a change to shared or unlisted code, or a release, runs every feature set
 
-(plan `testing-and-structure-controls`)
+(plan `suites-stay-fast`)
 
 ### Requirement: Cleanup is offered before bloat builds up (R9)
 Removal is regular work with a trigger, not something the owner has to remember; it comes before code is reshaped, and the tests of reshaped code are part of the work.
@@ -151,9 +151,9 @@ Removal is regular work with a trigger, not something the owner has to remember;
 
 #### Scenario: A requirement or feature is removed
 - WHEN a change removes a requirement or feature, or a refactor is about to agree which modules it ends with
-- THEN the plan of a removal names the code and tests that go with it, and they are removed in the same change; the Intent of a refactor is refused until it records what was searched for unused code, what was found with its evidence and what is proposed for removal, which the owner decides before the shape, and until it says for each test set or file that covers the code whether it is dealt with first, with the code or left with a reason, and the time limit of the whole set; its plan names each test that goes and what covers it afterwards; delivery stops while a test that was to go is still there, and shows the set's time beside its limit
+- THEN the plan of a removal names the code and tests that go with it, and they are removed in the same change; the Intent of a refactor is refused until it records what was searched for unused code, what was found with its evidence and what is proposed for removal, which the owner decides before the shape, and until it says for each test set or file that covers the code whether it is dealt with first, with the code or left with a reason, and the time limit of the whole set; its plan names each test that goes and what covers it afterwards or why nothing has to; delivery stops while a test that was to go is still there, and shows the set's time beside its limit
 
-(plan `refactors-cover-tests`)
+(plan `suites-stay-fast`)
 
 ### Requirement: Plan review is in proportion to what is left to settle (R10)
 After one full review of the agreed design, only blocking findings lead to another check, and that check happens once before the owner decides.

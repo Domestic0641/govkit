@@ -197,9 +197,11 @@ When a project names none, `install` and `update` end with a notice saying so
 refusal. A completion with no check command says `no check named`, and merges as
 before.
 
-`check.timeout` is the time budget of that run, in seconds. A run over it is
-shown with the slowest tests and does not fail on time alone; only a hang,
-past four times `check.timeout`, stops it.
+`check.timeout` (and `check.feature.timeout` for feature sets) is the time
+budget of that run, in seconds. A passing run over its budget is run once more
+by itself and the lower time counts; if it is still over, the overrun and
+slowest tests are shown and acceptance waits until the set is trimmed or the
+owner accepts the time. Only a hang, past four times the budget, stops a run.
 
 `check.quick` is optional and names a command that passes in under 10 seconds:
 the linter and structure rules, and the fast tests when they fit. The kit adds

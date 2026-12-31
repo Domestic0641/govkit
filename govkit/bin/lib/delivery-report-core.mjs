@@ -7,7 +7,7 @@ import {assignmentOf, pathIn} from './plan.mjs';
 import {findingsOf, idOf} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, collapse} from './target-core.mjs';
-import {budgetLines} from './test-times.mjs';
+import {budgetLines, setTimeLine} from './test-times.mjs';
 import {reviewLines} from './change-report-core.mjs';
 
 const exitOk = (code, exp) => exp == null ? code === 0 : code === exp, outputOk = (text, exp) => exp === null || expectedMatches(text, exp);
@@ -48,10 +48,21 @@ const failBlock = (x, root) => `\n${indent(failureOut(x, root))}`;
 const featureLine = (x, feature, root) => `Feature set \`${x.command}\` ${x.r.ok ? 'passed' : `failed (${how(x.r, feature.ceiling)})`} · ${x.r.seconds} s${x.r.ok ? '' : failBlock(x.r, root)}`;
 const timesOf = (r, got) => ({total: r.seconds, files: got?.files ?? {}, ...(got?.slowest ? {slowest: got.slowest} : {})});
 const mainLine = (cmd, r, check, root) => `\`${cmd}\` ${passesRun(r) ? 'passed' : `failed (${how(r, check.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${check.timeout} s)` : ''}${passesRun(r) ? '' : failBlock(r, root)}`;
-const passLines = (picked, sets, check, times, root) => [...(picked ? [`Feature sets: ${picked.why}`] : []), ...sets.map(x => featureLine(x, check.feature, root)), ...budgetLines({total: times.total, budget: check.timeout, times})];
-function formatRanProject({check, r, got, sets, picked, diagnostics, root}) {
+const passLines = (picked, sets, check, times, root, load = null, prior = {}) => [
+  setTimeLine({set: 'everyday', took: times.total, budget: check.timeout, last: prior?.everyday ?? null}),
+  ...budgetLines({label: 'the everyday run', total: times.total, budget: check.timeout, times, load}),
+  ...(picked ? [`Feature sets: ${picked.why}`] : []),
+  ...sets.flatMap(x => {
+    const label = x.set ?? x.command;
+    return [
+      featureLine(x, check.feature, root),
+      ...(x.r.ok ? [setTimeLine({set: label, took: x.r.seconds, budget: check.feature.timeout, last: prior?.[label] ?? null}), ...budgetLines({label: `feature set ${label}`, total: x.r.seconds, budget: check.feature.timeout, times: x.got ?? null, load})] : []),
+    ];
+  }),
+];
+function formatRanProject({check, r, got, sets, picked, load = null, prior = {}, diagnostics, root}) {
   const ran1 = selectedProjectRun(r, sets), state = passesRun(ran1) ? 'passed' : ran1.timedOut ? 'timed out' : 'failed', times = timesOf(r, got);
-  const under = [...(passesRun(r) ? passLines(picked, sets, check, times, root) : []), ...reviewLines([r.text, ...sets.map(x => x.r.text)], {logPath: diagnostics?.path})];
+  const under = [...(passesRun(r) ? passLines(picked, sets, check, times, root, load, prior) : []), ...reviewLines([r.text, ...sets.map(x => x.r.text)], {logPath: diagnostics?.path})];
   return {proj: mainLine(check.command.join(' '), r, check, root) + under.map(l => `\n    ${l}`).join(''), state, times, diagnostics, flag: flagText('project', state)};
 }
 export function projectResult({project, check, bad, projectPrior, runData}) {

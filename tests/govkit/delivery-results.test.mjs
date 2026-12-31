@@ -4,7 +4,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {formatFailureInventory, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
-import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts, mechanicalCheck, recordedCheck, sameInputs, staleRefreshTasks} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof, stateOfVerdicts, standingReviews, correctedTasks, proofsByTask, taskVerdicts, mechanicalCheck, recordedCheck, recordedLines, timingTexts, sameInputs, staleRefreshTasks} from '../../govkit/bin/lib/deliver-core.mjs';
+import {projectResult} from '../../govkit/bin/lib/delivery-report-core.mjs';
 import {deliveryReviewDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
@@ -157,4 +158,62 @@ test('staleRefreshTasks re-runs draft-finished and stale committed tasks while s
   const delivered = new Map([[1, {at: 'c1', was: 'old'}], [2, {at: 'c2', was: 'now'}], [4, {at: 'c4', was: 'old'}]]);
   const picked = staleRefreshTasks({tasks, delivered, draftedDone: new Set([3, 5]), code: 'now'});
   assert.deepEqual(picked.map(x => x.task.n), [1, 3]);
+});
+
+test('V1: projectResult emits Set lines and keeps separate slowest lists for two over-budget feature sets', () => {
+  const check = {command: ['everyday'], timeout: 15, ceiling: 60, feature: {command: ['feature'], timeout: 100, ceiling: 400}};
+  const res = projectResult({
+    project: true, check, bad: null, projectPrior: null,
+    runData: {
+      r: {code: 0, timedOut: false, seconds: 10, text: ''},
+      got: {files: {}, slowest: []},
+      sets: [
+        {set: 'tests/feature/a', command: 'feature tests/feature/a', r: {ok: true, code: 0, timedOut: false, seconds: 120, text: ''}, got: {slowest: [{name: 'slow-a', file: 'a.test.mjs', seconds: 80}]}},
+        {set: 'tests/feature/b', command: 'feature tests/feature/b', r: {ok: true, code: 0, timedOut: false, seconds: 130, text: ''}, got: {slowest: [{name: 'slow-b', file: 'b.test.mjs', seconds: 90}]}},
+      ],
+      picked: {run: ['tests/feature/a', 'tests/feature/b'], why: 'all'},
+      load: '1.5 / 4 CPUs',
+      prior: {everyday: 9, 'tests/feature/a': 95},
+      diagnostics: null, root: '/repo',
+    },
+  });
+  assert.equal(res.state, 'passed');
+  assert.match(res.proj, /Set everyday: 10 s, budget 15 s, last 9 s/);
+  assert.match(res.proj, /Set tests\/feature\/a: 120 s, budget 100 s, last 95 s/);
+  assert.match(res.proj, /Set tests\/feature\/b: 130 s, budget 100 s, last none/);
+  assert.match(res.proj, /Over budget: feature set tests\/feature\/a took 120 s, budget 100 s \(load 1\.5 \/ 4 CPUs\)/);
+  assert.match(res.proj, /Slowest: a\.test\.mjs · slow-a 80 s/);
+  assert.match(res.proj, /Over budget: feature set tests\/feature\/b took 130 s, budget 100 s \(load 1\.5 \/ 4 CPUs\)/);
+  assert.match(res.proj, /Slowest: b\.test\.mjs · slow-b 90 s/);
+});
+
+test('V1: first pass over budget and failing second run counts as failed', () => {
+  const check = {command: ['everyday'], timeout: 15, ceiling: 60, feature: {command: ['feature'], timeout: 100, ceiling: 400}};
+  const res = projectResult({
+    project: true, check, bad: null, projectPrior: null,
+    runData: {
+      r: {code: 0, timedOut: false, seconds: 10, text: ''},
+      got: {files: {}},
+      sets: [{set: 'tests/feature/a', command: 'feature tests/feature/a', r: {ok: false, code: 1, timedOut: false, seconds: 105, text: 'boom'}}],
+      picked: {run: ['tests/feature/a'], why: 'tests/feature/a'},
+      load: '1.0 / 4 CPUs', prior: {}, diagnostics: null, root: '/repo',
+    },
+  });
+  assert.equal(res.state, 'failed');
+  assert.match(res.proj, /Feature set `feature tests\/feature\/a` failed \(exit 1\)/);
+});
+
+test('V1: recordedLines repeats Set lines and prefers a quieter same-code run over a stale busy review', () => {
+  const code = 'a'.repeat(40), other = 'b'.repeat(40);
+  const busyMech = `- Project check: \`everyday\` passed · 20 s\n    Set everyday: 20 s, budget 15 s, last none\n    Over budget: the everyday run took 20 s, budget 15 s; trimming the slowest tests is offered\n- Checked on: code ${code} · default branch main · project check passed`;
+  const quietMech = `- Project check: \`everyday\` passed · 12 s\n    Set everyday: 12 s, budget 15 s, last none\n- Checked on: code ${code} · default branch main · project check passed`;
+  const busyOther = `- Project check: \`everyday\` passed · 25 s\n    Set everyday: 25 s, budget 15 s, last none\n- Checked on: code ${other} · default branch main · project check passed`;
+  const review = {header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: 'abc'}], body: `## Proofs run\nnone\n\n## Mechanical check\n${busyMech}\n`};
+  assert.equal(recordedLines([review], quietMech, code), '- Set everyday: 12 s, budget 15 s, last none');
+  assert.deepEqual(timingTexts(busyMech, quietMech, code), [busyMech, quietMech]);
+  // Different code on current tip: current full run replaces the old review for both stop and ask.
+  assert.deepEqual(timingTexts(busyMech, busyOther, other), [busyOther]);
+  assert.equal(recordedLines([review], busyOther, other), '- Set everyday: 25 s, budget 15 s, last none');
+  // Stale current run that does not match tipCode falls back to the review.
+  assert.deepEqual(timingTexts(busyMech, quietMech, other), [busyMech]);
 });

@@ -2,7 +2,7 @@
 import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, rmdirSync, statSync} from 'node:fs';
 import {join, dirname, basename, relative} from 'node:path';
-import {git, inCommand, readsChanged, readAt, commitOf, listAt, isAncestor, changeAt} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, commitOf, listAt, isAncestor, changeAt, codeId} from './git-store.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {commitRecords, readRecord, RECORDS_PRIVATE, recordsRemoteOf} from './store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
@@ -19,17 +19,18 @@ import {readRun, forget} from './verification-run.mjs';
 import {planCostLine, acceptanceRecord} from './measure.mjs';
 import {refuse, Refusal} from './refusal.mjs';
 import {hv, firstLine} from './target-core.mjs';
-import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
+import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedCompletion, defaultName, priorSetTimes} from './plan-state.mjs';
 import {checkIntakeCaller} from './place-state.mjs';
 import {followUpsOf, set as setFollowUp} from './follow-up.mjs';
 import {passOfEntries, projectCoverage, reviewBase} from './deliver.mjs';
-import {recordedLines, binMiss} from './deliver-core.mjs';
+import {recordedLines, recordedCheck, timingTexts, binMiss} from './deliver-core.mjs';
+import {parseSetTimes, budgetOverruns, overbudgetReasons, tightenOffers} from './test-times.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {updateStart} from './target.mjs';
 import {parseShape, shapeShown, missedLengths} from './shape-core.mjs';
 import {readExpectedLengths, treeLengthAt} from './change-report.mjs';
 import {isKitSource} from './install.mjs';
-import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines, deliveryReviewNotes} from './complete-core.mjs';
+import {MANUAL, stripOwnerAnnotation, requirementChanges, changeLines, deliveredText, deliveredLines, confirmRows, waiversOf, waivedMatch, validWaiverNames, acceptanceProblems, ratingLinesFrom, section, setHeaderLine, overbudgetSection, followUpsRaisedBody, deliverySpec, simpleReport, setIntegrated, endLines, pushLines, simpleReportLines, deliveryReviewNotes} from './complete-core.mjs';
 
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or stop and ask the owner.';
 // Every file under dir, as paths relative to root. A read error is thrown, so nothing is removed unarchived.
@@ -38,6 +39,19 @@ function filesUnder(root, dir) {
 }
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQUIREMENTS_PATH.test(p));
+const reviewMechOf = ledger => { const rev = ledger.findLast(e => hv(e, 'kind') === 'delivery-review'); return rev ? recordedCheck(rev)?.mech ?? '' : ''; };
+const passingFullOutput = (run, partialCheck) => !partialCheck && run?.state === 'passed' && typeof run?.output === 'string' ? run.output : '';
+function slowestFor(texts, set) {
+  const label = (set === 'everyday' ? 'the everyday run' : `feature set ${set}`).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`Over budget: ${label} took [^\\n]*\\n\\s*Slowest: ([^\\n]+)`);
+  for (const t of texts) { const m = re.exec(t); if (m) return m[1].trim(); }
+  return '';
+}
+function currentTimes(texts) {
+  const out = {};
+  for (const t of texts) for (const row of parseSetTimes(t)) if (!(row.set in out) || row.took < out[row.set]) out[row.set] = row.took;
+  return out;
+}
 // The missed lengths of the plan's files and, in the kit's own repository, of its allowance: for the ask and for its waiver.
 function allMissedLengths(repo, defRef, tip, plan) {
   if (!tip) return [];
@@ -125,15 +139,23 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const askBase = reviewBase(repo, t);
   const waivers = waiversOf(simpleLedger), raisedAll = followUpsOf(repo).filter(f => f.seenIn === t.name), offered = raisedAll.filter(f => f.status === 'offered');
   const missed = tip && !merged ? allMissedLengths(repo, defRef, tip, plan).filter(m => !waivers.some(w => w.name === m.waiver)) : [];
-  const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview, missed});
+  const tipCode = tip ? codeId(repo, t.name, tip) : null, runOut = passingFullOutput(run, partialCheck);
+  const checkTexts = !merged ? timingTexts(reviewMechOf(simpleLedger), runOut, tipCode) : [];
+  const overruns = budgetOverruns(checkTexts), overbudgetMap = overbudgetReasons(planText);
+  const unjustifiedOverruns = overruns.filter(o => !overbudgetMap[o.set]).map(o => ({...o, slowest: slowestFor(checkTexts, o.set)}));
+  const justifiedOverruns = overruns.filter(o => overbudgetMap[o.set]).map(o => ({...o, reason: overbudgetMap[o.set]}));
+  const tighten = !merged && /^Kind:[ \t]*simplify\b/im.test(plan.intent?.strategy ?? '')
+    ? (() => { try { return tightenOffers({check: readConfig(repo, defRef).check, current: currentTimes(checkTexts), prior: priorSetTimes(repo, defRef)}); } catch { return []; } })()
+    : [];
+  const {problems, notes} = acceptanceProblems({name: t.name, branch, def, primary: primaryTop(repo), last, reviewMissing, dirty, openFinding, diverged, ...remote, merged, reviewed, staleProof: acceptance.reasons.includes('stale-proof-veto'), partialCheck, edits, drift, conflict, conflictFiles, mainMoved: ev.mainMoved, preview, missed, unjustifiedOverruns, tighten});
   const raises = !merged ? raisesOf(repo, {name: t.name, tip}) : [];
   notes.push(...raises.map(raiseNote));
   const raisedLines = raises.map(raiseLine);
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
   const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
-  const ask = [shown, recordedLines(simpleLedger, run?.output), ...deliveryReviewNotes(simpleLedger), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
-  return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run, raisedLines};
+  const ask = [shown, recordedLines(simpleLedger, runOut, tipCode), overbudgetSection(justifiedOverruns), ...deliveryReviewNotes(simpleLedger), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
+  return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run, raisedLines, justifiedOverruns};
 }
 
 // The ledger to file. An earlier attempt may have filed it before the default branch moved: when `filed` is this ledger with only
@@ -157,6 +179,9 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   const keptRaised = owner ? raisedAll.map(f => f.status === 'offered' ? {...f, status: 'open'} : f) : raisedAll;
   let completion = null, measured = null, raised = [];
   if (!merged) {
+    if (!owner && ready.justifiedOverruns?.length) {
+      throw refuse('gate-failed', 'owner-action', `Accepted needs the owner's yes: justified over-budget test set(s) (${ready.justifiedOverruns.map(o => o.set).join(', ')}) cannot auto-merge. Nothing was changed.`, 'Nothing was changed.');
+    }
     if (!owner && (acceptance.mode !== 'auto-merge' || acceptance.status !== 'pass')) {
       const reasons = Object.values(verdict.milestones).filter(m => m.status === 'fail').flatMap(m => m.reasons);
       throw refuse('gate-failed', 'owner-action', `Accepted needs the owner's yes (mode: ${acceptance.mode}): ${reasons.join(', ') || 'owner acceptance required'}. Nothing was changed.`, 'Nothing was changed.');

@@ -13,7 +13,7 @@ import {parseReadableYaml} from './yaml.mjs';
 import {primaryTop, defaultOrHead} from './inputs.mjs';
 import {git, readAt, commitOf} from './git-store.mjs';
 import {readRecord} from './store.mjs';
-import {trailersWhere, defaultName} from './plan-state.mjs';
+import {recentCompletionNames, defaultName} from './plan-state.mjs';
 import {worktreeDir, planLedger, changeFile} from './paths.mjs';
 import {parsePlan, FACTORS} from './plan.mjs';
 import {targetOf} from './target.mjs';
@@ -301,12 +301,7 @@ export function readRecorded(entry) {
 
 // The latest accepted changes by the default branch's completion commits, newest first: {name, commit, text (the ledger), plan, recorded (its figures, or null)}.
 function acceptedChanges(repo, count) {
-  const ref = defaultTip(repo), found = new Map();
-  trailersWhere(repo, ref, '^Govkit-Action: completion$', c => {
-    const name = /^plan (\S+)$/.exec(c.target ?? '')?.[1];
-    if (name && c.route === 'accepted' && !found.has(name)) found.set(name, c.commit);
-    return found.size >= count;
-  });
+  const ref = defaultTip(repo), found = recentCompletionNames(repo, ref, count);
   return [...found].map(([name, commit]) => {
     const text = recordAt(repo, ref, planLedger(name)), plan = recordAt(repo, ref, changeFile(name));
     const entry = entriesOf(text).findLast(e => hv(e, 'kind') === 'completion');

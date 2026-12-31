@@ -22,6 +22,6 @@ A bug fix is always shown failing before and passing after. It keeps a test only
 
 **Temporary tests** hold behaviour still while code moves. Mark each with a comment, `until: <change name or date>`.
 
-**Removing a test** is right when what it protected is gone, or a named test catches the same break. Never choose deletions by coverage.
+**Removing a test** is right when what it protected is gone, a named test catches the same break, or it belongs to a group the owner approved as not worth keeping (failing condition 1 or 2 above). A test that guards publishing, loss of data or access never goes on that last ground. Never choose deletions by coverage.
 
 **Code and data.** Test in code the decisions the code makes. Check facts about real data (nulls, uniqueness, ranges, freshness) where the data is, not with a fixture.

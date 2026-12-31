@@ -7,7 +7,7 @@ check:
   timeout: 15
   plan: ["node", "tools/plan-check.mjs"]
   feature:
-    command: ["node", "--test", "--test-concurrency=4", "--test-reporter=spec"]
+    command: ["node", "--test", "--test-concurrency=4", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout"]
     timeout: 120
     sets:
       tests/feature/*.test.mjs:

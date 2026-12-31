@@ -17,6 +17,6 @@ For several refactors, or one too large for one change.
 
 - **Choose** areas that change often, are slow to test or keep causing findings (`govkit hotspots`). Leave ugly code that rarely changes.
 - **Divide** where parts need different proofs. New behaviour always gets a change of its own.
-- **Order:** remove, secure with tests, reshape one area at a time, tighten the limits. If no test shows the behaviour from outside, that test is the first change.
+- **Order:** remove, secure with tests, reshape one area at a time, shrink the tests while the code stays as it is (when a set is over its budget or its tests are costly to change: start from what has to be protected and write the smallest set of tests that proves it, rather than trimming the old files), tighten the limits. If no test shows the behaviour from outside, that test is the first change.
 - **Replan** after each change, from what it showed.
 - **Stop** when the area meets its limits and its tests are within their time budget.

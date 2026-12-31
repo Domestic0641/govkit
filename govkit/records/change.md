@@ -144,6 +144,8 @@ Because <the reason>.
 - `<file>` › <test name> · checks: <everything it checks, and by which path> · replaced by `<file>` › <test name> · broken once: <what is broken to see that test fail>
 - `<file>` › <test name> · checks: <everything it checks, and by which path> · gone: <why nothing has to protect it>
 - `<file>` › <test name> · case: <which case inside it> · checks: <…> · <replaced by … · broken once: … | gone: …>
+- Group `<group>` · checks: <what> · not worth keeping (no-contract | no-regression): <why> · unnoticed: <what would go unnoticed>
+- `<file>` › <test name> · checks: <everything it checks, and by which path> · not worth keeping: group `<group>`
 
 ## Simpler alternatives considered
 > When: beyond
@@ -251,6 +253,10 @@ Profile: <optional: slot: reason>
 > "none", or one line for each file the delivery check names as loosened or as a changed rule: - `<file>`: <what makes it right>
 > For each test that is gone: - `<file>` › <test>: replaced by `<file>` › <test>
 > or - `<file>` › <test>: gone: <why what it protected is gone>. `gone:` on a file's own line answers for all its tests.
+
+## Over-budget sets
+> Optional. Only when a test set stays over its time budget on a quiet rerun and cannot be trimmed without losing coverage of its target.
+- `<set>`: <why the overrun is unavoidable>
 
 ## Proof of fixes
 > Only after a delivery review with findings: one entry for each corrected finding. The delivery check runs the test with the correction, then with the patch applied.

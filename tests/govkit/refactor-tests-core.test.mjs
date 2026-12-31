@@ -1,7 +1,7 @@
 // V1: Intent `## Tests` checks. V2: Plan `## Tests that go` checks.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseRefactorTests, refactorTestProblems, refactorTestsShown, parseTestsThatGo, testsThatGoProblems, hasListedTest, testTimeLine} from '../../govkit/bin/lib/refactor-tests-core.mjs';
+import {parseRefactorTests, refactorTestProblems, refactorTestsShown, parseTestsThatGo, testsThatGoProblems, hasListedTest, testTimeLine, notWorthKeepingShown, approvedGroups} from '../../govkit/bin/lib/refactor-tests-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 
 const TESTS_TEMPLATE = `- \`<test set or file>\` · <first: the change that does it | with the code | leave: why> · <what it covers>
@@ -138,4 +138,43 @@ test('V4: testTimeLine reports everyday and feature sets, over the limit, not ru
     '- Test time: `everyday` 12 s → 10 s, now 10.5 s (over the limit); `tests/feature/*.test.mjs` 20 s → 15 s, not run by this check; `tests/a/b` 5 s → 6 s, not run by this check; `b` 3 s → 4 s, now 2.3 s',
   );
   assert.equal(testTimeLine('', proj), '');
+});
+
+test('V4: Group and not worth keeping entries validate condition, unnoticed, undeclared/empty/duplicate groups, show for owner, and parse approvedGroups', () => {
+  const valid = [
+    '- Group `old-helpers` · checks: internal helper formatting · not worth keeping (no-contract): no requirement or external format relies on it · unnoticed: minor whitespace changes',
+    '- Group `dead-paths` · checks: unreachable fallback · not worth keeping (no-regression): no later change could believably break it · unnoticed: fallback branch drift',
+    '- `tests/a.test.mjs` › old test · checks: helper output · not worth keeping: group `old-helpers`',
+    '- `tests/a.test.mjs` › table test · case: unused branch · checks: fallback · not worth keeping: group `dead-paths`',
+    '- `tests/a.test.mjs` › price: $5 · total · checks: pricing · replaced by `tests/b.test.mjs` › new test · broken once: dropped tax',
+    '- `tests/b.test.mjs` › new test · checks: obsolete · gone: feature deleted',
+  ].join('\n');
+  const parsed = parseTestsThatGo(valid);
+  assert.equal(parsed.groups.length, 2);
+  assert.equal(parsed.items.length, 4);
+  assert.equal(parsed.items[0].group, 'old-helpers');
+  assert.equal(parsed.items[1].caseName, 'unused branch');
+  assert.equal(parsed.items[1].group, 'dead-paths');
+  assert.deepEqual(testsThatGoProblems(toGoPlan(valid), NAMES), []);
+
+  // Refusals: missing condition, invalid condition, missing unnoticed, placeholder unnoticed, undeclared group, empty group, duplicate group, none + group.
+  refusedToGo('- Group `g` · checks: x · not worth keeping: why · unnoticed: y\n- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `g`', /does not match the form/);
+  refusedToGo('- Group `g` · checks: x · not worth keeping (cheaper): why · unnoticed: y\n- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `g`', /invalid condition "cheaper"/);
+  refusedToGo('- Group `g` · checks: x · not worth keeping (no-contract): why\n- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `g`', /does not match the form/);
+  refusedToGo('- Group `g` · checks: x · not worth keeping (no-contract): why · unnoticed: <what>\n- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `g`', /does not match the form/);
+  refusedToGo('- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `missing`', /names undeclared group `missing`/);
+  refusedToGo('- Group `empty-g` · checks: x · not worth keeping (no-contract): why · unnoticed: y', /group `empty-g` is empty/);
+  refusedToGo('- Group `dup` · checks: x · not worth keeping (no-contract): why · unnoticed: y\n- Group `dup` · checks: z · not worth keeping (no-regression): w · unnoticed: q\n- `tests/a.test.mjs` › old test · checks: x · not worth keeping: group `dup`', /declared twice/);
+  refusedToGo('- Group `g` · checks: x · not worth keeping (no-contract): why · unnoticed: y\n- none: nothing', /keep one of them/);
+
+  // notWorthKeepingShown and approvedGroups round-trip; auto-approved entries are ignored.
+  const shown = notWorthKeepingShown(toGoPlan(valid));
+  assert.match(shown.join('\n'), /### Tests not worth keeping/);
+  assert.match(shown.join('\n'), /publishing, loss of data or access never go this way/);
+  assert.match(shown.join('\n'), /- Group `old-helpers` \(1 test\): no-contract/);
+  const approval = (authority, body) => ({header: [{key: 'kind', value: 'approval'}, {key: 'route', value: 'plan approved'}, {key: 'authority', value: authority}], body: `## Shown to the owner\n${body.split('\n').map(l => `  ${l}`).join('\n')}\n## What changed\nfirst approval`});
+  const approved = approvedGroups([approval('yes', shown.join('\n'))]);
+  assert.deepEqual([...approved.keys()].sort(), ['dead-paths', 'old-helpers']);
+  assert.equal(approved.get('old-helpers'), '- Group `old-helpers` (1 test): no-contract — checks: internal helper formatting · why: no requirement or external format relies on it · unnoticed: minor whitespace changes');
+  assert.deepEqual([...approvedGroups([approval('auto-approved (all-low unprotected)', shown.join('\n'))]).keys()], []);
 });

@@ -5,7 +5,7 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {assignmentOf} from './plan.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {hashSections} from './section-hash.mjs';
-import {groupWarnings, warningLine} from './test-times.mjs';
+import {groupWarnings, warningLine, parseSetTimes} from './test-times.mjs';
 import {codeSizeOf} from './change-report-core.mjs';
 export {tail, kept} from './proof-results.mjs';
 
@@ -49,7 +49,7 @@ export function chooseProof({commands, prior = null, checkCommand = null, setCom
 
 export const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
 export const PROJECT_LINE = /^- Project check: .*(?:\n {4}.*)*/m;
-const TIME_LINE = /^ {4}(Over budget: |Slowest: )/;
+const TIME_LINE = /^ {4}(Set |Over budget: |Slowest: )/;
 export const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
 export function proofsByTask(text, keys) {
   const by = new Map();
@@ -201,10 +201,27 @@ export function sizeLine({base, head, summary = ''}) {
   const {figure, reason} = binAllowance(summary) ?? {figure: 0, reason: 'no figure in the plan'};
   return `- Code size: govkit/bin/ has ${head} lines; growth ${signed(head - base)}, allowance ${signed(figure)} lines (${reason || 'no reason given'})${binMiss({base, head, summary}) ? ' (miss)' : ''}`;
 }
-// The lines acceptance repeats (the report, the size budget and the everyday overrun), as recorded by the last delivery review, else by the current check's text.
-export function recordedLines(entries, current = '') {
-  const review = entries.findLast(e => hv(e, 'kind') === 'delivery-review'), text = (review ? recordedCheck(review)?.mech : current) ?? '';
-  const times = (PROJECT_LINE.exec(text)?.[0] ?? '').split('\n').filter(l => TIME_LINE.test(l)).map(l => `- ${l.trim()}`);
+const checkedCode = text => CHECKED.exec(text)?.[1] ?? null;
+const currentMatchesTip = (curCode, tipCode) => Boolean(curCode && (!tipCode || curCode === tipCode));
+// Timing texts to judge for both stop and ask: current full run (matching tipCode when given), plus review only on the same code; else review alone.
+export function timingTexts(revMech, current = '', tipCode = null) {
+  const rev = revMech || '', cur = current || '', revCode = checkedCode(rev), curCode = checkedCode(cur);
+  if (currentMatchesTip(curCode, tipCode)) return rev && revCode === curCode ? [rev, cur] : [cur];
+  return [rev || cur].filter(Boolean);
+}
+const hasLowerSetTime = (curText, revText) => {
+  const revMap = new Map(parseSetTimes(revText).map(x => [x.set, x.took]));
+  return parseSetTimes(curText).some(x => revMap.has(x.set) && x.took < revMap.get(x.set));
+};
+const timeSource = (rev, cur, tipCode) => {
+  const texts = timingTexts(rev, cur, tipCode);
+  return texts.length === 2 ? (hasLowerSetTime(texts[1], texts[0]) ? texts[1] : texts[0]) : (texts[0] ?? '');
+};
+const timeLinesOf = text => (PROJECT_LINE.exec(text)?.[0] ?? '').split('\n').filter(l => TIME_LINE.test(l)).map(l => `- ${l.trim()}`);
+// The lines acceptance repeats (the report, the size budget and set/overrun lines), using the same timingTexts choice as acceptance's stop.
+export function recordedLines(entries, current = '', tipCode = null) {
+  const review = entries.findLast(e => hv(e, 'kind') === 'delivery-review'), revMech = review ? recordedCheck(review)?.mech ?? '' : '', text = review ? revMech : (current ?? '');
+  const times = timeLinesOf(timeSource(revMech, current, tipCode));
   return [...(text.match(/^- (?:(?:Size|New dependencies|Tests removed or loosened|Rules loosened or changed|Tests moved whole|Permanent skips added|Expected lengths|Test time): |Code size: govkit\/bin\/ ).*$/gm) ?? []), ...times].join('\n');
 }
 export function mechanicalCheck({report = [], codeSize = '', reuse = null, unplanned = [], untouched = [], differs = [], found = [], fixLines = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {

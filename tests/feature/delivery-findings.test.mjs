@@ -329,8 +329,8 @@ test('V3: two fixes in one file and one no-test reason run alone, grow the run c
   assert.match(dc.mech, new RegExp(`- Fix with no test: ${e}\\.3 · comment wording only`));
   // Failing run output lines starting with pending/running are indented by four spaces.
   assert.match(dc.mech, /\n {4}pending\n {4}running(?:\n|$)/);
-  // Ceiling = project ceiling (4 * 60 = 240) + 1 task proof (120) + 2 tested fixes * 2 runs * (4 * 30 = 120) = 840.
-  assert.equal(readRun(wt, 'p1').ceiling, 240 + (limit * 4) + 2 * 2 * (limit * 4));
+  // Ceiling = 2 * project ceiling (2 * 240 = 480) + 1 task proof (120) + 2 tested fixes * 2 runs * (4 * 30 = 120) = 1080.
+  assert.equal(readRun(wt, 'p1').ceiling, 2 * 240 + (limit * 4) + 2 * 2 * (limit * 4));
   assert.deepEqual(worktreesOf(repo), beforeWt, 'no temporary worktree left after pass');
 }));
 

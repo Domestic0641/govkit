@@ -43,7 +43,7 @@ function budgetFor({toRun, testedFixes, runCheck, check, nSets, limit}) {
   const feat = proj.feature || {timeout: 0, ceiling: 0};
   return {
     expected: toRun * limit + testedFixes * 2 * limit + proj.timeout + nSets * feat.timeout,
-    ceiling: toRun * ceilingOf(limit) + testedFixes * 2 * ceilingOf(limit) + proj.ceiling + nSets * feat.ceiling,
+    ceiling: toRun * ceilingOf(limit) + testedFixes * 2 * ceilingOf(limit) + 2 * proj.ceiling + 2 * nSets * feat.ceiling,
   };
 }
 

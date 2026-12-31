@@ -1,7 +1,8 @@
 // What acceptance refuses or notes for a change, decided by `acceptanceProblems` from plain facts with no repository.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptanceProblems, pushLines, simpleReport, simpleReportLines, deliveryReviewNotes} from '../../govkit/bin/lib/complete-core.mjs';
+import {acceptanceProblems, overbudgetSection, pushLines, simpleReport, simpleReportLines, deliveryReviewNotes} from '../../govkit/bin/lib/complete-core.mjs';
+import {budgetOverruns, overbudgetReasons, tightenOffers} from '../../govkit/bin/lib/test-times.mjs';
 import {parseShape, shapeShown} from '../../govkit/bin/lib/shape-core.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 
@@ -63,6 +64,12 @@ const cases = [
     [/`lib\/a\.mjs` was expected to end at about 100 lines and has 200 \(100 over\)\. Ask the owner whether to accept that length or go on with the work\. To accept, first run: govkit advance p1 --waive "lib\/a\.mjs at 200 lines" --owner "<their words>"/], []],
   ['V3: missed length is ignored once merged', {merged: true, missed: [{path: 'lib/a.mjs', expected: 100, actual: 200, waiver: 'lib/a.mjs at 200 lines'}]},
     [], []],
+  ['V2: unjustified overrun blocks acceptance and preview with slowest tests and guidance', {preview: true, unjustifiedOverruns: [{set: 'tests/feature/a', took: 15, budget: 10, slowest: 'tests/feature/a.test.mjs · slow 12 s'}]},
+    [/`tests\/feature\/a` took 15 s, budget 10 s \(over budget without justification\)\. Slowest: tests\/feature\/a\.test\.mjs · slow 12 s\. Run `govkit deliver-check p1 --fresh` when the machine is quiet, trim the slowest tests automatically, or—only if unavoidable—justify why in `# Delivery > ## Over-budget sets`/], []],
+  ['V2: unjustified overrun is ignored once merged', {merged: true, unjustifiedOverruns: [{set: 'tests/feature/a', took: 15, budget: 10}]},
+    [], []],
+  ['V2: simplify tighten offers are non-blocking notes naming the setting', {tighten: [{setting: 'check.timeout', current: 60, took: 10, suggested: 15}, {setting: 'check.feature.timeout', current: 100, took: 20, suggested: 30}]},
+    [], [/check\.timeout is 60 s, but tests took 10 s; consider lowering `check\.timeout` to 15 s/, /check\.feature\.timeout is 100 s, but tests took 20 s; consider lowering `check\.feature\.timeout` to 30 s/]],
 ];
 
 test('acceptanceProblems: each missing condition produces the same problem or note for preview and acceptance', () => {
@@ -279,4 +286,33 @@ none
   const both = parseShape('- `a.mjs` · pure · decides a\n- `b.mjs` · both: small · decides b'), rule = 'pure decisions, thin I/O';
   const part = parseLedger(`# L\n\n---\n\nentry: 1\nkind: delivery-review\n\n## Shape\n- [accepted] \`a.mjs\` · ${rule}: not met · \`a.mjs:1\` · mixed · why: ok · owner: "yes A"\n\n---\n\nentry: 2\nkind: delivery-review\n\n## Shape\n- [note] \`a.mjs\`, \`b.mjs\` · ${rule}: not met · \`a.mjs:1\` · mixed\n`).entries;
   assert.match(shapeShown(both, part), /"yes A" \(`a\.mjs` pure decisions, thin I\/O\); agreed in the Intent as doing both \(`b\.mjs` pure decisions, thin I\/O\)/);
+});
+
+test('V2: quiet same-code run lifts overrun, justified overrun formats ask section, and tightenOffers shares feature budget', () => {
+  const busy = 'Set tests/feature/a: 15 s, budget 10 s, last none';
+  const quiet = 'Set tests/feature/a: 8 s, budget 10 s, last none';
+  assert.deepEqual(budgetOverruns([busy]).length, 1);
+  assert.deepEqual(budgetOverruns([busy, quiet]), []);
+  assert.deepEqual(acceptanceProblems(base({unjustifiedOverruns: budgetOverruns([busy, quiet])})), {problems: [], notes: []});
+
+  const planText = '# Delivery\n\n## Over-budget sets\n- `tests/feature/a`: unavoidable integration fixture\n';
+  const reasons = overbudgetReasons(planText);
+  const overruns = budgetOverruns([busy]);
+  assert.deepEqual(overruns.filter(o => !reasons[o.set]), []);
+  const justified = overruns.filter(o => reasons[o.set]).map(o => ({...o, reason: reasons[o.set]}));
+  assert.equal(overbudgetSection(justified), '### Over-budget test sets\n\n- `tests/feature/a`: 15 s, budget 10 s — unavoidable integration fixture');
+  assert.equal(overbudgetSection([]), '');
+
+  const offers = tightenOffers({
+    check: {timeout: 60, feature: {timeout: 100, sets: {'tests/feature/a': ['a'], 'tests/feature/b': ['b']}}},
+    current: {everyday: 10, 'tests/feature/a': 20},
+    prior: {'tests/feature/b': 30},
+  });
+  assert.deepEqual(offers, [
+    {setting: 'check.timeout', current: 60, took: 10, suggested: 15},
+    {setting: 'check.feature.timeout', current: 100, took: 30, suggested: 45},
+  ]);
+  const {problems, notes} = acceptanceProblems(base({tighten: offers}));
+  assert.deepEqual(problems, []);
+  assert.equal(notes.length, 2);
 });

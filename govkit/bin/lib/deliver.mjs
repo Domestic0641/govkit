@@ -2,7 +2,7 @@
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, readFileSync, rmSync, mkdirSync, chmodSync, writeFileSync, existsSync, copyFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {tmpdir, cpus, loadavg} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {git, asCommand, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir, planAt, worktreeTree} from './git-store.mjs';
 import {projectInputs, proofInputs, trustRef, fingerprint} from './verification-inputs.mjs';
@@ -18,7 +18,7 @@ import {readConfig} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
-import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere} from './plan-state.mjs';
+import {reviewedPlan, checkReviewedPlan, writtenPlan, trailersWhere, priorSetTimes} from './plan-state.mjs';
 import {readTimes} from './test-times.mjs';
 import {termsOf, draftEvidenceEntries, draftOutcomes, sizeLine, sameInputs, correctedTasks, standingReviews, fixLinesOf, VERSION, scopeOf, currentResult as currentResultCore, pendingSelection, sameReviewBaseArtifact, isManualTask, staleTaskChoice, staleRefreshTasks, recheckEntry, BLOCKING, CHECKED, PROJECT_LINE, recordedCheck} from './deliver-core.mjs';
 import {decideRuns, deferredAction, ceilingOf} from './delivery-choice-core.mjs';
@@ -262,7 +262,7 @@ export function deliveryCheckData(repo, {name, base, command = [], kitRoot = DEF
   const {reasons, reviewLine, missingLoosened} = evaluateDelivery({
     plan: src.plan, planText: src.planText, facts, testFiles, today, changeName: name,
     gatesConfig: gatesPolicy(repo, kitRoot).config, kitSource: isKitSource(repo),
-    evidence: src.evidence, fixIds: src.fixIds, changedSinceReview: src.changedSinceReview,
+    evidence: src.evidence, fixIds: src.fixIds, changedSinceReview: src.changedSinceReview, ledger: src.allEntries,
   });
   return {reasons, facts, reviewLine, missingLoosened};
 }
@@ -296,18 +296,37 @@ function runDeferredProofs(proofNodes, state, sets, snap, opts) {
     delete node.deferred; delete node.set;
   }
 }
+const machineLoad = () => `${(Math.round(loadavg()[0] * 10) / 10).toFixed(1)} / ${cpus().length} CPUs`;
 function executeProjectCheck(repo, snap, c, picked, runId, opts) {
-  const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
-  let r, got = null, sets = [];
+  const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-'));
+  let seq = 0, r, got = null, sets = [];
+  const nextFile = () => join(tdir, `times-${++seq}.json`);
+  const readGot = file => { try { return readTimes(readFileSync(file, 'utf8'), snap ?? repo); } catch { return null; } };
+  const runWithRetry = (cmd, args, timeout, ceiling) => {
+    const f1 = nextFile(), r1 = run(cmd, args, snap, timeout, ceiling, {GOVKIT_TEST_TIMES: f1}, opts.clock, opts.spawn);
+    const g1 = readGot(f1);
+    if (!passesRun(r1) || r1.seconds <= timeout) return {r: r1, got: g1};
+    const f2 = nextFile(), r2 = run(cmd, args, snap, timeout, ceiling, {GOVKIT_TEST_TIMES: f2}, opts.clock, opts.spawn);
+    const g2 = readGot(f2);
+    if (!passesRun(r2)) return {r: r2, got: g2};
+    return r2.seconds < r1.seconds ? {r: r2, got: g2} : {r: r1, got: g1};
+  };
+  const load = opts.load ?? machineLoad(), prior = opts.priorTimes ?? priorSetTimes(repo, defaultOrHead(repo));
   try {
     r = withCheckLock(repo, c.exclusive, opts.say, () => {
-      const main = run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, opts.clock, opts.spawn);
-      if (passesRun(main) && picked) sets = runSets(c.feature, picked.run, ([cmd, ...args]) => { const x = run(cmd, args, snap, c.feature.timeout, c.feature.ceiling, null, opts.clock, opts.spawn); return {...x, ok: passesRun(x)}; });
-      return main;
+      const main = runWithRetry(c.command[0], c.command.slice(1), c.timeout, c.ceiling);
+      got = main.got;
+      if (passesRun(main.r) && picked) {
+        const done = runSets(c.feature, picked.run, ([cmd, ...args]) => {
+          const res = runWithRetry(cmd, args, c.feature.timeout, c.feature.ceiling);
+          return {...res.r, ok: passesRun(res.r), got: res.got};
+        });
+        sets = done.map((x, i) => ({...x, set: picked.run[i], got: x.r.got}));
+      }
+      return main.r;
     });
-    try { got = readTimes(readFileSync(tfile, 'utf8'), snap ?? repo); } catch { /* none */ }
   } finally { rmSync(tdir, {recursive: true, force: true}); }
-  return {r, got, sets, picked, diagnostics: saveDiagnostics(selectedProjectRun(r, sets), repo, runId), root: snap};
+  return {r, got, sets, picked, load, prior, diagnostics: saveDiagnostics(selectedProjectRun(r, sets), repo, runId), root: snap};
 }
 function reportHeader(repo, {name, changed, command, checked0, proj = '', snapshot}) {
   const {start, head, plan} = snapshot, summary = plan.meaning['Executive summary'];

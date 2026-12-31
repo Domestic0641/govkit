@@ -268,11 +268,11 @@ function decideIntentRevision(t, f, {trace, say, check, owner}) {
     effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
 }
 const planAskText = (f, notes, intentChanged) => [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
-export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected}) => Boolean(intentChanged || newAllowance || !allLowUnprotected);
+export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected, hasGroups}) => Boolean(intentChanged || newAllowance || hasGroups || !allLowUnprotected);
 function decidePlanStep(t, f, {trace, say, check, owner, notes, intentChanged}) {
   const ask = planAskText(f, notes, intentChanged);
   if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
-  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected, hasGroups: f.hasGroups}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
   return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
     effects: [{kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
 }

@@ -47,6 +47,7 @@ export function runSets(feature, keys, run) {
   return done;
 }
 
+const saySlow = (say, label, r, timeout) => { if (r.ok && r.seconds > timeout) say?.(`${label} passed · ${r.seconds} s (expected ${timeout} s)`); };
 // The project's check `c` (command, timeout = expected seconds, ceiling, feature) run in `cwd` for the merge check and the release: waits its turn, then
 // runs the check and, when it passes, the feature sets `sets`, each stopped at its ceiling. Returns the check's result, or a failed set's:
 // {ok, why, out, seconds, exit, truncated, command}; a pass past the expected time is said, and is a pass.
@@ -60,12 +61,14 @@ export function runProjectCheck(repo, c, cwd, say, {sets = [], clock = Date.now,
     const exit = typeof r.status === 'number' ? r.status : null;
     return {ok, why, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, seconds: Math.round((clock() - t0) / 100) / 10, exit, truncated: r.error?.code === 'ENOBUFS', command: command.join(' ')};
   };
-  const {main, failed} = withCheckLock(repo, 'project', say, () => {
+  const {main, ranSets} = withCheckLock(repo, 'project', say, () => {
     const main = one(c.command, c.ceiling);
-    const failed = main.ok ? runSets(c.feature, sets, command => one(command, c.feature.ceiling)).find(x => !x.r.ok)?.r : null;
-    return {main, failed};
+    const ranSets = main.ok ? runSets(c.feature, sets, command => one(command, c.feature.ceiling)) : [];
+    return {main, ranSets};
   });
-  if (main.ok && main.seconds > c.timeout) say?.(`the project's check passed · ${main.seconds} s (expected ${c.timeout} s)`);
+  const failed = ranSets.find(x => !x.r.ok)?.r;
+  saySlow(say, "the project's check", main, c.timeout);
+  for (const x of ranSets) saySlow(say, `feature set \`${x.command}\``, x.r, c.feature.timeout);
   return failed ?? main;
 }
 

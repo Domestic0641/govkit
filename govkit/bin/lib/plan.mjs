@@ -6,6 +6,7 @@ import {parseChangeSections, hashSections} from './section-hash.mjs';
 import {isAllLowUnprotected, parseWarmAnchor, instructionTask} from './gates-core.mjs';
 import {isChangeFormat} from './change-artifact.mjs';
 import {placementHighlight} from './reasons-core.mjs';
+import {notWorthKeepingShown} from './refactor-tests-core.mjs';
 import {PATH} from './proof-results.mjs'; export {PATH};
 export const ACTIONS_LABEL = 'Actions that need a yes', FACTORS = ['risk', 'openness', 'reach'], PLAN_FORMAT = 'unified-1'; const PLAN_FORMATS = [PLAN_FORMAT];
 export {RATINGS};
@@ -412,8 +413,9 @@ export function decisionsShown(plan) {
 // The Plan ask (workflow R1): what will be built, the ratings, the actions that need a yes, and the owner's choice.
 export function planShown(plan, {slots = null, intentChanged = false, gatesConfig = null} = {}) {
   const part = label => { const t = partOf(plan?.meaning, label); return t ? ['', `### ${label}`, '', t] : []; }, rules = placementHighlight(plan);
-  const mix = workerMixLines(plan, slots, gatesConfig), ex = plan?.executionExceptions;
+  const mix = workerMixLines(plan, slots, gatesConfig), ex = plan?.executionExceptions, nwk = notWorthKeepingShown(plan);
   const how = ['### How it will be built', '', partOf(plan.meaning, 'Executive summary'), ...part('Expected lengths'), ...part('Not included'), ...part('Risks and assumptions'), ...(rules.length ? ['', '### Rules to notice', '', ...rules.map(r => r.raw)] : []),
+    ...(nwk.length ? ['', ...nwk] : []),
     ...(!ex || ex.none || !ex.text?.trim() ? [] : ['', '### Execution exceptions', '', ex.text.trim()]), ...(mix.length ? ['', ...mix] : []), '',
     '### The ratings', '', ...ratingLines(plan.ratings), '', afterYes(plan, gatesConfig)].join('\n');
   const actions = (plan?.actions ?? []).map(a => collapse(String(a).replace(/`/g, ''))).filter(Boolean);

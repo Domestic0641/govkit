@@ -664,3 +664,68 @@ test('V1: evaluateDelivery returns expected reasons, reviewLine, and missingLoos
     ],
   });
 });
+
+test('V5: not worth keeping groups require owner approval in plan approved, beat file-level gone:, cover case:-only groups, and report approved removals for review', () => {
+  const planWith = (toGo, delivery = '') => parsePlan(`# Intent\n## Strategy check\nKind: simplify\n\n## Tests\n- \`tests/a.test.mjs\` · with the code · covers a\n- Time: \`everyday\` · 1 s → 2 s · idle\n\n# Plan\n## Tests that go\n${toGo}\n${delivery ? `\n# Delivery\n## Loosened tests and rules\n${delivery}\n` : ''}`);
+  const goneFacts = (path, lost) => ({changed: [path], losses: [{path, lost, changed: [], checks: []}], loosened: [path], ruleFiles: [], skips: [], newDeps: []});
+  const approval = (lines, authority = 'owner says yes') => [{
+    header: [{key: 'kind', value: 'approval'}, {key: 'route', value: 'plan approved'}, {key: 'authority', value: authority}],
+    body: `## Shown to the owner\n${lines.map(l => `  ${l}`).join('\n')}\n## What changed\nfirst approval`,
+  }];
+  const oldGrpLine = '- Group `old-grp` (1 test): no-contract — checks: helper · why: internal · unnoticed: minor drift';
+
+  const wholePlan = planWith([
+    '- Group `old-grp` · checks: helper · not worth keeping (no-contract): internal · unnoticed: minor drift',
+    '- `tests/a.test.mjs` › old · checks: helper · not worth keeping: group `old-grp`',
+    '- `tests/a.test.mjs` › gone-one · checks: removed api · gone: api removed',
+  ].join('\n'));
+  const facts = goneFacts('tests/a.test.mjs', ['old', 'gone-one']);
+
+  // Unapproved group stops delivery.
+  const unapproved = evaluateDelivery({plan: wholePlan, facts, testFiles: {'tests/a.test.mjs': ''}, ledger: []});
+  assert.ok(unapproved.reasons.some(m => /group `old-grp` has not been approved/.test(m)));
+  assert.ok(unapproved.reasons.some(m => /`tests\/a\.test\.mjs` › old.*group `old-grp`, which the owner has not approved/.test(m)));
+
+  // Unapproved group is STILL refused even when # Delivery has a file-level gone: line.
+  const withFileGone = planWith([
+    '- Group `old-grp` · checks: helper · not worth keeping (no-contract): internal · unnoticed: minor drift',
+    '- `tests/a.test.mjs` › old · checks: helper · not worth keeping: group `old-grp`',
+  ].join('\n'), '- `tests/a.test.mjs`: gone: dropped file');
+  const blockedFileGone = evaluateDelivery({plan: withFileGone, facts: goneFacts('tests/a.test.mjs', ['old']), testFiles: {'tests/a.test.mjs': ''}, ledger: []});
+  assert.ok(blockedFileGone.reasons.some(m => /group `old-grp` has not been approved/.test(m)));
+  assert.ok(blockedFileGone.reasons.some(m => /`tests\/a\.test\.mjs` › old.*group `old-grp`, which the owner has not approved/.test(m)));
+
+  // Case:-only unapproved group is also stopped at delivery.
+  const caseOnlyPlan = planWith([
+    '- Group `case-grp` · checks: edge · not worth keeping (no-regression): dead path · unnoticed: none',
+    '- `tests/a.test.mjs` › table · case: dead · checks: edge · not worth keeping: group `case-grp`',
+  ].join('\n'));
+  const blockedCaseOnly = evaluateDelivery({plan: caseOnlyPlan, facts: {changed: [], losses: [], loosened: [], ruleFiles: [], skips: [], newDeps: []}, testFiles: {'tests/a.test.mjs': "test('table', () => {});\n"}, ledger: []});
+  assert.ok(blockedCaseOnly.reasons.some(m => /group `case-grp` has not been approved/.test(m)));
+
+  // Auto-approved plan approval does not authorize the group.
+  const autoApproved = evaluateDelivery({plan: wholePlan, facts, testFiles: {'tests/a.test.mjs': ''}, ledger: approval([oldGrpLine], 'auto-approved (all-low unprotected)')});
+  assert.ok(autoApproved.reasons.some(m => /group `old-grp` has not been approved/.test(m)));
+
+  // Extra removed test naming the approved group under # Delivery > ## Loosened tests and rules is refused.
+  const extraDelivery = planWith([
+    '- Group `old-grp` · checks: helper · not worth keeping (no-contract): internal · unnoticed: minor drift',
+    '- `tests/a.test.mjs` › old · checks: helper · not worth keeping: group `old-grp`',
+  ].join('\n'), '- `tests/a.test.mjs` › push-guard: not worth keeping: group `old-grp`');
+  const blockedExtra = evaluateDelivery({plan: extraDelivery, facts: goneFacts('tests/a.test.mjs', ['old', 'push-guard']), testFiles: {'tests/a.test.mjs': ''}, ledger: approval([oldGrpLine])});
+  assert.ok(blockedExtra.reasons.some(m => /`tests\/a\.test\.mjs` › push-guard.*not listed under that group in ## Tests that go/.test(m)));
+
+  // Extra test added to the group in ## Tests that go after owner approved 1 test is refused (count mismatch).
+  const expandedPlan = planWith([
+    '- Group `old-grp` · checks: helper · not worth keeping (no-contract): internal · unnoticed: minor drift',
+    '- `tests/a.test.mjs` › old · checks: helper · not worth keeping: group `old-grp`',
+    '- `tests/a.test.mjs` › push-guard · checks: push · not worth keeping: group `old-grp`',
+  ].join('\n'));
+  const blockedCount = evaluateDelivery({plan: expandedPlan, facts: goneFacts('tests/a.test.mjs', ['old', 'push-guard']), testFiles: {'tests/a.test.mjs': ''}, ledger: approval([oldGrpLine])});
+  assert.ok(blockedCount.reasons.some(m => /group `old-grp` has not been approved/.test(m)));
+
+  // Owner-approved group passes and is reported in - Tests replaced or gone: alongside gone:.
+  const ok = evaluateDelivery({plan: wholePlan, facts, testFiles: {'tests/a.test.mjs': ''}, ledger: approval([oldGrpLine])});
+  assert.deepEqual(ok.reasons, []);
+  assert.equal(ok.reviewLine, '- Tests replaced or gone: `tests/a.test.mjs` › old: not worth keeping: group `old-grp`; `tests/a.test.mjs` › gone-one: gone: api removed');
+});

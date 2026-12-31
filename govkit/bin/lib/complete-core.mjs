@@ -58,6 +58,11 @@ export function acceptanceProblems(f = {}) {
       const msg = `\`${m.path}\` was expected to end at about ${m.expected} lines and has ${m.actual} (${m.actual - m.expected} over). Ask the owner whether to accept that length or go on with the work. To accept, first run: govkit advance ${f.name} --waive "${m.waiver}" --owner "<their words>"`;
       (f.preview ? notes : problems).push(msg);
     }
+    for (const o of f.unjustifiedOverruns ?? []) {
+      const slow = o.slowest ? ` Slowest: ${o.slowest}.` : '';
+      problems.push(`\`${o.set}\` took ${o.took} s, budget ${o.budget} s (over budget without justification).${slow} Run \`govkit deliver-check ${f.name} --fresh\` when the machine is quiet, trim the slowest tests automatically, or—only if unavoidable—justify why in \`# Delivery > ## Over-budget sets\` (\`- \`${o.set}\`: <why>\`).`);
+    }
+    for (const t of f.tighten ?? []) notes.push(`${t.setting} is ${t.current} s, but tests took ${t.took} s; consider lowering \`${t.setting}\` to ${t.suggested} s`);
     if (f.mainMoved) notes.push(`${f.def} moved since the check; the check will run again at merge`);
   }
   return {problems, notes};
@@ -81,6 +86,9 @@ export function setHeaderLine(raw, key, value) {
   const i = raw.indexOf('\n\n');
   return i < 0 ? `${raw}\n${key}: ${value}` : `${raw.slice(0, i)}\n${key}: ${value}${raw.slice(i)}`;
 }
+export const overbudgetSection = (justified = []) => justified.length
+  ? ['### Over-budget test sets', '', ...justified.map(o => `- \`${o.set}\`: ${o.took} s, budget ${o.budget} s — ${o.reason}`)].join('\n')
+  : '';
 export const followUpsRaisedBody = (raised = []) => raised.length
   ? raised.map(f => `- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`).join('\n')
   : 'none';

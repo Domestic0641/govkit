@@ -6,6 +6,8 @@ import {parseLedger} from './records-core.mjs';
 import {parsePlan} from './plan.mjs';
 import {isAllLowUnprotected} from './gates-core.mjs';
 import {loadGatesConfig, DEFAULT_KIT_ROOT} from './gates-config.mjs';
+import {readRecord} from './store.mjs';
+import {latestSetTimes} from './test-times.mjs';
 import {refuse} from './refusal.mjs';
 import {hv, isIntentYes} from './target-core.mjs';
 import {shortOf} from './target.mjs';
@@ -51,6 +53,24 @@ export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
   return null;
 }
 export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govkit-Target: ', t => t.target === target);
+// Up to `limit` most recent accepted plan names and their completion commits on `ref`.
+export function recentCompletionNames(repo, ref, limit = 10) {
+  const found = new Map();
+  trailersWhere(repo, ref, '^Govkit-Action: completion$', c => {
+    const name = /^plan (\S+)$/.exec(c.target ?? '')?.[1];
+    if (name && c.route === 'accepted' && !found.has(name)) found.set(name, c.commit);
+    return found.size >= limit;
+  });
+  return found;
+}
+// Last recorded time per set across up to `limit` most recent accepted plans on `ref` (latest line per set within each ledger).
+export function priorSetTimes(repo, ref, limit = 10) {
+  const ledgers = [...recentCompletionNames(repo, ref, limit).keys()].map(name => {
+    const path = planLedger(name);
+    return readAt(repo, ref, path) ?? readRecord(repo, path) ?? '';
+  });
+  return latestSetTimes(ledgers);
+}
 const isSimpleOnBranch = (repo, t) => followsOf(planAt(repo, refOf(t), t.name))?.path === 'simple';
 function skipsReviewOnBranch(repo, t) {
   const text = planAt(repo, refOf(t), t.name), p = text ? parsePlan(text) : null, r = p?.ratings;

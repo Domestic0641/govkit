@@ -6,7 +6,7 @@ import {commandsFor} from './proof-results.mjs';
 import {plannedProofs} from './change-artifact.mjs';
 import {hv} from './target-core.mjs';
 import {parseFixProofs, fixProofProblems} from './finding-core.mjs';
-import {parseTestsThatGo, hasListedTest, filled} from './refactor-tests-core.mjs';
+import {parseTestsThatGo, hasListedTest, filled, approvedGroups, shownGroupLine} from './refactor-tests-core.mjs';
 
 const PLACE_KINDS = ['command', 'record', 'card', 'standard', 'rule', 'guide', 'always-on', 'cut'];
 const PLACE_FMT = '- `<file>`: <rule> · <command | record | card | standard | rule | guide | always-on | cut> · <why no stronger or narrower place can hold it>';
@@ -118,8 +118,9 @@ function loosenedReasons(plan, toGo = []) {
     const e = parseLoosenedEntry(line);
     if (e) { map.set(e.k, e.v); if (e.gone !== null) fileGone.set(e.k, e.gone); }
   }
-  const planned = toGo.map(x => `- \`${norm(x.file)}\` › ${x.name}: ${x.replacedBy ? `replaced by \`${norm(x.replacedBy.file)}\` › ${x.replacedBy.name}` : `gone: ${x.gone}`}`).join('\n');
-  return {map, fileGone, text: `\n${text}${planned ? `\n${planned}` : ''}`};
+  const planned = toGo.map(x => `- \`${norm(x.file)}\` › ${x.name}: ${x.group ? `not worth keeping: group \`${x.group}\`` : x.replacedBy ? `replaced by \`${norm(x.replacedBy.file)}\` › ${x.replacedBy.name}` : `gone: ${x.gone}`}`).join('\n');
+  const groupByTest = new Map(toGo.filter(x => x.group).map(x => [`${norm(x.file)}\0${x.name}`, x.group]));
+  return {map, fileGone, groupByTest, text: `\n${text}${planned ? `\n${planned}` : ''}`};
 }
 function testAnswer(raw, file, name) {
   const needle = `\n- \`${file}\` › ${name}: `;
@@ -130,7 +131,7 @@ function testAnswer(raw, file, name) {
     const start = i + needle.length, next = raw.indexOf('\n- ', start);
     const ans = (next < 0 ? raw.slice(start) : raw.slice(start, next)).trim();
     const g = /^gone:\s*(\S[\s\S]*)$/i.exec(ans);
-    if ((g && filled(g[1].trim())) || /^replaced by `[^`<>]+` › \S/i.test(ans)) return ans;
+    if ((g && filled(g[1].trim())) || /^replaced by `[^`<>]+` › \S/i.test(ans) || /^not worth keeping:\s*group\s*`[^`<>]+`/i.test(ans)) return ans;
     if (first === null) first = ans;
     from = start;
   }
@@ -176,11 +177,16 @@ function judgeReplacement(ans, {hasTest, allSkipped}) {
   if (allSkipped(file, name)) return {ok: false, why: `names replacement ${shown}, which is skipped`};
   return {ok: true, shown: `replaced by ${shown}`};
 }
-function judgeAnswer(d, {fileGone, text}, {lookup}) {
+const isGroupApproved = (plan, approved, name) => { const line = shownGroupLine(plan, name); return Boolean(line && approved?.get?.(name) === line); };
+function judgeAnswer(d, {fileGone, groupByTest, text}, {lookup}, groupOk) {
   const own = r => r.ok ? {ok: true, shown: `\`${d.file}\` › ${d.name}: ${r.shown}`} : r;
+  const plannedGroup = groupByTest?.get(`${d.file}\0${d.name}`);
+  if (plannedGroup) return own(groupOk(plannedGroup) ? {ok: true, shown: `not worth keeping: group \`${plannedGroup}\``} : {ok: false, why: `is in group \`${plannedGroup}\`, which the owner has not approved`});
   if (fileGone.has(d.file)) return own({ok: true, shown: `gone: ${fileGone.get(d.file)}`});
   const ans = testAnswer(text, d.file, d.name);
   if (ans === null) return {ok: false, why: 'is gone with no answer'};
+  const nwk = /^not worth keeping:\s*group\s*`([^`<>]+)`$/i.exec(ans);
+  if (nwk) return {ok: false, why: `names not worth keeping: group \`${nwk[1]}\`, but is not listed under that group in ## Tests that go`};
   const gone = /^gone:\s*(\S[\s\S]*)$/i.exec(ans);
   return own(gone ? (filled(gone[1].trim()) ? {ok: true, shown: `gone: ${gone[1].trim()}`} : {ok: false, why: 'needs `replaced by `<file>` › <test>` or `gone: <reason>`'}) : judgeReplacement(ans, lookup));
 }
@@ -207,14 +213,14 @@ const onlyLostTests = (nf, lossBy, rules, skips, testFiles) => {
   return Boolean(l && !l.changed?.length && !l.checks?.length && !rules.has(nf) && !skips.some(s => norm(s.path) === nf && !s.permanent && !isUntilSkip(s, testFiles)));
 };
 const NO_FACTS = {changed: [], newDeps: [], loosened: [], ruleFiles: [], skips: [], losses: []};
-function loosenedGaps({plan = null, facts = null, testFiles = {}, evidence = []} = {}) {
+function loosenedGaps({plan = null, facts = null, testFiles = {}, evidence = [], approved = new Map()} = {}) {
   const f = {...NO_FACTS, ...facts}, toGo = wholeToGo(plan), answers = loosenedReasons(plan, toGo);
   const lossBy = new Map(f.losses.map(l => [norm(l.path), l])), rules = new Set(f.ruleFiles.map(norm));
   const files = [...new Set([...f.loosened, ...f.ruleFiles])].filter(file => !onlyLostTests(norm(file), lossBy, rules, f.skips, testFiles) && !answers.map.has(norm(file)));
-  const found = droppedTests({facts: f, testFiles, evidence, toGo});
+  const found = droppedTests({facts: f, testFiles, evidence, toGo}), groupOk = name => isGroupApproved(plan, approved, name);
   const tests = [], replaced = [];
   for (const d of found.dropped) {
-    const r = judgeAnswer(d, answers, found);
+    const r = judgeAnswer(d, answers, found, groupOk);
     if (r.ok) replaced.push(r.shown);
     else tests.push({d, why: r.why});
   }
@@ -345,13 +351,19 @@ function unlistedActionReasons(plan, evidence) {
       .map(raw => `Actions that needed a yes: task ${label} took unlisted action "${raw}"`);
   });
 }
-const EMPTY_DELIVERY_OPTS = {plan: null, planText: '', facts: null, testFiles: {}, today: '', changeName: '', gatesConfig: null, kitSource: false, evidence: [], fixIds: [], changedSinceReview: null};
+function unapprovedGroupReasons(plan, approved) {
+  const {groups, items} = parseTestsThatGo(plan);
+  const names = new Set([...groups.map(g => g.name), ...items.map(x => x.group).filter(Boolean)]);
+  return [...names].filter(name => !isGroupApproved(plan, approved, name)).map(name => `Tests that go: group \`${name}\` has not been approved by the owner in \`plan approved\``);
+}
+const EMPTY_DELIVERY_OPTS = {plan: null, planText: '', facts: null, testFiles: {}, today: '', changeName: '', gatesConfig: null, kitSource: false, evidence: [], fixIds: [], changedSinceReview: null, ledger: []};
 export function evaluateDelivery(opts = {}) {
   const o = {...EMPTY_DELIVERY_OPTS, ...opts};
-  const f = o.facts ?? NO_FACTS;
-  const gaps = loosenedGaps({plan: o.plan, facts: f, testFiles: o.testFiles, evidence: o.evidence});
+  const f = o.facts ?? NO_FACTS, approved = approvedGroups(o.ledger);
+  const gaps = loosenedGaps({plan: o.plan, facts: f, testFiles: o.testFiles, evidence: o.evidence, approved});
   const reasons = [
     ...fixProofDeliveryReasons(o.fixIds, o.plan, o.changedSinceReview),
+    ...unapprovedGroupReasons(o.plan, approved),
     ...loosenedDeliveryReasons(gaps, o.testFiles),
     ...newDepReasons(f.newDeps, o.planText),
     ...untilMarkReasons(o.testFiles, o.today, o.changeName),

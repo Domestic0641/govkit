@@ -151,7 +151,7 @@ tool sees these, and nobody checks the reviewer.
   recorded cost, time and rework of recent changes with their scope, and
   removing repeated friction competes with new features.
 - **No dual modes or compatibility bridges:** replace and delete together.
-- **Shown, not capped:** growth, loosened tests and rules, and an everyday run over its budget are shown at review and acceptance. Exact structure rules belong to each project's own check; the kit has no analyser.
+- **Shown, not capped:** growth and loosened tests and rules are shown at review and acceptance; any test set still over its budget on a second run is addressed by the agent automatically, or explicitly justified and identified for the owner at acceptance. Exact structure rules belong to each project's own check; the kit has no analyser.
 
 ## What the kit does not guarantee
 

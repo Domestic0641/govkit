@@ -7,6 +7,7 @@ import {writeFileSync, mkdirSync, statSync, readFileSync, rmSync, existsSync, mk
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {deliverCheck, initiateCheck, reviewReadiness, checkCurrent, refreshStaleProofs, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
+import {acceptanceReady} from '../../govkit/bin/lib/complete.mjs';
 import {recordedLines, recordedCheck, fillDeliveryDraft} from '../../govkit/bin/lib/deliver-core.mjs';
 import {advance, start} from '../../govkit/bin/lib/milestones.mjs';
 import {readRun} from '../../govkit/bin/lib/verification-run.mjs';
@@ -328,11 +329,11 @@ test('timing: within the budget only the time is said; over it the overrun reach
     declareOutput(wt, '', {exit: 0});
     const dc = check(wt, {tasks: [], clock: fakeClock(0, 37)});
     assert.deepEqual(dc.times, {total: 37, files: {}});
-    assert.match(dc.project, /passed · 37 s$/);
+    assert.match(dc.project, /passed · 37 s\n {4}Set everyday: 37 s, budget 360 s, last none$/);
   }
   {
     declareTimes(wt, {'tests/a.test.mjs': [390, 2]});
-    const dc = check(wt, {tasks: [], clock: fakeClock(0, 400), fresh: true});
+    const dc = check(wt, {tasks: [], clock: fakeClock(0, 400, 0, 400), fresh: true});
     assert.equal(dc.state, 'passed');
     const lines = /Over budget: the everyday run took 400 s, budget 360 s.*\n    Slowest: tests\/a\.test\.mjs 390 s/;
     assert.match(dc.mech, lines);
@@ -401,7 +402,7 @@ test('feature sets run after a passing check, add their stop time to the run, an
   const ran = [], spawn = (cmd, args) => { ran.push([cmd, ...args].join(' ')); return {status: cmd === 'feature' ? 1 : 0}; };
   const dc = check(wt, {tasks: [], spawn});
   assert.deepEqual(ran, ['everyday', 'feature tests/feature/a']);
-  assert.equal(readRun(wt, 'p1').ceiling, 440);
+  assert.equal(readRun(wt, 'p1').ceiling, 880);
   assert.equal(dc.state, 'failed');
   assert.match(dc.project, /\n    Feature set `feature tests\/feature\/a` failed \(exit 1\)/);
 }));
@@ -569,3 +570,151 @@ test('V2: deliverCheck refuses a test-code fix proof when no test file changed s
   assert.equal(dc.verdicts.tasks[1], 'passed');
   assert.match(dc.mech, new RegExp(`- Fix proof: ${revNum}\\.1 · test code · \`true\` · passed`));
 }));
+
+// ---- V3: over-budget feature sets, retry, quiet fresh run, justification and no-feature-set project
+function buildFeatureRepo(repo, {overbudgetNote = '', withFeature = true} = {}) {
+  seed(repo);
+  const yaml = withFeature
+    ? 'check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 60\n  feature:\n    command: ["sh", "feature-fixture.sh"]\n    timeout: 10\n    sets:\n      tests/feature/a:\n        - search.txt\n'
+    : 'check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 60\n';
+  writeFileSync(join(repo, 'govkit.yaml'), yaml);
+  writeFileSync(join(repo, 'check-fixture.sh'), 'exit 0\n');
+  if (withFeature) {
+    const times = JSON.stringify({files: {'tests/feature/a.test.mjs': {seconds: 15.2, tests: 1}}, slowest: [{name: 'slow case', file: 'tests/feature/a.test.mjs', seconds: 15.2}]});
+    writeFileSync(join(repo, 'times.json'), times);
+    writeFileSync(join(repo, 'feature-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"; exit 0\n');
+  }
+  commit(repo, 'trusted feature check fixture');
+  approveIntent(repo);
+  const del = overbudgetNote
+    ? `\n# Delivery\n\n## Over-budget sets\n- \`tests/feature/a\`: ${overbudgetNote}\n`
+    : '';
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`) + del});
+  passPlanReview(wt);
+  execute(wt, 'p1');
+  return wt;
+}
+const ctxWith = (wt, everyday = 1, ...feat) => ({
+  repo: wt, cwd: wt, env: {...process.env, GOVKIT_SESSION: 's1'},
+  kitRoot: join(import.meta.dirname, '..', '..', 'govkit'),
+  // First two ticks belong to task 1's proof command; subsequent pairs time everyday and each feature run/retry.
+  clock: fakeClock(0, 0, 0, everyday, ...feat.flatMap(s => [0, s])),
+});
+const filePassingReview = (wt, dc) => {
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  const entry = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: passed\ndate: 2026-12-31\nsession: s1\nreviewer: independent · test\nbase: ${dc.head}\nsummary: passed\n\n## Proofs run\n${dc.proofs}\n\n## Mechanical check\n${dc.mech}\n\n## Findings\nnone\n`;
+  writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry));
+  git(wt, 'add', '-A');
+  git(wt, 'commit', '-q', '-m', 'delivery-review: passed (plan p1)\n\nGovkit-Action: delivery-review\nGovkit-Route: passed\nGovkit-Target: plan p1\n');
+};
+
+test('V3: unjustified feature overrun stops acceptance naming slowest tests; quiet same-code fresh run lifts stop and updates ask; different code lifts nothing', () => inRepo(repo => {
+  const wt = built(repo, buildFeatureRepo);
+  const busy = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 15, 15), stored: true});
+  assert.equal(busy.state, 'passed');
+  assert.match(busy.dc.mech, /Set tests\/feature\/a: 15 s, budget 10 s/);
+  assert.match(busy.dc.mech, /Slowest: tests\/feature\/a\.test\.mjs · slow case 15\.2 s/);
+  filePassingReview(wt, busy.dc);
+
+  const blocked = acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'});
+  assert.ok(blocked.problems.some(p => /`tests\/feature\/a` took 15 s, budget 10 s/.test(p) && /slow case 15\.2 s/.test(p)), blocked.problems.join('\n'));
+  assert.throws(() => advance(ctxWith(wt), 'p1', {owner: 'yes'}), /over budget without justification/);
+
+  // Quiet fresh run on the same code lifts the stop and updates the ask timing lines.
+  const quiet = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 5), fresh: true, stored: true});
+  assert.equal(quiet.state, 'passed');
+  const lifted = acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'});
+  assert.deepEqual(lifted.problems, []);
+  assert.match(lifted.ask, /Set tests\/feature\/a: 5 s, budget 10 s/);
+  assert.doesNotMatch(lifted.ask, /Set tests\/feature\/a: 15 s/);
+
+  // A quiet run on a merged tip (different code from the old busy review) lifts the stop and updates the ask.
+  writeFileSync(join(repo, 'main-1.txt'), 'from main 1\n');
+  commit(repo, 'advance main 1');
+  git(wt, 'merge', '--no-edit', 'main');
+  const other = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 5), fresh: true, stored: true});
+  assert.notEqual(other.dc.code, busy.dc.code);
+  const liftedOther = acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'});
+  assert.deepEqual(liftedOther.problems, [], 'current full run on tip code overrides old busy review');
+  assert.match(liftedOther.ask, /Set tests\/feature\/a: 5 s, budget 10 s/);
+  assert.doesNotMatch(liftedOther.ask, /Set tests\/feature\/a: 15 s/);
+
+  // Other direction: a quiet review on old code does NOT hide an over-budget current full run on the merged tip.
+  writeFileSync(join(repo, 'main-2.txt'), 'from main 2\n');
+  commit(repo, 'advance main 2');
+  git(wt, 'merge', '--no-edit', 'main');
+  const busyMerged = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 15, 15), fresh: true, stored: true});
+  assert.notEqual(busyMerged.dc.code, other.dc.code);
+  const blockedMerged = acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'});
+  assert.ok(blockedMerged.problems.some(p => /`tests\/feature\/a` took 15 s, budget 10 s/.test(p)), 'over-budget current run on merged tip must stop acceptance');
+  assert.match(blockedMerged.ask, /Set tests\/feature\/a: 15 s, budget 10 s/);
+}));
+
+test('V1: first run over budget that passes and second run that fails counts as failed through deliverCheck', () => inRepo(repo => {
+  const wt = built(repo, buildFeatureRepo);
+  let featCalls = 0;
+  const spawn = (cmd, args) => cmd === 'sh' && args[0] === 'feature-fixture.sh'
+    ? (++featCalls === 1 ? {status: 0, stdout: '', stderr: ''} : {status: 1, stdout: 'retry failed\n', stderr: ''})
+    : {status: 0, stdout: '', stderr: ''};
+  const dc = check(wt, {tasks: [], spawn, clock: fakeClock(0, 1, 0, 15, 0, 5)});
+  assert.equal(featCalls, 2, 'over-budget passing set must be retried once');
+  assert.equal(dc.state, 'failed', 'failing retry must fail the set');
+  assert.match(dc.project, /Feature set `sh feature-fixture\.sh tests\/feature\/a` failed \(exit 1\)/);
+}));
+
+test('V2/V3: justified overrun stops auto-merge on an all-low change until the owner accepts', () => inRepo(repo => {
+  const wt = built(repo, r => {
+    seed(r);
+    writeFileSync(join(r, 'govkit.yaml'), 'check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 60\n  feature:\n    command: ["sh", "feature-fixture.sh"]\n    timeout: 10\n    sets:\n      tests/feature/a:\n        - search.txt\n');
+    writeFileSync(join(r, 'check-fixture.sh'), 'exit 0\n');
+    writeFileSync(join(r, 'times.json'), JSON.stringify({files: {'tests/feature/a.test.mjs': {seconds: 15.2, tests: 1}}, slowest: [{name: 'slow case', file: 'tests/feature/a.test.mjs', seconds: 15.2}]}));
+    writeFileSync(join(r, 'feature-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"; exit 0\n');
+    commit(r, 'trusted feature check fixture');
+    const lowPlan = `${PLAN().replace(/^Openness: .*/m, 'Openness: low: clear').replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/## Capability deltas[\s\S]*?(?=\n# Plan)/, '## Capability deltas\n### Capability: notes\nNo requirement changes.\n')}\n# Delivery\n\n## Over-budget sets\n- \`tests/feature/a\`: unavoidable integration fixture\n`;
+    approveIntent(r, {noChange: true});
+    const w = openAndPlan(r, {plan: lowPlan}); execute(w, 'p1'); return w;
+  });
+  filePassingReview(wt, initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 15, 15), stored: true}).dc);
+  assert.equal(acceptanceReady(ctxWith(wt), {t: T, owner: ''}).ev.verdict.milestones.accepted.mode, 'auto-merge');
+  const mainBefore = git(repo, 'rev-parse', 'main').trim();
+  assert.throws(() => advance(ctxWith(wt), 'p1'), /cannot auto-merge/);
+  assert.equal(git(repo, 'rev-parse', 'main').trim(), mainBefore, 'nothing merged without owner yes');
+  assert.match(advance(ctxWith(wt), 'p1', {owner: 'accepted over budget'}).output, /merged:/);
+}));
+
+test('V3: justified overrun is shown explicitly and accepted in one advance --owner; within budget, retry-within-budget, and no-feature-set projects stop nothing', () => {
+  inRepo(repo => {
+    const wt = built(repo, r => buildFeatureRepo(r, {overbudgetNote: 'unavoidable integration fixture'}));
+    const over = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 15, 15), stored: true});
+    filePassingReview(wt, over.dc);
+    const ready = acceptanceReady(ctxWith(wt), {t: T, owner: ''});
+    assert.deepEqual(ready.problems, []);
+    assert.match(ready.ask, /### Over-budget test sets\n\n- `tests\/feature\/a`: 15 s, budget 10 s — unavoidable integration fixture/);
+    const done = advance(ctxWith(wt), 'p1', {owner: 'accepted over budget'});
+    assert.match(done.output, /merged:/);
+  });
+  inRepo(repo => {
+    const wt = built(repo, buildFeatureRepo);
+    const ok = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 5), stored: true});
+    filePassingReview(wt, ok.dc);
+    assert.deepEqual(acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'}).problems, []);
+    assert.doesNotMatch(ok.dc.mech, /Over budget:/);
+  });
+  inRepo(repo => {
+    const wt = built(repo, buildFeatureRepo);
+    // First feature run is 15 s (over 10 s budget), retry is 5 s (within budget): stops nothing.
+    const retried = initiateCheck(wt, T, {ctx: ctxWith(wt, 1, 15, 5), stored: true});
+    assert.match(retried.dc.mech, /Set tests\/feature\/a: 5 s, budget 10 s/);
+    assert.doesNotMatch(retried.dc.mech, /Over budget:/);
+    filePassingReview(wt, retried.dc);
+    assert.deepEqual(acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'}).problems, []);
+  });
+  inRepo(repo => {
+    const wt = built(repo, r => buildFeatureRepo(r, {withFeature: false}));
+    const plain = initiateCheck(wt, T, {ctx: ctxWith(wt, 5), stored: true});
+    filePassingReview(wt, plain.dc);
+    const ready = acceptanceReady(ctxWith(wt), {t: T, owner: 'yes'});
+    assert.deepEqual(ready.problems, []);
+    assert.doesNotMatch(ready.ask, /Feature set|Over-budget test sets/);
+  });
+});

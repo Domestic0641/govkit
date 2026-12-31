@@ -34,12 +34,68 @@ export function readTimes(text, top) {
   return {total: num(doc.total) ? round(doc.total) : null, files, ...(slowest.length ? {slowest} : {})};
 }
 
-// ---- the everyday budget: nothing within it; over it, the overrun and the first five slowest tests (the slowest files when the reporter listed no tests).
-export function budgetLines({total, budget, times = null}) {
-  if (!num(total) || !num(budget) || total <= budget) return [];
+const slowestOf = times => {
   const rows = times?.slowest ?? Object.entries(times?.files ?? {}).map(([file, v]) => ({file, seconds: v.seconds})).sort((x, y) => y.seconds - x.seconds);
-  const top = rows.slice(0, 5).map(r => `${[r.file, r.name?.replace(/\s+/g, ' ')].filter(Boolean).join(' · ')} ${r.seconds} s`);
-  return [`Over budget: the everyday run took ${total} s, budget ${budget} s; trimming the slowest tests is offered`, ...(top.length ? [`Slowest: ${top.join('; ')}`] : [])];
+  return rows.slice(0, 5).map(r => `${[r.file, r.name?.replace(/\s+/g, ' ')].filter(Boolean).join(' · ')} ${r.seconds} s`);
+};
+// ---- the everyday and feature-set budgets: nothing within budget; over it, the overrun (with machine load when given) and the first five slowest tests (or files, or a no-times note).
+export function budgetLines({label = 'the everyday run', total, budget, times = null, load = null}) {
+  if (!num(total) || !num(budget) || total <= budget) return [];
+  const top = slowestOf(times), loadNote = load ? ` (load ${load})` : '';
+  return [
+    `Over budget: ${label} took ${total} s, budget ${budget} s${loadNote}; trimming the slowest tests is offered`,
+    top.length ? `Slowest: ${top.join('; ')}` : "Slowest: none (the set's command reports no test times)",
+  ];
+}
+// One recorded timing line for a set: `Set <set>: <took> s, budget <budget> s, last <last>`.
+export const setTimeLine = ({set, took, budget, last = null}) => `Set ${set}: ${took} s, budget ${budget} s, last ${num(last) ? `${last} s` : 'none'}`;
+// Parse `Set <set>: <took> s, budget <budget> s, last <last>` lines (with optional leading whitespace or `- `).
+const SET_LINE = /^\s*(?:-\s+)?Set\s+(.+?):\s+([\d.]+)\s+s,\s+budget\s+([\d.]+)\s+s,\s+last\s+(?:([\d.]+)\s+s|none)\s*$/gm;
+export function parseSetTimes(text) {
+  const out = [];
+  for (const m of String(text ?? '').matchAll(SET_LINE)) out.push({set: m[1].trim(), took: Number(m[2]), budget: Number(m[3]), last: m[4] === undefined ? null : Number(m[4])});
+  return out;
+}
+// Last recorded time per set across ledgers ordered newest ledger first (within each ledger, later lines win).
+export function latestSetTimes(ledgers) {
+  const prior = {};
+  for (const text of ledgers ?? []) {
+    const rows = parseSetTimes(text);
+    for (let i = rows.length - 1; i >= 0; i--) if (!(rows[i].set in prior)) prior[rows[i].set] = rows[i].took;
+  }
+  return prior;
+}
+// Sets still over budget after taking the lowest recorded time per set across same-code full runs.
+export function budgetOverruns(texts) {
+  const lowest = new Map();
+  for (const text of Array.isArray(texts) ? texts : [texts]) for (const row of parseSetTimes(text)) {
+    const prev = lowest.get(row.set);
+    if (!prev || row.took < prev.took) lowest.set(row.set, {set: row.set, took: row.took, budget: row.budget});
+  }
+  return [...lowest.values()].filter(x => x.took > x.budget);
+}
+// Parse `- \`<set>\`: <why>` justifications under `# Delivery > ## Over-budget sets`.
+export function overbudgetReasons(planText) {
+  const del = /^# Delivery\s*\n([\s\S]*?)(?=^# |(?![\s\S]))/m.exec(String(planText ?? ''))?.[1] ?? '';
+  const sub = /^## Over-budget sets\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(del)?.[1] ?? '';
+  const out = {};
+  for (const m of sub.matchAll(/^-\s+`([^`]+)`:\s*(\S.*?)\s*$/gm)) out[m[1].trim()] = m[2].trim();
+  return out;
+}
+const suggestedTimeout = t => Math.max(1, Math.ceil(t * 1.5));
+const featureOffer = (feature, current, prior) => {
+  const timeout = feature?.timeout, sets = allSets(feature);
+  if (!num(timeout) || timeout <= 0 || !sets.length) return null;
+  const known = sets.map(s => num(current[s]) ? current[s] : num(prior[s]) ? prior[s] : null);
+  const slowest = known.every(t => t !== null) ? Math.max(...known) : null;
+  return slowest !== null && slowest < timeout / 2 ? {setting: 'check.feature.timeout', current: timeout, took: slowest, suggested: suggestedTimeout(slowest)} : null;
+};
+// Lower-budget offers for a simplify change: everyday independently; at most one shared `check.feature.timeout` from the slowest of all configured sets.
+export function tightenOffers({check, current = {}, prior = {}}) {
+  const offers = [], timeout = check?.timeout;
+  if (num(timeout) && timeout > 0 && num(current.everyday) && current.everyday < timeout / 2) offers.push({setting: 'check.timeout', current: timeout, took: current.everyday, suggested: suggestedTimeout(current.everyday)});
+  const feat = featureOffer(check?.feature, current, prior);
+  return feat ? [...offers, feat] : offers;
 }
 // ---- which feature sets run. `sets`: {<test path>: [folders], none: [folders]}. A changed file selects each set that lists it or holds it as its own test;
 // a file that is neither, nor listed under `none`, selects every set. Returns {run: [<test path>], why}.

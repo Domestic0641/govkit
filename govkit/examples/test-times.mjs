@@ -6,9 +6,9 @@
 // there, the five slowest tests first. It prints nothing and is harmless without the variable. Times are in the run,
 // beside the other files, not the file's time alone.
 //
-// To opt in, add it to the project's check command in govkit.yaml, after the reporter you already use (a run with two reporters needs a destination for each):
+// To opt in, add it to the project's `check.command` or `check.feature.command` in govkit.yaml, after the reporter you already use (a run with two reporters needs a destination for each):
 //   command: ["node", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/*.test.mjs"]
-// govkit sets GOVKIT_TEST_TIMES itself when it runs the check, and shows the slowest tests when the run takes longer than `check.timeout`.
+// govkit sets GOVKIT_TEST_TIMES itself when it runs the check and each feature set, and shows the slowest tests when a set takes longer than its timeout.
 import {writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
