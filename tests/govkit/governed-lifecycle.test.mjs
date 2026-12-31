@@ -24,13 +24,13 @@ test('the worker card stays minimal even asked whole, and planning serves the in
 });
 
 test('Plan approved skips plan review only for all-low unprotected work', () => {
-  const snap = (ratings, files = ['src/a.mjs']) => ({
-    ratings, files, capabilityDeltas: [], sections: ['intent', 'plan.meaning', 'plan.tasks'],
+  const snap = (ratings, files = ['src/a.mjs'], capabilityDeltas = []) => ({
+    ratings, files, capabilityDeltas, sections: ['intent', 'plan.meaning', 'plan.tasks'],
     records: {changeArtifact: true, planReview: false, planApproval: true, ownerApprovalForProtected: true},
     taskCount: 1, policyDigest: 'sha256:test',
   });
   const low = {risk: 'low', openness: 'low', reach: 'low'};
-  const review = (ratings, files) => evaluateMilestones(snap(ratings, files), REAL_GATES).milestones.plan_approved;
+  const review = (ratings, files, capabilityDeltas = []) => evaluateMilestones(snap(ratings, files, capabilityDeltas), REAL_GATES).milestones.plan_approved;
   assert.equal(review(low).review, 'skipped');
   assert.equal(review(low).status, 'pass', 'a skipped review does not hold the plan');
   for (const raised of [{risk: 'middle'}, {openness: 'middle'}, {reach: 'middle'}, {reach: 'high'}]) {
@@ -38,6 +38,19 @@ test('Plan approved skips plan review only for all-low unprotected work', () => 
     assert.ok(review({...low, ...raised}).reasons.includes('missing-record:planReview'));
   }
   assert.equal(review(low, ['capabilities/workflow.md']).review, 'required');
+  const withDelta = evaluateMilestones(snap(low, ['src/a.mjs'], ['capabilities/notes.md']), REAL_GATES);
+  assert.equal(withDelta.milestones.plan_approved.review, 'required');
+  assert.equal(withDelta.allLowUnprotected, false);
+  const cleanAccepted = evaluateMilestones({
+    ...snap(low),
+    records: {intentApproval: true, changeArtifact: true, planReview: false, planApproval: true, ownerApprovalForProtected: true},
+    projectCheck: {status: 'passed'},
+    taskProofs: [{task: 1, status: 'passed'}],
+    where: 'here: low',
+    verify: 'command',
+  }, REAL_GATES).milestones.accepted;
+  assert.equal(cleanAccepted.mode, 'auto-merge');
+  assert.equal(cleanAccepted.status, 'pass');
 });
 
 test('records archive: config refuses a non-boolean and other keys under records', () => {

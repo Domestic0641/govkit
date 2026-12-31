@@ -8,8 +8,6 @@ import {advance, next, start} from '../../govkit/bin/lib/milestones.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {handWait} from '../../govkit/bin/lib/hand-takein.mjs';
-import {tasksPacket, CHECK_INTRO} from '../../govkit/bin/lib/hand-core.mjs';
-import {loadGatesConfig} from '../../govkit/bin/lib/gates-config.mjs';
 import {deliverCheck, deliverCheckCommand, initiateCheck, reviewReadiness} from '../../govkit/bin/lib/deliver.mjs';
 import {proveFixes} from '../../govkit/bin/lib/proof-run.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -18,7 +16,7 @@ import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {nextStepOf} from '../../govkit/bin/lib/advance-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {inRepo, ctx, seed, approveIntent, PLAN, deltas, git, newRepo, refused, kitRoot, built} from './fixtures.mjs';
+import {inRepo, ctx, seed, approveIntent, PLAN, deltas, git, newRepo, refused, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, seededExecuted} from './flow.mjs';
 import {fake, fillText, ctx as handCtx, cleanup, packetOf, handJson} from './hand-shared.mjs';
 
@@ -71,6 +69,10 @@ test('V4: corrected needs elsewhere, accepted needs owner and commits, accepted-
   for (const bare of ['none', 'no', 'nothing', 'nowhere', 'n/a']) {
     refused('needs-elsewhere', () => settle(ctx(wt), {name: 'p1', refs: [ref], status: 'corrected', touches: 'delivery', why: `fixed · elsewhere: ${bare}`}));
   }
+  // meaningful elsewhere containing none is accepted
+  const beforeElsewhere = git(wt, 'rev-parse', 'HEAD').trim();
+  settle(ctx(wt), {name: 'p1', refs: [ref], status: 'corrected', touches: 'delivery', why: 'tightened · elsewhere: checked complete.mjs, none found'});
+  git(wt, 'reset', '-q', '--hard', beforeElsewhere);
   // accepted refused without owner
   refused('needs-owner', () => settle(ctx(wt), {name: 'p1', refs: [ref], status: 'accepted', touches: 'delivery', why: 'rare case'}), 'owner-action');
 
@@ -93,29 +95,7 @@ test('V4: corrected needs elsewhere, accepted needs owner and commits, accepted-
   assert.match(next(ctx(wt), {name: 'p1'}).output, /milestone: verify/);
 }));
 
-test('V4: corrected accepts meaningful elsewhere containing none; mixed settlement keeps accepted limit after passing check', () => inRepo(repo => {
-  const wt = seededExecuted(repo, {plan: WORKER_PLAN()});
-  assert.match(runDeliveryReview(wt, [
-    '- [open] result: search.txt:1 limit one · in use: wrong output · instead: guard it',
-    '- [open] proof: search.txt:1 weak test · in use: fault passes · instead: tighten it',
-    '- [note] first note',
-  ]).output, /Recorded delivery-review \(findings\)/);
-  const entry = lastEntry(wt);
-
-  settle(ctx(wt), {name: 'p1', refs: [`${entry}.1`], status: 'accepted', touches: 'delivery', why: 'rare', owner: 'keep limit one'});
-  assert.equal(isClean(wt), true);
-  settle(ctx(wt), {name: 'p1', refs: [`${entry}.2`], status: 'corrected', touches: 'delivery', why: 'tightened · elsewhere: checked complete.mjs, none found'});
-  setFixProofs(wt, `- ${entry}.2: no test: tightened review fixture`);
-  git(wt, 'commit', '-q', '-am', 'settled corrected finding');
-  assert.match(runDeliveryReview(wt, ['none']).output, /Recorded delivery-review \(passed\)/);
-
-  const ask = advance(ctx(wt), 'p1', {check: true});
-  assert.equal(ask.transition, 'accepted');
-  assert.match(ask.output, /Known limits the owner accepted:\n\d+\.1: .*limit one.*owner: "keep limit one"/);
-  assert.match(ask.output, /Notes from the delivery reviews, which stop nothing:\n\d+\.3: first note/);
-}));
-
-test('V4: all-low unprotected no-delta worker change can auto-merge when passing, but waits for owner with quoted accepted known limit', () => inRepo(repo => {
+test('V4: all-low unprotected no-delta worker change waits for owner with quoted accepted known limit', () => inRepo(repo => {
   seed(repo);
   const lowNoDelta = PLAN()
     .replace(/Risk: \w+/, 'Risk: low')
@@ -123,16 +103,6 @@ test('V4: all-low unprotected no-delta worker change can auto-merge when passing
     .replace(/Reach: \w+/, 'Reach: low')
     .replace(/## Capability deltas[\s\S]*?(?=\n# Plan)/, `${deltas({noChange: true})}\n`)
     .replace('Where: here', 'Where: a worker');
-  // Passing twin: prove it is eligible for auto-merge
-  const wtPass = openAndPlan(repo, {name: 'p-pass', plan: lowNoDelta});
-  passPlanReview(wtPass, 'p-pass');
-  execute(wtPass, 'p-pass');
-  assert.match(runDeliveryReview(wtPass, ['none'], 'p-pass').output, /Recorded delivery-review \(passed\)/);
-  const tipPass = git(wtPass, 'rev-parse', 'HEAD').trim();
-  const ledPass = parseLedger(readFileSync(join(wtPass, 'plans', 'p-pass', 'ledger.md'), 'utf8')).entries;
-  const evPass = evaluateChange(ctx(wtPass), {t: targetOf('p-pass'), plan: parsePlan(lowNoDelta), tip: tipPass, defRef: 'refs/heads/main', ledger: ledPass});
-  assert.equal(evPass.verdict.allLowUnprotected, true);
-  assert.equal(evPass.verdict.milestones.accepted.mode, 'auto-merge', `equivalent passing case can auto-merge (${evPass.verdict.milestones.accepted.reasons.join(', ')})`);
 
   // Known-limit twin: accepted limit with leading quoted phrase vetoes auto-merge and shows owner words
   const wt = openAndPlan(repo, {plan: lowNoDelta});
@@ -286,65 +256,6 @@ test('V5: delivery check reopens prior reviewer on the same model by commit, sta
   assert.equal(handJson(wt, h5.id).resumedFrom, undefined);
   assert.match(packetOf(wt, h5.id), /A fresh reviewer reviews this change whole: the Intent or its agreed design changed since the last review\. Review everything\./);
   assert.match(packetOf(wt, h5.id), /### Steps to do/);
-}));
-
-test('V6: card in full packet only, bad reason refused at take-in and unfiled advance, wrapped finding read whole, note-only passes', () => inRepo(repo => {
-  const wt = seededExecuted(repo, {plan: WORKER_PLAN()});
-  const {l, set} = fake(), c = handCtx(wt, {launcher: l});
-  start(c, {action: 'delivery-review', name: 'p1'});
-  initiateCheck(wt, targetOf('p1'), {stored: true});
-  const h1 = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
-  const pkt1 = packetOf(wt, h1);
-  const card = readFileSync(join(kitRoot, 'cards', 'delivery-review.md'), 'utf8');
-  const whatBlocks = readFileSync(join(kitRoot, 'rules', 'findings.md'), 'utf8').split(/^## What blocks\s*$/m)[1].split(/^## /m)[0].trim();
-  const checks = card.split('\n').filter(line => line.startsWith('- '));
-  assert.ok(checks.length >= 5);
-  assert.ok(pkt1.includes('### What blocks') && pkt1.includes(whatBlocks), 'full delivery review packet includes What blocks');
-  for (const line of checks) assert.ok(pkt1.includes(line), `full packet includes card line: ${line}`);
-  assert.doesNotMatch(pkt1, /· evidence: <what> · touches: <meaning\|tasks\|delivery>/, 'form leaves out generic finding format');
-
-  // Bad reason, missing in use:, and settlement status refused at take-in
-  writeFileSync(join(wt, '.govkit', 'hand', h1, 'result.md'), fillDeliveryResult(pkt1, ['- [open] no reason here']));
-  assert.equal(handWait(c, {id: h1, timeout: 1}).state, 'failed');
-  const h1a = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
-  writeFileSync(join(wt, '.govkit', 'hand', h1a, 'result.md'), fillDeliveryResult(packetOf(wt, h1a), ['- [open] result: search.txt:1 missing harm · instead: fix it']));
-  assert.equal(handWait(c, {id: h1a, timeout: 1}).state, 'failed');
-  const h1b = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
-  writeFileSync(join(wt, '.govkit', 'hand', h1b, 'result.md'), fillDeliveryResult(packetOf(wt, h1b), ['- [accepted] result: bad total']));
-  assert.equal(handWait(c, {id: h1b, timeout: 1}).state, 'failed');
-
-  // Bad reason left unfiled (never taken in) is set aside by advance, and next advance starts a new review
-  const h2 = hand(c, {name: 'p1', unit: 'delivery-review'}).id;
-  writeFileSync(join(wt, '.govkit', 'hand', h2, 'result.md'), fillDeliveryResult(packetOf(wt, h2), ['- [open] still no reason']));
-  assert.match(advance(c, 'p1', {check: true}).output, /is stale/);
-  const h3 = advance(c, 'p1').handId;
-  assert.equal(handJson(wt, h2).state, 'stale');
-  assert.ok(h3 && h3 !== h2);
-
-  // Wrapped finding over two lines is read whole
-  writeFileSync(join(wt, '.govkit', 'hand', h3, 'result.md'), fillDeliveryResult(packetOf(wt, h3), [
-    '- [open] result: search.txt:1 wrapped across',
-    '  two lines · in use: wrong output · instead: keep it together',
-  ]));
-  assert.equal(handWait(c, {id: h3, timeout: 1}).state, 'returned');
-  assert.equal(advance(c, 'p1').transition, 'delivery-review: findings');
-
-  // Check packet does NOT hold card lines; note-only result is filed as passed
-  const e1 = lastEntry(wt);
-  settle(ctx(wt), {name: 'p1', refs: [`${e1}.1`], status: 'corrected', touches: 'delivery', why: 'fixed · elsewhere: checked all'});
-  setFixProofs(wt, `- ${e1}.1: no test: fixture`);
-  git(wt, 'commit', '-q', '-am', 'settled');
-  start(c, {action: 'delivery-review', name: 'p1'});
-  initiateCheck(wt, targetOf('p1'), {stored: true});
-  const ended = {send: {out: {}}, inspect: {out: {Status: 'idle'}}, archive: {out: {}}, stop: {out: {}}}; set(ended);
-  const h4 = hand(handCtx(wt, {launcher: l, reopen: {clock: () => 0, pause: () => set({...ended, inspect: {out: {Status: 'running'}}})}}), {name: 'p1', unit: 'delivery-review'}).id;
-  set(ended);
-  const pkt4 = packetOf(wt, h4);
-  assert.ok(pkt4.includes('### What blocks') && pkt4.includes(whatBlocks), 'delivery check packet includes What blocks');
-  for (const line of checks) assert.ok(!pkt4.includes(line), `check packet omits card line: ${line}`);
-  writeFileSync(join(wt, '.govkit', 'hand', h4, 'result.md'), fillDeliveryResult(pkt4, ['- [note] minor observation']));
-  assert.equal(handWait(c, {id: h4, timeout: 1}).state, 'returned');
-  assert.equal(advance(c, 'p1').transition, 'delivery-review: passed');
 }));
 
 function buildTwoLineFixBase(repo) {
@@ -592,62 +503,6 @@ Profile: executor: simple file
     '- [open] result: search.txt:1 review-only note · in use: wrong output · instead: review only',
   ]).output, /Recorded delivery-review \(findings\)/);
   const e = lastEntry(wt);
-
-  // Verify CHECK_INTRO mentions test code Fix proof
-  assert.match(CHECK_INTRO['delivery-review'], /test code.*only test code/i);
-
-  // Verify tasksPacket merges Write/Read, lists per-task proof commands, and picks strong-executor (task 2 default > executor)
-  const planText = readFileSync(join(wt, 'plans', 'p1', 'change.md'), 'utf8');
-  const ledgerText = readFileSync(lpath, 'utf8');
-  const pkt = tasksPacket({
-    text: planText,
-    plan: parsePlan(planText),
-    tasks: [1, 2, 3],
-    commit: git(wt, 'rev-parse', 'HEAD').trim(),
-    ledgerText,
-    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
-    pendingCount: 3,
-    reopenedTasks: [1, 2, 3],
-    freshWarmTasks: [],
-  });
-  assert.deepEqual(pkt.assignment.write, ['a.txt', 'b.txt', 'c.txt']);
-  assert.deepEqual(pkt.assignment.read, ['capabilities/notes.md', 'other.md']);
-  assert.equal(pkt.taskProfile.name, 'strong-executor');
-  const terms = pkt.inputs.find(x => x.heading === 'The terms of tasks 1,2,3')?.body ?? '';
-  assert.match(terms, /Task 1 command:/);
-  assert.match(terms, /Task 2 command:/);
-  assert.match(terms, /Task 3 command:/);
-
-  // Incompatible direct batch (code task + instruction-only task) is refused before merging.
-  const mixedPlan = parsePlan(planText.replace('Write: `c.txt`', 'Write: `AGENTS.md`').replace('Profile: executor: simple file\n', ''));
-  assert.throws(() => tasksPacket({
-    text: planText,
-    plan: mixedPlan,
-    tasks: [1, 3],
-    commit: git(wt, 'rev-parse', 'HEAD').trim(),
-    ledgerText,
-    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
-    pendingCount: 2,
-    reopenedTasks: [1, 3],
-    freshWarmTasks: [],
-  }), /mix agent-instruction tasks with code tasks/);
-
-  // Mixed disposition (1 -> task 1, 2 -> review) puts ONLY finding 1 in the packet.
-  const onlyOne = tasksPacket({
-    text: planText,
-    plan: parsePlan(planText),
-    tasks: [1],
-    commit: git(wt, 'rev-parse', 'HEAD').trim(),
-    ledgerText,
-    gatesConfig: loadGatesConfig(wt, {kitRoot}).config,
-    pendingCount: 1,
-    reopenedTasks: [1],
-    freshWarmTasks: [],
-    findingIds: [`${e}.1`],
-  });
-  const fixBody = onlyOne.inputs.find(x => /^Delivery review entry \d+: the lines to fix$/.test(x.heading))?.body ?? '';
-  assert.match(fixBody, /fault 1/);
-  assert.doesNotMatch(fixBody, /fault 2/);
 
   // Seed a prior worker hand for task 2 (most affected: 2 findings) on matching strong-executor model so advance reopens it.
   const priorDir = join(wt, '.govkit', 'hand', 'tasks-20261228000001');

@@ -161,8 +161,9 @@ require('fs').writeFileSync(require('path').join(__dirname, 'env.json'), JSON.st
   assert.equal(got.GOVKIT_TEST_KEEP, 'kept');
 });
 
-test('the command-line form starts pi detached and reads its log', async () => {
+test('the command-line form starts pi detached and reads its log', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'fake-pi-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
   const cli = join(dir, 'pi');
   // Records its argv, writes some output, then stays alive briefly so "running" can be seen.
   writeFileSync(cli, `#!${process.execPath}

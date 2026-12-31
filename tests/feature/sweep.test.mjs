@@ -22,6 +22,7 @@ const commitAll = (p, m = 'x') => { git(p, 'add', '-A'); git(p, 'commit', '-q', 
 
 let kit, kitCli, origin, stub, onlyV1;
 let hostHome;   // the folder install() would write the host model file into, so it never reaches the real one
+const templates = {};
 // A stub Paseo: `project ls --json` prints the folders in its `.projects` file; `ls --global --json` prints none.
 before(() => {
   origin = mk('govkit-origin-'); git(origin, 'init', '-q', '--bare');
@@ -38,14 +39,20 @@ before(() => {
   hostHome = mk('govkit-host-');
   const d = mk('govkit-paseo-'); stub = join(d, 'paseo');
   writeFileSync(stub, '#!/bin/sh\nif [ "$1" = project ]; then cat "$0.projects" 2>/dev/null || echo "[]"; else echo "[]"; fi\n', {mode: 0o755});
+  for (const version of ['govkit-v0.1.0', 'govkit-v0.2.0']) {
+    const p = repo(`govkit-tpl-${version}-`);
+    writeFileSync(join(p, 'README.md'), 'x\n'); commitAll(p, 'first');
+    install({project: p, version, cwd: kit, env: {...ENV, HOME: hostHome, XDG_CONFIG_HOME: join(hostHome, '.config')}});
+    commitAll(p, 'install');
+    templates[version] = p;
+  }
 });
 after(() => { for (const d of scratch) rmSync(d, {recursive: true, force: true}); });
 
 const project = (parent, name, version = 'govkit-v0.1.0') => {
-  const p = join(parent, name); mkdirSync(p, {recursive: true}); newRepo(p);
-  writeFileSync(join(p, 'README.md'), 'x\n'); commitAll(p, 'first');
-  install({project: p, version, cwd: kit, env: {...ENV, HOME: hostHome, XDG_CONFIG_HOME: join(hostHome, '.config')}});
-  commitAll(p, 'install'); return p;
+  const p = join(parent, name); mkdirSync(parent, {recursive: true});
+  cpSync(templates[version], p, {recursive: true});
+  return p;
 };
 const sweep = (cwd, args, extra = {}) => spawnSync(process.execPath, [join(cwd, 'govkit', 'bin', 'govkit.mjs'), 'update', '--all', ...args], {cwd, encoding: 'utf8', env: {...ENV, GOVKIT_PASEO_CLI: stub, HOME: mk('govkit-home-'), ...extra}});
 // The library's own sweep, with the same environment the command gets.

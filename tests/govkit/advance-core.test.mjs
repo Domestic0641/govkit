@@ -1,7 +1,7 @@
 // What `govkit advance` decides at each milestone, from plain facts and with no repository; and that a check never carries an effect.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {decideIntent, decideRounds, guardOpen, nextStepOf, decideOpen, planStopOf, deliveryStopOf, planNeedsOwner} from '../../govkit/bin/lib/advance-core.mjs';
+import {decideIntent, decideRounds, guardOpen, nextStepOf, decideOpen, planStopOf, deliveryStopOf, planNeedsOwner, validateSequenceOrder} from '../../govkit/bin/lib/advance-core.mjs';
 import {isReviewConfirmable, isReviewCurrent, testAnswersDue} from '../../govkit/bin/lib/plan-state-core.mjs';
 import {roundsSince, isAgain} from '../../govkit/bin/lib/finding-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
@@ -39,6 +39,14 @@ test('Intent: a sequence that cannot be queued is refused before the item waits'
   const seqRefusal = new Refusal('intent-invalid (retry-safe): change.q2.md: bad.');
   assert.throws(() => decideIntent(t, intent({seq: {refusal: seqRefusal}, plan: parsePlan(INTENT({deps: ['other']}))}), {}), e => e === seqRefusal);
   refused('item-waiting', () => decideIntent(t, intent({plan: parsePlan(INTENT({deps: ['other']}))}), {}), /opens first, but waits on other/);
+  const firstText = INTENT({deps: ['second']}), secondText = INTENT({deps: ['first'], add: 'Notes have tags'});
+  const first = parsePlan(firstText), second = parsePlan(secondText);
+  const seq = {second: {id: 'second', text: secondText, plan: second}};
+  const items = [{id: 'second', validName: true, exists: false, text: secondText, plan: second, intentProblems: []}];
+  assert.throws(
+    () => validateSequenceOrder({firstName: 'first', first, seq, items, order: ['first', 'second'], knownDeps: new Set()}),
+    e => e instanceof Refusal && /^intent-invalid \(retry-safe\):/.test(e.message) && /cycle \((first, second|second, first)\)/.test(e.message),
+  );
 });
 
 test('Intent: the ask shows the draft, the queued items and the notes, and needs the owner\'s yes', () => {
@@ -189,6 +197,7 @@ test('an unwritten plan gives the next step and starts nothing; the plan and pla
   }
   const gappy = facts({plan: parsePlan(PLAN().replace('- **Rejected:** an index, as too big.\n', '')), review: {returned: false, out: []}});
   for (const step of ['plan', 'plan-review']) assert.match(decideOpen(t, step, gappy, {check: true}).result.output, /note: Decisions: "Search" has no Rejected/);
+  assert.doesNotMatch(decideOpen(t, 'plan', facts(), {check: true}).result.output, /note: /);
 });
 
 const REVIEW = route => `entry: ?\nkind: plan-review\nroute: pending\n\n## Findings\n${route === 'findings' ? '- [open] issue' : 'none'}\n`;

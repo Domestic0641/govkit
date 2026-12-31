@@ -95,6 +95,8 @@ const LEFT = [{path: 'a.mjs', rule: RULES[0], entry: 3, owner: 'leave it'}];
 test('V5: a complete answer passes, with a range, a line that runs on, and a note on a "both" module\'s decisions', () => {
   assert.deepEqual(judged(complete()), []);
   assert.deepEqual(judged(complete({a0: answer('a.mjs', RULES[0], {place: '`a.mjs:2-10`'}), a1: '- `a.mjs` · pure decisions, thin I/O: met · `a.mjs:1`\n  · runs on', b1: answer('b.mjs', RULES[1], {verdict: 'not met', mark: '[note] '})})), []);
+  assert.deepEqual(answerForm(parseShape('')), []);
+  assert.deepEqual(answerForm(parseShape('- none: only tests change')), []);
 });
 
 test('V5: each fault is refused by its module and rule', () => {
@@ -307,6 +309,7 @@ test('V2: missedLengths uses integer math (>10% and >50 lines) and lengthsLine f
   assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {}), []);
   assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 50}), []);
   assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 0}), []);
+  assert.deepEqual(missedLengths(lengthPlan({lengths: null}), {'lib/a.mjs': 200}), []);
   assert.equal(lengthsLine(lengthPlan({lengths: null}), {}), '');
   assert.equal(
     lengthsLine(p, {'a.mjs': 3030, 'b.mjs': 110, 'c.mjs': 0}),

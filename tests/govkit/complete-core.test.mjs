@@ -170,6 +170,7 @@ route: findings
 - [accepted] design: a.mjs:2 no owner · instead: split · touches: delivery · why: ignored
 - [dropped] design: a.mjs:3 needless wrapper · in use: wrong output · instead: inline · why: required by caller
 - [note] round 1 note
+- [corrected] proof: a.mjs:4 weak test · instead: tighten · touches: delivery · why: tightened · elsewhere: checked complete.mjs, none found
 
 ---
 

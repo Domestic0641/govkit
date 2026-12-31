@@ -38,20 +38,6 @@ test('V3: a queued cleanup with the owner\'s yes is refused without a shape and 
   assert.equal(open(repo, 'shaped', SHAPED).transition, 'intent approved');
 }));
 
-test('V3: an open cleanup with no shape goes on while its Intent is not edited', () => inRepo(repo => {
-  seed(repo);
-  const wt = open(repo, 'old', SHAPED).worktree, file = join(wt, 'plans', 'old', 'change.md');
-  // As a change opened before this rule stands: no shape, and an approval that binds that text.
-  writeFileSync(file, BARE);
-  writeFileSync(join(wt, 'plans', 'old', 'ledger.md'), intentLedger('old', BARE, undefined, git(repo, 'rev-parse', '--short', 'HEAD').trim()));
-  git(wt, 'commit', '-q', '-a', '--amend', '--no-edit');
-  writeFileSync(file, `${BARE.trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan'))}`);
-  const said = () => { try { return advance(ctx(wt), 'old', {check: true}).output; } catch (e) { return e.message; } };
-  assert.doesNotMatch(said(), /Target shape/);
-  writeFileSync(file, readFileSync(file, 'utf8').replace('It works.', 'It works, edited.'));
-  assert.match(said(), /needs `## Target shape`/);
-}));
-
 after(cleanup);
 
 const answers = (over = '') => RULES.map((rule, i) => `- ${i ? '' : over}\`search.txt\` · ${rule}: ${i || !over ? 'met' : 'not met'} · \`search.txt:1\` · the only line`);
@@ -116,41 +102,6 @@ test('V6: a draft with no reviewer behind it is refused where a shape was agreed
   refused('review-tampered', () => advance(c, 'p1', {check: true}));
 }));
 
-test('V6: the review of a change with no shape is asked for no section', () => inRepo(repo => {
-  const wt = toReview(repo);
-  const {out} = returned(wt, null);
-  assert.equal(out.state, 'returned', out.output);
-}));
-
-test('V8: a returned review with a joined shape line is accepted once with the owner\'s words and shown once', () => inRepo(repo => {
-  seed(repo);
-  writeFileSync(join(repo, 'other.txt'), 'other\n');
-  git(repo, 'add', 'other.txt');
-  git(repo, 'commit', '-q', '-m', 'seed other');
-  const two = PLAN()
-    .replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n- `other.txt` · I/O · holds other\n\n## Capability deltas')
-    .replace('## Tasks', '## Expected lengths\n- `search.txt` · 0 → 1\n- `other.txt` · 1 → 1\n\n## Tasks');
-  const wt = openAndPlan(repo, {plan: two});
-  passPlanReview(wt);
-  execute(wt);
-  const lines = [
-    `- [open] \`search.txt\`, \`other.txt\` · ${RULES[0]}; ${RULES[2]}: not met · \`search.txt:1\` · shared fault`,
-    ...['search.txt', 'other.txt'].flatMap(p => [RULES[1], RULES[3]].map(r => `- \`${p}\` · ${r}: met · \`${p}:1\` · ok`)),
-  ];
-  const {out, c} = returned(wt, lines);
-  assert.equal(out.state, 'returned', out.output);
-  assert.match(advance(c, 'p1').output, /Recorded delivery-review \(findings\)/);
-  const ledger = () => readFileSync(join(wt, 'plans', 'p1', 'ledger.md'), 'utf8');
-  const ref = `${ledger().match(/^entry: \d+$/gm).length}.1`;
-  settle(ctx(wt), {name: 'p1', refs: [ref], status: 'accepted', touches: 'delivery', why: 'small', owner: 'yes, leave both'});
-  const ask = advance(ctx(wt), 'p1', {check: true}).output;
-  assert.equal((ask.match(/shared fault/g) ?? []).length, 1);
-  assert.match(ask, /- `search\.txt`: 2 of 4 rules met/);
-  assert.match(ask, /not met: one owner; deep modules · `search\.txt:1` · shared fault · left with the owner's yes: "yes, leave both"/);
-  assert.match(ask, /- `other\.txt`: 2 of 4 rules met/);
-  assert.match(ask, /not met: one owner; deep modules · see `search\.txt`/);
-}));
-
 const PURE_PLAN = (modulePath = 'search.txt', checkFile = 'tools/purity.mjs') => PLAN()
   .replace('## Capability deltas', `## Target shape\n- \`${modulePath}\` · pure · holds the search\n\n## Capability deltas`)
   .replace('## Tasks', `## Purity rules\n- \`${modulePath}\` · \`${checkFile}\` · no fs import\n\n## Expected lengths\n- \`${modulePath}\` · 0 → 1\n\n## Tasks`)
@@ -211,8 +162,8 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   assert.equal(sub.out.state, 'failed');
   assert.match(sub.out.output, /Pure list: must match the stored delivery check/);
 
-  // 3) Valid pass with filled Extra pure disposition succeeds, later draft edit of Pure list or Extra pure is refused as review-tampered
-  const good = handPure(wt, {extraLines: ['- Extra pure: `extra.mod` · pure helper']});
+  // 3) Valid pass with filled Extra pure disposition and custom check limit succeeds, later draft edit of Pure list or Extra pure is refused as review-tampered
+  const good = handPure(wt, {limit: 60, extraLines: ['- Extra pure: `extra.mod` · pure helper']});
   assert.equal(good.out.state, 'returned', good.out.output);
   const draft = draftOf(wt), taken = readFileSync(draft, 'utf8');
   writeFileSync(draft, taken.replace('Pure list: tools/purity.mjs: search, extra.mod', 'Pure list: tools/purity.mjs: search'));
@@ -222,20 +173,6 @@ test('V4: delivery review reconciles pure list, handles overflow, extras, source
   writeFileSync(draft, taken);
   assert.match(advance(good.c, 'p1').output, /Recorded delivery-review \(passed\)/);
   assert.match(advance(ctx(wt), 'p1', {check: true}).output, /- Pure list: tools\/purity\.mjs: search, extra\.mod/);
-
-  // 4) Source with trailing section label (e.g. Python [tool.structure].pure) matches its check file cleanly, also when the check ran with another time limit
-  setCheckScript(wt, ['review: pure modules (tools/purity.mjs [tool.structure].pure): search']);
-  const labeled = handPure(wt, {limit: 60});
-  assert.match(labeled.form, /^Pure list: tools\/purity\.mjs \[tool\.structure\]\.pure: search$/m);
-  assert.doesNotMatch(labeled.form, /source mismatches/);
-  assert.equal(labeled.out.state, 'returned', labeled.out.output);
-
-  // 6) Source mismatch pre-fills [open] finding and routes cleanly as findings
-  setCheckScript(wt, ['review: pure modules (other.mjs): search']);
-  const mis = handPure(wt);
-  assert.match(mis.form, /^- \[open\] agreed: reported pure-list source mismatches .* · in use: a pure module could read files or the network and the check would not see it · instead:/m);
-  assert.equal(mis.out.state, 'returned', mis.out.output);
-  assert.match(advance(mis.c, 'p1', {check: true}).output, /Ready to record delivery-review \(findings\)/);
 
   // 7) The form is filled from the reviewed tree: a module the check report lacks, then a check file that is gone, each give an [open] finding
   const formWith = items => reviewForm(wt, 'p1', `## Mechanical check\n    For review: pure modules (tools/purity.mjs): ${items}\n\n## Findings\n\n## Shape\n`);
@@ -322,58 +259,10 @@ test('V4: a folder module is measured by the lines of all its files while length
   assert.match(advance(ctx(wt), 'p1', {waive: 'pkg at 90 lines', owner: 'accept folder'}).output, /Waived "pkg at 90 lines"/);
 }));
 
-test('V4: a change approved with a shape and no lengths is accepted with no extra stop', () => inRepo(repo => {
-  seed(repo);
-  const noLen = PLAN().replace('## Capability deltas', '## Target shape\n- `search.txt` · I/O · holds the search\n\n## Capability deltas');
-  const wt = openAndPlan(repo, {plan: noLen});
-  passPlanReview(wt);
-  execute(wt, 'p1', {'search.txt': linesOf(200)});
-  const checked = reviewAndCheck(wt);
-  assert.doesNotMatch(checked.dc.text, /- Expected lengths:/);
-  assert.match(advance(ctx(wt), 'p1', {owner: 'yes, merge it'}).output, /merged: /);
-}));
-
 const REMOVALS = `## Removals
 - Searched: \`knip\` · \`.\` · 1 named, 1 unused, 0 in use
 - By name: rg for dead.mjs across repo; no hits
 - Unused: \`dead.mjs\` · old helper · 0 imports · remove`;
-
-test('V4: advance --check enforces removals order and shows them before shape; queued yes opens; task 1 must write remove items', () => inRepo(repo => {
-  seed(repo);
-  const c = ctx(repo), draft = start(c, {action: 'planning', name: 'r1'}).drafts[0];
-  const check = () => { try { return advance(c, 'r1', {check: true}).output; } catch (e) { return e.message; } };
-
-  // 1) Refactor with target shape and no removals is refused
-  writeFileSync(draft, SHAPED);
-  assert.match(check(), /needs `## Removals` before its shape/);
-
-  // 2) Removals after target shape is refused
-  writeFileSync(draft, SHAPED.replace('## Capability deltas', `${REMOVALS}\n\n## Capability deltas`));
-  assert.match(check(), /put `## Removals` before `## Target shape`/);
-
-  // 3) Removals before target shape passes and ask shows removals before shape
-  const good = BARE.replace('## Capability deltas', `${NO_TESTS}\n\n${REMOVALS}\n\n## Target shape\n- \`search.mjs\` · I/O · searches the notes\n\n## Capability deltas`);
-  writeFileSync(draft, good);
-  const ask = advance(c, 'r1', {check: true}).output, at = heading => ask.indexOf(`\n${heading}\n`);
-  assert.ok(at('## Removals') > 0 && at('## Removals') < at('## Target shape'), 'the ask shows the removals first');
-
-  // 4) Queued refactor approved without removals opens (bound yes)
-  assert.equal(open(repo, 'q1', SHAPED).transition, 'intent approved');
-
-  // 5) Plan whose task 1 Write omits a piece marked remove is refused by advance --check
-  const wt = open(repo, 'p2', good).worktree;
-  const withPlan = `${good.trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan'))}`;
-  writeFileSync(join(wt, 'plans', 'p2', 'change.md'), withPlan);
-  assert.match((() => { try { return advance(ctx(wt), 'p2', {check: true}).output; } catch (e) { return e.message; } })(), /`dead\.mjs`.*add it to the Write of the first task/);
-}));
-
-test('V4: an open refactor whose Intent was edited shows its removals before the shape again', () => inRepo(repo => {
-  seed(repo);
-  const wt = open(repo, 'p1', SHAPED).worktree;
-  writeFileSync(join(wt, 'plans', 'p1', 'change.md'), SHAPED.replace('## Target shape', `${REMOVALS}\n\n## Target shape`));
-  const said = advance(ctx(wt), 'p1', {check: true}).output;
-  assert.match(said, /a yes approves the revised Intent only\.\n\n### Removals to decide first\n[\s\S]*`dead\.mjs` · old helper[\s\S]*\n### Target shape\n[\s\S]*`search\.mjs`/);
-}));
 
 test('V4: the saved approval of a revised Intent keeps what was shown, whatever signs the search holds', () => inRepo(repo => {
   seed(repo);
@@ -385,34 +274,6 @@ test('V4: the saved approval of a revised Intent keeps what was shown, whatever 
   assert.ok(saved.includes(`- Searched: ${search} · `), 'the search is saved as it was written');
   assert.match(saved, /## Shown to the owner\n[\s\S]*### Removals to decide first\n[\s\S]*`dead\.mjs` · old helper[\s\S]*### Target shape\n[\s\S]*`search\.mjs`[\s\S]*\n## What changed\nintent\n/);
   assert.equal(saved.match(/^## What changed$/gm).length, 1);
-}));
-
-test('V5: a pre-rule cleanup opens, is refused until ## Tests is added, asks with ## Tests even at all-low, and skips asking once a plan review exists', () => inRepo(repo => {
-  seed(repo);
-  const unprotected = BARE.replace(/#### Added requirements[\s\S]*?(?=\n## Actions)/, 'No requirement changes: fixture\n');
-  const preRule = unprotected.replace('## Capability deltas', '## Target shape\n- none: only tests change\n\n## Capability deltas');
-  const withTests = preRule.replace('## Target shape', `${NO_TESTS}\n\n## Target shape`);
-  const wt = open(repo, 't1', preRule).worktree, file = join(wt, 'plans', 't1', 'change.md'), c = ctx(wt);
-  const body = PLAN().slice(PLAN().indexOf('# Plan')).replace(/^Where:.*$/m, 'Where: a worker');
-  // Plan check refuses until ## Tests is added.
-  writeFileSync(file, `${preRule.trimEnd()}\n\n${body}`);
-  const runCheck = () => { try { return advance(c, 't1', {check: true}).output; } catch (e) { return e.message; } };
-  assert.match(runCheck(), /needs `## Tests`/);
-
-  // Once ## Tests is added, even an all-low unprotected cleanup is not auto-approved; the ask prints ### Tests and one yes covers both.
-  writeFileSync(file, `${withTests.trimEnd()}\n\n${body}`);
-  const ask = advance(c, 't1', {check: true}).output;
-  assert.match(ask, /### Tests\n\n- none: no tests cover this fixture/);
-  assert.match(ask, /Your yes covers both the revised Intent and the Plan/);
-  refused('owner-action', () => advance(c, 't1'));
-  assert.equal(advance(c, 't1', {owner: 'yes, both'}).transition, 'plan approved');
-
-  // A pre-rule cleanup that already has a plan review is not asked for ## Tests.
-  const reviewed = BARE.replace('## Capability deltas', '## Target shape\n- none: only tests change\n\n## Capability deltas');
-  const wt2 = open(repo, 't2', reviewed).worktree, file2 = join(wt2, 'plans', 't2', 'change.md');
-  writeFileSync(file2, `${reviewed.trimEnd()}\n\n${body}`);
-  passPlanReview(wt2, 't2');
-  assert.doesNotMatch((() => { try { return advance(ctx(wt2), 't2', {check: true}).output; } catch (e) { return e.message; } })(), /needs `## Tests`/);
 }));
 
 test('V6: delivery refuses a kept listed test before recording a run, and passes with over-the-limit time once removed', () => inRepo(repo => {

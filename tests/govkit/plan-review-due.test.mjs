@@ -8,6 +8,7 @@ import {findingsOf, blockersOf, joinFindings, blockingProblem, reviewFindingProb
 import {parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {resultProblem, findingLinesOf, tasksPacket} from '../../govkit/bin/lib/hand-core.mjs';
+import {reviewPacket} from '../../govkit/bin/lib/hand-lifecycle-core.mjs';
 import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {readFileSync} from 'node:fs';
 import {decideOpen} from '../../govkit/bin/lib/advance-core.mjs';
@@ -157,6 +158,24 @@ test('V2: blocking form, wrapped finding joining, packet guidance, tamper refusa
   assert.equal(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, wrapped), null);
   assert.match(resultProblem({unit: 'plan-review', action: 'plan-review', plan: 'p1'}, wrapped.replace('  · in use: crashes on null · instead: add guard\n', '')), /this blocking finding does not say/);
   assert.equal(findingLinesOf(parseLedger(wrapped).entries[0])[0], '- [open] design: a.mjs:10 misses guard · in use: crashes on null · instead: add guard');
+
+  // Delivery review card appears in full packet only; bad reason, missing in use:, settlement status refused; wrapped finding & note-only pass.
+  const card = readFileSync(join(kit, 'cards', 'delivery-review.md'), 'utf8');
+  const whatBlocks = readFileSync(join(kit, 'rules', 'findings.md'), 'utf8').split(/^## What blocks\s*$/m)[1].split(/^## /m)[0].trim();
+  const lastDr = ledger(ent(1, 'delivery-review', 'route: findings', '## Findings\nnone\n'))[0];
+  const basePkt = {unit: 'delivery-review', planName: 'p1', files: [], plan: parsePlan(PLAN()), text: PLAN(), repo: '/r', rel: 'plans/p1/change.md', whatBlocks, cardText: card, levelTextStr: '', evidence: [], last: lastDr, earlier: [lastDr], fromRef: 'a', headRef: 'b', sinceDiff: '', recordsDiff: ''};
+  const fullPkt = reviewPacket({...basePkt, due: 'first', known: false, forcedFresh: false});
+  const checkPkt = reviewPacket({...basePkt, due: 'check', known: true, forcedFresh: false});
+  assert.ok(fullPkt.inputs.some(i => i.heading === 'What blocks' && i.body === whatBlocks));
+  assert.ok(fullPkt.inputs.some(i => i.heading === 'Steps to do' && i.body.includes(card)));
+  assert.ok(checkPkt.inputs.some(i => i.heading === 'What blocks' && i.body === whatBlocks));
+  assert.ok(!checkPkt.inputs.some(i => i.heading === 'Steps to do'));
+  const drRes = body => `entry: ?\nkind: delivery-review\nrecord: plan-ledger\nplan: p1\naction: delivery-review\nroute: pending\nsummary: ok\n\n## Findings\n${body}\n`;
+  assert.match(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, drRes('- [open] no reason here')), /agreed \| requirement \| result \| proof \| design/);
+  assert.match(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, drRes('- [open] result: a.mjs:1 missing harm · instead: fix it')), /in use:/);
+  assert.match(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, drRes('- [accepted] result: bad total')), /only `- \[open\]` or `- \[note\]`/);
+  assert.equal(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, drRes('- [open] result: a.mjs:1 wrapped across\n  two lines · in use: wrong output · instead: keep it together')), null);
+  assert.equal(resultProblem({unit: 'delivery-review', action: 'delivery-review', plan: 'p1'}, drRes('- [note] minor observation')), null);
 
   const draft = newEntry(kit, 'plan-ledger', 'plan-review', {plan: 'p1', action: 'plan-review', route: 'pending', date: '2026-12-24', session: 's1', base: 'abc', summary: 's'});
   assert.doesNotMatch(draft, /evidence: <what> · touches:/, 'no general finding hint in plan-review entry');

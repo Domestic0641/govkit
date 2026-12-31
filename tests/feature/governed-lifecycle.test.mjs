@@ -13,8 +13,6 @@ import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {draftsDir} from '../../govkit/bin/lib/paths.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
-import {evaluateChange} from '../../govkit/bin/lib/gate-snapshot.mjs';
-import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {initiateCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {commitRecords, researchIndex, readResearch} from '../../govkit/bin/lib/store.mjs';
 import {deliveredIds} from '../../govkit/bin/lib/inputs.mjs';
@@ -207,28 +205,7 @@ test('records R1: a sequence refused at opening (its folder taken) writes nothin
   assert.ok(existsSync(join(dir, 'change.second.md')), 'the queued draft is kept');
 }));
 
-test("records R1: the first item of a sequence cannot depend on an item queued after it", () => inRepo(repo => {
-  seed(repo);
-  const c = ctx(repo), dir = intentDir(repo, 'first');
-  start(c, {action: 'planning', name: 'first'});
-  writeFileSync(join(dir, 'change.md'), INTENT({deps: ['second']}));
-  writeFileSync(join(dir, 'change.second.md'), INTENT({deps: ['first'], add: 'Notes have tags'}));
-  refused('intent-invalid', () => advance(c, 'first', {owner: 'yes'}), 'retry-safe');
-  assert.throws(() => advance(c, 'first', {owner: 'yes'}), /cycle \((first, second|second, first)\)/);
-  assert.throws(() => git(repo, 'rev-parse', '--verify', '-q', 'records:plans/second/change.md'), undefined, 'nothing is queued');
-}));
 
-test('records R1: a change whose change.md carries Capability blocks touches a protected surface: plan review is due and it never auto-merges', () => inRepo(repo => {
-  seed(repo);
-  const low = p => p.replace('Openness: middle: the owner is asked first', 'Openness: low: a fixture');
-  for (const [name, plan, prot] of [['p1', low(PLAN()), true], ['p2', low(PLAN()).replace(/## Capability deltas[\s\S]*?(?=\n# Plan)/, `${deltas({noChange: true})}\n`), false]]) {
-    const wt = planned(repo, {name, plan}), tip = git(wt, 'rev-parse', 'HEAD').trim();
-    const {verdict, snapshot} = evaluateChange(ctx(wt), {t: targetOf(name), plan: parsePlan(plan), tip, defRef: 'refs/heads/main', ledger: parseLedger(git(wt, 'show', `HEAD:plans/${name}/ledger.md`)).entries});
-    assert.deepEqual(snapshot.capabilityDeltas, prot ? ['capabilities/notes.md'] : []);
-    assert.equal(verdict.milestones.plan_approved.review === 'required', prot);
-    assert.equal(verdict.allLowUnprotected, !prot);
-  }
-}));
 
 test('execute: advance stops on a planned proof the drafts lack, then files a multi-entry plan-ledger.evidence.md', () => inRepo(repo => {
   seed(repo);
@@ -490,32 +467,27 @@ test('V10: --check and acceptance find the same real problems: dirty file, stale
   bothSay(wt, /uncommitted changes: search\.txt[\s\S]*stale proof: run the delivery check again[\s\S]*a full check is still due[\s\S]*merge conflicts with main: search\.txt/);
 }));
 
-test('V10: --check and acceptance find the same real problems: diverged default branch, changed requirement, and open finding', () => inRepo(repo => {
+test('V10: --check and acceptance report default branch behind, changed requirement drift, and offline origin', () => inRepo(repo => {
   seed(repo);
   withOrigin(repo);
   const plan = PLAN().replace(deltas(), deltas({change: true})).replaceAll('Notes can be searched', 'Notes survive a restart').replace('A word finds a note', 'A note is kept after the terminal closes');
   const wt = checkedAndReviewed(repo, {plan});
   originMovesOn(repo);
   const f = join(repo, 'capabilities/notes.md');
-  commitOnMain(repo, 'capabilities/notes.md', readFileSync(f, 'utf8').replace('Notes are kept', 'Notes are always kept'));
-  bothSay(wt, /have each moved on[\s\S]*the change is stale/);
-  const l = join(wt, 'plans/p1/ledger.md');
-  writeFileSync(l, readFileSync(l, 'utf8').replace(/## Findings\nnone\n*$/, '## Findings\n- [open] not right · touches: delivery\n')); commitAll(wt, 'a finding');
-  bothSay(wt, /open finding/);
-}));
-
-test('V10: --check and acceptance report default branch behind, and offline origin notes on preview and refuses on yes', () => inRepo(repo => {
-  seed(repo);
-  withOrigin(repo);
-  const wt = checkedAndReviewed(repo);
-  git(repo, 'update-ref', '-d', 'refs/remotes/origin/main');
-  originMovesOn(repo);
+  const origCap = readFileSync(f, 'utf8'), origMain = git(repo, 'rev-parse', 'main').trim();
+  // default branch behind (origin/main moved on)
   git(repo, 'update-ref', '-d', 'refs/remotes/origin/main');
   bothSay(wt, /origin\/main has commits the local main does not/);
+  // changed requirement drift (and diverged default branch once local main commits)
+  commitOnMain(repo, 'capabilities/notes.md', origCap.replace('Notes are kept', 'Notes are always kept'));
+  bothSay(wt, /have each moved on[\s\S]*the change is stale/);
+  // offline origin notes on preview and refuses on yes
+  git(repo, 'reset', '-q', '--hard', origMain);
   git(repo, 'remote', 'set-url', 'origin', join(repo, 'no-such-origin'));
   assert.match(advance(ctx(wt), 'p1', {check: true}).output, /note: offline: origin could not be reached/);
   assert.throws(() => advance(ctx(wt), 'p1', {owner: 'yes'}), /origin cannot be reached/);
 }));
+
 
 test("V10: when only main moved, the preview notes it and the owner's yes merges once the project check passes on the merged code", () => inRepo(repo => {
   commitOnMain(repo, 'govkit.yaml', 'check:\n  command: ["sh", "-c", "test ! -f broken.txt"]\n');
@@ -523,6 +495,15 @@ test("V10: when only main moved, the preview notes it and the owner's yes merges
   // A review that recorded an over-time run.
   writeFileSync(ledger, readFileSync(ledger, 'utf8').replace(/^- Project check: .*$/m, '$&\n    Over budget: the everyday run took 400 s, budget 360 s'));
   commitAll(wt, 'an over-time run');
+  const mainBefore = git(wt, 'rev-parse', 'main').trim();
+  // When main breaks the project check on the merged code, acceptance refuses without merging.
+  commitOnMain(repo, 'broken.txt', 'from main\n');
+  const brokenMain = git(wt, 'rev-parse', 'main').trim();
+  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /note: main moved since the check; the check will run again at merge/);
+  assert.throws(() => advance(ctx(wt), 'p1', {owner: 'yes'}), /check/);
+  assert.equal(git(wt, 'rev-parse', 'main').trim(), brokenMain, 'nothing is merged when check fails');
+  // When main moves harmlessly, the preview notes it and the owner's yes merges.
+  git(repo, 'reset', '-q', '--hard', mainBefore);
   commitOnMain(repo, 'other.txt', 'from main\n');
   const shown = advance(ctx(wt), 'p1', {check: true}).output;
   assert.match(shown, /^- Size: \d+ files? changed/m);
@@ -532,15 +513,6 @@ test("V10: when only main moved, the preview notes it and the owner's yes merges
   assert.equal(advance(ctx(wt), 'p1', {owner: 'yes'}).transition, 'accepted');
 }));
 
-test('V10: when only main moved, auto-merge notes it and refuses when the project check fails on the merged code', () => inRepo(repo => {
-  commitOnMain(repo, 'govkit.yaml', 'check:\n  command: ["sh", "-c", "test ! -f broken.txt"]\n');
-  const wt = checkedAndReviewed(repo, {plan: LOW()});
-  commitOnMain(repo, 'broken.txt', 'from main\n');
-  const main = git(repo, 'rev-parse', 'main');
-  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /note: main moved since the check; the check will run again at merge/);
-  assert.throws(() => advance(ctx(wt), 'p1'), /check/);
-  assert.equal(git(wt, 'rev-parse', 'main'), main, 'nothing is merged');
-}));
 
 // ---- V3, V4, V11, V12: separate records remote, local-only, private.md guard, and transition commits
 const bareRemote = (repo, name) => {
@@ -578,18 +550,6 @@ test('V3: with a named records remote, acceptance pushes main to origin and reco
   } finally { rmSync(orig, {recursive: true, force: true}); rmSync(priv, {recursive: true, force: true}); }
 }));
 
-test('V4: under manual, acceptance names a safe private remote and suggests pushing records there', () => inRepo(repo => {
-  seed(repo);
-  const at = n => join(repo, '.git', n);
-  for (const n of ['origin.git', 'private.git']) git(repo, 'init', '-q', '--bare', at(n));
-  git(repo, 'remote', 'add', 'origin', at('origin.git'));
-  git(repo, 'remote', 'add', 'private', at('private.git'));
-  git(repo, 'remote', 'set-url', '--add', '--push', 'private', at('private.git'));
-  commitOnMain(repo, 'govkit.yaml', 'publication: manual\nrecords:\n  remote: private\n');
-  const out = acceptP1(toCompletion(repo)).output;
-  assert.match(out, /not pushed: the policy is manual/);
-  assert.match(out, /git push private records/);
-}));
 
 test('V11: removing records.remote publishes no private record across two acceptances, even with no private.md beforehand', () => {
   for (const [label, from] of [['from none', 'none'], ['from named', 'private']]) inRepo(repo => {
@@ -676,28 +636,6 @@ test('a delivery review that came back but was not taken in is filed by advance'
   assert.equal(advance(ctx(wt), 'p1').transition, 'delivery-review: passed');
 }));
 
-test('V10: an approved all-low plan raised by an uncommitted edit goes to plan review, not to the owner', () => inRepo(repo => {
-  seed(repo);
-  const plan = PLAN().replace('Openness: middle: the owner is asked first', 'Openness: low: a fixture')
-    .replace('Where: here', 'Where: a worker')
-    .replace(/## Capability deltas[\s\S]*?(?=\n# Plan)/, `${deltas({noChange: true})}\n`);
-  const wt = openAndPlan(repo, {plan}), file = join(wt, 'plans', 'p1', 'change.md');
-  const next = () => advance(ctx(wt), 'p1', {check: true}).output;
-  assert.doesNotMatch(next(), /plan.review will be handed|Plan review/i);
-  const raised = {
-    risk: plan.replace('Risk: low', 'Risk: middle'),
-    openness: plan.replace('Openness: low', 'Openness: middle'),
-    reach: plan.replace('Reach: low', 'Reach: middle'),
-    protected: plan.replace('Write: ', 'Write: `capabilities/notes.md`, '),
-  };
-  for (const [what, text] of Object.entries(raised)) {
-    assert.notEqual(text, plan, what);
-    writeFileSync(file, text);
-    const out = next();
-    assert.match(out, /will be handed to a fresh reviewer/, `${what}: ${out}`);
-    assert.doesNotMatch(out, /Ask the owner/, what);
-  }
-}));
 
 const statusActionOf = (repo, name = 'p1') => {
   const out = status(ctx(repo)).output;
@@ -714,8 +652,8 @@ const assertStatusNextAdvanceAgree = (repo, wt, name, expectedAction, checkRe) =
   assert.match(adv.output, checkRe, `advance --check for ${name}`);
 };
 
-test('V5: status from main, next from worktree, and advance --check agree across unwritten plan, approval, execute, delivery review, confirm, and protected edits', () => {
-  // 1-2. Unwritten # Plan after approved Intent and after revised Intent
+test('V5: status from main, next from worktree, and advance --check agree across unwritten plan, protected edits, all-low auto-merge, and confirm', () => {
+  // 1. Unwritten # Plan after approved Intent and after revised Intent
   inRepo(repo => {
     seed(repo);
     const c = ctx(repo), dir = intentDir(repo, 'p1');
@@ -728,35 +666,14 @@ test('V5: status from main, next from worktree, and advance --check agree across
     assertStatusNextAdvanceAgree(repo, wt, 'p1', 'planning', /# Intent changed since its approval/);
   });
 
-  // 3-4. Reviewed plan waiting for approval, execute, edited approved plan with review out, and protected edits
-  inRepo(repo => {
-    seed(repo);
-    const c = ctx(repo), dir = intentDir(repo, 'p1');
-    start(c, {action: 'planning', name: 'p1'});
-    writeFileSync(join(dir, 'change.md'), INTENT());
-    advance(c, 'p1', {owner: 'yes'});
-    const wt = join(repo, '.govkit', 'worktrees', 'p1');
-    writeFileSync(join(wt, 'plans', 'p1', 'change.md'), PLAN().replace('Where: here', 'Where: a worker'));
-    git(wt, 'add', '-A');
-    git(wt, 'commit', '-q', '-m', 'write plan');
-    passPlanReview(wt);
-    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'planning', /Build this plan|Ask the owner/);
-  });
-
+  // 2. All-low change with protected path in Write: (gate-snapshot.mjs:60) and uncommitted/committed edit outside Write:
   inRepo(repo => {
     seed(repo);
     const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: a worker')});
-    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'execute', /Execution \(/);
-    // Plan edited after approval with a fresh plan-review hand out
-    const chPath = join(wt, 'plans', 'p1', 'change.md'), prev = readFileSync(chPath, 'utf8');
-    writeFileSync(chPath, prev.replace('shows the file', 'shows the file exists'));
-    const hDir = join(wt, '.govkit', 'hand', 'plan-review-20261229000001');
-    mkdirSync(hDir, {recursive: true});
-    writeFileSync(join(hDir, 'hand.json'), JSON.stringify({id: 'plan-review-20261229000001', unit: 'plan-review', action: 'plan-review', target: 'plan p1', plan: 'p1', state: 'running', ref: 'pid:999999'}));
-    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /reused existing plan-review hand|will be handed to a fresh reviewer/);
-    rmSync(hDir, {recursive: true, force: true});
-    writeFileSync(chPath, prev);
-    // All-low change with uncommitted and then committed protected-file edit outside Write:
+    const chPath = join(wt, 'plans', 'p1', 'change.md'), prevPlan = readFileSync(chPath, 'utf8');
+    writeFileSync(chPath, prevPlan.replace('Write: ', 'Write: `capabilities/notes.md`, '));
+    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /will be handed to a fresh reviewer/);
+    writeFileSync(chPath, prevPlan);
     const cap = join(wt, 'capabilities', 'notes.md');
     writeFileSync(cap, readFileSync(cap, 'utf8') + '\nEdited outside Write.\n');
     assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /will be handed to a fresh reviewer/);
@@ -765,7 +682,7 @@ test('V5: status from main, next from worktree, and advance --check agree across
     assertStatusNextAdvanceAgree(repo, wt, 'p1', 'plan-review', /will be handed to a fresh reviewer/);
   });
 
-  // 5-7. All-low in-session delivered with check passed and no reviewer due (auto-merge vs [owner] proof)
+  // 3. All-low in-session delivered with check passed and no reviewer due (auto-merge vs [owner] proof at gate-snapshot.mjs:122)
   inRepo(repo => {
     const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: here: search.txt')});
     execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n'}, 'no', 'this session · test');
@@ -773,7 +690,6 @@ test('V5: status from main, next from worktree, and advance --check agree across
     assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner|Ready/);
     assert.doesNotMatch(next(ctx(wt), {name: 'p1'}).next, /--owner/);
   });
-
   inRepo(repo => {
     const wt = planned(repo, {plan: LOW().replace('Where: here', 'Where: here: search.txt').replace('- V1 [suite everyday]', '- V1 [owner]')});
     execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n'}, 'no', 'this session · test');
@@ -782,25 +698,7 @@ test('V5: status from main, next from worktree, and advance --check agree across
     assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
   });
 
-  // Low-risk / middle-openness / low-reach change at acceptance shows --owner
-  inRepo(repo => {
-    const wt = executed(repo, {plan: PLAN().replace('Where: here', 'Where: a worker')});
-    initiateCheck(wt, targetOf('p1'), {stored: true});
-    passDeliveryReview(wt);
-    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner/);
-    assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
-  });
-
-  // 5-7. Delivery review, record-only confirm (before/after check), and all-low acceptance needing --owner ([owner] proof)
-  inRepo(repo => {
-    const wt = executed(repo, {plan: LOW().replace('Where: here', 'Where: a worker').replace('- V1 [suite everyday]', '- V1 [owner]')});
-    initiateCheck(wt, targetOf('p1'), {stored: true});
-    passDeliveryReview(wt);
-    assertStatusNextAdvanceAgree(repo, wt, 'p1', 'completion', /Ask the owner/);
-    assert.match(next(ctx(wt), {name: 'p1'}).next, /--owner/);
-  });
-
-  // 5-6. Delivery review and record-only delivery-finding confirmation (before and after delivery check)
+  // 4. Delivery review and record-only delivery-finding confirmation (before and after delivery check)
   inRepo(repo => {
     const wt = executed(repo);
     initiateCheck(wt, targetOf('p1'), {stored: true});

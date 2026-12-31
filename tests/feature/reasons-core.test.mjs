@@ -1,6 +1,7 @@
 // Reasons required at plan and delivery (reasons-core.mjs), action rules/read (milestones.mjs, hand.mjs), and direct-change warnings (V16, V17, V23).
-import {test} from 'node:test';
-import {fake} from './hand-shared.mjs';
+import {test, after} from 'node:test';
+import {fake, cleanup} from './hand-shared.mjs';
+after(cleanup);
 import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, mkdirSync, unlinkSync} from 'node:fs';
 import {join} from 'node:path';

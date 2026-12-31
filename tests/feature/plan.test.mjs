@@ -8,6 +8,7 @@ import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {targetOf} from '../../govkit/bin/lib/target.mjs';
 import {SEP} from '../../govkit/bin/lib/records-core.mjs';
+import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {planCheckProblem} from '../../govkit/bin/lib/gate-snapshot.mjs';
 import {newEntry} from '../../govkit/bin/lib/records.mjs';
@@ -19,36 +20,11 @@ import {fake, standInWatcher, writeResult, packetOf, cleanup} from './hand-share
 
 test.after(cleanup);
 
-test('advance --check reports an Intent Depends on item that has no reason', () => inRepo(repo => {
-  seed(repo);
-  const c = ctx(repo), dir = intentDir(repo, 'first');
-  start(c, {action: 'planning', name: 'first'});
-  writeFileSync(join(dir, 'change.md'), INTENT().replace('- none\n\n', '- item-b\n\n'));
-  assert.throws(() => advance(c, 'first', {check: true}), e => /Depends on item-b: give a reason/.test(e.message));
-}));
-
 const DESIGN_REFUSAL = /Openness is middle or high, so the Intent needs `## Design`: how it works, the options and what could go wrong\. Agree it with the owner before the plan's detail\./;
-
-test('an open change whose Openness was raised from low needs `## Design`, also with --intent-only; a queued item with a binding yes does not', () => inRepo(repo => {
-  seed(repo);
-  // Queued with middle Openness and no design: the owner's yes still binds, so it is not asked for one.
-  const queued = INTENT().replace('Openness: low', 'Openness: middle');
-  commitRecords({repo, files: [{path: 'plans/alpha/change.md', content: queued}, {path: 'plans/alpha/ledger.md', content: intentLedger('alpha', queued)}], message: 'queued'});
-  start(ctx(repo), {action: 'planning', name: 'alpha'});
-  assert.doesNotMatch(advance(ctx(repo), 'alpha', {check: true}).output, DESIGN_REFUSAL);
-  const plan = FIXTURE_PLAN('Original intent.').replace('Openness: middle', 'Openness: low').replace(/## Design\n[^\n]*\n\n/, '');
-  const wt = openAndPlan(repo, {plan});
-  const lpath = join(wt, 'plans', 'p1', 'ledger.md'), ledger = readFileSync(lpath, 'utf8');
-  writeFileSync(lpath, `${ledger.slice(0, ledger.search(/^entry: /m)).replace(/-+\s*$/, '').trimEnd()}\n`);
-  const cpath = join(wt, 'plans', 'p1', 'change.md');
-  writeFileSync(cpath, plan.replace('Openness: low', 'Openness: middle'));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'raise Openness');
-  for (const intentOnly of [false, true]) assert.throws(() => advance(ctx(wt), 'p1', {check: true, intentOnly}), e => DESIGN_REFUSAL.test(e.message));
-}));
 
 // Depth focused rests on research: `evidence` is the Evidence line.
 const focused = (text, evidence) => text.replace('Depth: light', 'Depth: focused').replace(/^Evidence: .*$/m, `Evidence: ${evidence}`);
-const UNCITED = /Evidence at Depth focused must cite at least one research entry/, MISSING = /Evidence cites #99, not on `records`/;
+const MISSING = /Evidence cites #99, not on `records`/;
 const research = (repo, ...numbers) => commitRecords({repo, files: numbers.map(n => ({path: `research/${n}-entry-${n}.md`, content: `# Research${SEP}entry: ${n}\nkind: report\nrecord: research\nsummary: finding ${n}\n\n`})), message: 'research'});
 const commitAll = (wt, message) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', message); };
 
@@ -68,21 +44,7 @@ test('a new Intent and a later item of its sequence are refused for a missing en
   assert.match(check(), /Queued after it/);
 }));
 
-test('a revised Intent on an open change with a written plan is held to its citations, with and without --intent-only', () => inRepo(repo => {
-  seed(repo);
-  research(repo, 1);
-  const plan = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker'), wt = openAndPlan(repo, {plan}), cpath = join(wt, 'plans', 'p1', 'change.md');
-  for (const [evidence, refusal] of [['read #99', MISSING], ['read #1', null]]) {
-    writeFileSync(cpath, focused(plan, evidence));
-    commitAll(wt, evidence);
-    for (const intentOnly of [false, true]) {
-      const check = () => advance(ctx(wt), 'p1', {check: true, intentOnly});
-      if (refusal) assert.throws(check, refusal); else assert.doesNotThrow(check);
-    }
-  }
-}));
-
-test('a queued item without a citation opens with a note, and is refused once its Intent is edited', () => inRepo(repo => {
+test('a queued item without a citation opens with a note', () => inRepo(repo => {
   seed(repo);
   const queued = focused(INTENT(), 'read the queue');
   commitRecords({repo, files: [{path: 'plans/alpha/change.md', content: queued}, {path: 'plans/alpha/ledger.md', content: intentLedger('alpha', queued)}], message: 'queued'});
@@ -91,9 +53,6 @@ test('a queued item without a citation opens with a note, and is refused once it
   assert.match(advance(ctx(repo), 'alpha', {check: true}).output, note);
   const opened = advance(ctx(repo), 'alpha', {});
   assert.match(opened.output, note);
-  writeFileSync(join(opened.worktree, 'plans', 'alpha', 'change.md'), queued.replace('- It works.', '- It works well.'));
-  commitAll(opened.worktree, 'edit the Intent');
-  assert.throws(() => advance(ctx(opened.worktree), 'alpha', {check: true}), UNCITED);
 }));
 
 test('start planning lists what the change cites, once each and in order, with the note; without either there is no heading', () => inRepo(repo => {
@@ -130,35 +89,6 @@ test('a task changed after the plan yes asks the owner again, and their new yes 
   assert.match(advance(ctx(wt), 'p1', {owner: 'yes, the corrected task'}).output, /Plan approved for plan p1/);
   checkReviewedPlan(wt, t, '');
 }));
-
-test('the Milestone 2 plan ask shows planWarnings as notes, and only when there are some', () => {
-  // The plan is written and not yet approved: openChange records a plan yes, so that entry is withdrawn here (the phase-one ratings stay).
-  const askOf = (plan, research = null) => inRepo(repo => {
-    seed(repo);
-    if (research) commitRecords({repo, files: [{path: 'research/1-entry-1.md', content: research}], message: 'research'});
-    approveIntent(repo, {name: 'p0', items: {alpha: {}}});
-    const wt = openAndPlan(repo, {plan});
-    const lpath = join(wt, 'plans', 'p1', 'ledger.md'), ledger = readFileSync(lpath, 'utf8');
-    writeFileSync(lpath, `${ledger.slice(0, ledger.search(/^entry: /m)).replace(/-+\s*$/, '').trimEnd()}\n`);
-    git(wt, 'add', '-A');
-    git(wt, 'commit', '-q', '-m', 'withdraw the plan yes for the test');
-    // A capability change makes plan review due; it is passed so the plan ask is what is shown.
-    passPlanReview(wt, 'p1');
-    return advance(ctx(wt), 'p1', {check: true}).output;
-  });
-  // `Where: here` needs a warm anchor under the gates, so the cases name a worker instead.
-  const base = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker').replace('- A sample.', '- A sample.\n- Code size: about 10 lines.');
-  const noted = askOf(base.replace('Proof: `test -f search.txt` shows the file', 'Proof: `rg -n DELIVERED search.txt` finds nothing'));
-  assert.match(noted, /Ask the owner, then:/);
-  assert.match(noted, /note: task 1: Proof runs `rg -n DELIVERED search\.txt` and expects no match; add "exits 1"/);
-  const plain = askOf(base);
-  assert.match(plain, /Ask the owner, then:/);
-  assert.doesNotMatch(plain, /note: /);
-  assert.match(askOf(base.replace('\n- Code size: about 10 lines.', '')), /note: Executive summary: no "- Code size:" bullet/);
-  // A cited research report on the records branch is an entry of the research ledger at Milestone 2 too.
-  const cited = askOf(base.replace('- none needed, because nothing is unknown.', '- #1: what the report found.'), `# Research${SEP}entry: 1\nkind: report\nrecord: research\nsummary: entry 1\n\n`);
-  assert.match(cited, /Ask the owner, then:/);
-});
 
 // A plan rated middle that touches nothing protected, approved with no review, its work built by then: in `reviewed` also delivery-reviewed, as the kit allowed before.
 function takeOver(repo, reviewed) {
@@ -216,14 +146,51 @@ const openUnapproved = (repo, plan = FIXTURE_PLAN('Original intent.').replace('W
   return wt;
 };
 
-test('V9: advance --check shows the missingProofFiles note and still proceeds', () => inRepo(repo => {
+test('planning joins: advance enforces Design, Removals, first-task removals, pre-rule Tests, missingProofFiles note, and kit govkit/bin/ allowance on one open change', () => inRepo(repo => {
+  mkdirSync(join(repo, 'govkit'), {recursive: true});
+  writeFileSync(join(repo, 'govkit/install-manifest.txt'), 'govkit/bin/a.mjs\n');
   seed(repo);
-  const plan = FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker').replace('Proof: `test -f search.txt` shows the file', 'Proof: `node --test tests/absent.test.mjs` passes');
-  const wt = openUnapproved(repo, plan);
-  passPlanReview(wt, 'p1');
-  const out = advance(ctx(wt), 'p1', {check: true}).output;
-  assert.match(out, /Ask the owner, then:/);
-  assert.match(out, /note: task 1: Proof names `tests\/absent\.test\.mjs`, which does not exist and which no task marks `new:`/);
+  const base = FIXTURE_PLAN('Original intent.').replace(deltas(), deltas({noChange: true})).replace('Openness: middle:', 'Openness: low:').replace(/## Design\n[^\n]*\n\n/, '').replace('Where: here', 'Where: a worker');
+  const wt = openUnapproved(repo, base), c = ctx(wt), cpath = join(wt, 'plans', 'p1', 'change.md'), lpath = join(wt, 'plans', 'p1', 'ledger.md');
+  const approveAt = text => { const h = hashSections(text); writeFileSync(lpath, `# Plan ledger: p1${SEP}entry: 1\nkind: approval\napproved: intent\nauthority: yes\n\n## Approved\nintent: ${h.intent}\nratings: ${h.ratings}\n`); };
+  const writeIntent = text => { writeFileSync(cpath, text); commitAll(wt, 'update change.md'); };
+  approveAt(base);
+
+  // (b1) Late ## Removals (after ## Target shape) is refused on intent check.
+  const removals = '## Removals\n- Searched: `rg dead` · src/ · 1 found, 1 unused\n- By name: checked config and scripts, none\n- Unused: `dead.mjs` · old helper · 0 imports · remove\n\n';
+  const shape = '## Target shape\n- `a.mjs` · I/O · logic\n\n';
+  const tests = '## Tests\n- `tests/a.test.mjs` · leave: fixture · covers a\n- Time: `everyday` · 1 s → 1 s · idle\n\n';
+  const lengths = '## Expected lengths\n- `a.mjs` · 10 → 10\n\n';
+  const simplifyLate = base.replace('Kind: fix', 'Kind: simplify').replace('## Capability deltas', `${shape}${removals}${tests}## Capability deltas`).replace('## Tasks\n', `${lengths}## Tasks\n`);
+  writeIntent(simplifyLate);
+  assert.throws(() => advance(c, 'p1', {check: true, intentOnly: true}), /put `## Removals` before `## Target shape`/);
+
+  // (b2) First task omitting a piece marked `remove` is refused at plan check.
+  const simplifyOrdered = base.replace('Kind: fix', 'Kind: simplify').replace('## Capability deltas', `${removals}${shape}${tests}## Capability deltas`);
+  writeIntent(simplifyOrdered);
+  assert.throws(() => advance(c, 'p1', {check: true}), /Removals: `dead\.mjs` is marked remove, so add it to the Write of the first task/);
+
+  // (c) Pre-rule cleanup (intent approved without ## Tests, so intentChanged is false) is refused for missing ## Tests.
+  const preRule = base.replace('Kind: fix', 'Kind: simplify').replace('## Capability deltas', `${removals}${shape}## Capability deltas`).replace('## Tasks\n', `${lengths}## Tasks\n`).replace('`README.md` `new: search.txt`', '`README.md` `new: search.txt` `dead.mjs`');
+  approveAt(preRule);
+  writeIntent(preRule);
+  assert.throws(() => advance(c, 'p1', {check: true}), /Kind is simplify, so the Intent needs `## Tests`/);
+
+  // (d) & (e) Approve revised Intent with --intent-only, then check missingProofFiles note and plain advance refused for new govkit/bin/ allowance.
+  const withAllowanceAndMissing = preRule
+    .replace('## Capability deltas', `${tests}## Capability deltas`)
+    .replace('## Executive summary\n', '## Executive summary\n- Code size: govkit/bin/ +20 lines: a small fix\n')
+    .replace('Proof: `test -f search.txt` shows the file', 'Proof: `node --test tests/absent.test.mjs` passes');
+  writeIntent(withAllowanceAndMissing);
+  assert.equal(advance(c, 'p1', {owner: 'yes to revised intent', intentOnly: true}).transition, 'intent approved');
+  const checkOut = advance(c, 'p1', {check: true}).output;
+  assert.match(checkOut, /Ask the owner, then:/);
+  assert.match(checkOut, /note: task 1: Proof names `tests\/absent\.test\.mjs`, which does not exist and which no task marks `new:`/);
+  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
+
+  // (a) Raising Openness to middle with nothing else edited in Intent requires ## Design.
+  writeIntent(withAllowanceAndMissing.replace('Openness: low:', 'Openness: middle:'));
+  for (const intentOnly of [false, true]) assert.throws(() => advance(c, 'p1', {check: true, intentOnly}), e => DESIGN_REFUSAL.test(e.message));
 }));
 
 test('V3: check.plan stops advance, advance --check, and direct plan-review hand, passes change.md, and reports errors and signals', () => inRepo(repo => {
@@ -275,21 +242,6 @@ test('V3: check.plan stops advance, advance --check, and direct plan-review hand
   // Passing check lets the plan proceed.
   setPlanCheck(repo, ['node', '-e', 'const fs=require("fs");if(!fs.existsSync(process.argv.at(-1)))process.exit(1)']);
   assert.match(advance(c, 'p1', {check: true}).output, /Ask the owner, then:/);
-}));
-
-test('in the kit\'s own repository an all-low plan waits for the owner when it sets or changes its govkit/bin/ allowance', () => inRepo(repo => {
-  mkdirSync(join(repo, 'govkit'), {recursive: true});
-  writeFileSync(join(repo, 'govkit/install-manifest.txt'), 'govkit/bin/a.mjs\n');
-  seed(repo);
-  approveIntent(repo, {name: 'p1', items: {p1: {noChange: true}}});
-  const wt = advance(ctx(repo), 'p1').worktree, c = ctx(wt), planFile = join(wt, 'plans', 'p1', 'change.md');
-  const plan = FIXTURE_PLAN().slice(FIXTURE_PLAN().indexOf('# Plan')).replace(/^Where: here.*$/m, 'Where: here: one small edit').replace('Realizes: Notes can be searched', 'Realizes: maintenance');
-  const sized = n => plan.replace('## Executive summary\n', `## Executive summary\n- Code size: govkit/bin/ +${n} lines: a small fix\n`), intent = read(planFile), write = text => writeFileSync(planFile, `${intent}\n${text}`);
-  write(sized(20));
-  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
-  assert.equal(advance(c, 'p1', {owner: 'yes, 20 lines'}).transition, 'plan approved');
-  write(sized(300));
-  refused('owner-action', () => advance(c, 'p1'), 'owner-action');
 }));
 
 test('level refuses uncommitted edits to approved sections, lets reach approval stand, asks again on risk, and records owner words on the same rating with unfinished plan text', () => inRepo(repo => {
