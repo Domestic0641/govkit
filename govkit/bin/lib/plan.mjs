@@ -209,11 +209,20 @@ function parseNoneSection(text) {
 export const requirementNames = caps => [...new Set((caps ?? []).flatMap(c => c.ops.map(o => o.name)))];
 export const realizesOf = text => String(text ?? '').split(';').map(x => x.trim()).filter(Boolean);
 const topBullets = text => { const out = []; for (const l of String(text ?? '').split('\n')) { if (/^- /.test(l)) out.push(l.slice(2)); else if (out.length && l.trim() && !/^#{1,6} /.test(l)) out[out.length - 1] += ` ${l.trim()}`; } return out.map(collapse); };
+const ASSUMES_RE = /^(.*?)\s*\((not checked|checked:\s*(.+?)|tried:\s*(.+?)|not checked:\s*(.+?))\)\s*\.?$/i;
+const splitIfWrong = s => { const m = /^([\s\S]*?);\s*if wrong:\s*([\s\S]*)$/i.exec(s); return m ? [m[1].trim(), m[2].trim(), true] : [s, '', false]; };
+const flag = (k, on) => on ? {[k]: true} : {};
+function parseAssumption(body) {
+  const c = ASSUMES_RE.exec(body), [text, ifWrong, has] = splitIfWrong(c ? c[1] : body);
+  if (!c) return body.trim() ? {text, checked: false, how: '', ...(has ? {ifWrong} : {}), noEnding: true} : null;
+  if (!c[1]) return null;
+  return {text, checked: !/^not checked/i.test(c[2]), how: c[3] ?? c[4] ?? c[5] ?? '', ...flag('tried', c[4] !== undefined), ...flag('deferred', c[5] !== undefined), ...(has ? {ifWrong} : {})};
+}
 function parseRisks(text) {
   const none = parseNoneSection(text), assumptions = [], risks = [], bad = [];
   if (!none.none) for (const b of topBullets(text)) {
     const a = /^Assumes:\s*(.*)$/i.exec(b), r = /^Risk:\s*(.*)$/i.exec(b);
-    if (a) { const c = /^(.*?)\s*\((not checked|checked:\s*(.+?))\)\s*\.?$/i.exec(a[1]); if (c && c[1]) assumptions.push({text: c[1], checked: !/^not checked$/i.test(c[2]), how: c[3] ?? ''}); else bad.push(`"${quote(b)}" does not end with "(checked: <how>)" or "(not checked)"`); }
+    if (a) { const parsed = parseAssumption(a[1]); if (parsed) assumptions.push(parsed); if (!parsed || (parsed.noEnding && !Object.hasOwn(parsed, 'ifWrong'))) bad.push(`"${quote(b)}" does not end with "(checked: <how>)" or "(not checked)"`); }
     else if (r) { const at = r[1].search(/→|->/), cause = at < 0 ? '' : r[1].slice(0, at).trim(), limit = at < 0 ? '' : r[1].slice(at).replace(/^(→|->)\s*/, '').trim(); if (cause && limit) risks.push({text: cause, limit}); else bad.push(`"${quote(b)}" has no "→ <what limits the damage>"`); }
     else bad.push(`"${quote(b)}" starts with neither "Assumes:" nor "Risk:"`);
   }

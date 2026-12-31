@@ -1092,3 +1092,114 @@ test('effectiveTaskProfile defaults omitted Profile on instruction-only tasks to
   const explicit = parsePlan(text + 'Profile: executor: wrong slot\n');
   assert.match(checkPlan(explicit, {gatesConfig: config}).join('\n'), /only agent instructions, so name a planner tier/);
 });
+
+// ---- V1: stricter Assumes: parsing and focused pre-review trial refusals
+const trialErrs = (text, opts = {}) => checkPlan(parsePlan(text), {...planCtx(), ...opts}).filter(m => m.startsWith('Risks and assumptions:'));
+const withAssumes = (...lines) => mutate(PLAN, '- Assumes: the notes file stays small (checked: read the sample)', lines.join('\n'));
+const withShape = (lengths, timeLine = '') => {
+  const withTests = timeLine ? PLAN.replace('# Plan\n', `## Tests\n- \`everyday\` · with the code · covers unit tests\n- ${timeLine}\n\n# Plan\n`) : PLAN;
+  const withTarget = lengths ? withTests.replace('# Plan\n', `## Target shape\n- \`src/a.mjs\` · pure · logic\n- \`src/b.mjs\` · pure · helpers\n\n# Plan\n`) : withTests;
+  return lengths ? withTarget.replace('## Risks and assumptions', `## Expected lengths\n${lengths}\n\n## Risks and assumptions`) : withTarget;
+};
+
+test('V1: refuses missing trials for Expected lengths, distinct Assumes targets, and faster-set Time lines', () => {
+  const el = withShape('- `src/a.mjs` · 100 → 120\n- `src/b.mjs` · 0 → 80');
+  assert.match(trialErrs(el).join('\n'), /Expected lengths.*no valid "size" trial or deferred record.*lengths/);
+  assert.deepEqual(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: split module sizes fit expected lengths (tried: new design · split one fn in /tmp · result: 95 lines · target: <= 120 lines)')), []);
+  assert.deepEqual(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the expected lengths hold; if wrong: files are too long (not checked: no function is divided yet · task 1 · stop: ask the owner)')), []);
+  assert.match(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the new module loads on the host; if wrong: fails (not checked: no host here · task 1 · stop: load fails)')).join('\n'), /Expected lengths.*no valid "size" trial or deferred record/);
+  assert.match(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the command line accepts the flag; if wrong: tool fails (tried: new design · tool --flag · result: the tool accepts the call)')).join('\n'), /Expected lengths.*no valid "size" trial or deferred record/);
+  assert.match(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the test set can be split over two workers; if wrong: slower (tried: new design · run split · result: both finish cleanly)')).join('\n'), /Expected lengths.*no valid "size" trial or deferred record/);
+  // Separate fields never merge into invented figures ("Windows 11" + "line endings" != "11 line")
+  assert.match(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the importer works on Windows 11; if wrong: rows merge (not checked: line endings depend on the host · task 1 · stop: rows merge)')).join('\n'), /Expected lengths.*no valid "size" trial or deferred record/);
+  assert.match(trialErrs(el.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: the importer works on Windows 11; if wrong: rows merge (tried: new design · import CSV · result: line endings preserved)')).join('\n'), /Expected lengths.*no valid "size" trial or deferred record/);
+
+  const fast = withShape('', 'Time: `everyday` · 20 s → 15 s · quiet machine');
+  assert.match(trialErrs(fast).join('\n'), /target "<= 15 s" \(Time: `everyday`\)/);
+  assert.deepEqual(trialErrs(fast.replace('- Assumes: the notes file stays small (checked: read the sample)', '- Assumes: everyday stays within 15 s (tried: new design · node test · result: 12000 ms · target: <= 15 s)')), []);
+
+  // Stay-as-fast Time line (target >= today) passes untouched
+  assert.deepEqual(trialErrs(withShape('', 'Time: `everyday` · 15 s → 15 s · quiet machine')), []);
+  assert.deepEqual(trialErrs(withShape('', 'Time: `everyday` · 10 s → 15 s · quiet machine')), []);
+});
+
+test('V1: refuses incomplete ; if wrong: claims including missing ending, bare not checked, bad deferral, empty result', () => {
+  for (const [label, line, re] of [
+    ['no ending at all', '- Assumes: foo works; if wrong: bar breaks', /without "\(tried: \.\.\.\)" or "\(not checked: \.\.\.\)"/],
+    ['bare (not checked)', '- Assumes: foo works; if wrong: bar breaks (not checked)', /needs "\(tried: \.\.\.\)" or "\(not checked: <why>/],
+    ['(checked: ...) on if wrong', '- Assumes: foo works; if wrong: bar breaks (checked: docs)', /needs "\(tried: \.\.\.\)" or "\(not checked: <why>/],
+    ['deferral missing why', '- Assumes: foo works; if wrong: bar breaks (not checked: · task 1 · stop: it fails)', /lacks <why>/],
+    ['deferral omitted why field', '- Assumes: foo works; if wrong: bar breaks (not checked: task 1 · stop: ask)', /lacks <why>/],
+    ['deferral invalid task', '- Assumes: foo works; if wrong: bar breaks (not checked: later · task 9 · stop: it fails)', /valid "task <n>"/],
+    ['deferral missing stop', '- Assumes: foo works; if wrong: bar breaks (not checked: later · task 1 · stop: )', /non-empty "stop:"/],
+    ['trial omitted way field', '- Assumes: foo works; if wrong: bar breaks (tried: new design · result: works)', /lacks command or way tried/],
+    ['trial empty result', '- Assumes: foo works; if wrong: bar breaks (tried: new design · cmd · result: )', /non-empty "result:"/],
+    ['trial bad kind', '- Assumes: foo works; if wrong: bar breaks (tried: guess · cmd · result: ok)', /"new design" or "today's code"/],
+  ]) {
+    assert.match(trialErrs(withAssumes(line)).join('\n'), re, label);
+  }
+  // Non-numeric trial with result in words passes
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: the host accepts the flag; if wrong: tool fails (tried: new design · tool --flag · result: the tool accepts the call)')), []);
+  // Valid deferral passes, including a reason that starts with a task number
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: the host accepts the flag; if wrong: tool fails (not checked: no token here · task 1 · stop: call returns 400)')), []);
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: the loader works; if wrong: run fails (not checked: task 1 builds the loader it needs · task 2 · stop: ask)')), []);
+  // Plain fact with over/above passes
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: the host refuses files over 100 MB (checked: its documentation)')), []);
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: limits stay above 50 ms (checked: its documentation)')), []);
+});
+
+test('V1: easy everyday trial does not clear next/status targets (in-memory reshape-next-step fixture)', () => {
+  const base = withAssumes(
+    '- Assumes: lazy evaluateChange keeps `next` <= 251 ms and `status` <= 1,431 ms (checked: estimate)',
+    '- Assumes: `everyday` stays fast; if wrong: slow CI (tried: new design · node tools/check.mjs --quick · result: 100 ms · target: <= 10 s)',
+  );
+  const errs = trialErrs(base).join('\n');
+  assert.match(errs, /target "<= 251 ms".*has no matching/);
+  assert.match(errs, /target "<= 1,431 ms".*has no matching/);
+  // Result of an easy trial matching another target's figure does not clear that target
+  const sameRes = withAssumes(
+    '- Assumes: status stays <= 5 s (checked: baseline)',
+    '- Assumes: `everyday` stays fast (tried: new design · node test · result: 5 s · target: <= 10 s)',
+  );
+  assert.match(trialErrs(sameRes).join('\n'), /target "<= 5 s".*has no matching/);
+  // Cross-field figure ("Windows 11" + "line endings") neither clears a real target nor invents one
+  const crossField = withAssumes(
+    '- Assumes: the helper stays <= 11 lines (checked: estimate)',
+    '- Assumes: the importer works on Windows 11; if wrong: rows merge (not checked: line endings depend on the host · task 1 · stop: rows merge)',
+  );
+  assert.match(trialErrs(crossField).join('\n'), /target "<= 11 lines".*has no matching/);
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: coverage stays at least 90 (checked: line coverage report)')), []);
+  const fixed = withAssumes(
+    '- Assumes: lazy evaluateChange keeps `next` <= 251 ms (tried: new design · bench next · result: 0.2 s · target: <= 251 ms)',
+    '- Assumes: lazy evaluateChange keeps `status` <= 1,431 ms (tried: new design · bench status · result: 1.2 s · target: <= 1,431 ms)',
+  );
+  assert.deepEqual(trialErrs(fixed), []);
+});
+
+test('V1: numeric trials enforce new design, leading figure only, unit match, and floor comparators (4.3, 4.4, 7.5, 8.3)', () => {
+  // Assumes figure with no readable ending is refused; no figure stays a note only
+  for (const line of ['- Assumes: status stays <= 251 ms', '- Assumes: status stays <= 251 ms (measured 3x on 2026-12-29)', '- Assumes: status stays <= 251 ms (checked: baseline) extra']) {
+    assert.match(trialErrs(withAssumes(line)).join('\n'), /target "<= 251 ms".*has no matching/, line);
+  }
+  // Target only in trial's target: part (without ; if wrong:) is checked for both failing result and today's code
+  assert.match(trialErrs(withAssumes('- Assumes: status stays fast (tried: new design · bench · result: 9 s · target: <= 5 s)')).join('\n'), /does not meet target/);
+  assert.match(trialErrs(withAssumes('- Assumes: status stays fast (tried: today\'s code · bench · result: 3 s · target: <= 5 s)')).join('\n'), /cannot be tried on "today's code"/);
+  // today's code refused for numeric target
+  assert.match(trialErrs(withAssumes('- Assumes: stays <= 5 s (tried: today\'s code · bench · result: 3 s · target: <= 5 s)')).join('\n'), /cannot be tried on "today's code"/);
+  // non-numeric result refused (4.4)
+  assert.match(trialErrs(withAssumes('- Assumes: stays <= 5 s (tried: new design · bench · result: fast enough · target: <= 5 s)')).join('\n'), /must start with a figure/);
+  // wrong-unit result refused (4.4)
+  assert.match(trialErrs(withAssumes('- Assumes: stays <= 5 s (tried: new design · bench · result: 3 lines · target: <= 5 s)')).join('\n'), /wrong unit/);
+  // over-target result refused
+  assert.match(trialErrs(withAssumes('- Assumes: stays <= 5 s (tried: new design · bench · result: 6 s · target: <= 5 s)')).join('\n'), /does not meet target/);
+  // multi-figure result compares only the leading figure (4.3)
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: growth <= +120 lines (tried: new design · wc -l · result: +109 lines total, plan.mjs 442 lines · target: <= +120 lines)')), []);
+  assert.match(trialErrs(withAssumes('- Assumes: growth <= +120 lines (tried: new design · wc -l · result: +130 lines total, plan.mjs 50 lines · target: <= +120 lines)')).join('\n'), /does not meet target/);
+  // floor comparator (8.3): 95 passes, 80 refused
+  assert.deepEqual(trialErrs(withAssumes('- Assumes: coverage is at least 90 lines (tried: new design · check · result: 95 lines · target: >= 90 lines)')), []);
+  assert.match(trialErrs(withAssumes('- Assumes: coverage is at least 90 lines (tried: new design · check · result: 80 lines · target: >= 90 lines)')).join('\n'), /does not meet target/);
+  // all-low unprotected change exempt
+  const config = readGatesConfigFromText(readFileSync(new URL('../../govkit/config/gates.yaml', import.meta.url), 'utf8')).config;
+  const low = `# Intent\n## Ratings & models\nRisk: low: bounded\nOpenness: low: known\nReach: low: local\n## Capability deltas\nnone\n# Plan\n## Executive summary\n- Small.\n## Risks and assumptions\n- Assumes: stays <= 5 s; if wrong: slow\n## Parts affected\n- \`src/a.mjs\`: code\n## Tasks\n### 1. Change\nRealizes: Executive summary\nWrite: \`src/a.mjs\`\nRead: none\nVerify: command\n- 1.1 \`src/a.mjs\`: changed\nProof: \`node test.mjs\` passes\nWhere: here: parser boundary\n`;
+  assert.deepEqual(trialErrs(low, {gatesConfig: config}), []);
+});

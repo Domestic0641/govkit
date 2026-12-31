@@ -27,13 +27,13 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 
 #### Scenario: Plan checks stop only for substance
 - WHEN `advance` checks a plan that is not written yet or has only format gaps
-- THEN it names the next step or lists the gaps as notes, and refuses only for a missing decision, reason, task, proof or approval, a worker's task that lists a path no worker may write, or a failure of the plan check the project names in its settings
+- THEN it names the next step or lists the gaps as notes, and refuses only for a missing decision, reason, task, proof or approval, a worker's task that lists a path no worker may write, a missing, baseline-only or failing pre-review trial for `## Expected lengths`, a comparator-and-unit figure in `Assumes:`, or a `Time:` line promising a faster set, or an incomplete make-or-break assumption (all-low changes exempt), or a failure of the plan check the project names in its settings
 
 #### Scenario: A change already merged reads as finished
 - WHEN a change's accepted work is in the default branch and its old branch still exists
 - THEN `next` and `status` show it as finished and never ask for its acceptance again
 
-(plan `plans-pass-first-time`)
+(plan `planner-proof-standards`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
 Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, and protected surfaces cover only governance boundaries.

@@ -7,6 +7,8 @@ import {codeSizeOf} from './change-report-core.mjs';
 import {planReasons} from './reasons-core.mjs';
 import {commandsFor} from './proof-results.mjs';
 import {ACTIONS_LABEL, FACTORS, PLAN_FORMAT, VERIFY_MODES, isPlanFormat, placeholderIn, startsNone, quote, partOf, deltaProblems, requirementNames, realizesOf, parseRatings, effectiveTaskProfile, writePathsOf, isHereTask, follows} from './plan.mjs';
+import {expectedLengths} from './shape-core.mjs';
+import {parseRefactorTests} from './refactor-tests-core.mjs';
 
 const MEANING_LABELS = ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'Not included', 'Research relied on'];
 const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'], FACTOR_LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'};
@@ -186,6 +188,110 @@ const resolvePlanFormat = (p, format) => isPlanFormat(format) ? format : format 
 const checkAlternatives = (p, present, out) => { if (present.has('Simpler alternatives considered') && !(p.alternatives ?? []).length) out.push('Simpler alternatives considered: holds no bullet; give one to three simpler options, or one bullet saying this is the simplest way, and why'); };
 const DEFAULT_PLAN_OPTIONS = {research: null, placeholders: [], forAsk: false, due: null, format: undefined, gatesConfig: null, ceiling: null, kitSource: false};
 
+const UNITS = {
+  ms: ['time', 1], s: ['time', 1000], sec: ['time', 1000], second: ['time', 1000], seconds: ['time', 1000],
+  min: ['time', 60000], minute: ['time', 60000], minutes: ['time', 60000],
+  line: ['lines', 1], lines: ['lines', 1], kb: ['bytes', 1], mb: ['bytes', 1024], gb: ['bytes', 1048576],
+  $: ['money', 100], usd: ['money', 100], dollar: ['money', 100], dollars: ['money', 100],
+  cent: ['money', 1], cents: ['money', 1], token: ['tokens', 1], tokens: ['tokens', 1],
+};
+const NUM_STR = '([+-]?\\d[\\d,]*(?:\\.\\d+)?)';
+const UNIT_STR = '(ms|seconds?|sec|minutes?|min|s|lines?|kb|mb|gb|usd|dollars?|cents?|tokens?)';
+const FIG_RE = new RegExp(`\\$\\s*${NUM_STR}|${NUM_STR}\\s*${UNIT_STR}\\b`, 'gi');
+const LEADING_FIG_RE = new RegExp(`^(?:\\$\\s*${NUM_STR}|${NUM_STR}\\s*${UNIT_STR}\\b)`, 'i');
+const PREFIX_OP = '(<=|>=|≤|≥|<|(?<!-)>|at\\s+most|at\\s+least|under|within|no\\s+more\\s+than|no\\s+longer\\s+than|at\\s+or\\s+below|below|maximum|max|up\\s+to)';
+const SUFFIX_OP = '(or\\s+less|at\\s+most|maximum|max|budget|cap|limit|ceiling)';
+const PREFIX_RE = new RegExp(`${PREFIX_OP}\\s*(?:\\$\\s*${NUM_STR}|${NUM_STR}\\s*${UNIT_STR}\\b)`, 'gi');
+const SUFFIX_RE = new RegExp(`(?:\\$\\s*${NUM_STR}|${NUM_STR}\\s*${UNIT_STR}\\b)\\s*${SUFFIX_OP}\\b`, 'gi');
+
+const toNum = s => Number(String(s).replace(/,/g, ''));
+const normOp = op => { const k = op.toLowerCase().replace(/\s+/g, ' '); return (k === '>=' || k === '≥' || k === 'at least') ? 'ge' : k === '>' ? 'gt' : (k === '<' || k === 'under' || k === 'below') ? 'lt' : 'le'; };
+const meetsTarget = (op, v, t) => op === 'ge' ? v >= t - 1e-6 : op === 'gt' ? v > t + 1e-6 : op === 'lt' ? v < t - 1e-6 : v <= t + 1e-6;
+function makeFigure(raw, moneyNum, num, unit) {
+  const key = moneyNum !== undefined ? '$' : String(unit).toLowerCase(), spec = UNITS[key];
+  return spec ? {dim: spec[0], value: toNum(moneyNum ?? num) * spec[1], raw: raw.trim()} : null;
+}
+const extractFigures = text => [...String(text ?? '').matchAll(FIG_RE)].map(m => makeFigure(m[0], m[1], m[2], m[3])).filter(Boolean);
+const leadingFigure = text => { const m = LEADING_FIG_RE.exec(String(text ?? '').trim()); return m ? makeFigure(m[0], m[1], m[2], m[3]) : null; };
+function extractTargets(text) {
+  const s = String(text ?? ''), raw = [];
+  for (const m of s.matchAll(PREFIX_RE)) { const f = makeFigure(m[0], m[2], m[3], m[4]); if (f) raw.push({...f, op: normOp(m[1])}); }
+  for (const m of s.matchAll(SUFFIX_RE)) { const f = makeFigure(m[0], m[1], m[2], m[3]); if (f) raw.push({...f, op: normOp(m[4])}); }
+  const seen = new Set();
+  return raw.filter(t => { const k = `${t.dim}:${Math.round(t.value * 1000)}:${t.op}`; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+const sameFigure = (a, b) => a.dim === b.dim && Math.abs(a.value - b.value) <= 1e-6;
+
+const RESERVED_FIELD = /^(?:result:|target:|stop:|task\s+\d+$)/i;
+const SIZE_WORD_RE = /\b(?:lengths?|sizes?)\b/i;
+const cleanField = s => { const v = String(s ?? '').trim(); return v && !RESERVED_FIELD.test(v) ? v : ''; };
+const firstPart = how => String(how ?? '').split('·')[0].trim();
+const partAfter = (parts, re) => { const p = parts.find(x => re.test(x)); return p ? p.replace(re, '').trim() : null; };
+function parseTrial(how) {
+  const parts = String(how ?? '').split('·').map(x => x.trim()), kind = parts[0] ?? '';
+  const isNewDesign = /^new design$/i.test(kind), isValidKind = isNewDesign || /^today['’]s code$/i.test(kind);
+  const way = cleanField(parts[1]), result = partAfter(parts, /^result:\s*/i), target = partAfter(parts, /^target:\s*/i) ?? '';
+  const problem = !isValidKind ? 'trial must start with "new design" or "today\'s code"' : !way ? 'trial lacks command or way tried' : !result ? 'trial lacks non-empty "result:"' : '';
+  return {valid: !problem, problem, isNewDesign, way, result: result ?? '', target};
+}
+function parseDeferral(how, nums) {
+  const parts = String(how ?? '').split('·').map(x => x.trim());
+  const why = cleanField(parts[0]), taskPart = parts.find(x => /^task\s+\d+$/i.test(x)), stopPart = parts.find(x => /^stop:\s*\S/i.test(x));
+  const n = taskPart ? Number(/\d+/.exec(taskPart)[0]) : null;
+  const problem = !why ? 'deferral lacks <why>' : n === null || !nums.includes(n) ? 'deferral lacks a valid "task <n>"' : !stopPart ? 'deferral lacks non-empty "stop:"' : '';
+  return {valid: !problem, problem, n};
+}
+function validateNumericTrial(target, trial) {
+  if (!trial.valid) return trial.problem;
+  if (!trial.isNewDesign) return `numeric target "${target.raw}" cannot be tried on "today's code"; try "new design"`;
+  const got = leadingFigure(trial.result);
+  if (!got) return `result "${quote(trial.result)}" must start with a figure for target "${target.raw}"`;
+  if (got.dim !== target.dim) return `result "${got.raw}" has wrong unit for target "${target.raw}"`;
+  return meetsTarget(target.op, got.value, target.value) ? null : `result "${got.raw}" does not meet target "${target.raw}"`;
+}
+function checkIfWrongClaim(a, nums, out) {
+  const who = `Risks and assumptions: "${quote(a.text)}"`;
+  if (a.noEnding) { out.push(`${who} has "; if wrong:" without "(tried: ...)" or "(not checked: ...)"`); return; }
+  if (!a.tried && !a.deferred) { out.push(`${who} has "; if wrong:" and needs "(tried: ...)" or "(not checked: <why> · task <n> · stop: <what stops>)"`); return; }
+  if (a.deferred) { const d = parseDeferral(a.how, nums); if (!d.valid) out.push(`${who}: ${d.problem}`); return; }
+  const t = parseTrial(a.how), tgts = t.target ? extractTargets(t.target) : [];
+  if (!t.valid) { out.push(`${who}: ${t.problem}`); return; }
+  for (const tg of tgts) { const err = validateNumericTrial(tg, t); if (err) out.push(`${who}: ${err}`); }
+}
+const isSizeMatch = (textFields, figFields) => textFields.some(f => SIZE_WORD_RE.test(f)) || figFields.flatMap(extractFigures).some(f => f.dim === 'lines' || f.dim === 'bytes');
+const isSizeTrialOrDeferral = (a, nums) => {
+  if (a.deferred) { const fields = [a.text, firstPart(a.how)]; return parseDeferral(a.how, nums).valid && isSizeMatch(fields, fields); }
+  if (!a.tried) return false;
+  const t = parseTrial(a.how), tgts = t.target ? extractTargets(t.target) : [];
+  return t.valid && t.isNewDesign && isSizeMatch([a.text], [a.text, t.result, t.target]) && tgts.every(tg => !validateNumericTrial(tg, t));
+};
+const matchFieldsFor = a => a.tried ? [a.text, parseTrial(a.how).target] : [a.text, firstPart(a.how)];
+function collectNumericTargets(p) {
+  const out = [], seen = new Set();
+  const add = (t, source) => { const k = `${t.dim}:${Math.round(t.value * 1000)}:${t.op}`; if (!seen.has(k)) { seen.add(k); out.push({...t, source}); } };
+  for (const a of p.risks?.assumptions ?? []) {
+    const fields = a.tried ? [a.text, parseTrial(a.how).target] : a.deferred ? [a.text] : [a.text, a.how];
+    for (const t of fields.flatMap(extractTargets)) add(t, `Assumes: "${quote(a.text)}"`);
+  }
+  for (const tm of parseRefactorTests(p.intent?.tests).times) if (tm.max < tm.now) add({op: 'le', dim: 'time', value: tm.max * 1000, raw: `<= ${tm.max} s`}, `Time: \`${tm.set}\``);
+  return out;
+}
+function checkOneTarget(target, assumptions, nums, out) {
+  const matches = assumptions.filter(a => (a.tried || a.deferred) && matchFieldsFor(a).flatMap(extractFigures).some(f => sameFigure(f, target)));
+  if (!matches.length) { out.push(`Risks and assumptions: target "${target.raw}" (${target.source}) has no matching "(tried: ...)" or "(not checked: ...)" repeating its figure`); return; }
+  const errs = matches.map(a => a.deferred ? (parseDeferral(a.how, nums).valid ? null : parseDeferral(a.how, nums).problem) : validateNumericTrial(target, parseTrial(a.how)));
+  if (errs.every(Boolean)) out.push(`Risks and assumptions: target "${target.raw}" (${target.source}): ${errs[0]}`);
+}
+function checkTrials(p, nums, ultraLight, out) {
+  if (ultraLight) return;
+  const assumptions = p.risks?.assumptions ?? [];
+  for (const a of assumptions) if (Object.hasOwn(a, 'ifWrong')) checkIfWrongClaim(a, nums, out);
+  for (const target of collectNumericTargets(p)) checkOneTarget(target, assumptions, nums, out);
+  if (expectedLengths(p).items.length && !assumptions.some(a => isSizeTrialOrDeferral(a, nums))) {
+    out.push('Risks and assumptions: "## Expected lengths" has no valid "size" trial or deferred record (name "length", "lengths", "size", "sizes", or a lines/bytes figure)');
+  }
+}
+
 export function checkPlan(plan, options = {}) {
   const {research, placeholders, forAsk, due, format, gatesConfig, ceiling, kitSource} = {...DEFAULT_PLAN_OPTIONS, ...options};
   const out = [], p = plan ?? {}, rated = Boolean(p.ratings?.present), fmt = resolvePlanFormat(p, format);
@@ -194,7 +300,7 @@ export function checkPlan(plan, options = {}) {
   checkDecisions(p, present, out); checkRatings(p, forAsk, out); checkAlternatives(p, present, out); checkRisks(p, present, out);
   checkResearch(p, present, {rated, research, out}); checkTestsAndDocs(p, ultraLight, out);
   const tasks = p.tasks ?? [], nums = checkTaskNumbers(tasks, out);
-  checkPlannedTests(p, nums, ultraLight, out);
+  checkPlannedTests(p, nums, ultraLight, out); checkTrials(p, nums, ultraLight, out);
   for (const t of tasks) checkOneTask(t, {p, tasks, ratings, capabilityDeltas, gatesConfig, ceiling, fmt, format, placeholders, out});
   out.push(...planReasons(p, {gatesConfig, kitSource}));
   return out;

@@ -7,6 +7,7 @@
 - Before proposing a new module, command, setting or dependency, grep for existing owners.
 - Before adding a check, command, setting or record against a problem, answer the three questions in `govkit rule findings`.
 - Record what you verified, and which decision it settled, under Design basis.
+- Before the first plan review, name what would sink this plan if it turned out to be false and try it first, as cheaply as possible, in a temporary copy (never committed) — whether speed, cost, outside tools, real data, access, or a reader of new wording — and record the trial in `## Risks and assumptions` (`Assumes:`, `new design` not today's code). Defer only a claim that cannot be tried cheaply in a temporary copy, naming why, which early task tries it, and what stops the work.
 - Cut the work into 1–5 cohesive slices, each with its kind (`govkit rule ratings`); do not over-specify brittle file allowlists.
 - If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the agreed `## Design` has to change, settle that with the owner first, before you edit the plan's detail. If the owner says yes to the Intent alone, add `--intent-only`.
 
@@ -15,4 +16,4 @@
 - Present the plan, a one-line routing summary, and every decision `--check` prints, in one stop ending "Say yes to …" (all-low unprotected work goes straight to execution). Open your own message with the first of them: this plan or a smaller one, and what the smaller one would miss.
 - Run `govkit advance <name>` for a due plan review and for all-low work; with `--owner "<their words>"` to record the owner's yes.
 
-**Rules & Standards:** `govkit rule ratings`, `research`, `findings`, `follow-ups` · `govkit standard code-design`, `testing`.
+**Rules & Standards:** `govkit rule ratings`, `research`, `findings`, `follow-ups` · `govkit standard code-design`, `testing`, `refactoring` for a refactor.

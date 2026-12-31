@@ -152,9 +152,12 @@ Because <the reason>.
 
 ## Risks and assumptions
 > When: beyond
-> One bullet per assumption and risk, or "none" with reason.
-> Each `(estimate)` of the Intent gets an `Assumes:` bullet with the measured figure, or why it cannot be measured before the work is built.
+> One bullet per assumption and risk, or "none, because <reason>".
+> Each `(estimate)` of the Intent gets an `Assumes:` bullet with the measured figure, or why it cannot be measured before the work is built; a trial or deferred record answers it for a time, size or cost figure.
+> Ordinary assumptions end with `(checked: <how>)` or `(not checked)`.
+> Make-or-break claims add `; if wrong: <what fails>` and end with `(tried: <new design | today's code> · <command or way tried> · result: <what came out, the figure first when there is a target> [· target: <op figure>])` or `(not checked: <why> · task <n> · stop: <what stops>)`.
 - Assumes: <taken as true> (checked: <how> | not checked)
+- Assumes: <make-or-break claim>; if wrong: <what fails> (tried: new design · <how> · result: <what came out, the figure first when there is a target> · target: <op figure>)
 - Risk: <what could go wrong> → <what limits damage>
 
 ## Execution exceptions
