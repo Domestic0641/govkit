@@ -144,28 +144,28 @@ The kit keeps owner-only complexity budgets, on its total code and tests as well
 (plan `kit-subtraction`)
 
 ### Requirement: Friction triggers simplification before new features (R6)
-The kit builds only against problems that are serious and come back; one-off agent mistakes do not become permanent code guards, and friction in recent changes is weighed against new features.
+A project that uses the kit, and the kit itself, adds lasting code or a rule only when its use is worth its later cost; safeguards are built only against problems that are serious and come back, one-off agent mistakes do not become permanent code guards, and friction in recent changes is weighed against new features.
+
+#### Scenario: What is added is weighed before it is agreed
+- WHEN an Intent of any Kind is put to the owner
+- THEN it says that nothing lasting is added, or gives the benefit, what happens if nothing is done, what is replaced, what later changes will pay and a verdict; the Intent check refuses it while that is missing, the owner is shown the verdict with building nothing as an option, and review compares the answer with what is planned and built
 
 #### Scenario: Two-incidents and surface-first rule
 - WHEN a change would add a check, command, setting or record against a problem
-- THEN its plan says how often the problem happened, what it did and whether it can be undone; a mechanical check requires two separate real incidents of a serious problem that a program can detect, and defaults to surfacing the fact to delivery review; a serious problem that takes judgment gets guidance or review; and against a problem that is rare, cheap and easy to undo nothing is built
+- THEN its Intent says how often the problem happened, what it did and whether it can be undone; a mechanical check requires two separate real incidents of a serious problem that a program can detect, and defaults to surfacing the fact to delivery review; a serious problem that takes judgment gets guidance or review; and against a problem that is rare, cheap and easy to undo nothing is built
 
 #### Scenario: Recent changes weighed in a strategic review
 - WHEN a strategic review runs
 - THEN it compares the recorded cost, time and rework of recent changes with each one's scope, reads which blocking findings of their plan and delivery reviews repeat, and removing repeated friction competes with new features; it proposes for removal each check that the session logs show never stopped anything, unless the check guards against lost work, unwanted publishing or an approval the owner did not give; no fixed time limit or automatic warning applies
 
-(plan `kit-subtraction`)
+(plan `upkeep-asked-at-intent`)
 
 ### Requirement: Strategic review before adding, and batched follow-up triage (R7)
-Bug fixes and simplifications fast-track, while any new addition requires strategic review, follow-ups are reviewed together against the codebase to spot patterns and simplifications, and the owner can ask for that review at any time inside Intent planning.
+Bug fixes and simplifications that add nothing lasting fast-track, while any new addition requires strategic review, follow-ups are reviewed together against the codebase to spot patterns and simplifications, and the owner can ask for that review at any time inside Intent planning.
 
 #### Scenario: Bug fixes and simplifications fast-track
-- WHEN a request fixes a bug in existing behaviour or simplifies/deletes existing machinery
-- THEN it proceeds directly without a strategic justification hurdle
-
-#### Scenario: Additions require strategic review
-- WHEN an intent proposal or follow-up adds a new requirement, guard, or capability
-- THEN planning checks whether the problem occurred more than once, whether an existing mechanism can be simplified instead, and whether the addition earns its complexity before proposing a change
+- WHEN a request fixes a bug in existing behaviour or simplifies/deletes existing machinery, and adds no lasting code, rule, check, setting, command or record
+- THEN it says so in its Intent and proceeds without a strategic justification hurdle
 
 #### Scenario: Batched follow-up review against the codebase
 - WHEN open follow-ups accumulate
@@ -175,7 +175,7 @@ Bug fixes and simplifications fast-track, while any new addition requires strate
 - WHEN the owner asks, in any words, for strategy work or help choosing what to work on next
 - THEN Intent planning runs at full depth against the codebase and objectives, drafts all well-founded candidate items so planning work is preserved, and offers follow-up dispositions and new Intent items as separate groups in one stop so the owner can approve merging and closing follow-ups with or without opening new items
 
-(plan `strategy-inside-intent`)
+(plan `upkeep-asked-at-intent`)
 
 ### Requirement: Each rule of the kit sits in the strongest place that can hold it (R8)
 This binds the kit's own repository and no hosted project: there the kit neither asks for a rule's place nor shows the placement policy. A command does or refuses what it can; what a command cannot do is a field of a record; prose holds only what needs judgement, is said once, and sits where the fewest sessions have to read it.

@@ -4,7 +4,7 @@
 
 **What to check:**
 - Inspect the actual `git diff` against the default branch and the passing test output—never rely on the author's summary alone.
-- Verify the change achieves Intent, stays in scope (including safe adjacent edits), and breaks no existing requirements.
+- Verify the change achieves Intent, matches `Upkeep:` against the diff, stays in scope (safe adjacent edits included), and breaks no requirements.
 - **New code earns its place:** grep each new module, command, setting and dependency against existing owners, and test the plan's reason for it against the code.
 - **Nothing loosened unseen:** read every test the mechanical check lists as removed, skipped or loosened, and every added exception, silenced warning or changed rule. Confirm that what it protected is gone or still protected. Read the plan's `## Tests that go` beside the old tests, and look for a case that went from inside a larger test without a line. For any group marked not worth keeping, check it against the requirements and the exclusion for publishing, loss of data or access.
 - Check against `govkit standard code-design` and `testing`. Judge the growth, and what the check lists for review: duplicate code, unused code, and files that are new or grown past 400 lines.

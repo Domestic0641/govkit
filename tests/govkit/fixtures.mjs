@@ -68,6 +68,7 @@ Kind: fix
 Depth: light
 Evidence: a fixture, nothing to weigh
 Smallest: the fixture itself; nothing beyond it
+Upkeep: nothing lasting added
 
 ## What changes
 - It works.
@@ -97,6 +98,7 @@ Kind: fix
 Depth: light
 Evidence: a fixture plan, nothing else to weigh
 Smallest: the fixture itself; nothing beyond it
+Upkeep: nothing lasting added
 
 ## Design
 A search over the notes file with grep; an index was weighed and is too big.

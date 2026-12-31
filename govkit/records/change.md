@@ -22,6 +22,13 @@ Kind: <fix | simplify | addition | portfolio>
 Depth: <light | focused | full>
 Evidence: <what was checked>
 Smallest: <the smallest version that meets the Purpose; then each thing proposed beyond it, and the owner's words that ask for it, or "nothing beyond it">
+Upkeep: <"nothing lasting added", or: benefit: … · if we do nothing: … · replaces: … · later cost: … · verdict: …>
+> Answer in full when the change adds lasting code, or a rule, check, setting, command or record, whatever its Kind.
+> Benefit: for a feature, what people can then do. For a rule or check, the real incidents it would have stopped, each with its record, and what they cost. "Could happen" is not an incident.
+> If we do nothing: what happens, and whether it is cheap to undo.
+> Replaces: the code or rule that goes, or what was searched and why nothing can.
+> Later cost: what the next ordinary change must also read, update, run or fill in, and how often.
+> Verdict: build, build smaller or do not build. A mechanical check needs two separate real incidents of a serious, program-detectable problem (defaulting to surfacing to delivery review); a serious judgment problem gets guidance or review. When most changes pay the later cost and the harm is rare or easy to undo, do not build. "Unknown" is an answer; never invent a figure.
 Waived: <the owner's words lowering the minimum depth> (optional)
 Priority: <one of the owner's priorities> (optional)
 Value: <high, middle or low>: <what it delivers or the barrier it removes, and for which objective> (optional)

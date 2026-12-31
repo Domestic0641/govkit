@@ -15,7 +15,7 @@
 - Ratings with one-line reasons for the item starting now.
 
 **Finish:**
-- Put the proposed items and ratings to the owner in one stop ending "Say yes to …".
+- Put items, ratings, and each `Upkeep:` verdict and later cost ("build nothing" an option) to the owner in one stop ending "Say yes to …".
 - On their yes, run `govkit advance <name> --owner "<their words>"`.
 
 **Rules:** `govkit rule capabilities`, `ratings`, `research`, `follow-ups`.
