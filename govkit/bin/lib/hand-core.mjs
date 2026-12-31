@@ -138,8 +138,8 @@ function earlierInputs(n, drafted, ledger) {
   const direction = part(e.body, /^## Direction\s*$/, /^## /)?.split('\n').slice(1).join('\n').trim();
   return [...(direction ? [{heading: "The planner's direction", body: direction}] : []), {heading: `The earlier result of task ${n}`, body: [UNFINISHED, '', ...fence(e.raw)].join('\n')}];
 }
-// The hand whose session takes a unit up again: the newest returned one of that unit (and task), when it ran on the provider, model and effort
-// chosen now; else null. A delivery check gives `base`, the commit its review read, and gets the newest one that read it, whatever it ran on.
+// The hand whose session takes a unit up again: the newest returned one of that unit (and task; and commit `base` when given), when it ran on
+// the provider, model and effort chosen now (unset thinking treated as null); else null.
 const sameCommit = (a, b) => !!a && !!b && (String(a).startsWith(b) || String(b).startsWith(a));
 export function savedFindingIds(hands, {plan, tasks, reviewEntry}) {
   const want = Array.isArray(tasks) ? tasks : [];
@@ -154,7 +154,7 @@ export function handToReopen(hands, {plan, unit, task, role, base}) {
   const h = hands.filter(x => x?.plan === plan && x.unit === unit && x.state === 'returned' && (task === undefined || x.numbers?.includes(task)) && (base === undefined || sameCommit(x.head, base)))
     .sort((a, b) => String(a.started).localeCompare(String(b.started))).at(-1);
   if (!h?.ref || String(h.ref).startsWith('pid:')) return null;
-  return h.provider === role.provider && h.model === role.model && h.thinking === role.thinking ? h : null;
+  return h.provider === role.provider && h.model === role.model && (h.thinking ?? null) === (role.thinking ?? null) ? h : null;
 }
 export const CHECK_INTRO = {
   'plan-review': 'Check whether these fixes hold and whether one causes a new blocking problem. Do not review the rest again, but report anything you notice that blocks.',

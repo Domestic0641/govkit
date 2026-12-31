@@ -443,3 +443,41 @@ test('next and advance deduplicate repeated non-ask output in the same session w
     assert.equal(readFileSync(join(wt2, savedAdv), 'utf8'), adv1);
   });
 }));
+
+test('V7: measure matches finished review hands 1-to-1 by kind and SHA prefix, counts failed and unfiled hands, excludes running hands, and omits (+N unfiled) when zero', () => inRepo(repo => {
+  const home = scratchHome(), c = {repo, cwd: repo, env: {HOME: home}, kitRoot};
+  const putHand = (id, h) => {
+    const dir = join(repo, '.govkit', 'hand', id);
+    mkdirSync(dir, {recursive: true});
+    writeFileSync(join(dir, 'hand.json'), JSON.stringify({id, plan: 'pl', ...h}, null, 2) + '\n');
+  };
+  const reviewEntry = (n, kind, base, extra = '') =>
+    `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: pl\nreviewer: independent · test-model\nbase: ${base}\n${extra}summary: x\n\nbody\n`;
+  mkdirSync(join(repo, 'plans', 'pl'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'pl', 'ledger.md'), '# Plan ledger: pl\n\n---\n\n' + [
+    reviewEntry(1, 'plan-review', 'aaa1111', 'level: review\n'),
+    reviewEntry(2, 'delivery-review', 'bbb2222'),
+  ].join('\n---\n\n'));
+
+  // Matching finished hands (no worker: line in ledger) + a running hand.
+  putHand('plan-review-20260101000001', {unit: 'plan-review', state: 'returned', taken: true, head: 'aaa111122223333'});
+  putHand('delivery-review-20260101000002', {unit: 'delivery-review', state: 'returned', taken: true, head: 'bbb222233334444'});
+  putHand('plan-review-20260101000003', {unit: 'plan-review', state: 'running', head: 'ddd444455556666'});
+
+  const cleanText = measure(c, {name: 'pl'}).output;
+  const cleanJson = JSON.parse(measure(c, {name: 'pl', json: true}).output);
+  assert.match(cleanText, /- Review rounds: plan-review 1 · plan-check 0 · delivery-review 1$/m);
+  assert.doesNotMatch(cleanText, /unfiled/);
+  assert.deepEqual(cleanJson.unfiledReviews, {planReview: 0, deliveryReview: 0});
+  assert.deepEqual([cleanJson.planReviews, cleanJson.planChecks, cleanJson.reviewEntries], [1, 0, 2]);
+
+  // Add a failed delivery-review hand (same SHA as filed entry, testing 1-to-1 matching) and a returned-but-unfiled plan-review hand.
+  putHand('delivery-review-20260101000004', {unit: 'delivery-review', state: 'failed', head: 'bbb222233334444'});
+  putHand('plan-review-20260101000005', {unit: 'plan-review', state: 'returned', taken: true, head: 'ccc333344445555'});
+
+  const dirtyText = measure(c, {name: 'pl'}).output;
+  const dirtyJson = JSON.parse(measure(c, {name: 'pl', json: true}).output);
+  assert.match(dirtyText, /- Review rounds: plan-review 1 · plan-check 0 \(\+1 unfiled\) · delivery-review 1 \(\+1 unfiled\)$/m);
+  assert.deepEqual(dirtyJson.unfiledReviews, {planReview: 1, deliveryReview: 1});
+  assert.deepEqual([dirtyJson.planReviews, dirtyJson.planChecks, dirtyJson.reviewEntries], [1, 0, 2]);
+}));

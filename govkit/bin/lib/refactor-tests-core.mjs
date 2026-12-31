@@ -86,10 +86,14 @@ export function parseTestsThatGo(input) {
   return out;
 }
 const baseMiss = (found, x) => { const c = found && Object.hasOwn(found, x.file) ? found[x.file] : null; return !c ? ' (file not found)' : (typeof c === 'function' ? c(x.name) : c.includes(x.name)) ? null : ''; };
+const sameTest = (a, b) => Boolean(b && b.file === a.file && (b.name === a.name || (b.name.startsWith(`${a.name} (`) && b.name.endsWith(')'))));
 function toGoItemErr(x, found, seen) {
   const out = [], key = `${x.file}\0${x.name}`, who = `Tests that go: \`${x.file}\` › ${x.name}`, miss = baseMiss(found, x);
-  if (!x.caseName) { if (seen.has(key)) out.push(`${who} is listed twice without \`case:\``); seen.add(key); }
-  if (x.replacedBy?.file === x.file && x.replacedBy?.name === x.name) out.push(`${who} cannot be replaced by itself`);
+  if (!x.caseName) {
+    if (seen.has(key)) out.push(`${who} is listed twice without \`case:\``);
+    seen.add(key);
+    if (sameTest(x, x.replacedBy)) out.push(`${who} cannot be replaced by itself without \`case:\` (add \`· case:\` or choose another name)`);
+  }
   return miss === null ? out : [...out, `${who} is not in \`${x.file}\` at the merge base${miss}`];
 }
 // What is wrong with Plan `## Tests that go`, given `{[file]: testNames[] | (name => boolean)}` at the merge base.

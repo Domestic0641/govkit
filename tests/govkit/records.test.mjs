@@ -32,6 +32,27 @@ function filled(record, kind, extra = {}) {
 }
 const parsed = text => (/^entry:/.test(text) ? parseLedger(text).entries[0] : footEntry(text));
 
+test('V1: research reports with blank-surrounded horizontal rules parse as one entry and round-trip while multi-entry ledgers still split', () => {
+  const cases = [
+    ['mid-body rule', 'entry: 1\nkind: report\n\n## Answer\nfirst\n\n---\n\n## Section\nsecond\n'],
+    ['trailing rule', 'entry: 1\nkind: report\n\n## Answer\nfirst\n\n---\n'],
+    ['consecutive rules', 'entry: 1\nkind: report\n\n## Answer\nfirst\n\n---\n\n---\n\n## Next\nsecond\n'],
+  ];
+  for (const [label, text] of cases) {
+    const l = parseLedger(text);
+    assert.equal(l.title, '', label);
+    assert.equal(l.entries.length, 1, label);
+    assert.equal(l.entries[0].number, 1, label);
+    assert.equal(serializeLedger(l), text, label);
+  }
+  const multi = 'entry: 1\nkind: report\n\n## Answer\nfirst\n\n---\n\n## Details\nmore\n\n---\n\nentry: 2\nkind: note\n\n## Answer\nsecond\n';
+  const lm = parseLedger(multi);
+  assert.deepEqual(lm.entries.map(e => e.number), [1, 2]);
+  assert.match(lm.entries[0].body, /---\n\n## Details/);
+  assert.equal(serializeLedger(lm), multi);
+  assert.throws(() => parseLedger('---\n\nentry: 1\nkind: report\n\n## Answer\nx\n'), /starts with a separator and no title/);
+});
+
 test('a ledger round-trips byte for byte', () => {
   const text = '# Title\n\nsome words\n\n---\n\nentry: 1\nkind: approval\n\n## A\nx\n\n---\n\nentry: 2\nkind: approval\n\n## A\ny\n\n---\n\nentry: 3\nkind: approval\n\n## A\nz\n';
   const l = parseLedger(text);

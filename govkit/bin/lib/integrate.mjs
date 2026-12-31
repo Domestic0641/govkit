@@ -187,12 +187,11 @@ export function cleanup({repo, plan, force = false}) {
   try {
     const wt = worktreesOf(repo).find(w => w.branch === branch);
     if (wt) {
-      const status = git(wt.path, ['status', '--porcelain', '--untracked-files=all', '--ignored'], {soft: true});
+      const status = git(wt.path, ['status', '--porcelain', '--untracked-files=all'], {soft: true});
       const own = [`.govkit/drafts/plan-${plan}/`, '.govkit/hand/'];
       const dirty = status === null ? ['(status unreadable)'] : status.split('\n').filter(Boolean).filter(l => {
         const path = l.slice(3).replace(/^"|"$/g, '');
         if (l.startsWith('?? ')) return !own.some(p => path.startsWith(p));
-        if (l.startsWith('!! ')) return !path.startsWith('.govkit/');
         return true;
       });
       if (dirty.length && !force) r.kept.push({what: wt.path, why: `uncommitted or untracked: ${dirty.slice(0, 5).map(l => l.slice(3)).join(', ')}${dirty.length > 5 ? ', …' : ''}`});

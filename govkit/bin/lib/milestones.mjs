@@ -70,7 +70,8 @@ function directChangeWarnings(repo, kitRoot = DEFAULT_KIT_ROOT) {
     const def = defaultOrHead(repo), prefixes = [...(loadGatesConfig(repo, {kitRoot}).config.protectedSurfaces?.prefixes ?? []), ...(isKitSource(repo) ? ['govkit/docs/placement.md'] : [])];
     const last = git(repo, ['log', '--first-parent', '-1', '--format=%H', '--grep=^Govkit-Route: accepted$', def], {soft: true})?.trim();
     return (git(repo, ['log', '--first-parent', '--no-merges', '--format=%H', last ? `${last}..${def}` : def], {soft: true}) ?? '').split('\n').filter(Boolean).flatMap(h => {
-      if (/^Govkit-/m.test(git(repo, ['log', '-1', '--format=%B', h], {soft: true}) ?? '')) return [];
+      const msg = git(repo, ['log', '-1', '--format=%B', h], {soft: true}) ?? '';
+      if (/^Govkit-/m.test(msg) || msg.startsWith('govkit: update the kit from ')) return [];
       const removed = (git(repo, ['diff-tree', '--no-commit-id', '--numstat', '-r', h], {soft: true}) ?? '').split('\n').map(l => l.split('\t')).filter(([, d, f]) => f && Number(d) > 0 && prefixes.some(p => p.endsWith('/') ? f.startsWith(p) : f === p || f.startsWith(`${p}/`))).map(x => x[2]);
       const at = r => ({agents: readAt(repo, r, 'AGENTS.md'), record: readAt(repo, r, RECORD)});
       const kept = removed.filter(f => f !== 'AGENTS.md' || !isKitBlockUpdate(at(`${h}^`), at(h)));

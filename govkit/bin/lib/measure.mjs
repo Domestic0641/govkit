@@ -22,6 +22,7 @@ import {stripOwnerAnnotation} from './complete-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {agentsDir, readAgent, idOfFile} from './session.mjs';
 import {EFFORTS} from './profiles.mjs';
+import {hands, checkouts, isOut} from './hand-store.mjs';
 
 const ROLES = ['planning', 'reviews', 'tasks', 'research', 'other'], KEYS = ['input', 'output', 'cache-read', 'cache-write', 'cache-write-1h'];
 // A model name carries the effort it ran at; a price is per model, the same at every effort. Longest first, so `-xhigh` is not read as `-high`.
@@ -183,6 +184,29 @@ export function planReviewCounts(entries) {
   return {full: prs.length - checks, checks};
 }
 const planReviewWords = (full, checks) => checks != null ? `plan-review ${full} · plan-check ${checks}` : full != null ? `plan-review ${full} (total)` : 'plan-review unknown';
+const unfiledTag = c => c > 0 ? ` (+${c} unfiled)` : '';
+// Finished review hands not matched 1-to-1 to a filed ledger entry of the same kind whose `base` matches `h.head` by SHA prefix.
+function unfiledReviewCounts(repo, name, entries) {
+  const seen = new Set(), finished = [];
+  for (const {d, h} of hands(checkouts(repo))) {
+    if (!h || h.plan !== name || (h.unit !== 'plan-review' && h.unit !== 'delivery-review') || isOut(h)) continue;
+    const key = h.id ?? d;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    finished.push(h);
+  }
+  const countUnfiled = unit => {
+    const pool = entries.filter(e => hv(e, 'kind') === unit), used = new Set();
+    let unfiled = 0;
+    for (const h of finished.filter(x => x.unit === unit)) {
+      const head = h.head || '';
+      const i = pool.findIndex((e, idx) => { const b = hv(e, 'base'); return !used.has(idx) && !!head && !!b && (head.startsWith(b) || b.startsWith(head)); });
+      if (i >= 0) used.add(i); else unfiled++;
+    }
+    return unfiled;
+  };
+  return {planReview: countUnfiled('plan-review'), deliveryReview: countUnfiled('delivery-review')};
+}
 // The sessions of a plan with their cost, and the figures `measure` prints; null when the plan has no ledger.
 function planSessions(ctx, t, given) {
   const top = primaryTop(ctx.repo), home = ctx.env?.HOME ?? homedir(), prices = loadPrices(ctx.kitRoot);
@@ -231,7 +255,8 @@ function planSessions(ctx, t, given) {
   const effort = effortOf(planners.filter(s => s.host === 'claude'), t.name);
   const notCounted = [...planners.filter(s => s.host !== 'claude').map(s => `${s.host} planner ${String(s.id).slice(0, 8)}`),
     ...unread.filter(a => a.unit === 'planning').map(a => `${a.provider} planner ${String(a.native || a.agentId).slice(0, 8)}`)];
-  return {entries, effort, notCounted, prices, rows, total: sum(rows), byRole, unpriced, elapsed, active: activeMs(times), ownerMsgs, reviews, missing, shared: shared.map(s => s.id)};
+  const unfiledReviews = unfiledReviewCounts(ctx.repo, t.name, entries);
+  return {entries, effort, notCounted, prices, rows, total: sum(rows), byRole, unpriced, elapsed, active: activeMs(times), ownerMsgs, reviews, unfiledReviews, missing, shared: shared.map(s => s.id)};
 }
 
 const priced = ({total, unpriced}) => {
@@ -248,13 +273,14 @@ export function ownerStops(entries, words) {
   const said = entries.filter(e => /^(approval|completion)$/.test(hv(e, 'kind'))).map(e => hv(e, 'authority'));
   return new Set([...said, words].map(stripOwnerAnnotation).filter(w => w && !/^(auto-(approved|merge)\b|\(written by)/.test(w))).size;
 }
+const reviewRoundsLine = (entries, u = {}) => `${planReviewWords(planReviewCounts(entries).full, planReviewCounts(entries).checks)}${unfiledTag(u.planReview ?? 0)} · delivery-review ${countKind(entries, 'delivery-review')}${unfiledTag(u.deliveryReview ?? 0)}`;
 // The six lines of one measurement, as `measure` prints them and a completion entry records them.
 function recordLines(m, entries, words, note = '') {
-  const ran = m.rows.length > 0, e = m.effort, pr = planReviewCounts(entries);
+  const ran = m.rows.length > 0, e = m.effort;
   return [`- Cost: ${ran ? `${priced(m)} in ${inSessions(m.rows)}${note}` : 'not recorded (no session log found)'}${m.missing.length ? ` · not found: ${m.missing.join('; ')}` : ''}`,
     `- Time: ${ran ? `${span(m.elapsed)} elapsed, ${span(m.active)} active` : 'not recorded'}`,
     `- Owner: stops ${ownerStops(entries, words)} · messages ${ran ? m.ownerMsgs : 'not counted'} · words shown ${e ? `up to ${n(e.wordsShown)}` : 'not counted'}`,
-    `- Review rounds: ${planReviewWords(pr.full, pr.checks)} · delivery-review ${countKind(entries, 'delivery-review')}`,
+    `- Review rounds: ${reviewRoundsLine(entries, m.unfiledReviews)}`,
     `- Kit commands: ${e ? `planning/build/review ${phases(e.commands)} · refusals ${refused(e)}` : 'not counted'}${m.notCounted.length ? ` · not counted: ${m.notCounted.join('; ')}` : ''}`,
     `- Tool calls: ${e ? `planning/build/review ${phases(e.toolCalls)} · failures ${e.failures}` : 'not counted'}`];
 }
@@ -345,8 +371,8 @@ export function measure(ctx, {name, json = false, recent}) {
   if (recent !== undefined) return recentReport(ctx, recent);
   const t = targetOf(name), m = planSessions(ctx, t);
   if (!m) throw refuse('no-such-plan', 'retry-safe', `there is no plan ledger for ${t.name}; measure reads a plan's records.`, NOTHING_WRITTEN);
-  const {prices, rows, total, byRole, unpriced, elapsed, active, ownerMsgs, reviews, missing, shared, effort, notCounted} = m, pr = planReviewCounts(m.entries);
-  if (json) return {output: JSON.stringify({plan: t.name, sessions: rows.map(({opening, calls, shown, times, agent, byModel, ...s}) => s), effort, effortNotCounted: notCounted, total, byRole: Object.fromEntries(byRole), unpriced, elapsedMs: elapsed, activeMs: active, ownerMessages: ownerMsgs, reviewEntries: reviews, planReviews: pr.full, planChecks: pr.checks, missing, shared}, null, 2) + '\n'};
+  const {prices, rows, total, byRole, unpriced, elapsed, active, ownerMsgs, reviews, unfiledReviews, missing, shared, effort, notCounted} = m, pr = planReviewCounts(m.entries);
+  if (json) return {output: JSON.stringify({plan: t.name, sessions: rows.map(({opening: _o, calls: _c, shown: _s, times: _t, agent: _a, byModel: _b, ...s}) => s), effort, effortNotCounted: notCounted, total, byRole: Object.fromEntries(byRole), unpriced, elapsedMs: elapsed, activeMs: active, ownerMessages: ownerMsgs, reviewEntries: reviews, planReviews: pr.full, planChecks: pr.checks, unfiledReviews, missing, shared}, null, 2) + '\n'};
   const out = [`measure: ${t.name} · prices ${prices.date ?? 'undated'} (at list prices)`, ''];
   for (const s of rows) out.push(`${s.role.padEnd(9)} ${String(s.id).slice(0, 8)} ${String(s.model).replace(/^claude-/, '').padEnd(14)} ${String(s.turns).padStart(4)} turns · ${tokenWords(s.tokens)} · ${usd(s.cost)}`);
   out.push('', `total: ${usd(total)} in ${inSessions(rows)}${Object.keys(unpriced).length ? ' (the models below have no price and are not in it)' : ''}`,

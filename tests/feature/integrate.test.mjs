@@ -1,14 +1,22 @@
 import test, {after, afterEach} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync, realpathSync, chmodSync, symlinkSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from '../../govkit/bin/lib/integrate.mjs';
 import {makePlace, removePlace, placeToken} from '../../govkit/bin/lib/place-state.mjs';
 import {readConfig} from '../../govkit/bin/lib/config.mjs';
+import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
+import {queuedItems} from '../../govkit/bin/lib/inputs.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
 import {fakePaseo} from '../govkit/fake-paseo.mjs';
+import {NOLAUNCH} from '../govkit/fixtures.mjs';
 import {newRepo} from './fixtures.mjs';
+
+const GOVKIT_BIN = fileURLToPath(new URL('../../govkit/bin/govkit.mjs', import.meta.url));
 
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), 'kit-integrate-test-')));
 after(() => rmSync(ROOT, {recursive: true, force: true}));
@@ -271,7 +279,7 @@ test('cleanup and publish match completion by Govkit-Tip before deleting a branc
   assert.notEqual(g(s.repo, 'branch', '--list', 'change/p1'), '');
 });
 
-test('cleanup: an edit keeps the worktree; only this plan\'s drafts and the hand folder are discounted among untracked or ignored files', () => {
+test('cleanup: tracked edits and real untracked files block removal; gitignored files including .govkit/ do not', () => {
   const s = setup();
   const r = build(s);
   advance({repo: s.repo, base: r.base, merge: r.merge});
@@ -282,10 +290,9 @@ test('cleanup: an edit keeps the worktree; only this plan\'s drafts and the hand
   assert.ok(existsSync(join(s.wt, 'b.txt')));
   assert.notEqual(g(s.repo, 'branch', '--list', 'change/p1'), '');
   g(s.wt, 'checkout', '-q', '--', 'b.txt');
-  write(s.repo, '.git/info/exclude', '*.log\n');
   write(s.wt, '.govkit/drafts/plan-p1/d.md', 'own draft\n');
   write(s.wt, '.govkit/hand/1/hand.json', '{}\n');
-  for (const [path, re] of [['.govkit/other/x', /\.govkit\/other\/x/], ['.govkit/drafts/plan-p2/x', /\.govkit\/drafts\/plan-p2\/x/], ['notes.txt', /notes\.txt/], ['build.log', /build\.log/]]) {
+  for (const [path, re] of [['.govkit/other/x', /\.govkit\/other\/x/], ['.govkit/drafts/plan-p2/x', /\.govkit\/drafts\/plan-p2\/x/], ['notes.txt', /notes\.txt/]]) {
     write(s.wt, path, 'left\n');
     const c = cleanup({repo: s.repo, plan: 'p1'});
     assert.ok(!c.removed.includes(s.wt), path);
@@ -295,6 +302,147 @@ test('cleanup: an edit keeps the worktree; only this plan\'s drafts and the hand
     assert.ok(existsSync(join(s.wt, path)));
     rmSync(join(s.wt, path));
   }
+  // When gitignored files (.pytest_cache/, .venv/, build.log, and .govkit/ itself) are present beside a real untracked file, only the real file blocks.
+  write(s.repo, '.git/info/exclude', '*.log\n.pytest_cache/\n.venv/\n.govkit/\n');
+  write(s.wt, '.pytest_cache/v/cache', 'cached\n');
+  write(s.wt, '.venv/bin/python', 'venv\n');
+  write(s.wt, 'build.log', 'log\n');
+  write(s.wt, '.govkit/other/ignored', 'ignored\n');
+  write(s.wt, 'notes.txt', 'real untracked\n');
+  const blocked = cleanup({repo: s.repo, plan: 'p1'});
+  assert.ok(!blocked.removed.includes(s.wt));
+  assert.equal(blocked.kept[0].what, s.wt);
+  assert.match(blocked.kept[0].why, /notes\.txt/);
+  assert.doesNotMatch(blocked.kept[0].why, /build\.log|\.pytest_cache|\.venv|\.govkit/);
+  rmSync(join(s.wt, 'notes.txt'));
+  const removed = cleanup({repo: s.repo, plan: 'p1'});
+  assert.deepEqual(removed, {removed: [s.wt, 'change/p1'], kept: []});
+  assert.equal(existsSync(s.wt), false);
+  assert.equal(g(s.repo, 'branch', '--list', 'change/p1'), '');
+});
+
+const runCli = (cwd, args, env = {}) => spawnSync('node', [GOVKIT_BIN, ...args], {cwd, encoding: 'utf8', env: {...NOLAUNCH, GOVKIT_SESSION: 'caller-sess', ...env}});
+const queuedItemText = (name, {dependsOn, capabilityDelta = false} = {}) => [
+  '# Intent', '', 'Status: wanted', '',
+  '## Depends on', dependsOn ? `- ${dependsOn}: needed first` : 'none',
+  '', '## What changes', `- delivers ${name}`,
+  ...(capabilityDelta ? ['', '## Capability deltas', '', '### Capability: demo', '', '#### Added requirements', '', '##### Requirement: Extra feature', 'Does the extra thing.'] : []),
+  '',
+].join('\n');
+
+test('govkit items close: owner-override close reconciles merged items, handles --commit and worktree cwd, unlocks dependents, warns on Capability deltas, and refuses invalid calls', () => {
+  const s = setup({plan: 'item-a'});
+  // Merge change/item-a cleanly into main so its branch tip is an ancestor of main
+  g(s.repo, 'merge', '-q', '--no-ff', 'change/item-a', '-m', 'merge item-a outside govkit');
+  // Create a second item (item-b) depending on item-a, and a third (item-c) with a Capability delta & squashed merge
+  commitRecords({
+    repo: s.repo,
+    files: [
+      {path: 'plans/item-a/change.md', content: queuedItemText('item-a')},
+      {path: 'plans/item-b/change.md', content: queuedItemText('item-b', {dependsOn: 'item-a'})},
+      {path: 'plans/item-c/change.md', content: queuedItemText('item-c', {capabilityDelta: true})},
+      {path: 'plans/item-unmerged/change.md', content: queuedItemText('item-unmerged')},
+    ],
+    message: 'seed queued items',
+  });
+  // Before closing item-a, item-b is waiting on item-a
+  assert.equal(queuedItems(s.repo, 'main').states['item-b'], 'waiting on item-a');
+
+  // Refusals: missing --owner, unknown name, non-ancestor commit, unmerged branch without --commit
+  const noOwner = runCli(s.repo, ['items', 'close', 'item-a']);
+  assert.notEqual(noOwner.status, 0);
+  assert.match(noOwner.stderr, /needs-owner/);
+
+  const unknown = runCli(s.repo, ['items', 'close', 'no-such', '--owner', 'yes close it']);
+  assert.notEqual(unknown.status, 0);
+  assert.match(unknown.stderr, /not-wanted/);
+
+  g(s.repo, 'worktree', 'add', '-q', '-b', 'change/item-unmerged', join(s.top, 'wt-unmerged'));
+  const unmergedTip = commit(join(s.top, 'wt-unmerged'), {'u.txt': 'u\n'}, 'unmerged work');
+  const unmergedRefusal = runCli(s.repo, ['items', 'close', 'item-unmerged', '--owner', 'yes close it']);
+  assert.notEqual(unmergedRefusal.status, 0);
+  assert.match(unmergedRefusal.stderr, /not-merged/);
+
+  const nonAncestor = runCli(s.repo, ['items', 'close', 'item-unmerged', '--commit', unmergedTip, '--owner', 'yes close it']);
+  assert.notEqual(nonAncestor.status, 0);
+  assert.match(nonAncestor.stderr, /not-merged/);
+
+  // Refusal: active planner holding item-a (handed on by caller-sess)
+  const fakeCli = join(s.top, 'fake-paseo');
+  writeFileSync(fakeCli, '#!/bin/sh\necho \'{"Status":"idle"}\'\n');
+  chmodSync(fakeCli, 0o755);
+  const handDir = join(s.repo, '.govkit', 'hand', 'planning-1');
+  write(handDir, 'hand.json', JSON.stringify({id: 'planning-1', unit: 'planning', state: 'handed-on', plan: 'item-a', handedBy: 'caller-sess', ref: 'planner-1', title: 'planning · item-a', folder: s.wt}));
+  const plannerBlocked = runCli(s.repo, ['items', 'close', 'item-a', '--owner', 'yes close it'], {GOVKIT_LAUNCHER: 'paseo', GOVKIT_PASEO_CLI: fakeCli, PASEO_AGENT_ID: 'caller-sess'});
+  assert.notEqual(plannerBlocked.status, 0, plannerBlocked.stdout + plannerBlocked.stderr);
+  assert.match(plannerBlocked.stderr, /planner-holds/);
+  rmSync(join(s.repo, '.govkit', 'hand'), {recursive: true, force: true});
+
+  // --check previews item-a without writing
+  const preview = runCli(s.repo, ['items', 'close', 'item-a', '--owner', 'yes close it', '--check']);
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.match(preview.stdout, /Would close item-a/);
+  assert.match(preview.stdout, /No delivery check was made/);
+  assert.equal(readRecord(s.repo, 'plans/item-a/ledger.md'), null);
+
+  // Close item-a from INSIDE its own worktree
+  const closedA = runCli(s.wt, ['items', 'close', 'item-a', '--owner', 'yes, already merged']);
+  assert.equal(closedA.status, 0, closedA.stderr);
+  assert.match(closedA.stdout, /closed: item-a as accepted under owner override/);
+  assert.match(closedA.stdout, /no delivery check was made/i);
+  const ledgerA = readRecord(s.repo, 'plans/item-a/ledger.md');
+  assert.ok(ledgerA, 'ledger written to records');
+  assert.match(ledgerA, /outcome: accepted/);
+  assert.match(ledgerA, /no delivery check was made/i);
+  assert.equal(g(s.repo, 'branch', '--list', 'change/item-a'), '');
+  // item-b is now ready!
+  assert.equal(queuedItems(s.repo, 'main').states['item-b'], 'ready');
+
+  // Close item-c with explicit --commit (no change/item-c branch) and verify Capability delta warning
+  const squashSha = commit(s.repo, {'c.txt': 'squashed\n'}, 'squash item-c');
+  const previewC = runCli(s.repo, ['items', 'close', 'item-c', '--commit', squashSha, '--owner', 'yes close squashed', '--check']);
+  assert.equal(previewC.status, 0, previewC.stderr);
+  assert.match(previewC.stdout, /squash item-c/);
+  assert.match(previewC.stdout, /unapplied Capability deltas \(demo\)/);
+  const closedC = runCli(s.repo, ['items', 'close', 'item-c', '--commit', squashSha, '--owner', 'yes close squashed']);
+  assert.equal(closedC.status, 0, closedC.stderr);
+  assert.match(closedC.stdout, /warning: item-c has unapplied Capability deltas \(demo\)/);
+  assert.ok(queuedItems(s.repo, 'main').delivered.includes('item-c'));
+});
+
+test('govkit items close reads revised Intent from merged commit/default branch before queued copy', () => {
+  const s = setup({plan: 'item-rev'});
+  const addFu = runCli(s.repo, ['follow-up', 'add', '--for', 'new', '--summary', 'branch follow-up', '--why', 'needed', '--seen', 'in test', '--owner', 'yes add']);
+  assert.equal(addFu.status, 0, addFu.stdout + addFu.stderr);
+  const fuId = followUpsOf(s.repo)[0]?.id;
+  assert.ok(fuId, 'seeded follow-up id');
+  const queuedText = queuedItemText('item-rev');
+  commitRecords({repo: s.repo, files: [{path: 'plans/item-rev/change.md', content: queuedText}], message: 'queue item-rev without delta'});
+  // On the branch, revise the Intent to add a Capability delta with a scenario and take up the follow-up.
+  const branchText = [
+    '# Intent', '', 'Status: wanted', '',
+    '## Depends on', 'none', '',
+    '## What changes', '- delivers item-rev with branch delta', '',
+    '## Follow-ups taken up', `- ${fuId}`, '',
+    '## Capability deltas', '', '### Capability: demo', '', '#### Added requirements', '',
+    '##### Requirement: Branch feature', 'Works on the branch.', '',
+    '###### Scenario: Runs cleanly', '- WHEN invoked', '- THEN succeeds', '',
+  ].join('\n');
+  commit(s.wt, {'plans/item-rev/change.md': branchText}, 'revise intent on branch');
+  g(s.repo, 'merge', '-q', '--no-ff', 'change/item-rev', '-m', 'merge item-rev outside govkit');
+  const preview = runCli(s.repo, ['items', 'close', 'item-rev', '--owner', 'yes close revised', '--check']);
+  assert.equal(preview.status, 0, preview.stdout + preview.stderr);
+  assert.match(preview.stdout, /unapplied Capability deltas \(demo\)/);
+  const closed = runCli(s.repo, ['items', 'close', 'item-rev', '--owner', 'yes close revised']);
+  assert.equal(closed.status, 0, closed.stdout + closed.stderr);
+  assert.match(closed.stdout, /warning: item-rev has unapplied Capability deltas \(demo\)/);
+  const ledger = readRecord(s.repo, 'plans/item-rev/ledger.md');
+  assert.ok(ledger, 'ledger written to records');
+  assert.match(ledger, /Requirements: not applied \(demo\)/);
+  assert.match(ledger, /Runs cleanly/);
+  assert.match(ledger, new RegExp(`intent: ${hashSections(branchText).intent}`));
+  assert.notEqual(hashSections(branchText).intent, hashSections(queuedText).intent);
+  assert.equal(followUpsOf(s.repo).find(f => f.id === fuId)?.status, 'done');
 });
 
 test('removePlace refuses primary checkout and preserves unrelated primary-checkout files across failed open, withdrawal, and clean worktree merge', () => {

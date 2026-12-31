@@ -41,8 +41,27 @@ test('only a returned hand on the same provider, model and thinking is reopened,
   assert.equal(drPick([dr], short), dr, 'short base matches full head on the same model');
   assert.equal(drPick([dr], short, {...role, provider: 'claude'}), null, 'switching provider starts a fresh reviewer');
   assert.equal(drPick([dr], short, {...role, model: 'other'}), null, 'switching model starts a fresh reviewer');
+  assert.equal(drPick([dr], short, {...role, thinking: 'high'}), null, 'switching thinking starts a fresh reviewer');
   assert.equal(drPick([{...dr, head: short}], full)?.ref, 'd1', 'full base matches short head');
   assert.equal(drPick([dr], '9999999'), null, 'another commit is never opened');
   assert.equal(drPick([dr], ''), null, 'empty base is never opened');
   assert.equal(drPick([dr, {...dr, ref: 'd2', head: '9999999', started: '2'}], short)?.ref, 'd1', 'a later review of another commit does not hide it');
+});
+
+test('V6: handToReopen treats undefined and null thinking identically and guards plan-review provider/model/thinking switches', () => {
+  const full = 'abcdef1234567890abcdef1234567890abcdef12', short = 'abcdef123';
+  const baseRole = {provider: 'pi', model: 'm'};
+  const pr = {provider: 'pi', model: 'm', thinking: 'low', plan: 'p', unit: 'plan-review', state: 'returned', ref: 'p1', started: '1', head: full};
+  const prPick = (hands, role = pr) => handToReopen(hands, {plan: 'p', unit: 'plan-review', role, base: short});
+  assert.equal(prPick([pr]), pr);
+  assert.equal(prPick([pr], {...baseRole, thinking: 'high'}), null, 'switching thinking on plan-review returns null');
+  assert.equal(prPick([pr], {...baseRole, provider: 'claude', thinking: 'low'}), null, 'switching provider on plan-review returns null');
+  assert.equal(prPick([pr], {...baseRole, model: 'other', thinking: 'low'}), null, 'switching model on plan-review returns null');
+
+  const hNull = {...pr, thinking: null};
+  const hUndef = {...pr, thinking: undefined};
+  assert.equal(prPick([hNull], {...baseRole, thinking: undefined}), hNull, 'null hand matches undefined role thinking');
+  assert.equal(prPick([hUndef], {...baseRole, thinking: null}), hUndef, 'undefined hand matches null role thinking');
+  assert.equal(prPick([hNull], {...baseRole, thinking: 'low'}), null, 'null hand does not match explicit thinking');
+  assert.equal(prPick([pr], {...baseRole, thinking: null}), null, 'explicit thinking hand does not match null role thinking');
 });

@@ -86,6 +86,34 @@ test('V23: govkit next warns on direct commits that remove protected text, stays
   assert.doesNotMatch(next(ctx).output, /warning: direct change/);
 }));
 
+test('V5: govkit kit-update commits stay silent in directChangeWarnings while real direct commits still warn until the next accepted change', () => inRepo(repo => {
+  seed(repo);
+  const ctx = {repo, cwd: repo, kitRoot: KIT_ROOT, env: {}};
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n# kit line\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'add config');
+
+  // Kit update commit removing protected text without a Govkit- trailer stays silent.
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'govkit: update the kit from v1 to v2');
+  assert.doesNotMatch(next(ctx).output, /warning: direct change/);
+
+  // Real direct commit removing protected text still warns repeatedly until the next accepted change (workflow R9).
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n# local\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'add local');
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'drop local');
+  const first = next(ctx).output;
+  assert.match(first, /warning: direct change [0-9a-f]+ removed text from govkit\.yaml; tell the owner\. Nothing is blocked\./);
+  assert.match(next(ctx).output, /warning: direct change [0-9a-f]+ removed text from govkit\.yaml; tell the owner\. Nothing is blocked\./);
+
+  // Accepted change clears the warning.
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n# c\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'add c');
+  writeFileSync(join(repo, 'govkit.yaml'), 'publication: manual\n');
+  git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'accept\n\nGovkit-Route: accepted');
+  assert.doesNotMatch(next(ctx).output, /warning: direct change/);
+}));
+
 test('action rules and read lines appear in start output and hand packet; unreadable govkit.yaml stops neither', () => inRepo(repo => {
   seed(repo);
   writeFileSync(join(repo, 'govkit.yaml'), 'actions:\n  planning:\n    rules:\n      - "keep it small"\n    read:\n      - "docs/guide.md"\n  plan-review:\n    read:\n      - "docs/review.md"\n');

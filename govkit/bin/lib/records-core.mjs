@@ -47,10 +47,14 @@ function splitPieces(text) {
   while (i < lines.length) {
     const l = lines[i];
     if (/^---[ \t]*$/.test(l) && (i === 0 || blank(lines[i - 1])) && (i + 1 >= lines.length || blank(lines[i + 1]))) {
-      while (cur.length && blank(cur.at(-1))) cur.pop();
-      pieces.push(cur.join('\n')); cur = []; i++;
-      while (i < lines.length && blank(lines[i])) i++;
-      continue;
+      let next = i + 1;
+      while (next < lines.length && blank(lines[next])) next++;
+      const inEntry = pieces.length > 0 || /^entry:/.test(cur[0] ?? '');
+      if (!inEntry || /^entry:/.test(lines[next] ?? '')) {
+        while (cur.length && blank(cur.at(-1))) cur.pop();
+        pieces.push(cur.join('\n')); cur = []; i = next;
+        continue;
+      }
     }
     cur.push(l); i++;
   }

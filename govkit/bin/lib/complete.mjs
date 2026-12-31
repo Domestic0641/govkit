@@ -225,10 +225,80 @@ function acceptedRun(ctx, {t, dir, started, message, owner = ''}) {
   if (!a.ok) throw refuse(a.code, a.code === 'default-moved' ? 'retry-safe' : a.code === 'primary-dirty' ? 'owner-action' : 'stop', a.code === 'primary-dirty' ? `the default branch's checkout ${primaryTop(repo)} has uncommitted changes: ${a.detail}.` : a.detail, 'Nothing was changed.');
   const warnings = [];
   if (owner && offered.length) try { setFollowUp(ctx, {ids: offered.map(f => f.id), status: 'open', owner}); } catch (e) { warnings.push(`warning: could not keep offered follow-up(s) ${offered.map(f => f.id).join(', ')}: ${firstLine(e)}`); }
-  const takenIds = [...new Set([...String(plan.intent?.followUps ?? '').matchAll(/\b([a-z0-9][a-z0-9-]*-\d{8}(?:-\d+)?)\b/g)].map(x => x[1]))].filter(id => followUpsOf(repo).some(f => f.id === id && ['open', 'offered'].includes(f.status)));
+  const takenIds = takenFollowUps(repo, plan);
   if (takenIds.length) try { setFollowUp(ctx, {ids: takenIds, status: 'done', owner: owner || `accepted in ${t.name}`}); } catch (e) { warnings.push(`warning: could not mark taken follow-up(s) ${takenIds.join(', ')} done: ${firstLine(e)}`); }
   readsChanged();
   return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy, said, cost: measured?.cost, warnings});
+}
+
+const takenFollowUps = (repo, plan) => [...new Set([...String(plan.intent?.followUps ?? '').matchAll(/\b([a-z0-9][a-z0-9-]*-\d{8}(?:-\d+)?)\b/g)].map(x => x[1]))].filter(id => followUpsOf(repo).some(f => f.id === id && ['open', 'offered'].includes(f.status)));
+
+const mergeDescOf = (primary, sha, branch, hasCommit) => {
+  const subject = git(primary, ['log', '-1', '--format=%s', sha], {soft: true})?.trim() || '';
+  const where = hasCommit ? (subject ? ` (${subject})` : '') : ` (${branch})${subject ? ` ${subject}` : ''}`;
+  return `${short(primary, sha)}${where}`;
+};
+function overrideMergeOf(primary, def, defTip, name, commit) {
+  const branch = `${CHANGE_PREFIX}${name}`, hasCommit = commit !== undefined;
+  const mergeSha = commitOf(primary, hasCommit ? commit : `refs/heads/${branch}`);
+  if (!mergeSha) throw refuse(hasCommit ? 'bad-commit' : 'not-merged', 'stop', hasCommit ? `commit "${commit}" was not found in this repository.` : `branch ${branch} does not exist; pass --commit <sha> to name the merged commit on ${def}.`, 'Nothing was changed.');
+  if (!defTip || !isAncestor(primary, mergeSha, defTip)) throw refuse('not-merged', 'stop', hasCommit ? `commit ${short(primary, mergeSha)} is not an ancestor of ${def}.` : `${branch} (${short(primary, mergeSha)}) is not an ancestor of ${def}; merge it first or pass --commit <sha>.`, 'Nothing was changed.');
+  return {mergeSha, mergeDesc: mergeDescOf(primary, mergeSha, branch, hasCommit)};
+}
+
+function overrideEntry({kitRoot, env}, {name, def, defRef, primary, item, mergeDesc, deltas, words}) {
+  const nowIso = new Date().toISOString(), rows = confirmRows(item.plan, name);
+  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: shortRef(primary, defRef), plan: name, authority: words, checked: nowIso, recorded: nowIso, summary: `accepted under owner override (no delivery check was made): ${name}`, outcome: 'accepted'});
+  raw = section(raw, 'Approved', `intent: ${hashSections(item.text).intent}\noverride: no delivery check was made`);
+  raw = section(raw, 'Shown to the owner', `owner override close: ${mergeDesc} into ${def}. No delivery check was made.`);
+  raw = section(raw, 'Scenarios', rows.length ? rows.map(r => `- ${r.key}: accepted under owner override; no delivery check was made`).join('\n') : 'none: the change changes no requirement.');
+  raw = section(raw, 'Waived', 'none'); raw = section(raw, 'Follow-ups raised', 'none'); raw = section(raw, 'Not accepted', 'none');
+  const reqLine = deltas.length ? `- Requirements: not applied (${deltas.map(c => c.name).join(', ')})` : '- Requirements: no change';
+  raw = withoutInstructions(section(raw, 'Integrated', `- Merged: ${mergeDesc} into ${def} (owner override; no delivery check was made)\n${reqLine}`));
+  const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
+  if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the completion entry: ${bad[0]}.`, 'Nothing was changed.');
+  return raw;
+}
+
+function wantedItemOrThrow(q, name) {
+  if (q.wanted[name]) return q.wanted[name];
+  const why = q.delivered.includes(name) ? `${name} is already delivered` : q.all[name] ? `${name} has status "${q.all[name].status || 'unknown'}", not wanted` : `${name} is not a queued item on ${RECORDS_BRANCH}`;
+  throw refuse('not-wanted', 'stop', `${why}.`, 'Nothing was changed.');
+}
+
+function markTakenFollowUps(ctx, repo, plan, owner) {
+  const ids = takenFollowUps(repo, plan);
+  if (!ids.length) return [];
+  try { setFollowUp({...ctx, repo}, {ids, status: 'done', owner}); return []; }
+  catch (e) { return [`warning: could not mark taken follow-up(s) ${ids.join(', ')} done: ${firstLine(e)}`]; }
+}
+const defaultRefOf = primary => { const def = defaultName(primary); return {def, defRef: commitOf(primary, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(primary)}; };
+
+function overrideItemOf(primary, mergeSha, defRef, name, queued) {
+  const text = changeAt(primary, mergeSha, name)?.text ?? changeAt(primary, defRef, name)?.text ?? queued.text;
+  return {text, plan: parsePlan(text)};
+}
+
+// Closes a queued item that was merged outside govkit under an explicit owner override.
+// Records an accepted completion entry on `records` (stating no delivery check was made), marks taken follow-ups done,
+// and cleans up the worktree/branch via `removeChange`.
+export const closeOverride = (...a) => inCommand(() => closeOverrideRun(...a));
+function closeOverrideRun(ctx, {name, owner = '', commit, check = false}) {
+  const words = stripOwnerAnnotation(owner).replace(/</g, '‹').replace(/>/g, '›');
+  if (!words) throw refuse('needs-owner', 'owner-action', `closing "${name}" needs the owner's words: govkit items close ${name} --owner "<their words>".`, 'Nothing was changed.');
+  const primary = primaryTop(ctx.repo), {def, defRef} = defaultRefOf(primary), queued = wantedItemOrThrow(queuedItems(primary, defRef), name);
+  const {mergeSha, mergeDesc} = overrideMergeOf(primary, def, commitOf(primary, defRef), name, commit);
+  const item = overrideItemOf(primary, mergeSha, defRef, name, queued);
+  const deltas = (item.plan.capabilities ?? []).filter(c => c.ops.length);
+  const warnings = deltas.length ? [`warning: ${name} has unapplied Capability deltas (${deltas.map(c => c.name).join(', ')}); they were not applied to capabilities/.`] : [];
+  if (check) return {output: [`Would close ${name} as accepted under owner override.`, `commit: ${mergeDesc} (ancestor of ${def})`, 'No delivery check was made.', ...warnings, 'Nothing was written.'].join('\n') + '\n', check: true};
+  const lpath = planLedger(name), oldLedger = readRecord(primary, lpath), raw = overrideEntry(ctx, {name, def, defRef, primary, item, mergeDesc, deltas, words});
+  commitRecords({repo: primary, files: [{path: lpath, content: appendEntry(oldLedger ?? `# Plan ledger: ${name}\n`, raw)}], message: `close: ${name} (owner override)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan ${name}\n`, expect: {[lpath]: oldLedger}});
+  warnings.push(...markTakenFollowUps(ctx, primary, item.plan, words));
+  const t = {name, label: `plan ${name}`}, {removed, kept, emptied} = removeChange({...ctx, repo: primary}, t);
+  readsChanged();
+  const L = [`closed: ${name} as accepted under owner override (no delivery check was made)`, `commit: ${mergeDesc} (ancestor of ${def})`, `recorded: ${lpath} on ${RECORDS_BRANCH}`, `removed: ${removed.length ? removed.join(', ') : 'nothing'}`, ...kept.map(k => `kept: ${k}`), ...warnings, '', ...endLines(t, primary, emptied)];
+  return {output: L.join('\n') + '\n', closed: name, commit: mergeSha, removed, kept, warnings};
 }
 
 function removeChange(ctx, t) {

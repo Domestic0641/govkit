@@ -79,6 +79,9 @@ test('V2: tests that go refuses missing when with the code, missing file/test, s
   refusedToGo('- `tests/a.test.mjs` › old test · checks: math · gone: obsolete\n- `tests/a.test.mjs` › old tes · checks: math · gone: obsolete', /old tes is not in `tests\/a\.test\.mjs`/);
   // Two whole-test lines without case: are refused.
   refusedToGo('- `tests/a.test.mjs` › old test · checks: a · gone: obsolete\n- `tests/a.test.mjs` › old test · checks: b · gone: obsolete', /listed twice without `case:`/);
+  // Same-file replacement with parenthesized note or identical name is refused without case: (with hint).
+  refusedToGo('- `tests/a.test.mjs` › old test · checks: boundary · replaced by `tests/a.test.mjs` › old test (via public `FileResolverResource` boundary) · broken once: broke resolver', /cannot be replaced by itself without `case:`.*add `· case:` or choose another name/);
+  refusedToGo('- `tests/a.test.mjs` › old test · checks: math · replaced by `tests/a.test.mjs` › old test · broken once: broke x', /cannot be replaced by itself without `case:`.*add `· case:` or choose another name/);
   for (const none of ['- none', '- none: <why no test goes>']) refusedToGo(none, /"none" needs why/);
   refusedToGo('- `tests/a.test.mjs` › old test · checks: math · gone: obsolete\n- none: nothing', /keep one of them/);
   refusedToGo('- `tests/a.test.mjs` › old test · gone: obsolete', /does not match the form/);
@@ -96,6 +99,11 @@ test('V2: valid tests that go passes, including names with colon, dollar sign, a
   assert.deepEqual(parsed.items[0].replacedBy, {file: 'tests/b.test.mjs', name: 'calc: $5 · total'});
   assert.equal(parsed.items[0].brokenOnce, 'dropped tax');
   assert.deepEqual(testsThatGoProblems(toGoPlan(ok), NAMES), []);
+  // Same-file replacement with parenthesized note or identical name is allowed when case: is set.
+  assert.deepEqual(testsThatGoProblems(toGoPlan([
+    '- `tests/a.test.mjs` › old test · case: legacy path · checks: boundary · replaced by `tests/a.test.mjs` › old test (via public `FileResolverResource` boundary) · broken once: broke resolver',
+    '- `tests/a.test.mjs` › old test · case: direct path · checks: math · replaced by `tests/a.test.mjs` › old test · broken once: broke x',
+  ].join('\n')), NAMES), []);
   assert.deepEqual(testsThatGoProblems(toGoPlan('- none: all existing tests stay'), NAMES), []);
   // Without `with the code`, absent section passes; present section is still checked.
   const leaveTests = `- \`tests/a.test.mjs\` · leave: untouched · covers pricing\n${TIME}`;
