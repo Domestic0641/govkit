@@ -7,6 +7,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseReadableYaml} from '../../govkit/bin/lib/yaml.mjs';
 import {sizeLine, binMiss, allowanceToApprove} from '../../govkit/bin/lib/deliver-core.mjs';
+import {countLines} from '../../govkit/bin/lib/change-report.mjs';
 import {codeSizeAllowanceProblem} from '../../tools/plan-check.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -16,6 +17,27 @@ const caps = policy.complexity_caps ?? {};
 const MAX_SCENARIOS = caps.max_scenarios;
 const MAX_POLICY_LINES = caps.max_policy_lines;
 const MAX_CARD_LINES = caps.max_card_lines;
+const MAX_BIN_LINES = caps.max_bin_lines;
+const MAX_TEST_LINES = caps.max_test_lines;
+
+function countTreeLines(dir) {
+  let total = 0;
+  for (const entry of readdirSync(dir, {withFileTypes: true})) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) total += countTreeLines(full);
+    else if (entry.isFile()) total += countLines(readFileSync(full, 'utf8'));
+  }
+  return total;
+}
+
+function lineCapProblem(label, total, limit, key = 'limit') {
+  if (!Number.isSafeInteger(limit) || limit <= 0) {
+    return `${label} cap ${key} is ${JSON.stringify(limit)}; set it to a positive safe integer in govkit/config/gates.yaml`;
+  }
+  if (total <= 0) return `${label} counted ${total} lines (expected > 0); check the folder path before trusting cap ${limit}`;
+  if (total > limit) return `${label} has ${total} lines, exceeding cap ${limit}; remove lines or ask the owner to raise the cap in govkit/config/gates.yaml`;
+  return null;
+}
 
 test('capabilities/ total scenarios stay within owner-only cap', () => {
   const capDir = join(ROOT, 'capabilities');
@@ -38,6 +60,36 @@ test('govkit/cards/*.md stay concise within owner-only cap', () => {
     const lines = readFileSync(join(cardDir, f), 'utf8').trimEnd().split('\n').length;
     assert.ok(lines <= MAX_CARD_LINES, `govkit/cards/${f} has ${lines} lines, exceeding cap ${MAX_CARD_LINES}`);
   }
+});
+
+test('govkit/bin/ stays within owner-only cap', () => {
+  const total = countTreeLines(join(ROOT, 'govkit', 'bin'));
+  assert.equal(lineCapProblem('govkit/bin/', total, MAX_BIN_LINES, 'complexity_caps.max_bin_lines'), null);
+});
+
+test('tests/ stays within owner-only cap', () => {
+  const total = countTreeLines(join(ROOT, 'tests'));
+  assert.equal(lineCapProblem('tests/', total, MAX_TEST_LINES, 'complexity_caps.max_test_lines'), null);
+});
+
+test('V1: line cap check rejects invalid limits and 0, passes at limit, and fails one line over with total, limit and remediation', () => {
+  for (const bad of [undefined, null, '19,600', '100', 0, -1, 100.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1]) {
+    const msg = lineCapProblem('sample/', 10, bad, 'complexity_caps.max_sample_lines');
+    assert.ok(msg, `expected failure for limit ${String(bad)}`);
+    assert.match(msg, /complexity_caps\.max_sample_lines/);
+    assert.match(msg, /positive safe integer/i);
+    assert.match(msg, /gates\.yaml/);
+  }
+  const empty = lineCapProblem('sample/', 0, 100, 'complexity_caps.max_sample_lines');
+  assert.ok(empty);
+  assert.match(empty, /0/);
+  assert.match(empty, /100/);
+  assert.equal(lineCapProblem('sample/', 100, 100, 'complexity_caps.max_sample_lines'), null);
+  const over = lineCapProblem('sample/', 101, 100, 'complexity_caps.max_sample_lines');
+  assert.ok(over);
+  assert.match(over, /101/);
+  assert.match(over, /100/);
+  assert.match(over, /remove lines|raise the cap/i);
 });
 
 test('V8: govkit/bin/ allowance counts growth against the figure, with >100 lines and >25% limits', () => {

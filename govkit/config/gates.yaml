@@ -85,3 +85,5 @@ complexity_caps:
   max_scenarios: 120
   max_policy_lines: 200
   max_card_lines: 25
+  max_bin_lines: 14100
+  max_test_lines: 19600

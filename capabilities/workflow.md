@@ -127,11 +127,11 @@ A change reaches the default branch only on the owner's acceptance, landing as o
 (plan `trustworthy-gates-and-placed-prose`)
 
 ### Requirement: Whole-kit complexity stays within owner-only caps (R5)
-The kit keeps owner-only complexity budgets so governance machinery cannot regrow OSGK-level bloat, and gives each change a code allowance that the owner approves with it.
+The kit keeps owner-only complexity budgets, on its total code and tests as well as its rules, so governance machinery cannot regrow OSGK-level bloat, and gives each change a code allowance that the owner approves with it.
 
 #### Scenario: Complexity caps enforced by check
 - WHEN the kit's check runs
-- THEN it enforces caps of at most 120 capability scenarios and 200 lines of policy config; raising any cap requires the owner's explicit yes
+- THEN it enforces caps of at most 120 capability scenarios and 200 lines of policy config, and a cap on the total lines of `govkit/bin/` and of `tests/`; a change that would pass a cap removes as much as it adds, or the owner raises that cap in words that name the new figure
 
 #### Scenario: No dual modes or compatibility bridges
 - WHEN a new governance model replaces an old one
@@ -141,20 +141,20 @@ The kit keeps owner-only complexity budgets so governance machinery cannot regro
 - WHEN a change to the kit is approved and later delivered
 - THEN the approval names the growth of `govkit/bin/` it expects, with the reason; delivery shows the actual growth and the size of the whole kit, and stops only when the growth is more than 25% and more than 100 lines over what was approved, until the owner accepts the new figure in their own words
 
-(plan `kit-cleanup`)
+(plan `kit-subtraction`)
 
 ### Requirement: Friction triggers simplification before new features (R6)
-One-off agent mistakes do not become permanent code guards, and friction in recent changes is weighed against new features.
+The kit builds only against problems that are serious and come back; one-off agent mistakes do not become permanent code guards, and friction in recent changes is weighed against new features.
 
 #### Scenario: Two-incidents and surface-first rule
-- WHEN an agent makes a mistake once
-- THEN the kit does not add a permanent mechanical refusal; a mechanical check requires two separate real incidents and defaults to surfacing the fact to delivery review
+- WHEN a change would add a check, command, setting or record against a problem
+- THEN its plan says how often the problem happened, what it did and whether it can be undone; a mechanical check requires two separate real incidents of a serious problem that a program can detect, and defaults to surfacing the fact to delivery review; a serious problem that takes judgment gets guidance or review; and against a problem that is rare, cheap and easy to undo nothing is built
 
 #### Scenario: Recent changes weighed in a strategic review
 - WHEN a strategic review runs
-- THEN it compares the recorded cost, time and rework of recent changes with each one's scope, reads which blocking findings of their plan and delivery reviews repeat, and removing repeated friction competes with new features; no fixed time limit or automatic warning applies
+- THEN it compares the recorded cost, time and rework of recent changes with each one's scope, reads which blocking findings of their plan and delivery reviews repeat, and removing repeated friction competes with new features; it proposes for removal each check that the session logs show never stopped anything, unless the check guards against lost work, unwanted publishing or an approval the owner did not give; no fixed time limit or automatic warning applies
 
-(plan `plans-pass-first-time`)
+(plan `kit-subtraction`)
 
 ### Requirement: Strategic review before adding, and batched follow-up triage (R7)
 Bug fixes and simplifications fast-track, while any new addition requires strategic review, follow-ups are reviewed together against the codebase to spot patterns and simplifications, and the owner can ask for that review at any time inside Intent planning.

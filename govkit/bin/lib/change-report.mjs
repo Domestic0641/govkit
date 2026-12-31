@@ -50,7 +50,7 @@ export function testsThatGoAt(repo, plan, defRef = defaultRef(repo)) {
   const has = Object.fromEntries([...readMany(repo, base, files)].map(([f, t]) => { const c = testCases(f, t); return [f, n => hasListedTest(t, n, c)]; }));
   return testsThatGoProblems(plan, has);
 }
-const countLines = text => text ? text.replace(/\n$/, '').split('\n').length : 0;
+export const countLines = text => text ? text.replace(/\n$/, '').split('\n').length : 0;
 // The number of lines of the file at `ref` (0 for a folder), or nothing when it is not there.
 export function lengthAt(repo, ref, path) {
   const type = git(repo, ['cat-file', '-t', `${ref}:${path}`], {soft: true})?.trim();

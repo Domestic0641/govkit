@@ -137,12 +137,16 @@ tool sees these, and nobody checks the reviewer.
 ## Anti-bloat guardrails
 
 - **Owner-only caps** in protected `govkit/config/gates.yaml`: ≤ 120
-  scenarios, ≤ 200 policy lines and ≤ 25 lines per card fail
-  `tests/govkit/complexity-budget.test.mjs`. `govkit/bin/` has no
-  cap: each change has an allowance the owner approves with its plan, and
-  only a true overrun of it stops, at acceptance.
-- **Two-incidents + surface-first rule:** never encode a one-off mistake as
-  a permanent abort; surface facts to delivery review by default.
+  scenarios, ≤ 200 policy lines, ≤ 25 lines per card, and caps on total
+  `govkit/bin/` and `tests/` lines fail
+  `tests/govkit/complexity-budget.test.mjs`. Each change to `govkit/bin/`
+  also has a per-change allowance the owner approves with its plan.
+- **Three kinds of problem:** before adding a check, command, setting or
+  record, state frequency, harm and reversibility; mechanical checks need
+  two separate real incidents of a serious, program-detectable problem
+  (defaulting to surfacing facts to delivery review), serious judgment
+  problems get guidance or review, and nothing is built for rare, cheap,
+  reversible problems.
 - **Friction is weighed, not alarmed:** a strategic review compares the
   recorded cost, time and rework of recent changes with their scope, and
   removing repeated friction competes with new features.

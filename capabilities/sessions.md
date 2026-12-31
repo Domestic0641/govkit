@@ -63,15 +63,5 @@ Research reads the repository directly by default, scales external investigation
 
 (plan `phase-b-reset`)
 
-### Requirement: The kit knows whether it runs in a contained place (R6)
-The kit tests the boundary around it by trying what must fail, whatever makes that boundary, with any harness, on Linux without administrator rights, and the host's settings say whether an open boundary stops work.
-
-#### Scenario: The boundary is tested, not declared
-- WHEN the kit is asked whether it runs in a contained place
-- THEN it tries each listed route to private files, machine control, publishing credentials and outside sessions, keeps nothing it finds, and names each route that is open and each it could not test
-
-#### Scenario: An open boundary stops work where the host requires one
-- WHEN a hand-over is made on a host that requires a contained place while a listed route is open or could not be tested
-- THEN it is refused; on any other host a hand-over does not run the test
-
-(plan `kit-cleanup`)
+### Requirement: The kit knows whether it runs in a contained place (R6) (removed)
+(plan `kit-subtraction`)

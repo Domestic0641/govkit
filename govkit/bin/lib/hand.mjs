@@ -30,7 +30,6 @@ import {shapeAgreed} from './shape-core.mjs';
 import {findingsOf} from './finding.mjs';
 import {reviewForm} from './shape.mjs';
 import {ensureChangeFolder, ensurePlaceToken, releaseContinuation} from './place-state.mjs';
-import {placeGate} from './isolation.mjs';
 import {startWatcher} from './watch.mjs';
 import {TEMPLATE, DRAFT, REVIEWS, fence, normalResult, sizeOf, numbersOf, researchPacket, tasksPacket, isLoopHand, STARTING_MINUTES, expectedFrom, expectedWords, taskBlockOf, validateExceptionLaunch, writeResearchProfile, researchProfileOf, handToReopen, savedFindingIds, RESUMED, directedEntry, findingLinesOf} from './hand-core.mjs';
 import {MINUTE, writeJson, readText, stamp, hands, checkouts, noLauncher, takeLock, changeLockPath, timerName, timerRecord, wakePrompt, clockOf} from './hand-store.mjs';
@@ -284,7 +283,6 @@ function selectRoleAndCeiling(ctx, t, {unit, looped, requestedProfile, got, owne
   return {role, exception: checkLaunchCeiling({unit, instructions, role, slots: resolveProfiles({kitRoot, repo, env}), owner, approvalCovers: approvalCoversLaunch(repo, t, unit, got.numbers, role), planName: t.name})};
 }
 function prepareForLaunch(ctx, t, {unit, action, dir, requestedProfile, got, stale, deferred, autoNotice}) {
-  placeGate(ctx, ctx.repo);
   if (unit === 'research' && requestedProfile) got.inputs = writeProfileToQuestions(dir, got.numbers, requestedProfile);
   cleanupStale(ctx.launcher, stale);
   const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(ctx.repo, t.name), unit === 'tasks' ? {tasks: got.numbers} : {}) : [];
@@ -331,7 +329,6 @@ export function handStandaloneResearch(ctx, {questionRaw, summary, wait = false,
   trustedProjectConfig(top);
   let taskProfile; try { taskProfile = researchProfileOf(questionRaw); } catch (e) { throw refuse('bad-profile', 'retry-safe', firstLine(e), NOTHING_WRITTEN); }
   const role = roleOf(ctx, UNIT_WORKFLOW.research, {repo: top, unit: 'research', taskProfile});
-  placeGate(ctx, top);
   const {id, folder} = makeHandDir(top, 'research'), logFile = join(folder, 'worker.log');
   writeFileSync(join(folder, 'question.md'), questionRaw);
   const skeleton = newEntry(kitRoot, 'research', 'report', {answers: '1', action: 'standalone', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(top, defaultOrHead(top)), concerns}).replace(/\n+$/, '') + '\n';
@@ -354,7 +351,6 @@ function handPlanningOn(ctx, {t, action, brief}) {
   if (!text.trim()) throw refuse('no-brief', 'retry-safe', `the brief ${brief} is empty.`, NOTHING_WRITTEN);
   trustedProjectConfig(repo);
   const role = roleOf(ctx, UNIT_WORKFLOW.planning, {repo, plan: t.name, ratings: ratingWords(parsePlan(planAt(repo, 'HEAD', t.name) ?? '').ratings) ?? ratingsOf(repo, t.name)});
-  placeGate(ctx, repo);
   // Paseo can move neither a session nor its workspace, so before approval the planner starts in the folder the worktree will take.
   const stage = stageOf(repo, t), seat = l.kind === 'paseo' && stage === 'intent' ? ensureChangeFolder(repo, t.name) : null, cwd = seat?.dir ?? repo;
   const top = primaryTop(repo), prompt = seat ? `This folder is empty until the Intent is approved. Until then run the kit as \`${top}/bin/govkit\` and read the project's files in \`${top}\`.\n\n${text}` : text;

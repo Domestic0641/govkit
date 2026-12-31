@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {SLOTS, pickTier, pickSlot} from '../../govkit/bin/lib/profiles.mjs';
 import {PROVIDER_GROUPS, providersOf, activeProvidersOf, matrixSlotsOf, applyActiveProvider, formatActiveProviders} from '../../govkit/bin/lib/models-core.mjs';
 import {parse, choice, slotsOf, placeSession, exceedsWorkerCeiling, exceptionCovers} from '../../govkit/bin/lib/models-core.mjs';
-import {phaseOneRatingWords, standing, modelsList, modelsProvider, containedPlaceOf, hostFile} from '../../govkit/bin/lib/models.mjs';
+import {phaseOneRatingWords, standing, modelsList, hostFile} from '../../govkit/bin/lib/models.mjs';
 import {ctx, kitRoot, TEST_HOST_CONFIG} from './fixtures.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -184,41 +184,17 @@ test('the host file: XDG_CONFIG_HOME when absolute, else HOME, else USERPROFILE;
   assert.equal(hostFile({}), null);
 });
 
-test('V5: contained_place accepts required or warn, defaults to warn, refuses other values, and survives models provider', t => {
-  const xdg = mkdtempSync(join(tmpdir(), 'models-contained-'));
+test('unknown top-level host key is refused with the allowed-settings list', t => {
+  const xdg = mkdtempSync(join(tmpdir(), 'models-unknown-'));
   t.after(() => rmSync(xdg, {recursive: true, force: true}));
   const dir = join(xdg, 'govkit');
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'model-roles.yaml');
   const base = readFileSync(join(TEST_HOST_CONFIG, 'govkit', 'model-roles.yaml'), 'utf8');
-  const env = {XDG_CONFIG_HOME: xdg};
-
-  // Default when omitted -> warn
-  writeFileSync(file, base);
-  assert.equal(containedPlaceOf(env, kitRoot), 'warn');
-
-  // Explicit warn
-  writeFileSync(file, `contained_place: warn\n${base}`);
-  assert.equal(containedPlaceOf(env, kitRoot), 'warn');
-
-  // Explicit required
-  writeFileSync(file, `contained_place: required\n${base}`);
-  assert.equal(containedPlaceOf(env, kitRoot), 'required');
-
-  // Kept when `govkit models provider` writes the file
-  modelsProvider({kitRoot, env}, {target: 'workers', provider: 'kit'});
-  assert.match(readFileSync(file, 'utf8'), /^contained_place: "?required"?$/m);
-  assert.equal(containedPlaceOf(env, kitRoot), 'required');
-
-  // Invalid values refused naming the key
-  for (const bad of ['strict', 'true', 'false', 'yes', '""']) {
-    writeFileSync(file, `contained_place: ${bad}\n${base}`);
-    assert.throws(() => containedPlaceOf(env, kitRoot), /contained_place/);
-  }
-
-  // Missing host file throws, never downgrades to warn
-  rmSync(file);
-  assert.throws(() => containedPlaceOf(env, kitRoot), /no host model settings/);
+  writeFileSync(file, `colour: blue\n${base}`);
+  const out = modelsList({kitRoot, repo: null, env: {XDG_CONFIG_HOME: xdg}});
+  assert.equal(out.roles, null);
+  assert.match(out.output, /"colour" is not a setting; the host file has version, providers, active_providers, tiers, workers and roles/);
 });
 
 test('models <plan> ends with the session\'s line: its model and effort, matched slots, and the slot called for', () => {

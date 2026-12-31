@@ -12,6 +12,8 @@ A worker fixes only its unit and returns other findings open. The planner settle
 
 Before turning a finding into separate work, tell an observed failure from a safety limit or a prediction. First try a local correction, other slices, a new plan within scope, or leaving it for later. Keep a stop that prevents real harm.
 
+Before adding a check, command, setting or record against a problem, say how often it happened, what it did and whether it can be undone: a mechanical check needs two separate real incidents of a serious, program-detectable problem (defaulting to surfacing the fact to delivery review); a serious judgment problem gets guidance or review; against a rare, cheap, easily undone problem build nothing.
+
 ## What blocks
 
 For both reviews: `[open]` blocks, `[note]` stops nothing.

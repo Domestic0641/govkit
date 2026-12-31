@@ -35,11 +35,6 @@ export function kitRoles(kitRoot) {
   }
   return out;
 }
-function parseContainedPlace(value, file) {
-  if (value === undefined) return 'warn';
-  if (value === 'required' || value === 'warn') return value;
-  throw new Error(`${file}: contained_place must be "required" or "warn", not "${String(value)}"`);
-}
 function hostSettings(env, roles) {
   const file = hostFile(env);
   if (!file) throw new Error(missingHostSettingsText('~/.config/govkit/model-roles.yaml (or $XDG_CONFIG_HOME/govkit/model-roles.yaml)'));
@@ -49,11 +44,10 @@ function hostSettings(env, roles) {
     throw new Error(`${file} cannot be read: ${e.code ?? e.message}`);
   }
   const doc = parse(source, file);
-  for (const k of Object.keys(doc)) if (!['version', 'contained_place', 'roles', 'tiers', 'workers', 'providers', 'active_providers'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, contained_place, providers, active_providers, tiers, workers and roles`);
-  const containedPlace = parseContainedPlace(doc.contained_place, file);
+  for (const k of Object.keys(doc)) if (!['version', 'roles', 'tiers', 'workers', 'providers', 'active_providers'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, providers, active_providers, tiers, workers and roles`);
   const directProfiles = slotsOf(doc, file);
   const providers = providersOf(doc.providers, file), activeProviders = activeProvidersOf(doc.active_providers, providers, file), matrixSlots = matrixSlotsOf(providers, activeProviders, file), deliverySlots = deliverySlotsOf(providers, activeProviders, file);
-  const out = {file, containedPlace, roles: {}, profiles: mergeSlots(matrixSlots, directProfiles), providers, activeProviders, matrixSlots, deliverySlots};
+  const out = {file, roles: {}, profiles: mergeSlots(matrixSlots, directProfiles), providers, activeProviders, matrixSlots, deliverySlots};
   if (doc.roles === undefined) return out;
   if (!isMap(doc.roles)) throw new Error(`${file}: roles is not a mapping`);
   for (const [role, spec] of Object.entries(doc.roles)) {
@@ -77,10 +71,6 @@ function resolveHostSlots(host) {
   }
   return out;
 }
-export function containedPlaceOf(env, kitRoot) {
-  return hostSettings(env, kitRoles(kitRoot)).containedPlace;
-}
-
 export function resolveProfiles({kitRoot, env = {}, roles = kitRoles(kitRoot)}) {
   return resolveHostSlots(hostSettings(env, roles));
 }

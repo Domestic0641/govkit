@@ -5,6 +5,7 @@
 **How to work:**
 - Plan the smallest way that meets the owner's `## Purpose`. If one smaller than the agreed Intent would meet it, do not plan the bigger one: propose the smaller Intent to the owner.
 - Before proposing a new module, command, setting or dependency, grep for existing owners.
+- Before adding a check, command, setting or record against a problem, answer the three questions in `govkit rule findings`.
 - Record what you verified, and which decision it settled, under Design basis.
 - Cut the work into 1–5 cohesive slices, each with its kind (`govkit rule ratings`); do not over-specify brittle file allowlists.
 - If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the agreed `## Design` has to change, settle that with the owner first, before you edit the plan's detail. If the owner says yes to the Intent alone, add `--intent-only`.
