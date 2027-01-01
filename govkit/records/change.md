@@ -106,7 +106,7 @@ Effort: <low, middle or high> (optional)
 Because <the reason>.
 
 ## Actions that need a yes
-> Always-ask actions (rule `always` + project rules): what, where, why; or `- none: <why>`.
+> Always-ask actions ("Only the owner decides" in AGENTS.md + project rules): what, where, why; or `- none: <why>`.
 - none: <why>
 
 ## Follow-ups taken up
@@ -174,7 +174,7 @@ Because <the reason>.
 - none
 
 ## Actions that need a yes
-> Always-ask actions (rule `always` + project rules): what, where, why; or `- none: <why>`.
+> Always-ask actions ("Only the owner decides" in AGENTS.md + project rules): what, where, why; or `- none: <why>`.
 - none: <why>
 
 ## Not included

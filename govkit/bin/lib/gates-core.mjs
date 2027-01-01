@@ -42,8 +42,8 @@ function parseDiffIsolation(di, err) {
   return {inContextMaxLines: di.in_context_max_lines, inContextMaxFiles: di.in_context_max_files, inContextMaxHunks: di.in_context_max_hunks, workerMaxLines: di.worker_max_lines, workerMaxFiles: di.worker_max_files, workerMaxHunks: di.worker_max_hunks, isolateOnMixedAuthorship: Boolean(di.isolate_on_mixed_authorship), isolateOnMiddleRisk: Boolean(di.isolate_on_middle_risk), isolateOnNonLowWarmAnchor: Boolean(di.isolate_on_non_low_warm_anchor), isolateOnProtected: Boolean(di.isolate_on_protected)};
 }
 function parseAutoMerge(am, err) {
-  if (!isMap(am) || !RATINGS.includes(am.max_risk) || !RATINGS.includes(am.max_reach)) throw err('thresholds.auto_merge is invalid');
-  return {maxRisk: am.max_risk, maxReach: am.max_reach};
+  if (!isMap(am) || !RATINGS.includes(am.max_risk) || !RATINGS.includes(am.max_openness) || !RATINGS.includes(am.max_reach)) throw err('thresholds.auto_merge is invalid');
+  return {maxRisk: am.max_risk, maxOpenness: am.max_openness, maxReach: am.max_reach};
 }
 function parseRatchet(rat, err) {
   if (!isMap(rat) || !isBool(rat.monotonic) || !isStrList(rat.tier_order, 3) || !isStrList(rat.escalation_order, 3)) throw err('ratchet is invalid');
@@ -154,7 +154,7 @@ function deliveredMilestone(s, rec, taskProofs, reviewerMode) {
   return milestone('delivered', 'Delivered', reasons, {reviewerMode});
 }
 function acceptanceVetoes(s, rec, earlierOk, {surface, ratchet, hasOpenFindings, hasStaleProof}, am) {
-  const aboveAuto = tierIdx(ratchet.risk) > tierIdx(am.maxRisk) || tierIdx(ratchet.reach) > tierIdx(am.maxReach);
+  const aboveAuto = tierIdx(ratchet.risk) > tierIdx(am.maxRisk) || tierIdx(ratchet.openness) > tierIdx(am.maxOpenness) || tierIdx(ratchet.reach) > tierIdx(am.maxReach);
   return reasonsOf([[!earlierOk, 'earlier-milestone-open'], [surface.protected, 'protected-surface'], [aboveAuto, 'rating-above-auto-merge'],
     [s.ownerShown, 'owner-shown-scenario-veto'], [rec.waiverRequested, 'waiver-veto'], [hasOpenFindings, 'open-findings-veto'], [hasStaleProof, 'stale-proof-veto']]);
 }

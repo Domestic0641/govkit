@@ -337,22 +337,8 @@ test('V5: lost tests require valid replacement or gone reason; file-level reason
   assert.ok(deliveryReasons({plan: okRep, facts, testFiles}).some(m => m.startsWith('Loosened tests and rules: `tests/a.test.mjs`')));
 });
 
-test('V7: planReasons refuses worker task writing under plans/ and allows here task', () => {
-  const workerPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `src/a.mjs`, `plans/p1/ledger.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
-  const bad = planReasons(workerPlan);
-  assert.equal(bad.length, 1);
-  assert.equal(bad[0], 'task 2: a worker cannot write `plans/p1/ledger.md` (nothing under .git, .govkit, items/ or plans/); leave it out. A worker reports its results under ## Proof observed, which the command files');
-
-  const herePlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Record\nWrite: `plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: here: own record\n');
-  assert.deepEqual(planReasons(herePlan), []);
-
-  const mixedPlan = parsePlan('# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 2. Build\nWrite: `Plans/p1/change.md`\nRead: none\nVerify: command\nProof: `node --test`\nWhere: a worker\n');
-  assert.equal(planReasons(mixedPlan).length, 1);
-  assert.match(planReasons(mixedPlan)[0], /Plans\/p1\/change\.md/);
-});
-
 test('V1: unwritable paths are refused for workers in any case, allowed for here tasks, and .github/ or src/items/ are allowed', () => {
-  const paths = ['.git/config', '.govkit/hand/x', 'items/a.md', 'plans/p1/ledger.md', 'Items/b.md'];
+  const paths = ['.git/config', '.govkit/hand/x', 'items/a.md', 'plans/p1/ledger.md', 'Plans/p1/change.md', 'Items/b.md'];
   const planWith = (where, list) => parsePlan(`# Intent\nStatus: draft\n\n# Plan\n\n## Tasks\n\n### 3. Build\nWrite: ${list.map(p => `\`${p}\``).join(', ')}\nRead: none\nVerify: command\nProof: \`node --test\`\nWhere: ${where}\n`);
   assert.deepEqual(
     planReasons(planWith('a worker', paths)),

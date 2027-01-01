@@ -15,7 +15,7 @@ const GATES = parseGatesConfig({
     research: {inline_read_budget: {max_lines: 120, tools: ['read']}, inline_max_min_risk_openness: 'low'},
     execution: {worker_max_tasks: 2, loop_min_tasks: 4, in_context_verify: 'command', in_context_require_unprotected: true},
     diff_isolation: {in_context_max_lines: 50, in_context_max_files: 3, in_context_max_hunks: 3, worker_max_lines: 300, worker_max_files: 10, worker_max_hunks: 15},
-    auto_merge: {max_risk: 'low', max_reach: 'low'},
+    auto_merge: {max_risk: 'low', max_openness: 'low', max_reach: 'low'},
   },
   ratchet: {monotonic: true, tier_order: ['low', 'middle', 'high'], escalation_order: ['low', 'middle', 'high']},
 });

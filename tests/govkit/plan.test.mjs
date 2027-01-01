@@ -648,10 +648,14 @@ const formatProblems = (o = {}) => checkPlan(parsePlan(atomicPlan(o)), planCtx()
 const mentions = (out, re) => out.filter(x => re.test(x));
 
 test('task format: exact Read and Write lists, new files and "none" are read', () => {
-  const made = taskOne({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`', read: '`README.md`'});
+  const made = taskOne({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`', read: '`README.md` `capabilities/notes.md`'});
   assert.deepEqual(made.write.map(w => [w.path, w.isNew]), [['tests/x.test.mjs', true]]);
-  assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, []);
-  assert.deepEqual(assignmentOf(taskOne({write: 'none', read: 'none'})).read, []);
+  assert.equal(made.read, '`README.md` `capabilities/notes.md`', 'a check that reads the Read field as text still finds the line as it was written');
+  assert.deepEqual(assignmentOf(made).read, ['README.md', 'capabilities/notes.md'], 'the exact paths are in the assignment, where the pin and the files report read them');
+  const none = taskOne({write: 'none', read: 'none', step: '(no file)'});
+  assert.deepEqual(none.write, []);
+  assert.equal(none.read, 'none', 'the word "none" is kept as the text too');
+  assert.deepEqual(assignmentOf(none).read, [], 'and the assignment reads it as the empty list');
 });
 
 
@@ -683,17 +687,6 @@ test('atomic rendered task: the plan template the planner fills yields the decla
   assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
 });
 
-
-// ---- atomic Read compatibility (plan atomic-task-slicing, task 1.3): the public Read field stays the text it was written in, for the
-// checks and reports that read it as prose, and the exact paths live in the assignment beside it.
-test('atomic Read compatibility: the public Read field is the text it was written in, and the assignment holds the exact paths', () => {
-  const t = taskOne({read: '`README.md` `capabilities/notes.md`'});
-  assert.equal(t.read, '`README.md` `capabilities/notes.md`', 'a check that reads the Read field as text still finds the line as it was written');
-  assert.deepEqual(assignmentOf(t).read, ['README.md', 'capabilities/notes.md'], 'the exact paths are in the assignment, where the pin and the files report read them');
-  const none = taskOne({read: 'none', write: 'none', step: '(no file)'});
-  assert.equal(none.read, 'none', 'the word "none" is kept as the text too');
-  assert.deepEqual(assignmentOf(none).read, [], 'and the assignment reads it as the empty list');
-});
 
 // ---- unified task contract (plan unified-execution-loop, task 1): Verify replaces Mechanical, with atomic-1 kept readable
 const UNIFIED = (o = {}) => `### 1. Add search

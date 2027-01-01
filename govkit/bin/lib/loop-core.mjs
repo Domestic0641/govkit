@@ -121,7 +121,7 @@ export function validate(state, rec, got = {}) {
 
 const notifyText = state => state.state === 'finished'
   ? `The loop of ${state.plan} finished: ${state.tasks.filter(t => t.state === 'passed').length} of ${state.tasks.length} tasks passed. Run govkit next ${state.plan} to go on.`
-  : `The loop of ${state.plan} stopped: ${state.blocker?.why ?? 'a blocker stands'}. Run govkit next ${state.plan} to settle it.`;
+  : `The loop of ${state.plan} stopped (run ${state.run || 'unknown'}, ${state.blocker?.at ?? state.updatedAt ?? 'time unknown'}): ${state.blocker?.why ?? 'a blocker stands'}. Run govkit next ${state.plan} to settle it.`;
 
 function blockLoop(loop, blocker) {
   const st = loop.state, rec = blocker?.task === undefined ? null : taskRec(st, blocker.task);

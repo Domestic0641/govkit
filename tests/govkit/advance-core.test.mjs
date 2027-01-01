@@ -8,7 +8,7 @@ import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
 import {hashSections} from '../../govkit/bin/lib/section-hash.mjs';
-import {unprovenProofs, unchangedEntries} from '../../govkit/bin/lib/deliver-core.mjs';
+import {unprovenProofs, unchangedEntries, recheckEntry} from '../../govkit/bin/lib/deliver-core.mjs';
 import {plannedProofs} from '../../govkit/bin/lib/change-artifact.mjs';
 import {readGatesConfigFromText} from '../../govkit/bin/lib/gates-config.mjs';
 import {readFileSync} from 'node:fs';
@@ -325,6 +325,11 @@ test('an --unchanged answer keeps the named tasks done and leaves the others to 
   assert.equal(unchangedEntries('none: why', new Map()), null);
   assert.equal(unchangedEntries('1,2: why', reworded(false)), null, 'a task whose code changed cannot be kept');
   assert.match(unchangedEntries('1: why', reworded(false))[1], /outcome: partly done/);
+  // V5: recheckEntry preserves $' and $$ literally without duplicating ## Findings.
+  const entry = parseLedger('entry: 4\nkind: evidence\nsummary: ok\nbase: a\ntask: 1\noutcome: done\n\n## Proof observed\n- V1: ok\n\n## Findings\nnone\n').entries[0];
+  const out = recheckEntry({entry, task: {n: 1}, result: {ok: true, command: 'node --test', verdict: 'passed', boundedOutput: "cost $' and $$"}, stamp: {base: 'b'}});
+  assert.ok(out.includes("cost $' and $$"), out);
+  assert.equal((out.match(/^## Findings$/gm) ?? []).length, 1, out);
 });
 
 test('execute waits for the answer on reworded tasks, after a worker already out; a check and an invalid answer write nothing', () => {

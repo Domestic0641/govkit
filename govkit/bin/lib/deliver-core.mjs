@@ -173,7 +173,7 @@ export const staleRefreshTasks = ({tasks, delivered, draftedDone, code}) =>
 export function recheckEntry({entry, task, result, stamp}) {
   const ok = result.ok === true, [raw] = unchangedEntries(`${ok ? task.n : 'none'}: proof ${ok ? 'still passes' : 'failed'} after code moved (entry ${entry.number})`, new Map([[task.n, {entry, keep: true}]]), stamp);
   const note = `Re-check (entry ${entry.number}): ${result.command ? `\`${result.command}\` → ` : ''}${result.verdict}${result.boundedOutput ? `\n${result.boundedOutput}` : ''}`;
-  return /(^## Proof observed\n)/m.test(raw) ? raw.replace(/(^## Proof observed\n)/m, `$1${note}\n`) : `${raw.trimEnd()}\n\n## Proof observed\n${note}\n`;
+  return /(^## Proof observed\n)/m.test(raw) ? raw.replace(/(^## Proof observed\n)/m, m => `${m}${note}\n`) : `${raw.trimEnd()}\n\n## Proof observed\n${note}\n`;
 }
 export const usableSnapshot = s => !!s && typeof s === 'object' && !Array.isArray(s) && ['index', 'worktree'].every(side => {
   const m = s[side]; return !!m && typeof m === 'object' && !Array.isArray(m) && Object.entries(m).every(([k, v]) => typeof v === 'string' && k !== '');

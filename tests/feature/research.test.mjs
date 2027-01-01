@@ -160,8 +160,11 @@ test('research add files notes and reports, keeps concerns fallback, and commits
   assert.match(showResearch(repo, ['3']).output, /concerns: records, notes/);
   assert.match(showResearch(repo, ['4']).output, /^answers: 2$/m);
   const before = researchIndex(repo).length;
+  const shape = /```markdown\nentry: 1\nkind: note\nrecord: research\n[\s\S]*## Question[\s\S]*## What was read[\s\S]*## Answer[\s\S]*```\n\s*Nothing was committed\./;
   const bad = draftFile(repo, 'bad.md', `# Research${SEP}${note('Fine')}${SEP}${note('Wrong kind').replace('kind: note', 'kind: question')}`);
-  assert.throws(() => addResearch(addCtx(repo), {file: bad}), e => e instanceof Refusal && /draft-invalid/.test(e.message));
+  assert.throws(() => addResearch(addCtx(repo), {file: bad}), e => e instanceof Refusal && /draft-invalid/.test(e.message) && shape.test(e.message));
+  const plainFile = draftFile(repo, 'plain-text.md', 'Just a paragraph with no entry header.\n');
+  assert.throws(() => addResearch(addCtx(repo), {file: plainFile}), e => e instanceof Refusal && /draft-invalid/.test(e.message) && shape.test(e.message));
   assert.equal(researchIndex(repo).length, before, 'nothing committed');
 }));
 

@@ -126,6 +126,15 @@ test('coordination: write scope — a bare folder path is one exact path and a t
   assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs', 'outside.txt'], authorized: ['src/']}).external, ['outside.txt']);
   // And a file outside the grant is still outside it.
   assert.equal(writeBoundary({changed: ['lib/a.mjs'], write: ['src/']}).ok, false);
+  // Spaced filenames inside an allowed folder pass all three checks; unsafe/unwritable spaced variants stay refused (V3).
+  assert.deepEqual(outsideWrite({changed: ['src/my file.mjs'], write: ['src/']}), {stop: false, extra: []});
+  assert.deepEqual(dirtyBlocker({paths: ['src/my file.mjs'], authorized: ['src/']}), {blocked: false, external: []});
+  const spacedEntry = parseLedger('entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: demo\naction: execute\nroute: delivered\ndate: 2026-12-18\nsession: s\nauthority: -\nbase: abc\nsummary: done\ntask: 1\noutcome: done\nworker: h1\n').entries;
+  assert.deepEqual(authorizedPaths({dirty: ['src/my file.mjs'], entries: spacedEntry, tasks: [{n: 1, write: ['src/'], read: [], proof: {}, actions: []}]}), ['src/my file.mjs']);
+  for (const bad of ['src/../my file.mjs', '.git/my file', '.govkit/my file', 'items/my file.md', 'plans/my file.md', '/abs/my file.mjs', 'C:/my file.mjs', 'src\\my file.mjs', 'src/my\nfile.mjs']) {
+    assert.equal(outsideWrite({changed: [bad], write: ['src/']}).kind, 'unsafe-target', bad);
+    assert.deepEqual(dirtyBlocker({paths: [bad], authorized: ['src/']}).external, [bad], bad);
+  }
 });
 
 test('a run takes its authorized paths from its policy', () => {
@@ -198,11 +207,12 @@ test('a worker that reports a blocker, a malformed result and a mismatched resul
 test('a planner wake is idempotent: a second call writes nothing and tells nobody, and a failed notice is recorded once', () => {
   const {host, calls} = hostOf();
   const {p} = policyOf();
-  const loop = make({policy: p, host});
-  loop.state.state = 'blocked'; loop.state.blocker = {kind: 'x', why: 'a blocker'};
+  const loop = make({policy: p, host, clock: () => Date.parse('2027-01-01T02:03:04.000Z')});
+  loop.state.state = 'blocked'; loop.state.blocker = {kind: 'x', why: 'a blocker', at: '2027-01-01T02:03:04.000Z'};
   assert.equal(notify(loop).ok, true);
   assert.equal(notify(loop).skipped, true);
   assert.equal(calls.notify.length, 1);
+  assert.ok(calls.notify[0].includes(`run ${loop.state.run}, 2027-01-01T02:03:04.000Z`), calls.notify[0]);
   assert.equal(loop.state.notified, true);
   // A notice that could not be sent is recorded as failed, and is still not sent twice.
   let badCalls = 0;

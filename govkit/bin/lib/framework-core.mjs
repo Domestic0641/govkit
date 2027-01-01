@@ -105,7 +105,7 @@ export function gateSections(gatesConfig, revisionLabel = 'governing-kit', descr
       `- **Research inline budget:** <= ${rb.maxLines ?? 400} lines (${(rb.tools ?? []).join(', ')}) when min(risk, openness) <= ${th.research?.inlineMaxMinRiskOpenness ?? 'low'}.\n` +
       `- **Execution mode:** in-context (all-low unprotected, command proof, warm anchor); worker (<= ${ex.workerMaxTasks ?? 2} tasks); serial loop (>= ${ex.loopMinTasks ?? 3} tasks).\n` +
       `- **Isolation bounds:** in-context <= ${di.inContextMaxLines ?? 50} lines / ${di.inContextMaxFiles ?? 2} files / ${di.inContextMaxHunks ?? 3} hunks; worker <= ${di.workerMaxLines ?? 150} lines / ${di.workerMaxFiles ?? 5} files / ${di.workerMaxHunks ?? 12} hunks.\n` +
-      `- **Auto-merge exception:** risk <= ${am.maxRisk ?? 'low'}, reach <= ${am.maxReach ?? 'low'}, unprotected, passing check, no manual scenarios or open findings.\n`,
+      `- **Auto-merge exception:** risk <= ${am.maxRisk ?? 'low'}, openness <= ${am.maxOpenness ?? 'low'}, reach <= ${am.maxReach ?? 'low'}, unprotected, passing check, no manual scenarios or open findings.\n`,
     `### Files that matter\n${table}\n\n- Capability deltas protected: ${ps.capabilityDeltasAlwaysProtected ? 'yes' : 'no'}\n`,
   ];
 }

@@ -51,6 +51,7 @@ thresholds:
     isolate_on_protected: true
   auto_merge:
     max_risk: low
+    max_openness: low
     max_reach: low
     require_unprotected: true
     require_no_manual_scenarios: true

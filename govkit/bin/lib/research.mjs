@@ -59,13 +59,14 @@ export function showResearch(repo, ids) {
   try { return {output: numbers.map(n => entryOf(texts.get(n)).raw).join('\n\n---\n\n') + '\n'}; } catch (e) { throw no(`the research entries cannot be read: ${String(e.message).split('\n')[0]}.`); }
 }
 
+const NOTE_SHAPE = `\nRequired note shape:\n\`\`\`markdown\nentry: 1\nkind: note\nrecord: research\nbase: <commit>\nsummary: <one-line answer>\nconcerns: <topic>\n\n## Question\n<question>\n\n## What was read\n<paths>\n\n## Answer\n<answer>\n\`\`\`\n`;
 // Files a hand-written file's `note`/`report` entries as research entries, printing `#n` each; nothing is committed if one is invalid.
 export function addResearch(ctx, {file, concerns}) {
   const {repo, kitRoot, env} = ctx, options = {date: today(), session: sessionOf(env), concerns: collapse(concerns ?? '') || null, action: 'standalone', route: 'standalone'};
   let reports;
-  try { reports = parseLedger(withoutInstructions(readFileSync(String(file), 'utf8'))).entries.map(e => e.raw); } catch (e) { throw refuse('bad-file', 'retry-safe', `${file} cannot be read as entries: ${String(e.message).split('\n')[0]}.`, NOTHING_COMMITTED); }
+  try { reports = parseLedger(withoutInstructions(readFileSync(String(file), 'utf8'))).entries.map(e => e.raw); } catch (e) { throw refuse('bad-file', 'retry-safe', `${file} cannot be read as entries: ${String(e.message).split('\n')[0]}.${NOTE_SHAPE}`, NOTHING_COMMITTED); }
   const problems = prepareResearchCommitEntries(1, [], reports, options).reports.flatMap((raw, i) => { const e = parseLedger(raw).entries[0]; return ['note', 'report'].includes(hv(e, 'kind')) ? validateEntry(kitRoot, e) : [`entry ${i + 1}: research add files only note or report entries`]; });
-  if (problems.length || !reports.length) throw refuse('draft-invalid', 'retry-safe', `${problems.join('; ') || `${file} holds no entry`}.`, NOTHING_COMMITTED);
+  if (problems.length || !reports.length) throw refuse('draft-invalid', 'retry-safe', `${problems.join('; ') || `${file} holds no entry`}.${NOTE_SHAPE}`, NOTHING_COMMITTED);
   const numbers = commitResearch(repo, {questions: [], reports, what: 'add', ...options}); return {output: numbers.map(n => `#${n}\n`).join(''), numbers};
 }
 

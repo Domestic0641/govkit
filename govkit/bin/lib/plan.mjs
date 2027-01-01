@@ -350,7 +350,8 @@ export function parsePlan(text) {
   } catch { return EMPTY_PLAN(); }
 }
 
-const safePath = p => typeof p === 'string' && /^[\w.@-]+(?:\/[\w.@-]+)*\/?$/.test(p) && !/(?:^|\/)\.{1,2}(?:\/|$)/.test(p);
+const hasControl = p => [...p].some(c => { const n = c.charCodeAt(0); return n < 0x20 || n === 0x7f; });
+const safePath = p => typeof p === 'string' && p.length > 0 && !p.startsWith('/') && !/^[A-Za-z]:/.test(p) && !p.includes('\\') && !hasControl(p) && !p.includes('//') && !/(?:^|\/)\.{1,2}(?:\/|$)/.test(p);
 export const pathIn = (path, grants) => safePath(path) && !isUnwritable(path) && (grants ?? []).some(g => safePath(g) && (path === g || (g.endsWith('/') && path.startsWith(g))));
 
 export const writePathsOf = task => (task?.write ?? []).map(x => typeof x === 'string' ? x : x.path);

@@ -48,6 +48,7 @@ test('parseGatesConfig validates updated schema and fails closed on invalid or v
   assert.throws(() => parseGatesConfig('version: 2\nprotected_surfaces:\n  capability_deltas_always_protected: true\n'), /protected_surfaces|prefixes/i);
   assert.throws(() => parseGatesConfig(VALID_YAML.replace('max_lines: 4000', 'max_lines: -1')), /max_lines/i);
   assert.throws(() => parseGatesConfig(VALID_YAML.replace('in_context_max_hunks: 30', 'in_context_max_hunks: -1')), /in_context_max_hunks/i);
+  assert.throws(() => parseGatesConfig(VALID_YAML.replace(/\n\s*max_openness: low/, '')), /thresholds\.auto_merge/i);
   assert.throws(() => parseGatesConfig('version: 2\ngates: {0: {name: x}}\n'), /inline/i);
 });
 
@@ -176,7 +177,7 @@ test('Accepted enforces independent vetoes: owner-shown scenarios, waivers, open
   assert.equal(waivedOwner.delivered.status, 'pass', 'waiver does not fail delivery');
   assert.equal(waivedOwner.accepted.status, 'pass', 'waiver passes when owner accepts');
   assert.equal(waivedOwner.accepted.mode, 'owner-accept');
-  for (const patch of [{ratings: {risk: 'middle', openness: 'low', reach: 'low'}}, {ratings: {risk: 'low', openness: 'low', reach: 'middle'}}, {files: ['capabilities/workflow.md'], records: {...owner, ownerApprovalForProtected: true}}]) {
+  for (const patch of [{ratings: {risk: 'middle', openness: 'low', reach: 'low'}}, {ratings: {risk: 'low', openness: 'middle', reach: 'low'}}, {ratings: {risk: 'low', openness: 'low', reach: 'middle'}}, {files: ['capabilities/workflow.md'], records: {...owner, ownerApprovalForProtected: true}}]) {
     const res = evaluateMilestones(baseSnapshot(patch), cfg).milestones.accepted;
     assert.equal(res.mode, 'owner-accept');
     assert.equal(evaluateMilestones(baseSnapshot({...patch, records: {...(patch.records ?? baseSnapshot().records), ownerAccepted: true}}), cfg).milestones.accepted.status, 'pass', 'the owner\'s yes accepts');
