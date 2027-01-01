@@ -223,7 +223,7 @@ test('V5: delivery check reopens prior reviewer on the same model by commit, sta
   assert.equal(handJson(wt, h2.id).model, h1Rec.model);
   assert.match(calls().find(x => x[0] === 'send' && x[1] === h1Rec.ref)?.[5] ?? '', /You raised findings on this change earlier in this session\. Files have changed since: read them again\./);
   set(ended);
-  assert.match(packetOf(wt, h2.id), /Check whether each fix holds, whether the same fault is still in a place named after `elsewhere:`/);
+  assert.match(packetOf(wt, h2.id), /Check whether each fix holds, whether the very fault a finding names is still in what changed in `Diff since the earlier review` or, by reading only, in a place named after `elsewhere:`[\s\S]*Break code only to prove a listed fix; do not search other code again[\s\S]*`## Shape`[\s\S]*A missing test for code that did not change since the earlier review is a note, not a blocking finding\./); assert.doesNotMatch(packetOf(wt, h2.id), /or in any other place/);
 
   // Close h2 as failed so h1 remains newest returned; test reopen failure fallback -> fresh gets check only
   writeFileSync(join(wt, '.govkit', 'hand', h2.id, 'hand.json'), JSON.stringify({...handJson(wt, h2.id), state: 'failed'}));

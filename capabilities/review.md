@@ -53,13 +53,13 @@ Findings of a plan review or a delivery review that matter in use are fixed wher
 
 #### Scenario: Corrections are checked by the reviewer who raised them
 - WHEN the blocking findings of a plan review or a delivery review are settled, in the plan, in code or in records
-- THEN the reviewer who raised them is reopened to check the fixes and the other places named; a fresh reviewer, given only the fixes, does so if that session cannot be reopened; a full review follows only if the Intent or the agreed design changed; and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
+- THEN the reviewer who raised them is reopened to check the fixes, what changed since the earlier review, and by reading only whether the very fault named was left in the other places named, and searches no other code again (except for `## Shape` modules that must be answered again); a test found missing there for code that did not change since the earlier review is a note, not a blocking finding; a fresh reviewer, given only the fixes, does so if that session cannot be reopened; a full review follows only if the Intent or the agreed design changed; and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
 
 #### Scenario: A blocking finding is left after the check
 - WHEN that check has a blocking finding, whether or not it was corrected before filing
 - THEN the work stops and no other review starts until the owner has said how to go on; when it is the same kind of fault as before, the planner first offers to change the design or take the part out; a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
 
-(plan `smoother-records`)
+(plan `rechecks-stay-on-the-fixes`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
