@@ -22,6 +22,7 @@ const askLine = name => `Ask the owner, then: govkit advance ${name} --owner "<t
 const only = result => ({result, effects: []});
 const openOf = text => findingsOf(parseLedger, text).filter(f => f.status === 'open');
 
+const queuedBlock = (head, seq) => seq?.length ? ['', head, ...seq.flatMap(q => ['', `### ${q.id}`, '', q.text.trim()])] : [];
 // Milestone 1, Intent agreed, before the branch exists. f: {text, plan, bad, warnings, done, queuedYes, queuedLedger, drift, seq: [] | {refusal}}.
 export function decideIntent(t, f, {check, owner, unchanged}) {
   onlyAtExecute(unchanged);
@@ -41,14 +42,14 @@ export function decideIntent(t, f, {check, owner, unchanged}) {
   const seq = f.seq;
   if (waiting.length) throw waits('opens first, but');
   const notes = [...f.warnings, ...f.citation ? [f.citation] : [], ...f.drift.map(d => `moved on since the earlier approval, check the Capability deltas: ${d}`)];
-  const queuedText = seq.length ? ['', `## Queued after it, in order (only ${t.name} opens now)`, ...seq.flatMap(q => ['', `### ${q.id}`, '', q.text.trim()])] : [];
+  const queuedText = queuedBlock(`## Queued after it, in order (only ${t.name} opens now)`, seq);
   const ask = [f.text.trim(), ...queuedText, ...(notes.length ? ['', ...notes.map(w => `note: ${w}`)] : []), '', askLine(t.name)].join('\n') + '\n';
   const shown = [`Intent: ${changeFile(t.name)} (hash-bound in Approved)`, ...queuedText, ...(notes.length ? ['', ...notes.map(w => `note: ${w}`)] : [])].join('\n');
   if (check) return only({output: ask, check: true, transition: 'intent'});
   if (!owner) throw refuse('owner-action', 'owner-action', `Intent agreed needs the owner's yes.\n\n${ask}`, NOTHING_WRITTEN);
   const ids = seq.map(q => q.id);
   return {result: {output: '', ...(seq.length ? {after: `queued: ${ids.join(', ')} on the records branch\n`, queued: ids} : {})},
-    effects: [...(seq.length ? [{kind: 'record-sequence', seq, owner}] : []), {kind: 'open-intent', ledger: f.queuedLedger, owner, shown}]};
+    effects: [...(seq.length ? [{kind: 'record-sequence', seq, owner, checkPlace: true}] : []), {kind: 'open-intent', ledger: f.queuedLedger, owner, shown}]};
 }
 
 const idOf = x => x.id ?? `${x.entry}.${x.n}`;
@@ -267,14 +268,15 @@ function decideIntentRevision(t, f, {trace, say, check, owner}) {
   return {result: say(`Intent approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'intent approved'}),
     effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
 }
-const planAskText = (f, notes, intentChanged) => [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : [])].join('\n\n');
-export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected, hasGroups}) => Boolean(intentChanged || newAllowance || hasGroups || !allLowUnprotected);
+const planAskText = (f, notes, intentChanged) => [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : []), ...(f.seq?.length ? [queuedBlock('## Queued with this plan, in order', f.seq).slice(1).join('\n')] : [])].join('\n\n');
+export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected, hasGroups, hasSeq}) => Boolean(intentChanged || newAllowance || hasGroups || hasSeq || !allLowUnprotected);
 function decidePlanStep(t, f, {trace, say, check, owner, notes, intentChanged}) {
-  const ask = planAskText(f, notes, intentChanged);
+  if (f.seq?.refusal) throw f.seq.refusal;
+  const seq = f.seq ?? [], ask = planAskText(f, notes, intentChanged), ids = seq.map(q => q.id);
   if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
-  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected, hasGroups: f.hasGroups}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
-  return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved'}),
-    effects: [{kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
+  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected, hasGroups: f.hasGroups, hasSeq: seq.length > 0}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+  return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved', ...(seq.length ? {after: `queued: ${ids.join(', ')} on the records branch\n`, queued: ids} : {})}),
+    effects: [...(seq.length ? [{kind: 'record-sequence', seq, owner}] : []), {kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
 }
 const recheckNote = rc => rc?.wouldRun?.length ? `Would re-check finished task(s): ${rc.wouldRun.join(', ')}.\n` : rc?.ran?.length ? `Re-checked task(s): ${rc.ran.join(', ')}${rc.failed.length ? ` (failed: ${rc.failed.join(', ')})` : ''}.\n` : '';
 function decideReworded(t, f, {say, check, unchanged, rcNote, reworded}) {

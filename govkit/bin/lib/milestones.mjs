@@ -339,7 +339,7 @@ const EFFECT = {
   'deliver-check': (ctx, t) => ({output: initiateCheck(ctx.repo, t, {ctx}).output}),
   accept: (ctx, t, e) => { const dir = draftDir(ctx.repo, t, 'open'), r = accepted(ctx, {t, entries: [], dir, started: readStart(dir) ?? {}, message: e.message, owner: e.owner}); return {output: r.output, merge: r.merge}; },
   // Everything that can refuse opening the place runs before the sequence is written, so a refusal writes nothing.
-  'record-sequence': (ctx, t, e, at) => { checkPlace(ctx, t, at.dir); recordSequence(ctx, e.seq, e.owner, intentBase(ctx.repo)); },
+  'record-sequence': (ctx, t, e, at) => { if (e.checkPlace) checkPlace(ctx, t, at.dir); recordSequence(ctx, e.seq, e.owner, intentBase(ctx.repo)); },
   'open-intent': (ctx, t, e, at) => openIntent(ctx, t, {dir: at.dir, started: readStart(at.dir) ?? {}, text: at.text, ledger: !e.owner ? e.ledger
     : appendEntry(e.ledger || `# Plan ledger: ${t.name}\n`, approvalEntry(ctx, t, {text: at.text, base: intentBase(ctx.repo), owner: e.owner, route: 'intent approved', approved: 'intent', summary: `intent agreed: ${t.name}`, sections: INTENT_SECTIONS, shown: e.shown}))}),
 };
@@ -370,7 +370,7 @@ const wantsPlanCheck = (plan, out) => plan.barePlanHeading && !out.bad?.length &
 const planExtraFacts = (ctx, t, st, bad, newAllowance, hasGroups) => {
   if (st.decision.step !== 'plan') return {};
   if (bad) bad.push(...testAnswerProblems({ledger: st.ledger, testsText: st.plan.tests?.text}));
-  return {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env}), sinceReview: sinceReviewLines(ctx.repo, t, {ledger: st.ledger, text: st.text}), newAllowance, hasGroups};
+  return {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env}), sinceReview: sinceReviewLines(ctx.repo, t, {ledger: st.ledger, text: st.text}), newAllowance, hasGroups, ...(bad && !bad.length ? {seq: attempt(() => sequenceOf(ctx.repo, t, draftDir(ctx.repo, t, 'open'), st.defRef, st.plan))} : {})};
 };
 const newAllowanceOf = (repo, st) => st.decision.step === 'plan' && isKitSource(repo) && allowanceToApprove(st.plan.meaning?.['Executive summary'], st.ledger);
 function planStepFacts(ctx, t, {st, opts, intentChanged}) {

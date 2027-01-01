@@ -10,7 +10,7 @@
 - `## Removals` before that shape. Put each piece to the owner first, with what is lost if it goes; when they decide otherwise, change its line to `remove` or `keep: <their words>` before you record the yes.
 - `## Target shape` when Kind is `simplify` (`govkit standard refactoring`). Show the owner the modules in plain words, above all what stays mixed; the yes covers them. For any other Kind, tell the owner whether existing code will be restructured; if it will, the Kind may be wrong.
 - `## Tests` when Kind is `simplify`. Tell the owner which tests are left as they are, and why, above all a set over its time budget. Where the work needs more than one change, follow "Plan the sequence" in `govkit standard refactoring`.
-- Every item with enough basis, so the planning work is saved: later items as `change.<id>.md` beside this draft. The first opens, the rest queue.
+- Saving a sequence is the default: draft every well-founded step as `change.<id>.md` beside this draft, name any step you could not draft and why, and ask the owner to save them all (never file a step as a follow-up or discard drafts without their word). Even when nothing starts yet, one yes records the first Intent and queues the rest without starting a planner.
 - A `Depends on` link only for a substantive reason: it needs what the earlier item delivers, or both rewrite the same code. Never for caution; guard a shared cap in each item's Definition of Done.
 - Ratings with one-line reasons for the item starting now.
 

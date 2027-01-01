@@ -9,9 +9,9 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 - WHEN a governed change runs from start to finish
 - THEN it passes Intent (owner agrees what is wanted—as one item or an ordered sequence), Plan (approach and tasks agreed), Delivered (built, tested, and reviewed), and Accepted (owner accepts and merges)
 
-#### Scenario: Multi-item sequence saved together at Intent
-- WHEN Intent proposes multiple wanted items with sufficient thinking and basis
-- THEN all well-founded items are drafted together and the owner's single approval saves the sequence on `records` with only substantive `Depends on` links (never cautious ordering), opening the starting item(s) and keeping the rest queued so planning work is not lost
+#### Scenario: Multi-item sequence saved together
+- WHEN Intent proposes multiple wanted items with sufficient thinking and basis, or the Plan of an open change puts part of the work in later items, whether or not the owner wants any started now
+- THEN all well-founded items are drafted together, the agent asks the owner to save them all and never discards them or files them as follow-ups without the owner's word, and the owner's single approval of that Intent or Plan, asked with the items named, saves the sequence on `records` with only substantive `Depends on` links (never cautious ordering), opening the starting item(s) at Intent and keeping the rest queued so planning work is not lost
 
 #### Scenario: Planning may propose Intent updates inline
 - WHEN research or design during Plan reveals a needed adjustment to Intent (scope, wording, or requirements)
@@ -33,7 +33,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 - WHEN a change's accepted work is in the default branch and its old branch still exists
 - THEN `next` and `status` show it as finished and never ask for its acceptance again
 
-(plan `planner-proof-standards`)
+(plan `follow-on-items-are-queued`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
 Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, and protected surfaces cover only governance boundaries.

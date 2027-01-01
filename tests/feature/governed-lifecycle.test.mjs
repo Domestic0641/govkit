@@ -59,6 +59,16 @@ test('records R1: an ordered sequence is approved by one yes: one hash-bound ent
   assert.equal(hv(approvalsIn(git(repo, 'show', 'change/first:plans/first/ledger.md'))[0], 'authority'), 'yes, all three in that order', 'the first item carries the same words');
   assert.equal(existsSync(join(dir, 'change.second.md')), false, 'the queued drafts are gone from the drafts folder');
   refused('item-waiting', () => advance(c, 'second'), 'stop');
+  const wt = join(repo, '.govkit', 'worktrees', 'first'), wc = ctx(wt), ddir = draftsIn(wt, 'first'), ch = join(wt, 'plans/first/change.md'), lp = join(wt, 'plans/first/ledger.md');
+  writeFileSync(ch, `${readFileSync(ch, 'utf8').trimEnd()}\n\n${PLAN().slice(PLAN().indexOf('# Plan')).replace('Where: here', 'Where: a worker')}`); git(wt, 'commit', '-qam', 'add plan'); passPlanReview(wt, 'first'); mkdirSync(ddir, {recursive: true});
+  writeFileSync(join(ddir, 'change.fifth.md'), INTENT({deps: ['fourth'], add: 'Notes have dates'})); writeFileSync(join(ddir, 'change.fourth.md'), INTENT({deps: ['third'], add: 'Notes have links'})); writeFileSync(join(ddir, 'change.bad.md'), 'bad');
+  const led0 = readFileSync(lp, 'utf8'), rec0 = recordsTip(repo); refused('intent-invalid', () => advance(wc, 'first', {owner: 'yes'}), 'retry-safe');
+  assert.equal(readFileSync(lp, 'utf8'), led0); assert.equal(recordsTip(repo), rec0); rmSync(join(ddir, 'change.bad.md'));
+  const pAsk = advance(wc, 'first', {check: true}).output; assert.ok(pAsk.indexOf('## Queued with this plan, in order') > 0 && pAsk.indexOf('### fourth') < pAsk.indexOf('### fifth'));
+  assert.deepEqual(advance(wc, 'first', {owner: 'yes, plan and queue'}).queued, ['fourth', 'fifth']);
+  const listed = items(wc).output; assert.ok(listed.indexOf('- fourth:') > 0 && listed.indexOf('- fourth:') < listed.indexOf('- fifth:'));
+  const rec1 = recordsTip(repo); writeFileSync(ch, readFileSync(ch, 'utf8').replace('- 1.1 ', '- 1.1 revised: '));
+  assert.equal(advance(wc, 'first', {owner: 'yes again'}).transition, 'plan approved'); assert.equal(recordsTip(repo), rec1);
 }));
 
 test('records R1: items lists the queued change.md items in dependency order, ready, waiting or stale; a ready one opens on its approval', () => inRepo(repo => {

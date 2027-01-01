@@ -583,4 +583,5 @@ test('pure review/plan helpers: isReviewConfirmable, isReviewCurrent, testAnswer
   assert.equal(planNeedsOwner({intentChanged: true, newAllowance: false, allLowUnprotected: true}), true);
   assert.equal(planNeedsOwner({intentChanged: false, newAllowance: true, allLowUnprotected: true}), true);
   assert.equal(planNeedsOwner({intentChanged: false, newAllowance: false, allLowUnprotected: false}), true);
+  refused('owner-action', () => decideOpen(t, 'plan', facts({verdict: verdict({allLow: true}), seq: [{id: 'q2', text: 'Q2'}]}), {}));
 });
