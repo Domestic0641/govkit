@@ -55,13 +55,13 @@ Every worker packet gives the worker its assignment, relevant plan sections (inc
 (plan `access-by-role`)
 
 ### Requirement: Research is proportional, inline-first, and parallelizable (R5)
-Research reads the repository directly by default, scales external investigation to `risk` and `openness`, records the distilled design basis inside `# Plan`, and offloads to parallel research workers only when broad sweeps or noisy external comparisons would clutter the planner's context.
+Research reads the repository directly by default, scales external investigation to `risk` and `openness`, records the distilled design basis inside `# Plan`, and offloads to parallel research workers only for broad sweeps, noisy external comparisons, or a claim that could sink the plan and that a short reading or trial cannot settle.
 
 #### Scenario: Inline-first repo research and parallel sweeps when needed
 - WHEN planning investigates affected surfaces or external options
-- THEN the planner reads repository files directly (or via read-only native lookups) by default, and uses `govkit research` only for broad parallel sweeps or external comparisons where context isolation helps
+- THEN the planner reads repository files directly (or via read-only native lookups) by default, and uses `govkit research` only for broad parallel sweeps or external comparisons where context isolation helps, or for a claim that could sink the plan; the question names the decision it settles, a report with an unchecked part says "partly answered", and the planner checks a sample of a report's claims, and each one that would justify a removal, before a decision rests on it
 
-(plan `phase-b-reset`)
+(plan `research-settles-the-decision`)
 
 ### Requirement: The kit knows whether it runs in a contained place (R6) (removed)
 (plan `kit-subtraction`)

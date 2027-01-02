@@ -47,6 +47,6 @@ A main session or a planner whose change was accepted owns new intake until the 
 
 One session owns a change: all-low unprotected work stays in the initial session; other work opens a workspace planner, and the handing session writes no more while it lives. A lost session is recovered from the records with `govkit next <name>`.
 
-Read the repository directly by default (native read-only subagents are fine for quick lookups); use `govkit research "<question>"` only for broad parallel sweeps or noisy external comparisons. Delegated code slices and reviews always go through kit commands (`govkit` / Paseo), never native coding subagents, so delegated code stays visible and cost-tracked.
+Read the repository directly by default (native read-only subagents are fine for quick lookups); use `govkit research "<question>"` only as the `research` rule says. Delegated code slices and reviews always go through kit commands (`govkit` / Paseo), never native coding subagents, so delegated code stays visible and cost-tracked.
 
 At a finish notice or timed wake, run the command it names before anything else, after any running turn. Judge the proof and result from the filed entry, not the notice; leave a full reread to delivery review.

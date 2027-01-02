@@ -23,7 +23,9 @@ status: open (written by the command)
 > looking will not change the decision).
 
 ## Handed to
-> Answered here or handed to a worker, and why.
+> Answered here or handed to a worker, and why. For judgement questions
+> (what can go, what is a duplicate), add `Profile: strong-executor: <why>`
+> on a line of its own; keep counts and lists on the default profile.
 ```
 
 ## Entry kind: report
@@ -32,11 +34,13 @@ status: open (written by the command)
 <header, as `header.md`; `summary` is the answer in one line>
 concerns: <capabilities or topics; never an item name>
 answers: <question entry numbers> (written by the command for a handed report)
-outcome: <answered | stopped at the budget | blocked>
+outcome: <answered | partly answered | stopped at the budget | blocked>
 
 ## Answer
 > Answer to each question, separating observation from inference, with
-> confidence and limits.
+> confidence and limits. If any part is unchecked (and you did not hit
+> your effort cap), set `outcome: partly answered` and put the unchecked
+> part first.
 
 ## Repository surfaces
 > Related surfaces found (code, tests, config, docs, records, capabilities,
