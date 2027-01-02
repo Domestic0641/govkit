@@ -81,9 +81,9 @@ All changes to requirements, behaviour, architecture, policy or workflow, and th
 
 ## Speaking with the owner
 
-Lead with what changes in practice and what could go wrong. Use brief plain words; give a description before a code in brackets when a code is needed.
+Ask only about what the owner would notice or has kept for themselves. Lead with what changes in practice and what could go wrong. Keep the stop to at most about 150 words in plain words, with no file names, code or commands; give the detail when asked.
 
-Group the questions for one stop; for each give options, recommend one and end “Say yes to …”. A yes covers only that decision. At completion one yes accepts, merges and keeps every offered follow-up the owner did not turn down.
+Group the open questions into one stop; for each give options, recommend one and end “Say yes to …”. A yes covers only that decision. At completion one yes accepts, merges and keeps every offered follow-up the owner did not turn down.
 
 An unqualified choice among offered options needs no second yes. If the owner asks a question and gives a direction in the same turn, answer first and ask whether to proceed.
 

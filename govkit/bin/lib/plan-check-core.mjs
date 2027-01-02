@@ -1,5 +1,6 @@
 // Pure validation checks for plans: stops (checkPlan), advisory notes (planWarnings), proof gaps, and execution floor reasons.
 import {TASK_SLOTS, RATINGS} from './profiles.mjs';
+import {collapse} from './target-core.mjs';
 import {taskCeilingProblem} from './models-core.mjs';
 import {evaluateTaskExecution, isAllLowUnprotected, parseWarmAnchor, planScope, instructionTask, mixedTask, isPlannerSlot} from './gates-core.mjs';
 import {plannedProofs} from './change-artifact.mjs';
@@ -80,7 +81,7 @@ function floorReasons({tasks, verify, ratings, execution, gatesConfig}) {
 }
 
 const requiredMeaningLabels = (ultraLight, due, forAsk) =>
-  (ultraLight ? ['Executive summary', 'Parts affected'] : due ?? [...MEANING_LABELS, 'Parts affected']).filter(l => l !== ACTIONS_LABEL).concat(forAsk ? [ACTIONS_LABEL] : []);
+  (ultraLight ? ['Executive summary', 'Parts affected'] : due ?? [...MEANING_LABELS, 'Parts affected']).filter(l => l !== ACTIONS_LABEL).concat(forAsk || !ultraLight ? [ACTIONS_LABEL] : []);
 function checkPlaceholders(p, meaning, placeholders, out) {
   for (const [label, v] of Object.entries(meaning)) hasPlaceholder(`Meaning: "${label}"`, v, out, placeholders);
   hasPlaceholder('Tests', p.tests?.text, out, placeholders);
@@ -175,12 +176,14 @@ function checkTaskFieldsAndSteps(who, t, out) {
   if (!steps.length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
   for (const s of steps) if (!s.text) out.push(`${who}: step ${s.n}.${s.m} does not say what becomes true`);
 }
-function checkOneTask(t, {p, tasks, ratings, capabilityDeltas, gatesConfig, ceiling, fmt, format, placeholders, out}) {
+const normAct = s => collapse(String(s ?? '').replace(/`/g, '')), checkTaskActs = (who, t, planActs, out) => { for (const a of t.actions ?? []) if (!planActs.has(normAct(a))) out.push(`${who}: Actions item "${quote(a)}" is not quoted verbatim from # Plan > ## ${ACTIONS_LABEL}`); };
+function checkOneTask(t, {p, tasks, ratings, capabilityDeltas, gatesConfig, ceiling, fmt, format, placeholders, planActs, out}) {
   const who = `task ${t.n ?? '?'}`, writes = writePathsOf(t), here = isHereTask(t), instructions = !here && instructionTask(writes, gatesConfig);
   checkTaskFieldsAndSteps(who, t, out);
   if (instructions && !isPlannerSlot(effectiveTaskProfile(t, {ratings, gatesConfig})?.name)) out.push(`${who}: it writes only agent instructions, so name a planner tier: "Profile: <low|medium|high>.planner: <reason>"`);
   if (t.profile) checkExplicitProfile(who, t, {here, instructions, ceiling, p, out});
   checkTaskExecution(who, t, {writes, here, tasks, ratings, capabilityDeltas, gatesConfig, out});
+  checkTaskActs(who, t, planActs, out);
   if (fmt && (format !== undefined || t.fresh)) out.push(...taskProofGaps(t).stop.map(x => `${who}: ${x}`));
   hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
 }
@@ -297,11 +300,12 @@ export function checkPlan(plan, options = {}) {
   const out = [], p = plan ?? {}, rated = Boolean(p.ratings?.present), fmt = resolvePlanFormat(p, format);
   const {files, ratings, capabilityDeltas} = planScope(p), ultraLight = Boolean(gatesConfig && isAllLowUnprotected({files, ratings, capabilityDeltas}, gatesConfig));
   const present = checkMeaningSections(p, {ultraLight, due, forAsk, placeholders, out});
-  checkDecisions(p, present, out); checkRatings(p, forAsk, out); checkAlternatives(p, present, out); checkRisks(p, present, out);
+  checkDecisions(p, present, out); checkRatings(p, forAsk || !ultraLight, out); checkAlternatives(p, present, out); checkRisks(p, present, out);
   checkResearch(p, present, {rated, research, out}); checkTestsAndDocs(p, ultraLight, out);
   const tasks = p.tasks ?? [], nums = checkTaskNumbers(tasks, out);
+  const planActs = new Set(partOf(p.meaning, ACTIONS_LABEL).trim() ? (p.actions ?? []).map(normAct) : []);
   checkPlannedTests(p, nums, ultraLight, out); checkTrials(p, nums, ultraLight, out);
-  for (const t of tasks) checkOneTask(t, {p, tasks, ratings, capabilityDeltas, gatesConfig, ceiling, fmt, format, placeholders, out});
+  for (const t of tasks) checkOneTask(t, {p, tasks, ratings, capabilityDeltas, gatesConfig, ceiling, fmt, format, placeholders, planActs, out});
   out.push(...planReasons(p, {gatesConfig, kitSource}));
   return out;
 }

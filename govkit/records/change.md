@@ -122,12 +122,12 @@ Because <the reason>.
 ## Executive summary
 > When: beyond
 > Short plain-sentence bullets: what is built, what it does, what is left out.
-> One bullet `- Code size: <code and tests added and removed, and what for>`; the delivery check and the acceptance ask show it beside the actual figures. A change to the kit itself writes its allowance there first: `govkit/bin/ +<n> lines` or `govkit/bin/ -<n> lines`, then the reason.
+> One bullet `- Code size: <code and tests added and removed, and what for>`; the delivery check and the acceptance ask show it beside the actual figures. A change to the kit itself writes its allowance there first: `govkit/bin/ +<n> lines` or `govkit/bin/ -<n> lines`, then the reason (a `govkit/bin/` growth limit already agreed in `# Intent` avoids a plan stop when the allowance stays within it).
 - <what the owner reviews and approves>
 
 ## Decisions
 > When: beyond
-> For an owner decision, put `- **Ask:** <question>` first.
+> For an owner decision, put `- **Ask:** <question>` first. Mark `- **Ask:**` for any unagreed change to result, scope, requirement, waiting, stops, upkeep, or live-data/run risk.
 
 ### <decision>
 - **Choice:** <what was chosen>
@@ -228,7 +228,7 @@ Because <the reason>.
 ### <n>. <task>
 > Realizes: exact requirement names (semicolon-separated).
 > Verify: `command`, `structural`, or `observation`.
-> Actions: approved actions or `none`.
+> Actions: approved actions quoted verbatim from `# Plan > ## Actions that need a yes`, or `none`.
 > Proof: one named fast test or short check (<2m, never a slow suite) and expected result.
 > Where: `here: <boundary>` (for `complex` or cohesive in-context slices) or `a worker` (Paseo-delegated `standard`/`mechanical` slices).
 > Profile: optional; without it a delegated task runs on `strong-executor`, or on the change's planner tier when it writes only agent instructions.

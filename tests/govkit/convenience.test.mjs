@@ -31,8 +31,8 @@ test('a recorded cost that leaves out an unpriced model or a session not found r
   assert.deepEqual([cost(''), cost(' (not counting some-model: no price)'), cost(' · not found: worker h1')], [false, true, true]);
 });
 
-test("owner stops: distinct owner words with those being given, the kit's own markers left out", () => {
-  const entries = [['approval', 'yes, plan it'], ['approval', 'yes, plan it'], ['approval', 'auto-approved (all-low unprotected)'], ['completion', 'auto-merge (Accepted)']]
+test("owner stops: every real owner stop including duplicates and owner-answer, kit markers left out", () => {
+  const entries = [['approval', 'yes, plan it'], ['approval', 'yes, plan it'], ['owner-answer', 'ok'], ['approval', 'auto-approved (all-low unprotected)'], ['approval', 'auto-approved (inside intent)'], ['completion', 'auto-merge (Accepted)'], ['completion', 'none needed']]
     .map(([kind, authority]) => ({header: [{key: 'kind', value: kind}, {key: 'authority', value: authority}]}));
-  assert.deepEqual([ownerStops(entries, ''), ownerStops(entries, 'yes, plan it'), ownerStops(entries, 'Yes, accept it [to: owner]')], [1, 1, 2]);
+  assert.deepEqual([ownerStops(entries, ''), ownerStops(entries, 'yes, plan it'), ownerStops(entries, 'Yes, accept it [to: owner]')], [3, 4, 4]);
 });

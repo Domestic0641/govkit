@@ -94,7 +94,7 @@ reviewer: written by the command: "same context" or "independent", and the model
 ## Shape
 > When: shape
 > One line for each module of the Intent's target shape and each judged rule. Read the module whole, not only its diff. Name the place that comes closest to breaking the rule, also when it is met.
-> `[open]` stands before every "not met" and never before a "met". Write `[note]` before a "not met" only where this form pre-marked `[note]` (accepted in an earlier delivery-review entry of this ledger) or where the target shape marks the module `both` for `pure decisions, thin I/O` — never because the plan, `# Delivery`, or a follow-up mentions it (write `[open]` so the planner settles it in the ledger).
+> `[open]` stands before every "not met" and never before a "met". Write `[note]` before a "not met" only where this form pre-marked `[note]` (accepted in an earlier delivery-review entry of this ledger), where the target shape marks the module `both` for `pure decisions, thin I/O`, or for an older fault outside what the Intent set out to restructure (saying `older`, on untouched lines) — never because the plan, `# Delivery`, or a follow-up mentions it (write `[open]` so the planner settles it in the ledger).
 > One fault that breaks several rules or modules is one line in place of theirs: `` - [open] `<path>`, `<path>` · <rule>; <rule>: not met · `<path>:<line>` · <why this place comes closest> ``.
 
 ## Judgment
@@ -106,6 +106,7 @@ reviewer: written by the command: "same context" or "independent", and the model
 > One line for each, or "none". Other text is refused. `govkit rule findings` says what blocks.
 > `- [open] <agreed | requirement | result | proof | design>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>` stops delivery:
 > agreed, it is not what the owner agreed to; requirement, it breaks one; result, it gives a wrong result; proof, a proof does not show its claim; design, a design rule is not met.
+> In a check of fixes, add `· harm: <what cannot be undone>` when harm cannot be undone (and `· again: <earlier>` when the same kind of fault returns).
 > `- [note] <remark>`: anything else.
 ```
 

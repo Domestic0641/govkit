@@ -268,10 +268,10 @@ const costLine = m => m?.rows.length ? `cost so far: ${priced(m)} in ${inSession
 // The plan's cost line: what its sessions cost at list prices, read from the hosts' logs.
 export const planCostLine = (ctx, t) => costLine(planSessions(ctx, t));
 
-// Owner stops: the distinct owner words of the approval and completion entries and of `words`, the kit's own markers left out.
+// Owner stops: every approval, owner-answer and completion entry (plus `words`) with real owner authority, kit markers left out.
 export function ownerStops(entries, words) {
-  const said = entries.filter(e => /^(approval|completion)$/.test(hv(e, 'kind'))).map(e => hv(e, 'authority'));
-  return new Set([...said, words].map(stripOwnerAnnotation).filter(w => w && !/^(auto-(approved|merge)\b|\(written by)/.test(w))).size;
+  const said = entries.filter(e => /^(approval|owner-answer|completion)$/.test(hv(e, 'kind'))).map(e => hv(e, 'authority'));
+  return [...said, words].map(stripOwnerAnnotation).filter(w => w && !/^(auto-(approved|merge)\b|\(written by|none needed\b)/i.test(w)).length;
 }
 const reviewRoundsLine = (entries, u = {}) => `${planReviewWords(planReviewCounts(entries).full, planReviewCounts(entries).checks)}${unfiledTag(u.planReview ?? 0)} · delivery-review ${countKind(entries, 'delivery-review')}${unfiledTag(u.deliveryReview ?? 0)}`;
 // The six lines of one measurement, as `measure` prints them and a completion entry records them.

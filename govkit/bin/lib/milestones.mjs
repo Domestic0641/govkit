@@ -13,7 +13,7 @@ import {RECORD, isKitBlockUpdate} from './install-core.mjs';
 import {hotspotRanking} from './hotspots.mjs';
 import {NAME, CHANGE_PREFIX, changeFile, planLedger} from './paths.mjs';
 import {readRecord, commitRecords, readResearch, researchIndex} from './store.mjs';
-import {parsePlan, deltaProblems} from './plan.mjs';
+import {parsePlan, deltaProblems, decisionLines} from './plan.mjs';
 import {checkPlan, planWarnings} from './plan-check-core.mjs';
 import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {draftEvidenceEntries, fillDeliveryDraft, allowanceToApprove} from './deliver-core.mjs';
@@ -41,7 +41,7 @@ import {readRun} from './verification-run.mjs';
 import {renameSession, sameFolder} from './launch.mjs';
 import {branchRatchetFloor} from './level.mjs';
 import {verifyApprovalHashes, hasAcceptedCompletion, defaultName, planReviewDue, sinceReviewLines} from './plan-state.mjs';
-import {testAnswerProblems, testAnswersDue} from './plan-state-core.mjs';
+import {testAnswerProblems, testAnswersDue, isRealOwner} from './plan-state-core.mjs';
 import {SLOT, makePlace, checkPlace, checkIntakeCaller} from './place-state.mjs';
 import {resolveProfiles} from './models.mjs';
 import {exceptionContextOf, resultProblem} from './hand-core.mjs';
@@ -50,7 +50,7 @@ import {citedLines} from './research.mjs';
 import {followUpsOf} from './follow-up.mjs';
 import {citationProblem, evidenceCited, strategyProblems, designProblems, queueReminder, cleanupReminder} from './follow-up-core.mjs';
 import {shapeProblems, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, shapeAgreed} from './shape-core.mjs';
-import {refactorTestProblems, parseTestsThatGo} from './refactor-tests-core.mjs';
+import {refactorTestProblems, parseTestsThatGo, approvedGroups, shownGroupLine} from './refactor-tests-core.mjs';
 import {returnedReview} from './shape.mjs';
 import {assessmentNotes, parsePriorities, PRIORITIES_FILE} from './priorities-core.mjs';
 export {Refusal, checkIntakeCaller, handCheck};
@@ -364,22 +364,30 @@ function intentFacts(ctx, t, {stage, text, dir, defRef, gatesLoaded}) {
     drift: queued ? driftOf(repo, plan, approvalBase(queued.ledger), defRef) : [], seq};
 }
 
+const normAct = s => collapse(String(s ?? '').replace(/`/g, '')), normShown = raw => String(raw ?? '').split('\n').map(l => collapse(l.replace(/^ {2}/, '').replace(/^\*\*\d+\.\s+(.+?)\*\*$/, '$1').replace(/^\d+\.\s+/, ''))).filter(Boolean).join('\n');
+const realPlansOf = entries => entries.filter(e => hv(e, 'kind') === 'approval' && hv(e, 'route') === 'plan approved' && isRealOwner(e));
+const reviewFailedOf = ledger => { const i = ledger.findLastIndex(e => hv(e, 'kind') === 'plan-review'); return i >= 0 && hv(ledger[i], 'route') === 'findings' && !realPlansOf(ledger.slice(i + 1)).length; };
+const hasAskOf = (plan, s) => (plan.decisions ?? []).some(d => String(d.ask ?? '').trim() && !s.includes(decisionLines(d).join('\n')));
+const hasActOf = (plan, chg, s) => { const ap = new Set(s.split('\n')), it = chg ? new Set() : new Set((plan.intent?.actions ?? []).map(normAct)); return (plan.actions ?? []).some(a => { const n = normAct(a); return n && !it.has(n) && !ap.has(n); }); };
+const hasExOf = (ex, text, lastEx) => Boolean(ex && !ex.none && ex.text?.trim() && (!text || !lastEx || hashSections(text).plan.exceptions !== lastEx));
+const shownBody = lp => normShown(/^## Shown to the owner\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(lp?.body ?? '')?.[1] ?? ''), lastExOf = lp => /^plan\.exceptions:\s*(sha256:[0-9a-f]+)/m.exec(lp?.body ?? '')?.[1];
+export const planStopFlags = ({ledger = [], plan = {}, text = '', intentChanged = false, newAllowance = false} = {}) => { const lp = realPlansOf(ledger).at(-1), s = shownBody(lp), kg = approvedGroups(ledger); return {intentChanged, reviewFailed: reviewFailedOf(ledger), newAllowance, hasGroups: parseTestsThatGo(plan).groups.some(g => kg.get(g.name) !== shownGroupLine(plan, g.name)), hasAsk: hasAskOf(plan, s), hasActions: hasActOf(plan, intentChanged, s), hasExceptions: hasExOf(plan.executionExceptions, text, lastExOf(lp))}; };
 const openedOpenness = (repo, tip, name) => parsePlan(readAt(repo, (git(repo, ['log', '--reverse', '--format=%H', tip, '--', changeFile(name)], {soft: true}) ?? '').split('\n')[0], changeFile(name)) ?? '').ratings?.openness?.rating;
-const planBadOf = (ctx, {st, opts, intentChanged, open, newAllowance, hasGroups}) => [...planProblems(ctx, {plan: st.plan, text: st.text, defRef: st.defRef, gatesLoaded: st.gatesLoaded, ledgerText: st.ledgerText, asks: Boolean(opts.owner) || planNeedsOwner({intentChanged, newAllowance, allLowUnprotected: st.ev.verdict.allLowUnprotected, hasGroups})}), ...designProblems(st.plan.intent?.design, st.plan.ratings?.openness?.rating, {open})];
+const planBadOf = (ctx, {st, opts, open, flags}) => [...planProblems(ctx, {plan: st.plan, text: st.text, defRef: st.defRef, gatesLoaded: st.gatesLoaded, ledgerText: st.ledgerText, asks: Boolean(opts.owner) || planNeedsOwner(flags)}), ...designProblems(st.plan.intent?.design, st.plan.ratings?.openness?.rating, {open})];
 const wantsPlanCheck = (plan, out) => plan.barePlanHeading && !out.bad?.length && !out.intentBad?.length;
-const planExtraFacts = (ctx, t, st, bad, newAllowance, hasGroups) => {
+const planExtraFacts = (ctx, t, st, bad, flags) => {
   if (st.decision.step !== 'plan') return {};
   if (bad) bad.push(...testAnswerProblems({ledger: st.ledger, testsText: st.plan.tests?.text}));
-  return {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env}), sinceReview: sinceReviewLines(ctx.repo, t, {ledger: st.ledger, text: st.text}), newAllowance, hasGroups, ...(bad && !bad.length ? {seq: attempt(() => sequenceOf(ctx.repo, t, draftDir(ctx.repo, t, 'open'), st.defRef, st.plan))} : {})};
+  return {slots: resolveProfiles({kitRoot: ctx.kitRoot ?? DEFAULT_KIT_ROOT, repo: ctx.repo, env: ctx.env ?? process.env}), sinceReview: sinceReviewLines(ctx.repo, t, {ledger: st.ledger, text: st.text}), ...flags, ...(bad && !bad.length ? {seq: attempt(() => sequenceOf(ctx.repo, t, draftDir(ctx.repo, t, 'open'), st.defRef, st.plan))} : {})};
 };
-const newAllowanceOf = (repo, st) => st.decision.step === 'plan' && isKitSource(repo) && allowanceToApprove(st.plan.meaning?.['Executive summary'], st.ledger);
+const newAllowanceOf = (repo, st, intentChanged) => st.decision.step === 'plan' && isKitSource(repo) && allowanceToApprove(st.plan.meaning?.['Executive summary'], st.ledger, intentChanged ? '' : `${st.plan.intent?.whatChanges ?? ''}\n${st.plan.intent?.definitionOfDone ?? ''}`);
 function planStepFacts(ctx, t, {st, opts, intentChanged}) {
   const {repo} = ctx, {plan, text, defRef, tip} = st, open = {intentChanged, openedAt: openedOpenness(repo, tip, t.name)}, out = {};
-  const newAllowance = newAllowanceOf(repo, st), hasGroups = parseTestsThatGo(plan).groups.length > 0;
+  const flags = planStopFlags({ledger: st.ledger, plan, text, intentChanged, newAllowance: newAllowanceOf(repo, st, intentChanged)});
   if (intentChanged || opts.intentOnly) out.intentBad = intentProblems(repo, text, defRef, '', false, open);
-  if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) out.bad = planBadOf(ctx, {st, opts, intentChanged, open, newAllowance, hasGroups});
+  if (!opts.intentOnly && !(intentChanged && !plan.barePlanHeading)) out.bad = planBadOf(ctx, {st, opts, intentChanged, open, flags});
   if (wantsPlanCheck(plan, out)) out.bad = planCheckProblems(repo, t.name);
-  return {...out, missingProof: plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [], ...planExtraFacts(ctx, t, st, out.bad, newAllowance, hasGroups)};
+  return {...out, missingProof: plan.barePlanHeading ? missingProofFiles(plan, p => existsSync(join(repo, p))) : [], ...planExtraFacts(ctx, t, st, out.bad, flags)};
 }
 const readCheckCmd = repo => { try { return readConfig(repo, defaultOrHead(repo)).check?.command ?? []; } catch { return []; } };
 const recordEvidenceDraft = (repo, t, evidence, text) => { const unlock = takeLock(join(dirname(evidence), '.start.drafts.lock'), `the drafts of ${t.label}`); try { recordDraftTests(repo, {name: t.name, draftPath: evidence, planText: text}); } finally { unlock(); } };

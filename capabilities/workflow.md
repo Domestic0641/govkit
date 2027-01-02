@@ -7,7 +7,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 
 #### Scenario: Standard four-milestone flow
 - WHEN a governed change runs from start to finish
-- THEN it passes Intent (owner agrees what is wanted—as one item or an ordered sequence), Plan (approach and tasks agreed), Delivered (built, tested, and reviewed), and Accepted (owner accepts and merges)
+- THEN it passes Intent (owner agrees what is wanted—as one item or an ordered sequence), Plan (approach and tasks written, and reviewed when due; a plan that stays inside the agreed Intent then starts without a stop, also after a correction, and the owner is asked only when it changes the result, the scope or a requirement, adds waiting, stops or upkeep or a risk to live data or runs that the Intent does not name, needs an action that always needs a yes, an exception to the worker rules, later items queued or tests dropped as not worth keeping, or holds a question for the owner), Delivered (built, tested, and reviewed), and Accepted (owner accepts and merges)
 
 #### Scenario: Multi-item sequence saved together
 - WHEN Intent proposes multiple wanted items with sufficient thinking and basis, or the Plan of an open change puts part of the work in later items, whether or not the owner wants any started now
@@ -19,7 +19,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 
 #### Scenario: A revised Intent can be approved on its own
 - WHEN the owner says yes to a revised Intent alone
-- THEN that yes is recorded for the Intent only, the Plan still needs its own yes, and a plan review counts only for the Intent it read
+- THEN that yes is recorded for the Intent only, the Plan still needs its own yes when it has something to ask the owner, and a plan review counts only for the Intent it read
 
 #### Scenario: One progression command
 - WHEN an agent or owner advances a change
@@ -33,7 +33,7 @@ Every governed change progresses through four milestones—Intent, Plan, Deliver
 - WHEN a change's accepted work is in the default branch and its old branch still exists
 - THEN `next` and `status` show it as finished and never ask for its acceptance again
 
-(plan `follow-on-items-are-queued`)
+(plan `owner-asks-that-matter`)
 
 ### Requirement: Ratings and narrow protected surfaces decide the path (R2)
 Risk, openness, and reach ratings determine whether work takes the fast path or isolated worker/review paths, and protected surfaces cover only governance boundaries.
@@ -198,9 +198,9 @@ This binds the kit's own repository and no hosted project: there the kit neither
 
 #### Scenario: The owner sees prose that could be stronger
 - WHEN a rule stays in prose although a command or record could hold it
-- THEN the Plan ask says so and why, and it names every rule added to always-on text
+- THEN the Plan ask, or the acceptance ask when the plan needed none, says so and why, and it names every rule added to always-on text
 
-(plan `isolation-check`)
+(plan `owner-asks-that-matter`)
 
 ### Requirement: A direct change that weakens a critical policy warns (R9)
 The owner may change anything directly; the kit makes a weakened policy visible and limits nothing.

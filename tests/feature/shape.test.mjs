@@ -415,3 +415,15 @@ test('V4: delivery-fix check scopes ## Shape to touched modules and untouched no
   assert.match(shown, /- `other\.txt`: 4 of 4 rules met/);
   assert.match(shown, /- `third\.txt`: 4 of 4 rules met/);
 }));
+test('V3: older-code [note] refused on changed line, inside long named fn, and shell fn without TOP_DECL; allowed on untouched older helper', () => inRepo(repo => {
+  const longFn = ['export function bigFn(x) {', ...Array.from({length: 30}, (_, i) => `  const v${i} = x + ${i};`), '  return v0;', '}', 'function oldHelper() {', '  return 1;', '}'].join('\n') + '\n';
+  writeFileSync(join(repo, 'mod.mjs'), longFn); writeFileSync(join(repo, 'run.sh'), 'big_sh() {\n  echo a\n  echo b\n}\n'); git(repo, 'add', 'mod.mjs', 'run.sh'); git(repo, 'commit', '-q', '-m', 'seed mod');
+  const p = shaped().replace('`search.txt` · I/O · holds the search', '`mod.mjs` · I/O · splits `bigFn` and `big_sh`').replace('`search.txt` · 0 → 1', '`mod.mjs` · 36 → 36');
+  const wt = toReview(repo, p);
+  const chk = (f, line) => returned(wt, RULES.map((r, i) => i ? `- \`mod.mjs\` · ${r}: met · \`mod.mjs:1\` · ok` : `- [note] \`mod.mjs\` · ${r}: not met · \`${f}:${line}\` · older code`)).out;
+  assert.equal(chk('mod.mjs', 30).state, 'failed', 'refused 29 lines inside untouched bigFn');
+  assert.equal(chk('run.sh', 3).state, 'failed', 'refused inside shell fn with no TOP_DECL match');
+  assert.equal(chk('mod.mjs', 35).state, 'returned', 'allowed on untouched oldHelper');
+  writeFileSync(join(wt, 'mod.mjs'), longFn.replace('return 1;', 'return 2;')); git(wt, 'add', 'mod.mjs'); git(wt, 'commit', '-q', '-m', 'edit oldHelper');
+  assert.equal(chk('mod.mjs', 35).state, 'failed', 'refused on changed line');
+}));

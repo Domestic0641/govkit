@@ -10,6 +10,8 @@ A worker fixes only its unit and returns other findings open. The planner settle
 - **Purpose or approved meaning:** revise the Intent and Plan as a whole and ask the owner once; if the agreed `## Design` has to change, settle that with the owner first.
 - **Delivery:** send all code findings of a delivery review in one round to one worker. Correct records yourself. Before a fix, look for the same fault in the rest of the change, and fix every place together and nothing else.
 
+The planner settles technical findings without asking the owner. After a first re-check with blocking findings, one more fix-and-check round may run by itself; stop for the owner at once when something agreed is missed, harm cannot be undone, or the same kind of fault returns, and after the second re-check. A fault older than the change, outside what the Intent set out to restructure, is a `[note]` and a follow-up.
+
 Before turning a finding into separate work, tell an observed failure from a safety limit or a prediction. First try a local correction, other slices, a new plan within scope, or leaving it for later. Keep a stop that prevents real harm.
 
 ## What blocks
@@ -24,4 +26,4 @@ For both reviews: `[open]` blocks, `[note]` stops nothing.
 - A check whose job is to stop something is a protection, and letting that thing through always blocks, however rare.
 - Everything else is a note, a departure from a standard included.
 
-In a check of fixes, end a blocking finding with `· again: <the earlier finding>` when it is of the same kind: the same part fails for the same cause, in another place or form.
+In a check of fixes, end a blocking finding with `· again: <the earlier finding>` when it is of the same kind: the same part fails for the same cause, in another place or form, and with `· harm: <what cannot be undone>` when harm cannot be undone.

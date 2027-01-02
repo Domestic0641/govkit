@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {advance, start, next} from '../../govkit/bin/lib/milestones.mjs';
+import {acceptanceReady} from '../../govkit/bin/lib/complete.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {checkReviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
@@ -85,8 +86,8 @@ test('a task changed after the plan yes asks the owner again, and their new yes 
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'correct task 1 proof');
   const t = targetOf('p1');
   assert.throws(() => checkReviewedPlan(wt, t, ''), /plan-moved/);
-  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /Ask the owner, then:/);
-  assert.match(advance(ctx(wt), 'p1', {owner: 'yes, the corrected task'}).output, /Plan approved for plan p1/);
+  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /No owner stop:/);
+  assert.match(advance(ctx(wt), 'p1').output, /Plan approved for plan p1/);
   checkReviewedPlan(wt, t, '');
 }));
 
@@ -241,7 +242,7 @@ test('V3: check.plan stops advance, advance --check, and direct plan-review hand
 
   // Passing check lets the plan proceed.
   setPlanCheck(repo, ['node', '-e', 'const fs=require("fs");if(!fs.existsSync(process.argv.at(-1)))process.exit(1)']);
-  assert.match(advance(c, 'p1', {check: true}).output, /Ask the owner, then:/);
+  assert.match(advance(c, 'p1', {check: true}).output, /No owner stop:/);
 }));
 
 test('level refuses uncommitted edits to approved sections, lets reach approval stand, asks again on risk, and records owner words on the same rating with unfinished plan text', () => inRepo(repo => {
@@ -267,7 +268,7 @@ test('level refuses uncommitted edits to approved sections, lets reach approval 
   writeFileSync(planFile, approved);
 
   assert.match(level(c, {name: 'p1', words: ['reach', 'high'], why: 'a core file changed'}).output, /The plan's approval stands\./);
-  assert.match(level(c, {name: 'p1', words: ['risk', 'high'], why: 'the store changed'}).output, /The owner is asked to approve the plan again\./);
+  assert.match(level(c, {name: 'p1', words: ['risk', 'high'], why: 'the store changed'}).output, /The plan approval no longer binds; advance stops for the owner only when a stop reason holds\./);
 }));
 
 test('a reach raised in a revised Intent is noted at acceptance and kept in one line; a comparison that fails gives no note', () => inRepo(repo => {
@@ -304,4 +305,27 @@ test('framework gates refuses malformed default govkit.yaml', () => inRepo(repo 
   git(repo, 'add', 'govkit.yaml'); git(repo, 'commit', '-q', '-m', 'malformed settings');
   readsChanged();
   assert.throws(() => inspectFramework(kitRoot, {repo, slice: 'gates'}), e => e.name === 'ConfigError');
+}));
+test('V1: Intent bin limit controls plan stop, and acceptance shows Rules to notice after auto-approval in both orders', () => inRepo(repo => {
+  seed(repo); mkdirSync(join(repo, 'govkit'), {recursive: true}); writeFileSync(join(repo, 'govkit', 'install-manifest.txt'), '');
+  git(repo, 'add', 'govkit/install-manifest.txt'); git(repo, 'commit', '-q', '-m', 'kit source');
+  const rule = '## Where each rule sits\n- `AGENTS.md`: new rule · always-on · runs before any command';
+  const base = (n, withRule = false) => FIXTURE_PLAN('Original intent.').replace('Where: here', 'Where: a worker').replace('## Strategy check', '## What changes\n- govkit/bin/ grows by at most 40 lines.\n\n## Strategy check').replace('## Executive summary\n\n- A sample.', `## Executive summary\n\n- Code size: govkit/bin/ +${n} lines: fix`).replace('## Tasks', withRule ? `${rule}\n\n## Tasks` : '## Tasks');
+  const wt = openAndPlan(repo, {plan: base(30, false)}), cpath = join(wt, 'plans', 'p1', 'change.md'), lpath = join(wt, 'plans', 'p1', 'ledger.md');
+  writeFileSync(lpath, intentLedger('p1', base(30, false), 'yes intent', git(wt, 'rev-parse', '--short', 'HEAD').trim())); commitAll(wt, 'intent yes');
+  const askRules = () => acceptanceReady(ctx(wt), {t: targetOf('p1'), preview: true}).ask;
+  passPlanReview(wt, 'p1');
+  // Order A: plan-review -> auto-approved (inside intent) with rule
+  writeFileSync(cpath, base(50, true)); commitAll(wt, 'over limit');
+  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /govkit\/bin\/ line allowance/);
+  writeFileSync(cpath, base(30, true)); commitAll(wt, 'under limit');
+  assert.match(advance(ctx(wt), 'p1', {check: true}).output, /No owner stop:/);
+  assert.equal(advance(ctx(wt), 'p1').transition, 'plan approved');
+  assert.match(askRules(), /### Rules to notice/);
+  // Order B: real-owner approval after plan-review, then edit adding always-on rule -> auto-approved
+  writeFileSync(cpath, base(30, false)); commitAll(wt, 'no rule'); passPlanReview(wt, 'p1');
+  advance(ctx(wt), 'p1', {owner: 'yes'}); assert.doesNotMatch(askRules(), /### Rules to notice/);
+  writeFileSync(cpath, base(30, true)); commitAll(wt, 'add rule');
+  assert.equal(advance(ctx(wt), 'p1').transition, 'plan approved');
+  assert.match(askRules(), /### Rules to notice/);
 }));

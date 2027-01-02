@@ -77,6 +77,7 @@ export const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(f
 // The plan for alpha, with two tasks and marks to find in the packets.
 export const HPLAN = () => `${PLAN()
   .replace('Where: here', 'Where: a worker')
+  .replace('## Actions that need a yes\n\n- none: a fixture', '## Actions that need a yes\n\n- ACTION-TWO-MARK')
   .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
   .replace('the find command is described', 'TASK-ONE-MARK')}
 ### 2. Do more

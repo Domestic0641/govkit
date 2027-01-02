@@ -44,22 +44,13 @@ const due = (es, text, thenText = text) => planReviewDue({ledger: es, text, then
 
 test('V1: when a plan review is due, for each ledger', () => {
   const base = planWith(), below = planWith({task: 'Proof: `test -s search.txt` shows the file'}), revIntent = planWith({intent: 'Revised intent.'});
-  const rHigh = planWith({risk: 'high', openness: 'low', reach: 'low'});
-  const oHigh = planWith({risk: 'middle', openness: 'high', reach: 'low'});
-  const rcHigh = planWith({risk: 'middle', openness: 'low', reach: 'high'});
-  const roHigh = planWith({risk: 'high', openness: 'high', reach: 'low'});
-  const rrcHigh = planWith({risk: 'high', openness: 'low', reach: 'high'});
-
   assert.equal(due([], base), 'first', 'none');
   assert.equal(due(ledger(ap(1, base, {approved: 'intent'})), base), 'first', 'only intent approval');
   assert.equal(due(ledger(pr(1, 'passed')), below, base), null, 'passed, then edited below Intent');
   assert.equal(due(ledger(pr(1, 'passed')), revIntent, base), 'intent', 'passed, then Intent changed');
-
-  assert.equal(due(ledger(pr(1, 'findings')), rHigh, rHigh), 'check', 'blocked, only Risk high');
-  assert.equal(due(ledger(pr(1, 'findings')), oHigh, oHigh), 'check', 'blocked, only Openness high');
-  assert.equal(due(ledger(pr(1, 'findings')), rcHigh, rcHigh), 'check', 'blocked, only Reach high');
-  assert.equal(due(ledger(pr(1, 'findings')), roHigh, roHigh), 'check', 'blocked, Risk + Openness high');
-  assert.equal(due(ledger(pr(1, 'findings')), rrcHigh, rrcHigh), 'check', 'blocked, Risk + Reach high');
+  for (const o of [{risk: 'high', openness: 'low', reach: 'low'}, {risk: 'middle', openness: 'high', reach: 'low'}, {risk: 'middle', openness: 'low', reach: 'high'}, {risk: 'high', openness: 'high', reach: 'low'}, {risk: 'high', openness: 'low', reach: 'high'}]) {
+    const p = planWith(o); assert.equal(due(ledger(pr(1, 'findings')), p, p), 'check', JSON.stringify(o));
+  }
 
   assert.equal(due(ledger(pr(1, 'findings')), revIntent, base), 'check', 'blocked, then fixed in Intent');
   assert.equal(due(ledger(ap(1, base, {approved: 'intent'}), pr(2, 'findings'), ap(3, revIntent, {approved: 'intent'})), revIntent, base), 'intent', 'blocked, then yes to changed Intent');
@@ -67,9 +58,12 @@ test('V1: when a plan review is due, for each ledger', () => {
   assert.equal(roundsSince(parseLedger, `# L\n\n---\n\n${[ap(1, base, {approved: 'intent'}), pr(2, 'findings'), ap(3, base, {approved: 'intent'}), pr(4, 'findings')].join('\n\n---\n\n')}`, 'plan-review').count, 2, 'unchanged Intent yes does not reset roundsSince');
 
   assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'passed', {level: 'check'})), base, base), null, 'blocked, checked and passed');
-  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'})), base, base), 'owner', 'blocked twice');
-  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'}), ans(3, [1, 2])), base, base), null, 'blocked twice and answered');
-  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'}), ans(3, [1, 2])), revIntent, base), 'intent', 'answered, then Intent changed');
+  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'})), base, base), 'check', '1st re-check technical continues');
+  for (const f of ['- [open] agreed: x', '- [open] harm: x', '- [open] design: x · harm: y', '- [open] design: x · again: 1.1', '- [dropped] agreed: x'])
+    assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check', body: `## Findings\n${f}\n`})), base, base), 'owner', f);
+  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'}), pr(3, 'findings', {level: 'check'})), base, base), 'owner', '2nd re-check stops');
+  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'}), pr(3, 'findings', {level: 'check'}), ans(4, [1, 2, 3])), base, base), null, 'answered clears');
+  assert.equal(due(ledger(pr(1, 'findings'), pr(2, 'findings', {level: 'check'}), pr(3, 'findings', {level: 'check'}), ans(4, [1, 2, 3])), revIntent, base), 'intent', 'answered, then Intent changed');
 
   assert.equal(due(ledger(pr(1, 'passed'), ap(2, base)), base, base), null, 'plan approval that binds');
   assert.equal(due(ledger(pr(1, 'findings'), ap(2, base)), base, base), null, 'plan approval after findings that binds');

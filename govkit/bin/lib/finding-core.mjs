@@ -13,8 +13,8 @@ export const blockingProblem = (t, unit = 'plan-review') => {
   const miss = [!new RegExp(`^(${reasons.join('|')}):\\s*[^\\s·]`).test(s) && 'its reason', (!inUse || SAYS_NO.test(inUse)) && 'what goes wrong in ordinary use (`in use:`)', !fieldOf(s, 'instead') && 'what to do instead (`instead:`)'].filter(Boolean);
   return miss.length ? `this blocking finding does not say ${miss.join(', ')}. The form: \`- [open] <${reasons.join(' | ')}>: <problem, with file and line> · in use: <what goes wrong in ordinary use> · instead: <what to do>\`. A finding with no such harm is a \`[note]\`.` : null;
 };
-// Whether a finding is marked as the same kind of fault as before (`· again: <earlier finding>`), ignoring an answer that says no.
-export const isAgain = f => { const v = fieldOf(String(f?.text ?? ''), 'again'); return Boolean(v) && !SAYS_NO.test(v); };
+const hasField = (f, name) => { const v = fieldOf(String(f?.text ?? ''), name); return Boolean(v) && !SAYS_NO.test(v); };
+export const isAgain = f => hasField(f, 'again'), isHarm = f => hasField(f, 'harm');
 // The words of the last field of a finding line, `· owner: "…"`, with any quotes inside them; '' when it is blank or another field follows it.
 export const ownerWordsOf = text => {
   const words = /^.*·\s*owner:\s*"(.*)"\s*$/.exec(String(text ?? ''))?.[1] ?? '';
@@ -78,20 +78,20 @@ export function withLine(text, k, now) {
 // (plan-review or delivery-review) with findings, since the last pass of that kind or the owner's last real answer. An approval marked
 // `auto-` is not an owner's answer, and neither is an owner-answer that names no round. A ledger that cannot be parsed throws.
 const RESTARTS = ['approval', 'owner-answer', 'completion'], REVIEWS = ['plan-review', 'delivery-review'];
+const getH = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim(), isRealAuth = a => a !== '' && a !== 'none needed' && !/^auto-/i.test(a);
 export function roundsSince(parseLedger, text, cycle = null) {
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
-  const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
   const byCycle = {'plan-review': [], 'delivery-review': []}, entryCycle = new Map();
   let lastCycle = null, lastIntent = null;
   const resetAll = () => { byCycle['plan-review'] = []; byCycle['delivery-review'] = []; lastCycle = null; };
   ledger.entries.forEach((e, k) => {
-    const authority = get(e, 'authority'), kind = get(e, 'kind'), route = get(e, 'route'), n = e.number ?? k + 1;
+    const authority = getH(e, 'authority'), kind = getH(e, 'kind'), route = getH(e, 'route'), n = e.number ?? k + 1;
     if (REVIEWS.includes(kind)) {
-      if (kind === 'plan-review' && /^same context\b/.test(get(e, 'reviewer'))) return;
+      if (kind === 'plan-review' && /^same context\b/.test(getH(e, 'reviewer'))) return;
       if (route === 'passed' || (kind === 'delivery-review' && route === 'findings' && allAcceptedInBody(e.body))) { byCycle[kind] = []; if (lastCycle === kind) lastCycle = null; }
       else if (route === 'findings') { byCycle[kind].push(n); entryCycle.set(n, kind); lastCycle = kind; }
-    } else if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && !/^auto-/i.test(authority) && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) {
+    } else if (RESTARTS.includes(kind) && isRealAuth(authority) && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) {
       if (kind === 'approval') {
         const h = /^intent:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(e.body)?.[1] ?? null;
         const sameIntent = h !== null && h === lastIntent, same = isIntentYes(e) && sameIntent;
@@ -102,7 +102,7 @@ export function roundsSince(parseLedger, text, cycle = null) {
       else {
         const cited = [...e.body.matchAll(/^- entry (\d+)/gm)].map(m => Number(m[1]));
         for (const c of new Set(cited.map(id => entryCycle.get(id)).filter(Boolean))) {
-          if (c === 'delivery-review') byCycle[c] = byCycle[c].slice(-1);
+          if (c === 'delivery-review') byCycle[c] = byCycle[c].slice(-2);
           else { byCycle[c] = []; if (lastCycle === c) lastCycle = null; }
         }
       }
@@ -110,6 +110,12 @@ export function roundsSince(parseLedger, text, cycle = null) {
   });
   const picked = cycle && cycle !== 'latest' ? (byCycle[cycle] ?? []) : (lastCycle ? byCycle[lastCycle] : []);
   return {count: picked.length, entries: picked};
+}
+export function roundNeedsOwner(parseLedger, text, cycle) {
+  const r = roundsSince(parseLedger, text, cycle); if (r.count < 2) return null;
+  const last = r.entries.at(-1), es = parseLedger(text).entries;
+  if (cycle === 'delivery-review' && es.slice(es.findIndex((e, k) => (e.number ?? k + 1) === last) + 1).some(e => getH(e, 'kind') === 'owner-answer' && isRealAuth(getH(e, 'authority')) && new RegExp(`^- entry ${last}\\b`, 'm').test(e.body))) return null;
+  return r.count >= 3 || findingsOf(parseLedger, text).some(f => f.entry === last && f.status !== 'note' && (isAgain(f) || isHarm(f) || /^(?:agreed|harm):/.test(f.text.trim()))) ? r : null;
 }
 export const idOf = f => `${f.entry}.${f.n}`;
 export function blockersOf(parseLedger, text) {

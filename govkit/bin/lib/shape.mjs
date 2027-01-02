@@ -2,9 +2,10 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseLedger, readLedger, validateDraft, withoutInstructions} from './records.mjs';
-import {git, codeTree, commitOf, planAt} from './git-store.mjs';
+import {git, codeTree, commitOf, planAt, readAt} from './git-store.mjs';
+import {defaultOrHead} from './inputs.mjs';
 import {parsePlan} from './plan.mjs';
-import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, latestShapeAnswers, answerForm, answerProblems} from './shape-core.mjs';
+import {parseShape, parseAnswer, shapeLines, pureFilesOf, reportedPureOf, pureListOf, extraPureOf, reconcilePure, leftAnswers, latestShapeAnswers, answerForm, answerProblems, changedLineRanges} from './shape-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 import {deliveryReviewDue} from './plan-state.mjs';
 import {normalResult} from './hand-core.mjs';
@@ -73,11 +74,21 @@ export function reviewForm(repo, name, entry, {bounded = false} = {}) {
   return out;
 }
 
+const changedAt = (repo, base, places) => {
+  const uniq = [...new Set(places)], mb = uniq.length && base && commitOf(repo, base) && git(repo, ['merge-base', defaultOrHead(repo), base], {soft: true})?.trim();
+  const diff = mb ? git(repo, ['diff', '-U0', '--no-renames', mb, base, '--', ...uniq], {soft: true}) : null; return diff === null ? null : changedLineRanges(diff);
+};
+const TOP_DECL = /^(?:export\s+(?:default\s+)?)?(?:async\s+)?(?:function\*?|class|const|let|var|def|func|fn|type|interface|struct|impl)\b/;
+const namedAtOf = (repo, base, cache = new Map()) => p => {
+  if (!p || p === 'missing' || !base) return '';
+  const ls = cache.get(p.path) ?? cache.set(p.path, (readAt(repo, base, p.path) ?? '').split('\n')).get(p.path);
+  let i = Math.min(ls.length - 1, Math.max(0, p.from - 1)); while (i > 0 && !TOP_DECL.test(ls[i])) i--; return ls.slice(i, p.to).join('\n');
+};
 function shapeProblemsAt(ctx, {repo, name, shape, entry}) {
   const base = hv(entry, 'base'), places = shapeLines(entry.body).flatMap(parseAnswer).map(a => a.place?.path).filter(p => p && !p.startsWith('/') && !p.split('/').includes('..'));
   const ledger = ledgerOf(repo, name), left = leftAnswers(ledger), prevEntry = lastStandingRev(ledger)?.number ?? null;
   const scoped = scopedModules(repo, name, base, shape, ledger, left);
-  return answerProblems({shape, body: entry.body, lines: lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]), left, name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot)), scoped, prevEntry});
+  return answerProblems({shape, body: entry.body, lines: lengthsAt(repo, base, [...new Set([...shape.modules.map(m => m.path), ...places])]), left, name, pure: pureAt(repo, name, base, () => storedCheck(repo, name, ctx.kitRoot)), scoped, prevEntry, changed: changedAt(repo, base, places), namedAt: namedAtOf(repo, base)});
 }
 // `validateDraft` for a delivery review, with the answers on shape judged at the entry's `base` where a shape was agreed.
 export function checkedReview(ctx, {repo, name, text}) {

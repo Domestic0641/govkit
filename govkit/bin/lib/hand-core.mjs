@@ -118,11 +118,11 @@ export function researchPacket({dir, text, questions, file = 'research.question.
   return {numbers: picks, inputs: picks.map(n => ({heading: `Question ${n}`, body: fence(entries[n - 1].raw).join('\n')})), taskProfile: researchProfileOf(picks.map(n => entries[n - 1].raw)), concerns: [...new Set(picks.map(n => hv(entries[n - 1], 'concerns')).filter(Boolean))].join(', ')};
 }
 
-// A worker's extra terms: the owner's yes (latest plan approval) when the task has actions, and the planned items it must prove.
-const planApproval = entries => entries.findLast(e => hv(e, 'kind') === 'approval' && !['findings', 'blocked', 'withdrawn'].includes(hv(e, 'route')) && hv(e, 'approved') && !isIntentYes(e) && hv(e, 'authority').trim());
+const isOwnerAuth = e => { const a = hv(e, 'authority').trim(); return a !== '' && a !== 'none needed' && !/^auto-/i.test(a); };
+const realApprovalOf = (entries, wantIntent) => entries.findLast(e => hv(e, 'kind') === 'approval' && !['findings', 'blocked', 'withdrawn'].includes(hv(e, 'route')) && hv(e, 'approved') && isIntentYes(e) === wantIntent && isOwnerAuth(e));
 function proofTerms(plan, task, ledgerText) {
   let entries = []; try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* none */ }
-  const ap = (task.actions ?? []).length ? planApproval(entries) : null;
+  const ap = (task.actions ?? []).length ? (realApprovalOf(entries, false) ?? realApprovalOf(entries, true)) : null;
   const {items: all, answers} = plannedProofs(plan.tests?.text);
   const items = all.filter(x => x.task === task.n && x.kind !== 'owner'), ids = new Set(items.map(x => x.id));
   const mine = answers.filter(a => !/^none:/i.test(a.text) && [...a.text.matchAll(/\bV(\d+)\b/g)].some(m => ids.has(Number(m[1])))).map(a => a.line);
@@ -340,7 +340,7 @@ export function parseExtraFiles(text) {
 const approvedHashOf = body => /^plan\.exceptions:[ \t]*(sha256:[0-9a-f]+)[ \t]*$/m.exec(body)?.[1] ?? null;
 export function exceptionContextOf({ledgerText, planText, slots}) {
   let entries = []; try { entries = parseLedger(ledgerText ?? '').entries; } catch { /* preview */ }
-  const ap = planApproval(entries);
+  const ap = realApprovalOf(entries, false);
   let text = '', currentHash = null;
   try { text = parseChangeSections(planText ?? '').plan.exceptions; currentHash = hashExecutionExceptions(text); } catch { /* reported by plan check */ }
   if (!ap) return {slots, exceptions: {text, phase: 'preview'}};

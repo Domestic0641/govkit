@@ -245,8 +245,19 @@ function placeProblem(place, lines, name) {
   if (!lines[path]) return `\`${path}\` is not a file with lines in the reviewed code`;
   return from >= 1 && from <= to && to <= lines[path] ? '' : `\`${path}\` has ${lines[path]} lines, so there is no line ${from === to ? from : `${from}-${to}`}`;
 }
+export function changedLineRanges(diff) {
+  const out = {}; let file = null;
+  for (const line of String(diff ?? '').split('\n')) {
+    if (line.startsWith('+++ ')) file = line.startsWith('+++ b/') ? line.slice(6).trim() : null;
+    else { const m = file && /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(line); if (m) (out[file] ??= []).push(m[2] === '0' ? [Math.max(1, +m[1]), +m[1] + 1] : [+m[1], +m[1] + (m[2] === undefined ? 1 : +m[2]) - 1]); }
+  }
+  return out;
+}
+const hasSymbol = (does, text) => [...String(does ?? '').matchAll(/`([^`]+)`/g)].some(m => m[1].trim() && new RegExp(`(?<![\\w$])${m[1].trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w$])`).test(text));
+const touches = (changed, p) => (changed[p.path] ?? []).some(([f, t]) => f <= p.to && t >= p.from);
+const olderNoteOk = (a, module, gone, changed, namedAt) => !gone && a.place !== 'missing' && Boolean(changed) && /\bolder\b/i.test(a.why) && !touches(changed, a.place) && !(a.rule === RULES[1] && /^(pure|I\/O)$/.test(module.kind)) && !hasSymbol(module.does, `${a.why}\n${namedAt?.(a.place) ?? ''}`);
 // What is wrong with one answer on a module of the shape.
-function oneProblem(a, module, {lines, left, name}) {
+function oneProblem(a, module, {lines, left, name, changed = null, namedAt = null}) {
   if (a.verdict !== 'met' && a.verdict !== 'not met') return `say "met" or "not met", not "${a.verdict}"`;
   if (!a.place) return 'it names no place: `<path>:<line>`';
   if (!filled(a.why.replace(/\(left by the owner in entry \d+\)$/, '').trim())) return 'say why this place comes closest'; // the form's own suffix is no reason
@@ -258,7 +269,7 @@ function oneProblem(a, module, {lines, left, name}) {
   if (a.status && a.status !== 'open' && a.status !== 'note') return `a review writes "[open]" or "[note]", not "[${a.status}]"`;
   if (a.verdict === 'met') return a.joined ? 'a joined line is only for "not met"' : a.status ? `"[${a.status}]" never stands before "met"` : '';
   const agreed = left.some(x => x.path === module.path && x.rule === a.rule) || (!gone && module.kind === 'both' && a.rule === RULES[1]);
-  if (a.status === 'note') return agreed ? '' : '"[note]" stands only where the owner agreed to leave it in an earlier delivery-review entry (or a `both` module\'s `pure decisions, thin I/O`): write "[open]"';
+  if (a.status === 'note') return agreed || olderNoteOk(a, module, gone, changed, namedAt) ? '' : '"[note]" stands only where the owner agreed to leave it in an earlier delivery-review entry, on a `both` module\'s `pure decisions, thin I/O`, or on untouched older code outside what the Intent restructures: write "[open]"';
   return a.status === 'open' ? '' : '"not met" needs "[open]" before it';
 }
 // The refusals of a review's `## Shape`. `lines`: the length of each named file at the reviewed commit, or nothing when it is not there.
@@ -304,13 +315,13 @@ function pureAnswerProblems(shape, body, pure) {
     ...(rec.needsFinding && !opens.length ? [`Shape: ${pureGapText(rec)}: add an [open] finding under ## Findings`] : []),
   ];
 }
-const EMPTY_ANSWER_OPTS = {left: [], name: '', pure: null, scoped: null, prevEntry: null};
+const EMPTY_ANSWER_OPTS = {left: [], name: '', pure: null, scoped: null, prevEntry: null, changed: null, namedAt: null};
 export function answerProblems(opts) {
-  const {shape, body, lines, left, name, pure, scoped, prevEntry} = {...EMPTY_ANSWER_OPTS, ...opts};
+  const {shape, body, lines, left, name, pure, scoped, prevEntry, changed, namedAt} = {...EMPTY_ANSWER_OPTS, ...opts};
   const seen = new Set();
   const required = scoped ? shape.modules.filter(m => scoped.includes(m.path)) : shape.modules;
   const rawLines = shapeLines(body), carryOnly = scoped && !required.length && rawLines.length === 1 && isCarryLine(rawLines[0], prevEntry);
-  const out = answerLineProblems(carryOnly ? [] : rawLines, shape, seen, {lines, left, name});
+  const out = answerLineProblems(carryOnly ? [] : rawLines, shape, seen, {lines, left, name, changed, namedAt});
   for (const {path} of required) for (const rule of RULES) if (!seen.has(keyOf(path, rule))) out.push(`Shape: \`${path}\` · ${rule}: no answer`);
   return [...out, ...pureAnswerProblems(shape, body, pure)];
 }
@@ -318,8 +329,8 @@ const placeText = p => p === 'missing' || !p ? 'missing' : `\`${p.path}:${p.from
 function stateOf(a, shape, left) {
   const owner = a.owner || left.find(x => x.path === a.path && x.rule === a.rule)?.owner;
   if (owner) return `left with the owner's yes: "${owner}"`;
-  if (a.status === 'note' && shape.modules.find(m => m.path === a.path)?.kind === 'both') return 'agreed in the Intent as doing both';
-  return a.status === 'open' ? 'open' : `marked ${a.status}`;
+  if (a.status !== 'note') return a.status === 'open' ? 'open' : `marked ${a.status}`;
+  return a.rule === RULES[1] && shape.modules.find(m => m.path === a.path)?.kind === 'both' ? 'agreed in the Intent as doing both' : /\bolder\b/i.test(a.why) ? 'older code, noted for follow-up' : 'marked note';
 }
 // How the pairs of one answer stand: said once when it is the same for all, else each state with the pairs it covers.
 function statesText(pairs, shape, left) {

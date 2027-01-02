@@ -152,7 +152,7 @@ test('Entry 10: hand admission guards, next after reapproval, and clean-code con
 
   // Finding 4: failed second check stops public hand --unit delivery-review until owner answers
   git(wt, 'commit', '-q', '--allow-empty', '-m', 'execute: delivered (plan p1)\n\nGovkit-Action: execute\nGovkit-Route: delivered\nGovkit-Target: plan p1\nGovkit-To: delivery-review');
-  assert.match(runDeliveryReview(wt, ['- [open] result: search.txt:1 still bad · in use: wrong output · instead: fix again']).output, /Recorded delivery-review \(findings\)/);
+  assert.match(runDeliveryReview(wt, [`- [open] result: search.txt:1 still bad · in use: wrong output · instead: fix again · again: ${e1}.1`]).output, /Recorded delivery-review \(findings\)/);
   start(c, {action: 'delivery-review', name: 'p1'});
   initiateCheck(wt, targetOf('p1'), {stored: true});
   refused('two-rounds', () => hand(c, {name: 'p1', unit: 'delivery-review'}), 'owner-action');

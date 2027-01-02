@@ -10,10 +10,11 @@
 - Cut the work into 1–5 cohesive slices, each with its kind (`govkit rule ratings`); do not over-specify brittle file allowlists.
 - If planning puts part of the work into later items, draft each well-founded one as `.govkit/drafts/plan-<name>/change.<id>.md` (never as a follow-up), name any you could not draft and why, and ask the owner to save them with the plan; the plan's yes queues them in order (if the plan is already approved, add a line in `# Plan` naming the item so the plan is asked again).
 - If planning reveals a needed Intent revision, propose it inline with any design decisions so one owner yes covers both. If the agreed `## Design` has to change, settle that with the owner first, before you edit the plan's detail. If the owner says yes to the Intent alone, add `--intent-only`.
+- Mark a decision `- **Ask:**` under `## Decisions` whenever the plan changes the result, scope or a requirement, or adds waiting, stops, upkeep or live-data/run risk that the Intent does not name.
 
 **Finish:**
 - Run `govkit advance <name> --check`. A `note:` never stops the plan; a refusal names something missing that the owner or a worker needs.
-- Present the plan, a one-line routing summary, and every decision `--check` prints, in one stop ending "Say yes to …" (all-low unprotected work goes straight to execution). Open your own message with the first of them: this plan or a smaller one, and what the smaller one would miss.
-- Run `govkit advance <name>` for a due plan review and for all-low work; with `--owner "<their words>"` to record the owner's yes.
+- When `--check` prints an owner ask, present only what triggered the stop and its open decisions in at most about 150 words, plain words with no file names, code or commands, ending "Say yes to …". When `--check` says no owner stop is needed, start execution with `govkit advance <name>`.
+- Run `govkit advance <name>` for a due plan review or an inside-Intent plan; with `--owner "<their words>"` when an owner stop was shown.
 
 **Rules & Standards:** `govkit rule ratings`, `research`, `findings`, `follow-ups` · `govkit standard code-design`, `testing`, `refactoring` for a refactor.

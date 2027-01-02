@@ -229,6 +229,7 @@ test('V2: unanswered plan-review test case refuses advance --check and --owner; 
     seed(repo); approveIntent(repo);
     const planWithTest = PLAN()
       .replace('Where: here', 'Where: a worker')
+      .replace('## Actions that need a yes\n\n- none: a fixture', '## Actions that need a yes\n\n- Push to origin')
       .replace(/### Tests\n[\s\S]*?(?=\n### 1\.)/, '### Tests\n- V1 [suite everyday] file exists · harm · `test -f search.txt` passes · cheaper: pure check · task 1\n');
     const wt = openAndPlan(repo, {plan: planWithTest});
     const planPath = join(wt, 'plans/p1/change.md'), ledgerPath = join(wt, 'plans/p1/ledger.md');

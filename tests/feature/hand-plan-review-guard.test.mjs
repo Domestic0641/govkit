@@ -198,7 +198,7 @@ test('V5: a blocked review counts although the Intent was edited before it was f
   withdrawPlanYes(wt);
   const round = (n, words) => {
     const h = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), base = git(wt, 'rev-parse', '--short', 'HEAD').trim();
-    writeFileSync(join(wt, '.govkit/hand', h.id, 'result.md'), resultEntry(base, {level: n === 1 ? 'review' : 'check', findings: `- [open] design: gap ${n} · in use: breaks in ordinary use · instead: fix ${n}`}));
+    writeFileSync(join(wt, '.govkit/hand', h.id, 'result.md'), resultEntry(base, {level: n === 1 ? 'review' : 'check', findings: `- [open] ${n === 1 ? 'design' : 'agreed'}: gap ${n} · in use: breaks in ordinary use · instead: fix ${n}`}));
     writeFileSync(cpath, readFileSync(cpath, 'utf8').replace(...words)); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', `intent edit ${n}`);
     assert.equal(advance(ctx(wt, {launcher: l}), 'p1').transition, 'plan-review: findings');
     return h;

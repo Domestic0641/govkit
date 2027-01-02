@@ -350,7 +350,7 @@ test('V3 & V6: --intent-only binds Intent alone, joint yes binds both, no Plan r
   assert.equal(advance(ctx(wt), 'v3', {owner: 'yes both'}).transition, 'plan approved');
   const planAp = approvalsIn(readFileSync(lPath, 'utf8')).at(-1);
   assert.equal(hv(planAp, 'approved'), 'meaning');
-  assert.match(planAp.body, /## Shown to the owner\n  ### /);
+  assert.match(planAp.body, /## Shown to the owner\n {2}Why this plan stops for the owner:/);
   assert.doesNotMatch(planAp.body, /\n### /);
 }));
 

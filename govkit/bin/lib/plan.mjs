@@ -405,9 +405,9 @@ function workerMixLines(plan, slots = null, gatesConfig = null) {
     ...exceptions.map(({t, p}) => { const s = slots?.[p.name]; return `- Exception: task ${t.n} on ${p.name}${s ? ` (${s.provider ?? 'unknown'}, ${s.model ?? 'unknown'}, ${s.thinking ?? 'default'})` : ''} — ${p.reason}`; })];
 }
 
+export const decisionLines = d => { const o = s => collapse(String(s ?? '').replace(/`/g, '')); return [o(d.ask), `- Recommended: ${o(d.choice)}`, `- Other options, not recommended: ${o(d.rejected)}`, `- Why: ${o(d.why)}`]; };
 export function decisionsShown(plan) {
-  const mine = (plan?.decisions ?? []).filter(d => String(d.ask ?? '').trim()), one = s => collapse(String(s ?? '').replace(/`/g, ''));
-  const smaller = (plan?.alternatives ?? []).map(a => `- Smaller way weighed: ${one(a)}`), items = [...(smaller.length ? [['Build this plan, or a smaller one?', '- Recommended: this plan', ...smaller]] : []), ...mine.map(d => [one(d.ask), `- Recommended: ${one(d.choice)}`, `- Other options, not recommended: ${one(d.rejected)}`, `- Why: ${one(d.why)}`])];
+  const mine = (plan?.decisions ?? []).filter(d => String(d.ask ?? '').trim()), smaller = (plan?.alternatives ?? []).map(a => `- Smaller way weighed: ${collapse(String(a ?? '').replace(/`/g, ''))}`), items = [...(smaller.length ? [['Build this plan, or a smaller one?', '- Recommended: this plan', ...smaller]] : []), ...mine.map(decisionLines)];
   return items.length ? [[DECISIONS_HEAD, '', 'A yes to the plan takes the recommended choice of each; say which you want otherwise.', ...items.flatMap(([ask, ...lines], i) => ['', `**${i + 1}. ${ask}**`, '', ...lines])].join('\n')] : [];
 }
 

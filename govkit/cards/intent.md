@@ -4,7 +4,7 @@
 
 **What to produce:**
 - The smallest complete version that meets the owner's purpose, and nothing beyond it unless the owner's own words ask for it. Look first for a fix inside what exists. Say it in `Smallest:`, and tell the owner what it leaves out.
-- Plain outcomes, boundaries, dependencies, and any capability requirement deltas.
+- Plain outcomes, boundaries, new waiting, stops or upkeep, live-use risks, outside actions, dependencies, and capability deltas. Name files, test places and sizes only where the owner did (an agreed growth limit may go here).
 - `## Strategy check` at the required depth (`govkit rule follow-ups`). A request for strategy or what to work on next is this same work at `portfolio` / `full` depth; follow "Strategy review" there.
 - `## Design` when more than one design would do or the owner wants to discuss it. Talk it through until the owner is settled; write no plan detail before.
 - `## Removals` before that shape. Put each piece to the owner first, with what is lost if it goes; when they decide otherwise, change its line to `remove` or `keep: <their words>` before you record the yes.

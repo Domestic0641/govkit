@@ -7,7 +7,7 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 
 #### Scenario: Fresh reviewer inspects diff and check output
 - WHEN a change reaches delivery review
-- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check; where the Intent agreed a target shape, the review says for each of its modules whether each code-design rule that only a person can judge is met, with the place in the code that comes closest to breaking it, a review that leaves one out is refused, and a rule not met is fixed or left only with the owner's yes, shown at acceptance; on a check of fixes, modules untouched since the last standing review whose rules were met keep their earlier answers while every touched module and every module whose last answer was not met (and not left by the owner) is answered again
+- THEN a fresh reviewer on the tier's reviewer slot inspects the branch diff against the default branch and the passing project check; where the Intent agreed a target shape, the review says for each of its modules whether each code-design rule that only a person can judge is met, with the place in the code that comes closest to breaking it, a review that leaves one out is refused, and a rule not met is fixed or left only with the owner's yes, shown at acceptance, except that a fault older than the change and outside what the Intent set out to restructure is a note, stops nothing and is offered as a follow-up; on a check of fixes, modules untouched since the last standing review whose rules were met keep their earlier answers while every touched module and every module whose last answer was not met (and not left by the owner) is answered again
 
 #### Scenario: Extra files touched during execution are reviewed
 - WHEN execution touched safe adjacent files beyond the initial task list
@@ -25,7 +25,7 @@ Every non-trivial change is reviewed by a fresh reviewer who reads the real `git
 - WHEN a plan adds temporary tests to hold behaviour still while code moves
 - THEN each is marked with the change or date that ends it, and delivery stops when one is past that point
 
-(plan `smoother-records`)
+(plan `owner-asks-that-matter`)
 
 ### Requirement: Plan review runs only when design risk warrants it (R2)
 Every plan gets a separate plan review unless risk, openness and reach are all low and no protected surface is touched, and the review reads design and risks rather than file-level guesses.
@@ -41,7 +41,7 @@ Every plan gets a separate plan review unless risk, openness and reach are all l
 (plan `findings-that-matter`)
 
 ### Requirement: Findings settle locally without cascading re-reviews (R3)
-Findings of a plan review or a delivery review that matter in use are fixed where raised and checked once by the reviewer who raised them, before the owner decides; small corrections do not start full plan or delivery reviews again.
+Findings of a plan review or a delivery review that matter in use are fixed where raised and checked by the reviewer who raised them, at most twice before the owner decides; small corrections do not start full plan or delivery reviews again.
 
 #### Scenario: Local fix after delivery finding
 - WHEN delivery review raises code findings across one or more tasks
@@ -53,13 +53,13 @@ Findings of a plan review or a delivery review that matter in use are fixed wher
 
 #### Scenario: Corrections are checked by the reviewer who raised them
 - WHEN the blocking findings of a plan review or a delivery review are settled, in the plan, in code or in records
-- THEN the reviewer who raised them is reopened to check the fixes, what changed since the earlier review, and by reading only whether the very fault named was left in the other places named, and searches no other code again (except for `## Shape` modules that must be answered again); a test found missing there for code that did not change since the earlier review is a note, not a blocking finding; a fresh reviewer, given only the fixes, does so if that session cannot be reopened; a full review follows only if the Intent or the agreed design changed; and the owner's stop shows each blocking finding that was made smaller or turned down, with the reason
+- THEN the reviewer who raised them is reopened to check the fixes, what changed since the earlier review, and by reading only whether the very fault named was left in the other places named, and searches no other code again (except for `## Shape` modules that must be answered again); a test found missing there for code that did not change since the earlier review is a note, not a blocking finding; a fresh reviewer, given only the fixes, does so if that session cannot be reopened; a full review follows only if the Intent or the agreed design changed; and the owner's next stop shows each blocking finding that was made smaller or turned down, with the reason
 
 #### Scenario: A blocking finding is left after the check
 - WHEN that check has a blocking finding, whether or not it was corrected before filing
-- THEN the work stops and no other review starts until the owner has said how to go on; when it is the same kind of fault as before, the planner first offers to change the design or take the part out; a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
+- THEN the planner may have it fixed and checked once more without asking, but the work stops and no other review starts until the owner has said how to go on when something the owner agreed to is missed, harm cannot be undone, it is the same kind of fault as before, or the second check still has one; when it is the same kind of fault as before, the planner first offers to change the design or take the part out; a finding the owner accepts as a known limit is shown at acceptance, blocks nothing and starts no other review
 
-(plan `rechecks-stay-on-the-fixes`)
+(plan `owner-asks-that-matter`)
 
 ### Requirement: Subtract before cutting a release (R4)
 Before every minor release, the maintainer reviews the largest modules and most-tripped refusals to delete unnecessary complexity.
@@ -156,11 +156,11 @@ Removal is regular work with a trigger, not something the owner has to remember;
 (plan `suites-stay-fast`)
 
 ### Requirement: Plan review is in proportion to what is left to settle (R10)
-After one full review of the agreed design, only blocking findings lead to another check, and that check happens once before the owner decides.
+After one full review of the agreed design, only blocking findings lead to another check, and that check happens at most twice before the owner decides.
 
 #### Scenario: Nothing blocks
 - WHEN a plan review has no blocking finding
-- THEN the review is finished, later edits outside the Intent start no new one, the plan is refused until it names, for each case the reviewer asked to test, the planned test that covers it or why none does, and the owner's stop lists those answers and the parts changed since the last full review
+- THEN the review is finished, later edits outside the Intent start no new one, the plan is refused until it names, for each case the reviewer asked to test, the planned test that covers it or why none does, and the owner's next stop lists those answers and the parts changed since the last full review
 
 #### Scenario: The agreed design changes
 - WHEN the Intent changes after its review was finished, or the owner agrees a changed Intent, or the reviewed base commit is unreadable
@@ -170,4 +170,4 @@ After one full review of the agreed design, only blocking findings lead to anoth
 - WHEN a plan review is filed that the planner did itself, or whose finding lines were changed other than by settling them
 - THEN it is refused
 
-(plan `caught-in-planning`)
+(plan `owner-asks-that-matter`)

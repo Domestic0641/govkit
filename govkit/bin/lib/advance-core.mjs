@@ -4,7 +4,7 @@ import {planShown, completionShown, FACTORS, RATINGS, assignmentOf, effectiveTas
 import {planWarnings} from './plan-check-core.mjs';
 import {milestoneLine, instructionTask} from './gates-core.mjs';
 import {exceedsWorkerCeiling} from './models-core.mjs';
-import {findingsOf, roundsSince, isAgain} from './finding-core.mjs';
+import {findingsOf, roundsSince, roundNeedsOwner, isAgain} from './finding-core.mjs';
 import {parseLedger} from './records-core.mjs';
 import {hv, isIntentYes, setHeader} from './target-core.mjs';
 import {approvalStands, planReviewDue} from './plan-state-core.mjs';
@@ -76,8 +76,7 @@ export function planStopOf(ledgerText, text) {
 }
 // The stop after a check of a delivery whose findings are not all accepted, for `advance` and for a review handed directly; else null.
 export function deliveryStopOf(t, ledgerText) {
-  const r = roundsSince(parseLedger, ledgerText, 'delivery-review');
-  if (r.count < 2) return null;
+  const r = roundNeedsOwner(parseLedger, ledgerText, 'delivery-review'); if (!r) return null;
   const last = r.entries.at(-1), shown = stoppingLines(ledgerText, last, x => `${idOf(x)} `);
   return {r, msg: `The check of the fixes still has findings that stop delivery:\n${shown}\n${againLine(ledgerText, last)}\nShow the owner what is left and the options. To fix it once more: govkit advance ${t.name} --owner "<their words>". To leave one as a known limit: govkit finding settle ${t.name} <finding id> accepted --touches delivery --why "<why it can stay>" --owner "<their words>".`};
 }
@@ -269,14 +268,18 @@ function decideIntentRevision(t, f, {trace, say, check, owner}) {
     effects: [{kind: 'approve-intent', owner, shown}, {kind: 'commit', message: trailers(t.label, 'planning', 'intent approved', 'planning'), paths: [`plans/${t.name}`]}]};
 }
 const planAskText = (f, notes, intentChanged) => [...(f.sinceReview?.length ? [f.sinceReview.join('\n')] : []), ...(intentChanged ? [...removalsShown(f.plan.intent), ...refactorTestsShown(f.plan.intent)] : []), planShown(f.plan, {slots: f.slots, intentChanged, gatesConfig: f.gatesConfig}), ...(notes.length ? [notes.join('\n')] : []), ...(f.seq?.length ? [queuedBlock('## Queued with this plan, in order', f.seq).slice(1).join('\n')] : [])].join('\n\n');
-export const planNeedsOwner = ({intentChanged, newAllowance, allLowUnprotected, hasGroups, hasSeq}) => Boolean(intentChanged || newAllowance || hasGroups || hasSeq || !allLowUnprotected);
+export const planStopReasons = ({intentChanged, reviewFailed, newAllowance, hasGroups, hasSeq, hasAsk, hasActions, hasExceptions} = {}) => [intentChanged && 'the Intent changed since approval', reviewFailed && 'the last plan review still has findings', newAllowance && 'a new or higher govkit/bin/ line allowance needs approval', hasGroups && 'tests marked not worth keeping need approval', hasSeq && 'follow-on changes queued in sequence need approval', hasAsk && 'a decision question for the owner needs an answer', hasActions && 'an action that always needs a yes is not yet approved', hasExceptions && 'an execution exception needs approval'].filter(Boolean);
+export const planNeedsOwner = opts => planStopReasons(opts).length > 0;
+const planOwnerAuth = (o, low) => o || (low ? 'auto-approved (all-low unprotected)' : 'auto-approved (inside intent)');
+const planReasonsBlock = (rs, ask) => rs.length ? `Why this plan stops for the owner:\n${rs.map(r => `- ${r}`).join('\n')}\n\n${ask}` : ask;
 function decidePlanStep(t, f, {trace, say, check, owner, notes, intentChanged}) {
   if (f.seq?.refusal) throw f.seq.refusal;
-  const seq = f.seq ?? [], ask = planAskText(f, notes, intentChanged), ids = seq.map(q => q.id);
-  if (check) return only(say(`\n${ask}\n\n${askLine(t.name)}\n`, {check: true, transition: 'plan approved'}));
-  if (planNeedsOwner({intentChanged, newAllowance: f.newAllowance, allLowUnprotected: f.verdict.allLowUnprotected, hasGroups: f.hasGroups, hasSeq: seq.length > 0}) && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${ask}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
+  const seq = f.seq ?? [], ids = seq.map(q => q.id), reasons = planStopReasons({intentChanged, reviewFailed: f.reviewFailed, newAllowance: f.newAllowance, hasGroups: f.hasGroups, hasSeq: seq.length > 0, hasAsk: f.hasAsk, hasActions: f.hasActions, hasExceptions: f.hasExceptions});
+  const shownAsk = planReasonsBlock(reasons, planAskText(f, notes, intentChanged));
+  if (check) return only(say(reasons.length ? `\n${shownAsk}\n\n${askLine(t.name)}\n` : `No owner stop: the plan is inside the approved Intent and starts on its own.\nNext: govkit advance ${t.name}\n`, {check: true, transition: 'plan approved'}));
+  if (reasons.length && !owner) throw refuse('owner-action', 'owner-action', `${trace}\nPlan approved needs the owner's yes.\n\n${shownAsk}\n\n${askLine(t.name)}.`, NOTHING_WRITTEN);
   return {result: say(`Plan approved for ${t.label}.\nNext: govkit advance ${t.name}\n`, {transition: 'plan approved', ...(seq.length ? {after: `queued: ${ids.join(', ')} on the records branch\n`, queued: ids} : {})}),
-    effects: [...(seq.length ? [{kind: 'record-sequence', seq, owner}] : []), {kind: 'approve-plan', owner: owner || 'auto-approved (all-low unprotected)', shown: ask}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
+    effects: [...(seq.length ? [{kind: 'record-sequence', seq, owner}] : []), {kind: 'approve-plan', owner: planOwnerAuth(owner, f.verdict.allLowUnprotected), shown: shownAsk}, {kind: 'commit', message: trailers(t.label, 'planning', 'plan approved', 'execute'), paths: [`plans/${t.name}`]}]};
 }
 const recheckNote = rc => rc?.wouldRun?.length ? `Would re-check finished task(s): ${rc.wouldRun.join(', ')}.\n` : rc?.ran?.length ? `Re-checked task(s): ${rc.ran.join(', ')}${rc.failed.length ? ` (failed: ${rc.failed.join(', ')})` : ''}.\n` : '';
 function decideReworded(t, f, {say, check, unchanged, rcNote, reworded}) {

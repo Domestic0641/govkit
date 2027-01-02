@@ -37,7 +37,7 @@ Every owner stop leads with what changes in practice and what could go wrong, gi
 
 #### Scenario: Grouped decision stop
 - WHEN the agent stops for owner input
-- THEN it groups open questions into one stop, recommends an option for each, and ends with "Say yes to …"
+- THEN it asks only about what the owner would notice or has kept for themselves, groups the open questions into one stop of at most about 150 words without file names, code or commands, recommends an option for each, ends with "Say yes to …", and gives the detail when the owner asks for it
 
 #### Scenario: Unqualified choice needs no second yes
 - WHEN the owner picks one of the offered options without qualification
@@ -47,7 +47,7 @@ Every owner stop leads with what changes in practice and what could go wrong, gi
 - WHEN the owner asks a question and gives a direction in the same turn
 - THEN the agent answers the question first and asks whether to proceed
 
-(plan `phase-b-reset`)
+(plan `owner-asks-that-matter`)
 
 ### Requirement: Direct change override and operational work (R4)
 Read-only work, operational work using existing tools, and explicit owner-directed direct changes proceed without governed ceremony.

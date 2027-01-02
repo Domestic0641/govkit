@@ -1,7 +1,7 @@
 // V1, V2: what a target shape and its purity rules are refused for. V5, V7: what a review's answers are refused for, and what the owner is shown.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseShape, shapeProblems, parseRemovals, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, latestShapeAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, RULES} from '../../govkit/bin/lib/shape-core.mjs';
+import {parseShape, shapeProblems, parseRemovals, removalProblems, removalTaskProblems, ruleProblems, lengthProblems, missedLengths, lengthsLine, shapeAgreed, answerForm, answerProblems, leftAnswers, latestShapeAnswers, shapeShown, shapeLines, pureFilesOf, reportedPureOf, pureListOf, reconcilePure, changedLineRanges, RULES} from '../../govkit/bin/lib/shape-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {shownProblems} from '../../govkit/bin/lib/follow-up-core.mjs';
 import {outsideWrite} from '../../govkit/bin/lib/hand-core.mjs';
@@ -180,12 +180,7 @@ test('V8: a joined shape line answers each pair, enforces refusals, shows once, 
   const entry = (number, lines) => ({number, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\n${lines.join('\n')}`});
   const settled = entry(3, [`${joined('`a.mjs`, `b.mjs`', `${RULES[0]}; ${RULES[2]}`, {mark: '[accepted] '})} · touches: delivery · why: fine · owner: "leave both"`, ...rest]);
   const left = leftAnswers([settled]);
-  assert.deepEqual(left.map(x => [x.path, x.rule, x.owner]), [
-    ['a.mjs', RULES[0], 'leave both'],
-    ['a.mjs', RULES[2], 'leave both'],
-    ['b.mjs', RULES[0], 'leave both'],
-    ['b.mjs', RULES[2], 'leave both'],
-  ]);
+  assert.deepEqual(left.map(x => [x.path, x.rule, x.owner]), [['a.mjs', RULES[0], 'leave both'], ['a.mjs', RULES[2], 'leave both'], ['b.mjs', RULES[0], 'leave both'], ['b.mjs', RULES[2], 'leave both']]);
   const later = [joined('`a.mjs`, `b.mjs`', `${RULES[0]}; ${RULES[2]}`, {mark: '[note] '}), ...rest];
   assert.deepEqual(judged(later, {left}), []);
   const shown = shapeShown(SHAPE, [settled, entry(5, later)]);
@@ -246,20 +241,41 @@ test('V3: answerForm and answerProblems enforce Pure list, Extra pure dispositio
   assert.match(form, /^Pure list: pyproject\.toml: app\.core, app\.extra$/m);
   assert.match(form, /^- Extra pure: `app\.extra` · <disposition>$/m);
 
-  const ans = RULES.map(rule => answer('src/app/core/orders.py', rule)).join('\n');
+  const ans = RULES.map(r => answer('src/app/core/orders.py', r)).join('\n');
   const run = (extra, findings = 'none') => answerProblems({shape: pureShape, body: `## Shape\n${extra}\n${ans}\n\n## Findings\n${findings}`, lines: pyLines, pure});
   assert.deepEqual(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · pure helper'), []);
   assert.deepEqual(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · <disposition>', '- [open] agreed: app.extra is not in Target shape · instead: drop or agree it'), []);
   assert.match(run('Pure list: pyproject.toml: app.core, app.extra\n- Extra pure: `app.extra` · <disposition>').join('\n'), /Extra pure `app\.extra`/);
   assert.match(run('Pure list: pyproject.toml: app.core').join('\n'), /Pure list: must match the stored delivery check/);
-
   const gap = {pureFiles: ['pyproject.toml'], missingFiles: ['pyproject.toml'], reported: []};
   const runGap = findings => answerProblems({shape: pureShape, body: `## Shape\nPure list: missing (pyproject.toml)\n${ans}\n\n## Findings\n${findings}`, lines: pyLines, pure: gap});
   assert.match(runGap('none').join('\n'), /missing check file.*add an \[open\] finding/);
   assert.deepEqual(runGap('- [open] agreed: pyproject.toml missing · instead: restore it'), []);
-
   const entry = {number: 7, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\nPure list: pyproject.toml: app.core\n${ans}`};
   assert.match(shapeShown(pureShape, [entry]), /- Pure list: pyproject\.toml: app\.core$/m);
+});
+test('V3: older-code [note] allowed on untouched lines marked older, refused on touched/deletion/new/I-O/symbol', () => {
+  const s = parseShape('- `a.mjs` · pure · splits `parseIt`\n- `io.mjs` · I/O · reads\n- `b.mjs` · both: small · runs'), lines = {'a.mjs': 10, 'io.mjs': 10, 'b.mjs': 10};
+  const base = s.modules.flatMap(({path}) => RULES.map(r => answer(path, r)));
+  const check = (over, opts = {}) => answerProblems({shape: s, body: `## Shape\n${base.map(l => over[l.split('·')[0].trim() + '|' + l.split('·')[1].split(':')[0].trim()] ?? l).join('\n')}`, lines, ...opts});
+  const note = (p, r, o = {}) => answer(p, r, {verdict: 'not met', mark: '[note] ', why: 'older helper', ...o}), k = (p, r) => `- \`${p}\`|${r}`;
+  const diff = (p, h) => changedLineRanges(`+++ b/${p}\n${h}\n`);
+  assert.deepEqual(changedLineRanges('+++ b/a.mjs\n@@ -2,0 +2,1 @@\n@@ -5,2 +4,0 @@\n@@ -1,1 +0,0 @@\n+++ /dev/null\n@@ -1,1 +0,0 @@\n'), {'a.mjs': [[2, 2], [4, 5], [1, 1]]});
+  assert.deepEqual(check({[k('a.mjs', RULES[0])]: note('a.mjs', RULES[0])}, {changed: {}}), []);
+  assert.deepEqual(check({[k('b.mjs', RULES[0])]: note('b.mjs', RULES[0])}, {changed: {}}), []);
+  for (const [p, r, extra, opts] of [
+    ['a.mjs', RULES[0], {}, {}], ['a.mjs', RULES[0], {why: 'left alone'}, {changed: {}}],
+    ['a.mjs', RULES[0], {place: '`a.mjs:2`'}, {changed: diff('a.mjs', '@@ -2,1 +2,1 @@')}],
+    ['a.mjs', RULES[0], {place: '`a.mjs:5`'}, {changed: diff('a.mjs', '@@ -5,1 +4,0 @@')}],
+    ['a.mjs', RULES[0], {place: '`a.mjs:3`'}, {changed: diff('a.mjs', '@@ -0,0 +1,10 @@')}],
+    ['a.mjs', RULES[1], {}, {changed: {}}], ['io.mjs', RULES[1], {}, {changed: {}}],
+    ['a.mjs', RULES[0], {why: 'older `parseIt` left alone'}, {changed: {}}],
+    ['a.mjs', RULES[0], {}, {changed: {}, namedAt: () => 'function parseIt(x) {}'}],
+  ]) assert.match(check({[k(p, r)]: note(p, r, extra)}, opts).join('\n'), /stands only where/, `${p} ${r} ${JSON.stringify(extra)}`);
+  const ent = {number: 2, header: [{key: 'kind', value: 'delivery-review'}], body: `## Shape\n${base.map(l => l.includes('`b.mjs` · one owner') ? note('b.mjs', RULES[0]) : l.includes('`b.mjs` · pure decisions') ? note('b.mjs', RULES[1]) : l).join('\n')}`};
+  const shown = shapeShown(s, [ent]);
+  assert.match(shown, /one owner.*older code, noted for follow-up/);
+  assert.match(shown, /pure decisions, thin I\/O.*agreed in the Intent as doing both/);
 });
 
 const lengthPlan = ({shape = PURE, lengths = null} = {}) => parsePlan(`# Intent
@@ -296,30 +312,13 @@ test('V1: lengthProblems refuses missing, malformed, repeated and unknown lines 
 
 test('V2: missedLengths uses integer math (>10% and >50 lines) and lengthsLine formats each case', () => {
   const p = lengthPlan({shape: '- `a.mjs` · pure · a\n- `b.mjs` · pure · b\n- `c.mjs` · pure · c', lengths: '- `a.mjs` · 2,000 → 2,700\n- `b.mjs` · 100 → 100\n- `c.mjs` · 0 → 0'});
-  assert.deepEqual(missedLengths(p, {'a.mjs': 3030, 'b.mjs': 160, 'c.mjs': 51}), [
-    {path: 'a.mjs', expected: 2700, actual: 3030, waiver: 'a.mjs at 3030 lines'},
-    {path: 'b.mjs', expected: 100, actual: 160, waiver: 'b.mjs at 160 lines'},
-    {path: 'c.mjs', expected: 0, actual: 51, waiver: 'c.mjs at 51 lines'},
-  ]);
-  // Boundaries that are NOT misses: 149 vs 100, exact 50 over, exact 10% over (610 -> 671), shorter, missing, 0 vs 0, 50 vs 0
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 149}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 150}), []);
+  assert.deepEqual(missedLengths(p, {'a.mjs': 3030, 'b.mjs': 160, 'c.mjs': 51}), [{path: 'a.mjs', expected: 2700, actual: 3030, waiver: 'a.mjs at 3030 lines'}, {path: 'b.mjs', expected: 100, actual: 160, waiver: 'b.mjs at 160 lines'}, {path: 'c.mjs', expected: 0, actual: 51, waiver: 'c.mjs at 51 lines'}]);
+  assert.deepEqual([149, 150, 80].flatMap(n => missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': n})), []);
   assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 610'}), {'lib/a.mjs': 671}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {'lib/a.mjs': 80}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 50}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 0}), []);
-  assert.deepEqual(missedLengths(lengthPlan({lengths: null}), {'lib/a.mjs': 200}), []);
+  assert.deepEqual([...missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 100 → 100'}), {}), ...missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 50}), ...missedLengths(lengthPlan({lengths: '- `lib/a.mjs` · 0 → 0'}), {'lib/a.mjs': 0}), ...missedLengths(lengthPlan({lengths: null}), {'lib/a.mjs': 200})], []);
   assert.equal(lengthsLine(lengthPlan({lengths: null}), {}), '');
-  assert.equal(
-    lengthsLine(p, {'a.mjs': 3030, 'b.mjs': 110, 'c.mjs': 0}),
-    '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100, now 110; `c.mjs` 0 → 0, now 0',
-  );
-  assert.equal(
-    lengthsLine(p, {'a.mjs': 3030}),
-    '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100 (missing); `c.mjs` 0 → 0 (missing)',
-  );
-  // A plan with no agreed modules ignores any filled length rows (absent shape or explicit "none")
+  assert.equal(lengthsLine(p, {'a.mjs': 3030, 'b.mjs': 110, 'c.mjs': 0}), '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100, now 110; `c.mjs` 0 → 0, now 0');
+  assert.equal(lengthsLine(p, {'a.mjs': 3030}), '- Expected lengths: `a.mjs` 2000 → 2700, now 3030 (miss); `b.mjs` 100 → 100 (missing); `c.mjs` 0 → 0 (missing)');
   for (const shape of ['', '- none: nothing moves']) {
     const noShape = lengthPlan({shape, lengths: '- `search.txt` · 0 → 100'});
     assert.deepEqual(lengthProblems(noShape), [], shape || 'absent');

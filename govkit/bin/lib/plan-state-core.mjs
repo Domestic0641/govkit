@@ -6,7 +6,7 @@ import {refuse} from './refusal.mjs';
 import {hashSections} from './section-hash.mjs';
 import {isChangeFormat, plannedProofs} from './change-artifact.mjs';
 import {parseLedger, serializeLedger} from './records-core.mjs';
-import {findingsOf, roundsSince, allAcceptedInBody} from './finding-core.mjs';
+import {findingsOf, roundNeedsOwner, allAcceptedInBody} from './finding-core.mjs';
 import {standingReviews} from './deliver-core.mjs';
 
 export const LEDGER_DRAFT = /^(research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
@@ -49,7 +49,7 @@ export function planReviewDue({ledger = [], text = '', thenText = null} = {}) {
       const h = intentHashIn(e); if (h !== null && h === prev) return false; prev = h ?? prev; return true;
     });
     if (!answered) {
-      if (roundsSince(parseLedger, raw, 'plan-review').count >= 2) return 'owner';
+      if (roundNeedsOwner(parseLedger, raw, 'plan-review')) return 'owner';
       return !thenText ? 'intent' : 'check';
     }
   }
@@ -89,7 +89,7 @@ function sectionMap(text) {
 }
 const findingsAfterPlanApproval = ledger => {
   const es = typeof ledger === 'string' ? parseLedger(ledger).entries : ledger;
-  const prs = es.slice(es.findLastIndex(e => hv(e, 'kind') === 'approval' && !isIntentYes(e)) + 1).filter(e => hv(e, 'kind') === 'plan-review');
+  const prs = es.slice(es.findLastIndex(e => hv(e, 'kind') === 'approval' && !isIntentYes(e) && isRealOwner(e)) + 1).filter(e => hv(e, 'kind') === 'plan-review');
   return prs.length ? findingsOf(parseLedger, serializeLedger({title: '', entries: prs})) : [];
 };
 const testCasesAsked = ledger => findingsAfterPlanApproval(ledger).filter(f => f.status === 'note' && /^test:\s*/i.test(f.text));

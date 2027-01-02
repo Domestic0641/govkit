@@ -186,10 +186,12 @@ export function binAllowance(summary) {
   const m = /^govkit\/bin\/\s*([+-]\d+)\s+lines\b[\s:·—-]*(.*)$/.exec((codeSizeOf(summary) ?? '').trim());
   return m && {figure: Number(m[1]), reason: m[2]};
 }
-// True while the owner has not agreed to this very figure and reason: the last plan they approved themselves showed no such line.
-export function allowanceToApprove(summary, entries) {
-  const own = entries.findLast(e => hv(e, 'kind') === 'approval' && hv(e, 'route') === 'plan approved' && !hv(e, 'authority').startsWith('auto-approved'));
-  return binAllowance(summary) !== null && !own?.body.includes(`Code size: ${codeSizeOf(summary).trim()}\n`);
+const realApproval = (entries, route) => entries.findLast(e => hv(e, 'kind') === 'approval' && hv(e, 'route') === route && ((a = hv(e, 'authority').trim()) => a && a !== 'none needed' && !/^auto-/i.test(a))());
+export function allowanceToApprove(summary, entries, intentText = '') {
+  const allow = binAllowance(summary);
+  if (!allow || realApproval(entries, 'plan approved')?.body.includes(`Code size: ${codeSizeOf(summary).trim()}\n`)) return false;
+  const m = intentText && realApproval(entries, 'intent approved') ? /`?govkit\/bin\/`?\s+(?:([+-]\d+)|grows\s+by\s+(?:at\s+most|up\s+to|<=|≤)\s*([+-]?\d+))\s+lines\b/i.exec(String(intentText)) : null;
+  return !m || allow.figure > Number(m[1] ?? m[2]);
 }
 // More than 100 lines and more than 25% over the allowance (+0 without a figure) is a miss, waived like a missed length.
 export function binMiss({base, head, summary = ''}) {

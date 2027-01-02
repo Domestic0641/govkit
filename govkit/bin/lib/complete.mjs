@@ -18,8 +18,10 @@ import {endHands} from './hand-workers.mjs';
 import {readRun, forget} from './verification-run.mjs';
 import {planCostLine, acceptanceRecord} from './measure.mjs';
 import {refuse, Refusal} from './refusal.mjs';
-import {hv, firstLine} from './target-core.mjs';
-import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedCompletion, defaultName, priorSetTimes} from './plan-state.mjs';
+import {hv, firstLine, isIntentYes} from './target-core.mjs';
+import {trailersOf, reviewedPlan, writtenPlan, checkDiverged, hasAcceptedCompletion, defaultName, priorSetTimes, sinceReviewLines} from './plan-state.mjs';
+import {isRealOwner} from './plan-state-core.mjs';
+import {placementHighlight} from './reasons-core.mjs';
 import {checkIntakeCaller} from './place-state.mjs';
 import {followUpsOf, set as setFollowUp} from './follow-up.mjs';
 import {passOfEntries, projectCoverage, reviewBase} from './deliver.mjs';
@@ -153,8 +155,10 @@ export function acceptanceReady(ctx, {t, started = {}, owner = '', preview = fal
   const raisedLines = raises.map(raiseLine);
   const diffFiles = askBase ? (git(repo, ['diff', '--name-only', `${askBase}..${tip}`, '--', '.', `:(exclude)plans/${t.name}`], {soft: true}) ?? '').split('\n').filter(Boolean) : [];
   const shown = completionShown(deliverySpec({plan, rows: confirmRows(plan, t.name), diffFiles, evidence: simpleLedger.filter(e => hv(e, 'kind') === 'evidence'), deliveryCheck: started?.deliverCheck ?? null, followUps: raisedAll, waivers, branch, def}));
-  const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger);
-  const ask = [shown, recordedLines(simpleLedger, runOut, tipCode), overbudgetSection(justifiedOverruns), ...deliveryReviewNotes(simpleLedger), ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
+  const shape = shapeShown(parseShape(plan.intent?.targetShape), simpleLedger), lastPr = simpleLedger.findLastIndex(e => hv(e, 'kind') === 'plan-review');
+  const prUnseen = lastPr >= 0 && !simpleLedger.slice(lastPr + 1).some(e => hv(e, 'kind') === 'approval' && !isIntentYes(e) && isRealOwner(e));
+  const lastPlanAp = simpleLedger.findLast(e => hv(e, 'kind') === 'approval' && !isIntentYes(e)), rules = prUnseen || (lastPlanAp && !isRealOwner(lastPlanAp)) ? placementHighlight(plan) : [];
+  const ask = [shown, recordedLines(simpleLedger, runOut, tipCode), overbudgetSection(justifiedOverruns), ...deliveryReviewNotes(simpleLedger), prUnseen ? sinceReviewLines(repo, t, {ledger: simpleLedger, text: planText}).join('\n') : '', rules.length ? ['### Rules to notice', '', ...rules.map(r => r.raw)].join('\n') : '', ...notes.map(n => `note: ${n}`), shape].filter(Boolean).join('\n\n');
   return {problems, notes, ask, shape, ev, branch, tip, found, planText, plan, def, defRef, simpleLedger, waivers, raisedAll, offered, policy, merged, noReviewAllowed, run, raisedLines, justifiedOverruns};
 }
 

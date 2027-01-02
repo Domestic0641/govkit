@@ -496,9 +496,9 @@ test('checkPlan: Research relied on cannot cite a question entry; a report or a 
   assert.deepEqual(cite([{entry: 1, kind: 'report'}, {entry: 2, kind: 'question'}]), [], 'a report');
   assert.deepEqual(cite([{entry: 1, kind: 'note'}, {entry: 2, kind: 'question'}]), [], 'a note');
 });
-test('checkPlan for the ask names a rating still marked as a first guess; otherwise it is accepted', () => {
+test('checkPlan rejects a rating still marked as a first guess on non-ultraLight plans', () => {
   const guess = parsePlan(rated(RATED.replace('Risk: low:', 'Risk: low (first guess):')));
-  assert.deepEqual(checkPlan(guess, planCtx()), []);
+  assert.ok(checkPlan(guess, planCtx()).some(m => /Risk: still marked as a first guess/.test(m)));
   assert.ok(checkPlan(guess, {...planCtx(), forAsk: true}).some(m => /Risk: still marked as a first guess/.test(m)));
   assert.deepEqual(checkPlan(parsePlan(rated()), {...planCtx(), forAsk: true}), []);
   assert.deepEqual(checkPlan(parsePlan(PLAN), {...planCtx(), forAsk: true}), [], 'firm ratings beyond the simple path');
@@ -535,7 +535,7 @@ test('checkPlan for a plan with ratings requires the sections it is given as due
   assert.ok(checkPlan(bare, planCtx({due: ['Executive summary', 'Parts affected', 'Decisions']})).some(m => /"Decisions" is missing/.test(m)), 'a due section that is missing is named');
   assert.ok(!checkPlan(bare, planCtx({due: ['Executive summary', 'Parts affected']})).some(m => /"Decisions"/.test(m)), 'a section that is not due is not asked');
   assert.ok(checkPlan(bare, planCtx()).some(m => /"Decisions" is missing/.test(m)), 'with no list every section is asked');
-  const justParts = parsePlan(`# Intent\n\n## Ratings & models\n${RATED}\n\n# Plan\n\n${PARTS}`);
+  const justParts = parsePlan(`# Intent\n\n## Ratings & models\n${RATED}\n\n# Plan\n\n${PARTS}\n\n${ACTIONS}`);
   assert.deepEqual(checkPlan(justParts, planCtx({due: ['Parts affected']})).filter(m => /^Meaning:/.test(m)), [], 'a plan with only Parts affected holds all that is due');
   assert.ok(checkPlan(justParts, planCtx({due: []})).every(m => !/^Meaning:/.test(m)));
 });
@@ -587,9 +587,9 @@ test('loop task hands refuse the researcher profile', () => {
   for (const profile of ['executor', 'strong-executor', 'high.reviewer']) assert.equal(loopIdentity({...hand, profile}).profile, profile);
 });
 const TWO_ACTIONS = '## Actions that need a yes\n\n- Push the branch `change/p1` to the remote, to share it · where: origin · why: the owner reads it there\n- Delete the scratch folder `tmp/` · where: the worktree · why: the build leaves it behind\n\n';
-test('actions: a plan with no section is refused for the ask and passes otherwise', () => {
+test('actions: a plan with no section is refused on non-ultraLight plans', () => {
   const without = parsePlan(rated().replace(ACTIONS, ''));
-  assert.deepEqual(checkPlan(without, planCtx()), [], 'not asked before the ask');
+  assert.deepEqual(checkPlan(without, planCtx()), ['Meaning: "Actions that need a yes" is missing or empty']);
   assert.deepEqual(checkPlan(without, {...planCtx(), forAsk: true}), ['Meaning: "Actions that need a yes" is missing or empty']);
   assert.deepEqual(checkPlan(parsePlan(rated()), {...planCtx(), forAsk: true}), [], 'none, with a reason, is a section');
   assert.deepEqual(without.actions, []);

@@ -3,7 +3,7 @@
 **Goal:** Give an independent second look at the plan's design, alignment with Intent, and key risks.
 
 **What to check:**
-- Does the plan achieve the approved Intent without unapproved scope or breaking existing requirements?
+- Does the plan achieve the approved Intent without unapproved scope or breaking existing requirements? Because a passing plan inside the Intent starts without stopping for the owner, raise `[open] agreed` if the plan lacks an `- **Ask:**` for any change to result, scope or requirement, or any added waiting, stops, upkeep or live-data/run risk not named in the Intent.
 - Are the architecture, module boundaries, and test strategy sound (`govkit standard code-design`, `govkit standard testing`)?
 - Does each Tests item have the right proof kind (a permanent `suite` test only when the three conditions in `testing` hold, in the cheapest set; a `one-off` live check for external-tool runtime behaviour), and does each task's `Write:` cover the code paths its steps and Decisions name, within any line budget?
 - Is each new module, command, setting or dependency justified against the code, and is the expected growth in proportion to what it adds? Where one step saves a result for another: could the work run once instead, and what keeps a stale or foreign result from being used?

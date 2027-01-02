@@ -69,7 +69,7 @@ function recordLevelLedger(ctx, t, head, note, out, before) {
 function approvalLine(repo, name, reachOnly, out) {
   const entries = ledgerAtHead(repo, name), yes = planYesOf(entries);
   if (!yes || !isRealOwner(yes)) return '';
-  return reachOnly && approvalStands(yes, entries.slice(entries.indexOf(yes) + 1), out) ? " The plan's approval stands." : ' The owner is asked to approve the plan again.';
+  return reachOnly && approvalStands(yes, entries.slice(entries.indexOf(yes) + 1), out) ? " The plan's approval stands." : ' The plan approval no longer binds; advance stops for the owner only when a stop reason holds.';
 }
 
 function finish(ctx, t, stage, file, rel, out, {head, note, said, after = [], before, unfinished, reachOnly}) {

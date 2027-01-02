@@ -140,7 +140,7 @@ tool sees these, and nobody checks the reviewer.
   scenarios, ≤ 200 policy lines, ≤ 25 lines per card, and caps on total
   `govkit/bin/` and `tests/` lines fail
   `tests/govkit/complexity-budget.test.mjs`. Each change to `govkit/bin/`
-  also has a per-change allowance the owner approves with its plan.
+  also has a per-change allowance the owner approves with its Intent or Plan.
 - **Three kinds of problem:** before adding a check, command, setting or
   record, state frequency, harm and reversibility; mechanical checks need
   two separate real incidents of a serious, program-detectable problem
